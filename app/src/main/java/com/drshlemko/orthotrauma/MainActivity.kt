@@ -12,6 +12,14 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
+import androidx.compose.material.icons.automirrored.outlined.ArrowForward
+import androidx.compose.material.icons.automirrored.outlined.OpenInNew
+import androidx.compose.material.icons.automirrored.outlined.DirectionsWalk
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -54,13 +62,27 @@ private fun decodeSaved(raw:String?):List<SavedPage> = runCatching {
 private fun encodeSaved(items:List<SavedPage>)=JSONArray().apply{items.forEach{put(JSONObject().put("title",it.title).put("url",it.url))}}.toString()
 class MainActivity:ComponentActivity(){
  override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);enableEdgeToEdge();setContent{OrthoApp()}}
- fun bars(dark:Boolean){enableEdgeToEdge(statusBarStyle=if(dark)SystemBarStyle.dark(android.graphics.Color.TRANSPARENT) else SystemBarStyle.light(android.graphics.Color.TRANSPARENT,android.graphics.Color.TRANSPARENT),navigationBarStyle=if(dark)SystemBarStyle.dark(android.graphics.Color.TRANSPARENT) else SystemBarStyle.light(android.graphics.Color.TRANSPARENT,android.graphics.Color.TRANSPARENT));if(android.os.Build.VERSION.SDK_INT>=29)window.isNavigationBarContrastEnforced=false}
+ fun bars(dark:Boolean, immersive:Boolean){
+  enableEdgeToEdge(
+   statusBarStyle=if(dark)SystemBarStyle.dark(android.graphics.Color.TRANSPARENT) else SystemBarStyle.light(android.graphics.Color.TRANSPARENT,android.graphics.Color.TRANSPARENT),
+   navigationBarStyle=if(dark)SystemBarStyle.dark(android.graphics.Color.TRANSPARENT) else SystemBarStyle.light(android.graphics.Color.TRANSPARENT,android.graphics.Color.TRANSPARENT)
+  )
+  if(android.os.Build.VERSION.SDK_INT>=29){
+   window.isStatusBarContrastEnforced=false
+   window.isNavigationBarContrastEnforced=false
+  }
+  val controller=WindowCompat.getInsetsController(window,window.decorView)
+  controller.systemBarsBehavior=WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+  controller.isAppearanceLightStatusBars=!dark
+  controller.isAppearanceLightNavigationBars=!dark
+  if(immersive)controller.hide(WindowInsetsCompat.Type.systemBars()) else controller.show(WindowInsetsCompat.Type.systemBars())
+ }
 }
 private data class Section(val uk:String,val en:String,val path:String,val icon:androidx.compose.ui.graphics.vector.ImageVector)
 private val sections=listOf(
  Section("Клінічні теми","Clinical Topics","p/dr.html",Icons.Outlined.MedicalServices),
  Section("AO Surgery Reference","AO Surgery Reference","p/blog-page_23.html",Icons.Outlined.AccountTree),
- Section("Реабілітація","Rehabilitation","search/label/"+Uri.encode("Реабілітація"),Icons.Outlined.DirectionsWalk),
+ Section("Реабілітація","Rehabilitation","search/label/"+Uri.encode("Реабілітація"),Icons.AutoMirrored.Outlined.DirectionsWalk),
  Section("Анатомія людини","Human Anatomy","p/human-anatomy-atlas-muscles-vessels.html",Icons.Outlined.AccessibilityNew),
  Section("Ігри з ортопедії","Orthopaedic Games","search/label/Games",Icons.Outlined.SportsEsports),
  Section("Інтерактивні тести","Interactive Tests","p/blog-page_19.html",Icons.Outlined.Quiz)
@@ -78,7 +100,6 @@ private val sections=listOf(
  val bg=if(theme=="amoled")Color.Black else if(dark)Color(0xFF101C20) else Color(0xFFF5F9F8)
  val panel=if(dark)Color(0xFF192B30) else Color(0xFFE8F1EF)
  val accent=if(dark)Color(0xFF9ED5CB) else Color(0xFF22645F)
- SideEffect{(context as? MainActivity)?.bars(dark)}
  var page by rememberSaveable{mutableStateOf("home")}
  var query by rememberSaveable{mutableStateOf("")}
  var request by rememberSaveable{mutableStateOf(SITE)}
@@ -91,6 +112,11 @@ private val sections=listOf(
  var customView by remember{mutableStateOf<View?>(null)}
  var customCallback by remember{mutableStateOf<WebChromeClient.CustomViewCallback?>(null)}
  var full by rememberSaveable{mutableStateOf(false)}
+ val immersive=(page=="web"&&full)||customView!=null
+ LaunchedEffect(dark,immersive){(context as? MainActivity)?.bars(dark,immersive)}
+ var moreMenu by remember{mutableStateOf(false)}
+ var canForward by remember{mutableStateOf(false)}
+ val chrome=bg.copy(alpha=.88f)
  var saved by remember{mutableStateOf(decodeSaved(prefs.getString("web_bookmarks",null)))}
  var history by remember{mutableStateOf(decodeSaved(prefs.getString("web_history",null)))}
  var languageMenu by remember{mutableStateOf(false)}
@@ -114,47 +140,73 @@ private val sections=listOf(
  }
  LaunchedEffect(Unit) { checkUpdates(false) }
 
- fun open(url:String){if(!trusted(Uri.parse(url))){context.openExternal(url);return};request=url;serial++;page="web";full=false;keyboard?.hide()}
- fun back(){when{customView!=null->{customCallback?.onCustomViewHidden();customView=null;customCallback=null};full->full=false;page=="web"&&web?.canGoBack()==true->web?.goBack();else->page="home"}}
+ fun open(url:String){if(!trusted(Uri.parse(url))){context.openExternal(url);return};request=url;currentUrl=url;currentTitle="OrthoTrauma";serial++;page="web";full=false;keyboard?.hide()}
+ fun back(){when{customView!=null->{val cb=customCallback;customCallback=null;customView=null;cb?.onCustomViewHidden()};full->full=false;page=="web"&&web?.canGoBack()==true->web?.goBack();else->page="home"}}
  BackHandler(page!="home"||full||customView!=null){back()}
  fun bookmark(){if(!trusted(Uri.parse(currentUrl)))return;saved=if(saved.any{it.url==currentUrl})saved.filterNot{it.url==currentUrl}else listOf(SavedPage(currentTitle,currentUrl))+saved;prefs.edit().putString("web_bookmarks",encodeSaved(saved)).apply()}
  fun search(){if(query.isNotBlank())open(SITE+"search?q="+Uri.encode(query.trim()))}
  fun share(){context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,currentTitle+"\n"+currentUrl),null))}
  val colors=if(dark)darkColorScheme(primary=accent,onPrimary=Color(0xFF103733),primaryContainer=Color(0xFF244B47),onPrimaryContainer=Color(0xFFC6F1E9),secondary=accent,secondaryContainer=Color(0xFF28413E),onSecondaryContainer=Color(0xFFD1E8E3),surface=bg,background=bg,surfaceVariant=panel,onSurfaceVariant=Color(0xFFB8CCCA),outline=Color(0xFF708984))else lightColorScheme(primary=accent,onPrimary=Color.White,primaryContainer=Color(0xFFD6EBE5),onPrimaryContainer=Color(0xFF144B45),secondary=accent,secondaryContainer=Color(0xFFDCECE7),onSecondaryContainer=Color(0xFF184842),surface=bg,background=bg,surfaceVariant=panel,onSurfaceVariant=Color(0xFF455E5B),outline=Color(0xFF819994))
- MaterialTheme(colorScheme=colors){
- if(updateDialog&&update!=null){val u=update!!;AlertDialog(onDismissRequest={updateDialog=false},title={Text(t("Доступне оновлення","Update available"))},text={Text(u.tag)},confirmButton={TextButton(onClick={updateDialog=false;context.openExternal(u.url)}){Text(t("Завантажити","Download"))}},dismissButton={TextButton(onClick={updateDialog=false}){Text(t("Пізніше","Later"))}})}
- if(customView!=null){
-  val v=customView!!
-  AndroidView(factory={ctx->FrameLayout(ctx).apply{(v.parent as? android.view.ViewGroup)?.removeView(v);addView(v,FrameLayout.LayoutParams(-1,-1))}},modifier=Modifier.fillMaxSize())
- }else Scaffold(containerColor=bg,topBar={
-  if(!full)TopAppBar(colors=TopAppBarDefaults.topAppBarColors(containerColor=bg),title={Text(if(page=="web") currentTitle else "OrthoTrauma",maxLines=1,overflow=TextOverflow.Ellipsis,style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.SemiBold)},navigationIcon={if(page=="web")IconButton(onClick={back()}){Icon(Icons.AutoMirrored.Outlined.ArrowBack,t("Назад","Back"))}},actions={
-   if(page=="web")IconButton(onClick={bookmark()}){Icon(if(saved.any{it.url==currentUrl})Icons.Outlined.Bookmark else Icons.Outlined.BookmarkBorder,t("Закладка","Bookmark"))}
-   Box{TextButton(onClick={languageMenu=true}){Text(if(lang=="uk")"UA" else "EN",fontWeight=FontWeight.SemiBold)};DropdownMenu(expanded=languageMenu,onDismissRequest={languageMenu=false}){listOf("uk" to "Українська","en" to "English","system" to t("Мова системи","System language")).forEach{(v,label)->DropdownMenuItem(text={Text(label)},onClick={mode=v;prefs.edit().putString("language",v).apply();languageMenu=false})}}}
-  })
- },bottomBar={if(!full){
-  Column(Modifier.fillMaxWidth().background(bg).navigationBarsPadding()){
-   HorizontalDivider(color=colors.outline.copy(alpha=.18f))
-   Row(Modifier.fillMaxWidth().height(54.dp),horizontalArrangement=Arrangement.SpaceEvenly,verticalAlignment=Alignment.CenterVertically){
-    @Composable fun nav(icon:androidx.compose.ui.graphics.vector.ImageVector,label:String,active:Boolean,onClick:()->Unit){IconButton(onClick=onClick,modifier=Modifier.size(48.dp)){Box(Modifier.size(40.dp).clip(RoundedCornerShape(14.dp)).background(if(active)colors.primaryContainer else Color.Transparent),contentAlignment=Alignment.Center){Icon(icon,label,tint=if(active)accent else colors.onSurfaceVariant)}}}
-    nav(Icons.Outlined.Home,t("Головна","Home"),page=="home"){page="home"}
-    nav(Icons.Outlined.Language,t("Вебсайт","Website"),page=="web"){if(page!="web")open(currentUrl)}
-    nav(Icons.Outlined.Bookmarks,t("Закладки","Bookmarks"),page=="saved"){page="saved"}
-    nav(Icons.Outlined.History,t("Історія","History"),page=="history"){page="history"}
-    nav(Icons.Outlined.Settings,t("Налаштування","Settings"),page=="settings"){page="settings"}
+ val typography=Typography(
+  titleLarge=androidx.compose.ui.text.TextStyle(fontFamily=FontFamily.SansSerif,fontWeight=FontWeight.Medium,fontSize=20.sp,lineHeight=26.sp),
+  headlineSmall=androidx.compose.ui.text.TextStyle(fontFamily=FontFamily.SansSerif,fontWeight=FontWeight.Medium,fontSize=25.sp,lineHeight=32.sp),
+  titleMedium=androidx.compose.ui.text.TextStyle(fontFamily=FontFamily.SansSerif,fontWeight=FontWeight.Medium,fontSize=16.sp,lineHeight=23.sp),
+  bodyLarge=androidx.compose.ui.text.TextStyle(fontFamily=FontFamily.SansSerif,fontSize=16.sp,lineHeight=24.sp),
+  bodyMedium=androidx.compose.ui.text.TextStyle(fontFamily=FontFamily.SansSerif,fontSize=14.sp,lineHeight=21.sp),
+  bodySmall=androidx.compose.ui.text.TextStyle(fontFamily=FontFamily.SansSerif,fontSize=12.sp,lineHeight=18.sp)
+ )
+ MaterialTheme(colorScheme=colors,typography=typography){
+ if(updateDialog&&update!=null&&!immersive){val u=update!!;AlertDialog(onDismissRequest={updateDialog=false},title={Text(t("Доступне оновлення","Update available"))},text={Text(u.tag)},confirmButton={TextButton(onClick={updateDialog=false;context.openExternal(u.url)}){Text(t("Завантажити","Download"))}},dismissButton={TextButton(onClick={updateDialog=false}){Text(t("Пізніше","Later"))}})}
+ Box(Modifier.fillMaxSize().background(bg)){
+ Scaffold(
+  containerColor=Color.Transparent,
+  contentWindowInsets=if(immersive)WindowInsets(0,0,0,0)else ScaffoldDefaults.contentWindowInsets,
+  topBar={
+   if(!immersive)Surface(color=chrome,tonalElevation=0.dp,shadowElevation=0.dp){
+    Row(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Top+WindowInsetsSides.Horizontal)).height(54.dp).padding(horizontal=4.dp),verticalAlignment=Alignment.CenterVertically){
+     if(page=="web")ChromeIcon(Icons.AutoMirrored.Outlined.ArrowBack,t("Назад","Back")){back()}
+     Text(if(page=="web")currentTitle else "OrthoTrauma",Modifier.weight(1f).padding(start=if(page=="web")0.dp else 14.dp),maxLines=1,overflow=TextOverflow.Ellipsis,style=MaterialTheme.typography.titleLarge)
+     if(page=="web"){
+      ChromeIcon(if(saved.any{it.url==currentUrl})Icons.Outlined.Bookmark else Icons.Outlined.BookmarkBorder,t("Закладка","Bookmark"),tint=if(saved.any{it.url==currentUrl})accent else colors.onSurface){bookmark()}
+      ChromeIcon(Icons.Outlined.Fullscreen,t("На весь екран","Full screen")){moreMenu=false;full=true}
+      Box{
+       ChromeIcon(Icons.Outlined.MoreVert,t("Дії","Actions")){moreMenu=true}
+       DropdownMenu(expanded=moreMenu,onDismissRequest={moreMenu=false}){
+        DropdownMenuItem(text={Text(t("Вперед","Forward"))},leadingIcon={Icon(Icons.AutoMirrored.Outlined.ArrowForward,null)},enabled=canForward,onClick={moreMenu=false;web?.goForward()})
+        DropdownMenuItem(text={Text(t("Оновити","Reload"))},leadingIcon={Icon(Icons.Outlined.Refresh,null)},onClick={moreMenu=false;failed=false;web?.reload()})
+        DropdownMenuItem(text={Text(t("Поділитися","Share"))},leadingIcon={Icon(Icons.Outlined.Share,null)},onClick={moreMenu=false;share()})
+        DropdownMenuItem(text={Text(t("Відкрити у браузері","Open in browser"))},leadingIcon={Icon(Icons.AutoMirrored.Outlined.OpenInNew,null)},onClick={moreMenu=false;context.openExternal(currentUrl)})
+       }
+      }
+     }
+     Box{
+      TextButton(onClick={languageMenu=true},contentPadding=PaddingValues(horizontal=7.dp),modifier=Modifier.widthIn(min=44.dp)){Text(if(lang=="uk")"UA" else "EN",fontWeight=FontWeight.Medium,fontSize=13.sp)}
+      DropdownMenu(expanded=languageMenu,onDismissRequest={languageMenu=false}){listOf("uk" to "Українська","en" to "English","system" to t("Мова системи","System language")).forEach{(v,label)->DropdownMenuItem(text={Text(label)},onClick={mode=v;prefs.edit().putString("language",v).apply();languageMenu=false},trailingIcon={if(mode==v)Icon(Icons.Outlined.Check,null)})}}
+     }
+    }
+   }
+  },
+  bottomBar={
+   if(!immersive)Surface(color=chrome,tonalElevation=0.dp,shadowElevation=0.dp){
+    Column(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Bottom+WindowInsetsSides.Horizontal))){
+     Row(Modifier.fillMaxWidth().height(52.dp).padding(horizontal=4.dp),horizontalArrangement=Arrangement.SpaceEvenly,verticalAlignment=Alignment.CenterVertically){
+      @Composable fun nav(icon:androidx.compose.ui.graphics.vector.ImageVector,label:String,active:Boolean,onClick:()->Unit){
+       IconButton(onClick=onClick,modifier=Modifier.size(48.dp)){Box(Modifier.size(38.dp).clip(RoundedCornerShape(13.dp)).background(if(active)colors.primaryContainer.copy(alpha=.78f)else Color.Transparent),contentAlignment=Alignment.Center){Icon(icon,label,modifier=Modifier.size(22.dp),tint=if(active)accent else colors.onSurfaceVariant)}}
+      }
+      nav(Icons.Outlined.Home,t("Головна","Home"),page=="home"){page="home"}
+      nav(Icons.Outlined.Language,t("Вебсайт","Website"),page=="web"){if(page!="web")open(currentUrl)}
+      nav(Icons.Outlined.Bookmarks,t("Закладки","Bookmarks"),page=="saved"){page="saved"}
+      nav(Icons.Outlined.History,t("Історія","History"),page=="history"){page="history"}
+      nav(Icons.Outlined.Settings,t("Налаштування","Settings"),page=="settings"){page="settings"}
+     }
+    }
    }
   }
- }}){padding->
+ ){padding->
   if(page=="web"){
-   Column(Modifier.padding(padding).fillMaxSize()){
-    if(!full)Row(Modifier.fillMaxWidth().height(44.dp),horizontalArrangement=Arrangement.SpaceEvenly,verticalAlignment=Alignment.CenterVertically){
-     IconButton(onClick={web?.goForward()},enabled=web?.canGoForward()==true){Icon(Icons.Outlined.ArrowForward,t("Вперед","Forward"))}
-     IconButton(onClick={failed=false;web?.reload()}){Icon(Icons.Outlined.Refresh,t("Оновити","Reload"))}
-     IconButton(onClick={share()}){Icon(Icons.Outlined.Share,t("Поділитися","Share"))}
-     IconButton(onClick={full=true}){Icon(Icons.Outlined.Fullscreen,t("На весь екран","Full screen"))}
-     IconButton(onClick={context.openExternal(currentUrl)}){Icon(Icons.Outlined.OpenInNew,t("У браузері","Open in browser"))}
-    }else Row(Modifier.fillMaxWidth().statusBarsPadding(),horizontalArrangement=Arrangement.End){IconButton(onClick={full=false}){Icon(Icons.Outlined.FullscreenExit,t("Вийти","Exit full screen"))}}
-    if(progress<100)LinearProgressIndicator(progress={progress/100f},modifier=Modifier.fillMaxWidth())
-    if(failed)Text(t("Сторінка недоступна. Перевірте з'єднання та оновіть.","Page unavailable. Check connection and reload."),color=colors.error,modifier=Modifier.padding(12.dp))
+   Column(Modifier.fillMaxSize().then(if(immersive)Modifier else Modifier.padding(padding))){
+    if(!immersive&&progress<100)LinearProgressIndicator(progress={progress/100f},modifier=Modifier.fillMaxWidth().height(2.dp))
+    if(!immersive&&failed)Text(t("Сторінка недоступна. Перевірте з'єднання та оновіть.","Page unavailable. Check connection and reload."),color=colors.error,modifier=Modifier.padding(12.dp))
     val latestLang by rememberUpdatedState(lang)
     AndroidView(modifier=Modifier.weight(1f).fillMaxWidth(),factory={ctx->WebView(ctx).apply{
      settings.javaScriptEnabled=true
@@ -170,24 +222,25 @@ private val sections=listOf(
       override fun onProgressChanged(view:WebView,newProgress:Int){progress=newProgress}
       override fun onReceivedTitle(view:WebView,title:String?){if(!title.isNullOrBlank())currentTitle=title}
       override fun onShowCustomView(view:View,callback:CustomViewCallback){customView=view;customCallback=callback}
-      override fun onHideCustomView(){customView=null;customCallback?.onCustomViewHidden();customCallback=null}
+      override fun onHideCustomView(){val cb=customCallback;customCallback=null;customView=null;cb?.onCustomViewHidden()}
      }
      webViewClient=object:WebViewClient(){
       override fun shouldOverrideUrlLoading(view:WebView,r:WebResourceRequest):Boolean{if(!r.isForMainFrame)return false;if(trusted(r.url))return false;if(r.url.scheme in setOf("https","http","mailto","tel"))ctx.openExternal(r.url.toString());return true}
       override fun onPageStarted(view:WebView,url:String,icon:android.graphics.Bitmap?){currentUrl=url;failed=false;progress=0}
-      override fun onPageFinished(view:WebView,url:String){if(!trusted(Uri.parse(url)))return;currentUrl=url;currentTitle=view.title?.takeIf{it.isNotBlank()}?:url;if(!failed){history=(listOf(SavedPage(currentTitle,url))+history.filterNot{it.url==url}).take(100);prefs.edit().putString("web_history",encodeSaved(history)).apply()};progress=100}
+      override fun onPageFinished(view:WebView,url:String){if(!trusted(Uri.parse(url)))return;currentUrl=url;request=url;canForward=view.canGoForward();currentTitle=view.title?.takeIf{it.isNotBlank()}?:url;if(!failed){history=(listOf(SavedPage(currentTitle,url))+history.filterNot{it.url==url}).take(100);prefs.edit().putString("web_history",encodeSaved(history)).apply()};progress=100}
+      override fun doUpdateVisitedHistory(view:WebView,url:String,isReload:Boolean){canForward=view.canGoForward()}
       override fun onReceivedError(view:WebView,r:WebResourceRequest,e:WebResourceError){if(r.isForMainFrame)failed=true}
      }
      setDownloadListener{url,_,_,_,_->if(Uri.parse(url).scheme=="https")ctx.openExternal(url)}
      web=this
     }},update={v->if(v.tag!=serial){v.tag=serial;v.loadUrl(request,mapOf("Accept-Language" to if(latestLang=="uk")"uk,en;q=0.8" else "en,uk;q=0.8"))}},onRelease={v->if(web===v)web=null;v.destroy()})
    }
-  }else LazyColumn(Modifier.padding(padding).fillMaxSize().widthIn(max=900.dp),contentPadding=PaddingValues(horizontal=18.dp,vertical=12.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){
+  }else LazyColumn(Modifier.padding(padding).fillMaxSize().widthIn(max=900.dp),contentPadding=PaddingValues(horizontal=20.dp,vertical=14.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
    if(page=="home"){
     item{Text(t("Клінічний довідник","Clinical Reference"),style=MaterialTheme.typography.headlineSmall,fontWeight=FontWeight.Medium);Text("Dr. Vasyl Shlemko",style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}
-    item{OutlinedTextField(query,{query=it},Modifier.fillMaxWidth(),shape=RoundedCornerShape(18.dp),singleLine=true,placeholder={Text(t("Пошук на сайті","Search website"))},leadingIcon={Icon(Icons.Outlined.Search,null)},trailingIcon={IconButton(onClick={search()}){Icon(Icons.Outlined.ArrowForward,t("Шукати","Search"))}},keyboardOptions=KeyboardOptions(imeAction=ImeAction.Search),keyboardActions=KeyboardActions(onSearch={search()}))}
+    item{OutlinedTextField(query,{query=it},Modifier.fillMaxWidth(),shape=RoundedCornerShape(20.dp),singleLine=true,placeholder={Text(t("Пошук на сайті","Search website"))},leadingIcon={Icon(Icons.Outlined.Search,null)},trailingIcon={IconButton(onClick={search()}){Icon(Icons.AutoMirrored.Outlined.ArrowForward,t("Шукати","Search"))}},keyboardOptions=KeyboardOptions(imeAction=ImeAction.Search),keyboardActions=KeyboardActions(onSearch={search()}))}
     item{FilledTonalButton(onClick={open(SITE)},modifier=Modifier.fillMaxWidth(),shape=RoundedCornerShape(16.dp)){Icon(Icons.Outlined.Language,null);Spacer(Modifier.width(10.dp));Text(t("Усі публікації · drshlemko.com","All publications · drshlemko.com"));Spacer(Modifier.weight(1f));Icon(Icons.Outlined.ChevronRight,null)}}
-    items(sections,key={it.path}){s->Surface(onClick={open(SITE+s.path)},shape=RoundedCornerShape(18.dp),color=panel){Row(Modifier.fillMaxWidth().padding(15.dp),verticalAlignment=Alignment.CenterVertically){Box(Modifier.size(44.dp).clip(RoundedCornerShape(13.dp)).background(colors.primaryContainer),contentAlignment=Alignment.Center){Icon(s.icon,null,tint=accent,modifier=Modifier.size(25.dp))};Spacer(Modifier.width(13.dp));Text(if(lang=="uk")s.uk else s.en,Modifier.weight(1f),style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.Medium);Icon(Icons.Outlined.ChevronRight,null,tint=colors.onSurfaceVariant)}}}
+    items(sections,key={it.path}){s->Surface(onClick={open(SITE+s.path)},shape=RoundedCornerShape(20.dp),color=panel){Row(Modifier.fillMaxWidth().padding(15.dp),verticalAlignment=Alignment.CenterVertically){Box(Modifier.size(44.dp).clip(RoundedCornerShape(13.dp)).background(colors.primaryContainer),contentAlignment=Alignment.Center){Icon(s.icon,null,tint=accent,modifier=Modifier.size(25.dp))};Spacer(Modifier.width(13.dp));Text(if(lang=="uk")s.uk else s.en,Modifier.weight(1f),style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.Medium);Icon(Icons.Outlined.ChevronRight,null,tint=colors.onSurfaceVariant)}}}
     item{TextButton(onClick={open(SITE+"p/blog-page_20.html")}){Text(t("Про автора","About the author"))}}
    }else if(page=="saved"||page=="history"){
     item{Text(if(page=="saved")t("Закладки","Bookmarks") else t("Історія","History"),style=MaterialTheme.typography.headlineSmall)}
@@ -204,5 +257,21 @@ private val sections=listOf(
    }
   }
  }
+ if(customView!=null){
+  val v=customView!!
+  key(v){AndroidView(factory={ctx->FrameLayout(ctx).apply{(v.parent as? android.view.ViewGroup)?.removeView(v);addView(v,FrameLayout.LayoutParams(-1,-1))}},modifier=Modifier.fillMaxSize().background(Color.Black),onRelease={it.removeAllViews()})}
+ }
+ }
+ }
+}
+
+@Composable private fun ChromeIcon(
+ icon:androidx.compose.ui.graphics.vector.ImageVector,
+ label:String,
+ tint:Color=MaterialTheme.colorScheme.onSurface,
+ onClick:()->Unit
+){
+ IconButton(onClick=onClick,modifier=Modifier.size(44.dp)){
+  Icon(icon,label,tint=tint,modifier=Modifier.size(22.dp))
  }
 }
