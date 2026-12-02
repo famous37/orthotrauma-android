@@ -142,6 +142,8 @@ private val sections=listOf(
  var moreMenu by remember{mutableStateOf(false)}
  var canForward by remember{mutableStateOf(false)}
  val chrome=bg.copy(alpha=.80f)
+ var webOverlayReady by remember{mutableStateOf(false)}
+ var pageEpoch by remember{mutableIntStateOf(0)}
  var webNavVisible by rememberSaveable{mutableStateOf(true)}
  LaunchedEffect(page,immersive){webNavVisible=true}
  var saved by remember{mutableStateOf(decodeSaved(prefs.getString("web_bookmarks",null)))}
@@ -191,14 +193,14 @@ private val sections=listOf(
   topBar={
    if(!immersive)Surface(color=Color.Transparent,contentColor=colors.onSurface,tonalElevation=0.dp,shadowElevation=0.dp){
     Row(Modifier.fillMaxWidth().background(chrome).windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Top+WindowInsetsSides.Horizontal)).height(48.dp).padding(horizontal=4.dp),verticalAlignment=Alignment.CenterVertically){
-     if(page=="web")ChromeIcon(Icons.AutoMirrored.Outlined.ArrowBack,t("Назад","Back")){back()}
+     if(page=="web")ChromeIcon(R.drawable.ic_back,t("Назад","Back")){back()}
      if(page!="web"){Image(painterResource(R.drawable.brand_tree),null,Modifier.padding(horizontal=4.dp).size(40.dp))}
      Text(if(page=="web")currentTitle else "OrthoTrauma",Modifier.weight(1f).padding(start=if(page=="web")0.dp else 3.dp),maxLines=1,overflow=TextOverflow.Ellipsis,style=MaterialTheme.typography.titleLarge,color=colors.onSurface)
      if(page=="web"){
-      ChromeIcon(if(saved.any{it.url==currentUrl})Icons.Outlined.Bookmark else Icons.Outlined.BookmarkBorder,t("Закладка","Bookmark"),tint=if(saved.any{it.url==currentUrl})accent else colors.onSurface){bookmark()}
-      ChromeIcon(Icons.Outlined.Fullscreen,t("На весь екран","Full screen")){moreMenu=false;full=true}
+      ChromeIcon(if(saved.any{it.url==currentUrl})R.drawable.ic_bookmark_on else R.drawable.ic_bookmark,t("Закладка","Bookmark"),tint=if(saved.any{it.url==currentUrl})accent else colors.onSurface){bookmark()}
+      ChromeIcon(R.drawable.ic_fullscreen,t("На весь екран","Full screen")){moreMenu=false;full=true}
       Box{
-       ChromeIcon(Icons.Outlined.MoreVert,t("Дії","Actions")){moreMenu=true}
+       ChromeIcon(R.drawable.ic_more,t("Дії","Actions")){moreMenu=true}
        DropdownMenu(expanded=moreMenu,onDismissRequest={moreMenu=false}){
         DropdownMenuItem(text={Text(t("Вперед","Forward"))},leadingIcon={Icon(Icons.AutoMirrored.Outlined.ArrowForward,null)},enabled=canForward,onClick={moreMenu=false;web?.goForward()})
         DropdownMenuItem(text={Text(t("Оновити","Reload"))},leadingIcon={Icon(Icons.Outlined.Refresh,null)},onClick={moreMenu=false;failed=false;web?.reload()})
@@ -236,8 +238,17 @@ private val sections=listOf(
   }
  ){padding->
   if(page=="web"){
-   Column(Modifier.fillMaxSize().then(if(immersive)Modifier else Modifier.padding(top=padding.calculateTopPadding()))){
-    if(!immersive&&progress<100)LinearProgressIndicator(progress={progress/100f},modifier=Modifier.fillMaxWidth().height(2.dp))
+   val ownSite=Uri.parse(currentUrl).host?.lowercase(Locale.ROOT) in setOf("www.drshlemko.com","drshlemko.com","medicine-shlemko.blogspot.com")
+   val top=if(immersive)0.dp else padding.calculateTopPadding()
+   val bottom=if(immersive)0.dp else WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()+48.dp
+   LaunchedEffect(web,pageEpoch,ownSite,immersive,top,bottom){
+    val view=web
+    if(view!=null&&ownSite&&pageEpoch>0){
+     view.evaluateJavascript(overlayClearance(top.value,bottom.value)){ok->if(web===view)webOverlayReady=ok=="true"}
+    }else webOverlayReady=false
+   }
+   Column(Modifier.fillMaxSize().then(if(immersive||ownSite&&webOverlayReady)Modifier else Modifier.padding(top=top))){
+    if(!immersive&&progress<100&&!webOverlayReady)LinearProgressIndicator(progress={progress/100f},modifier=Modifier.fillMaxWidth().height(2.dp))
     if(!immersive&&failed)Text(t("Сторінка недоступна. Перевірте з’єднання та оновіть.","Page unavailable. Check connection and reload."),color=colors.error,modifier=Modifier.padding(12.dp))
     val latestLang by rememberUpdatedState(lang)
     AndroidView(modifier=Modifier.weight(1f).fillMaxWidth(),factory={ctx->WebView(ctx).apply{
@@ -278,10 +289,10 @@ private val sections=listOf(
      }
      webViewClient=object:WebViewClient(){
       override fun shouldOverrideUrlLoading(view:WebView,r:WebResourceRequest):Boolean{if(!r.isForMainFrame)return false;if(trusted(r.url))return false;if(r.url.scheme in setOf("https","http","mailto","tel"))ctx.openExternal(r.url.toString());return true}
-      override fun onPageStarted(view:WebView,url:String,icon:android.graphics.Bitmap?){currentUrl=url;failed=false;progress=0;webNavVisible=true;accumulated=0;lastTouch=0L}
-      override fun onPageFinished(view:WebView,url:String){if(!trusted(Uri.parse(url)))return;currentUrl=url;request=url;canForward=view.canGoForward();currentTitle=view.title?.takeIf{it.isNotBlank()}?:url;if(!failed){history=(listOf(SavedPage(currentTitle,url))+history.filterNot{it.url==url}).take(100);prefs.edit().putString("web_history",encodeSaved(history)).apply()};progress=100}
+      override fun onPageStarted(view:WebView,url:String,icon:android.graphics.Bitmap?){currentUrl=url;failed=false;progress=0;webOverlayReady=false;webNavVisible=true;accumulated=0;lastTouch=0L}
+      override fun onPageFinished(view:WebView,url:String){if(!trusted(Uri.parse(url)))return;currentUrl=url;request=url;pageEpoch++;canForward=view.canGoForward();currentTitle=view.title?.takeIf{it.isNotBlank()}?:url;if(!failed){history=(listOf(SavedPage(currentTitle,url))+history.filterNot{it.url==url}).take(100);prefs.edit().putString("web_history",encodeSaved(history)).apply()};progress=100}
       override fun doUpdateVisitedHistory(view:WebView,url:String,isReload:Boolean){canForward=view.canGoForward()}
-      override fun onReceivedError(view:WebView,r:WebResourceRequest,e:WebResourceError){if(r.isForMainFrame)failed=true}
+      override fun onReceivedError(view:WebView,r:WebResourceRequest,e:WebResourceError){if(r.isForMainFrame){failed=true;webOverlayReady=false}}
      }
      setDownloadListener{url,_,_,_,_->if(Uri.parse(url).scheme=="https")ctx.openExternal(url)}
      web=this
@@ -332,13 +343,27 @@ private val sections=listOf(
  }
 }
 
+private fun overlayClearance(top:Float,bottom:Float):String = """
+(function(){
+ const id='ortho-native-safe-area';
+ if(!document.body)return false;
+ const old=document.getElementById(id);if(old)old.remove();
+ if($top===0 && $bottom===0)return true;
+ const body=getComputedStyle(document.body);
+ const t=parseFloat(body.paddingTop)||0,b=parseFloat(body.paddingBottom)||0;
+ const style=document.createElement('style');style.id=id;
+ style.textContent='body{padding-top:'+(t+$top)+'px!important;padding-bottom:'+(b+$bottom)+'px!important}html{scroll-padding-top:'+$top+'px;scroll-padding-bottom:'+$bottom+'px}';
+ document.head.appendChild(style);return true;
+})()
+""".trimIndent()
+
 @Composable private fun ChromeIcon(
- icon:androidx.compose.ui.graphics.vector.ImageVector,
+ icon:Int,
  label:String,
  tint:Color=MaterialTheme.colorScheme.onSurface,
  onClick:()->Unit
 ){
  IconButton(onClick=onClick,modifier=Modifier.size(48.dp)){
-  Icon(icon,label,tint=tint,modifier=Modifier.size(22.dp))
+  Icon(painterResource(icon),label,tint=tint,modifier=Modifier.size(24.dp))
  }
 }

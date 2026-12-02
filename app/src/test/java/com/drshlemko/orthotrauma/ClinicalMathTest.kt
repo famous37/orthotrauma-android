@@ -41,4 +41,14 @@ class ClinicalMathTest {
    org.junit.Assert.assertEquals(4,PediatricBmi.calculate(sex,month,ref.p95*1.21,100.0).category)
   }
  }
+ @org.junit.Test fun whoInfantGrowth(){
+  org.junit.Assert.assertEquals(3.3464,InfantGrowth.atAge(1,0).m,0.000001)
+  org.junit.Assert.assertEquals(2.441,InfantGrowth.atLength(1,45.0).m,0.000001)
+  for(sex in 1..2){
+   for(day in 0..730){val r=InfantGrowth.atAge(sex,day);org.junit.Assert.assertEquals(0.0,InfantGrowth.z(r.m,r),0.000001)}
+   for(i in 450..1100){val r=InfantGrowth.atLength(sex,i/10.0);org.junit.Assert.assertEquals(0.0,InfantGrowth.z(r.m,r),0.000001)}
+  }
+  val r=InfantGrowth.atLength(1,45.05)
+  org.junit.Assert.assertEquals((2.441+2.4577)/2,r.m,0.000001)
+ }
 }
