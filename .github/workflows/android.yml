@@ -94,5 +94,9 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             echo "Release already exists; increment versionCode and versionName before publishing again."
           else
-            gh release create "$TAG" dist/*.apk --target "$GITHUB_SHA" --generate-notes --prerelease
+            if [[ "$VERSION" == *-* ]]; then
+              gh release create "$TAG" dist/*.apk --target "$GITHUB_SHA" --generate-notes --prerelease
+            else
+              gh release create "$TAG" dist/*.apk --target "$GITHUB_SHA" --title "OrthoTrauma $VERSION" --notes-file docs/release-1.0.0.md --latest
+            fi
           fi

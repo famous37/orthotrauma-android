@@ -8,6 +8,10 @@ import javax.net.ssl.HttpsURLConnection
 
 private const val API = "https://api.github.com/repos/famous37/orthotrauma-android/releases?per_page=20"
 internal fun assetVersion(name: String): Int? = Regex("^OrthoTrauma-([0-9]+)\\.apk$").matchEntire(name)?.groupValues?.get(1)?.toIntOrNull()
+internal const val UPDATE_INTERVAL_MS = 86_400_000L
+internal fun updateCheckDue(now: Long, last: Long): Boolean = last <= 0L || now < last || now - last >= UPDATE_INTERVAL_MS
+internal fun updateCheckDelay(now: Long, last: Long): Long = if (updateCheckDue(now,last)) 1000L else UPDATE_INTERVAL_MS - (now-last)
+internal fun eligibleUpdate(draft: Boolean, prerelease: Boolean, currentVersionName: String): Boolean = !draft && (!prerelease || currentVersionName.contains('-'))
 internal data class AvailableUpdate(val version: Int, val tag: String, val url: String)
 internal suspend fun findUpdate(): AvailableUpdate? = withContext(Dispatchers.IO) {
  val conn = URL(API).openConnection() as HttpsURLConnection
@@ -21,7 +25,7 @@ internal suspend fun findUpdate(): AvailableUpdate? = withContext(Dispatchers.IO
   var best: AvailableUpdate? = null
   for (i in 0 until releases.length()) {
    val r = releases.getJSONObject(i)
-   if (r.optBoolean("draft")) continue
+   if (!eligibleUpdate(r.optBoolean("draft"), r.optBoolean("prerelease"), BuildConfig.VERSION_NAME)) continue
    val assets = r.optJSONArray("assets") ?: continue
    for (j in 0 until assets.length()) {
     val a = assets.getJSONObject(j)

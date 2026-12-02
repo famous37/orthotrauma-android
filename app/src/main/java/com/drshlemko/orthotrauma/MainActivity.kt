@@ -67,6 +67,10 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.draw.clip
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.Locale
@@ -144,6 +148,15 @@ private val sections=listOf(
  var saved by remember{mutableStateOf(decodeSaved(prefs.getString("web_bookmarks",null)))}
  var history by remember{mutableStateOf(decodeSaved(prefs.getString("web_history",null)))}
  var clearHistoryDialog by rememberSaveable{mutableStateOf(false)}
+ var autoUpdates by remember{mutableStateOf(prefs.getBoolean("updates_enabled",true))}
+ var autoJob by remember{mutableStateOf<Job?>(null)}
+ val lifecycle=(context as? ComponentActivity)?.lifecycle
+ var foreground by remember(lifecycle){mutableStateOf(lifecycle?.currentState?.isAtLeast(Lifecycle.State.RESUMED)==true)}
+ DisposableEffect(lifecycle){
+  val observer=LifecycleEventObserver{_,_->foreground=lifecycle?.currentState?.isAtLeast(Lifecycle.State.RESUMED)==true}
+  lifecycle?.addObserver(observer)
+  onDispose{lifecycle?.removeObserver(observer)}
+ }
  var update by remember{mutableStateOf<AvailableUpdate?>(null)}
  var status by remember{mutableStateOf("idle")}
  var updateDialog by remember{mutableStateOf(false)}
@@ -151,18 +164,28 @@ private val sections=listOf(
  val keyboard=LocalSoftwareKeyboardController.current
  fun checkUpdates(manual: Boolean) {
   if(!BuildConfig.GITHUB_UPDATES || status=="checking") return
-  if(!manual && System.currentTimeMillis()-prefs.getLong("last_update_check",0L) in 0L..86399999L) return
+  val now=System.currentTimeMillis()
+  if(!manual && (!autoUpdates || !updateCheckDue(now,prefs.getLong("last_update_check",0L)))) return
+  // Record attempts, including network failures, to avoid repeated automatic requests.
+  prefs.edit().putLong("last_update_check",now).apply()
   status="checking"
-  scope.launch {
+  val job=scope.launch {
    try {
     update=findUpdate()
-    prefs.edit().putLong("last_update_check",System.currentTimeMillis()).apply()
     status=if(update==null) "current" else "available"
-    if(update!=null) updateDialog=true
+    if(update!=null && (manual||autoUpdates)) updateDialog=true
    } catch(e:CancellationException) { throw e } catch(_:Exception) { status="failed" }
   }
+  if(!manual) autoJob=job
  }
- LaunchedEffect(Unit) { checkUpdates(false) }
+ LaunchedEffect(autoUpdates,foreground) {
+  if(BuildConfig.GITHUB_UPDATES && autoUpdates && foreground) {
+   while(true) {
+    checkUpdates(false)
+    delay(updateCheckDelay(System.currentTimeMillis(),prefs.getLong("last_update_check",0L)).coerceAtLeast(1000L))
+   }
+  }
+ }
 
  fun open(url:String){if(!trusted(Uri.parse(url))){context.openExternal(url);return};request=url;currentUrl=url;currentTitle="OrthoTrauma";serial++;page="web";full=false;webNavVisible=true;keyboard?.hide()}
  fun back(){when{customView!=null->{val cb=customCallback;customCallback=null;customView=null;cb?.onCustomViewHidden()};full->full=false;page=="web"&&web?.canGoBack()==true->web?.goBack();else->page="home"}}
@@ -228,11 +251,11 @@ private val sections=listOf(
        val fill by animateColorAsState(if(active)colors.primaryContainer.copy(alpha=.65f)else Color.Transparent,tween(150),label="navFill")
        IconButton(onClick=onClick,modifier=Modifier.size(OrthoUi.TouchTarget).semantics{selected=active}){Box(Modifier.size(OrthoUi.NavigationIndicator),contentAlignment=Alignment.Center){Box(Modifier.matchParentSize().clip(RoundedCornerShape(50)).background(fill));OrthoIcon(icon,label,modifier=Modifier.align(Alignment.Center),size=OrthoUi.NavigationIcon,tint=tint)}}
       }
-      nav(R.drawable.nav_home,t("Головна","Home"),page=="home"){page="home"}
-      nav(R.drawable.nav_web,t("Вебсайт","Website"),page=="web"){if(page!="web")open(currentUrl)}
-      nav(R.drawable.nav_saved,t("Закладки","Bookmarks"),page=="saved"){page="saved"}
-      nav(R.drawable.nav_calc,t("Калькулятори","Calculators"),page=="calculators"){page="calculators"}
-      nav(R.drawable.nav_settings,t("Налаштування","Settings"),page=="settings"){page="settings"}
+      nav(R.drawable.nav_bottom_home,t("Головна","Home"),page=="home"){page="home"}
+      nav(R.drawable.nav_bottom_web,t("Вебсайт","Website"),page=="web"){if(page!="web")open(currentUrl)}
+      nav(R.drawable.nav_bottom_saved,t("Закладки","Bookmarks"),page=="saved"){page="saved"}
+      nav(R.drawable.nav_bottom_calc,t("Калькулятори","Calculators"),page=="calculators"){page="calculators"}
+      nav(R.drawable.nav_bottom_settings,t("Налаштування","Settings"),page=="settings"){page="settings"}
      }
      }
      }
@@ -334,7 +357,29 @@ private val sections=listOf(
     item{Text(t("Розмір шрифту","Font size"),style=MaterialTheme.typography.titleMedium);Text("$fontPercent%",color=accent,style=MaterialTheme.typography.bodyLarge);Slider(value=fontPercent.toFloat(),onValueChange={fontPercent=it.toInt();prefs.edit().putInt("font_percent",fontPercent).apply()},valueRange=85f..130f,steps=8);Text(t("Оцінка стану пацієнта","Patient assessment"),style=MaterialTheme.typography.bodyLarge);TextButton(onClick={fontPercent=100;prefs.edit().putInt("font_percent",100).apply()}){Text(t("Стандартний розмір","Default size"))}}
     
     item{HorizontalDivider(color=colors.outline.copy(alpha=.18f));Spacer(Modifier.height(8.dp));Text("OrthoTrauma "+BuildConfig.VERSION_NAME,style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}
-    if(BuildConfig.GITHUB_UPDATES)item{OutlinedButton(onClick={checkUpdates(true)},enabled=status!="checking"){Text(t("Перевірити оновлення","Check for updates"))};when(status){"checking"->LinearProgressIndicator(Modifier.fillMaxWidth());"current"->Text(t("Актуальна версія","Up to date"));"failed"->Text(t("Перевірка не вдалася","Check failed"));"available"->TextButton(onClick={updateDialog=true}){Text(t("Доступне оновлення","Update available"))}}}
+    if(BuildConfig.GITHUB_UPDATES)item{
+     Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
+      Text(t("Оновлення","Updates"),style=MaterialTheme.typography.titleMedium)
+      Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
+       Column(Modifier.weight(1f)){
+        Text(t("Автоматична перевірка","Automatic checks"),style=MaterialTheme.typography.bodyLarge)
+        Text(t("Раз на 24 години під час користування застосунком","Once every 24 hours while using the app"),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)
+       }
+       Switch(checked=autoUpdates,onCheckedChange={enabled->
+        autoUpdates=enabled
+        prefs.edit().putBoolean("updates_enabled",enabled).apply()
+        if(!enabled && autoJob?.isActive==true){autoJob?.cancel();status="idle"}
+       },modifier=Modifier.semantics{contentDescription=t("Автоматична перевірка оновлень","Automatic update checks")})
+      }
+      OutlinedButton(onClick={checkUpdates(true)},enabled=status!="checking"){Text(t("Перевірити оновлення","Check for updates"))}
+      when(status){
+       "checking"->LinearProgressIndicator(Modifier.fillMaxWidth())
+       "current"->Text(t("Актуальна версія","Up to date"),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)
+       "failed"->Text(t("Перевірка не вдалася","Check failed"),style=MaterialTheme.typography.bodySmall,color=colors.error)
+       "available"->TextButton(onClick={updateDialog=true}){Text(t("Доступне оновлення","Update available"))}
+      }
+     }
+    }
     item{TextButton(onClick={open(SITE)}){Text("drshlemko.com")};Text(t("Професійний освітній ресурс. Клінічні рішення потребують перевірки актуальних протоколів.","Professional educational resource. Verify current protocols before clinical decisions."),style=MaterialTheme.typography.bodySmall)}
    }
   }
