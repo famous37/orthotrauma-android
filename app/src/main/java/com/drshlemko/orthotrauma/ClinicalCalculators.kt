@@ -155,7 +155,7 @@ private fun groupIcon(id:String)=when(id){
  "lrinec"->R.drawable.ic_lab
  "renal"->R.drawable.ic_kidney
  "DASH"->R.drawable.ic_arm
- "QuickDASH"->R.drawable.ic_hand
+ "QuickDASH"->R.drawable.ic_arm
  "lefs"->R.drawable.ic_leg
  "follow"->R.drawable.ic_calendar
  "caprini"->R.drawable.ic_vte
