@@ -8,8 +8,6 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -20,8 +18,6 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -31,7 +27,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import java.util.Locale
-import androidx.compose.ui.res.painterResource
 
 private data class L(val uk:String,val en:String){fun get(lang:String)=if(lang=="uk")uk else en}
 private fun l(uk:String,en:String)=L(uk,en)
@@ -181,18 +176,12 @@ private fun groupIcon(id:String)=when(id){
     if(matches.isNotEmpty()){
      item{Spacer(Modifier.height(15.dp));Text(group.name.get(lang),style=MaterialTheme.typography.labelLarge,color=colors.primary)}
      items(matches,key={it.id}){c->
-      Surface(onClick={selected=c.id},shape=RoundedCornerShape(OrthoUi.FieldRadius),color=Color.Transparent,contentColor=colors.onSurface){
-       Row(Modifier.fillMaxWidth().heightIn(min=OrthoUi.ListMinHeight).padding(horizontal=8.dp,vertical=10.dp),verticalAlignment=Alignment.CenterVertically){
-        OrthoListIcon(groupIcon(c.id),colors.primary);Spacer(Modifier.width(OrthoUi.ListIconGap))
-        Column(Modifier.weight(1f)){Text(c.title,style=MaterialTheme.typography.titleMedium);Text(c.subtitle.get(lang),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)}
-        OrthoIcon(R.drawable.ic_chevron,null,tint=colors.onSurfaceVariant,size=OrthoUi.Chevron)
-       }
-      }
-      HorizontalDivider(color=colors.outline.copy(alpha=.24f),modifier=Modifier.padding(start=60.dp))
+      OrthoListRow(groupIcon(c.id),c.title,c.subtitle.get(lang)){selected=c.id}
+      OrthoListDivider()
      }
     }
    }
-   if(catalog.none{(it.title+" "+it.subtitle.uk+" "+it.subtitle.en).contains(query.trim(),true)})item{Text(t("Нічого не знайдено","No matches"),color=colors.onSurfaceVariant)}
+   if(catalog.none{(it.title+" "+it.subtitle.uk+" "+it.subtitle.en).contains(query.trim(),true)})item{Text(t("Нічого не знайдено","No matches"),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}
   }
  }else key(calc.id){
   var values by rememberSaveable{mutableStateOf(ArrayList(List(calc.fields.size){""}))}
@@ -235,25 +224,25 @@ private fun groupIcon(id:String)=when(id){
         android.app.DatePickerDialog(context,{_,y,m,d->set(java.time.LocalDate.of(y,m+1,d).toString())},date.year,date.monthValue-1,date.dayOfMonth).show()
        },modifier=Modifier.fillMaxWidth(),shape=RoundedCornerShape(OrthoUi.FieldRadius)){OrthoIcon(R.drawable.ic_calendar,null,size=OrthoUi.ActionIcon);Spacer(Modifier.width(10.dp));Text(values[i].ifBlank{t("Оберіть дату","Choose date")})}
       }else if(calc.id=="follow"&&i==1){
-       FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){listOf(14 to t("2 тижні","2 weeks"),42 to t("6 тижнів","6 weeks"),90 to t("90 днів","90 days"),180 to t("180 днів","180 days")).forEach{(n,label)->FilterChip(selected=values[i]==n.toString(),onClick={set(n.toString())},label={Text(label)})}}
+       FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){listOf(14 to t("2 тижні","2 weeks"),42 to t("6 тижнів","6 weeks"),90 to t("90 днів","90 days"),180 to t("180 днів","180 days")).forEach{(n,label)->OrthoChoiceChip(selected=values[i]==n.toString(),onClick={set(n.toString())},label={Text(label)})}}
        NumberEntry(f,values[i],lang,set,false)
       }else if(calc.id in setOf("iss","niss")){
-       FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp)){(0..6).forEach{n->FilterChip(selected=values[i]==n.toString(),onClick={set(n.toString())},label={Text(aisLabels[n].get(lang))})}}
+       FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp)){(0..6).forEach{n->OrthoChoiceChip(selected=values[i]==n.toString(),onClick={set(n.toString())},label={Text(aisLabels[n].get(lang))})}}
       }else if(calc.id=="mess"&&i==2&&values[1]=="0"){
        Text(t("Ішемії немає — 0 год","No ischemia — 0 h"),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)
       }else if(calc.id in setOf("DASH","QuickDASH","lefs")){
-       FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp)){f.choices.forEach{choice->FilterChip(selected=values[i]==choice.value,onClick={set(choice.value)},label={Text(choice.name.get(lang))})}
+       FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp)){f.choices.forEach{choice->OrthoChoiceChip(selected=values[i]==choice.value,onClick={set(choice.value)},label={Text(choice.name.get(lang))})}
         if(values[i].isNotBlank()&&values[i]!="skip")Text(selectedResponse(calc.id,i,values[i],lang),style=MaterialTheme.typography.bodySmall,color=colors.primary)}
       }else if(calc.id=="caprini"){
        CountEntry(f,values[i],lang,set)
       }else if(f.choices.isNotEmpty()){
        if(calc.id=="renal"&&i==1){
-        FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){f.choices.forEach{c->FilterChip(selected=values[i]==c.value,onClick={set(c.value)},label={Text(c.name.get(lang))})}}
+        FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){f.choices.forEach{c->OrthoChoiceChip(selected=values[i]==c.value,onClick={set(c.value)},label={Text(c.name.get(lang))})}}
        }else f.choices.forEach{c->
         val active=values[i]==c.value
         Surface(shape=RoundedCornerShape(10.dp),color=if(active)colors.primaryContainer else Color.Transparent,contentColor=if(active)colors.onPrimaryContainer else colors.onSurface){
          Row(Modifier.fillMaxWidth().selectable(selected=active,onClick={set(c.value)},role=Role.RadioButton).heightIn(min=48.dp).padding(horizontal=10.dp,vertical=8.dp),verticalAlignment=Alignment.CenterVertically){
-          OrthoIcon(if(active)R.drawable.ic_radio_on else R.drawable.ic_radio_off,null,tint=if(active)colors.primary else colors.onSurfaceVariant,size=OrthoUi.Radio);Spacer(Modifier.width(12.dp));Text(c.name.get(lang),Modifier.weight(1f),style=MaterialTheme.typography.bodyLarge)
+          OrthoIcon(if(active)R.drawable.ic_radio_on else R.drawable.ic_radio_off,null,tint=if(active)colors.primary else colors.onSurfaceVariant,size=OrthoUi.Radio);Spacer(Modifier.width(OrthoUi.ListIconGap));Text(c.name.get(lang),Modifier.weight(1f),style=MaterialTheme.typography.bodyLarge)
          }
         }
        }
@@ -287,8 +276,8 @@ private fun groupIcon(id:String)=when(id){
  var raw by rememberSaveable{mutableStateOf("")}
  LaunchedEffect(value){if(value.isBlank()&&raw.replace(',','.').toDoubleOrNull()!=null)raw=""}
  Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
-  FilterChip(selected=!alt,onClick={if(alt){alt=false;raw=value}},label={Text(units.first)})
-  FilterChip(selected=alt,onClick={if(!alt){alt=true;raw=value.replace(',','.').toDoubleOrNull()?.let{String.format(Locale.ROOT,"%.3f",it*units.third).trimEnd('0').trimEnd('.')}?:value}},label={Text(units.second)})
+  OrthoChoiceChip(selected=!alt,onClick={if(alt){alt=false;raw=value}},label={Text(units.first)})
+  OrthoChoiceChip(selected=alt,onClick={if(!alt){alt=true;raw=value.replace(',','.').toDoubleOrNull()?.let{String.format(Locale.ROOT,"%.3f",it*units.third).trimEnd('0').trimEnd('.')}?:value}},label={Text(units.second)})
  }
  val number=value.replace(',','.').toDoubleOrNull()
  val invalid=(value.isNotBlank()&&(number==null||!number.isFinite()||number !in f.min..f.max))||(alt&&raw.isNotBlank()&&number==null)

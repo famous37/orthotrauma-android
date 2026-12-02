@@ -18,8 +18,6 @@ import androidx.core.view.WindowInsetsControllerCompat
 import androidx.compose.material.icons.automirrored.outlined.ArrowForward
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.automirrored.outlined.DirectionsWalk
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.Image
 import androidx.compose.ui.res.painterResource
@@ -63,7 +61,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -200,7 +197,7 @@ private val sections=listOf(
    if(!immersive)Surface(color=Color.Transparent,contentColor=colors.onSurface,tonalElevation=0.dp,shadowElevation=0.dp){
     Row(Modifier.fillMaxWidth().background(chrome).windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Top+WindowInsetsSides.Horizontal)).height(48.dp).padding(horizontal=4.dp),verticalAlignment=Alignment.CenterVertically){
      if(page=="web")ChromeIcon(R.drawable.ic_back,t("Назад","Back")){back()}
-     if(page!="web"){Image(painterResource(R.drawable.brand_tree),null,Modifier.padding(horizontal=4.dp).size(40.dp))}
+     if(page!="web"){Image(painterResource(R.drawable.brand_tree),null,Modifier.padding(horizontal=4.dp).size(OrthoUi.BrandSize))}
      Text(if(page=="web")currentTitle else "OrthoTrauma",Modifier.weight(1f).padding(start=if(page=="web")0.dp else 3.dp),maxLines=1,overflow=TextOverflow.Ellipsis,style=MaterialTheme.typography.titleLarge,color=colors.onSurface)
      if(page=="web"){
       ChromeIcon(if(saved.any{it.url==currentUrl})R.drawable.ic_bookmark_on else R.drawable.ic_bookmark,t("Закладка","Bookmark"),tint=if(saved.any{it.url==currentUrl})accent else colors.onSurface){bookmark()}
@@ -215,7 +212,7 @@ private val sections=listOf(
        }
       }
      }
-     TextButton(onClick={mode=if(lang=="uk")"en" else "uk";prefs.edit().putString("language",mode).apply()},contentPadding=PaddingValues(horizontal=5.dp),modifier=Modifier.widthIn(min=48.dp).semantics{contentDescription=if(lang=="uk")"Switch to English" else "Перемкнути українською"}){Text(if(lang=="uk")"UA" else "EN",style=MaterialTheme.typography.labelLarge)}
+     TextButton(onClick={mode=if(lang=="uk")"en" else "uk";prefs.edit().putString("language",mode).apply()},contentPadding=PaddingValues(horizontal=5.dp),modifier=Modifier.widthIn(min=OrthoUi.TouchTarget).semantics{contentDescription=if(lang=="uk")"Switch to English" else "Перемкнути українською"}){Text(if(lang=="uk")"UA" else "EN",style=MaterialTheme.typography.labelLarge)}
 
     }
    }
@@ -229,7 +226,7 @@ private val sections=listOf(
       @Composable fun nav(icon:Int,label:String,active:Boolean,onClick:()->Unit){
        val tint by animateColorAsState(if(active)accent else colors.onSurface,tween(150),label="navTint")
        val fill by animateColorAsState(if(active)colors.primaryContainer.copy(alpha=.65f)else Color.Transparent,tween(150),label="navFill")
-       IconButton(onClick=onClick,modifier=Modifier.size(OrthoUi.TouchTarget).semantics{selected=active}){Box(Modifier.size(40.dp),contentAlignment=Alignment.Center){Box(Modifier.matchParentSize().clip(RoundedCornerShape(50)).background(fill));OrthoIcon(icon,label,modifier=Modifier.align(Alignment.Center),size=OrthoUi.NavigationIcon,tint=tint)}}
+       IconButton(onClick=onClick,modifier=Modifier.size(OrthoUi.TouchTarget).semantics{selected=active}){Box(Modifier.size(OrthoUi.NavigationIndicator),contentAlignment=Alignment.Center){Box(Modifier.matchParentSize().clip(RoundedCornerShape(50)).background(fill));OrthoIcon(icon,label,modifier=Modifier.align(Alignment.Center),size=OrthoUi.NavigationIcon,tint=tint)}}
       }
       nav(R.drawable.nav_home,t("Головна","Home"),page=="home"){page="home"}
       nav(R.drawable.nav_web,t("Вебсайт","Website"),page=="web"){if(page!="web")open(currentUrl)}
@@ -307,20 +304,13 @@ private val sections=listOf(
   }else if(page=="calculators"){ClinicalCalculators(lang,Modifier.fillMaxSize(),padding)}else LazyColumn(Modifier.fillMaxHeight().widthIn(max=900.dp).fillMaxWidth().padding(padding),contentPadding=PaddingValues(start=OrthoUi.ScreenPadding,end=OrthoUi.ScreenPadding,top=12.dp,bottom=12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
    if(page=="home"){
     item{Row(verticalAlignment=Alignment.CenterVertically){Column(Modifier.weight(1f)){Text(t("Клінічний довідник","Clinical Reference"),style=MaterialTheme.typography.headlineSmall);Text("Dr. Vasyl Shlemko",style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}}}
-    item{Surface(onClick={page="calculators"},shape=RoundedCornerShape(16.dp),color=colors.primaryContainer.copy(alpha=.55f)){Row(Modifier.fillMaxWidth().padding(14.dp),verticalAlignment=Alignment.CenterVertically){OrthoListIcon(R.drawable.nav_calc,accent);Spacer(Modifier.width(OrthoUi.ListIconGap));Column(Modifier.weight(1f)){Text(t("Клінічні калькулятори","Clinical calculators"),style=MaterialTheme.typography.titleMedium);Text(t("Шкали та розрахунки · офлайн","Scores and calculations · offline"),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)};OrthoIcon(R.drawable.ic_chevron,null,tint=accent,size=OrthoUi.Chevron)}}}
+    item{OrthoListRow(R.drawable.nav_calc,t("Клінічні калькулятори","Clinical calculators"),t("Шкали та розрахунки · офлайн","Scores and calculations · offline"),highlighted=true){page="calculators"}}
     item{OutlinedTextField(query,{query=it},Modifier.fillMaxWidth(),shape=RoundedCornerShape(OrthoUi.FieldRadius),singleLine=true,textStyle=MaterialTheme.typography.bodyLarge,placeholder={Text(t("Пошук на сайті","Search website"))},leadingIcon={OrthoIcon(R.drawable.ic_search,null)},trailingIcon={IconButton(onClick={search()}){OrthoIcon(R.drawable.ic_forward,t("Шукати","Search"))}},keyboardOptions=KeyboardOptions(imeAction=ImeAction.Search),keyboardActions=KeyboardActions(onSearch={search()}))}
     item{FilledTonalButton(onClick={open(SITE)},modifier=Modifier.fillMaxWidth(),shape=RoundedCornerShape(16.dp)){OrthoIcon(R.drawable.nav_web,null,size=OrthoUi.ActionIcon);Spacer(Modifier.width(10.dp));Text(t("Усі публікації · drshlemko.com","All publications · drshlemko.com"));Spacer(Modifier.weight(1f));OrthoIcon(R.drawable.ic_chevron,null,size=OrthoUi.Chevron)}}
-    item{Spacer(Modifier.height(8.dp));Text(t("Розділи","Browse"),style=MaterialTheme.typography.labelLarge,color=colors.onSurfaceVariant)}
+    item{Spacer(Modifier.height(8.dp));Text(t("Розділи","Browse"),style=MaterialTheme.typography.labelLarge,color=colors.primary)}
     items(sections,key={it.path}){section->
-     Surface(onClick={open(SITE+section.path)},shape=RoundedCornerShape(12.dp),color=Color.Transparent,contentColor=colors.onSurface){
-      Row(Modifier.fillMaxWidth().heightIn(min=OrthoUi.ListMinHeight).padding(horizontal=8.dp,vertical=10.dp),verticalAlignment=Alignment.CenterVertically){
-       OrthoListIcon(section.icon,accent)
-       Spacer(Modifier.width(OrthoUi.ListIconGap))
-       Text(if(lang=="uk")section.uk else section.en,Modifier.weight(1f),style=MaterialTheme.typography.titleMedium)
-       OrthoIcon(R.drawable.ic_chevron,null,tint=colors.onSurfaceVariant,size=OrthoUi.Chevron)
-      }
-     }
-     HorizontalDivider(color=colors.outline.copy(alpha=.24f),modifier=Modifier.padding(start=60.dp))
+     OrthoListRow(section.icon,if(lang=="uk")section.uk else section.en){open(SITE+section.path)}
+     OrthoListDivider()
     }
     item{TextButton(onClick={page="history"}){OrthoIcon(R.drawable.ic_history,null,size=OrthoUi.SmallIcon);Spacer(Modifier.width(8.dp));Text(t("Історія перегляду","Browsing history"))}}
     item{TextButton(onClick={open(SITE+"p/blog-page_20.html")}){Text(t("Про автора","About the author"))}}
@@ -336,11 +326,11 @@ private val sections=listOf(
      }
     }
     val list=if(page=="saved")saved else history
-    if(list.isEmpty())item{Text(t("Поки що порожньо","Nothing here yet"),color=colors.onSurfaceVariant)}
-    items(list,key={it.url}){s->Surface(onClick={open(s.url)},shape=RoundedCornerShape(12.dp),color=Color.Transparent,contentColor=colors.onSurface){Row(Modifier.fillMaxWidth().padding(12.dp),verticalAlignment=Alignment.CenterVertically){Text(s.title,Modifier.weight(1f),style=MaterialTheme.typography.bodyLarge);IconButton(onClick={if(page=="saved"){saved=saved.filterNot{it.url==s.url};prefs.edit().putString("web_bookmarks",encodeSaved(saved)).apply()}else{history=history.filterNot{it.url==s.url};prefs.edit().putString("web_history",encodeSaved(history)).apply()}}){OrthoIcon(R.drawable.ic_close,t("Видалити","Remove"),size=OrthoUi.SmallIcon)}}}}
+    if(list.isEmpty())item{Text(t("Поки що порожньо","Nothing here yet"),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}
+    items(list,key={it.url}){s->Surface(onClick={open(s.url)},shape=RoundedCornerShape(12.dp),color=Color.Transparent,contentColor=colors.onSurface){Row(Modifier.fillMaxWidth().padding(12.dp),verticalAlignment=Alignment.CenterVertically){Text(s.title,Modifier.weight(1f),style=MaterialTheme.typography.titleMedium);IconButton(onClick={if(page=="saved"){saved=saved.filterNot{it.url==s.url};prefs.edit().putString("web_bookmarks",encodeSaved(saved)).apply()}else{history=history.filterNot{it.url==s.url};prefs.edit().putString("web_history",encodeSaved(history)).apply()}}){OrthoIcon(R.drawable.ic_close,t("Видалити","Remove"),size=OrthoUi.ActionIcon)}}}}
    }else{
     item{Text(t("Налаштування","Settings"),style=MaterialTheme.typography.headlineSmall)}
-    item{Text(t("Оформлення","Appearance"),style=MaterialTheme.typography.titleMedium);FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp)){listOf("system" to t("Система","System"),"light" to t("Світла","Light"),"dark" to t("Темна","Dark"),"amoled" to "AMOLED").forEach{(v,label)->FilterChip(selected=theme==v,onClick={theme=v;prefs.edit().putString("theme",v).apply()},label={Text(label,style=MaterialTheme.typography.labelSmall)})}}}
+    item{Text(t("Оформлення","Appearance"),style=MaterialTheme.typography.titleMedium);FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp)){listOf("system" to t("Система","System"),"light" to t("Світла","Light"),"dark" to t("Темна","Dark"),"amoled" to "AMOLED").forEach{(v,label)->OrthoChoiceChip(selected=theme==v,onClick={theme=v;prefs.edit().putString("theme",v).apply()},label={Text(label)})}}}
     item{Text(t("Розмір шрифту","Font size"),style=MaterialTheme.typography.titleMedium);Text("$fontPercent%",color=accent,style=MaterialTheme.typography.bodyLarge);Slider(value=fontPercent.toFloat(),onValueChange={fontPercent=it.toInt();prefs.edit().putInt("font_percent",fontPercent).apply()},valueRange=85f..130f,steps=8);Text(t("Оцінка стану пацієнта","Patient assessment"),style=MaterialTheme.typography.bodyLarge);TextButton(onClick={fontPercent=100;prefs.edit().putInt("font_percent",100).apply()}){Text(t("Стандартний розмір","Default size"))}}
     
     item{HorizontalDivider(color=colors.outline.copy(alpha=.18f));Spacer(Modifier.height(8.dp));Text("OrthoTrauma "+BuildConfig.VERSION_NAME,style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}

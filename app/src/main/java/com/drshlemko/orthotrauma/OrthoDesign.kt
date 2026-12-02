@@ -1,10 +1,8 @@
 package com.drshlemko.orthotrauma
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Icon
-import androidx.compose.material3.LocalContentColor
-import androidx.compose.material3.Typography
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -20,15 +18,20 @@ import androidx.compose.ui.unit.sp
 /** Shared visual tokens for native screens. System font scaling remains enabled. */
 internal object OrthoUi {
     val ActionIcon = 24.dp
-    val NavigationIcon = 24.dp
+    val NavigationIcon = ActionIcon
     val MedicalIcon = 30.dp
     val ListIconSlot = 40.dp
     val SmallIcon = 20.dp
-    val Chevron = 20.dp
-    val Radio = 22.dp
+    val Chevron = SmallIcon
+    val Radio = ActionIcon
     val TouchTarget = 48.dp
     val ListMinHeight = 64.dp
     val ListIconGap = 12.dp
+    val ListHorizontalPadding = 8.dp
+    val ListVerticalPadding = 10.dp
+    val ListDividerInset = ListHorizontalPadding + ListIconSlot + ListIconGap
+    val NavigationIndicator = 40.dp
+    val BrandSize = 40.dp
     val ScreenPadding = 20.dp
     val FieldRadius = 12.dp
 
@@ -57,11 +60,11 @@ internal object OrthoUi {
             titleMedium = type(base.titleMedium, 17, 24, medium),
             titleSmall = type(base.titleSmall, 15, 21, medium),
             bodyLarge = type(base.bodyLarge, 16, 24, normal),
-            bodyMedium = type(base.bodyMedium, 15, 22, normal),
+            bodyMedium = type(base.bodyMedium, 16, 24, normal),
             bodySmall = type(base.bodySmall, 14, 20, normal),
-            labelLarge = type(base.labelLarge, 14, 20, medium),
-            labelMedium = type(base.labelMedium, 14, 20, medium),
-            labelSmall = type(base.labelSmall, 13, 19, medium)
+            labelLarge = type(base.labelLarge, 15, 21, medium),
+            labelMedium = type(base.labelMedium, 15, 21, medium),
+            labelSmall = type(base.labelSmall, 14, 20, medium)
         )
     }
 }
@@ -83,4 +86,50 @@ internal fun OrthoListIcon(resource: Int, tint: Color) {
     Box(Modifier.size(OrthoUi.ListIconSlot), contentAlignment = Alignment.Center) {
         OrthoIcon(resource, null, tint = tint, size = OrthoUi.MedicalIcon)
     }
+}
+
+/** One layout and optical icon slot for every clinical and home list entry. */
+@Composable
+internal fun OrthoListRow(
+    icon: Int,
+    title: String,
+    subtitle: String? = null,
+    highlighted: Boolean = false,
+    onClick: () -> Unit
+) {
+    val colors = MaterialTheme.colorScheme
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(OrthoUi.FieldRadius),
+        color = if (highlighted) colors.primaryContainer.copy(alpha = .55f) else Color.Transparent,
+        contentColor = colors.onSurface
+    ) {
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = OrthoUi.ListMinHeight)
+                .padding(horizontal = OrthoUi.ListHorizontalPadding, vertical = OrthoUi.ListVerticalPadding),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            OrthoListIcon(icon, colors.primary)
+            Spacer(Modifier.width(OrthoUi.ListIconGap))
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(title, style = MaterialTheme.typography.titleMedium)
+                if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+            }
+            OrthoIcon(R.drawable.ic_chevron, null, tint = colors.onSurfaceVariant, size = OrthoUi.Chevron)
+        }
+    }
+}
+
+@Composable
+internal fun OrthoListDivider() {
+    HorizontalDivider(
+        modifier = Modifier.padding(start = OrthoUi.ListDividerInset),
+        color = MaterialTheme.colorScheme.outline.copy(alpha = .24f)
+    )
+}
+
+@Composable
+internal fun OrthoChoiceChip(selected: Boolean, onClick: () -> Unit, label: @Composable () -> Unit) {
+    FilterChip(selected = selected, onClick = onClick,
+        label = { ProvideTextStyle(MaterialTheme.typography.labelLarge) { label() } })
 }

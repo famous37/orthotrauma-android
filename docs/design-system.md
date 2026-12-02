@@ -1,3 +1,7 @@
-# Native design system — Alpha 24
+# Native design system — Alpha 26
 
-All 48 functional vector icons share 24×24 viewport, 1.8-unit stroke, transparent fill and round caps/joins. List icons 30dp; navigation and actions 24dp; secondary 20dp; radio 22dp. Touch targets 48dp. Shared type styles remain unchanged. Logo and launcher are excluded. Validate with python3 tools/check_icons.py. See medical-icon-sources.md.
+All native screen type styles derive from OrthoUi.typography; body text 16sp, secondary text 14sp, list titles 17sp, chip and button labels 15sp, app-bar titles 21sp and screen headings 23sp. System scaling and in-app font settings remain supported. App platform theme uses sans-serif.
+
+All home and calculator list entries share OrthoListRow and OrthoListDivider, including the highlighted calculator entry, with identical medical icon sizing (30dp), 40dp slot, 12dp gap and common title/subtitle style. App navigation/actions/radio controls 24dp, supplementary icons and chevrons 20dp, 48dp touch targets. The 48 vector assets and 1.8-unit outline standard from Alpha 25 are preserved, and their XML parameters are checked in CI. All choice chips use OrthoChoiceChip. The brand mark remains separate. Website author styles and OS-owned dialogs/controls can differ; the WebView default font is sans-serif and zoom remains synchronized.
+
+Clinical formulas and datasets are unchanged.
