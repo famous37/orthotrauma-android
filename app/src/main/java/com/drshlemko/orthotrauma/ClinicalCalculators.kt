@@ -168,7 +168,7 @@ private fun groupIcon(id:String)=when(id){
  fun t(uk:String,en:String)=tr(lang,uk,en)
  BackHandler(calc!=null){selected=null}
  if(calc==null){
-  LazyColumn(modifier.fillMaxSize().padding(insets),contentPadding=PaddingValues(start=OrthoUi.ScreenPadding,end=OrthoUi.ScreenPadding,top=12.dp,bottom=12.dp),verticalArrangement=Arrangement.spacedBy(2.dp)){
+  LazyColumn(modifier.fillMaxSize(),contentPadding=OrthoScrollPadding(insets),verticalArrangement=Arrangement.spacedBy(2.dp)){
    item{Text(t("Клінічні калькулятори","Clinical calculators"),style=MaterialTheme.typography.headlineSmall,color=colors.onSurface);Text(t("Офлайн · клінічні шкали","Offline · clinical scores"),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)}
    item{Spacer(Modifier.height(10.dp));OutlinedTextField(query,{query=it},Modifier.fillMaxWidth(),singleLine=true,textStyle=MaterialTheme.typography.bodyLarge,shape=RoundedCornerShape(OrthoUi.FieldRadius),leadingIcon={OrthoIcon(R.drawable.ic_search,null)},placeholder={Text(t("Знайти шкалу","Find a score"))},trailingIcon={if(query.isNotEmpty())IconButton(onClick={query=""}){OrthoIcon(R.drawable.ic_close,t("Очистити","Clear"))}})}
    groups.forEach{group->
@@ -196,7 +196,10 @@ private fun groupIcon(id:String)=when(id){
   val required=requiredIndices.size
   val complete=valid&&countsComplete(calc.id,values.toList())
  val result=if(complete)runCatching{calc.result(values.toList(),lang)}.getOrNull()else null
-  Column(modifier.fillMaxSize().padding(insets).imePadding()){
+  val layoutDirection=androidx.compose.ui.platform.LocalLayoutDirection.current
+  val density=androidx.compose.ui.platform.LocalDensity.current
+  val keyboardVisible=WindowInsets.ime.getBottom(density)>0
+  Column(modifier.fillMaxSize().padding(top=insets.calculateTopPadding(),start=insets.calculateStartPadding(layoutDirection),end=insets.calculateEndPadding(layoutDirection)).imePadding()){
    Row(Modifier.fillMaxWidth().padding(horizontal=10.dp),verticalAlignment=Alignment.CenterVertically){
     IconButton(onClick={selected=null}){OrthoIcon(R.drawable.ic_back,t("Назад","Back"),size=OrthoUi.ActionIcon)}
     Column(Modifier.weight(1f)){Text(calc.title,style=MaterialTheme.typography.titleLarge,color=colors.onSurface);Text(calc.subtitle.get(lang),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)}
@@ -204,7 +207,7 @@ private fun groupIcon(id:String)=when(id){
    }
    LinearProgressIndicator(progress={(answered.toFloat()/required).coerceIn(0f,1f)},modifier=Modifier.fillMaxWidth().height(2.dp))
    Row(Modifier.fillMaxWidth().padding(horizontal=18.dp,vertical=5.dp),verticalAlignment=Alignment.CenterVertically){Text(""+answered.coerceAtMost(required)+" / "+required,style=MaterialTheme.typography.labelMedium,color=colors.onSurfaceVariant);Spacer(Modifier.weight(1f));if(result!=null)TextButton(onClick={scope.launch{listState.animateScrollToItem(2+calc.fields.size+(if(calc.id in setOf("DASH","QuickDASH","lefs"))1 else 0))}}){Text(t("До результату","View result"))}}
-   LazyColumn(Modifier.weight(1f).fillMaxWidth(),state=listState,contentPadding=PaddingValues(start=OrthoUi.ScreenPadding,end=OrthoUi.ScreenPadding,top=12.dp,bottom=16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
+   LazyColumn(Modifier.weight(1f).fillMaxWidth(),state=listState,contentPadding=OrthoScrollPadding(PaddingValues(bottom=insets.calculateBottomPadding()),bottomGap=16.dp,includeTop=false,includeBottom=!keyboardVisible),verticalArrangement=Arrangement.spacedBy(12.dp)){
     item{Column(verticalArrangement=Arrangement.spacedBy(6.dp)){Text(purposeFor(calc.id).get(lang),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant);CalculatorIntro(calc,lang,context)}}
     item{var showExample by rememberSaveable{mutableStateOf(false)};TextButton(onClick={showExample=!showExample}){OrthoIcon(R.drawable.ic_info,null,size=OrthoUi.SmallIcon);Spacer(Modifier.width(8.dp));Text(t("Приклад розрахунку","Worked example"));OrthoIcon(if(showExample)R.drawable.ic_up else R.drawable.ic_down,null,size=OrthoUi.SmallIcon)};AnimatedVisibility(showExample,enter=fadeIn(),exit=fadeOut()){Text(exampleFor(calc.id).get(lang),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}}
    items(calc.fields.size){i->

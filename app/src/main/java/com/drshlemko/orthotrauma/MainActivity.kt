@@ -140,7 +140,7 @@ private val sections=listOf(
  LaunchedEffect(dark,immersive){(context as? MainActivity)?.bars(dark,immersive)}
  var moreMenu by remember{mutableStateOf(false)}
  var canForward by remember{mutableStateOf(false)}
- val chrome=bg.copy(alpha=.92f)
+ val chrome=bg.copy(alpha=if(dark)OrthoUi.DarkChromeAlpha else OrthoUi.LightChromeAlpha)
  var webOverlayReady by remember{mutableStateOf(false)}
  var pageEpoch by remember{mutableIntStateOf(0)}
  var webNavVisible by rememberSaveable{mutableStateOf(true)}
@@ -215,7 +215,7 @@ private val sections=listOf(
  Box(Modifier.fillMaxSize().background(bg)){
  Scaffold(
   containerColor=Color.Transparent,
-  contentWindowInsets=WindowInsets(0,0,0,0),
+  contentWindowInsets=WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal),
   topBar={
    if(!immersive)Surface(color=Color.Transparent,contentColor=colors.onSurface,tonalElevation=0.dp,shadowElevation=0.dp){
     Row(Modifier.fillMaxWidth().background(chrome).windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Top+WindowInsetsSides.Horizontal)).height(48.dp).padding(horizontal=4.dp),verticalAlignment=Alignment.CenterVertically){
@@ -273,7 +273,7 @@ private val sections=listOf(
      view.evaluateJavascript(overlayClearance(top.value,bottom.value)){ok->if(web===view)webOverlayReady=ok=="true"}
     }else webOverlayReady=false
    }
-   Column(Modifier.fillMaxSize().then(if(immersive||ownSite&&webOverlayReady)Modifier else Modifier.padding(top=top))){
+   Column(Modifier.fillMaxSize().then(if(immersive||ownSite&&webOverlayReady)Modifier else Modifier.padding(top=top,bottom=padding.calculateBottomPadding()))){
     if(!immersive&&progress<100&&!webOverlayReady)LinearProgressIndicator(progress={progress/100f},modifier=Modifier.fillMaxWidth().height(2.dp))
     if(!immersive&&failed)Text(t("Сторінка недоступна. Перевірте з’єднання та оновіть.","Page unavailable. Check connection and reload."),color=colors.error,modifier=Modifier.padding(12.dp))
     val latestLang by rememberUpdatedState(lang)
@@ -324,7 +324,7 @@ private val sections=listOf(
      web=this
     }},update={v->v.settings.textZoom=fontPercent;if(v.tag!=serial){v.tag=serial;v.loadUrl(request,mapOf("Accept-Language" to if(latestLang=="uk")"uk,en;q=0.8" else "en,uk;q=0.8"))}},onRelease={v->if(web===v)web=null;v.destroy()})
    }
-  }else if(page=="calculators"){ClinicalCalculators(lang,Modifier.fillMaxSize(),padding)}else LazyColumn(Modifier.fillMaxHeight().widthIn(max=900.dp).fillMaxWidth().padding(padding),contentPadding=PaddingValues(start=OrthoUi.ScreenPadding,end=OrthoUi.ScreenPadding,top=12.dp,bottom=12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
+  }else if(page=="calculators"){ClinicalCalculators(lang,Modifier.fillMaxSize(),padding)}else LazyColumn(Modifier.fillMaxHeight().widthIn(max=900.dp).fillMaxWidth(),contentPadding=OrthoScrollPadding(padding),verticalArrangement=Arrangement.spacedBy(8.dp)){
    if(page=="home"){
     item{Row(verticalAlignment=Alignment.CenterVertically){Column(Modifier.weight(1f)){Text(t("Клінічний довідник","Clinical Reference"),style=MaterialTheme.typography.headlineSmall);Text("Dr. Vasyl Shlemko",style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}}}
     item{OrthoListRow(R.drawable.nav_calc,t("Клінічні калькулятори","Clinical calculators"),t("Шкали та розрахунки · офлайн","Scores and calculations · offline"),highlighted=true){page="calculators"}}

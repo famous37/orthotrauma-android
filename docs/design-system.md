@@ -9,3 +9,7 @@ Clinical formulas and datasets are unchanged.
 ## Version 1.0.0
 
 The five bottom navigation resources use dedicated `nav_bottom_*` vectors at 2.1-unit stroke. The 48 original 1.8-unit functional icons remain unchanged elsewhere. All 53 resources are checked in CI. Daily update checks run in the foreground; auto checks can be disabled, manual checks remain available. Stable builds exclude prereleases. Play builds use Play-managed updates.
+
+## Version 1.0.1
+
+Chrome uses theme-relative translucent surfaces (light 76%, dark/AMOLED 80%), with zero elevation. Native catalog/home/settings/history/bookmark lists use shared OrthoScrollPadding so they rest clear of bars and scroll behind them. Calculator detail header remains fixed below the app bar; the form scrolls under bottom navigation and reserves bottom clearance, avoiding duplicate bottom clearance while the keyboard is open. WebView fallback uses both measured top and bottom clearance; trusted site overlay remains intact. Native system bars remain edge-to-edge with contrast scrims disabled. Physical-device verification is required.

@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -34,6 +35,8 @@ internal object OrthoUi {
     val BrandSize = 40.dp
     val ScreenPadding = 20.dp
     val FieldRadius = 12.dp
+    const val LightChromeAlpha = .76f
+    const val DarkChromeAlpha = .80f
 
     fun typography(fontPercent: Int): Typography {
         val factor = fontPercent.coerceIn(85, 130) / 100f
@@ -132,4 +135,22 @@ internal fun OrthoListDivider() {
 internal fun OrthoChoiceChip(selected: Boolean, onClick: () -> Unit, label: @Composable () -> Unit) {
     FilterChip(selected = selected, onClick = onClick,
         label = { ProvideTextStyle(MaterialTheme.typography.labelLarge) { label() } })
+}
+
+/** Content padding reserves safe resting positions but lets lazy items scroll behind chrome. */
+@Composable
+internal fun OrthoScrollPadding(
+    insets: PaddingValues,
+    topGap: Dp = 12.dp,
+    bottomGap: Dp = 12.dp,
+    includeTop: Boolean = true,
+    includeBottom: Boolean = true
+): PaddingValues {
+    val direction = LocalLayoutDirection.current
+    return PaddingValues(
+        start = OrthoUi.ScreenPadding + insets.calculateStartPadding(direction),
+        end = OrthoUi.ScreenPadding + insets.calculateEndPadding(direction),
+        top = topGap + if (includeTop) insets.calculateTopPadding() else 0.dp,
+        bottom = bottomGap + if (includeBottom) insets.calculateBottomPadding() else 0.dp
+    )
 }

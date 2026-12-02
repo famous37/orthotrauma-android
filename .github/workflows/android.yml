@@ -97,6 +97,11 @@ jobs:
             if [[ "$VERSION" == *-* ]]; then
               gh release create "$TAG" dist/*.apk --target "$GITHUB_SHA" --generate-notes --prerelease
             else
-              gh release create "$TAG" dist/*.apk --target "$GITHUB_SHA" --title "OrthoTrauma $VERSION" --notes-file docs/release-1.0.0.md --latest
+              NOTES="docs/release-$VERSION.md"
+              if [[ -f "$NOTES" ]]; then
+                gh release create "$TAG" dist/*.apk --target "$GITHUB_SHA" --title "OrthoTrauma $VERSION" --notes-file "$NOTES" --latest
+              else
+                gh release create "$TAG" dist/*.apk --target "$GITHUB_SHA" --title "OrthoTrauma $VERSION" --generate-notes --latest
+              fi
             fi
           fi
