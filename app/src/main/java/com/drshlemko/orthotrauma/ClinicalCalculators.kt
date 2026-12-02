@@ -72,10 +72,10 @@ private val calculators:List<Calc> get() = listOf(
  Calc("egfr","eGFR",l("CKD-EPI 2021, креатинін","CKD-EPI 2021 creatinine"),listOf(age,sex,scr),"142 × min(Scr/k,1)^α × max(Scr/k,1)^−1.200 × 0.9938^age × (1.012 if female); k=0.7/0.9, α=−0.241/−0.302 (F/M).",renalNote,listOf(source("Inker et al., 2021","https://pubmed.ncbi.nlm.nih.gov/34554658/"),source("NIDDK equations","https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults"))){v,lang->val n=ClinicalMath.egfr(p(v,0),p(v,1)==1,d(v,2));val g=when{n>=90->"G1";n>=60->"G2";n>=45->"G3a";n>=30->"G3b";n>=15->"G4";else->"G5"};fmt(n)+" mL/min/1.73 m² · "+g},
  Calc("crcl","CrCl",l("Cockcroft–Gault","Cockcroft–Gault"),listOf(age,sex,scr,num("Обрана для формули маса, кг","Clinician-selected dosing weight, kg",10.0,400.0)),"(140 − age) × weight / (72 × Scr) × (0.85 if female)",l("Маса тіла для формули визначається клініцистом відповідно до протоколу (фактична, ідеальна або скоригована). "+renalNote.uk,"Clinician selects weight according to protocol (actual, ideal or adjusted). "+renalNote.en),listOf(source("Cockcroft & Gault, 1976","https://pubmed.ncbi.nlm.nih.gov/1244564/"))){v,_->fmt(ClinicalMath.crcl(p(v,0),p(v,1)==1,d(v,2),d(v,3)))+" mL/min"},
  *listOf(false,true).map{quick->val name=if(quick)"QuickDASH" else "DASH";val max=if(quick)11 else 30;val min=if(quick)10 else 27
-  Calc(name,name,l("Функція верхньої кінцівки · готова анкета","Upper limb function · completed questionnaire"),listOf(num("Кількість відповідей","Answered items",min.toDouble(),max.toDouble(),true),num("Сума балів відповідей (1–5)","Sum of response scores (1–5)",min.toDouble(),(5*max).toDouble(),true)),"[(sum / n) − 1] × 25; n ≥ $min",l("Використовуйте офіційну анкету IWH. 0 — найкраща функція, 100 — найбільші обмеження. Не включайте додаткові модулі роботи/спорту. Тексти анкет не відтворюються.","Use the official IWH questionnaire. 0 = best function, 100 = greatest disability. Do not mix optional work/sport modules. Questionnaire wording is not reproduced."),listOf(source("IWH official scoring instructions","https://dash.iwh.on.ca/scoring-instructions"),source("IWH official questionnaires","https://dash.iwh.on.ca/download"))){v,_->fmt(ClinicalMath.dash(p(v,0),p(v,1),quick))+" / 100"}
+  Calc(name,name,l("Функція плеча, руки та кисті","Shoulder, arm and hand function"),listOf(num("Кількість відповідей","Answered items",min.toDouble(),max.toDouble(),true),num("Сума балів відповідей (1–5)","Sum of response scores (1–5)",min.toDouble(),(5*max).toDouble(),true)),"[(sum / n) − 1] × 25; n ≥ $min",l("Використовуйте офіційну анкету IWH. 0 — найкраща функція, 100 — найбільші обмеження. Не включайте додаткові модулі роботи/спорту. Тексти анкет не відтворюються.","Use the official IWH questionnaire. 0 = best function, 100 = greatest disability. Do not mix optional work/sport modules. Questionnaire wording is not reproduced."),listOf(source("IWH official scoring instructions","https://dash.iwh.on.ca/scoring-instructions"),source("IWH official questionnaires","https://dash.iwh.on.ca/download"))){v,_->fmt(ClinicalMath.dash(p(v,0),p(v,1),quick))+" / 100"}
  }.toTypedArray(),
- Calc("lefs","LEFS",l("Функція нижньої кінцівки · готова анкета","Lower limb function · completed questionnaire"),(1..20).map{num("Бал відповіді $it (0–4)","Response $it (0–4)",0.0,4.0,true)},"Σ 20 responses (0–4) = 0–80",l("Введіть відповіді з оригінальної анкети. Вищий бал = краща функція. У первинному дослідженні MDC та MCID 9 балів; залежить від популяції. Без відсутніх відповідей.","Enter scores from original questionnaire. Higher = better function. Original study MDC and MCID 9 points; population dependent. No missing responses."),listOf(source("LEFS — RehabMeasures Database","https://www.sralab.org/rehabilitation-measures/lower-extremity-functional-scale"),source("Binkley et al., 1999","https://pubmed.ncbi.nlm.nih.gov/10201543/"))){v,_->ClinicalMath.lefs(v.map{it.toInt()}).toString()+" / 80"},
- Calc("rust","RUST",l("Рентгенологічна консолідація великогомілкової кістки","Radiographic Union Score for Tibial fractures"),listOf(l("Медіальна (AP)","Medial (AP)"),l("Латеральна (AP)","Lateral (AP)"),l("Передня (LAT)","Anterior (LAT)"),l("Задня (LAT)","Posterior (LAT)")).map{Field(it,listOf(ch(1,"Лінія перелому, мозолі немає","Fracture line, no callus"),ch(2,"Мозоль, лінія перелому видима","Callus, fracture line visible"),ch(3,"Містковий мозоль, лінія відсутня","Bridging callus, no fracture line")))},"Σ four cortices, 1–3 each = 4–12",l("Вищий бал означає більше рентгенологічних ознак зрощення. Початково валідовано для діафізарних переломів великогомілкової кістки після інтрамедулярної фіксації. Не самостійний дозвіл на навантаження.","Higher score indicates more radiographic healing. Originally validated for tibial shaft fractures after IM fixation. Not a standalone clearance for weight bearing."),listOf(source("Whelan et al., 2010","https://pubmed.ncbi.nlm.nih.gov/19996801/"))){v,_->ClinicalMath.rust(v.map{it.toInt()}).toString()+" / 12"},
+ Calc("lefs","LEFS",l("Функція нижньої кінцівки","Lower limb function"),(1..20).map{num("Бал відповіді $it (0–4)","Response $it (0–4)",0.0,4.0,true)},"Σ 20 responses (0–4) = 0–80",l("Введіть відповіді з оригінальної анкети. Вищий бал = краща функція. У первинному дослідженні MDC та MCID 9 балів; залежить від популяції. Без відсутніх відповідей.","Enter scores from original questionnaire. Higher = better function. Original study MDC and MCID 9 points; population dependent. No missing responses."),listOf(source("LEFS — RehabMeasures Database","https://www.sralab.org/rehabilitation-measures/lower-extremity-functional-scale"),source("Binkley et al., 1999","https://pubmed.ncbi.nlm.nih.gov/10201543/"))){v,_->ClinicalMath.lefs(v.map{it.toInt()}).toString()+" / 80"},
+ Calc("rust","RUST",l("Рентгенологічне зрощення довгих кісток","Radiographic union of long bones"),listOf(pick("Кістка (діафіз)","Bone (shaft)",Choice("tibia",l("Великогомілкова","Tibia")),Choice("femur",l("Стегнова","Femur")),Choice("humerus",l("Плечова","Humerus")),Choice("radius",l("Променева","Radius")),Choice("ulna",l("Ліктьова","Ulna")),Choice("fibula",l("Малогомілкова","Fibula"))))+listOf(l("Медіальна (AP)","Medial (AP)"),l("Латеральна (AP)","Lateral (AP)"),l("Передня (LAT)","Anterior (LAT)"),l("Задня (LAT)","Posterior (LAT)")).map{Field(it,listOf(ch(1,"Лінія перелому, мозолі немає","Fracture line, no callus"),ch(2,"Мозоль, лінія перелому видима","Callus, fracture line visible"),ch(3,"Містковий мозоль, лінія відсутня","Bridging callus, no fracture line")))},"Σ four cortices, 1–3 each = 4–12",l("Вищий бал означає більше рентгенологічних ознак зрощення. Початково валідовано для діафізарних переломів великогомілкової кістки після інтрамедулярної фіксації. Для стегнової та плечової кісток є окремі дослідження надійності. Для променевої, ліктьової та малогомілкової — описова адаптація без встановлених порогів. Не для суглобових переломів чи прямого зрощення без мозолі.","Higher score indicates more radiographic healing. Originally validated for tibial shaft fractures after IM fixation. Reliability studies exist for femoral and humeral shafts. Radius, ulna and fibula use descriptive adaptation without established thresholds. Not for articular fractures or direct healing without callus."),listOf(source("Whelan et al., 2010","https://pubmed.ncbi.nlm.nih.gov/19996801/"),source("Femoral shaft RUST reliability","https://pubmed.ncbi.nlm.nih.gov/34596748/"),source("Humeral shaft RUST reliability","https://pubmed.ncbi.nlm.nih.gov/32427814/"))){v,lang->ClinicalMath.rust(v.drop(1).map{it.toInt()}).toString()+" / 12\n"+rustContext(v[0],lang)},
  Calc("infant","WHO · 0–2",l("Маса тіла немовлят","Infant growth"),listOf(
   pick("Стать","Sex",Choice("1",l("Хлопчик","Boy")),Choice("2",l("Дівчинка","Girl"))),
   num("Вік, днів","Age, days",0.0,730.0,true),
@@ -136,6 +136,12 @@ private fun fieldValid(calc:Calc,i:Int,v:String):Boolean{
   else->v.replace(',','.').toDoubleOrNull()?.let{it.isFinite()&&it in f.min..f.max&&(!f.whole||v.toIntOrNull()!=null)}==true
  }
 }
+private fun rustContext(bone:String,lang:String):String=when(bone){
+ "tibia"->tr(lang,"Великогомілкова · оригінальний RUST","Tibia · original RUST")
+ "femur"->tr(lang,"Стегнова · адаптація RUST, досліджена для діафіза","Femur · RUST adaptation studied in shaft fractures")
+ "humerus"->tr(lang,"Плечова · адаптація RUST, досліджена для діафіза","Humerus · RUST adaptation studied in shaft fractures")
+ else->tr(lang,"Описова оцінка 4 кортикальних поверхонь; пороги RUST для цієї кістки не встановлені.","Descriptive four-cortex assessment; RUST thresholds are not established for this bone.")
+}
 private fun groupIcon(id:String)=when(id){
  "gcs"->R.drawable.ic_brain
  "iss"->R.drawable.ic_iss
@@ -148,7 +154,8 @@ private fun groupIcon(id:String)=when(id){
  "infant"->R.drawable.ic_infant
  "lrinec"->R.drawable.ic_lab
  "renal"->R.drawable.ic_kidney
- "DASH","QuickDASH"->R.drawable.ic_arm
+ "DASH"->R.drawable.ic_arm
+ "QuickDASH"->R.drawable.ic_hand
  "lefs"->R.drawable.ic_leg
  "follow"->R.drawable.ic_calendar
  "caprini"->R.drawable.ic_vte
@@ -213,7 +220,7 @@ private fun groupIcon(id:String)=when(id){
     item{var showExample by rememberSaveable{mutableStateOf(false)};TextButton(onClick={showExample=!showExample}){Icon(painterResource(R.drawable.ic_info),null,modifier=Modifier.size(18.dp));Spacer(Modifier.width(8.dp));Text(t("Приклад розрахунку","Worked example"));Icon(painterResource(if(showExample)R.drawable.ic_up else R.drawable.ic_down),null)};AnimatedVisibility(showExample,enter=fadeIn(),exit=fadeOut()){Text(exampleFor(calc.id).get(lang),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}}
    items(calc.fields.size){i->
      val f=calc.fields[i]
-     val set:(String)->Unit={v->values=ArrayList(values).apply{this[i]=v;if(calc.id=="mess"&&i==1){if(v=="0")this[2]="0" else if(this[2]=="0")this[2]=""}}}
+     val set:(String)->Unit={v->values=ArrayList(values).apply{this[i]=v;if(calc.id=="mess"&&i==1){if(v=="0")this[2]="0" else if(this[2]=="0")this[2]=""};if(calc.id=="rust"&&i==0&&values[0]!=v){for(j in 1..4)this[j]=""}}}
      Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
       if(calc.id!="traction"||i!=2)Text(f.label.get(lang),style=MaterialTheme.typography.titleMedium,color=colors.onSurface) else if(values[i].isNotBlank())Text(t("Задана межа: ","Set limit: ")+values[i]+t(" кг"," kg"),style=MaterialTheme.typography.labelLarge,color=colors.onSurfaceVariant)
       if(calc.id in setOf("DASH","QuickDASH","lefs")&&(i==0||(calc.id!="lefs"&&responseMeaning(calc.id,i)!=responseMeaning(calc.id,i-1))))Text(responseMeaning(calc.id,i).get(lang),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)
@@ -235,7 +242,8 @@ private fun groupIcon(id:String)=when(id){
       }else if(calc.id=="mess"&&i==2&&values[1]=="0"){
        Text(t("Ішемії немає — 0 год","No ischemia — 0 h"),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)
       }else if(calc.id in setOf("DASH","QuickDASH","lefs")){
-       FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp)){f.choices.forEach{choice->FilterChip(selected=values[i]==choice.value,onClick={set(choice.value)},label={Text(choice.name.get(lang))})}}
+       FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp)){f.choices.forEach{choice->FilterChip(selected=values[i]==choice.value,onClick={set(choice.value)},label={Text(choice.name.get(lang))})}
+        if(values[i].isNotBlank()&&values[i]!="skip")Text(selectedResponse(calc.id,i,values[i],lang),style=MaterialTheme.typography.bodySmall,color=colors.primary)}
       }else if(calc.id=="caprini"){
        CountEntry(f,values[i],lang,set)
       }else if(f.choices.isNotEmpty()){
@@ -300,11 +308,74 @@ private fun countsComplete(id:String,v:List<String>):Boolean {
  val n=v.count{it.toIntOrNull()!=null}
  return when(id){"DASH"->n in 27..30;"QuickDASH"->n in 10..11;else->n==20}
 }
+// Topic identifiers for transferring scores from the official forms, not replacement questionnaire items.
+private val dashTopics=listOf(l("Відкривання банки","Jar opening"),
+ l("Письмо","Handwriting"),
+ l("Ключ у замку","Key manipulation"),
+ l("Приготування їжі","Meal preparation"),
+ l("Важкі двері","Heavy door"),
+ l("Предмет над головою","Overhead reach"),
+ l("Важка хатня робота","Strenuous housework"),
+ l("Садові роботи","Gardening"),
+ l("Застилання ліжка","Bed preparation"),
+ l("Перенесення сумки","Bag carrying"),
+ l("Перенесення важкого предмета","Heavy load carrying"),
+ l("Лампочка над головою","Overhead lightbulb"),
+ l("Догляд за волоссям","Hair care"),
+ l("Гігієна спини","Back hygiene"),
+ l("Одягання светра","Pullover dressing"),
+ l("Нарізання їжі","Food cutting"),
+ l("Легке дозвілля","Low-effort leisure"),
+ l("Дозвілля з навантаженням на руку","Loaded upper-limb recreation"),
+ l("Дозвілля з вільними рухами руки","Free arm motion recreation"),
+ l("Пересування транспортом","Transport access"),
+ l("Інтимна активність","Intimacy"),
+ l("Соціальне життя","Social participation"),
+ l("Робота та щоденні справи","Work and daily tasks"),
+ l("Біль верхньої кінцівки","Upper-limb pain"),
+ l("Біль при конкретній дії","Activity-related pain"),
+ l("Парестезії","Paresthesia"),
+ l("Слабкість","Weakness"),
+ l("Скутість","Stiffness"),
+ l("Сон через біль","Pain-related sleep"),
+ l("Самооцінка можливостей","Perceived capability"))
+private val quickDashTopics=listOf(l("Відкривання банки","Jar opening"),
+ l("Важка хатня робота","Strenuous housework"),
+ l("Перенесення сумки","Bag carrying"),
+ l("Гігієна спини","Back hygiene"),
+ l("Нарізання їжі","Food cutting"),
+ l("Дозвілля з навантаженням на руку","Loaded upper-limb recreation"),
+ l("Соціальне життя","Social participation"),
+ l("Робота та щоденні справи","Work and daily tasks"),
+ l("Біль верхньої кінцівки","Upper-limb pain"),
+ l("Парестезії","Paresthesia"),
+ l("Сон через біль","Pain-related sleep"))
+private val lefsTopics=listOf(l("Робота, навчання, побут","Work, study, household"),
+ l("Хобі та спорт","Recreation and sports"),
+ l("Вхід і вихід з ванни","Bath transfer"),
+ l("Ходьба в приміщенні","Indoor walking"),
+ l("Взуття та шкарпетки","Footwear"),
+ l("Присідання","Squat"),
+ l("Піднімання предмета з підлоги","Floor lift"),
+ l("Легка хатня робота","Light domestic tasks"),
+ l("Важка хатня робота","Strenuous domestic tasks"),
+ l("Посадка в автомобіль","Car transfer"),
+ l("Ходьба: два квартали","Two-block distance"),
+ l("Ходьба: одна миля","One-mile distance"),
+ l("Сходи: десять сходинок","Ten steps"),
+ l("Стояння: одна година","Hour of standing"),
+ l("Сидіння: одна година","Hour of sitting"),
+ l("Біг рівною поверхнею","Level-surface running"),
+ l("Біг нерівною поверхнею","Uneven-surface running"),
+ l("Зміна напрямку під час бігу","Running turns"),
+ l("Підскоки","Hopping"),
+ l("Перевертання в ліжку","Bed mobility"))
 private fun functionalCounts(original:Calc):Calc{
  val lefs=original.id=="lefs";val total=if(lefs)20 else if(original.id=="QuickDASH")11 else 30
  val choices=(if(lefs)0..4 else 1..5).map{Choice(it.toString(),l(it.toString(),it.toString()))}+
   if(lefs) emptyList() else listOf(Choice("skip",l("Пропущено","Omitted")))
- val fields=(1..total).map{Field(l("Пункт анкети $it","Questionnaire item $it"),choices)}
+ val topics=when(original.id){"lefs"->lefsTopics;"QuickDASH"->quickDashTopics;else->dashTopics}
+ val fields=(1..total).map{n->val topic=topics[n-1];Field(l("$n. "+topic.uk,"$n. "+topic.en),choices)}
  return original.copy(fields=fields,result={v,_->val scores=v.mapNotNull{it.toIntOrNull()};if(lefs){ClinicalMath.lefs(scores).toString()+" / 80"}else fmt(ClinicalMath.dash(scores.size,scores.sum(),original.id=="QuickDASH"))+" / 100"})
 }
 private fun purposeFor(id:String):L=when(id){
@@ -320,9 +391,23 @@ private fun purposeFor(id:String):L=when(id){
  "renal"->l("Оцінка функції нирок у дорослих. eGFR нормована на площу поверхні тіла; CrCl — окрема оцінка кліренсу креатиніну.","Adult renal function. eGFR is indexed to body surface area; CrCl is a separate estimate of creatinine clearance.")
  "DASH","QuickDASH"->l("Самооцінка функції та симптомів верхньої кінцівки за офіційною анкетою. 0 — найкращий, 100 — найгірший результат.","Patient-reported upper-limb function and symptoms using the official form. 0 is best; 100 is worst.")
  "lefs"->l("Самооцінка функції нижньої кінцівки. 0 — найгірша, 80 — найкраща функція.","Patient-reported lower-limb function. 0 is worst; 80 is best.")
- "rust"->l("Оцінка рентгенологічного зрощення діафізарного перелому великогомілкової кістки за чотирма кортикальними поверхнями.","Radiographic healing of tibial shaft fractures using four cortices.")
+ "rust"->l("Динаміка зрощення діафізарного перелому довгої кістки за чотирма кортикальними поверхнями. Оберіть кістку.","Serial healing assessment of a long-bone shaft fracture using four cortices. Select the bone.")
  "caprini"->l("Підрахунок балів ризику венозної тромбоемболії за підтвердженими пунктами форми Caprini 2013.","Total VTE risk points from confirmed items on the Caprini 2013 worksheet.")
  else->l("Календарний розрахунок дати контролю за обраним лікарем інтервалом.","Calendar calculation of a follow-up date using the clinician's chosen interval.")
+}
+private fun selectedResponse(id:String,i:Int,value:String,lang:String):String{
+ val n=value.toIntOrNull()?:return ""
+ val quick=id=="QuickDASH";val item=i+1
+ val labels=when{
+  id=="lefs"->listOf(l("Неможливо або вкрай важко","Unable or extreme difficulty"),l("Значні труднощі","Considerable difficulty"),l("Помірні труднощі","Moderate difficulty"),l("Невеликі труднощі","Slight difficulty"),l("Без труднощів","No difficulty"))
+  item==(if(quick)7 else 22)->listOf(l("Не заважає","No interference"),l("Трохи","Slight"),l("Помірно","Moderate"),l("Значно","Substantial"),l("Максимально","Extreme"))
+  item==(if(quick)8 else 23)->listOf(l("Без обмежень","Unrestricted"),l("Легкі","Slight limitation"),l("Помірні","Moderate limitation"),l("Значні","Severe limitation"),l("Неможливо","Unable"))
+  !quick&&item==30->listOf(l("Повністю не згоден","Strongly disagree"),l("Не згоден","Disagree"),l("Нейтрально","Neutral"),l("Згоден","Agree"),l("Повністю згоден","Strongly agree"))
+  item in (if(quick)9..10 else 24..28)->listOf(l("Немає симптомів","No symptoms"),l("Легкі","Mild"),l("Помірні","Moderate"),l("Тяжкі","Severe"),l("Максимальні","Extreme"))
+  item==(if(quick)11 else 29)->listOf(l("Без труднощів","No difficulty"),l("Легкі","Mild"),l("Помірні","Moderate"),l("Тяжкі","Severe"),l("Неможливо спати","Unable to sleep"))
+  else->listOf(l("Без труднощів","No difficulty"),l("Легкі","Mild"),l("Помірні","Moderate"),l("Тяжкі","Severe"),l("Неможливо","Unable"))
+ }
+ return "$n — "+(labels.getOrNull(if(id=="lefs")n else n-1)?.get(lang)?:"")
 }
 private fun responseMeaning(id:String,i:Int):L{
  if(id=="lefs")return l("0 — неможливо / вкрай важко; 1 — значні; 2 — помірні; 3 — невеликі труднощі; 4 — без труднощів.","0 — unable/extreme difficulty; 1 — considerable; 2 — moderate; 3 — slight; 4 — no difficulty.")
@@ -362,7 +447,7 @@ private fun resultMeaning(id:String,v:List<String>,lang:String):String=when(id){
  "renal"->{val n=ClinicalMath.egfr(p(v,0),p(v,1)==1,d(v,2));val description=when{n>=90->l("G1 — нормальна або висока","G1 — normal or high");n>=60->l("G2 — незначно знижена","G2 — mildly decreased");n>=45->l("G3a — легко-помірно знижена","G3a — mildly to moderately decreased");n>=30->l("G3b — помірно-значно знижена","G3b — moderately to severely decreased");n>=15->l("G4 — значно знижена","G4 — severely decreased");else->l("G5 — ниркова недостатність (категорія GFR)","G5 — kidney failure (GFR category)")};description.get(lang)+"\n"+tr(lang,"G1–G2 без інших ознак ураження не встановлюють ХХН. Для ХХН зміни мають тривати ≥3 місяців; оцінюйте також альбумінурію.","G1–G2 without other kidney damage markers do not establish CKD. CKD requires persistence for ≥3 months; also assess albuminuria.")}
  "DASH","QuickDASH"->tr(lang,"0 — найкраща функція, 100 — найбільші обмеження. Це не відсоток інвалідності; порівнюйте однакову шкалу в динаміці.","0 = best function; 100 = greatest limitation. Not a disability percentage; compare the same measure over time.")
  "lefs"->tr(lang,"0 — найгірша функція, 80 — найкраща. Зростання бала означає покращення.","0 = worst function; 80 = best. A rising score indicates improvement.")
- "rust"->tr(lang,"4 — мінімум ознак зрощення, 12 — місткова мозоль усіх чотирьох кортикальних поверхонь. Не дозвіл на навантаження сам по собі.","4 = minimum healing signs; 12 = bridging callus at all four cortices. Not weight-bearing clearance alone.")
+ "rust"->v.drop(1).joinToString(" + ")+" = "+ClinicalMath.rust(v.drop(1).map{it.toInt()})+"\n"+tr(lang,"4 — мінімум ознак мозолі; 12 — місткова мозоль усіх чотирьох поверхонь. Порівнюйте послідовні знімки, враховуйте біль, стабільність і метод фіксації. Бал не є самостійним дозволом на навантаження.","4 = minimal callus signs; 12 = bridging callus at all four cortices. Compare serial films and assess pain, stability and fixation. Score alone does not clear weight bearing.")
  "caprini"->{val counts=v.map{it.toInt()};counts.zip(listOf(1,2,3,5)).joinToString(" + "){(n,w)->"$n×$w"}+" = "+ClinicalMath.caprini(counts)+"\n"+tr(lang,"Сума за формою 2013. Категорія та профілактика залежать від популяції, операції, ризику кровотечі й протоколу.","2013 worksheet total. Category and prophylaxis depend on population, procedure, bleeding risk and protocol.")}
  else->tr(lang,"Дата є арифметичним результатом, не рекомендованим автоматично терміном огляду.","The date is an arithmetic result, not an automatically recommended follow-up interval.")
 }
@@ -403,7 +488,7 @@ private fun fieldHelp(id:String,i:Int):L?=when(id){
  "mess"->when(i){0->l("Оберіть один рівень за механізмом і фактичним ушкодженням тканин, а не лише за типом перелому.","Choose one level using mechanism and actual tissue injury, not fracture type alone.");1->l("Оцінюйте перфузію, чутливість і рухову функцію до та після репозиції; відсутній пульс не означає автоматично необоротну ішемію.","Assess perfusion, sensation and motor function before and after reduction; absent pulse alone does not prove irreversible ischemia.");3->l("Оберіть характер гіпотензії за серійними вимірюваннями, а не одне значення після інфузії.","Use serial blood pressure measurements to classify hypotension, not a single post-resuscitation reading.");2->l("Час від початку ішемії; понад 6 год подвоює тільки ішемічний компонент. Не затримуйте реваскуляризацію.","Time since ischemia began; >6 h doubles only the ischemia component. Do not delay revascularization.");4->l("Вік <30: 0; 30–50: 1; >50: 2 бали.","Age <30: 0; 30–50: 1; >50: 2 points.");else->null}
  "lrinec"->listOf(l("С-реактивний білок; ≥150 = 4 бали.","C-reactive protein; ≥150 = 4 points."),l("15–25 = 1; >25 = 2 бали.","15–25 = 1; >25 = 2 points."),l("Оберіть одиниці лабораторії; перерахунок автоматичний. 11–13,5 = 1; <11 = 2.","Select laboratory units; conversion is automatic. 11–13.5 = 1; <11 = 2."),l("Менше 135 = 2 бали.","Below 135 = 2 points."),l("Понад 141 = 2 бали. Мг/дл × 88,4 = мкмоль/л.","Above 141 = 2 points. mg/dL × 88.4 = µmol/L."),l("Понад 10 = 1 бал. Мг/дл ÷ 18 ≈ ммоль/л.","Above 10 = 1 point. mg/dL ÷ 18 ≈ mmol/L.")).getOrNull(i)
  "renal"->when(i){0->l("Повних років; тільки дорослі.","Completed years; adults only.");1->l("Стать для коефіцієнтів рівнянь CKD-EPI та Cockcroft–Gault.","Sex used for the coefficients in CKD-EPI and Cockcroft–Gault.");2->l("Креатинін сироватки. Оберіть одиниці лабораторії; 88,4 мкмоль/л = 1 мг/дл.","Serum creatinine. Select laboratory units; 88.4 µmol/L = 1 mg/dL.");3->l("Для CrCl — маса, обрана лікарем відповідно до протоколу; для eGFR маса не потрібна.","For CrCl, clinician-selected weight per protocol; eGFR does not require weight.");else->null}
- "rust"->l("Оцініть лише зазначену кортикальну поверхню. 1 — немає мозолі; 2 — мозоль із видимою лінією; 3 — місткова мозоль без видимої лінії. Якщо поверхня не оцінюється, не вгадуйте бал.","Assess only the named cortex. 1 = no callus; 2 = callus with visible fracture line; 3 = bridging callus without visible line. Do not guess an obscured cortex.")
+ "rust"->if(i==0)l("Для кісток передпліччя оцінюйте кожну кістку окремо. Не застосовуйте числові пороги зрощення великогомілкової кістки до інших локалізацій.","Score each forearm bone separately. Do not transfer tibial union thresholds to other sites.")else null
  "follow"->if(i==1)l("Інтервал задає лікар; готові числа — лише календарні варіанти. Додаються календарні дні, включно з вихідними.","Clinician-selected interval; presets are calendar shortcuts. Calendar days include weekends.")else l("Початкова дата — день травми, операції або попереднього огляду, від якого рахуєте інтервал.","Reference date is the injury, surgery or previous visit from which you count.")
  else->null
 }
@@ -417,13 +502,14 @@ private fun fieldHelp(id:String,i:Int):L?=when(id){
   }
   "DASH","QuickDASH","lefs","caprini"->{
    Text(when(calc.id){"caprini"->t("Перенесіть кількість факторів з форми 2013, включно з нулем.","Enter factor counts from the 2013 form, including zero.");"DASH"->t("Перенесіть бали; мінімум 27 із 30.","Transfer scores; at least 27 of 30.");"QuickDASH"->t("Перенесіть бали; мінімум 10 із 11.","Transfer scores; at least 10 of 11.");else->t("Перенесіть усі 20 балів.","Transfer all 20 scores.")},style=MaterialTheme.typography.bodySmall)
-   val url=when(calc.id){"caprini"->"https://pmc.ncbi.nlm.nih.gov/articles/PMC6714938/";"lefs"->"https://www.sralab.org/rehabilitation-measures/lower-extremity-functional-scale";else->if(lang=="uk")"https://dash.iwh.on.ca/translations" else if(calc.id=="QuickDASH")"https://dash.iwh.on.ca/quickdash" else "https://dash.iwh.on.ca/dash"}
+   if(calc.id in setOf("DASH","QuickDASH","lefs"))Text(if(calc.id=="lefs")t("Оцінюється стан сьогодні. Назви пунктів — орієнтири для перенесення балів з оригіналу, а не заміна анкети.","Assess current function today. Topic labels identify scores to transfer from the original form, not a replacement questionnaire.")else t("Оцінюється останній тиждень. Назви пунктів — орієнтири для перенесення балів з офіційної форми, незалежно від того, якою рукою виконується дія.","Assess the past week. Topic labels identify scores from the official form, regardless of which arm performs the activity."),style=MaterialTheme.typography.bodySmall)
+   val url=when(calc.id){"caprini"->"https://pmc.ncbi.nlm.nih.gov/articles/PMC6714938/";"lefs"->"https://www.emoryhealthcare.org/-/media/Project/EH/Emory/ui/pdfs/msk-pt-forms/hip-lefs.pdf";"QuickDASH"->"https://dash.iwh.on.ca/sites/dash/files/downloads/quickdash_questionnaire_2010.pdf";else->"https://dash.iwh.on.ca/sites/dash/files/downloads/DASH_questionnaire_2010.pdf"}
    FilledTonalButton(onClick={runCatching{context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(url))) }},modifier=Modifier.fillMaxWidth()){Text(t("Відкрити анкету та інструкції","Open questionnaire and instructions"))}
-   if(calc.id=="DASH"||calc.id=="QuickDASH"){TextButton(onClick={runCatching{context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("https://dash.iwh.on.ca/scoring-instructions")))}}){Text(t("Офіційні правила підрахунку IWH","Official IWH scoring instructions"))};}
+   if(calc.id=="DASH"||calc.id=="QuickDASH"){if(lang=="uk")TextButton(onClick={runCatching{context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("https://dash.iwh.on.ca/translations")))}}){Text("Офіційні переклади IWH")};TextButton(onClick={runCatching{context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("https://dash.iwh.on.ca/scoring-instructions")))}}){Text(t("Офіційні правила підрахунку IWH","Official IWH scoring instructions"))};}
   }
   "gcs"->Text(t("Оберіть найкращу зафіксовану відповідь для кожного компонента. NT — неможливо перевірити, не нуль балів.","Choose the best observed response for each component. NT means not testable, not zero points."),style=MaterialTheme.typography.bodyMedium)
   "lrinec"->Unit
-  "rust"->Text(t("Оцініть чотири кортикальні поверхні: дві на AP та дві на бічній рентгенограмі.","Assess four cortices: two on AP and two on lateral radiographs."),style=MaterialTheme.typography.bodyMedium)
+  "rust"->Text(t("Дві ортогональні рентгенограми: AP і бічна. Якщо хоча б одна поверхня не оцінюється, залиште її без бала. При абсолютній стабільності мозоль може бути мінімальною.","Use AP and lateral orthogonal views. Leave an obscured cortex unscored. With absolute stability, callus may be minimal."),style=MaterialTheme.typography.bodyMedium)
   else->Unit
  }
 }
