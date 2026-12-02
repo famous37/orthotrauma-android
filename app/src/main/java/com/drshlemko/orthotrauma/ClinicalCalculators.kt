@@ -56,40 +56,35 @@ private val calculators:List<Calc> get() = listOf(
  Calc("iss","ISS",l("Тяжкість травми за ділянками","Injury Severity Score"),listOf(l("Голова / шия","Head / neck"),l("Обличчя","Face"),l("Грудна клітка","Chest"),l("Живіт / тазові органи","Abdomen / pelvic contents"),l("Кінцівки / тазовий пояс","Extremities / pelvic girdle"),l("Зовнішні ушкодження","External")).map{Field(it,min=0.0,max=6.0,whole=true)},"a² + b² + c²; highest AIS in 3 distinct regions",aisNote,listOf(source("Baker et al., 1974","https://pubmed.ncbi.nlm.nih.gov/4814394/"))){v,_->"ISS = "+ClinicalMath.injury(v.map{it.toInt()})+" / 75"},
  Calc("niss","NISS",l("Три найтяжчі травми","New Injury Severity Score"),(1..3).map{num("AIS травми "+it,"Injury AIS "+it,0.0,6.0,true)},"a² + b² + c²; 3 highest injury AIS, regardless of region",aisNote,listOf(source("Osler et al., 1997","https://pubmed.ncbi.nlm.nih.gov/9420106/"))){v,_->"NISS = "+ClinicalMath.injury(v.map{it.toInt()})+" / 75"},
  Calc("mess","MESS",l("Тяжке ушкодження кінцівки","Mangled Extremity Severity Score"),listOf(
-  pick("Кістки / м'які тканини","Skeletal / soft tissue injury",ch(1,"Низька енергія","Low energy"),ch(2,"Середня енергія","Medium energy"),ch(3,"Висока енергія","High energy"),ch(4,"Дуже висока енергія, масивна контамінація","Very high energy, gross contamination")),
+  pick("Кістки / м'які тканини","Skeletal / soft tissue injury",ch(1,"Низька енергія: простий перелом, невелика колота рана","Low energy: simple fracture or small penetrating injury"),ch(2,"Середня енергія: відкритий чи множинний перелом, вивих","Medium energy: open or multiple fractures, dislocation"),ch(3,"Висока енергія: тяжке розчавлення або високоенергетична травма","High energy: major crush or high-energy trauma"),ch(4,"Дуже висока енергія: значне руйнування тканин із грубим забрудненням","Very high energy: extensive tissue destruction with gross contamination")),
   pick("Ішемія кінцівки","Limb ischemia",ch(0,"Немає","None"),ch(1,"Пульс знижений/відсутній, перфузія збережена","Reduced/absent pulse, perfusion maintained"),ch(2,"Немає пульсу, парестезія, повільне капілярне наповнення","Pulseless, paresthesia, slow capillary refill"),ch(3,"Холодна, паралізована, нечутлива","Cold, paralyzed, insensate")),
   num("Тривалість ішемії, год","Ischemia duration, hours",0.0,168.0),
-  pick("Шок","Shock",ch(0,"Стабільний САТ >90","Stable SBP >90"),ch(1,"Транзиторна гіпотензія","Transient hypotension"),ch(2,"Стійка гіпотензія","Persistent hypotension")),age
+  pick("Шок","Shock",ch(0,"САТ постійно >90 мм рт. ст.","SBP consistently >90 mmHg"),ch(1,"САТ тимчасово <90 мм рт. ст.","Transient SBP <90 mmHg"),ch(2,"САТ стійко <90 мм рт. ст.","Persistent SBP <90 mmHg")),age
  ),"Tissue + ischemia × (2 if >6 h) + shock + age points (<30:0; 30–50:1; >50:2)",l("Історично ≥7 асоціювали з ампутацією; сучасна прогностична точність обмежена. Не приймайте рішення про ампутацію за балом; невідкладна оцінка перфузії, реваскуляризації та реконструкції.","Historically ≥7 was associated with amputation; modern predictive accuracy is limited. Never decide amputation from the score alone; urgent assessment of perfusion, revascularization and reconstruction."),listOf(source("Johansen et al., 1990","https://pubmed.ncbi.nlm.nih.gov/2342140/"))){v,_->"MESS = "+ClinicalMath.mess(p(v,0),p(v,1),d(v,2),p(v,3),p(v,4))},
- Calc("caprini","Caprini 2013",l("Ризик ВТЕ · підрахунок балів","VTE risk · worksheet scoring"),listOf(1,2,3,5).map{num("Кількість підтверджених факторів по $it б.","Number of confirmed $it-point factors",0.0,40.0,true)},"1n₁ + 2n₂ + 3n₃ + 5n₅",l("Спочатку заповніть офіційну форму Caprini 2013 за посиланням. Це підрахунок груп, а не повний опитувальник. Загальні категорії: 0 дуже низький, 1–2 низький, 3–4 помірний, ≥5 високий; пороги залежать від популяції. В ортопедії враховуйте тип операції та ризик кровотечі, не призначайте профілактику лише за балом.","Complete the official 2013 form first. This totals groups, not a full questionnaire. General categories: 0 very low, 1–2 low, 3–4 moderate, ≥5 high; thresholds vary by population. Orthopaedic procedure and bleeding risk govern prophylaxis, not this score alone."),listOf(source("Cronin et al., 2019 (2013 RAM)","https://doi.org/10.1177/1076029619838052"))){v,_->"Caprini = "+ClinicalMath.caprini(v.map{it.toInt()})},
+ Calc("caprini","Caprini 2013",l("Ризик ВТЕ · підрахунок балів","VTE risk · worksheet scoring"),listOf(1,2,3,5).map{num("Кількість підтверджених факторів по $it б.","Number of confirmed $it-point factors",0.0,40.0,true)},"1n₁ + 2n₂ + 3n₃ + 5n₅",l("Спочатку заповніть офіційну форму Caprini 2013 за посиланням. Це підрахунок груп, а не повний опитувальник. Загальні категорії: 0 дуже низький, 1–2 низький, 3–4 помірний, ≥5 високий; пороги залежать від популяції. В ортопедії враховуйте тип операції та ризик кровотечі, не призначайте профілактику лише за балом.","Complete the official 2013 form first. This totals groups, not a full questionnaire. General categories: 0 very low, 1–2 low, 3–4 moderate, ≥5 high; thresholds vary by population. Orthopaedic procedure and bleeding risk govern prophylaxis, not this score alone."),listOf(source("Caprini 2013 — form and instructions","https://pmc.ncbi.nlm.nih.gov/articles/PMC6714938/"),source("Cronin et al., 2019 (2013 RAM)","https://doi.org/10.1177/1076029619838052"))){v,_->"Caprini = "+ClinicalMath.caprini(v.map{it.toInt()})},
  Calc("lrinec","LRINEC",l("Некротизуюча інфекція м'яких тканин","Necrotizing soft tissue infection"),listOf(num("СРБ, мг/л","CRP, mg/L"),num("Лейкоцити, ×10⁹/л","WBC, ×10⁹/L",0.0,500.0),num("Гемоглобін, г/дл","Hemoglobin, g/dL",0.1,30.0),num("Натрій, ммоль/л","Sodium, mmol/L",50.0,250.0),num("Креатинін, мкмоль/л","Creatinine, µmol/L",1.0,5000.0),num("Глюкоза, ммоль/л","Glucose, mmol/L",0.1,150.0)),"CRP ≥150:4; WBC 15–25:1, >25:2; Hb 11–13.5:1, <11:2; Na <135:2; Cr >141:2; glucose >10:1.",l("≥6 підвищує підозру; ≥8 вища специфічність. Низький бал НЕ виключає некротизуючу інфекцію. За клінічної підозри термінова хірургічна оцінка без очікування бала.","≥6 increases suspicion; ≥8 has higher specificity. A low score does NOT exclude NSTI. Urgent surgical assessment if suspected; do not wait for this score."),listOf(source("Wong et al., 2004","https://doi.org/10.1097/01.CCM.0000129486.35458.7D"),source("Fernando et al., 2019","https://pubmed.ncbi.nlm.nih.gov/29672405/"))){v,_->"LRINEC = "+ClinicalMath.lrinec(d(v,0),d(v,1),d(v,2),d(v,3),d(v,4),d(v,5))+" / 13"},
  Calc("egfr","eGFR",l("CKD-EPI 2021, креатинін","CKD-EPI 2021 creatinine"),listOf(age,sex,scr),"142 × min(Scr/k,1)^α × max(Scr/k,1)^−1.200 × 0.9938^age × (1.012 if female); k=0.7/0.9, α=−0.241/−0.302 (F/M).",renalNote,listOf(source("Inker et al., 2021","https://pubmed.ncbi.nlm.nih.gov/34554658/"),source("NIDDK equations","https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults"))){v,lang->val n=ClinicalMath.egfr(p(v,0),p(v,1)==1,d(v,2));val g=when{n>=90->"G1";n>=60->"G2";n>=45->"G3a";n>=30->"G3b";n>=15->"G4";else->"G5"};fmt(n)+" mL/min/1.73 m² · "+g+"\n"+tr(lang,"Категорія G; не встановлює ХХН без оцінки хронічності та маркерів ураження.","G category; does not establish CKD without chronicity and kidney damage assessment.")},
  Calc("crcl","CrCl",l("Cockcroft–Gault","Cockcroft–Gault"),listOf(age,sex,scr,num("Обрана для формули маса, кг","Clinician-selected dosing weight, kg",10.0,400.0)),"(140 − age) × weight / (72 × Scr) × (0.85 if female)",l("Маса тіла для формули визначається клініцистом відповідно до протоколу (фактична, ідеальна або скоригована). "+renalNote.uk,"Clinician selects weight according to protocol (actual, ideal or adjusted). "+renalNote.en),listOf(source("Cockcroft & Gault, 1976","https://pubmed.ncbi.nlm.nih.gov/1244564/"))){v,_->fmt(ClinicalMath.crcl(p(v,0),p(v,1)==1,d(v,2),d(v,3)))+" mL/min"},
- Calc("abx","Cefazolin",l("Антибіотики · дорослі без діалізу","Antibiotic dosing · adult non-dialysis"),listOf(num("CrCl, мл/хв","CrCl, mL/min",0.0,250.0),pick("Показання за UCSF","UCSF indication",Choice("0",l("Неускладнена грампозитивна інфекція","Uncomplicated gram-positive infection")),Choice("1",l("Грамнегативна або ускладнена грампозитивна інфекція (чутливий збудник)","Gram-negative or complicated gram-positive infection (susceptible organism)"))),pick("Перевірка застосовності","Eligibility check",Choice("1",l("Дорослий, стабільна функція нирок, без діалізу; алергії та показання перевірено","Adult, stable renal function, no dialysis; allergy and indication reviewed")),Choice("0",l("Не відповідає / невідомо","Not eligible / unknown")))),"UCSF adult non-dialysis renal dosing table (CrCl >30; 10–29; <10 mL/min).",l("Лише довідкова схема лікування цефазоліном, не вибір антибіотика чи тривалості. Не для профілактики операції, ГУН або діалізу. Не застосовувати за гіперчутливості до цефазоліну; перевірити тяжкі β-лактамні реакції, посіви, джерело інфекції, масу тіла, місцеві протоколи. Глибокі MSSA-інфекції можуть потребувати інших доз. Тривалість залежить від діагнозу і контролю джерела.","Cefazolin treatment reference only; does not select drug or duration. Not surgical prophylaxis, AKI or dialysis. Avoid in cefazolin hypersensitivity; review severe beta-lactam reactions, cultures, source, weight and local protocols. Deep MSSA infection may require other doses. Duration depends on diagnosis and source control."),listOf(source("UCSF IDMP — Cefazolin","https://idmp.ucsf.edu/content/cefazolin"))){v,lang->
-  val cr=d(v,0);val complicated=p(v,1)==1
-  if(p(v,2)!=1||cr>=30&&cr<=30)tr(lang,"Схему не визначено: перевірте протокол та застосовність (межа 30 у таблиці не визначена).","No regimen: verify protocol and eligibility (30 boundary not defined in source table).")
-  else if(cr>30)(if(complicated)"2 g" else "1 g")+" IV q8h"
-  else if(cr>=10&&cr<=29)(if(complicated)"2 g" else "1 g")+" IV q12h"
-  else if(cr<10)"1 g IV q24h"
-  else tr(lang,"Уточніть граничне значення за протоколом.","Confirm boundary with protocol.")
- },
  *listOf(false,true).map{quick->val name=if(quick)"QuickDASH" else "DASH";val max=if(quick)11 else 30;val min=if(quick)10 else 27
   Calc(name,name,l("Функція верхньої кінцівки · готова анкета","Upper limb function · completed questionnaire"),listOf(num("Кількість відповідей","Answered items",min.toDouble(),max.toDouble(),true),num("Сума балів відповідей (1–5)","Sum of response scores (1–5)",min.toDouble(),(5*max).toDouble(),true)),"[(sum / n) − 1] × 25; n ≥ $min",l("Використовуйте офіційну анкету IWH. 0 — найкраща функція, 100 — найбільші обмеження. Не включайте додаткові модулі роботи/спорту. Тексти анкет не відтворюються.","Use the official IWH questionnaire. 0 = best function, 100 = greatest disability. Do not mix optional work/sport modules. Questionnaire wording is not reproduced."),listOf(source("IWH official scoring instructions","https://dash.iwh.on.ca/scoring-instructions"),source("IWH official questionnaires","https://dash.iwh.on.ca/download"))){v,_->fmt(ClinicalMath.dash(p(v,0),p(v,1),quick))+" / 100"}
  }.toTypedArray(),
- Calc("lefs","LEFS",l("Функція нижньої кінцівки · готова анкета","Lower limb function · completed questionnaire"),(1..20).map{num("Бал відповіді $it (0–4)","Response $it (0–4)",0.0,4.0,true)},"Σ 20 responses (0–4) = 0–80",l("Введіть відповіді з оригінальної анкети. Вищий бал = краща функція. У первинному дослідженні MDC та MCID 9 балів; залежить від популяції. Без відсутніх відповідей.","Enter scores from original questionnaire. Higher = better function. Original study MDC and MCID 9 points; population dependent. No missing responses."),listOf(source("Binkley et al., 1999","https://pubmed.ncbi.nlm.nih.gov/10201543/"))){v,_->ClinicalMath.lefs(v.map{it.toInt()}).toString()+" / 80"},
+ Calc("lefs","LEFS",l("Функція нижньої кінцівки · готова анкета","Lower limb function · completed questionnaire"),(1..20).map{num("Бал відповіді $it (0–4)","Response $it (0–4)",0.0,4.0,true)},"Σ 20 responses (0–4) = 0–80",l("Введіть відповіді з оригінальної анкети. Вищий бал = краща функція. У первинному дослідженні MDC та MCID 9 балів; залежить від популяції. Без відсутніх відповідей.","Enter scores from original questionnaire. Higher = better function. Original study MDC and MCID 9 points; population dependent. No missing responses."),listOf(source("LEFS — RehabMeasures Database","https://www.sralab.org/rehabilitation-measures/lower-extremity-functional-scale"),source("Binkley et al., 1999","https://pubmed.ncbi.nlm.nih.gov/10201543/"))){v,_->ClinicalMath.lefs(v.map{it.toInt()}).toString()+" / 80"},
  Calc("rust","RUST",l("Рентгенологічна консолідація великогомілкової кістки","Radiographic Union Score for Tibial fractures"),listOf(l("Медіальна (AP)","Medial (AP)"),l("Латеральна (AP)","Lateral (AP)"),l("Передня (LAT)","Anterior (LAT)"),l("Задня (LAT)","Posterior (LAT)")).map{Field(it,listOf(ch(1,"Лінія перелому, мозолі немає","Fracture line, no callus"),ch(2,"Мозоль, лінія перелому видима","Callus, fracture line visible"),ch(3,"Містковий мозоль, лінія відсутня","Bridging callus, no fracture line")))},"Σ four cortices, 1–3 each = 4–12",l("Вищий бал означає більше рентгенологічних ознак зрощення. Початково валідовано для діафізарних переломів великогомілкової кістки після інтрамедулярної фіксації. Не самостійний дозвіл на навантаження.","Higher score indicates more radiographic healing. Originally validated for tibial shaft fractures after IM fixation. Not a standalone clearance for weight bearing."),listOf(source("Whelan et al., 2010","https://pubmed.ncbi.nlm.nih.gov/19996801/"))){v,_->ClinicalMath.rust(v.map{it.toInt()}).toString()+" / 12"},
  Calc("follow","Follow-up planner",l("Дата контрольного огляду","Follow-up date"),listOf(Field(l("Дата травми / операції (YYYY-MM-DD)","Injury / surgery date (YYYY-MM-DD)"),date=true),num("Інтервал, днів","Interval, days",0.0,3650.0,true)),"LocalDate + clinician-selected days",l("Це календарна арифметика, не клінічна шкала. Інтервал обирає лікар відповідно до конкретного перелому, фіксації та стану рани. Не генерує автоматичних рекомендацій.","Calendar arithmetic, not a clinical score. Clinician chooses interval for fracture, fixation and wound status. No automatic clinical schedule."),listOf(source("AO Surgery Reference — procedure-specific aftercare","https://surgeryreference.aofoundation.org/"))){v,_->ClinicalMath.followup(v[0],v[1].toLong()).toString()}
 )
 private data class Group(val name:L,val ids:List<String>)
 private val groups=listOf(
  Group(l("Травма та зрощення","Trauma & healing"),listOf("gcs","iss","niss","mess","rust")),
- Group(l("Інфекція","Infection"),listOf("lrinec","abx")),
+ Group(l("Інфекція","Infection"),listOf("lrinec")),
  Group(l("Ниркова функція","Renal function"),listOf("renal")),
  Group(l("Функціональні шкали","Functional scores"),listOf("DASH","QuickDASH","lefs")),
  Group(l("Ризик та спостереження","Risk & follow-up"),listOf("caprini","follow"))
 )
 private fun catalogForUi():List<Calc>{
- val all=calculators
+ val all=calculators.map{original->when(original.id){
+  "DASH","QuickDASH","lefs"->functionalCounts(original)
+  else->original
+ }}
  val e=all.first{it.id=="egfr"};val c=all.first{it.id=="crcl"}
  val renal=Calc("renal","eGFR / CrCl",l("CKD-EPI 2021 · Cockcroft–Gault","CKD-EPI 2021 · Cockcroft–Gault"),c.fields,e.formula+"\n\n"+c.formula,c.note,(e.sources+c.sources).distinct()){v,lang->
   val result=e.result(v.take(3),lang)
@@ -108,7 +103,7 @@ private fun fieldValid(calc:Calc,i:Int,v:String):Boolean{
 }
 private fun groupIcon(id:String)=when(id){
  "gcs","iss","niss","mess","rust"->Icons.Outlined.MedicalServices
- "lrinec","abx"->Icons.Outlined.Science
+ "lrinec"->Icons.Outlined.Science
  "renal"->Icons.Outlined.WaterDrop
  "DASH","QuickDASH","lefs"->Icons.Outlined.AccessibilityNew
  "follow"->Icons.Outlined.CalendarToday
@@ -150,24 +145,25 @@ private fun groupIcon(id:String)=when(id){
  }else key(calc.id){
   val values=remember{mutableStateListOf<String>().apply{repeat(calc.fields.size){add("")}}}
   var details by remember{mutableStateOf(false)}
-  var cefConfirmed by remember{mutableStateOf(false)}
   val answered=calc.fields.indices.count{i->fieldValid(calc,i,values[i])}
   val valid=answered==calc.fields.size
-  val result=if(valid&&(calc.id!="abx"||cefConfirmed))runCatching{calc.result(values.toList(),lang)}.getOrElse{t("Перевірте введені значення","Check input values")}else null
+  val complete=valid&&countsComplete(calc.id,values.toList())
+ val result=if(complete)runCatching{calc.result(values.toList(),lang)}.getOrElse{t("Перевірте введені значення","Check input values")}else null
   Column(modifier.fillMaxSize().padding(top=insets.calculateTopPadding(),bottom=insets.calculateBottomPadding()).imePadding()){
    Row(Modifier.fillMaxWidth().padding(horizontal=10.dp),verticalAlignment=Alignment.CenterVertically){
     IconButton(onClick={selected=null}){Icon(Icons.Outlined.ArrowBack,t("Назад","Back"))}
     Column(Modifier.weight(1f)){Text(calc.title,style=MaterialTheme.typography.titleLarge,color=colors.onSurface);Text(calc.subtitle.get(lang),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)}
-    IconButton(onClick={values.indices.forEach{values[it]=""};cefConfirmed=false}){Icon(Icons.Outlined.Refresh,t("Скинути","Reset"))}
+    IconButton(onClick={values.indices.forEach{values[it]=""}}){Icon(Icons.Outlined.Refresh,t("Скинути","Reset"))}
    }
    LinearProgressIndicator(progress={answered.toFloat()/calc.fields.size},modifier=Modifier.fillMaxWidth().height(2.dp))
    LazyColumn(Modifier.weight(1f).fillMaxWidth(),contentPadding=PaddingValues(horizontal=18.dp,vertical=14.dp),verticalArrangement=Arrangement.spacedBy(15.dp)){
-    if(calc.id=="abx")item{Text(t("Довідкова схема лише для зазначених показань. Перевірте чинний протокол UCSF перед призначенням.","Reference regimen for listed indications only. Check current UCSF protocol before prescribing."),color=colors.onSurfaceVariant,style=MaterialTheme.typography.bodyMedium)}
-    items(calc.fields.size){i->
+    item{CalculatorIntro(calc,lang,context)}
+   items(calc.fields.size){i->
      val f=calc.fields[i]
-     val set:(String)->Unit={v->values[i]=v;cefConfirmed=false}
+     val set:(String)->Unit={v->values[i]=v;if(calc.id=="mess"&&i==1){if(v=="0")values[2]="0" else if(values[2]=="0")values[2]=""}}
      Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
       Text(f.label.get(lang),style=MaterialTheme.typography.titleMedium,color=colors.onSurface)
+      fieldHelp(calc.id,i)?.let{Text(it.get(lang),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)}
       if(f.date){
        OutlinedButton(onClick={
         val date=runCatching{java.time.LocalDate.parse(values[i])}.getOrDefault(java.time.LocalDate.now())
@@ -176,8 +172,13 @@ private fun groupIcon(id:String)=when(id){
       }else if(calc.id=="follow"&&i==1){
        FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){listOf(14 to t("2 тижні","2 weeks"),42 to t("6 тижнів","6 weeks"),90 to t("90 днів","90 days"),180 to t("180 днів","180 days")).forEach{(n,label)->FilterChip(selected=values[i]==n.toString(),onClick={set(n.toString())},label={Text(label)})}}
        NumberEntry(f,values[i],lang,set,false)
-      }else if(calc.id in setOf("iss","niss","lefs")){
-       FlowRow(horizontalArrangement=Arrangement.spacedBy(5.dp)){(f.min.toInt()..f.max.toInt()).forEach{n->FilterChip(selected=values[i]==n.toString(),onClick={set(n.toString())},label={Text(n.toString())})}}
+      }else if(calc.id in setOf("iss","niss")){
+       FlowRow(horizontalArrangement=Arrangement.spacedBy(5.dp)){(0..6).forEach{n->FilterChip(selected=values[i]==n.toString(),onClick={set(n.toString())},label={Text(n.toString())})}}
+       Text(values[i].toIntOrNull()?.let{aisLabels[it].get(lang)}?:t("Оберіть встановлений ступінь AIS","Select the established AIS severity"),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)
+      }else if(calc.id=="mess"&&i==2&&values[1]=="0"){
+       Text(t("Ішемії немає — 0 год","No ischemia — 0 h"),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)
+      }else if(calc.id in setOf("DASH","QuickDASH","lefs","caprini")){
+       CountEntry(f,values[i],lang,set)
       }else if(f.choices.isNotEmpty()){
        if(calc.id=="renal"&&i==1){
         FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){f.choices.forEach{c->FilterChip(selected=values[i]==c.value,onClick={set(c.value)},label={Text(c.name.get(lang))})}}
@@ -192,7 +193,7 @@ private fun groupIcon(id:String)=when(id){
       }else NumberEntry(f,values[i],lang,set,calc.id=="renal"&&i==3)
      }
     }
-    if(calc.id=="abx"&&valid)item{Row(verticalAlignment=Alignment.CenterVertically){Checkbox(checked=cefConfirmed,onCheckedChange={cefConfirmed=it});Text(t("Підтверджую перевірку показань та протоколу","I have checked indication and protocol"),style=MaterialTheme.typography.bodyMedium)}}
+    if(calc.id in setOf("DASH","QuickDASH","lefs"))item{Text(t("Враховано відповідей: ","Responses counted: ")+values.sumOf{it.toIntOrNull()?:0}+" / "+if(calc.id=="DASH")"30" else if(calc.id=="QuickDASH")"11" else "20",style=MaterialTheme.typography.bodyMedium,color=colors.primary)}
     item{Text(t("Інтерпретація та обмеження","Interpretation and limitations"),style=MaterialTheme.typography.titleMedium,color=colors.primary);Text(calc.note.get(lang),style=MaterialTheme.typography.bodyMedium,color=colors.onSurface)}
     item{TextButton(onClick={details=!details}){Text(t("Формула та першоджерела","Formula and references"));Spacer(Modifier.width(8.dp));Icon(if(details)Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,null)}}
     if(details)item{Text(calc.formula,style=MaterialTheme.typography.bodyMedium);calc.sources.forEach{(label,url)->TextButton(onClick={runCatching{context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(url)))}}){Text(label)}}}
@@ -201,7 +202,7 @@ private fun groupIcon(id:String)=when(id){
     Column(Modifier.fillMaxWidth().padding(horizontal=18.dp,vertical=12.dp)){
      Text(t("Результат","Result"),style=MaterialTheme.typography.labelLarge,color=colors.onSurfaceVariant)
      if(result!=null)Text(result,style=MaterialTheme.typography.titleLarge,color=colors.onSurface,fontWeight=FontWeight.Medium)
-     else Text(if(valid)t("Підтвердіть застосовність","Confirm eligibility")else t("Заповніть необхідні поля","Complete required fields"),style=MaterialTheme.typography.bodyMedium)
+     else Text(if(valid&&!complete)t("Перевірте загальну кількість відповідей","Check total response count")else t("Заповніть необхідні поля","Complete required fields"),style=MaterialTheme.typography.bodyMedium)
     }
    }
   }
@@ -212,4 +213,61 @@ private fun groupIcon(id:String)=when(id){
  val parsed=value.replace(',','.').toDoubleOrNull()
  val invalid=value.isNotBlank()&&(parsed==null||!parsed.isFinite()||parsed !in f.min..f.max||(f.whole&&value.toIntOrNull()==null))
  OutlinedTextField(value=value,onValueChange=onChange,modifier=Modifier.fillMaxWidth(),singleLine=true,shape=RoundedCornerShape(12.dp),isError=invalid,placeholder={Text(if(optional)tr(lang,"Необов’язково","Optional")else tr(lang,"Введіть значення","Enter value"))},supportingText={if(invalid)Text(tr(lang,"Допустимий діапазон: ","Allowed range: ")+f.min.toString()+"–"+f.max.toString())},keyboardOptions=KeyboardOptions(keyboardType=if(f.whole)KeyboardType.Number else KeyboardType.Decimal,imeAction=ImeAction.Next))
+}
+
+private val aisLabels=listOf(l("0 — ушкодження відсутнє","0 — no injury"),l("1 — незначне","1 — minor"),l("2 — помірне","2 — moderate"),l("3 — серйозне","3 — serious"),l("4 — тяжке","4 — severe"),l("5 — критичне","5 — critical"),l("6 — максимальна тяжкість","6 — maximal severity"))
+private fun countsComplete(id:String,v:List<String>):Boolean {
+ if(id !in setOf("DASH","QuickDASH","lefs"))return true
+ val n=v.sumOf{it.toIntOrNull()?:0}
+ return when(id){"DASH"->n in 27..30;"QuickDASH"->n in 10..11;else->n==20}
+}
+private fun functionalCounts(original:Calc):Calc{
+ val lefs=original.id=="lefs";val total=if(lefs)20 else if(original.id=="QuickDASH")11 else 30
+ val labels=if(lefs)listOf(l("Неможливо / вкрай важко","Unable or extreme difficulty"),l("Значні труднощі","Considerable difficulty"),l("Помірні труднощі","Moderate difficulty"),l("Невеликі труднощі","Slight difficulty"),l("Без труднощів","No difficulty"))
+ else listOf(l("1 — найменші обмеження / симптоми","1 — least difficulty / symptoms"),l("2 — легкий ступінь","2 — mild"),l("3 — помірний ступінь","3 — moderate"),l("4 — виражений ступінь","4 — severe"),l("5 — найбільші обмеження / симптоми","5 — greatest difficulty / symptoms"))
+ val fields=labels.mapIndexed{i,label->Field(if(lefs)l("$i · "+label.uk,"$i · "+label.en)else label,min=0.0,max=total.toDouble(),whole=true)}
+ return original.copy(fields=fields,result={v,_->val counts=v.map{it.toInt()};val n=counts.sum();val sum=counts.mapIndexed{i,c->c*(if(lefs)i else i+1)}.sum();if(lefs){require(n==20);"$sum / 80"}else fmt(ClinicalMath.dash(n,sum,original.id=="QuickDASH"))+" / 100"})
+}
+private fun fieldHelp(id:String,i:Int):L?=when(id){
+ "caprini"->listOf(
+ l("Приклади: вік 41–60 років, ІМТ >25, варикоз. Порахуйте всі підтверджені пункти саме групи 1 за офіційною формою.","Examples: age 41–60, BMI >25, varicose veins. Count all confirmed group-1 items on the official form."),
+ l("Приклади: вік 61–74 роки, злоякісна пухлина в анамнезі або зараз. Застосуйте уточнення офіційної форми.","Examples: age 61–74, past or current malignancy. Apply the official form's qualifications."),
+ l("Приклади: вік ≥75 років, попередні ТГВ/ТЕЛА, сімейний анамнез тромбозу. Повторні події можуть рахуватися окремо за формою.","Examples: age ≥75, prior DVT/PE, family history of thrombosis. Separate events may count separately under form rules."),
+ l("Приклади: перелом стегна, таза чи ноги; планове ендопротезування нижньої кінцівки. Перевірте строки, винятки та взаємозалежні пункти у формі.","Examples: hip, pelvis or leg fracture; elective lower-limb arthroplasty. Check timing, exclusions and overlapping items in the form.")
+ ).getOrNull(i)
+ "mess"->when(i){2->l("Час від початку ішемії; понад 6 год подвоює тільки ішемічний компонент. Не затримуйте реваскуляризацію.","Time since ischemia began; >6 h doubles only the ischemia component. Do not delay revascularization.");4->l("Вік <30: 0; 30–50: 1; >50: 2 бали.","Age <30: 0; 30–50: 1; >50: 2 points.");else->null}
+ "lrinec"->listOf(l("С-реактивний білок; ≥150 = 4 бали.","C-reactive protein; ≥150 = 4 points."),l("15–25 = 1; >25 = 2 бали.","15–25 = 1; >25 = 2 points."),l("Якщо лабораторія подає г/л, поділіть на 10. 11–13,5 = 1; <11 = 2.","Divide g/L by 10. 11–13.5 = 1; <11 = 2."),l("Менше 135 = 2 бали.","Below 135 = 2 points."),l("Понад 141 = 2 бали. Мг/дл × 88,4 = мкмоль/л.","Above 141 = 2 points. mg/dL × 88.4 = µmol/L."),l("Понад 10 = 1 бал. Мг/дл ÷ 18 ≈ ммоль/л.","Above 10 = 1 point. mg/dL ÷ 18 ≈ mmol/L.")).getOrNull(i)
+ "renal"->when(i){0->l("Повних років; тільки дорослі.","Completed years; adults only.");2->l("Креатинін сироватки. Якщо результат у мкмоль/л, поділіть на 88,4. Наприклад, 88,4 = 1 мг/дл.","Serum creatinine. Divide µmol/L by 88.4 (88.4 = 1 mg/dL).");3->l("Для CrCl — маса, обрана лікарем відповідно до протоколу; для eGFR маса не потрібна.","For CrCl, clinician-selected weight per protocol; eGFR does not require weight.");else->null}
+ "rust"->l("Оберіть оцінку цієї кортикальної поверхні на зазначеній проєкції.","Assess this cortex on the specified radiographic projection.")
+ "follow"->if(i==1)l("Інтервал задає лікар; готові числа — лише календарні варіанти.","Clinician-selected interval; presets are calendar shortcuts only.")else null
+ else->null
+}
+@Composable private fun CalculatorIntro(calc:Calc,lang:String,context:android.content.Context){
+ fun t(uk:String,en:String)=tr(lang,uk,en)
+ val colors=MaterialTheme.colorScheme
+ when(calc.id){
+  "iss","niss"->{
+   Text(t("Використовуйте AIS, встановлений за відповідною редакцією довідника. Це не суб'єктивна шкала болю. 0 — лише коли ушкодження немає.","Use AIS established from the applicable manual edition. This is not a subjective pain scale. Use 0 only when no injury is present."),style=MaterialTheme.typography.bodyMedium)
+   Column(Modifier.fillMaxWidth().padding(top=8.dp),verticalArrangement=Arrangement.spacedBy(3.dp)){aisLabels.forEach{Text(it.get(lang),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)}}
+   TextButton(onClick={runCatching{context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("https://www.aaam.org/ais/about")))}}){Text(t("Довідка AIS (AAAM)","AIS reference (AAAM)"))}
+  }
+  "DASH","QuickDASH","lefs","caprini"->{
+   Text(if(calc.id=="caprini")t("Спочатку пройдіть повну форму 2013. Нижче внесіть кількість підтверджених пунктів кожної ваги, включно з нулем. Приклади не є повним переліком.","Complete the 2013 form first. Enter the number of confirmed items at each weight, including zero. Examples are not exhaustive.")else t("Відкрийте оригінальну анкету, заповніть її та порахуйте, скільки відповідей має кожен бал. Внесіть ці кількості нижче, включно з нулем. Звіряйте зміст кожної відповіді з анкетою.","Open and complete the original questionnaire, then count how many answers received each score. Enter those counts, including zero. Use the exact response meaning on the form."),style=MaterialTheme.typography.bodyMedium)
+   val url=when(calc.id){"caprini"->"https://pmc.ncbi.nlm.nih.gov/articles/PMC6714938/";"lefs"->"https://www.sralab.org/rehabilitation-measures/lower-extremity-functional-scale";else->"https://www.dash.iwh.on.ca/download"}
+   FilledTonalButton(onClick={runCatching{context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(url)))}},modifier=Modifier.fillMaxWidth()){Text(t("Відкрити анкету та інструкції","Open questionnaire and instructions"))}
+  }
+  "gcs"->Text(t("Оберіть найкращу зафіксовану відповідь для кожного компонента. NT — неможливо перевірити, не нуль балів.","Choose the best observed response for each component. NT means not testable, not zero points."),style=MaterialTheme.typography.bodyMedium)
+  "lrinec"->Text(t("Внесіть лабораторні значення в указаних одиницях. Низький бал не виключає некротизуючу інфекцію.","Enter laboratory results in the stated units. A low score does not rule out necrotizing infection."),style=MaterialTheme.typography.bodyMedium)
+  "rust"->Text(t("Оцініть чотири кортикальні поверхні: дві на AP та дві на бічній рентгенограмі.","Assess four cortices: two on AP and two on lateral radiographs."),style=MaterialTheme.typography.bodyMedium)
+  else->Unit
+ }
+}
+@Composable private fun CountEntry(f:Field,value:String,lang:String,set:(String)->Unit){
+ val n=value.toIntOrNull()
+ Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){
+  OutlinedButton(onClick={set(((n?:0)-1).coerceAtLeast(0).toString())},enabled=n!=null&&n>0){Text("−")}
+  OutlinedTextField(value=value,onValueChange={set(it)},modifier=Modifier.weight(1f),singleLine=true,shape=RoundedCornerShape(12.dp),placeholder={Text(tr(lang,"Кількість","Count"))},isError=value.isNotBlank()&&(n==null||n<0||n>f.max.toInt()),keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Number))
+  OutlinedButton(onClick={set(((n?:0)+1).coerceAtMost(f.max.toInt()).toString())},enabled=n==null||n<f.max.toInt()){Text("+")}
+  TextButton(onClick={set("0")}){Text("0")}
+ }
 }
