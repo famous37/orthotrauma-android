@@ -119,8 +119,6 @@ private val sections=listOf(
  fun t(uk:String,en:String)=if(lang=="uk")uk else en
  var theme by remember{mutableStateOf(prefs.getString("theme","system")?:"system")}
  var fontPercent by remember{mutableIntStateOf(prefs.getInt("font_percent",100).coerceIn(85,130))}
- val fontFactor=fontPercent/100f
- fun scaled(n:Int)=(n*fontFactor).sp
  val dark=theme=="dark"||theme=="amoled"||theme=="system"&&isSystemInDarkTheme()
  val bg=if(theme=="amoled")Color.Black else if(dark)Color(0xFF101C20) else Color(0xFFF5F9F8)
  val panel=if(dark)Color(0xFF192B30) else Color(0xFFE8F1EF)
@@ -176,20 +174,13 @@ private val sections=listOf(
  fun search(){if(query.isNotBlank())open(SITE+"search?q="+Uri.encode(query.trim()))}
  fun share(){context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,currentTitle+"\n"+currentUrl),null))}
  val colors=if(dark)darkColorScheme(primary=accent,onPrimary=Color(0xFF103733),primaryContainer=Color(0xFF244B47),onPrimaryContainer=Color(0xFFC6F1E9),secondary=accent,secondaryContainer=Color(0xFF28413E),onSecondaryContainer=Color(0xFFD1E8E3),surface=bg,background=bg,onSurface=Color(0xFFE5F0EE),onBackground=Color(0xFFE5F0EE),surfaceVariant=panel,onSurfaceVariant=Color(0xFFD1E2DF),outline=Color(0xFF708984))else lightColorScheme(primary=accent,onPrimary=Color.White,primaryContainer=Color(0xFFD6EBE5),onPrimaryContainer=Color(0xFF144B45),secondary=accent,secondaryContainer=Color(0xFFDCECE7),onSecondaryContainer=Color(0xFF184842),surface=bg,background=bg,onSurface=Color(0xFF142B29),onBackground=Color(0xFF142B29),surfaceVariant=panel,onSurfaceVariant=Color(0xFF344D49),outline=Color(0xFF819994))
- val baseTypography=Typography()
- fun type(s:androidx.compose.ui.text.TextStyle,size:Int,line:Int,weight:FontWeight)=s.copy(fontFamily=FontFamily.SansSerif,fontSize=scaled(size),lineHeight=scaled(line),fontWeight=weight,letterSpacing=0.sp)
- val typography=baseTypography.copy(
-  displayLarge=type(baseTypography.displayLarge,40,48,FontWeight.Medium),displayMedium=type(baseTypography.displayMedium,36,44,FontWeight.Medium),displaySmall=type(baseTypography.displaySmall,32,40,FontWeight.Medium),
-  headlineLarge=type(baseTypography.headlineLarge,28,36,FontWeight.SemiBold),headlineMedium=type(baseTypography.headlineMedium,25,32,FontWeight.SemiBold),headlineSmall=type(baseTypography.headlineSmall,23,30,FontWeight.SemiBold),
-  titleLarge=type(baseTypography.titleLarge,21,28,FontWeight.SemiBold),titleMedium=type(baseTypography.titleMedium,17,24,FontWeight.Medium),titleSmall=type(baseTypography.titleSmall,14,20,FontWeight.Medium),
-  bodyLarge=type(baseTypography.bodyLarge,16,24,FontWeight.Normal),bodyMedium=type(baseTypography.bodyMedium,15,22,FontWeight.Normal),bodySmall=type(baseTypography.bodySmall,14,20,FontWeight.Normal),
-  labelLarge=type(baseTypography.labelLarge,14,20,FontWeight.Medium),labelMedium=type(baseTypography.labelMedium,14,20,FontWeight.Medium),labelSmall=type(baseTypography.labelSmall,13,19,FontWeight.Medium))
+ val typography=remember(fontPercent){OrthoUi.typography(fontPercent)}
  MaterialTheme(colorScheme=colors,typography=typography){
  if(updateDialog&&update!=null&&!immersive){val u=update!!;AlertDialog(onDismissRequest={updateDialog=false},title={Text(t("Доступне оновлення","Update available"))},text={Text(u.tag)},confirmButton={TextButton(onClick={updateDialog=false;context.openExternal(u.url)}){Text(t("Завантажити","Download"))}},dismissButton={TextButton(onClick={updateDialog=false}){Text(t("Пізніше","Later"))}})}
  if(clearHistoryDialog && page=="history"){
   AlertDialog(
    onDismissRequest={clearHistoryDialog=false},
-   icon={Icon(painterResource(R.drawable.ic_trash),null)},
+   icon={OrthoIcon(R.drawable.ic_trash,null)},
    title={Text(t("Очистити історію?","Clear history?"))},
    text={Text(t("Усі записи історії перегляду буде видалено. Закладки залишаться.","All browsing history will be removed. Bookmarks will be kept."))},
    confirmButton={TextButton(onClick={
@@ -217,10 +208,10 @@ private val sections=listOf(
       Box{
        ChromeIcon(R.drawable.ic_more,t("Дії","Actions")){moreMenu=true}
        DropdownMenu(expanded=moreMenu,onDismissRequest={moreMenu=false}){
-        DropdownMenuItem(text={Text(t("Вперед","Forward"))},leadingIcon={Icon(painterResource(R.drawable.ic_forward),null)},enabled=canForward,onClick={moreMenu=false;web?.goForward()})
-        DropdownMenuItem(text={Text(t("Оновити","Reload"))},leadingIcon={Icon(painterResource(R.drawable.ic_reload),null)},onClick={moreMenu=false;failed=false;web?.reload()})
-        DropdownMenuItem(text={Text(t("Поділитися","Share"))},leadingIcon={Icon(painterResource(R.drawable.ic_share),null)},onClick={moreMenu=false;share()})
-        DropdownMenuItem(text={Text(t("Відкрити у браузері","Open in browser"))},leadingIcon={Icon(painterResource(R.drawable.ic_external),null)},onClick={moreMenu=false;context.openExternal(currentUrl)})
+        DropdownMenuItem(text={Text(t("Вперед","Forward"))},leadingIcon={OrthoIcon(R.drawable.ic_forward,null)},enabled=canForward,onClick={moreMenu=false;web?.goForward()})
+        DropdownMenuItem(text={Text(t("Оновити","Reload"))},leadingIcon={OrthoIcon(R.drawable.ic_reload,null)},onClick={moreMenu=false;failed=false;web?.reload()})
+        DropdownMenuItem(text={Text(t("Поділитися","Share"))},leadingIcon={OrthoIcon(R.drawable.ic_share,null)},onClick={moreMenu=false;share()})
+        DropdownMenuItem(text={Text(t("Відкрити у браузері","Open in browser"))},leadingIcon={OrthoIcon(R.drawable.ic_external,null)},onClick={moreMenu=false;context.openExternal(currentUrl)})
        }
       }
      }
@@ -238,7 +229,7 @@ private val sections=listOf(
       @Composable fun nav(icon:Int,label:String,active:Boolean,onClick:()->Unit){
        val tint by animateColorAsState(if(active)accent else colors.onSurface,tween(150),label="navTint")
        val fill by animateColorAsState(if(active)colors.primaryContainer.copy(alpha=.65f)else Color.Transparent,tween(150),label="navFill")
-       IconButton(onClick=onClick,modifier=Modifier.size(48.dp).semantics{selected=active}){Box(Modifier.size(40.dp),contentAlignment=Alignment.Center){Box(Modifier.matchParentSize().clip(RoundedCornerShape(50)).background(fill));Icon(painterResource(icon),label,modifier=Modifier.size(26.dp).align(Alignment.Center),tint=tint)}}
+       IconButton(onClick=onClick,modifier=Modifier.size(OrthoUi.TouchTarget).semantics{selected=active}){Box(Modifier.size(40.dp),contentAlignment=Alignment.Center){Box(Modifier.matchParentSize().clip(RoundedCornerShape(50)).background(fill));OrthoIcon(icon,label,modifier=Modifier.align(Alignment.Center),size=OrthoUi.NavigationIcon,tint=tint)}}
       }
       nav(R.drawable.nav_home,t("Головна","Home"),page=="home"){page="home"}
       nav(R.drawable.nav_web,t("Вебсайт","Website"),page=="web"){if(page!="web")open(currentUrl)}
@@ -275,7 +266,7 @@ private val sections=listOf(
      settings.mixedContentMode=WebSettings.MIXED_CONTENT_NEVER_ALLOW
      settings.setSupportMultipleWindows(false)
      settings.javaScriptCanOpenWindowsAutomatically=false
-     settings.builtInZoomControls=true;settings.displayZoomControls=false;settings.textZoom=fontPercent
+     settings.builtInZoomControls=true;settings.displayZoomControls=false;settings.textZoom=fontPercent;settings.standardFontFamily="sans-serif";settings.sansSerifFontFamily="sans-serif"
      settings.cacheMode=WebSettings.LOAD_DEFAULT
      val threshold=(resources.displayMetrics.density*40).toInt().coerceAtLeast(1)
      var lastTouch=0L
@@ -313,40 +304,40 @@ private val sections=listOf(
      web=this
     }},update={v->v.settings.textZoom=fontPercent;if(v.tag!=serial){v.tag=serial;v.loadUrl(request,mapOf("Accept-Language" to if(latestLang=="uk")"uk,en;q=0.8" else "en,uk;q=0.8"))}},onRelease={v->if(web===v)web=null;v.destroy()})
    }
-  }else if(page=="calculators"){ClinicalCalculators(lang,Modifier.fillMaxSize(),padding)}else LazyColumn(Modifier.fillMaxHeight().widthIn(max=900.dp).fillMaxWidth().padding(padding),contentPadding=PaddingValues(start=20.dp,end=20.dp,top=12.dp,bottom=12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
+  }else if(page=="calculators"){ClinicalCalculators(lang,Modifier.fillMaxSize(),padding)}else LazyColumn(Modifier.fillMaxHeight().widthIn(max=900.dp).fillMaxWidth().padding(padding),contentPadding=PaddingValues(start=OrthoUi.ScreenPadding,end=OrthoUi.ScreenPadding,top=12.dp,bottom=12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
    if(page=="home"){
-    item{Row(verticalAlignment=Alignment.CenterVertically){Column(Modifier.weight(1f)){Text(t("Клінічний довідник","Clinical Reference"),style=MaterialTheme.typography.headlineSmall,fontWeight=FontWeight.Medium);Text("Dr. Vasyl Shlemko",style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}}}
-    item{Surface(onClick={page="calculators"},shape=RoundedCornerShape(16.dp),color=colors.primaryContainer.copy(alpha=.55f)){Row(Modifier.fillMaxWidth().padding(14.dp),verticalAlignment=Alignment.CenterVertically){Icon(painterResource(R.drawable.nav_calc),null,tint=accent,modifier=Modifier.size(26.dp));Spacer(Modifier.width(12.dp));Column(Modifier.weight(1f)){Text(t("Клінічні калькулятори","Clinical calculators"),style=MaterialTheme.typography.titleMedium);Text(t("Шкали та розрахунки · офлайн","Scores and calculations · offline"),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)};Icon(painterResource(R.drawable.ic_chevron),null,tint=accent)}}}
-    item{OutlinedTextField(query,{query=it},Modifier.fillMaxWidth(),shape=RoundedCornerShape(14.dp),singleLine=true,placeholder={Text(t("Пошук на сайті","Search website"))},leadingIcon={Icon(painterResource(R.drawable.ic_search),null)},trailingIcon={IconButton(onClick={search()}){Icon(painterResource(R.drawable.ic_forward),t("Шукати","Search"))}},keyboardOptions=KeyboardOptions(imeAction=ImeAction.Search),keyboardActions=KeyboardActions(onSearch={search()}))}
-    item{FilledTonalButton(onClick={open(SITE)},modifier=Modifier.fillMaxWidth(),shape=RoundedCornerShape(16.dp)){Icon(painterResource(R.drawable.nav_web),null,modifier=Modifier.size(24.dp));Spacer(Modifier.width(10.dp));Text(t("Усі публікації · drshlemko.com","All publications · drshlemko.com"));Spacer(Modifier.weight(1f));Icon(painterResource(R.drawable.ic_chevron),null)}}
+    item{Row(verticalAlignment=Alignment.CenterVertically){Column(Modifier.weight(1f)){Text(t("Клінічний довідник","Clinical Reference"),style=MaterialTheme.typography.headlineSmall);Text("Dr. Vasyl Shlemko",style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}}}
+    item{Surface(onClick={page="calculators"},shape=RoundedCornerShape(16.dp),color=colors.primaryContainer.copy(alpha=.55f)){Row(Modifier.fillMaxWidth().padding(14.dp),verticalAlignment=Alignment.CenterVertically){OrthoListIcon(R.drawable.nav_calc,accent);Spacer(Modifier.width(OrthoUi.ListIconGap));Column(Modifier.weight(1f)){Text(t("Клінічні калькулятори","Clinical calculators"),style=MaterialTheme.typography.titleMedium);Text(t("Шкали та розрахунки · офлайн","Scores and calculations · offline"),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)};OrthoIcon(R.drawable.ic_chevron,null,tint=accent,size=OrthoUi.Chevron)}}}
+    item{OutlinedTextField(query,{query=it},Modifier.fillMaxWidth(),shape=RoundedCornerShape(OrthoUi.FieldRadius),singleLine=true,textStyle=MaterialTheme.typography.bodyLarge,placeholder={Text(t("Пошук на сайті","Search website"))},leadingIcon={OrthoIcon(R.drawable.ic_search,null)},trailingIcon={IconButton(onClick={search()}){OrthoIcon(R.drawable.ic_forward,t("Шукати","Search"))}},keyboardOptions=KeyboardOptions(imeAction=ImeAction.Search),keyboardActions=KeyboardActions(onSearch={search()}))}
+    item{FilledTonalButton(onClick={open(SITE)},modifier=Modifier.fillMaxWidth(),shape=RoundedCornerShape(16.dp)){OrthoIcon(R.drawable.nav_web,null,size=OrthoUi.ActionIcon);Spacer(Modifier.width(10.dp));Text(t("Усі публікації · drshlemko.com","All publications · drshlemko.com"));Spacer(Modifier.weight(1f));OrthoIcon(R.drawable.ic_chevron,null,size=OrthoUi.Chevron)}}
     item{Spacer(Modifier.height(8.dp));Text(t("Розділи","Browse"),style=MaterialTheme.typography.labelLarge,color=colors.onSurfaceVariant)}
     items(sections,key={it.path}){section->
      Surface(onClick={open(SITE+section.path)},shape=RoundedCornerShape(12.dp),color=Color.Transparent,contentColor=colors.onSurface){
-      Row(Modifier.fillMaxWidth().heightIn(min=58.dp).padding(horizontal=8.dp,vertical=9.dp),verticalAlignment=Alignment.CenterVertically){
-       Box(Modifier.size(40.dp),contentAlignment=Alignment.Center){Icon(painterResource(section.icon),null,tint=accent,modifier=Modifier.size(34.dp))}
-       Spacer(Modifier.width(16.dp))
+      Row(Modifier.fillMaxWidth().heightIn(min=OrthoUi.ListMinHeight).padding(horizontal=8.dp,vertical=10.dp),verticalAlignment=Alignment.CenterVertically){
+       OrthoListIcon(section.icon,accent)
+       Spacer(Modifier.width(OrthoUi.ListIconGap))
        Text(if(lang=="uk")section.uk else section.en,Modifier.weight(1f),style=MaterialTheme.typography.titleMedium)
-       Icon(painterResource(R.drawable.ic_chevron),null,tint=colors.onSurfaceVariant,modifier=Modifier.size(19.dp))
+       OrthoIcon(R.drawable.ic_chevron,null,tint=colors.onSurfaceVariant,size=OrthoUi.Chevron)
       }
      }
-     HorizontalDivider(color=colors.outline.copy(alpha=.24f),modifier=Modifier.padding(start=64.dp))
+     HorizontalDivider(color=colors.outline.copy(alpha=.24f),modifier=Modifier.padding(start=60.dp))
     }
-    item{TextButton(onClick={page="history"}){Icon(painterResource(R.drawable.ic_history),null,modifier=Modifier.size(20.dp));Spacer(Modifier.width(8.dp));Text(t("Історія перегляду","Browsing history"))}}
+    item{TextButton(onClick={page="history"}){OrthoIcon(R.drawable.ic_history,null,size=OrthoUi.SmallIcon);Spacer(Modifier.width(8.dp));Text(t("Історія перегляду","Browsing history"))}}
     item{TextButton(onClick={open(SITE+"p/blog-page_20.html")}){Text(t("Про автора","About the author"))}}
    }else if(page=="saved"||page=="history"){
     item{
      Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
       Text(if(page=="saved")t("Закладки","Bookmarks") else t("Історія","History"),Modifier.weight(1f),style=MaterialTheme.typography.headlineSmall)
       if(page=="history"){
-       IconButton(onClick={clearHistoryDialog=true},enabled=history.isNotEmpty(),modifier=Modifier.size(48.dp)){
-        Icon(painterResource(R.drawable.ic_trash),t("Очистити всю історію","Clear all history"),modifier=Modifier.size(24.dp))
+       IconButton(onClick={clearHistoryDialog=true},enabled=history.isNotEmpty(),modifier=Modifier.size(OrthoUi.TouchTarget)){
+        OrthoIcon(R.drawable.ic_trash,t("Очистити всю історію","Clear all history"),size=OrthoUi.ActionIcon)
        }
       }
      }
     }
     val list=if(page=="saved")saved else history
     if(list.isEmpty())item{Text(t("Поки що порожньо","Nothing here yet"),color=colors.onSurfaceVariant)}
-    items(list,key={it.url}){s->Surface(onClick={open(s.url)},shape=RoundedCornerShape(12.dp),color=Color.Transparent,contentColor=colors.onSurface){Row(Modifier.fillMaxWidth().padding(12.dp),verticalAlignment=Alignment.CenterVertically){Text(s.title,Modifier.weight(1f),style=MaterialTheme.typography.bodyLarge);IconButton(onClick={if(page=="saved"){saved=saved.filterNot{it.url==s.url};prefs.edit().putString("web_bookmarks",encodeSaved(saved)).apply()}else{history=history.filterNot{it.url==s.url};prefs.edit().putString("web_history",encodeSaved(history)).apply()}}){Icon(painterResource(R.drawable.ic_close),t("Видалити","Remove"),modifier=Modifier.size(20.dp))}}}}
+    items(list,key={it.url}){s->Surface(onClick={open(s.url)},shape=RoundedCornerShape(12.dp),color=Color.Transparent,contentColor=colors.onSurface){Row(Modifier.fillMaxWidth().padding(12.dp),verticalAlignment=Alignment.CenterVertically){Text(s.title,Modifier.weight(1f),style=MaterialTheme.typography.bodyLarge);IconButton(onClick={if(page=="saved"){saved=saved.filterNot{it.url==s.url};prefs.edit().putString("web_bookmarks",encodeSaved(saved)).apply()}else{history=history.filterNot{it.url==s.url};prefs.edit().putString("web_history",encodeSaved(history)).apply()}}){OrthoIcon(R.drawable.ic_close,t("Видалити","Remove"),size=OrthoUi.SmallIcon)}}}}
    }else{
     item{Text(t("Налаштування","Settings"),style=MaterialTheme.typography.headlineSmall)}
     item{Text(t("Оформлення","Appearance"),style=MaterialTheme.typography.titleMedium);FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp)){listOf("system" to t("Система","System"),"light" to t("Світла","Light"),"dark" to t("Темна","Dark"),"amoled" to "AMOLED").forEach{(v,label)->FilterChip(selected=theme==v,onClick={theme=v;prefs.edit().putString("theme",v).apply()},label={Text(label,style=MaterialTheme.typography.labelSmall)})}}}
@@ -387,7 +378,7 @@ private fun overlayClearance(top:Float,bottom:Float):String = """
  tint:Color=MaterialTheme.colorScheme.onSurface,
  onClick:()->Unit
 ){
- IconButton(onClick=onClick,modifier=Modifier.size(48.dp)){
-  Icon(painterResource(icon),label,tint=tint,modifier=Modifier.size(24.dp))
+ IconButton(onClick=onClick,modifier=Modifier.size(OrthoUi.TouchTarget)){
+  OrthoIcon(icon,label,tint=tint,size=OrthoUi.ActionIcon)
  }
 }

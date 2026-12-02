@@ -173,22 +173,22 @@ private fun groupIcon(id:String)=when(id){
  fun t(uk:String,en:String)=tr(lang,uk,en)
  BackHandler(calc!=null){selected=null}
  if(calc==null){
-  LazyColumn(modifier.fillMaxSize().padding(insets),contentPadding=PaddingValues(start=20.dp,end=20.dp,top=12.dp,bottom=12.dp),verticalArrangement=Arrangement.spacedBy(2.dp)){
+  LazyColumn(modifier.fillMaxSize().padding(insets),contentPadding=PaddingValues(start=OrthoUi.ScreenPadding,end=OrthoUi.ScreenPadding,top=12.dp,bottom=12.dp),verticalArrangement=Arrangement.spacedBy(2.dp)){
    item{Text(t("Клінічні калькулятори","Clinical calculators"),style=MaterialTheme.typography.headlineSmall,color=colors.onSurface);Text(t("Офлайн · клінічні шкали","Offline · clinical scores"),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)}
-   item{Spacer(Modifier.height(10.dp));OutlinedTextField(query,{query=it},Modifier.fillMaxWidth(),singleLine=true,shape=RoundedCornerShape(14.dp),leadingIcon={Icon(painterResource(R.drawable.ic_search),null)},placeholder={Text(t("Знайти шкалу","Find a score"))},trailingIcon={if(query.isNotEmpty())IconButton(onClick={query=""}){Icon(painterResource(R.drawable.ic_close),t("Очистити","Clear"))}})}
+   item{Spacer(Modifier.height(10.dp));OutlinedTextField(query,{query=it},Modifier.fillMaxWidth(),singleLine=true,textStyle=MaterialTheme.typography.bodyLarge,shape=RoundedCornerShape(OrthoUi.FieldRadius),leadingIcon={OrthoIcon(R.drawable.ic_search,null)},placeholder={Text(t("Знайти шкалу","Find a score"))},trailingIcon={if(query.isNotEmpty())IconButton(onClick={query=""}){OrthoIcon(R.drawable.ic_close,t("Очистити","Clear"))}})}
    groups.forEach{group->
     val matches=group.ids.mapNotNull{id->catalog.firstOrNull{it.id==id}}.filter{query.isBlank()||(it.title+" "+it.subtitle.uk+" "+it.subtitle.en).contains(query.trim(),ignoreCase=true)}
     if(matches.isNotEmpty()){
      item{Spacer(Modifier.height(15.dp));Text(group.name.get(lang),style=MaterialTheme.typography.labelLarge,color=colors.primary)}
      items(matches,key={it.id}){c->
-      Surface(onClick={selected=c.id},shape=RoundedCornerShape(12.dp),color=Color.Transparent,contentColor=colors.onSurface){
-       Row(Modifier.fillMaxWidth().heightIn(min=60.dp).padding(horizontal=7.dp,vertical=10.dp),verticalAlignment=Alignment.CenterVertically){
-        Box(Modifier.size(40.dp),contentAlignment=Alignment.Center){Icon(painterResource(groupIcon(c.id)),null,tint=colors.primary,modifier=Modifier.size(34.dp))};Spacer(Modifier.width(12.dp))
+      Surface(onClick={selected=c.id},shape=RoundedCornerShape(OrthoUi.FieldRadius),color=Color.Transparent,contentColor=colors.onSurface){
+       Row(Modifier.fillMaxWidth().heightIn(min=OrthoUi.ListMinHeight).padding(horizontal=8.dp,vertical=10.dp),verticalAlignment=Alignment.CenterVertically){
+        OrthoListIcon(groupIcon(c.id),colors.primary);Spacer(Modifier.width(OrthoUi.ListIconGap))
         Column(Modifier.weight(1f)){Text(c.title,style=MaterialTheme.typography.titleMedium);Text(c.subtitle.get(lang),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)}
-        Icon(painterResource(R.drawable.ic_chevron),null,tint=colors.onSurfaceVariant,modifier=Modifier.size(19.dp))
+        OrthoIcon(R.drawable.ic_chevron,null,tint=colors.onSurfaceVariant,size=OrthoUi.Chevron)
        }
       }
-      HorizontalDivider(color=colors.outline.copy(alpha=.24f),modifier=Modifier.padding(start=59.dp))
+      HorizontalDivider(color=colors.outline.copy(alpha=.24f),modifier=Modifier.padding(start=60.dp))
      }
     }
    }
@@ -209,15 +209,15 @@ private fun groupIcon(id:String)=when(id){
  val result=if(complete)runCatching{calc.result(values.toList(),lang)}.getOrNull()else null
   Column(modifier.fillMaxSize().padding(insets).imePadding()){
    Row(Modifier.fillMaxWidth().padding(horizontal=10.dp),verticalAlignment=Alignment.CenterVertically){
-    IconButton(onClick={selected=null}){Icon(painterResource(R.drawable.ic_back),t("Назад","Back"),modifier=Modifier.size(24.dp))}
+    IconButton(onClick={selected=null}){OrthoIcon(R.drawable.ic_back,t("Назад","Back"),size=OrthoUi.ActionIcon)}
     Column(Modifier.weight(1f)){Text(calc.title,style=MaterialTheme.typography.titleLarge,color=colors.onSurface);Text(calc.subtitle.get(lang),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)}
-    IconButton(onClick={values=ArrayList(List(calc.fields.size){""});resetEpoch++;showLimit=false}){Icon(painterResource(R.drawable.ic_reload),t("Скинути","Reset"),modifier=Modifier.size(24.dp))}
+    IconButton(onClick={values=ArrayList(List(calc.fields.size){""});resetEpoch++;showLimit=false}){OrthoIcon(R.drawable.ic_reload,t("Скинути","Reset"),size=OrthoUi.ActionIcon)}
    }
    LinearProgressIndicator(progress={(answered.toFloat()/required).coerceIn(0f,1f)},modifier=Modifier.fillMaxWidth().height(2.dp))
    Row(Modifier.fillMaxWidth().padding(horizontal=18.dp,vertical=5.dp),verticalAlignment=Alignment.CenterVertically){Text(""+answered.coerceAtMost(required)+" / "+required,style=MaterialTheme.typography.labelMedium,color=colors.onSurfaceVariant);Spacer(Modifier.weight(1f));if(result!=null)TextButton(onClick={scope.launch{listState.animateScrollToItem(2+calc.fields.size+(if(calc.id in setOf("DASH","QuickDASH","lefs"))1 else 0))}}){Text(t("До результату","View result"))}}
-   LazyColumn(Modifier.weight(1f).fillMaxWidth(),state=listState,contentPadding=PaddingValues(start=18.dp,end=18.dp,top=12.dp,bottom=16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
+   LazyColumn(Modifier.weight(1f).fillMaxWidth(),state=listState,contentPadding=PaddingValues(start=OrthoUi.ScreenPadding,end=OrthoUi.ScreenPadding,top=12.dp,bottom=16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
     item{Column(verticalArrangement=Arrangement.spacedBy(6.dp)){Text(purposeFor(calc.id).get(lang),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant);CalculatorIntro(calc,lang,context)}}
-    item{var showExample by rememberSaveable{mutableStateOf(false)};TextButton(onClick={showExample=!showExample}){Icon(painterResource(R.drawable.ic_info),null,modifier=Modifier.size(18.dp));Spacer(Modifier.width(8.dp));Text(t("Приклад розрахунку","Worked example"));Icon(painterResource(if(showExample)R.drawable.ic_up else R.drawable.ic_down),null)};AnimatedVisibility(showExample,enter=fadeIn(),exit=fadeOut()){Text(exampleFor(calc.id).get(lang),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}}
+    item{var showExample by rememberSaveable{mutableStateOf(false)};TextButton(onClick={showExample=!showExample}){OrthoIcon(R.drawable.ic_info,null,size=OrthoUi.SmallIcon);Spacer(Modifier.width(8.dp));Text(t("Приклад розрахунку","Worked example"));OrthoIcon(if(showExample)R.drawable.ic_up else R.drawable.ic_down,null,size=OrthoUi.SmallIcon)};AnimatedVisibility(showExample,enter=fadeIn(),exit=fadeOut()){Text(exampleFor(calc.id).get(lang),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}}
    items(calc.fields.size){i->
      val f=calc.fields[i]
      val set:(String)->Unit={v->values=ArrayList(values).apply{this[i]=v;if(calc.id=="mess"&&i==1){if(v=="0")this[2]="0" else if(this[2]=="0")this[2]=""};if(calc.id=="rust"&&i==0&&values[0]!=v){for(j in 1..4)this[j]=""}}}
@@ -227,13 +227,13 @@ private fun groupIcon(id:String)=when(id){
       fieldHelp(calc.id,i)?.let{Text(it.get(lang),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)}
        if(calc.id=="mess"&&i==2&&values[1].isNotBlank()&&values[1]!="0"&&values[2].replace(',','.').toDoubleOrNull()?.let{it>6}==true)Text(t("Ішемічний компонент ×2","Ischemia component ×2"),style=MaterialTheme.typography.labelLarge,color=colors.primary)
       if(calc.id=="traction"&&i==2){
-       TextButton(onClick={showLimit=!showLimit}){Text(if(showLimit)t("Приховати межу","Hide limit")else t("Додати межу вантажу","Add load limit"));Icon(painterResource(if(showLimit)R.drawable.ic_up else R.drawable.ic_down),null)}
+       TextButton(onClick={showLimit=!showLimit}){Text(if(showLimit)t("Приховати межу","Hide limit")else t("Додати межу вантажу","Add load limit"));OrthoIcon(if(showLimit)R.drawable.ic_up else R.drawable.ic_down,null,size=OrthoUi.SmallIcon)}
        if(showLimit)NumberEntry(f,values[i],lang,set,true)
       }else if(f.date){
        OutlinedButton(onClick={
         val date=runCatching{java.time.LocalDate.parse(values[i])}.getOrDefault(java.time.LocalDate.now())
         android.app.DatePickerDialog(context,{_,y,m,d->set(java.time.LocalDate.of(y,m+1,d).toString())},date.year,date.monthValue-1,date.dayOfMonth).show()
-       },modifier=Modifier.fillMaxWidth(),shape=RoundedCornerShape(12.dp)){Icon(painterResource(R.drawable.ic_calendar),null,modifier=Modifier.size(24.dp));Spacer(Modifier.width(10.dp));Text(values[i].ifBlank{t("Оберіть дату","Choose date")})}
+       },modifier=Modifier.fillMaxWidth(),shape=RoundedCornerShape(OrthoUi.FieldRadius)){OrthoIcon(R.drawable.ic_calendar,null,size=OrthoUi.ActionIcon);Spacer(Modifier.width(10.dp));Text(values[i].ifBlank{t("Оберіть дату","Choose date")})}
       }else if(calc.id=="follow"&&i==1){
        FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){listOf(14 to t("2 тижні","2 weeks"),42 to t("6 тижнів","6 weeks"),90 to t("90 днів","90 days"),180 to t("180 днів","180 days")).forEach{(n,label)->FilterChip(selected=values[i]==n.toString(),onClick={set(n.toString())},label={Text(label)})}}
        NumberEntry(f,values[i],lang,set,false)
@@ -253,7 +253,7 @@ private fun groupIcon(id:String)=when(id){
         val active=values[i]==c.value
         Surface(shape=RoundedCornerShape(10.dp),color=if(active)colors.primaryContainer else Color.Transparent,contentColor=if(active)colors.onPrimaryContainer else colors.onSurface){
          Row(Modifier.fillMaxWidth().selectable(selected=active,onClick={set(c.value)},role=Role.RadioButton).heightIn(min=48.dp).padding(horizontal=10.dp,vertical=8.dp),verticalAlignment=Alignment.CenterVertically){
-          Icon(painterResource(if(active)R.drawable.ic_radio_on else R.drawable.ic_radio_off),null,tint=if(active)colors.primary else colors.onSurfaceVariant,modifier=Modifier.size(22.dp));Spacer(Modifier.width(12.dp));Text(c.name.get(lang),Modifier.weight(1f),style=MaterialTheme.typography.bodyLarge)
+          OrthoIcon(if(active)R.drawable.ic_radio_on else R.drawable.ic_radio_off,null,tint=if(active)colors.primary else colors.onSurfaceVariant,size=OrthoUi.Radio);Spacer(Modifier.width(12.dp));Text(c.name.get(lang),Modifier.weight(1f),style=MaterialTheme.typography.bodyLarge)
          }
         }
        }
@@ -268,7 +268,7 @@ private fun groupIcon(id:String)=when(id){
      else Text(when{complete->t("Перевірте введені значення","Check entered values");valid->t("Недостатньо відповідей","Not enough responses");else->t("Введіть дані","Enter data")},style=MaterialTheme.typography.bodyMedium)
     }}}
     item{if(calc.id=="traction")Text(t("Контроль: вісь, довжина, шкіра, нейроваскулярний статус.","Monitor alignment, length, skin and neurovascular status."),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant) else if(calc.id in setOf("gcs","mess","lrinec","renal","rust","caprini","infant"))Text(resultSafety(calc.id,lang),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)}
-    item{TextButton(onClick={details=!details}){Text(t("Формула та першоджерела","Formula and references"));Spacer(Modifier.width(8.dp));Icon(painterResource(if(details)R.drawable.ic_up else R.drawable.ic_down),null)}}
+    item{TextButton(onClick={details=!details}){Text(t("Формула та першоджерела","Formula and references"));Spacer(Modifier.width(8.dp));OrthoIcon(if(details)R.drawable.ic_up else R.drawable.ic_down,null,size=OrthoUi.SmallIcon)}}
     if(details)item{Text(t("Формула","Formula"),style=MaterialTheme.typography.titleMedium);Text(calc.formula,style=MaterialTheme.typography.bodyMedium);Spacer(Modifier.height(8.dp));Text(t("Застосування та обмеження","Use and limitations"),style=MaterialTheme.typography.titleMedium);Text(calc.note.get(lang),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant);Spacer(Modifier.height(8.dp));Text(t("Першоджерела","References"),style=MaterialTheme.typography.titleMedium);calc.sources.forEach{(label,url)->TextButton(onClick={runCatching{context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(url)))}}){Text(label)}}}
    }
 
@@ -292,14 +292,14 @@ private fun groupIcon(id:String)=when(id){
  }
  val number=value.replace(',','.').toDoubleOrNull()
  val invalid=(value.isNotBlank()&&(number==null||!number.isFinite()||number !in f.min..f.max))||(alt&&raw.isNotBlank()&&number==null)
- OutlinedTextField(value=if(alt)raw else value,onValueChange={s->raw=s;set(if(alt)s.replace(',','.').toDoubleOrNull()?.let{(it/units.third).toString()}?:s else s)},modifier=Modifier.fillMaxWidth(),singleLine=true,isError=invalid,shape=RoundedCornerShape(12.dp),placeholder={Text(tr(lang,"Введіть значення","Enter value"))},suffix={Text(if(alt)units.second else units.first)},keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Decimal,imeAction=ImeAction.Next))
+ OutlinedTextField(value=if(alt)raw else value,onValueChange={s->raw=s;set(if(alt)s.replace(',','.').toDoubleOrNull()?.let{(it/units.third).toString()}?:s else s)},modifier=Modifier.fillMaxWidth(),singleLine=true,textStyle=MaterialTheme.typography.bodyLarge,isError=invalid,shape=RoundedCornerShape(OrthoUi.FieldRadius),placeholder={Text(tr(lang,"Введіть значення","Enter value"))},suffix={Text(if(alt)units.second else units.first)},keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Decimal,imeAction=ImeAction.Next))
  if(alt&&number!=null&&number.isFinite())Text(tr(lang,"Для формули: ","For calculation: ")+String.format(Locale.ROOT,"%.3f",number)+" "+units.first,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
  if(invalid)Text(tr(lang,"Перевірте число та одиниці вимірювання","Check the value and units"),color=MaterialTheme.colorScheme.error,style=MaterialTheme.typography.bodySmall)
 }
 @Composable private fun NumberEntry(f:Field,value:String,lang:String,onChange:(String)->Unit,optional:Boolean){
  val parsed=value.replace(',','.').toDoubleOrNull()
  val invalid=value.isNotBlank()&&(parsed==null||!parsed.isFinite()||parsed !in f.min..f.max||(f.whole&&value.toIntOrNull()==null))
- OutlinedTextField(value=value,onValueChange=onChange,modifier=Modifier.fillMaxWidth(),singleLine=true,shape=RoundedCornerShape(12.dp),isError=invalid,placeholder={Text(if(optional)tr(lang,"Необов’язково","Optional")else tr(lang,"Введіть значення","Enter value"))},supportingText=if(invalid){{Text(tr(lang,"Допустимий діапазон: ","Allowed range: ")+f.min.toString()+"–"+f.max.toString())}}else null,keyboardOptions=KeyboardOptions(keyboardType=if(f.whole)KeyboardType.Number else KeyboardType.Decimal,imeAction=ImeAction.Next))
+ OutlinedTextField(value=value,onValueChange=onChange,modifier=Modifier.fillMaxWidth(),singleLine=true,textStyle=MaterialTheme.typography.bodyLarge,shape=RoundedCornerShape(OrthoUi.FieldRadius),isError=invalid,placeholder={Text(if(optional)tr(lang,"Необов’язково","Optional")else tr(lang,"Введіть значення","Enter value"))},supportingText=if(invalid){{Text(tr(lang,"Допустимий діапазон: ","Allowed range: ")+f.min.toString()+"–"+f.max.toString())}}else null,keyboardOptions=KeyboardOptions(keyboardType=if(f.whole)KeyboardType.Number else KeyboardType.Decimal,imeAction=ImeAction.Next))
 }
 
 private val aisLabels=listOf(l("0 — ушкодження відсутнє","0 — no injury"),l("1 — незначне","1 — minor"),l("2 — помірне","2 — moderate"),l("3 — серйозне","3 — serious"),l("4 — тяжке","4 — severe"),l("5 — критичне","5 — critical"),l("6 — максимальна тяжкість","6 — maximal severity"))
@@ -517,7 +517,7 @@ private fun fieldHelp(id:String,i:Int):L?=when(id){
  val n=value.toIntOrNull()
  Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){
   OutlinedButton(onClick={set(((n?:0)-1).coerceAtLeast(0).toString())},enabled=n!=null&&n>0){Text("−")}
-  OutlinedTextField(value=value,onValueChange={set(it)},modifier=Modifier.weight(1f),singleLine=true,shape=RoundedCornerShape(12.dp),placeholder={Text(tr(lang,"Кількість","Count"))},isError=value.isNotBlank()&&(n==null||n<0||n>f.max.toInt()),keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Number))
+  OutlinedTextField(value=value,onValueChange={set(it)},modifier=Modifier.weight(1f),singleLine=true,textStyle=MaterialTheme.typography.bodyLarge,shape=RoundedCornerShape(OrthoUi.FieldRadius),placeholder={Text(tr(lang,"Кількість","Count"))},isError=value.isNotBlank()&&(n==null||n<0||n>f.max.toInt()),keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Number))
   OutlinedButton(onClick={set(((n?:0)+1).coerceAtMost(f.max.toInt()).toString())},enabled=n==null||n<f.max.toInt()){Text("+")}
   TextButton(onClick={set("0")}){Text("0")}
  }
