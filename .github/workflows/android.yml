@@ -1,0 +1,74 @@
+name: Android CI
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - run: gradle --no-daemon :app:assembleDebug :app:lintDebug :app:testDebugUnitTest
+  signed:
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Build signed APK and Play AAB
+        env:
+          ORTHO_KEYSTORE_BASE64: ${{ secrets.ORTHO_KEYSTORE_BASE64 }}
+          ORTHO_KEYSTORE_PASSWORD: ${{ secrets.ORTHO_KEYSTORE_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$ORTHO_KEYSTORE_BASE64" && test -n "$ORTHO_KEYSTORE_PASSWORD"
+          umask 077
+          export ORTHO_KEYSTORE_PATH="$RUNNER_TEMP/orthotrauma.p12"
+          trap 'rm -f "$ORTHO_KEYSTORE_PATH"' EXIT
+          printf '%s' "$ORTHO_KEYSTORE_BASE64" | base64 --decode > "$ORTHO_KEYSTORE_PATH"
+          gradle --no-daemon :app:assembleRelease
+          APK=app/build/outputs/apk/release/app-release.apk
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs "$APK" | tee "$RUNNER_TEMP/cert.txt"
+          grep -qi '5de203fe3edd88344108d5889698418a588648f87bb8379c301f4c29619b4c6e' "$RUNNER_TEMP/cert.txt"
+          CODE=$(sed -nE 's/^[[:space:]]*versionCode = ([0-9]+).*/\1/p' app/build.gradle.kts)
+          test -n "$CODE"
+          mkdir -p dist
+          cp "$APK" "dist/OrthoTrauma-$CODE.apk"
+          gradle --no-daemon -Pdistribution=play :app:bundleRelease
+          cp app/build/outputs/bundle/release/app-release.aab "dist/OrthoTrauma-Play-$CODE.aab"
+          jarsigner -verify "dist/OrthoTrauma-Play-$CODE.aab"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OrthoTrauma-signed
+          path: dist/*
+          if-no-files-found: error
+      - name: Publish GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.apk --verify-tag --generate-notes --prerelease
