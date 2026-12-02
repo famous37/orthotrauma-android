@@ -183,12 +183,12 @@ private fun groupIcon(id:String)=when(id){
      items(matches,key={it.id}){c->
       Surface(onClick={selected=c.id},shape=RoundedCornerShape(12.dp),color=Color.Transparent,contentColor=colors.onSurface){
        Row(Modifier.fillMaxWidth().heightIn(min=60.dp).padding(horizontal=7.dp,vertical=10.dp),verticalAlignment=Alignment.CenterVertically){
-        Box(Modifier.size(36.dp),contentAlignment=Alignment.Center){Icon(painterResource(groupIcon(c.id)),null,tint=colors.primary,modifier=Modifier.size(28.dp))};Spacer(Modifier.width(12.dp))
+        Box(Modifier.size(40.dp),contentAlignment=Alignment.Center){Icon(painterResource(groupIcon(c.id)),null,tint=colors.primary,modifier=Modifier.size(34.dp))};Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)){Text(c.title,style=MaterialTheme.typography.titleMedium);Text(c.subtitle.get(lang),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)}
         Icon(painterResource(R.drawable.ic_chevron),null,tint=colors.onSurfaceVariant,modifier=Modifier.size(19.dp))
        }
       }
-      HorizontalDivider(color=colors.outline.copy(alpha=.24f),modifier=Modifier.padding(start=55.dp))
+      HorizontalDivider(color=colors.outline.copy(alpha=.24f),modifier=Modifier.padding(start=59.dp))
      }
     }
    }

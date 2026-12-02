@@ -9,8 +9,8 @@ android {
   applicationId = "com.drshlemko.orthotrauma"
   minSdk = 26
   targetSdk = 36
-  versionCode = 21
-  versionName = "0.1.0-alpha.21"
+  versionCode = 22
+  versionName = "0.1.0-alpha.22"
   buildConfigField("boolean", "GITHUB_UPDATES", (!play).toString())
  }
  buildFeatures { compose = true; buildConfig = true }

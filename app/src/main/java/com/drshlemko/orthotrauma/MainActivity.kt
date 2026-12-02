@@ -323,13 +323,13 @@ private val sections=listOf(
     items(sections,key={it.path}){section->
      Surface(onClick={open(SITE+section.path)},shape=RoundedCornerShape(12.dp),color=Color.Transparent,contentColor=colors.onSurface){
       Row(Modifier.fillMaxWidth().heightIn(min=58.dp).padding(horizontal=8.dp,vertical=9.dp),verticalAlignment=Alignment.CenterVertically){
-       Box(Modifier.size(36.dp),contentAlignment=Alignment.Center){Icon(painterResource(section.icon),null,tint=accent,modifier=Modifier.size(28.dp))}
+       Box(Modifier.size(40.dp),contentAlignment=Alignment.Center){Icon(painterResource(section.icon),null,tint=accent,modifier=Modifier.size(34.dp))}
        Spacer(Modifier.width(16.dp))
        Text(if(lang=="uk")section.uk else section.en,Modifier.weight(1f),style=MaterialTheme.typography.titleMedium)
        Icon(painterResource(R.drawable.ic_chevron),null,tint=colors.onSurfaceVariant,modifier=Modifier.size(19.dp))
       }
      }
-     HorizontalDivider(color=colors.outline.copy(alpha=.24f),modifier=Modifier.padding(start=60.dp))
+     HorizontalDivider(color=colors.outline.copy(alpha=.24f),modifier=Modifier.padding(start=64.dp))
     }
     item{TextButton(onClick={page="history"}){Icon(painterResource(R.drawable.ic_history),null,modifier=Modifier.size(20.dp));Spacer(Modifier.width(8.dp));Text(t("Історія перегляду","Browsing history"))}}
     item{TextButton(onClick={open(SITE+"p/blog-page_20.html")}){Text(t("Про автора","About the author"))}}
