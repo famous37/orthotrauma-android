@@ -75,11 +75,18 @@ private val calculators:List<Calc> get() = listOf(
  }.toTypedArray(),
  Calc("lefs","LEFS",l("Функція нижньої кінцівки · готова анкета","Lower limb function · completed questionnaire"),(1..20).map{num("Бал відповіді $it (0–4)","Response $it (0–4)",0.0,4.0,true)},"Σ 20 responses (0–4) = 0–80",l("Введіть відповіді з оригінальної анкети. Вищий бал = краща функція. У первинному дослідженні MDC та MCID 9 балів; залежить від популяції. Без відсутніх відповідей.","Enter scores from original questionnaire. Higher = better function. Original study MDC and MCID 9 points; population dependent. No missing responses."),listOf(source("LEFS — RehabMeasures Database","https://www.sralab.org/rehabilitation-measures/lower-extremity-functional-scale"),source("Binkley et al., 1999","https://pubmed.ncbi.nlm.nih.gov/10201543/"))){v,_->ClinicalMath.lefs(v.map{it.toInt()}).toString()+" / 80"},
  Calc("rust","RUST",l("Рентгенологічна консолідація великогомілкової кістки","Radiographic Union Score for Tibial fractures"),listOf(l("Медіальна (AP)","Medial (AP)"),l("Латеральна (AP)","Lateral (AP)"),l("Передня (LAT)","Anterior (LAT)"),l("Задня (LAT)","Posterior (LAT)")).map{Field(it,listOf(ch(1,"Лінія перелому, мозолі немає","Fracture line, no callus"),ch(2,"Мозоль, лінія перелому видима","Callus, fracture line visible"),ch(3,"Містковий мозоль, лінія відсутня","Bridging callus, no fracture line")))},"Σ four cortices, 1–3 each = 4–12",l("Вищий бал означає більше рентгенологічних ознак зрощення. Початково валідовано для діафізарних переломів великогомілкової кістки після інтрамедулярної фіксації. Не самостійний дозвіл на навантаження.","Higher score indicates more radiographic healing. Originally validated for tibial shaft fractures after IM fixation. Not a standalone clearance for weight bearing."),listOf(source("Whelan et al., 2010","https://pubmed.ncbi.nlm.nih.gov/19996801/"))){v,_->ClinicalMath.rust(v.map{it.toInt()}).toString()+" / 12"},
+ Calc("bmi","BMI / ІМТ",l("Індекс маси тіла","Body mass index"),listOf(num("Вік, повних років","Age, completed years",2.0,120.0,true),num("Маса тіла, кг","Body weight, kg",2.0,400.0),num("Зріст, см","Height, cm",30.0,250.0)),"BMI = kg / (height in metres)²",l("ІМТ — скринінговий показник, не прямий вимір жирової тканини. Для віку 2–19 років потрібен перцентиль за віком і статтю; дорослі пороги не застосовуються. Набряки, ампутації, вагітність та велика м’язова маса обмежують інтерпретацію.","BMI is a screening measure, not a direct measure of adiposity. Ages 2–19 require age- and sex-specific percentiles; adult thresholds do not apply. Edema, amputation, pregnancy and high muscle mass limit interpretation."),listOf(source("CDC adult BMI categories","https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html"),source("CDC child and teen BMI calculator","https://www.cdc.gov/bmi/child-teen-calculator/"))){v,_->fmt(ClinicalMath.bmi(d(v,1),d(v,2)))+" kg/m²"},
+ Calc("traction", "Traction",l("Маса вантажу для витяжіння","Traction hanging weight"),listOf(
+  pick("Вид витяжіння / клінічна ситуація","Traction type / clinical context",Choice("0",l("Дорослий — підтримувальне скелетне витяжіння при діафізарному переломі стегна (AO)","Adult — maintenance skeletal traction for femoral shaft fracture (AO)")),Choice("1",l("Дитина — шкірне витяжіння нижньої кінцівки за призначенням ортопеда (RCH)","Child — prescribed lower-limb skin traction (RCH)"))),
+  num("Маса тіла пацієнта, кг","Patient weight, kg",3.0,250.0),
+  num("Максимальний вантаж, дозволений лікарем та системою, кг","Maximum load allowed by clinician and device, kg",0.1,40.0)
+ ),"Reference hanging mass = 0.10 × body mass; do not exceed prescribed/device limit",l("Лише для зазначених методик. 10% — орієнтир, не призначення. Не застосовувати до шийного, вертикального Bryant/Gallows, 90/90, інших систем блоків чи репозиційного витяжіння. Перевірити тип перелому, стан шкіри, нейроваскулярний статус і рентгенологічну вісь; вантаж і противагу визначає ортопед. При погіршенні кровообігу, чутливості, болю чи набряку — невідкладна оцінка. У дітей за протоколом RCH нейроваскулярні спостереження щогодини.","Only for listed methods. 10% is a reference, not a prescription. Do not apply to cervical, Bryant/Gallows, 90/90, other pulley configurations or reduction traction. Verify fracture type, skin, neurovascular status and radiographic alignment; the orthopaedic team determines load and countertraction. Urgently reassess impaired perfusion, sensation, increasing pain or swelling. RCH specifies hourly neurovascular observations in children."),listOf(source("AO adult femoral shaft — limited resources","https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/femoral-shaft/simple-oblique-middle-1-3-fractures/nonoperative-treatment-with-limited-resources"),source("RCH skin traction guideline","https://www.rch.org.au/rchcpg/hospital_clinical_guideline_index/skin_traction/"),source("AO pediatric femoral traction","https://surgeryreference.aofoundation.org/orthopedic-trauma/pediatric-trauma/femoral-shaft/32-d-41/traction"))){v,lang->val estimate=ClinicalMath.tractionReference(d(v,1));val limit=d(v,2);tr(lang,"Розрахунковий орієнтир: ","Reference estimate: ")+fmt(estimate)+" kg\n"+if(estimate>limit)tr(lang,"Перевищує дозволений максимум. Не застосовувати; узгодити з ортопедом.","Exceeds permitted maximum. Do not apply; consult orthopaedic team.")else tr(lang,"У межах введеного максимуму; потрібне підтвердження ортопеда.","Within entered maximum; orthopaedic confirmation required.")},
  Calc("follow","Follow-up planner",l("Дата контрольного огляду","Follow-up date"),listOf(Field(l("Дата травми / операції (YYYY-MM-DD)","Injury / surgery date (YYYY-MM-DD)"),date=true),num("Інтервал, днів","Interval, days",0.0,3650.0,true)),"LocalDate + clinician-selected days",l("Це календарна арифметика, не клінічна шкала. Інтервал обирає лікар відповідно до конкретного перелому, фіксації та стану рани. Не генерує автоматичних рекомендацій.","Calendar arithmetic, not a clinical score. Clinician chooses interval for fracture, fixation and wound status. No automatic clinical schedule."),listOf(source("AO Surgery Reference — procedure-specific aftercare","https://surgeryreference.aofoundation.org/"))){v,_->ClinicalMath.followup(v[0],v[1].toLong()).toString()}
 )
 private data class Group(val name:L,val ids:List<String>)
 private val groups=listOf(
- Group(l("Травма та зрощення","Trauma & healing"),listOf("gcs","iss","niss","mess","rust")),
+ Group(l("Травма та зрощення","Trauma & healing"),listOf("gcs","iss","niss","mess","rust","traction")),
+ Group(l("Загальні розрахунки","General calculations"),listOf("bmi")),
  Group(l("Інфекція","Infection"),listOf("lrinec")),
  Group(l("Ниркова функція","Renal function"),listOf("renal")),
  Group(l("Функціональні шкали","Functional scores"),listOf("DASH","QuickDASH","lefs")),
@@ -107,7 +114,12 @@ private fun fieldValid(calc:Calc,i:Int,v:String):Boolean{
  }
 }
 private fun groupIcon(id:String)=when(id){
- "gcs","iss","niss","mess","rust"->Icons.Outlined.MedicalServices
+ "gcs"->Icons.Outlined.Psychology
+ "iss","niss"->Icons.Outlined.Assessment
+ "mess"->Icons.Outlined.MedicalServices
+ "rust"->Icons.Outlined.Healing
+ "traction"->Icons.Outlined.FitnessCenter
+ "bmi"->Icons.Outlined.MonitorWeight
  "lrinec"->Icons.Outlined.Science
  "renal"->Icons.Outlined.WaterDrop
  "DASH","QuickDASH","lefs"->Icons.Outlined.AccessibilityNew
@@ -262,6 +274,8 @@ private fun functionalCounts(original:Calc):Calc{
  return original.copy(fields=fields,result={v,_->val scores=v.mapNotNull{it.toIntOrNull()};if(lefs){ClinicalMath.lefs(scores).toString()+" / 80"}else fmt(ClinicalMath.dash(scores.size,scores.sum(),original.id=="QuickDASH"))+" / 100"})
 }
 private fun purposeFor(id:String):L=when(id){
+ "bmi"->l("Співвідношення маси тіла до квадрата зросту. Для дорослих від 20 років — категорії CDC; для дітей потрібні перцентилі.","Weight relative to squared height. CDC adult categories from age 20; children require percentiles.")
+ "traction"->l("Орієнтовна маса підвішеного вантажу для двох конкретних протоколів. Спершу оберіть методику та введіть дозволену межу.","Reference hanging mass for two specific protocols. Select method and enter the permitted limit first.")
  "gcs"->l("Оцінка рівня свідомості за трьома незалежними реакціями. 3–15 балів; NT не є нулем.","Level of consciousness using three independent responses. 3–15 points; NT is not zero.")
  "iss"->l("Анатомічна тяжкість травми в різних ділянках тіла. Потрібні встановлені коди AIS.","Anatomical injury severity across body regions. Established AIS codes are required.")
  "niss"->l("Тяжкість трьох найбільш серйозних ушкоджень незалежно від їх локалізації.","Severity of the three most serious injuries regardless of location.")
@@ -289,6 +303,9 @@ private fun responseMeaning(id:String,i:Int):L{
 }
 private fun labPoints(i:Int,x:Double):Int=ClinicalMath.lrinecComponent(i,x)
 private fun resultMeaning(id:String,v:List<String>,lang:String):String=when(id){
+ "bmi"->{val n=ClinicalMath.bmi(d(v,1),d(v,2));if(p(v,0)<20)tr(lang,"Дитина / підліток: потрібен перцентиль ІМТ за статтю та точним віком. Доросла категорія не визначається.","Child / teen: use BMI-for-age percentile by sex and exact age. No adult category.")else when(ClinicalMath.bmiCategory(n)){0->tr(lang,"<18,5 — недостатня маса тіла","<18.5 — underweight");1->tr(lang,"18,5–<25 — нормальна маса тіла","18.5–<25 — healthy weight");2->tr(lang,"25–<30 — надлишкова маса тіла","25–<30 — overweight");3->tr(lang,"30–<35 — ожиріння I класу","30–<35 — obesity class I");4->tr(lang,"35–<40 — ожиріння II класу","35–<40 — obesity class II");else->tr(lang,"≥40 — ожиріння III класу","≥40 — obesity class III")}}
+ "traction"->tr(lang,"Маса вантажу в кг, а не сила в ньютонах. Не збільшуйте вантаж автоматично; перевірте клініку, вісь, довжину, систему блоків та противагу.","Hanging mass in kg, not force in newtons. Do not increase automatically; check clinical findings, alignment, length, pulley setup and countertraction.")
+
  "gcs"->{val n=ClinicalMath.gcs(p(v,0),p(v,1),p(v,2));when{n==null->tr(lang,"Компонент не оцінюється. Загальний бал не визначають.","A component is not testable; no total.");n<=8->tr(lang,"У контексті ЧМТ: тяжке порушення (3–8).","In TBI: severe range (3–8).");n<=12->tr(lang,"У контексті ЧМТ: середня тяжкість (9–12).","In TBI: moderate range (9–12).");else->tr(lang,"У контексті ЧМТ: легка категорія (13–15).","In TBI: mild range (13–15).")}}
  "iss","niss"->tr(lang,"0 — відсутність закодованих травм; до 75 — найбільша анатомічна тяжкість. Більше балів = тяжча травма.","0 = no coded injury; up to 75 = greatest anatomical severity. Higher means more severe injury.")
  "mess"->tr(lang,"Вищий бал означає тяжче ушкодження. Історичний поріг ≥7 не є самостійним показанням до ампутації.","Higher means more severe injury. Historical threshold ≥7 is not a standalone indication for amputation.")
@@ -301,6 +318,8 @@ private fun resultMeaning(id:String,v:List<String>,lang:String):String=when(id){
  else->tr(lang,"Дата є арифметичним результатом, не рекомендованим автоматично терміном огляду.","The date is an arithmetic result, not an automatically recommended follow-up interval.")
 }
 private fun exampleFor(id:String):L=when(id){
+ "bmi"->l("Дорослий 35 років, 80 кг, 180 см: 80 / 1,8² = 24,7 кг/м² (нормальна маса).","Adult age 35, 80 kg, 180 cm: 80 / 1.8² = 24.7 kg/m² (healthy weight).")
+ "traction"->l("Навчальні приклади: 70 кг × 0,10 = 7 кг (AO, дорослий); 20 кг × 0,10 = 2 кг (RCH, дитина). Якщо дозволений максимум нижчий, розрахунок не можна застосовувати.","Worked examples: 70 kg × 0.10 = 7 kg (AO adult); 20 kg × 0.10 = 2 kg (RCH child). If the permitted limit is lower, do not apply the estimate.")
  "gcs"->l("Очі на звук (3), сплутана мова (4), виконує команди (6): E3 V4 M6 = 13/15. Якщо вербальна відповідь не оцінюється через інтубацію, оберіть NT; загальну суму не визначають.","Eyes to sound (3), confused speech (4), obeys commands (6): E3 V4 M6 = 13/15. If intubation prevents verbal assessment, select NT; no total.")
  "iss"->l("За вже закодованими AIS: голова 3, грудна клітка 4, кінцівки 2, решта 0. ISS = 3² + 4² + 2² = 29.","Established AIS: head 3, chest 4, extremities 2, others 0. ISS = 3² + 4² + 2² = 29.")
  "niss"->l("Три окремі ушкодження AIS 4, 3, 3, навіть в одній ділянці: NISS = 16 + 9 + 9 = 34.","Three separate injuries with AIS 4, 3, 3, even within one region: NISS = 16 + 9 + 9 = 34.")
@@ -315,6 +334,8 @@ private fun exampleFor(id:String):L=when(id){
  else->l("Дата операції 2026-12-02, інтервал 14 днів: контроль 2026-12-16. Інтервал визначає лікар.","Surgery 2026-12-02, interval 14 days: follow-up 2026-12-16. Clinician selects interval.")
 }
 private fun fieldHelp(id:String,i:Int):L?=when(id){
+ "bmi"->when(i){0->l("Від 2 років. До 20 років категорії дорослих не використовуються.","From age 2. Adult categories are not used below age 20.");1->l("Виміряна маса у кілограмах, наприклад 80.","Measured weight in kilograms, e.g. 80.");else->l("Зріст у сантиметрах, наприклад 180, не 1,80.","Height in centimetres, e.g. 180, not 1.80.")}
+ "traction"->when(i){0->l("Виберіть лише відповідний клінічний протокол. Інші методики не підтримуються.","Select the applicable clinical protocol only. Other methods are not supported.");1->l("Фактична маса тіла пацієнта, не маса кінцівки.","Actual patient body weight, not limb weight.");else->l("Введіть нижчу з меж: призначення ортопеда або допустимий вантаж обладнання. Не вгадуйте.","Enter the lower of the orthopaedic order and equipment limit. Do not guess.")}
  "DASH","QuickDASH"->null
  "lefs"->null
  "caprini"->listOf(

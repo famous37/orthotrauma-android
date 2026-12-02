@@ -100,14 +100,14 @@ class MainActivity:ComponentActivity(){
   if(immersive)controller.hide(WindowInsetsCompat.Type.systemBars()) else controller.show(WindowInsetsCompat.Type.systemBars())
  }
 }
-private data class Section(val uk:String,val en:String,val path:String,val icon:androidx.compose.ui.graphics.vector.ImageVector)
+private data class Section(val uk:String,val en:String,val path:String,val icon:Int)
 private val sections=listOf(
- Section("Клінічні теми","Clinical Topics","p/dr.html",Icons.Outlined.MedicalServices),
- Section("AO Surgery Reference","AO Surgery Reference","p/blog-page_23.html",Icons.Outlined.AccountTree),
- Section("Реабілітація","Rehabilitation","search/label/"+Uri.encode("Реабілітація"),Icons.AutoMirrored.Outlined.DirectionsWalk),
- Section("Анатомія людини","Human Anatomy","p/human-anatomy-atlas-muscles-vessels.html",Icons.Outlined.AccessibilityNew),
- Section("Ігри з ортопедії","Orthopaedic Games","search/label/Games",Icons.Outlined.SportsEsports),
- Section("Інтерактивні тести","Interactive Tests","p/blog-page_19.html",Icons.Outlined.Quiz)
+ Section("Клінічні теми","Clinical Topics","p/dr.html",R.drawable.nav_clinical),
+ Section("AO Surgery Reference","AO Surgery Reference","p/blog-page_23.html",R.drawable.nav_ao),
+ Section("Реабілітація","Rehabilitation","search/label/"+Uri.encode("Реабілітація"),R.drawable.nav_rehab),
+ Section("Анатомія людини","Human Anatomy","p/human-anatomy-atlas-muscles-vessels.html",R.drawable.nav_anatomy),
+ Section("Ігри з ортопедії","Orthopaedic Games","search/label/Games",R.drawable.nav_games),
+ Section("Інтерактивні тести","Interactive Tests","p/blog-page_19.html",R.drawable.nav_quiz)
 )
 @OptIn(ExperimentalMaterial3Api::class,ExperimentalLayoutApi::class)
 @Composable private fun OrthoApp(){
@@ -141,7 +141,7 @@ private val sections=listOf(
  LaunchedEffect(dark,immersive){(context as? MainActivity)?.bars(dark,immersive)}
  var moreMenu by remember{mutableStateOf(false)}
  var canForward by remember{mutableStateOf(false)}
- val chrome=bg.copy(alpha=.82f)
+ val chrome=bg.copy(alpha=.76f)
  var webNavVisible by rememberSaveable{mutableStateOf(true)}
  LaunchedEffect(page,immersive){webNavVisible=true}
  var saved by remember{mutableStateOf(decodeSaved(prefs.getString("web_bookmarks",null)))}
@@ -189,10 +189,10 @@ private val sections=listOf(
   containerColor=Color.Transparent,
   contentWindowInsets=WindowInsets(0,0,0,0),
   topBar={
-   if(!immersive)Surface(color=chrome,contentColor=colors.onSurface,tonalElevation=0.dp,shadowElevation=0.dp){
-    Row(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Top+WindowInsetsSides.Horizontal)).height(48.dp).padding(horizontal=4.dp),verticalAlignment=Alignment.CenterVertically){
+   if(!immersive)Surface(color=Color.Transparent,contentColor=colors.onSurface,tonalElevation=0.dp,shadowElevation=0.dp){
+    Row(Modifier.fillMaxWidth().background(chrome).windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Top+WindowInsetsSides.Horizontal)).height(48.dp).padding(horizontal=4.dp),verticalAlignment=Alignment.CenterVertically){
      if(page=="web")ChromeIcon(Icons.AutoMirrored.Outlined.ArrowBack,t("Назад","Back")){back()}
-     if(page!="web"){Image(painterResource(R.drawable.brand_tree),null,Modifier.size(48.dp))}
+     if(page!="web"){Image(painterResource(R.drawable.brand_tree),null,Modifier.padding(horizontal=4.dp).size(40.dp))}
      Text(if(page=="web")currentTitle else "OrthoTrauma",Modifier.weight(1f).padding(start=if(page=="web")0.dp else 3.dp),maxLines=1,overflow=TextOverflow.Ellipsis,style=MaterialTheme.typography.titleLarge,color=colors.onSurface)
      if(page=="web"){
       ChromeIcon(if(saved.any{it.url==currentUrl})Icons.Outlined.Bookmark else Icons.Outlined.BookmarkBorder,t("Закладка","Bookmark"),tint=if(saved.any{it.url==currentUrl})accent else colors.onSurface){bookmark()}
@@ -214,20 +214,21 @@ private val sections=listOf(
   },
   bottomBar={
    if(!immersive)Surface(color=Color.Transparent,contentColor=colors.onSurface,tonalElevation=0.dp,shadowElevation=0.dp){
-    Column(Modifier.fillMaxWidth().then(if(page=="web"&&!webNavVisible)Modifier else Modifier.windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Bottom+WindowInsetsSides.Horizontal)))){
+    Column(Modifier.fillMaxWidth()) {
      AnimatedVisibility(visible=page!="web"||webNavVisible,enter=expandVertically(expandFrom=Alignment.Bottom,animationSpec=tween(180))+fadeIn(tween(150)),exit=shrinkVertically(shrinkTowards=Alignment.Bottom,animationSpec=tween(180))+fadeOut(tween(130))){
-     Row(Modifier.fillMaxWidth().background(chrome).height(48.dp).padding(horizontal=8.dp),horizontalArrangement=Arrangement.SpaceEvenly,verticalAlignment=Alignment.CenterVertically){
+     Column(Modifier.fillMaxWidth().background(chrome).windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Bottom+WindowInsetsSides.Horizontal))){
+     Row(Modifier.fillMaxWidth().height(48.dp).padding(horizontal=8.dp),horizontalArrangement=Arrangement.SpaceEvenly,verticalAlignment=Alignment.CenterVertically){
       @Composable fun nav(icon:Int,label:String,active:Boolean,onClick:()->Unit){
        val tint by animateColorAsState(if(active)accent else colors.onSurfaceVariant,tween(150),label="navTint")
        val fill by animateColorAsState(if(active)colors.primaryContainer.copy(alpha=.65f)else Color.Transparent,tween(150),label="navFill")
-       val scale=1f
-       IconButton(onClick=onClick,modifier=Modifier.size(48.dp).semantics{selected=active}){Box(Modifier.size(40.dp).clip(RoundedCornerShape(20.dp)).background(fill),contentAlignment=Alignment.Center){Icon(painterResource(icon),label,modifier=Modifier.size(25.dp),tint=tint)}}
+       IconButton(onClick=onClick,modifier=Modifier.size(48.dp).semantics{selected=active}){Box(Modifier.size(40.dp),contentAlignment=Alignment.Center){Box(Modifier.matchParentSize().clip(RoundedCornerShape(50)).background(fill));Icon(painterResource(icon),label,modifier=Modifier.size(24.dp).align(Alignment.Center),tint=tint)}}
       }
       nav(R.drawable.nav_home,t("Головна","Home"),page=="home"){page="home"}
       nav(R.drawable.nav_web,t("Вебсайт","Website"),page=="web"){if(page!="web")open(currentUrl)}
       nav(R.drawable.nav_saved,t("Закладки","Bookmarks"),page=="saved"){page="saved"}
       nav(R.drawable.nav_calc,t("Калькулятори","Calculators"),page=="calculators"){page="calculators"}
       nav(R.drawable.nav_settings,t("Налаштування","Settings"),page=="settings"){page="settings"}
+     }
      }
      }
     }
@@ -289,14 +290,14 @@ private val sections=listOf(
   }else if(page=="calculators"){ClinicalCalculators(lang,Modifier.fillMaxSize(),padding)}else LazyColumn(Modifier.fillMaxHeight().widthIn(max=900.dp).fillMaxWidth(),contentPadding=PaddingValues(start=20.dp,end=20.dp,top=padding.calculateTopPadding()+12.dp,bottom=padding.calculateBottomPadding()+12.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
    if(page=="home"){
     item{Row(verticalAlignment=Alignment.CenterVertically){Column(Modifier.weight(1f)){Text(t("Клінічний довідник","Clinical Reference"),style=MaterialTheme.typography.headlineSmall,fontWeight=FontWeight.Medium);Text("Dr. Vasyl Shlemko",style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}}}
-    item{Surface(onClick={page="calculators"},shape=RoundedCornerShape(16.dp),color=colors.primaryContainer.copy(alpha=.55f)){Row(Modifier.fillMaxWidth().padding(14.dp),verticalAlignment=Alignment.CenterVertically){Icon(painterResource(R.drawable.nav_calc),null,tint=accent,modifier=Modifier.size(26.dp));Spacer(Modifier.width(12.dp));Column(Modifier.weight(1f)){Text(t("Клінічні калькулятори","Clinical calculators"),style=MaterialTheme.typography.titleMedium);Text(t("Оцінка, приклади та інтерпретація · офлайн","Assessment, examples and interpretation · offline"),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)};Icon(Icons.Outlined.ChevronRight,null,tint=accent)}}}
+    item{Surface(onClick={page="calculators"},shape=RoundedCornerShape(16.dp),color=colors.primaryContainer.copy(alpha=.55f)){Row(Modifier.fillMaxWidth().padding(14.dp),verticalAlignment=Alignment.CenterVertically){Icon(painterResource(R.drawable.nav_calc),null,tint=accent,modifier=Modifier.size(26.dp));Spacer(Modifier.width(12.dp));Column(Modifier.weight(1f)){Text(t("Клінічні калькулятори","Clinical calculators"),style=MaterialTheme.typography.titleMedium);Text(t("Шкали та розрахунки · офлайн","Scores and calculations · offline"),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)};Icon(Icons.Outlined.ChevronRight,null,tint=accent)}}}
     item{OutlinedTextField(query,{query=it},Modifier.fillMaxWidth(),shape=RoundedCornerShape(14.dp),singleLine=true,placeholder={Text(t("Пошук на сайті","Search website"))},leadingIcon={Icon(Icons.Outlined.Search,null)},trailingIcon={IconButton(onClick={search()}){Icon(Icons.AutoMirrored.Outlined.ArrowForward,t("Шукати","Search"))}},keyboardOptions=KeyboardOptions(imeAction=ImeAction.Search),keyboardActions=KeyboardActions(onSearch={search()}))}
-    item{FilledTonalButton(onClick={open(SITE)},modifier=Modifier.fillMaxWidth(),shape=RoundedCornerShape(16.dp)){Icon(Icons.Outlined.Language,null);Spacer(Modifier.width(10.dp));Text(t("Усі публікації · drshlemko.com","All publications · drshlemko.com"));Spacer(Modifier.weight(1f));Icon(Icons.Outlined.ChevronRight,null)}}
+    item{FilledTonalButton(onClick={open(SITE)},modifier=Modifier.fillMaxWidth(),shape=RoundedCornerShape(16.dp)){Icon(painterResource(R.drawable.nav_web),null,modifier=Modifier.size(24.dp));Spacer(Modifier.width(10.dp));Text(t("Усі публікації · drshlemko.com","All publications · drshlemko.com"));Spacer(Modifier.weight(1f));Icon(Icons.Outlined.ChevronRight,null)}}
     item{Spacer(Modifier.height(8.dp));Text(t("Розділи","Browse"),style=MaterialTheme.typography.labelLarge,color=colors.onSurfaceVariant)}
     items(sections,key={it.path}){section->
      Surface(onClick={open(SITE+section.path)},shape=RoundedCornerShape(12.dp),color=Color.Transparent,contentColor=colors.onSurface){
       Row(Modifier.fillMaxWidth().heightIn(min=58.dp).padding(horizontal=8.dp,vertical=9.dp),verticalAlignment=Alignment.CenterVertically){
-       Icon(section.icon,null,tint=accent,modifier=Modifier.size(25.dp))
+       Icon(painterResource(section.icon),null,tint=accent,modifier=Modifier.size(24.dp))
        Spacer(Modifier.width(16.dp))
        Text(if(lang=="uk")section.uk else section.en,Modifier.weight(1f),style=MaterialTheme.typography.titleMedium)
        Icon(Icons.Outlined.ChevronRight,null,tint=colors.onSurfaceVariant,modifier=Modifier.size(19.dp))
@@ -315,7 +316,7 @@ private val sections=listOf(
     item{Text(t("Налаштування","Settings"),style=MaterialTheme.typography.headlineSmall)}
     item{Text(t("Оформлення","Appearance"),fontWeight=FontWeight.Medium);FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp)){listOf("system" to t("Система","System"),"light" to t("Світла","Light"),"dark" to t("Темна","Dark"),"amoled" to "AMOLED").forEach{(v,label)->FilterChip(selected=theme==v,onClick={theme=v;prefs.edit().putString("theme",v).apply()},label={Text(label,style=MaterialTheme.typography.labelSmall)})}}}
     item{Text(t("Розмір шрифту","Font size"),style=MaterialTheme.typography.titleMedium);Text("$fontPercent%",color=accent,style=MaterialTheme.typography.bodyLarge);Slider(value=fontPercent.toFloat(),onValueChange={fontPercent=it.toInt();prefs.edit().putInt("font_percent",fontPercent).apply()},valueRange=85f..130f,steps=8);Text(t("Приклад: оцінка стану пацієнта та клінічні рекомендації.","Preview: patient assessment and clinical recommendations."),style=MaterialTheme.typography.bodyLarge);TextButton(onClick={fontPercent=100;prefs.edit().putInt("font_percent",100).apply()}){Text(t("Стандартний розмір","Default size"))}}
-    item{Text(t("Мова інтерфейсу не змінює авторські тексти. Використовуйте мовний перемикач у самій статті.","Interface language does not change authored text. Use the article's own language selector."),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)}
+    
     item{Text("OrthoTrauma "+BuildConfig.VERSION_NAME,style=MaterialTheme.typography.titleMedium)}
     if(BuildConfig.GITHUB_UPDATES)item{OutlinedButton(onClick={checkUpdates(true)},enabled=status!="checking"){Text(t("Перевірити оновлення","Check for updates"))};when(status){"checking"->LinearProgressIndicator(Modifier.fillMaxWidth());"current"->Text(t("Актуальна версія","Up to date"));"failed"->Text(t("Перевірка не вдалася","Check failed"));"available"->TextButton(onClick={updateDialog=true}){Text(t("Доступне оновлення","Update available"))}}}
     item{TextButton(onClick={open(SITE)}){Text("drshlemko.com")};Text(t("Професійний освітній ресурс. Клінічні рішення потребують перевірки актуальних протоколів.","Professional educational resource. Verify current protocols before clinical decisions."),style=MaterialTheme.typography.bodySmall)}

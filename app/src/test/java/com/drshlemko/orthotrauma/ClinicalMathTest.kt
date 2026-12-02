@@ -23,4 +23,10 @@ class ClinicalMathTest {
   org.junit.Assert.assertEquals(80,ClinicalMath.lefs(List(20){4}))
   org.junit.Assert.assertEquals(4,ClinicalMath.rust(List(4){1}))
  }
+ @org.junit.Test fun bmiAndTraction(){
+  org.junit.Assert.assertEquals(24.691358,ClinicalMath.bmi(80.0,180.0),0.00001)
+  listOf(18.49,18.5,25.0,30.0,35.0,40.0).forEachIndexed{i,n->org.junit.Assert.assertEquals(i,ClinicalMath.bmiCategory(n))}
+  org.junit.Assert.assertEquals(7.0,ClinicalMath.tractionReference(70.0),0.00001)
+  org.junit.Assert.assertEquals(2.0,ClinicalMath.tractionReference(20.0),0.00001)
+ }
 }
