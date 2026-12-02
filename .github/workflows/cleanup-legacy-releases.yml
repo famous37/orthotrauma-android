@@ -1,0 +1,60 @@
+name: Remove legacy releases
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/cleanup-legacy-releases.yml']
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify retained release and remove explicitly listed older releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          latest=$(gh api "repos/$GH_REPO/releases/latest")
+          jq -e '.id == 466355438 and .tag_name == "v1.0.3" and (.draft|not) and (.prerelease|not) and ([.assets[].name] | contains(["OrthoTrauma-103.apk","OrthoTrauma-Play-103.aab","SHA256SUMS.txt"]))' <<< "$latest"
+          while read -r id tag; do
+            if ! data=$(gh api "repos/$GH_REPO/releases/$id"); then
+              echo "Unable to verify $tag; stopping."
+              exit 1
+            fi
+            jq -e --arg tag "$tag" --argjson id "$id" '.id == $id and .tag_name == $tag and .id != 466355438' <<< "$data"
+            gh api --method DELETE "repos/$GH_REPO/releases/$id"
+            echo "Removed $tag"
+          done <<'LEGACY'
+          466282967 v1.0.2
+          466271341 v1.0.1
+          466262127 v1.0.0
+          465989190 v0.1.0-alpha.9
+          465958078 v0.1.0-alpha.8
+          465946784 v0.1.0-alpha.7
+          465935714 v0.1.0-alpha.6
+          465903043 v0.1.0-alpha.5
+          465899653 v0.1.0-alpha.4
+          465889202 v0.1.0-alpha.3
+          466238373 v0.1.0-alpha.26
+          466226442 v0.1.0-alpha.25
+          466211932 v0.1.0-alpha.24
+          466192879 v0.1.0-alpha.23
+          466180978 v0.1.0-alpha.22
+          466167862 v0.1.0-alpha.21
+          466154411 v0.1.0-alpha.20
+          465878266 v0.1.0-alpha.2
+          466134670 v0.1.0-alpha.19
+          466124056 v0.1.0-alpha.18
+          466110828 v0.1.0-alpha.17
+          466092344 v0.1.0-alpha.16
+          466068319 v0.1.0-alpha.15
+          466044030 v0.1.0-alpha.14
+          466045037 v0.1.0-alpha.13
+          466029129 v0.1.0-alpha.12
+          466027021 v0.1.0-alpha.11
+          466013032 v0.1.0-alpha.10
+          LEGACY
+          gh api "repos/$GH_REPO/releases?per_page=100" --jq 'map(.tag_name)'
+          gh api "repos/$GH_REPO/releases/latest" --jq '.tag_name'
