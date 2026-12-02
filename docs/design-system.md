@@ -13,3 +13,7 @@ The five bottom navigation resources use dedicated `nav_bottom_*` vectors at 2.1
 ## Version 1.0.1
 
 Chrome uses theme-relative translucent surfaces (light 76%, dark/AMOLED 80%), with zero elevation. Native catalog/home/settings/history/bookmark lists use shared OrthoScrollPadding so they rest clear of bars and scroll behind them. Calculator detail header remains fixed below the app bar; the form scrolls under bottom navigation and reserves bottom clearance, avoiding duplicate bottom clearance while the keyboard is open. WebView fallback uses both measured top and bottom clearance; trusted site overlay remains intact. Native system bars remain edge-to-edge with contrast scrims disabled. Physical-device verification is required.
+
+## Version 1.0.2
+
+Own-site WebView uses fixed edge-to-edge geometry immediately on WebView implementations supporting DOCUMENT_START_SCRIPT. Safe-area CSS is registered before loadUrl, restricted to exact HTTPS own-site origins and the main frame. No onPageFinished-driven layout switch or progress-bar reflow. On older WebViews and external AO pages, retain inset layout throughout loading. No changes to native typography, icons, chrome opacity or clinical content. Network loading time is not eliminated; physical device first-frame behavior needs verification.

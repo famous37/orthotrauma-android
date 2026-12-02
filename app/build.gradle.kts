@@ -9,8 +9,8 @@ android {
   applicationId = "com.drshlemko.orthotrauma"
   minSdk = 26
   targetSdk = 36
-  versionCode = 101
-  versionName = "1.0.1"
+  versionCode = 102
+  versionName = "1.0.2"
   buildConfigField("boolean", "GITHUB_UPDATES", (!play).toString())
  }
  buildFeatures { compose = true; buildConfig = true }
@@ -35,6 +35,7 @@ dependencies {
  implementation("androidx.compose.material3:material3")
  implementation("androidx.compose.material:material-icons-extended")
  implementation("androidx.compose.ui:ui")
+ implementation("androidx.webkit:webkit:1.13.0")
  implementation("org.jsoup:jsoup:1.19.1")
  implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
  testImplementation("junit:junit:4.13.2")

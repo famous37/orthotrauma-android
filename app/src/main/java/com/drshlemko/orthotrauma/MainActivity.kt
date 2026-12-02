@@ -5,6 +5,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.webkit.*
+import androidx.webkit.WebViewFeature
 import android.view.View
 import android.widget.FrameLayout
 import androidx.activity.ComponentActivity
@@ -141,8 +142,7 @@ private val sections=listOf(
  var moreMenu by remember{mutableStateOf(false)}
  var canForward by remember{mutableStateOf(false)}
  val chrome=bg.copy(alpha=if(dark)OrthoUi.DarkChromeAlpha else OrthoUi.LightChromeAlpha)
- var webOverlayReady by remember{mutableStateOf(false)}
- var pageEpoch by remember{mutableIntStateOf(0)}
+ val earlyWebInsets=remember{WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)}
  var webNavVisible by rememberSaveable{mutableStateOf(true)}
  LaunchedEffect(page,immersive){webNavVisible=true}
  var saved by remember{mutableStateOf(decodeSaved(prefs.getString("web_bookmarks",null)))}
@@ -264,20 +264,15 @@ private val sections=listOf(
   }
  ){padding->
   if(page=="web"){
-   val ownSite=Uri.parse(currentUrl).host?.lowercase(Locale.ROOT) in setOf("www.drshlemko.com","drshlemko.com","medicine-shlemko.blogspot.com")
+   val ownSite=isOwnWebOrigin(Uri.parse(currentUrl).scheme,Uri.parse(currentUrl).host)
+   val overlay=ownSite&&earlyWebInsets
+   // Fixed geometry from the first frame. Do not wait for onPageFinished or CSS callbacks.
    val top=if(immersive)0.dp else padding.calculateTopPadding()
-   val bottom=if(immersive)0.dp else WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()+48.dp
-   LaunchedEffect(web,pageEpoch,ownSite,immersive,top,bottom){
-    val view=web
-    if(view!=null&&ownSite&&pageEpoch>0){
-     view.evaluateJavascript(overlayClearance(top.value,bottom.value)){ok->if(web===view)webOverlayReady=ok=="true"}
-    }else webOverlayReady=false
-   }
-   Column(Modifier.fillMaxSize().then(if(immersive||ownSite&&webOverlayReady)Modifier else Modifier.padding(top=top,bottom=padding.calculateBottomPadding()))){
-    if(!immersive&&progress<100&&!webOverlayReady)LinearProgressIndicator(progress={progress/100f},modifier=Modifier.fillMaxWidth().height(2.dp))
-    if(!immersive&&failed)Text(t("Сторінка недоступна. Перевірте з’єднання та оновіть.","Page unavailable. Check connection and reload."),color=colors.error,modifier=Modifier.padding(12.dp))
-    val latestLang by rememberUpdatedState(lang)
-    AndroidView(modifier=Modifier.weight(1f).fillMaxWidth(),factory={ctx->WebView(ctx).apply{
+   val bottom=if(immersive)0.dp else WindowInsets.navigationBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Bottom).asPaddingValues().calculateBottomPadding()+48.dp
+   val clearance=BrowserClearance(top.value,bottom.value)
+   val latestLang by rememberUpdatedState(lang)
+   Box(Modifier.fillMaxSize().then(if(immersive||overlay)Modifier else Modifier.padding(top=top,bottom=padding.calculateBottomPadding()))){
+    AndroidView(modifier=Modifier.fillMaxSize(),factory={ctx->WebView(ctx).apply{
      setBackgroundColor(bg.toArgb())
      isVerticalScrollBarEnabled=false
      settings.javaScriptEnabled=true
@@ -315,14 +310,31 @@ private val sections=listOf(
      }
      webViewClient=object:WebViewClient(){
       override fun shouldOverrideUrlLoading(view:WebView,r:WebResourceRequest):Boolean{if(!r.isForMainFrame)return false;if(trusted(r.url))return false;if(r.url.scheme in setOf("https","http","mailto","tel"))ctx.openExternal(r.url.toString());return true}
-      override fun onPageStarted(view:WebView,url:String,icon:android.graphics.Bitmap?){currentUrl=url;failed=false;progress=0;webOverlayReady=false;webNavVisible=true;accumulated=0;lastTouch=0L}
-      override fun onPageFinished(view:WebView,url:String){if(!trusted(Uri.parse(url)))return;currentUrl=url;request=url;pageEpoch++;canForward=view.canGoForward();currentTitle=view.title?.takeIf{it.isNotBlank()}?:url;if(!failed){history=(listOf(SavedPage(currentTitle,url))+history.filterNot{it.url==url}).take(100);prefs.edit().putString("web_history",encodeSaved(history)).apply()};progress=100}
+      override fun onPageStarted(view:WebView,url:String,icon:android.graphics.Bitmap?){currentUrl=url;failed=false;progress=0;webNavVisible=true;accumulated=0;lastTouch=0L}
+      override fun onPageFinished(view:WebView,url:String){if(!trusted(Uri.parse(url)))return;currentUrl=url;request=url;canForward=view.canGoForward();currentTitle=view.title?.takeIf{it.isNotBlank()}?:url;if(!failed){history=(listOf(SavedPage(currentTitle,url))+history.filterNot{it.url==url}).take(100);prefs.edit().putString("web_history",encodeSaved(history)).apply()};progress=100}
       override fun doUpdateVisitedHistory(view:WebView,url:String,isReload:Boolean){canForward=view.canGoForward()}
-      override fun onReceivedError(view:WebView,r:WebResourceRequest,e:WebResourceError){if(r.isForMainFrame){failed=true;webOverlayReady=false}}
+      override fun onReceivedError(view:WebView,r:WebResourceRequest,e:WebResourceError){if(r.isForMainFrame){failed=true}}
      }
      setDownloadListener{url,_,_,_,_->if(Uri.parse(url).scheme=="https")ctx.openExternal(url)}
      web=this
-    }},update={v->v.settings.textZoom=fontPercent;if(v.tag!=serial){v.tag=serial;v.loadUrl(request,mapOf("Accept-Language" to if(latestLang=="uk")"uk,en;q=0.8" else "en,uk;q=0.8"))}},onRelease={v->if(web===v)web=null;v.destroy()})
+    }},update={v->
+     v.settings.textZoom=fontPercent
+     v.setBackgroundColor(bg.toArgb())
+     val state=(v.tag as? BrowserLoadState)?:BrowserLoadState().also{v.tag=it}
+     val newNavigation=state.serial!=serial
+     if(earlyWebInsets && state.clearance!=clearance){
+      state.install(v,clearance)
+      if(!newNavigation && isOwnWebOrigin(Uri.parse(v.url.orEmpty()).scheme,Uri.parse(v.url.orEmpty()).host)){
+       v.evaluateJavascript(clearance.script(),null)
+      }
+     }
+     if(newNavigation){
+      state.serial=serial
+      v.loadUrl(request,mapOf("Accept-Language" to if(latestLang=="uk")"uk,en;q=0.8" else "en,uk;q=0.8"))
+     }
+    },onRelease={v->(v.tag as? BrowserLoadState)?.dispose();if(web===v)web=null;v.destroy()})
+    if(!immersive&&progress<100)LinearProgressIndicator(progress={progress/100f},modifier=Modifier.align(Alignment.TopCenter).padding(top=if(overlay)top else 0.dp).fillMaxWidth().height(2.dp))
+    if(!immersive&&failed)Text(t("Сторінка недоступна. Перевірте з’єднання та оновіть.","Page unavailable. Check connection and reload."),color=colors.error,modifier=Modifier.align(Alignment.TopCenter).padding(top=if(overlay)top+8.dp else 8.dp).background(bg).padding(12.dp))
    }
   }else if(page=="calculators"){ClinicalCalculators(lang,Modifier.fillMaxSize(),padding)}else LazyColumn(Modifier.fillMaxHeight().widthIn(max=900.dp).fillMaxWidth(),contentPadding=OrthoScrollPadding(padding),verticalArrangement=Arrangement.spacedBy(8.dp)){
    if(page=="home"){
@@ -392,20 +404,6 @@ private val sections=listOf(
  }
  }
 }
-
-private fun overlayClearance(top:Float,bottom:Float):String = """
-(function(){
- const id='ortho-native-safe-area';
- if(!document.body)return false;
- const old=document.getElementById(id);if(old)old.remove();
- if($top===0 && $bottom===0)return true;
- const body=getComputedStyle(document.body);
- const t=parseFloat(body.paddingTop)||0,b=parseFloat(body.paddingBottom)||0;
- const style=document.createElement('style');style.id=id;
- style.textContent='body{padding-top:'+(t+$top)+'px!important;padding-bottom:'+(b+$bottom)+'px!important}html{scroll-padding-top:'+$top+'px;scroll-padding-bottom:'+$bottom+'px}';
- document.head.appendChild(style);return true;
-})()
-""".trimIndent()
 
 @Composable private fun ChromeIcon(
  icon:Int,
