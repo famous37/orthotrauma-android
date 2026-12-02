@@ -27,6 +27,8 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.fadeIn
@@ -139,7 +141,7 @@ private val sections=listOf(
  LaunchedEffect(dark,immersive){(context as? MainActivity)?.bars(dark,immersive)}
  var moreMenu by remember{mutableStateOf(false)}
  var canForward by remember{mutableStateOf(false)}
- val chrome=bg.copy(alpha=.94f)
+ val chrome=bg.copy(alpha=.82f)
  var webNavVisible by rememberSaveable{mutableStateOf(true)}
  LaunchedEffect(page,immersive){webNavVisible=true}
  var saved by remember{mutableStateOf(decodeSaved(prefs.getString("web_bookmarks",null)))}
@@ -211,15 +213,15 @@ private val sections=listOf(
    }
   },
   bottomBar={
-   if(!immersive)Surface(color=chrome,contentColor=colors.onSurface,tonalElevation=0.dp,shadowElevation=0.dp){
-    Column(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Bottom+WindowInsetsSides.Horizontal))){
+   if(!immersive)Surface(color=Color.Transparent,contentColor=colors.onSurface,tonalElevation=0.dp,shadowElevation=0.dp){
+    Column(Modifier.fillMaxWidth().then(if(page=="web"&&!webNavVisible)Modifier else Modifier.windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Bottom+WindowInsetsSides.Horizontal)))){
      AnimatedVisibility(visible=page!="web"||webNavVisible,enter=expandVertically(expandFrom=Alignment.Bottom,animationSpec=tween(180))+fadeIn(tween(150)),exit=shrinkVertically(shrinkTowards=Alignment.Bottom,animationSpec=tween(180))+fadeOut(tween(130))){
-     Row(Modifier.fillMaxWidth().height(48.dp).padding(horizontal=8.dp),horizontalArrangement=Arrangement.SpaceEvenly,verticalAlignment=Alignment.CenterVertically){
+     Row(Modifier.fillMaxWidth().background(chrome).height(48.dp).padding(horizontal=8.dp),horizontalArrangement=Arrangement.SpaceEvenly,verticalAlignment=Alignment.CenterVertically){
       @Composable fun nav(icon:Int,label:String,active:Boolean,onClick:()->Unit){
        val tint by animateColorAsState(if(active)accent else colors.onSurfaceVariant,tween(150),label="navTint")
        val fill by animateColorAsState(if(active)colors.primaryContainer.copy(alpha=.65f)else Color.Transparent,tween(150),label="navFill")
-       val scale by animateFloatAsState(if(active)1.06f else 1f,tween(150),label="navScale")
-       IconButton(onClick=onClick,modifier=Modifier.size(48.dp).semantics{selected=active}){Box(Modifier.size(36.dp).clip(RoundedCornerShape(18.dp)).background(fill),contentAlignment=Alignment.Center){Icon(painterResource(icon),label,modifier=Modifier.size(24.dp).graphicsLayer{scaleX=scale;scaleY=scale},tint=tint)}}
+       val scale=1f
+       IconButton(onClick=onClick,modifier=Modifier.size(48.dp).semantics{selected=active}){Box(Modifier.size(40.dp).clip(RoundedCornerShape(20.dp)).background(fill),contentAlignment=Alignment.Center){Icon(painterResource(icon),label,modifier=Modifier.size(25.dp),tint=tint)}}
       }
       nav(R.drawable.nav_home,t("Головна","Home"),page=="home"){page="home"}
       nav(R.drawable.nav_web,t("Вебсайт","Website"),page=="web"){if(page!="web")open(currentUrl)}
@@ -239,6 +241,7 @@ private val sections=listOf(
     val latestLang by rememberUpdatedState(lang)
     AndroidView(modifier=Modifier.weight(1f).fillMaxWidth(),factory={ctx->WebView(ctx).apply{
      setBackgroundColor(bg.toArgb())
+     isVerticalScrollBarEnabled=false
      settings.javaScriptEnabled=true
      settings.domStorageEnabled=true
      settings.allowFileAccess=false;settings.allowContentAccess=false
@@ -247,7 +250,7 @@ private val sections=listOf(
      settings.javaScriptCanOpenWindowsAutomatically=false
      settings.builtInZoomControls=true;settings.displayZoomControls=false;settings.textZoom=fontPercent
      settings.cacheMode=WebSettings.LOAD_DEFAULT
-     val threshold=(resources.displayMetrics.density*24).toInt().coerceAtLeast(1)
+     val threshold=(resources.displayMetrics.density*40).toInt().coerceAtLeast(1)
      var lastTouch=0L
      var accumulated=0
      setOnTouchListener{_,event->
@@ -257,12 +260,12 @@ private val sections=listOf(
      }
      setOnScrollChangeListener{_,_,y,_,oldY->
       val delta=y-oldY
-      if(y<=threshold){webNavVisible=true;accumulated=0}
+      if(y<=threshold&&delta<0){webNavVisible=true;accumulated=0}
       else if(SystemClock.uptimeMillis()-lastTouch<900&&delta!=0){
        if((delta>0&&accumulated<0)||(delta<0&&accumulated>0))accumulated=0
        accumulated+=delta
-       if(accumulated>=threshold){webNavVisible=false;accumulated=0}
-       else if(accumulated<=-threshold){webNavVisible=true;accumulated=0}
+       if(accumulated>=threshold&&webNavVisible){webNavVisible=false;accumulated=0;lastTouch=0L}
+       else if(accumulated<=-threshold&&!webNavVisible){webNavVisible=true;accumulated=0;lastTouch=0L}
       }
      }
      CookieManager.getInstance().setAcceptThirdPartyCookies(this,false)

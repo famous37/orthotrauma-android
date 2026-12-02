@@ -149,21 +149,23 @@ private fun groupIcon(id:String)=when(id){
   }
  }else key(calc.id){
   var values by rememberSaveable{mutableStateOf(ArrayList(List(calc.fields.size){""}))}
+  var resetEpoch by rememberSaveable{mutableIntStateOf(0)}
   var details by rememberSaveable{mutableStateOf(false)}
   val listState=rememberLazyListState()
   val scope=rememberCoroutineScope()
-  val answered=calc.fields.indices.count{i->fieldValid(calc,i,values[i])}
-  val valid=answered==calc.fields.size
+  val answered=calc.fields.indices.count{i->fieldValid(calc,i,values[i])&&values[i].isNotBlank()}
+  val valid=calc.fields.indices.all{i->fieldValid(calc,i,values[i])}
+  val required=calc.fields.size-(if(calc.id=="renal")1 else 0)
   val complete=valid&&countsComplete(calc.id,values.toList())
  val result=if(complete)runCatching{calc.result(values.toList(),lang)}.getOrNull()else null
   Column(modifier.fillMaxSize().padding(top=insets.calculateTopPadding(),bottom=insets.calculateBottomPadding()).imePadding()){
    Row(Modifier.fillMaxWidth().padding(horizontal=10.dp),verticalAlignment=Alignment.CenterVertically){
     IconButton(onClick={selected=null}){Icon(Icons.Outlined.ArrowBack,t("Назад","Back"))}
     Column(Modifier.weight(1f)){Text(calc.title,style=MaterialTheme.typography.titleLarge,color=colors.onSurface);Text(calc.subtitle.get(lang),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)}
-    IconButton(onClick={values=ArrayList(List(calc.fields.size){""})}){Icon(Icons.Outlined.Refresh,t("Скинути","Reset"))}
+    IconButton(onClick={values=ArrayList(List(calc.fields.size){""});resetEpoch++}){Icon(Icons.Outlined.Refresh,t("Скинути","Reset"))}
    }
-   LinearProgressIndicator(progress={answered.toFloat()/calc.fields.size},modifier=Modifier.fillMaxWidth().height(2.dp))
-   Row(Modifier.fillMaxWidth().padding(horizontal=18.dp,vertical=5.dp),verticalAlignment=Alignment.CenterVertically){Text(t("Заповнено","Completed")+" $answered / "+calc.fields.size,style=MaterialTheme.typography.labelMedium,color=colors.onSurfaceVariant);Spacer(Modifier.weight(1f));if(result!=null)TextButton(onClick={scope.launch{listState.animateScrollToItem(2+calc.fields.size+(if(calc.id in setOf("DASH","QuickDASH","lefs"))1 else 0))}}){Text(t("До результату","View result"))}}
+   LinearProgressIndicator(progress={(answered.toFloat()/required).coerceIn(0f,1f)},modifier=Modifier.fillMaxWidth().height(2.dp))
+   Row(Modifier.fillMaxWidth().padding(horizontal=18.dp,vertical=5.dp),verticalAlignment=Alignment.CenterVertically){Text(t("Заповнено","Completed")+" "+answered.coerceAtMost(required)+" / "+required,style=MaterialTheme.typography.labelMedium,color=colors.onSurfaceVariant);Spacer(Modifier.weight(1f));if(result!=null)TextButton(onClick={scope.launch{listState.animateScrollToItem(2+calc.fields.size+(if(calc.id in setOf("DASH","QuickDASH","lefs"))1 else 0))}}){Text(t("До результату","View result"))}}
    LazyColumn(Modifier.weight(1f).fillMaxWidth(),state=listState,contentPadding=PaddingValues(horizontal=18.dp,vertical=14.dp),verticalArrangement=Arrangement.spacedBy(15.dp)){
     item{Column(verticalArrangement=Arrangement.spacedBy(8.dp)){Text(purposeFor(calc.id).get(lang),style=MaterialTheme.typography.bodyLarge,color=colors.onSurface);CalculatorIntro(calc,lang,context)}}
     item{var showExample by rememberSaveable{mutableStateOf(false)};TextButton(onClick={showExample=!showExample}){Icon(Icons.Outlined.Info,null,modifier=Modifier.size(18.dp));Spacer(Modifier.width(8.dp));Text(t("Приклад розрахунку","Worked example"));Icon(if(showExample)Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,null)};AnimatedVisibility(showExample,enter=fadeIn(),exit=fadeOut()){Text(exampleFor(calc.id).get(lang),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}}
@@ -201,7 +203,7 @@ private fun groupIcon(id:String)=when(id){
          }
         }
        }
-      }else if((calc.id=="renal"&&i==2)||(calc.id=="lrinec"&&i in listOf(2,4,5))) UnitEntry(calc.id,i,f,values[i],lang,set) else NumberEntry(f,values[i],lang,set,calc.id=="renal"&&i==3)
+      }else if((calc.id=="renal"&&i==2)||(calc.id=="lrinec"&&i in listOf(2,4,5))) key(resetEpoch){UnitEntry(calc.id,i,f,values[i],lang,set)} else NumberEntry(f,values[i],lang,set,calc.id=="renal"&&i==3)
       if(calc.id=="lrinec"&&fieldValid(calc,i,values[i]))Text(t("Бал цього показника: ","Points for this value: ")+labPoints(i,values[i].replace(',' , '.').toDouble()),style=MaterialTheme.typography.labelLarge,color=colors.primary)
      }
     }
@@ -323,8 +325,8 @@ private fun fieldHelp(id:String,i:Int):L?=when(id){
  ).getOrNull(i)
  "gcs"->when(i){0->l("Перевірте спонтанне відкривання очей, відповідь на звук і за потреби на тиск.","Assess spontaneous eye opening, response to sound and, if needed, pressure.");1->l("Оцініть орієнтацію та характер мовлення; при неможливості тестування — NT.","Assess orientation and speech; select NT if testing is impossible.");else->l("Оцініть найкращу рухову відповідь на команду або стандартизований стимул.","Assess the best motor response to command or standardized stimulus.")}
  "mess"->when(i){2->l("Час від початку ішемії; понад 6 год подвоює тільки ішемічний компонент. Не затримуйте реваскуляризацію.","Time since ischemia began; >6 h doubles only the ischemia component. Do not delay revascularization.");4->l("Вік <30: 0; 30–50: 1; >50: 2 бали.","Age <30: 0; 30–50: 1; >50: 2 points.");else->null}
- "lrinec"->listOf(l("С-реактивний білок; ≥150 = 4 бали.","C-reactive protein; ≥150 = 4 points."),l("15–25 = 1; >25 = 2 бали.","15–25 = 1; >25 = 2 points."),l("Якщо лабораторія подає г/л, поділіть на 10. 11–13,5 = 1; <11 = 2.","Divide g/L by 10. 11–13.5 = 1; <11 = 2."),l("Менше 135 = 2 бали.","Below 135 = 2 points."),l("Понад 141 = 2 бали. Мг/дл × 88,4 = мкмоль/л.","Above 141 = 2 points. mg/dL × 88.4 = µmol/L."),l("Понад 10 = 1 бал. Мг/дл ÷ 18 ≈ ммоль/л.","Above 10 = 1 point. mg/dL ÷ 18 ≈ mmol/L.")).getOrNull(i)
- "renal"->when(i){0->l("Повних років; тільки дорослі.","Completed years; adults only.");2->l("Креатинін сироватки. Якщо результат у мкмоль/л, поділіть на 88,4. Наприклад, 88,4 = 1 мг/дл.","Serum creatinine. Divide µmol/L by 88.4 (88.4 = 1 mg/dL).");3->l("Для CrCl — маса, обрана лікарем відповідно до протоколу; для eGFR маса не потрібна.","For CrCl, clinician-selected weight per protocol; eGFR does not require weight.");else->null}
+ "lrinec"->listOf(l("С-реактивний білок; ≥150 = 4 бали.","C-reactive protein; ≥150 = 4 points."),l("15–25 = 1; >25 = 2 бали.","15–25 = 1; >25 = 2 points."),l("Оберіть одиниці лабораторії; перерахунок автоматичний. 11–13,5 = 1; <11 = 2.","Select laboratory units; conversion is automatic. 11–13.5 = 1; <11 = 2."),l("Менше 135 = 2 бали.","Below 135 = 2 points."),l("Понад 141 = 2 бали. Мг/дл × 88,4 = мкмоль/л.","Above 141 = 2 points. mg/dL × 88.4 = µmol/L."),l("Понад 10 = 1 бал. Мг/дл ÷ 18 ≈ ммоль/л.","Above 10 = 1 point. mg/dL ÷ 18 ≈ mmol/L.")).getOrNull(i)
+ "renal"->when(i){0->l("Повних років; тільки дорослі.","Completed years; adults only.");2->l("Креатинін сироватки. Оберіть одиниці лабораторії; 88,4 мкмоль/л = 1 мг/дл.","Serum creatinine. Select laboratory units; 88.4 µmol/L = 1 mg/dL.");3->l("Для CrCl — маса, обрана лікарем відповідно до протоколу; для eGFR маса не потрібна.","For CrCl, clinician-selected weight per protocol; eGFR does not require weight.");else->null}
  "rust"->l("Оберіть оцінку цієї кортикальної поверхні на зазначеній проєкції.","Assess this cortex on the specified radiographic projection.")
  "follow"->if(i==1)l("Інтервал задає лікар; готові числа — лише календарні варіанти.","Clinician-selected interval; presets are calendar shortcuts only.")else null
  else->null
