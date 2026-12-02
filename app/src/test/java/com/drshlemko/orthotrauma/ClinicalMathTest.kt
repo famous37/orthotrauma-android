@@ -51,4 +51,23 @@ class ClinicalMathTest {
   val r=InfantGrowth.atLength(1,45.05)
   org.junit.Assert.assertEquals((2.441+2.4577)/2,r.m,0.000001)
  }
+ @Test fun clinicalBoundaries(){
+  for(e in 1..4)for(v in 1..5)for(m in 1..6)assertEquals(e+v+m,ClinicalMath.gcs(e,v,m))
+  assertNull(ClinicalMath.gcs(0,5,6));assertNull(ClinicalMath.gcs(4,5,0))
+  assertEquals(0,ClinicalMath.injury(listOf(0,0,0)))
+  assertEquals(75,ClinicalMath.injury(listOf(1,6,0,0,0,0)))
+  assertEquals(3,ClinicalMath.mess(1,0,0.0,0,51))
+  assertEquals(1,ClinicalMath.mess(1,0,0.0,0,29))
+  assertEquals(2,ClinicalMath.mess(1,0,0.0,0,30))
+  assertEquals(2,ClinicalMath.mess(1,0,0.0,0,50))
+  assertEquals(25.0,ClinicalMath.dash(30,60,false),0.00001)
+  assertEquals(25.0,ClinicalMath.dash(10,20,true),0.00001)
+  assertEquals(0,ClinicalMath.lefs(List(20){0}))
+  assertEquals(7,ClinicalMath.caprini(listOf(2,1,1,0)))
+  assertEquals(1.5,ClinicalMath.tractionReference(15.0),0.00001)
+ }
+ @Test(expected=IllegalArgumentException::class) fun rejectInfiniteCreatinine(){ClinicalMath.egfr(50,false,Double.POSITIVE_INFINITY)}
+ @Test(expected=IllegalArgumentException::class) fun rejectInvalidLefs(){ClinicalMath.lefs(List(19){4})}
+ @Test(expected=IllegalArgumentException::class) fun rejectInvalidTraction(){ClinicalMath.tractionReference(Double.NaN)}
+ @Test(expected=IllegalArgumentException::class) fun rejectInvalidInjury(){ClinicalMath.injury(listOf(7,0,0))}
 }

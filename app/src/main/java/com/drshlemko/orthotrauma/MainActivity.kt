@@ -141,7 +141,7 @@ private val sections=listOf(
  LaunchedEffect(dark,immersive){(context as? MainActivity)?.bars(dark,immersive)}
  var moreMenu by remember{mutableStateOf(false)}
  var canForward by remember{mutableStateOf(false)}
- val chrome=bg.copy(alpha=.80f)
+ val chrome=bg.copy(alpha=.86f)
  var webOverlayReady by remember{mutableStateOf(false)}
  var pageEpoch by remember{mutableIntStateOf(0)}
  var webNavVisible by rememberSaveable{mutableStateOf(true)}
@@ -176,13 +176,13 @@ private val sections=listOf(
  fun share(){context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,currentTitle+"\n"+currentUrl),null))}
  val colors=if(dark)darkColorScheme(primary=accent,onPrimary=Color(0xFF103733),primaryContainer=Color(0xFF244B47),onPrimaryContainer=Color(0xFFC6F1E9),secondary=accent,secondaryContainer=Color(0xFF28413E),onSecondaryContainer=Color(0xFFD1E8E3),surface=bg,background=bg,onSurface=Color(0xFFE5F0EE),onBackground=Color(0xFFE5F0EE),surfaceVariant=panel,onSurfaceVariant=Color(0xFFB8CCCA),outline=Color(0xFF708984))else lightColorScheme(primary=accent,onPrimary=Color.White,primaryContainer=Color(0xFFD6EBE5),onPrimaryContainer=Color(0xFF144B45),secondary=accent,secondaryContainer=Color(0xFFDCECE7),onSecondaryContainer=Color(0xFF184842),surface=bg,background=bg,onSurface=Color(0xFF142B29),onBackground=Color(0xFF142B29),surfaceVariant=panel,onSurfaceVariant=Color(0xFF455E5B),outline=Color(0xFF819994))
  val baseTypography=Typography()
- fun type(s:androidx.compose.ui.text.TextStyle)=s.copy(fontFamily=FontFamily.SansSerif,fontSize=s.fontSize*fontFactor,lineHeight=s.lineHeight*fontFactor)
+ fun type(s:androidx.compose.ui.text.TextStyle,size:Int,line:Int,weight:FontWeight)=s.copy(fontFamily=FontFamily.SansSerif,fontSize=scaled(size),lineHeight=scaled(line),fontWeight=weight,letterSpacing=0.sp)
  val typography=baseTypography.copy(
-  displayLarge=type(baseTypography.displayLarge),displayMedium=type(baseTypography.displayMedium),displaySmall=type(baseTypography.displaySmall),
-  headlineLarge=type(baseTypography.headlineLarge),headlineMedium=type(baseTypography.headlineMedium),headlineSmall=type(baseTypography.headlineSmall),
-  titleLarge=type(baseTypography.titleLarge).copy(fontWeight=FontWeight.Medium),titleMedium=type(baseTypography.titleMedium).copy(fontWeight=FontWeight.Medium),titleSmall=type(baseTypography.titleSmall),
-  bodyLarge=type(baseTypography.bodyLarge),bodyMedium=type(baseTypography.bodyMedium).copy(fontSize=scaled(15),lineHeight=scaled(22)),bodySmall=type(baseTypography.bodySmall).copy(fontSize=scaled(13),lineHeight=scaled(19)),
-  labelLarge=type(baseTypography.labelLarge),labelMedium=type(baseTypography.labelMedium),labelSmall=type(baseTypography.labelSmall))
+  displayLarge=type(baseTypography.displayLarge,40,48,FontWeight.Medium),displayMedium=type(baseTypography.displayMedium,36,44,FontWeight.Medium),displaySmall=type(baseTypography.displaySmall,32,40,FontWeight.Medium),
+  headlineLarge=type(baseTypography.headlineLarge,28,36,FontWeight.SemiBold),headlineMedium=type(baseTypography.headlineMedium,25,32,FontWeight.SemiBold),headlineSmall=type(baseTypography.headlineSmall,23,30,FontWeight.SemiBold),
+  titleLarge=type(baseTypography.titleLarge,21,28,FontWeight.SemiBold),titleMedium=type(baseTypography.titleMedium,16,23,FontWeight.Medium),titleSmall=type(baseTypography.titleSmall,14,20,FontWeight.Medium),
+  bodyLarge=type(baseTypography.bodyLarge,16,24,FontWeight.Normal),bodyMedium=type(baseTypography.bodyMedium,15,22,FontWeight.Normal),bodySmall=type(baseTypography.bodySmall,13,19,FontWeight.Normal),
+  labelLarge=type(baseTypography.labelLarge,14,20,FontWeight.Medium),labelMedium=type(baseTypography.labelMedium,13,18,FontWeight.Medium),labelSmall=type(baseTypography.labelSmall,12,17,FontWeight.Medium))
  MaterialTheme(colorScheme=colors,typography=typography){
  if(updateDialog&&update!=null&&!immersive){val u=update!!;AlertDialog(onDismissRequest={updateDialog=false},title={Text(t("Доступне оновлення","Update available"))},text={Text(u.tag)},confirmButton={TextButton(onClick={updateDialog=false;context.openExternal(u.url)}){Text(t("Завантажити","Download"))}},dismissButton={TextButton(onClick={updateDialog=false}){Text(t("Пізніше","Later"))}})}
  CompositionLocalProvider(LocalContentColor provides colors.onSurface){
@@ -202,10 +202,10 @@ private val sections=listOf(
       Box{
        ChromeIcon(R.drawable.ic_more,t("Дії","Actions")){moreMenu=true}
        DropdownMenu(expanded=moreMenu,onDismissRequest={moreMenu=false}){
-        DropdownMenuItem(text={Text(t("Вперед","Forward"))},leadingIcon={Icon(Icons.AutoMirrored.Outlined.ArrowForward,null)},enabled=canForward,onClick={moreMenu=false;web?.goForward()})
-        DropdownMenuItem(text={Text(t("Оновити","Reload"))},leadingIcon={Icon(Icons.Outlined.Refresh,null)},onClick={moreMenu=false;failed=false;web?.reload()})
-        DropdownMenuItem(text={Text(t("Поділитися","Share"))},leadingIcon={Icon(Icons.Outlined.Share,null)},onClick={moreMenu=false;share()})
-        DropdownMenuItem(text={Text(t("Відкрити у браузері","Open in browser"))},leadingIcon={Icon(Icons.AutoMirrored.Outlined.OpenInNew,null)},onClick={moreMenu=false;context.openExternal(currentUrl)})
+        DropdownMenuItem(text={Text(t("Вперед","Forward"))},leadingIcon={Icon(painterResource(R.drawable.ic_forward),null)},enabled=canForward,onClick={moreMenu=false;web?.goForward()})
+        DropdownMenuItem(text={Text(t("Оновити","Reload"))},leadingIcon={Icon(painterResource(R.drawable.ic_reload),null)},onClick={moreMenu=false;failed=false;web?.reload()})
+        DropdownMenuItem(text={Text(t("Поділитися","Share"))},leadingIcon={Icon(painterResource(R.drawable.ic_share),null)},onClick={moreMenu=false;share()})
+        DropdownMenuItem(text={Text(t("Відкрити у браузері","Open in browser"))},leadingIcon={Icon(painterResource(R.drawable.ic_external),null)},onClick={moreMenu=false;context.openExternal(currentUrl)})
        }
       }
      }
@@ -298,12 +298,12 @@ private val sections=listOf(
      web=this
     }},update={v->v.settings.textZoom=fontPercent;if(v.tag!=serial){v.tag=serial;v.loadUrl(request,mapOf("Accept-Language" to if(latestLang=="uk")"uk,en;q=0.8" else "en,uk;q=0.8"))}},onRelease={v->if(web===v)web=null;v.destroy()})
    }
-  }else if(page=="calculators"){ClinicalCalculators(lang,Modifier.fillMaxSize(),padding)}else LazyColumn(Modifier.fillMaxHeight().widthIn(max=900.dp).fillMaxWidth(),contentPadding=PaddingValues(start=20.dp,end=20.dp,top=padding.calculateTopPadding()+12.dp,bottom=padding.calculateBottomPadding()+12.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
+  }else if(page=="calculators"){ClinicalCalculators(lang,Modifier.fillMaxSize(),padding)}else LazyColumn(Modifier.fillMaxHeight().widthIn(max=900.dp).fillMaxWidth(),contentPadding=PaddingValues(start=20.dp,end=20.dp,top=padding.calculateTopPadding()+12.dp,bottom=padding.calculateBottomPadding()+12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
    if(page=="home"){
     item{Row(verticalAlignment=Alignment.CenterVertically){Column(Modifier.weight(1f)){Text(t("Клінічний довідник","Clinical Reference"),style=MaterialTheme.typography.headlineSmall,fontWeight=FontWeight.Medium);Text("Dr. Vasyl Shlemko",style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}}}
-    item{Surface(onClick={page="calculators"},shape=RoundedCornerShape(16.dp),color=colors.primaryContainer.copy(alpha=.55f)){Row(Modifier.fillMaxWidth().padding(14.dp),verticalAlignment=Alignment.CenterVertically){Icon(painterResource(R.drawable.nav_calc),null,tint=accent,modifier=Modifier.size(26.dp));Spacer(Modifier.width(12.dp));Column(Modifier.weight(1f)){Text(t("Клінічні калькулятори","Clinical calculators"),style=MaterialTheme.typography.titleMedium);Text(t("Шкали та розрахунки · офлайн","Scores and calculations · offline"),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)};Icon(Icons.Outlined.ChevronRight,null,tint=accent)}}}
-    item{OutlinedTextField(query,{query=it},Modifier.fillMaxWidth(),shape=RoundedCornerShape(14.dp),singleLine=true,placeholder={Text(t("Пошук на сайті","Search website"))},leadingIcon={Icon(Icons.Outlined.Search,null)},trailingIcon={IconButton(onClick={search()}){Icon(Icons.AutoMirrored.Outlined.ArrowForward,t("Шукати","Search"))}},keyboardOptions=KeyboardOptions(imeAction=ImeAction.Search),keyboardActions=KeyboardActions(onSearch={search()}))}
-    item{FilledTonalButton(onClick={open(SITE)},modifier=Modifier.fillMaxWidth(),shape=RoundedCornerShape(16.dp)){Icon(painterResource(R.drawable.nav_web),null,modifier=Modifier.size(24.dp));Spacer(Modifier.width(10.dp));Text(t("Усі публікації · drshlemko.com","All publications · drshlemko.com"));Spacer(Modifier.weight(1f));Icon(Icons.Outlined.ChevronRight,null)}}
+    item{Surface(onClick={page="calculators"},shape=RoundedCornerShape(16.dp),color=colors.primaryContainer.copy(alpha=.55f)){Row(Modifier.fillMaxWidth().padding(14.dp),verticalAlignment=Alignment.CenterVertically){Icon(painterResource(R.drawable.nav_calc),null,tint=accent,modifier=Modifier.size(26.dp));Spacer(Modifier.width(12.dp));Column(Modifier.weight(1f)){Text(t("Клінічні калькулятори","Clinical calculators"),style=MaterialTheme.typography.titleMedium);Text(t("Шкали та розрахунки · офлайн","Scores and calculations · offline"),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)};Icon(painterResource(R.drawable.ic_chevron),null,tint=accent)}}}
+    item{OutlinedTextField(query,{query=it},Modifier.fillMaxWidth(),shape=RoundedCornerShape(14.dp),singleLine=true,placeholder={Text(t("Пошук на сайті","Search website"))},leadingIcon={Icon(painterResource(R.drawable.ic_search),null)},trailingIcon={IconButton(onClick={search()}){Icon(painterResource(R.drawable.ic_forward),t("Шукати","Search"))}},keyboardOptions=KeyboardOptions(imeAction=ImeAction.Search),keyboardActions=KeyboardActions(onSearch={search()}))}
+    item{FilledTonalButton(onClick={open(SITE)},modifier=Modifier.fillMaxWidth(),shape=RoundedCornerShape(16.dp)){Icon(painterResource(R.drawable.nav_web),null,modifier=Modifier.size(24.dp));Spacer(Modifier.width(10.dp));Text(t("Усі публікації · drshlemko.com","All publications · drshlemko.com"));Spacer(Modifier.weight(1f));Icon(painterResource(R.drawable.ic_chevron),null)}}
     item{Spacer(Modifier.height(8.dp));Text(t("Розділи","Browse"),style=MaterialTheme.typography.labelLarge,color=colors.onSurfaceVariant)}
     items(sections,key={it.path}){section->
      Surface(onClick={open(SITE+section.path)},shape=RoundedCornerShape(12.dp),color=Color.Transparent,contentColor=colors.onSurface){
@@ -311,7 +311,7 @@ private val sections=listOf(
        Icon(painterResource(section.icon),null,tint=accent,modifier=Modifier.size(24.dp))
        Spacer(Modifier.width(16.dp))
        Text(if(lang=="uk")section.uk else section.en,Modifier.weight(1f),style=MaterialTheme.typography.titleMedium)
-       Icon(Icons.Outlined.ChevronRight,null,tint=colors.onSurfaceVariant,modifier=Modifier.size(19.dp))
+       Icon(painterResource(R.drawable.ic_chevron),null,tint=colors.onSurfaceVariant,modifier=Modifier.size(19.dp))
       }
      }
      HorizontalDivider(color=colors.outline.copy(alpha=.16f),modifier=Modifier.padding(start=49.dp))
@@ -322,13 +322,13 @@ private val sections=listOf(
     item{Text(if(page=="saved")t("Закладки","Bookmarks") else t("Історія","History"),style=MaterialTheme.typography.headlineSmall)}
     val list=if(page=="saved")saved else history
     if(list.isEmpty())item{Text(t("Поки що порожньо","Nothing here yet"),color=colors.onSurfaceVariant)}
-    items(list,key={it.url}){s->Surface(onClick={open(s.url)},shape=RoundedCornerShape(12.dp),color=Color.Transparent,contentColor=colors.onSurface){Row(Modifier.fillMaxWidth().padding(12.dp),verticalAlignment=Alignment.CenterVertically){Text(s.title,Modifier.weight(1f),style=MaterialTheme.typography.bodyLarge);IconButton(onClick={if(page=="saved"){saved=saved.filterNot{it.url==s.url};prefs.edit().putString("web_bookmarks",encodeSaved(saved)).apply()}else{history=history.filterNot{it.url==s.url};prefs.edit().putString("web_history",encodeSaved(history)).apply()}}){Icon(Icons.Outlined.Close,t("Видалити","Remove"))}}}}
+    items(list,key={it.url}){s->Surface(onClick={open(s.url)},shape=RoundedCornerShape(12.dp),color=Color.Transparent,contentColor=colors.onSurface){Row(Modifier.fillMaxWidth().padding(12.dp),verticalAlignment=Alignment.CenterVertically){Text(s.title,Modifier.weight(1f),style=MaterialTheme.typography.bodyLarge);IconButton(onClick={if(page=="saved"){saved=saved.filterNot{it.url==s.url};prefs.edit().putString("web_bookmarks",encodeSaved(saved)).apply()}else{history=history.filterNot{it.url==s.url};prefs.edit().putString("web_history",encodeSaved(history)).apply()}}){Icon(painterResource(R.drawable.ic_close),t("Видалити","Remove"))}}}}
    }else{
     item{Text(t("Налаштування","Settings"),style=MaterialTheme.typography.headlineSmall)}
-    item{Text(t("Оформлення","Appearance"),fontWeight=FontWeight.Medium);FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp)){listOf("system" to t("Система","System"),"light" to t("Світла","Light"),"dark" to t("Темна","Dark"),"amoled" to "AMOLED").forEach{(v,label)->FilterChip(selected=theme==v,onClick={theme=v;prefs.edit().putString("theme",v).apply()},label={Text(label,style=MaterialTheme.typography.labelSmall)})}}}
-    item{Text(t("Розмір шрифту","Font size"),style=MaterialTheme.typography.titleMedium);Text("$fontPercent%",color=accent,style=MaterialTheme.typography.bodyLarge);Slider(value=fontPercent.toFloat(),onValueChange={fontPercent=it.toInt();prefs.edit().putInt("font_percent",fontPercent).apply()},valueRange=85f..130f,steps=8);Text(t("Приклад: оцінка стану пацієнта та клінічні рекомендації.","Preview: patient assessment and clinical recommendations."),style=MaterialTheme.typography.bodyLarge);TextButton(onClick={fontPercent=100;prefs.edit().putInt("font_percent",100).apply()}){Text(t("Стандартний розмір","Default size"))}}
+    item{Text(t("Оформлення","Appearance"),style=MaterialTheme.typography.titleMedium);FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp)){listOf("system" to t("Система","System"),"light" to t("Світла","Light"),"dark" to t("Темна","Dark"),"amoled" to "AMOLED").forEach{(v,label)->FilterChip(selected=theme==v,onClick={theme=v;prefs.edit().putString("theme",v).apply()},label={Text(label,style=MaterialTheme.typography.labelSmall)})}}}
+    item{Text(t("Розмір шрифту","Font size"),style=MaterialTheme.typography.titleMedium);Text("$fontPercent%",color=accent,style=MaterialTheme.typography.bodyLarge);Slider(value=fontPercent.toFloat(),onValueChange={fontPercent=it.toInt();prefs.edit().putInt("font_percent",fontPercent).apply()},valueRange=85f..130f,steps=8);Text(t("Оцінка стану пацієнта","Patient assessment"),style=MaterialTheme.typography.bodyLarge);TextButton(onClick={fontPercent=100;prefs.edit().putInt("font_percent",100).apply()}){Text(t("Стандартний розмір","Default size"))}}
     
-    item{Text("OrthoTrauma "+BuildConfig.VERSION_NAME,style=MaterialTheme.typography.titleMedium)}
+    item{HorizontalDivider(color=colors.outline.copy(alpha=.18f));Spacer(Modifier.height(8.dp));Text("OrthoTrauma "+BuildConfig.VERSION_NAME,style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}
     if(BuildConfig.GITHUB_UPDATES)item{OutlinedButton(onClick={checkUpdates(true)},enabled=status!="checking"){Text(t("Перевірити оновлення","Check for updates"))};when(status){"checking"->LinearProgressIndicator(Modifier.fillMaxWidth());"current"->Text(t("Актуальна версія","Up to date"));"failed"->Text(t("Перевірка не вдалася","Check failed"));"available"->TextButton(onClick={updateDialog=true}){Text(t("Доступне оновлення","Update available"))}}}
     item{TextButton(onClick={open(SITE)}){Text("drshlemko.com")};Text(t("Професійний освітній ресурс. Клінічні рішення потребують перевірки актуальних протоколів.","Professional educational resource. Verify current protocols before clinical decisions."),style=MaterialTheme.typography.bodySmall)}
    }

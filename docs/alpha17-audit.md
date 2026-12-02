@@ -1,0 +1,11 @@
+# Alpha 17 clinical/UI audit
+- Existing formula boundaries checked against cited sources in calculator details. No new scoring systems introduced.
+- GCS component notation retained; total shown first; NT never counted as zero.
+- ISS/NISS AIS 6 special case retained; AIS 0 means no coded injury.
+- LRINEC retains published SI thresholds; cannot rule out NSTI.
+- eGFR and CrCl remain separate estimates; no automatic drug dosing.
+- AO maintenance femoral traction and RCH pediatric skin traction reference 10%; not a universal prescription.
+- Infant WHO reference plausibility flags suppress categorical interpretation; repeat measurements.
+- CDC 2000 monthly BMI reference; extended 2022 high-percentile computation remains outside scope.
+- DASH/QuickDASH/LEFS remain original-form scoring assistants; Caprini remains worksheet total, not full questionnaire.
+- CI unit tests and lint are not physical-device verification or independent clinical validation.
