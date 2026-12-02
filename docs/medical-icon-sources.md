@@ -1,18 +1,18 @@
-# Medical icon sources
+# Icon sources — Alpha 24
 
-Medical outline icons from [Health Icons](https://healthicons.org/), released under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). SVG filled paths converted without reshaping to Android VectorDrawable. Source repository: https://github.com/resolvetosavelives/healthicons .
+Tabler Icons (MIT): https://github.com/tabler/tabler-icons/tree/main/icons/outline . Geometry adapted to Android vectors; stroke normalized to 1.8 units. See tabler-icons-LICENSE.txt.
 
-- ic_arm, ic_hand: public/icons/svg/outline/body/arm.svg (blob 0ee7d4df775b1dc51aa66c9777896c7239af9f01)
-- ic_leg, ic_mess: public/icons/svg/outline/body/leg.svg (blob 292a14c15873945e02b5a304c3ff711f5d8b3ede)
-- ic_kidney: public/icons/svg/outline/body/kidneys.svg (blob a6e6d84f3679f9748d51bc4d9aad8ac2516c7ead)
-- ic_brain: public/icons/svg/outline/body/neurology.svg (blob dd725ec0fc5f35a756b52f4a014149457872a852)
-- ic_iss, ic_niss: public/icons/svg/outline/body/body.svg (blob 7f296b0183b31a992defbc64923d58e4273fe42d)
-- ic_bone: public/icons/svg/outline/devices/xray.svg (blob 2f35233364787e51c96f74a4567cd05207ac40a2)
-- ic_infant: public/icons/svg/outline/people/baby-0203m.svg (blob e346a35315faa974229da606cfbdee07aa0187bb)
-- ic_vte: public/icons/svg/outline/body/blood-vessel.svg (blob 4ad3def86eb085685f6fad61a5ed70e0e360f7a3)
-- ic_lab: public/icons/svg/outline/devices/test-tubes.svg (blob f46c902ab1c7d99c28f6d4676ad11e4ae1f46582)
-- ic_scale: public/icons/svg/outline/devices/weight.svg (blob 75bbe021bd0691149d5f3d38a489acaf9b170ede)
-- nav_anatomy: public/icons/svg/outline/body/skeleton.svg (blob 7973597aa4ee6ddadc12515cff7a7ed4bc9ee84b)
-- nav_ao: public/icons/svg/outline/specialties/orthopaedics.svg (blob 74b218dd0a7db23efad7c2920493fd38c89e79f1)
-- nav_rehab: public/icons/svg/outline/specialties/physical-therapy.svg (blob 54a32c45697ef291bf73b71f3b801fb02b7d719d)
-- ic_growth: public/icons/svg/outline/symbols/body-mass_index.svg (blob 559afdac5f9d1d4168228940f4cfcbfe522f14fd)
+- ic_brain: brain.svg (f7c8aec84c8dd69c4cb9e74dba09dd8791656472)
+- ic_hand: hand-stop.svg (6721da0c2ac4176d27180a6ae92f8c8fb33ef49a)
+- ic_growth: chart-line.svg (0e52c5e4468541538df1b452fc17e70c5f81d580)
+- ic_scale: scale-outline.svg (4cafc14fd87220c05d3b20ee0107af0a0cd41dbe)
+- ic_lab: test-pipe.svg (0a32e7a5085cd408a5137b2c32707f4d43fa7415)
+- nav_rehab: physiotherapist.svg (c89288817c99ca47e4527f5149b23922f59fc7c8)
+- ic_iss: body-scan.svg (b0f4a8322feb3a1b0b1a26ba4c11bd2cfefbf10c)
+- ic_niss: user-exclamation.svg (7388c1642de34935e3414f9b8c2353bf4695be76)
+- nav_games: device-gamepad-2.svg (9a1ab7863ab2963a4ecf96dcce82b656d1fc0d73)
+- nav_settings: settings.svg (c94891403e451a07bf69053e98d1a57e424759fc)
+- nav_clinical: first-aid-kit.svg (f8f8fd2278113ee95c0712d63c6a36e6444c4716)
+- ic_calendar: calendar-check.svg (32810fe3e8fd541ad6a5861699738aa384186e58)
+
+Other functional icons are local outline drawings. Previous Health Icons paths have been replaced. Brand logo and launcher are excluded.

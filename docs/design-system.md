@@ -1,3 +1,3 @@
-# Native design system
+# Native design system — Alpha 24
 
-Alpha 23 centralizes native typography and icon sizing in OrthoDesign.kt. All native vector icons use OrthoIcon; clinical and home lists use OrthoListIcon. Medical icons retain the existing Health Icons paths (see medical-icon-sources.md). The system sans-serif family is shared across all 15 Material3 text roles and respects both app and Android font scaling. List titles 17sp, body 16/15sp, secondary text 14sp; buttons and controls use shared theme roles. Icons: 34dp medical, 26dp navigation, 24dp actions, 20dp secondary, 22dp selection; 48dp action targets. Home and calculator lists share 64dp minimum row height and 40dp icon slot. External web content retains its author styling; WebView default sans-serif and text zoom are aligned.
+All 48 functional vector icons share 24×24 viewport, 1.8-unit stroke, transparent fill and round caps/joins. List icons 30dp; navigation and actions 24dp; secondary 20dp; radio 22dp. Touch targets 48dp. Shared type styles remain unchanged. Logo and launcher are excluded. Validate with python3 tools/check_icons.py. See medical-icon-sources.md.

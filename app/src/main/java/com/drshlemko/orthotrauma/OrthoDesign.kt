@@ -20,8 +20,8 @@ import androidx.compose.ui.unit.sp
 /** Shared visual tokens for native screens. System font scaling remains enabled. */
 internal object OrthoUi {
     val ActionIcon = 24.dp
-    val NavigationIcon = 26.dp
-    val MedicalIcon = 34.dp
+    val NavigationIcon = 24.dp
+    val MedicalIcon = 30.dp
     val ListIconSlot = 40.dp
     val SmallIcon = 20.dp
     val Chevron = 20.dp
