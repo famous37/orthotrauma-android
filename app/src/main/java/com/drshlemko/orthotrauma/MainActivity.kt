@@ -45,7 +45,6 @@ import org.json.JSONObject
 import java.util.Locale
 
 internal const val SITE = "https://www.drshlemko.com/"
-internal fun systemLanguage(code:String)=if(code.lowercase(Locale.ROOT) in setOf("uk","en")) "uk" else "en"
 private fun trusted(uri:Uri):Boolean = uri.scheme=="https" && uri.host?.lowercase(Locale.ROOT) in setOf("www.drshlemko.com","drshlemko.com","medicine-shlemko.blogspot.com","surgeryreference.aofoundation.org")
 private fun Context.openExternal(url:String) { runCatching{startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(url)))} }
 private data class SavedPage(val title:String,val url:String)
