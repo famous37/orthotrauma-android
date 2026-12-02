@@ -4,6 +4,13 @@ import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -69,39 +76,140 @@ private val calculators:List<Calc> get() = listOf(
  *listOf(false,true).map{quick->val name=if(quick)"QuickDASH" else "DASH";val max=if(quick)11 else 30;val min=if(quick)10 else 27
   Calc(name,name,l("Функція верхньої кінцівки · готова анкета","Upper limb function · completed questionnaire"),listOf(num("Кількість відповідей","Answered items",min.toDouble(),max.toDouble(),true),num("Сума балів відповідей (1–5)","Sum of response scores (1–5)",min.toDouble(),(5*max).toDouble(),true)),"[(sum / n) − 1] × 25; n ≥ $min",l("Використовуйте офіційну анкету IWH. 0 — найкраща функція, 100 — найбільші обмеження. Не включайте додаткові модулі роботи/спорту. Тексти анкет не відтворюються.","Use the official IWH questionnaire. 0 = best function, 100 = greatest disability. Do not mix optional work/sport modules. Questionnaire wording is not reproduced."),listOf(source("IWH official scoring instructions","https://dash.iwh.on.ca/scoring-instructions"),source("IWH official questionnaires","https://dash.iwh.on.ca/download"))){v,_->fmt(ClinicalMath.dash(p(v,0),p(v,1),quick))+" / 100"}
  }.toTypedArray(),
- Calc("lefs","LEFS",l("Функція нижньої кінцівки · готова анкета","Lower limb function · completed questionnaire"),(1..20).map{num("Балл відповіді $it (0–4)","Response $it (0–4)",0.0,4.0,true)},"Σ 20 responses (0–4) = 0–80",l("Введіть відповіді з оригінальної анкети. Вищий бал = краща функція. У первинному дослідженні MDC та MCID 9 балів; залежить від популяції. Без відсутніх відповідей.","Enter scores from original questionnaire. Higher = better function. Original study MDC and MCID 9 points; population dependent. No missing responses."),listOf(source("Binkley et al., 1999","https://pubmed.ncbi.nlm.nih.gov/10201543/"))){v,_->ClinicalMath.lefs(v.map{it.toInt()}).toString()+" / 80"},
+ Calc("lefs","LEFS",l("Функція нижньої кінцівки · готова анкета","Lower limb function · completed questionnaire"),(1..20).map{num("Бал відповіді $it (0–4)","Response $it (0–4)",0.0,4.0,true)},"Σ 20 responses (0–4) = 0–80",l("Введіть відповіді з оригінальної анкети. Вищий бал = краща функція. У первинному дослідженні MDC та MCID 9 балів; залежить від популяції. Без відсутніх відповідей.","Enter scores from original questionnaire. Higher = better function. Original study MDC and MCID 9 points; population dependent. No missing responses."),listOf(source("Binkley et al., 1999","https://pubmed.ncbi.nlm.nih.gov/10201543/"))){v,_->ClinicalMath.lefs(v.map{it.toInt()}).toString()+" / 80"},
  Calc("rust","RUST",l("Рентгенологічна консолідація великогомілкової кістки","Radiographic Union Score for Tibial fractures"),listOf(l("Медіальна (AP)","Medial (AP)"),l("Латеральна (AP)","Lateral (AP)"),l("Передня (LAT)","Anterior (LAT)"),l("Задня (LAT)","Posterior (LAT)")).map{Field(it,listOf(ch(1,"Лінія перелому, мозолі немає","Fracture line, no callus"),ch(2,"Мозоль, лінія перелому видима","Callus, fracture line visible"),ch(3,"Містковий мозоль, лінія відсутня","Bridging callus, no fracture line")))},"Σ four cortices, 1–3 each = 4–12",l("Вищий бал означає більше рентгенологічних ознак зрощення. Початково валідовано для діафізарних переломів великогомілкової кістки після інтрамедулярної фіксації. Не самостійний дозвіл на навантаження.","Higher score indicates more radiographic healing. Originally validated for tibial shaft fractures after IM fixation. Not a standalone clearance for weight bearing."),listOf(source("Whelan et al., 2010","https://pubmed.ncbi.nlm.nih.gov/19996801/"))){v,_->ClinicalMath.rust(v.map{it.toInt()}).toString()+" / 12"},
  Calc("follow","Follow-up planner",l("Дата контрольного огляду","Follow-up date"),listOf(Field(l("Дата травми / операції (YYYY-MM-DD)","Injury / surgery date (YYYY-MM-DD)"),date=true),num("Інтервал, днів","Interval, days",0.0,3650.0,true)),"LocalDate + clinician-selected days",l("Це календарна арифметика, не клінічна шкала. Інтервал обирає лікар відповідно до конкретного перелому, фіксації та стану рани. Не генерує автоматичних рекомендацій.","Calendar arithmetic, not a clinical score. Clinician chooses interval for fracture, fixation and wound status. No automatic clinical schedule."),listOf(source("AO Surgery Reference — procedure-specific aftercare","https://surgeryreference.aofoundation.org/"))){v,_->ClinicalMath.followup(v[0],v[1].toLong()).toString()}
 )
-@Composable internal fun ClinicalCalculators(lang:String,modifier:Modifier=Modifier){
+private data class Group(val name:L,val ids:List<String>)
+private val groups=listOf(
+ Group(l("Травма та зрощення","Trauma & healing"),listOf("gcs","iss","niss","mess","rust")),
+ Group(l("Інфекція","Infection"),listOf("lrinec","abx")),
+ Group(l("Ниркова функція","Renal function"),listOf("renal")),
+ Group(l("Функціональні шкали","Functional scores"),listOf("DASH","QuickDASH","lefs")),
+ Group(l("Ризик та спостереження","Risk & follow-up"),listOf("caprini","follow"))
+)
+private fun catalogForUi():List<Calc>{
+ val all=calculators
+ val e=all.first{it.id=="egfr"};val c=all.first{it.id=="crcl"}
+ val renal=Calc("renal","eGFR / CrCl",l("CKD-EPI 2021 · Cockcroft–Gault","CKD-EPI 2021 · Cockcroft–Gault"),c.fields,e.formula+"\n\n"+c.formula,c.note,(e.sources+c.sources).distinct()){v,lang->
+  val result=e.result(v.take(3),lang)
+  result+"\n\nCrCl: "+if(v[3].isBlank())tr(lang,"Вкажіть обрану масу для розрахунку","Enter selected weight to calculate")else c.result(v,lang)
+ }
+ return all.filterNot{it.id=="egfr"||it.id=="crcl"}+renal
+}
+private fun fieldValid(calc:Calc,i:Int,v:String):Boolean{
+ val f=calc.fields[i]
+ if(calc.id=="renal"&&i==3&&v.isBlank())return true
+ return when{
+  f.date->runCatching{java.time.LocalDate.parse(v)}.isSuccess
+  f.choices.isNotEmpty()->f.choices.any{it.value==v}
+  else->v.replace(',','.').toDoubleOrNull()?.let{it.isFinite()&&it in f.min..f.max&&(!f.whole||v.toIntOrNull()!=null)}==true
+ }
+}
+private fun groupIcon(id:String)=when(id){
+ "gcs","iss","niss","mess","rust"->Icons.Outlined.MedicalServices
+ "lrinec","abx"->Icons.Outlined.Science
+ "renal"->Icons.Outlined.WaterDrop
+ "DASH","QuickDASH","lefs"->Icons.Outlined.AccessibilityNew
+ "follow"->Icons.Outlined.CalendarToday
+ else->Icons.Outlined.FavoriteBorder
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable internal fun ClinicalCalculators(lang:String,modifier:Modifier=Modifier,insets:PaddingValues=PaddingValues(0.dp)){
  val context=LocalContext.current
- val catalog=remember{calculators}
+ val catalog=remember{catalogForUi()}
+ val colors=MaterialTheme.colorScheme
  var selected by rememberSaveable{mutableStateOf<String?>(null)}
+ var query by rememberSaveable{mutableStateOf("")}
  val calc=catalog.firstOrNull{it.id==selected}
  fun t(uk:String,en:String)=tr(lang,uk,en)
  BackHandler(calc!=null){selected=null}
  if(calc==null){
-  LazyColumn(modifier.fillMaxSize(),contentPadding=PaddingValues(18.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){
-   item{Text(t("Клінічні калькулятори","Clinical calculators"),style=MaterialTheme.typography.headlineSmall);Text(t("Офлайн · доказові джерела · без збереження даних пацієнта","Offline · references · no patient data storage"),style=MaterialTheme.typography.bodySmall)}
-   items(catalog,key={it.id}){c->Surface(onClick={selected=c.id},shape=RoundedCornerShape(18.dp),color=MaterialTheme.colorScheme.surfaceVariant){Row(Modifier.fillMaxWidth().padding(15.dp),verticalAlignment=Alignment.CenterVertically){Icon(Icons.Outlined.Calculate,null,tint=MaterialTheme.colorScheme.primary);Spacer(Modifier.width(12.dp));Column(Modifier.weight(1f)){Text(c.title,style=MaterialTheme.typography.titleMedium);Text(c.subtitle.get(lang),style=MaterialTheme.typography.bodySmall)};Icon(Icons.Outlined.ChevronRight,null)}}}
+  LazyColumn(modifier.fillMaxSize(),contentPadding=PaddingValues(start=20.dp,end=20.dp,top=insets.calculateTopPadding()+12.dp,bottom=insets.calculateBottomPadding()+12.dp),verticalArrangement=Arrangement.spacedBy(2.dp)){
+   item{Text(t("Клінічні калькулятори","Clinical calculators"),style=MaterialTheme.typography.headlineSmall,color=colors.onSurface);Text(t("Офлайн · клінічні шкали","Offline · clinical scores"),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)}
+   item{Spacer(Modifier.height(10.dp));OutlinedTextField(query,{query=it},Modifier.fillMaxWidth(),singleLine=true,shape=RoundedCornerShape(14.dp),leadingIcon={Icon(Icons.Outlined.Search,null)},placeholder={Text(t("Знайти шкалу","Find a score"))},trailingIcon={if(query.isNotEmpty())IconButton(onClick={query=""}){Icon(Icons.Outlined.Close,t("Очистити","Clear"))}})}
+   groups.forEach{group->
+    val matches=group.ids.mapNotNull{id->catalog.firstOrNull{it.id==id}}.filter{query.isBlank()||(it.title+" "+it.subtitle.uk+" "+it.subtitle.en).contains(query.trim(),ignoreCase=true)}
+    if(matches.isNotEmpty()){
+     item{Spacer(Modifier.height(15.dp));Text(group.name.get(lang),style=MaterialTheme.typography.labelLarge,color=colors.primary)}
+     items(matches,key={it.id}){c->
+      Surface(onClick={selected=c.id},shape=RoundedCornerShape(12.dp),color=Color.Transparent,contentColor=colors.onSurface){
+       Row(Modifier.fillMaxWidth().heightIn(min=60.dp).padding(horizontal=7.dp,vertical=10.dp),verticalAlignment=Alignment.CenterVertically){
+        Icon(groupIcon(c.id),null,tint=colors.primary,modifier=Modifier.size(23.dp));Spacer(Modifier.width(15.dp))
+        Column(Modifier.weight(1f)){Text(c.title,style=MaterialTheme.typography.titleMedium);Text(c.subtitle.get(lang),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)}
+        Icon(Icons.Outlined.ChevronRight,null,tint=colors.onSurfaceVariant,modifier=Modifier.size(19.dp))
+       }
+      }
+      HorizontalDivider(color=colors.outline.copy(alpha=.15f),modifier=Modifier.padding(start=45.dp))
+     }
+    }
+   }
+   if(catalog.none{(it.title+" "+it.subtitle.uk+" "+it.subtitle.en).contains(query.trim(),true)})item{Text(t("Нічого не знайдено","No matches"),color=colors.onSurfaceVariant)}
   }
  }else key(calc.id){
   val values=remember{mutableStateListOf<String>().apply{repeat(calc.fields.size){add("")}}}
-  var showResult by remember{mutableStateOf(false)}
-  val valid=calc.fields.indices.all{i->val f=calc.fields[i];val v=values[i];if(f.date)runCatching{java.time.LocalDate.parse(v)}.isSuccess else if(f.choices.isNotEmpty())f.choices.any{it.value==v}else v.replace(',','.').toDoubleOrNull()?.let{it.isFinite()&&it in f.min..f.max&&(!f.whole||v.toIntOrNull()!=null)}==true}
-  LazyColumn(modifier.fillMaxSize(),contentPadding=PaddingValues(18.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
-   item{TextButton(onClick={selected=null}){Text(t("‹ Усі калькулятори","‹ All calculators"))};Text(calc.title,style=MaterialTheme.typography.headlineSmall);Text(calc.subtitle.get(lang),style=MaterialTheme.typography.bodyMedium)}
-   items(calc.fields.size){i->val f=calc.fields[i];if(f.choices.isEmpty()){
-    OutlinedTextField(value=values[i],onValueChange={values[i]=it;showResult=false},modifier=Modifier.fillMaxWidth(),label={Text(f.label.get(lang))},singleLine=true,keyboardOptions=KeyboardOptions(keyboardType=if(f.date)KeyboardType.Text else if(f.whole)KeyboardType.Number else KeyboardType.Decimal))
-   }else{
-    var expanded by remember{mutableStateOf(false)}
-    Column{Text(f.label.get(lang),style=MaterialTheme.typography.labelLarge);Box{OutlinedButton(onClick={expanded=true},modifier=Modifier.fillMaxWidth()){Text(f.choices.firstOrNull{it.value==values[i]}?.name?.get(lang)?:t("Оберіть","Select"),Modifier.weight(1f));Icon(Icons.Outlined.ArrowDropDown,null)};DropdownMenu(expanded=expanded,onDismissRequest={expanded=false}){f.choices.forEach{c->DropdownMenuItem(text={Text(c.name.get(lang))},onClick={values[i]=c.value;expanded=false;showResult=false})}}}}
-   }}
-   item{Row(horizontalArrangement=Arrangement.spacedBy(10.dp)){Button(onClick={showResult=true},enabled=valid,modifier=Modifier.weight(1f)){Text(t("Розрахувати","Calculate"))};OutlinedButton(onClick={values.indices.forEach{values[it]=""};showResult=false}){Text(t("Скинути","Reset"))}}}
-   if(showResult&&valid)item{val result=runCatching{calc.result(values.toList(),lang)}.getOrElse{t("Перевірте вхідні дані","Check input values")};Surface(shape=RoundedCornerShape(16.dp),color=MaterialTheme.colorScheme.primaryContainer){Column(Modifier.fillMaxWidth().padding(16.dp)){Text(t("Результат","Result"),style=MaterialTheme.typography.labelLarge);Text(result,style=MaterialTheme.typography.headlineSmall)}}}
-   item{Text(t("Формула / метод","Formula / method"),style=MaterialTheme.typography.titleMedium);Text(calc.formula,style=MaterialTheme.typography.bodyMedium)}
-   item{Text(t("Інтерпретація та обмеження","Interpretation and limitations"),style=MaterialTheme.typography.titleMedium);Text(calc.note.get(lang),style=MaterialTheme.typography.bodyMedium)}
-   item{Text(t("Першоджерела","References"),style=MaterialTheme.typography.titleMedium);calc.sources.forEach{(label,url)->TextButton(onClick={runCatching{context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(url)))}}){Text(label)}}}
+  var details by remember{mutableStateOf(false)}
+  var cefConfirmed by remember{mutableStateOf(false)}
+  val answered=calc.fields.indices.count{i->fieldValid(calc,i,values[i])}
+  val valid=answered==calc.fields.size
+  val result=if(valid&&(calc.id!="abx"||cefConfirmed))runCatching{calc.result(values.toList(),lang)}.getOrElse{t("Перевірте введені значення","Check input values")}else null
+  Column(modifier.fillMaxSize().padding(top=insets.calculateTopPadding(),bottom=insets.calculateBottomPadding()).imePadding()){
+   Row(Modifier.fillMaxWidth().padding(horizontal=10.dp),verticalAlignment=Alignment.CenterVertically){
+    IconButton(onClick={selected=null}){Icon(Icons.Outlined.ArrowBack,t("Назад","Back"))}
+    Column(Modifier.weight(1f)){Text(calc.title,style=MaterialTheme.typography.titleLarge,color=colors.onSurface);Text(calc.subtitle.get(lang),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)}
+    IconButton(onClick={values.indices.forEach{values[it]=""};cefConfirmed=false}){Icon(Icons.Outlined.Refresh,t("Скинути","Reset"))}
+   }
+   LinearProgressIndicator(progress={answered.toFloat()/calc.fields.size},modifier=Modifier.fillMaxWidth().height(2.dp))
+   LazyColumn(Modifier.weight(1f).fillMaxWidth(),contentPadding=PaddingValues(horizontal=18.dp,vertical=14.dp),verticalArrangement=Arrangement.spacedBy(15.dp)){
+    if(calc.id=="abx")item{Text(t("Довідкова схема лише для зазначених показань. Перевірте чинний протокол UCSF перед призначенням.","Reference regimen for listed indications only. Check current UCSF protocol before prescribing."),color=colors.onSurfaceVariant,style=MaterialTheme.typography.bodyMedium)}
+    items(calc.fields.size){i->
+     val f=calc.fields[i]
+     val set:(String)->Unit={v->values[i]=v;cefConfirmed=false}
+     Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
+      Text(f.label.get(lang),style=MaterialTheme.typography.titleMedium,color=colors.onSurface)
+      if(f.date){
+       OutlinedButton(onClick={
+        val date=runCatching{java.time.LocalDate.parse(values[i])}.getOrDefault(java.time.LocalDate.now())
+        android.app.DatePickerDialog(context,{_,y,m,d->set(java.time.LocalDate.of(y,m+1,d).toString())},date.year,date.monthValue-1,date.dayOfMonth).show()
+       },modifier=Modifier.fillMaxWidth(),shape=RoundedCornerShape(12.dp)){Icon(Icons.Outlined.CalendarToday,null);Spacer(Modifier.width(10.dp));Text(values[i].ifBlank{t("Оберіть дату","Choose date")})}
+      }else if(calc.id=="follow"&&i==1){
+       FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){listOf(14 to t("2 тижні","2 weeks"),42 to t("6 тижнів","6 weeks"),90 to t("90 днів","90 days"),180 to t("180 днів","180 days")).forEach{(n,label)->FilterChip(selected=values[i]==n.toString(),onClick={set(n.toString())},label={Text(label)})}}
+       NumberEntry(f,values[i],lang,set,false)
+      }else if(calc.id in setOf("iss","niss","lefs")){
+       FlowRow(horizontalArrangement=Arrangement.spacedBy(5.dp)){(f.min.toInt()..f.max.toInt()).forEach{n->FilterChip(selected=values[i]==n.toString(),onClick={set(n.toString())},label={Text(n.toString())})}}
+      }else if(f.choices.isNotEmpty()){
+       if(calc.id=="renal"&&i==1){
+        FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){f.choices.forEach{c->FilterChip(selected=values[i]==c.value,onClick={set(c.value)},label={Text(c.name.get(lang))})}}
+       }else f.choices.forEach{c->
+        val active=values[i]==c.value
+        Surface(shape=RoundedCornerShape(12.dp),color=if(active)colors.primaryContainer else Color.Transparent,contentColor=if(active)colors.onPrimaryContainer else colors.onSurface,border=BorderStroke(1.dp,if(active)colors.primary else colors.outline.copy(alpha=.38f))){
+         Row(Modifier.fillMaxWidth().selectable(selected=active,onClick={set(c.value)},role=Role.RadioButton).heightIn(min=48.dp).padding(horizontal=10.dp,vertical=8.dp),verticalAlignment=Alignment.CenterVertically){
+          RadioButton(selected=active,onClick=null);Spacer(Modifier.width(8.dp));Text(c.name.get(lang),Modifier.weight(1f),style=MaterialTheme.typography.bodyMedium)
+         }
+        }
+       }
+      }else NumberEntry(f,values[i],lang,set,calc.id=="renal"&&i==3)
+     }
+    }
+    if(calc.id=="abx"&&valid)item{Row(verticalAlignment=Alignment.CenterVertically){Checkbox(checked=cefConfirmed,onCheckedChange={cefConfirmed=it});Text(t("Підтверджую перевірку показань та протоколу","I have checked indication and protocol"),style=MaterialTheme.typography.bodyMedium)}}
+    item{Text(t("Інтерпретація та обмеження","Interpretation and limitations"),style=MaterialTheme.typography.titleMedium,color=colors.primary);Text(calc.note.get(lang),style=MaterialTheme.typography.bodyMedium,color=colors.onSurface)}
+    item{TextButton(onClick={details=!details}){Text(t("Формула та першоджерела","Formula and references"));Spacer(Modifier.width(8.dp));Icon(if(details)Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,null)}}
+    if(details)item{Text(calc.formula,style=MaterialTheme.typography.bodyMedium);calc.sources.forEach{(label,url)->TextButton(onClick={runCatching{context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(url)))}}){Text(label)}}}
+   }
+   Surface(color=colors.surfaceVariant,contentColor=colors.onSurface,tonalElevation=0.dp,shape=RoundedCornerShape(topStart=18.dp,topEnd=18.dp)){
+    Column(Modifier.fillMaxWidth().padding(horizontal=18.dp,vertical=12.dp)){
+     Text(t("Результат","Result"),style=MaterialTheme.typography.labelLarge,color=colors.onSurfaceVariant)
+     if(result!=null)Text(result,style=MaterialTheme.typography.titleLarge,color=colors.onSurface,fontWeight=FontWeight.Medium)
+     else Text(if(valid)t("Підтвердіть застосовність","Confirm eligibility")else t("Заповніть необхідні поля","Complete required fields"),style=MaterialTheme.typography.bodyMedium)
+    }
+   }
   }
  }
+}
+
+@Composable private fun NumberEntry(f:Field,value:String,lang:String,onChange:(String)->Unit,optional:Boolean){
+ val parsed=value.replace(',','.').toDoubleOrNull()
+ val invalid=value.isNotBlank()&&(parsed==null||!parsed.isFinite()||parsed !in f.min..f.max||(f.whole&&value.toIntOrNull()==null))
+ OutlinedTextField(value=value,onValueChange=onChange,modifier=Modifier.fillMaxWidth(),singleLine=true,shape=RoundedCornerShape(12.dp),isError=invalid,placeholder={Text(if(optional)tr(lang,"Необов’язково","Optional")else tr(lang,"Введіть значення","Enter value"))},supportingText={if(invalid)Text(tr(lang,"Допустимий діапазон: ","Allowed range: ")+f.min.toString()+"–"+f.max.toString())},keyboardOptions=KeyboardOptions(keyboardType=if(f.whole)KeyboardType.Number else KeyboardType.Decimal,imeAction=ImeAction.Next))
 }
