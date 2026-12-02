@@ -1,0 +1,13 @@
+package com.drshlemko.orthotrauma
+import org.junit.Assert.*
+import org.junit.Test
+class ClinicalMathTest {
+ @Test fun gcs(){assertEquals(15,ClinicalMath.gcs(4,5,6));assertNull(ClinicalMath.gcs(4,0,6))}
+ @Test fun iss(){assertEquals(29,ClinicalMath.injury(listOf(4,3,2,0,0,0)));assertEquals(75,ClinicalMath.injury(listOf(6,0,0)))}
+ @Test fun mess(){assertEquals(10,ClinicalMath.mess(3,2,7.0,2,40));assertEquals(8,ClinicalMath.mess(3,2,6.0,2,40))}
+ @Test fun lrinec(){assertEquals(13,ClinicalMath.lrinec(150.0,26.0,10.0,134.0,142.0,10.1));assertEquals(0,ClinicalMath.lrinec(149.0,14.0,14.0,135.0,141.0,10.0))}
+ @Test fun renal(){assertEquals(90.0,ClinicalMath.crcl(50,false,1.0,72.0),0.001);assertEquals(76.5,ClinicalMath.crcl(50,true,1.0,72.0),0.001);assertEquals(91.7,ClinicalMath.egfr(50,false,1.0),0.5)}
+ @Test fun outcomes(){assertEquals(0.0,ClinicalMath.dash(27,27,false),0.01);assertEquals(100.0,ClinicalMath.dash(11,55,true),0.01);assertEquals(80,ClinicalMath.lefs(List(20){4}));assertEquals(12,ClinicalMath.rust(List(4){3}));assertEquals(11,ClinicalMath.caprini(listOf(1,1,1,1)))}
+ @Test fun date(){assertEquals("2028-03-01",ClinicalMath.followup("2028-02-28",2).toString())}
+ @Test(expected=IllegalArgumentException::class) fun invalidDash(){ClinicalMath.dash(9,30,true)}
+}

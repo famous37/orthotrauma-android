@@ -196,7 +196,7 @@ private val sections=listOf(
       nav(Icons.Outlined.Home,t("Головна","Home"),page=="home"){page="home"}
       nav(Icons.Outlined.Language,t("Вебсайт","Website"),page=="web"){if(page!="web")open(currentUrl)}
       nav(Icons.Outlined.Bookmarks,t("Закладки","Bookmarks"),page=="saved"){page="saved"}
-      nav(Icons.Outlined.History,t("Історія","History"),page=="history"){page="history"}
+      nav(Icons.Outlined.Calculate,t("Калькулятори","Calculators"),page=="calculators"){page="calculators"}
       nav(Icons.Outlined.Settings,t("Налаштування","Settings"),page=="settings"){page="settings"}
      }
     }
@@ -235,12 +235,14 @@ private val sections=listOf(
      web=this
     }},update={v->if(v.tag!=serial){v.tag=serial;v.loadUrl(request,mapOf("Accept-Language" to if(latestLang=="uk")"uk,en;q=0.8" else "en,uk;q=0.8"))}},onRelease={v->if(web===v)web=null;v.destroy()})
    }
-  }else LazyColumn(Modifier.padding(padding).fillMaxSize().widthIn(max=900.dp),contentPadding=PaddingValues(horizontal=20.dp,vertical=14.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
+  }else if(page=="calculators"){ClinicalCalculators(lang,Modifier.padding(padding))}else LazyColumn(Modifier.padding(padding).fillMaxSize().widthIn(max=900.dp),contentPadding=PaddingValues(horizontal=20.dp,vertical=14.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
    if(page=="home"){
     item{Text(t("Клінічний довідник","Clinical Reference"),style=MaterialTheme.typography.headlineSmall,fontWeight=FontWeight.Medium);Text("Dr. Vasyl Shlemko",style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}
     item{OutlinedTextField(query,{query=it},Modifier.fillMaxWidth(),shape=RoundedCornerShape(20.dp),singleLine=true,placeholder={Text(t("Пошук на сайті","Search website"))},leadingIcon={Icon(Icons.Outlined.Search,null)},trailingIcon={IconButton(onClick={search()}){Icon(Icons.AutoMirrored.Outlined.ArrowForward,t("Шукати","Search"))}},keyboardOptions=KeyboardOptions(imeAction=ImeAction.Search),keyboardActions=KeyboardActions(onSearch={search()}))}
     item{FilledTonalButton(onClick={open(SITE)},modifier=Modifier.fillMaxWidth(),shape=RoundedCornerShape(16.dp)){Icon(Icons.Outlined.Language,null);Spacer(Modifier.width(10.dp));Text(t("Усі публікації · drshlemko.com","All publications · drshlemko.com"));Spacer(Modifier.weight(1f));Icon(Icons.Outlined.ChevronRight,null)}}
     items(sections,key={it.path}){s->Surface(onClick={open(SITE+s.path)},shape=RoundedCornerShape(20.dp),color=panel){Row(Modifier.fillMaxWidth().padding(15.dp),verticalAlignment=Alignment.CenterVertically){Box(Modifier.size(44.dp).clip(RoundedCornerShape(13.dp)).background(colors.primaryContainer),contentAlignment=Alignment.Center){Icon(s.icon,null,tint=accent,modifier=Modifier.size(25.dp))};Spacer(Modifier.width(13.dp));Text(if(lang=="uk")s.uk else s.en,Modifier.weight(1f),style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.Medium);Icon(Icons.Outlined.ChevronRight,null,tint=colors.onSurfaceVariant)}}}
+    item{FilledTonalButton(onClick={page="calculators"},modifier=Modifier.fillMaxWidth()){Icon(Icons.Outlined.Calculate,null);Spacer(Modifier.width(8.dp));Text(t("Клінічні калькулятори","Clinical calculators"))}}
+    item{TextButton(onClick={page="history"}){Text(t("Історія перегляду","Browsing history"))}}
     item{TextButton(onClick={open(SITE+"p/blog-page_20.html")}){Text(t("Про автора","About the author"))}}
    }else if(page=="saved"||page=="history"){
     item{Text(if(page=="saved")t("Закладки","Bookmarks") else t("Історія","History"),style=MaterialTheme.typography.headlineSmall)}
