@@ -13,6 +13,7 @@ internal const val PRIVACY_POLICY_URL = "https://github.com/famous37/orthotrauma
 
 @Composable
 internal fun PrivacyPolicyDialog(lang: String, onDismiss: () -> Unit, onOnline: () -> Unit) {
+    fun localized(uk: String, en: String): String = if (lang == "uk") uk else en
     val context = LocalContext.current
     val body = remember(lang, context) {
         val text = context.assets.open("privacy_policy.md").bufferedReader(Charsets.UTF_8).use { it.readText() }
@@ -23,12 +24,12 @@ internal fun PrivacyPolicyDialog(lang: String, onDismiss: () -> Unit, onOnline: 
     }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(tr(lang,"Політика конфіденційності","Privacy policy")) },
+        title = { Text(localized("Політика конфіденційності","Privacy policy")) },
         text = {
             Text(body, modifier = Modifier.heightIn(max = 460.dp).verticalScroll(rememberScrollState()),
                 style = MaterialTheme.typography.bodyMedium)
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text(tr(lang,"Закрити","Close")) } },
-        dismissButton = { TextButton(onClick = onOnline) { Text(tr(lang,"Вебверсія","Online version")) } }
+        confirmButton = { TextButton(onClick = onDismiss) { Text(localized("Закрити","Close")) } },
+        dismissButton = { TextButton(onClick = onOnline) { Text(localized("Вебверсія","Online version")) } }
     )
 }
