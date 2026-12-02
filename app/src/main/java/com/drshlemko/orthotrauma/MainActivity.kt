@@ -125,7 +125,7 @@ private val sections=listOf(
  LaunchedEffect(dark,immersive){(context as? MainActivity)?.bars(dark,immersive)}
  var moreMenu by remember{mutableStateOf(false)}
  var canForward by remember{mutableStateOf(false)}
- val chrome=bg.copy(alpha=.82f)
+ val chrome=bg.copy(alpha=.86f)
  var pageEpoch by remember{mutableIntStateOf(0)}
  var saved by remember{mutableStateOf(decodeSaved(prefs.getString("web_bookmarks",null)))}
  var history by remember{mutableStateOf(decodeSaved(prefs.getString("web_history",null)))}
@@ -176,7 +176,7 @@ private val sections=listOf(
    if(!immersive)Surface(color=chrome,contentColor=colors.onSurface,tonalElevation=0.dp,shadowElevation=0.dp){
     Row(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Top+WindowInsetsSides.Horizontal)).height(48.dp).padding(horizontal=4.dp),verticalAlignment=Alignment.CenterVertically){
      if(page=="web")ChromeIcon(Icons.AutoMirrored.Outlined.ArrowBack,t("Назад","Back")){back()}
-     if(page!="web"){Image(painterResource(R.drawable.ic_launcher),null,Modifier.padding(start=8.dp,end=4.dp).size(34.dp))}
+     if(page!="web"){Image(painterResource(R.drawable.brand_tree),null,Modifier.size(48.dp))}
      Text(if(page=="web")currentTitle else "OrthoTrauma",Modifier.weight(1f).padding(start=if(page=="web")0.dp else 3.dp),maxLines=1,overflow=TextOverflow.Ellipsis,style=MaterialTheme.typography.titleLarge,color=colors.onSurface)
      if(page=="web"){
       ChromeIcon(if(saved.any{it.url==currentUrl})Icons.Outlined.Bookmark else Icons.Outlined.BookmarkBorder,t("Закладка","Bookmark"),tint=if(saved.any{it.url==currentUrl})accent else colors.onSurface){bookmark()}
@@ -202,14 +202,14 @@ private val sections=listOf(
    if(!immersive)Surface(color=chrome,contentColor=colors.onSurface,tonalElevation=0.dp,shadowElevation=0.dp){
     Column(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Bottom+WindowInsetsSides.Horizontal))){
      Row(Modifier.fillMaxWidth().height(48.dp).padding(horizontal=8.dp),horizontalArrangement=Arrangement.SpaceEvenly,verticalAlignment=Alignment.CenterVertically){
-      @Composable fun nav(icon:androidx.compose.ui.graphics.vector.ImageVector,label:String,active:Boolean,onClick:()->Unit){
-       IconButton(onClick=onClick,modifier=Modifier.size(48.dp)){Box(Modifier.size(36.dp).clip(RoundedCornerShape(18.dp)).background(if(active)colors.primaryContainer.copy(alpha=.65f)else Color.Transparent),contentAlignment=Alignment.Center){Icon(icon,label,modifier=Modifier.size(24.dp),tint=if(active)accent else colors.onSurfaceVariant)}}
+      @Composable fun nav(icon:Int,label:String,active:Boolean,onClick:()->Unit){
+       IconButton(onClick=onClick,modifier=Modifier.size(48.dp)){Box(Modifier.size(36.dp).clip(RoundedCornerShape(18.dp)).background(if(active)colors.primaryContainer.copy(alpha=.65f)else Color.Transparent),contentAlignment=Alignment.Center){Icon(painterResource(icon),label,modifier=Modifier.size(24.dp),tint=if(active)accent else colors.onSurfaceVariant)}}
       }
-      nav(Icons.Outlined.Home,t("Головна","Home"),page=="home"){page="home"}
-      nav(Icons.Outlined.Language,t("Вебсайт","Website"),page=="web"){if(page!="web")open(currentUrl)}
-      nav(Icons.Outlined.Bookmarks,t("Закладки","Bookmarks"),page=="saved"){page="saved"}
-      nav(Icons.Outlined.Calculate,t("Калькулятори","Calculators"),page=="calculators"){page="calculators"}
-      nav(Icons.Outlined.Settings,t("Налаштування","Settings"),page=="settings"){page="settings"}
+      nav(R.drawable.nav_home,t("Головна","Home"),page=="home"){page="home"}
+      nav(R.drawable.nav_web,t("Вебсайт","Website"),page=="web"){if(page!="web")open(currentUrl)}
+      nav(R.drawable.nav_saved,t("Закладки","Bookmarks"),page=="saved"){page="saved"}
+      nav(R.drawable.nav_calc,t("Калькулятори","Calculators"),page=="calculators"){page="calculators"}
+      nav(R.drawable.nav_settings,t("Налаштування","Settings"),page=="settings"){page="settings"}
      }
     }
    }
@@ -256,7 +256,8 @@ private val sections=listOf(
    }
   }else if(page=="calculators"){ClinicalCalculators(lang,Modifier.fillMaxSize(),padding)}else LazyColumn(Modifier.fillMaxHeight().widthIn(max=900.dp).fillMaxWidth(),contentPadding=PaddingValues(start=20.dp,end=20.dp,top=padding.calculateTopPadding()+12.dp,bottom=padding.calculateBottomPadding()+12.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
    if(page=="home"){
-    item{Text(t("Клінічний довідник","Clinical Reference"),style=MaterialTheme.typography.headlineSmall,fontWeight=FontWeight.Medium);Text("Dr. Vasyl Shlemko",style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}
+    item{Row(verticalAlignment=Alignment.CenterVertically){Column(Modifier.weight(1f)){Text(t("Клінічний довідник","Clinical Reference"),style=MaterialTheme.typography.headlineSmall,fontWeight=FontWeight.Medium);Text("Dr. Vasyl Shlemko",style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}}}
+    item{Surface(onClick={page="calculators"},shape=RoundedCornerShape(16.dp),color=colors.primaryContainer.copy(alpha=.55f)){Row(Modifier.fillMaxWidth().padding(14.dp),verticalAlignment=Alignment.CenterVertically){Icon(painterResource(R.drawable.nav_calc),null,tint=accent,modifier=Modifier.size(26.dp));Spacer(Modifier.width(12.dp));Column(Modifier.weight(1f)){Text(t("Клінічні калькулятори","Clinical calculators"),style=MaterialTheme.typography.titleMedium);Text(t("Оцінка, приклади та інтерпретація · офлайн","Assessment, examples and interpretation · offline"),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)};Icon(Icons.Outlined.ChevronRight,null,tint=accent)}}}
     item{OutlinedTextField(query,{query=it},Modifier.fillMaxWidth(),shape=RoundedCornerShape(14.dp),singleLine=true,placeholder={Text(t("Пошук на сайті","Search website"))},leadingIcon={Icon(Icons.Outlined.Search,null)},trailingIcon={IconButton(onClick={search()}){Icon(Icons.AutoMirrored.Outlined.ArrowForward,t("Шукати","Search"))}},keyboardOptions=KeyboardOptions(imeAction=ImeAction.Search),keyboardActions=KeyboardActions(onSearch={search()}))}
     item{FilledTonalButton(onClick={open(SITE)},modifier=Modifier.fillMaxWidth(),shape=RoundedCornerShape(16.dp)){Icon(Icons.Outlined.Language,null);Spacer(Modifier.width(10.dp));Text(t("Усі публікації · drshlemko.com","All publications · drshlemko.com"));Spacer(Modifier.weight(1f));Icon(Icons.Outlined.ChevronRight,null)}}
     item{Spacer(Modifier.height(8.dp));Text(t("Розділи","Browse"),style=MaterialTheme.typography.labelLarge,color=colors.onSurfaceVariant)}
@@ -271,7 +272,6 @@ private val sections=listOf(
      }
      HorizontalDivider(color=colors.outline.copy(alpha=.16f),modifier=Modifier.padding(start=49.dp))
     }
-    item{FilledTonalButton(onClick={page="calculators"},modifier=Modifier.fillMaxWidth()){Icon(Icons.Outlined.Calculate,null);Spacer(Modifier.width(8.dp));Text(t("Клінічні калькулятори","Clinical calculators"))}}
     item{TextButton(onClick={page="history"}){Text(t("Історія перегляду","Browsing history"))}}
     item{TextButton(onClick={open(SITE+"p/blog-page_20.html")}){Text(t("Про автора","About the author"))}}
    }else if(page=="saved"||page=="history"){
