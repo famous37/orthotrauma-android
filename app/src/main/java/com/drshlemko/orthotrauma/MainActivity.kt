@@ -124,7 +124,7 @@ private val sections=listOf(
  val dark=theme=="dark"||theme=="amoled"||theme=="system"&&isSystemInDarkTheme()
  val bg=if(theme=="amoled")Color.Black else if(dark)Color(0xFF101C20) else Color(0xFFF5F9F8)
  val panel=if(dark)Color(0xFF192B30) else Color(0xFFE8F1EF)
- val accent=if(dark)Color(0xFF9ED5CB) else Color(0xFF22645F)
+ val accent=if(dark)Color(0xFFB1E8DD) else Color(0xFF125B53)
  var page by rememberSaveable{mutableStateOf("home")}
  var query by rememberSaveable{mutableStateOf("")}
  var request by rememberSaveable{mutableStateOf(SITE)}
@@ -141,7 +141,7 @@ private val sections=listOf(
  LaunchedEffect(dark,immersive){(context as? MainActivity)?.bars(dark,immersive)}
  var moreMenu by remember{mutableStateOf(false)}
  var canForward by remember{mutableStateOf(false)}
- val chrome=bg.copy(alpha=.86f)
+ val chrome=bg.copy(alpha=.92f)
  var webOverlayReady by remember{mutableStateOf(false)}
  var pageEpoch by remember{mutableIntStateOf(0)}
  var webNavVisible by rememberSaveable{mutableStateOf(true)}
@@ -175,15 +175,15 @@ private val sections=listOf(
  fun bookmark(){if(!trusted(Uri.parse(currentUrl)))return;saved=if(saved.any{it.url==currentUrl})saved.filterNot{it.url==currentUrl}else listOf(SavedPage(currentTitle,currentUrl))+saved;prefs.edit().putString("web_bookmarks",encodeSaved(saved)).apply()}
  fun search(){if(query.isNotBlank())open(SITE+"search?q="+Uri.encode(query.trim()))}
  fun share(){context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,currentTitle+"\n"+currentUrl),null))}
- val colors=if(dark)darkColorScheme(primary=accent,onPrimary=Color(0xFF103733),primaryContainer=Color(0xFF244B47),onPrimaryContainer=Color(0xFFC6F1E9),secondary=accent,secondaryContainer=Color(0xFF28413E),onSecondaryContainer=Color(0xFFD1E8E3),surface=bg,background=bg,onSurface=Color(0xFFE5F0EE),onBackground=Color(0xFFE5F0EE),surfaceVariant=panel,onSurfaceVariant=Color(0xFFB8CCCA),outline=Color(0xFF708984))else lightColorScheme(primary=accent,onPrimary=Color.White,primaryContainer=Color(0xFFD6EBE5),onPrimaryContainer=Color(0xFF144B45),secondary=accent,secondaryContainer=Color(0xFFDCECE7),onSecondaryContainer=Color(0xFF184842),surface=bg,background=bg,onSurface=Color(0xFF142B29),onBackground=Color(0xFF142B29),surfaceVariant=panel,onSurfaceVariant=Color(0xFF455E5B),outline=Color(0xFF819994))
+ val colors=if(dark)darkColorScheme(primary=accent,onPrimary=Color(0xFF103733),primaryContainer=Color(0xFF244B47),onPrimaryContainer=Color(0xFFC6F1E9),secondary=accent,secondaryContainer=Color(0xFF28413E),onSecondaryContainer=Color(0xFFD1E8E3),surface=bg,background=bg,onSurface=Color(0xFFE5F0EE),onBackground=Color(0xFFE5F0EE),surfaceVariant=panel,onSurfaceVariant=Color(0xFFD1E2DF),outline=Color(0xFF708984))else lightColorScheme(primary=accent,onPrimary=Color.White,primaryContainer=Color(0xFFD6EBE5),onPrimaryContainer=Color(0xFF144B45),secondary=accent,secondaryContainer=Color(0xFFDCECE7),onSecondaryContainer=Color(0xFF184842),surface=bg,background=bg,onSurface=Color(0xFF142B29),onBackground=Color(0xFF142B29),surfaceVariant=panel,onSurfaceVariant=Color(0xFF344D49),outline=Color(0xFF819994))
  val baseTypography=Typography()
  fun type(s:androidx.compose.ui.text.TextStyle,size:Int,line:Int,weight:FontWeight)=s.copy(fontFamily=FontFamily.SansSerif,fontSize=scaled(size),lineHeight=scaled(line),fontWeight=weight,letterSpacing=0.sp)
  val typography=baseTypography.copy(
   displayLarge=type(baseTypography.displayLarge,40,48,FontWeight.Medium),displayMedium=type(baseTypography.displayMedium,36,44,FontWeight.Medium),displaySmall=type(baseTypography.displaySmall,32,40,FontWeight.Medium),
   headlineLarge=type(baseTypography.headlineLarge,28,36,FontWeight.SemiBold),headlineMedium=type(baseTypography.headlineMedium,25,32,FontWeight.SemiBold),headlineSmall=type(baseTypography.headlineSmall,23,30,FontWeight.SemiBold),
-  titleLarge=type(baseTypography.titleLarge,21,28,FontWeight.SemiBold),titleMedium=type(baseTypography.titleMedium,16,23,FontWeight.Medium),titleSmall=type(baseTypography.titleSmall,14,20,FontWeight.Medium),
-  bodyLarge=type(baseTypography.bodyLarge,16,24,FontWeight.Normal),bodyMedium=type(baseTypography.bodyMedium,15,22,FontWeight.Normal),bodySmall=type(baseTypography.bodySmall,13,19,FontWeight.Normal),
-  labelLarge=type(baseTypography.labelLarge,14,20,FontWeight.Medium),labelMedium=type(baseTypography.labelMedium,13,18,FontWeight.Medium),labelSmall=type(baseTypography.labelSmall,12,17,FontWeight.Medium))
+  titleLarge=type(baseTypography.titleLarge,21,28,FontWeight.SemiBold),titleMedium=type(baseTypography.titleMedium,17,24,FontWeight.Medium),titleSmall=type(baseTypography.titleSmall,14,20,FontWeight.Medium),
+  bodyLarge=type(baseTypography.bodyLarge,16,24,FontWeight.Normal),bodyMedium=type(baseTypography.bodyMedium,15,22,FontWeight.Normal),bodySmall=type(baseTypography.bodySmall,14,20,FontWeight.Normal),
+  labelLarge=type(baseTypography.labelLarge,14,20,FontWeight.Medium),labelMedium=type(baseTypography.labelMedium,14,20,FontWeight.Medium),labelSmall=type(baseTypography.labelSmall,13,19,FontWeight.Medium))
  MaterialTheme(colorScheme=colors,typography=typography){
  if(updateDialog&&update!=null&&!immersive){val u=update!!;AlertDialog(onDismissRequest={updateDialog=false},title={Text(t("Доступне оновлення","Update available"))},text={Text(u.tag)},confirmButton={TextButton(onClick={updateDialog=false;context.openExternal(u.url)}){Text(t("Завантажити","Download"))}},dismissButton={TextButton(onClick={updateDialog=false}){Text(t("Пізніше","Later"))}})}
  if(clearHistoryDialog && page=="history"){
@@ -236,9 +236,9 @@ private val sections=listOf(
      Column(Modifier.fillMaxWidth().background(chrome).windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Bottom+WindowInsetsSides.Horizontal))){
      Row(Modifier.fillMaxWidth().height(48.dp).padding(horizontal=8.dp),horizontalArrangement=Arrangement.SpaceEvenly,verticalAlignment=Alignment.CenterVertically){
       @Composable fun nav(icon:Int,label:String,active:Boolean,onClick:()->Unit){
-       val tint by animateColorAsState(if(active)accent else colors.onSurfaceVariant,tween(150),label="navTint")
+       val tint by animateColorAsState(if(active)accent else colors.onSurface,tween(150),label="navTint")
        val fill by animateColorAsState(if(active)colors.primaryContainer.copy(alpha=.65f)else Color.Transparent,tween(150),label="navFill")
-       IconButton(onClick=onClick,modifier=Modifier.size(48.dp).semantics{selected=active}){Box(Modifier.size(40.dp),contentAlignment=Alignment.Center){Box(Modifier.matchParentSize().clip(RoundedCornerShape(50)).background(fill));Icon(painterResource(icon),label,modifier=Modifier.size(24.dp).align(Alignment.Center),tint=tint)}}
+       IconButton(onClick=onClick,modifier=Modifier.size(48.dp).semantics{selected=active}){Box(Modifier.size(40.dp),contentAlignment=Alignment.Center){Box(Modifier.matchParentSize().clip(RoundedCornerShape(50)).background(fill));Icon(painterResource(icon),label,modifier=Modifier.size(26.dp).align(Alignment.Center),tint=tint)}}
       }
       nav(R.drawable.nav_home,t("Головна","Home"),page=="home"){page="home"}
       nav(R.drawable.nav_web,t("Вебсайт","Website"),page=="web"){if(page!="web")open(currentUrl)}
@@ -313,7 +313,7 @@ private val sections=listOf(
      web=this
     }},update={v->v.settings.textZoom=fontPercent;if(v.tag!=serial){v.tag=serial;v.loadUrl(request,mapOf("Accept-Language" to if(latestLang=="uk")"uk,en;q=0.8" else "en,uk;q=0.8"))}},onRelease={v->if(web===v)web=null;v.destroy()})
    }
-  }else if(page=="calculators"){ClinicalCalculators(lang,Modifier.fillMaxSize(),padding)}else LazyColumn(Modifier.fillMaxHeight().widthIn(max=900.dp).fillMaxWidth(),contentPadding=PaddingValues(start=20.dp,end=20.dp,top=padding.calculateTopPadding()+12.dp,bottom=padding.calculateBottomPadding()+12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
+  }else if(page=="calculators"){ClinicalCalculators(lang,Modifier.fillMaxSize(),padding)}else LazyColumn(Modifier.fillMaxHeight().widthIn(max=900.dp).fillMaxWidth().padding(padding),contentPadding=PaddingValues(start=20.dp,end=20.dp,top=12.dp,bottom=12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
    if(page=="home"){
     item{Row(verticalAlignment=Alignment.CenterVertically){Column(Modifier.weight(1f)){Text(t("Клінічний довідник","Clinical Reference"),style=MaterialTheme.typography.headlineSmall,fontWeight=FontWeight.Medium);Text("Dr. Vasyl Shlemko",style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}}}
     item{Surface(onClick={page="calculators"},shape=RoundedCornerShape(16.dp),color=colors.primaryContainer.copy(alpha=.55f)){Row(Modifier.fillMaxWidth().padding(14.dp),verticalAlignment=Alignment.CenterVertically){Icon(painterResource(R.drawable.nav_calc),null,tint=accent,modifier=Modifier.size(26.dp));Spacer(Modifier.width(12.dp));Column(Modifier.weight(1f)){Text(t("Клінічні калькулятори","Clinical calculators"),style=MaterialTheme.typography.titleMedium);Text(t("Шкали та розрахунки · офлайн","Scores and calculations · offline"),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)};Icon(painterResource(R.drawable.ic_chevron),null,tint=accent)}}}
@@ -323,13 +323,13 @@ private val sections=listOf(
     items(sections,key={it.path}){section->
      Surface(onClick={open(SITE+section.path)},shape=RoundedCornerShape(12.dp),color=Color.Transparent,contentColor=colors.onSurface){
       Row(Modifier.fillMaxWidth().heightIn(min=58.dp).padding(horizontal=8.dp,vertical=9.dp),verticalAlignment=Alignment.CenterVertically){
-       Icon(painterResource(section.icon),null,tint=accent,modifier=Modifier.size(24.dp))
+       Box(Modifier.size(36.dp),contentAlignment=Alignment.Center){Icon(painterResource(section.icon),null,tint=accent,modifier=Modifier.size(28.dp))}
        Spacer(Modifier.width(16.dp))
        Text(if(lang=="uk")section.uk else section.en,Modifier.weight(1f),style=MaterialTheme.typography.titleMedium)
        Icon(painterResource(R.drawable.ic_chevron),null,tint=colors.onSurfaceVariant,modifier=Modifier.size(19.dp))
       }
      }
-     HorizontalDivider(color=colors.outline.copy(alpha=.16f),modifier=Modifier.padding(start=49.dp))
+     HorizontalDivider(color=colors.outline.copy(alpha=.24f),modifier=Modifier.padding(start=60.dp))
     }
     item{TextButton(onClick={page="history"}){Icon(painterResource(R.drawable.ic_history),null,modifier=Modifier.size(20.dp));Spacer(Modifier.width(8.dp));Text(t("Історія перегляду","Browsing history"))}}
     item{TextButton(onClick={open(SITE+"p/blog-page_20.html")}){Text(t("Про автора","About the author"))}}
