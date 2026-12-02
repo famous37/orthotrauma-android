@@ -47,9 +47,9 @@ private val renalNote=l("Для дорослих зі стабільним кр�
 private val aisNote=l("Вводьте вже встановлені коди тяжкості AIS (однієї редакції); 0 — відсутність травми, а не невідомий код. AIS 6 → 75. Більше балів означає тяжчу анатомічну травму; не самостійний критерій лікування.","Enter established AIS severities from one edition; 0 means no injury, not unknown. AIS 6 → 75. Higher values indicate greater anatomical injury severity; not a standalone treatment criterion.")
 private val calculators:List<Calc> get() = listOf(
  Calc("gcs","GCS",l("Шкала коми Глазго","Glasgow Coma Scale"),listOf(
-  pick("Відкривання очей","Eye opening",ch(4,"Спонтанне","Spontaneous"),ch(3,"На звук","To sound"),ch(2,"На тиск","To pressure"),ch(1,"Відсутнє","None"),ch(0,"Не оцінюється (NT)","Not testable (NT)")),
-  pick("Вербальна відповідь","Verbal response",ch(5,"Орієнтована","Oriented"),ch(4,"Сплутана","Confused"),ch(3,"Окремі слова","Words"),ch(2,"Звуки","Sounds"),ch(1,"Відсутня","None"),ch(0,"Не оцінюється (NT)","Not testable (NT)")),
-  pick("Моторна відповідь","Motor response",ch(6,"Виконує команди","Obeys commands"),ch(5,"Локалізує подразник","Localises"),ch(4,"Нормальне згинання","Normal flexion"),ch(3,"Патологічне згинання","Abnormal flexion"),ch(2,"Розгинання","Extension"),ch(1,"Відсутня","None"),ch(0,"Не оцінюється (NT)","Not testable (NT)"))
+  pick("Відкривання очей","Eye opening",ch(4,"Спонтанне","Spontaneous"),ch(3,"На звук","To sound"),ch(2,"На тиск","To pressure"),ch(1,"Відсутнє","None"),Choice("0",l("NT · Не оцінюється","NT · Not testable"))),
+  pick("Вербальна відповідь","Verbal response",ch(5,"Орієнтована","Oriented"),ch(4,"Сплутана","Confused"),ch(3,"Окремі слова","Words"),ch(2,"Звуки","Sounds"),ch(1,"Відсутня","None"),Choice("0",l("NT · Не оцінюється","NT · Not testable"))),
+  pick("Моторна відповідь","Motor response",ch(6,"Виконує команди","Obeys commands"),ch(5,"Локалізує подразник","Localises"),ch(4,"Нормальне згинання","Normal flexion"),ch(3,"Патологічне згинання","Abnormal flexion"),ch(2,"Розгинання","Extension"),ch(1,"Відсутня","None"),Choice("0",l("NT · Не оцінюється","NT · Not testable")))
  ),"E + V + M (3–15)",l("За ЧМТ: 13–15 легка, 9–12 середня, 3–8 тяжка; оцінюйте після стабілізації. При NT сума невалідна. Інтубація, седація, параліч та інші перешкоди впливають на оцінку.","In TBI: 13–15 mild, 9–12 moderate, 3–8 severe; assess after stabilization. No total with NT. Intubation, sedation, paralysis and other confounders affect assessment."),listOf(source("Official GCS assessment","https://www.glasgowcomascale.org/"))){v,lang->
   val parts=listOf("E","V","M").zip(v).joinToString(" "){it.first+if(it.second=="0")"NT" else it.second};val score=ClinicalMath.gcs(p(v,0),p(v,1),p(v,2));parts+"\n"+(score?.let{"$it / 15"}?:tr(lang,"Сума не визначається","Total not testable"))
  },
@@ -158,12 +158,13 @@ private fun groupIcon(id:String)=when(id){
    LinearProgressIndicator(progress={answered.toFloat()/calc.fields.size},modifier=Modifier.fillMaxWidth().height(2.dp))
    LazyColumn(Modifier.weight(1f).fillMaxWidth(),contentPadding=PaddingValues(horizontal=18.dp,vertical=14.dp),verticalArrangement=Arrangement.spacedBy(15.dp)){
     item{CalculatorIntro(calc,lang,context)}
+    item{var showExample by rememberSaveable{mutableStateOf(false)};TextButton(onClick={showExample=!showExample}){Icon(Icons.Outlined.Info,null,modifier=Modifier.size(18.dp));Spacer(Modifier.width(8.dp));Text(t("Приклад розрахунку","Worked example"));Icon(if(showExample)Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,null)};if(showExample)Text(exampleFor(calc.id).get(lang),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}
    items(calc.fields.size){i->
      val f=calc.fields[i]
      val set:(String)->Unit={v->values[i]=v;if(calc.id=="mess"&&i==1){if(v=="0")values[2]="0" else if(values[2]=="0")values[2]=""}}
      Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
       Text(f.label.get(lang),style=MaterialTheme.typography.titleMedium,color=colors.onSurface)
-      fieldHelp(calc.id,i)?.let{Text(it.get(lang),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)}
+      fieldHelp(calc.id,i)?.let{Text(it.get(lang),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}
       if(f.date){
        OutlinedButton(onClick={
         val date=runCatching{java.time.LocalDate.parse(values[i])}.getOrDefault(java.time.LocalDate.now())
@@ -177,7 +178,9 @@ private fun groupIcon(id:String)=when(id){
        Text(values[i].toIntOrNull()?.let{aisLabels[it].get(lang)}?:t("Оберіть встановлений ступінь AIS","Select the established AIS severity"),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)
       }else if(calc.id=="mess"&&i==2&&values[1]=="0"){
        Text(t("Ішемії немає — 0 год","No ischemia — 0 h"),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)
-      }else if(calc.id in setOf("DASH","QuickDASH","lefs","caprini")){
+      }else if(calc.id in setOf("DASH","QuickDASH","lefs")){
+       FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp)){f.choices.forEach{choice->FilterChip(selected=values[i]==choice.value,onClick={set(choice.value)},label={Text(choice.name.get(lang))})}}
+      }else if(calc.id=="caprini"){
        CountEntry(f,values[i],lang,set)
       }else if(f.choices.isNotEmpty()){
        if(calc.id=="renal"&&i==1){
@@ -193,15 +196,15 @@ private fun groupIcon(id:String)=when(id){
       }else NumberEntry(f,values[i],lang,set,calc.id=="renal"&&i==3)
      }
     }
-    if(calc.id in setOf("DASH","QuickDASH","lefs"))item{Text(t("Враховано відповідей: ","Responses counted: ")+values.sumOf{it.toIntOrNull()?:0}+" / "+if(calc.id=="DASH")"30" else if(calc.id=="QuickDASH")"11" else "20",style=MaterialTheme.typography.bodyMedium,color=colors.primary)}
+    if(calc.id in setOf("DASH","QuickDASH","lefs"))item{Text(t("Враховано відповідей: ","Responses counted: ")+values.count{it.isNotBlank()&&it!="skip"}+" / "+calc.fields.size,style=MaterialTheme.typography.bodyMedium,color=colors.primary)}
     item{Text(t("Інтерпретація та обмеження","Interpretation and limitations"),style=MaterialTheme.typography.titleMedium,color=colors.primary);Text(calc.note.get(lang),style=MaterialTheme.typography.bodyMedium,color=colors.onSurface)}
     item{TextButton(onClick={details=!details}){Text(t("Формула та першоджерела","Formula and references"));Spacer(Modifier.width(8.dp));Icon(if(details)Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,null)}}
     if(details)item{Text(calc.formula,style=MaterialTheme.typography.bodyMedium);calc.sources.forEach{(label,url)->TextButton(onClick={runCatching{context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(url)))}}){Text(label)}}}
    }
-   Surface(color=colors.surfaceVariant,contentColor=colors.onSurface,tonalElevation=0.dp,shape=RoundedCornerShape(topStart=18.dp,topEnd=18.dp)){
+   Surface(color=colors.surface.copy(alpha=.94f),contentColor=colors.onSurface,tonalElevation=0.dp,shape=RoundedCornerShape(topStart=14.dp,topEnd=14.dp),border=BorderStroke(1.dp,colors.outline.copy(alpha=.15f))){
     Column(Modifier.fillMaxWidth().padding(horizontal=18.dp,vertical=12.dp)){
      Text(t("Результат","Result"),style=MaterialTheme.typography.labelLarge,color=colors.onSurfaceVariant)
-     if(result!=null)Text(result,style=MaterialTheme.typography.titleLarge,color=colors.onSurface,fontWeight=FontWeight.Medium)
+     if(result!=null)Text(result,style=MaterialTheme.typography.titleLarge,color=colors.primary,fontWeight=FontWeight.Medium)
      else Text(if(valid&&!complete)t("Перевірте загальну кількість відповідей","Check total response count")else t("Заповніть необхідні поля","Complete required fields"),style=MaterialTheme.typography.bodyMedium)
     }
    }
@@ -212,23 +215,39 @@ private fun groupIcon(id:String)=when(id){
 @Composable private fun NumberEntry(f:Field,value:String,lang:String,onChange:(String)->Unit,optional:Boolean){
  val parsed=value.replace(',','.').toDoubleOrNull()
  val invalid=value.isNotBlank()&&(parsed==null||!parsed.isFinite()||parsed !in f.min..f.max||(f.whole&&value.toIntOrNull()==null))
- OutlinedTextField(value=value,onValueChange=onChange,modifier=Modifier.fillMaxWidth(),singleLine=true,shape=RoundedCornerShape(12.dp),isError=invalid,placeholder={Text(if(optional)tr(lang,"Необов’язково","Optional")else tr(lang,"Введіть значення","Enter value"))},supportingText={if(invalid)Text(tr(lang,"Допустимий діапазон: ","Allowed range: ")+f.min.toString()+"–"+f.max.toString())},keyboardOptions=KeyboardOptions(keyboardType=if(f.whole)KeyboardType.Number else KeyboardType.Decimal,imeAction=ImeAction.Next))
+ OutlinedTextField(value=value,onValueChange=onChange,modifier=Modifier.fillMaxWidth(),singleLine=true,shape=RoundedCornerShape(12.dp),isError=invalid,placeholder={Text(if(optional)tr(lang,"Необов’язково","Optional")else tr(lang,"Введіть значення","Enter value"))},supportingText=if(invalid){{Text(tr(lang,"Допустимий діапазон: ","Allowed range: ")+f.min.toString()+"–"+f.max.toString())}}else null,keyboardOptions=KeyboardOptions(keyboardType=if(f.whole)KeyboardType.Number else KeyboardType.Decimal,imeAction=ImeAction.Next))
 }
 
 private val aisLabels=listOf(l("0 — ушкодження відсутнє","0 — no injury"),l("1 — незначне","1 — minor"),l("2 — помірне","2 — moderate"),l("3 — серйозне","3 — serious"),l("4 — тяжке","4 — severe"),l("5 — критичне","5 — critical"),l("6 — максимальна тяжкість","6 — maximal severity"))
 private fun countsComplete(id:String,v:List<String>):Boolean {
  if(id !in setOf("DASH","QuickDASH","lefs"))return true
- val n=v.sumOf{it.toIntOrNull()?:0}
+ val n=v.count{it.toIntOrNull()!=null}
  return when(id){"DASH"->n in 27..30;"QuickDASH"->n in 10..11;else->n==20}
 }
 private fun functionalCounts(original:Calc):Calc{
  val lefs=original.id=="lefs";val total=if(lefs)20 else if(original.id=="QuickDASH")11 else 30
- val labels=if(lefs)listOf(l("Неможливо / вкрай важко","Unable or extreme difficulty"),l("Значні труднощі","Considerable difficulty"),l("Помірні труднощі","Moderate difficulty"),l("Невеликі труднощі","Slight difficulty"),l("Без труднощів","No difficulty"))
- else listOf(l("1 — найменші обмеження / симптоми","1 — least difficulty / symptoms"),l("2 — легкий ступінь","2 — mild"),l("3 — помірний ступінь","3 — moderate"),l("4 — виражений ступінь","4 — severe"),l("5 — найбільші обмеження / симптоми","5 — greatest difficulty / symptoms"))
- val fields=labels.mapIndexed{i,label->Field(if(lefs)l("$i · "+label.uk,"$i · "+label.en)else label,min=0.0,max=total.toDouble(),whole=true)}
- return original.copy(fields=fields,result={v,_->val counts=v.map{it.toInt()};val n=counts.sum();val sum=counts.mapIndexed{i,c->c*(if(lefs)i else i+1)}.sum();if(lefs){require(n==20);"$sum / 80"}else fmt(ClinicalMath.dash(n,sum,original.id=="QuickDASH"))+" / 100"})
+ val choices=(if(lefs)0..4 else 1..5).map{Choice(it.toString(),l(it.toString(),it.toString()))}+
+  if(lefs) emptyList() else listOf(Choice("skip",l("Пропущено","Omitted")))
+ val fields=(1..total).map{Field(l("Пункт анкети $it","Questionnaire item $it"),choices)}
+ return original.copy(fields=fields,result={v,_->val scores=v.mapNotNull{it.toIntOrNull()};if(lefs){ClinicalMath.lefs(scores).toString()+" / 80"}else fmt(ClinicalMath.dash(scores.size,scores.sum(),original.id=="QuickDASH"))+" / 100"})
+}
+private fun exampleFor(id:String):L=when(id){
+ "gcs"->l("Очі на звук (3), сплутана мова (4), виконує команди (6): E3 V4 M6 = 13/15. Якщо вербальна відповідь не оцінюється через інтубацію, оберіть NT; загальну суму не визначають.","Eyes to sound (3), confused speech (4), obeys commands (6): E3 V4 M6 = 13/15. If intubation prevents verbal assessment, select NT; no total.")
+ "iss"->l("За вже закодованими AIS: голова 3, грудна клітка 4, кінцівки 2, решта 0. ISS = 3² + 4² + 2² = 29.","Established AIS: head 3, chest 4, extremities 2, others 0. ISS = 3² + 4² + 2² = 29.")
+ "niss"->l("Три окремі ушкодження AIS 4, 3, 3, навіть в одній ділянці: NISS = 16 + 9 + 9 = 34.","Three separate injuries with AIS 4, 3, 3, even within one region: NISS = 16 + 9 + 9 = 34.")
+ "mess"->l("35 років (1), травма середньої енергії (2), ішемія 2 бали протягом 7 год (4), минуща гіпотензія (1): MESS = 8. Не є показанням до ампутації сам по собі.","Age 35 (1), medium-energy injury (2), ischemia 2 points for 7 h (4), transient hypotension (1): MESS = 8. Not an amputation indication alone.")
+ "lrinec"->l("СРБ 180 мг/л, лейкоцити 18 ×10⁹/л, Hb 12 г/дл, Na 132 ммоль/л, креатинін 100 мкмоль/л, глюкоза 8 ммоль/л: 4+1+1+2+0+0 = 8. Не затримуйте хірургічну оцінку.","CRP 180 mg/L, WBC 18 ×10⁹/L, Hb 12 g/dL, Na 132 mmol/L, creatinine 100 µmol/L, glucose 8 mmol/L: 4+1+1+2+0+0 = 8. Do not delay surgical evaluation.")
+ "renal"->l("Чоловік 60 років, стабільний креатинін 1 мг/дл (88,4 мкмоль/л), обрана маса 72 кг: eGFR близько 86 мл/хв/1,73 м²; CrCl 80 мл/хв. Це різні оцінки.","Man aged 60, stable creatinine 1 mg/dL (88.4 µmol/L), selected weight 72 kg: eGFR about 86 mL/min/1.73 m²; CrCl 80 mL/min. These are different estimates.")
+ "DASH"->l("Якщо всі 30 відповідей мають 2 бали, сума 60: (60/30 − 1) × 25 = 25/100. Вищий бал означає більші обмеження.","If all 30 responses are scored 2, sum 60: (60/30 − 1) × 25 = 25/100. Higher means greater disability.")
+ "QuickDASH"->l("10 відповідей по 2 бали, один пункт пропущено: (20/10 − 1) × 25 = 25/100.","Ten responses scored 2, one omitted: (20/10 − 1) × 25 = 25/100.")
+ "lefs"->l("Усі 20 відповідей по 3 бали: 60/80. Вищий бал відповідає кращій функції.","All 20 responses scored 3: 60/80. Higher means better function.")
+ "rust"->l("Медіальна 3, латеральна 2, передня 2, задня 1: RUST = 8/12. Оцінюйте також клінічну стабільність і біль.","Medial 3, lateral 2, anterior 2, posterior 1: RUST = 8/12. Also consider clinical stability and pain.")
+ "caprini"->l("За заповненою формою: два фактори по 1 балу, один по 2, один по 3, нуль по 5: 2+2+3=7. Це приклад арифметики, не готовий профіль пацієнта.","Completed worksheet: two 1-point factors, one 2-point factor, one 3-point factor, zero 5-point factors: 2+2+3=7. Arithmetic example, not a patient profile.")
+ else->l("Дата операції 2026-12-02, інтервал 14 днів: контроль 2026-12-16. Інтервал визначає лікар.","Surgery 2026-12-02, interval 14 days: follow-up 2026-12-16. Clinician selects interval.")
 }
 private fun fieldHelp(id:String,i:Int):L?=when(id){
+ "DASH","QuickDASH"->if(i==0)l("Виберіть бал 1–5 саме з відповідного пункту офіційної анкети. Значення балів залежать від запитання; не оцінюйте всі пункти за болем.","Select 1–5 from the corresponding official questionnaire item. Response meanings vary by question; do not score every item by pain.")else null
+ "lefs"->if(i==0)l("0 — неможливо або вкрай важко; 1 — значні труднощі; 2 — помірні; 3 — невеликі; 4 — без труднощів.","0 — unable/extreme difficulty; 1 — quite a bit; 2 — moderate; 3 — a little; 4 — no difficulty.")else null
  "caprini"->listOf(
  l("Приклади: вік 41–60 років, ІМТ >25, варикоз. Порахуйте всі підтверджені пункти саме групи 1 за офіційною формою.","Examples: age 41–60, BMI >25, varicose veins. Count all confirmed group-1 items on the official form."),
  l("Приклади: вік 61–74 роки, злоякісна пухлина в анамнезі або зараз. Застосуйте уточнення офіційної форми.","Examples: age 61–74, past or current malignancy. Apply the official form's qualifications."),
@@ -252,9 +271,10 @@ private fun fieldHelp(id:String,i:Int):L?=when(id){
    TextButton(onClick={runCatching{context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("https://www.aaam.org/ais/about")))}}){Text(t("Довідка AIS (AAAM)","AIS reference (AAAM)"))}
   }
   "DASH","QuickDASH","lefs","caprini"->{
-   Text(if(calc.id=="caprini")t("Спочатку пройдіть повну форму 2013. Нижче внесіть кількість підтверджених пунктів кожної ваги, включно з нулем. Приклади не є повним переліком.","Complete the 2013 form first. Enter the number of confirmed items at each weight, including zero. Examples are not exhaustive.")else t("Відкрийте оригінальну анкету, заповніть її та порахуйте, скільки відповідей має кожен бал. Внесіть ці кількості нижче, включно з нулем. Звіряйте зміст кожної відповіді з анкетою.","Open and complete the original questionnaire, then count how many answers received each score. Enter those counts, including zero. Use the exact response meaning on the form."),style=MaterialTheme.typography.bodyMedium)
-   val url=when(calc.id){"caprini"->"https://pmc.ncbi.nlm.nih.gov/articles/PMC6714938/";"lefs"->"https://www.sralab.org/rehabilitation-measures/lower-extremity-functional-scale";else->"https://www.dash.iwh.on.ca/download"}
-   FilledTonalButton(onClick={runCatching{context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(url)))}},modifier=Modifier.fillMaxWidth()){Text(t("Відкрити анкету та інструкції","Open questionnaire and instructions"))}
+   Text(if(calc.id=="caprini")t("Спочатку пройдіть повну форму 2013. Нижче внесіть кількість підтверджених пунктів кожної ваги, включно з нулем. Приклади не є повним переліком.","Complete the 2013 form first. Enter the number of confirmed items at each weight, including zero. Examples are not exhaustive.")else t("Заповніть оригінальну анкету. Нижче виберіть бал кожного пункту; застосунок підрахує результат. Для DASH можна пропустити до 3 пунктів, для QuickDASH — 1, для LEFS потрібні всі 20.","Complete the original questionnaire. Select each item score below; the app calculates the total. DASH allows up to 3 omitted items, QuickDASH 1, and LEFS requires all 20."),style=MaterialTheme.typography.bodyMedium)
+   val url=when(calc.id){"caprini"->"https://pmc.ncbi.nlm.nih.gov/articles/PMC6714938/";"lefs"->"https://www.sralab.org/rehabilitation-measures/lower-extremity-functional-scale";else->"https://dash.iwh.on.ca/download"}
+   FilledTonalButton(onClick={runCatching{context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(url))) }},modifier=Modifier.fillMaxWidth()){Text(t("Відкрити анкету та інструкції","Open questionnaire and instructions"))}
+   if(calc.id=="DASH"||calc.id=="QuickDASH")TextButton(onClick={runCatching{context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("https://www.iwh.on.ca/tools-and-guides/dash-outcome-measure")))}}){Text(t("Альтернативне джерело IWH","Alternative IWH source"))}
   }
   "gcs"->Text(t("Оберіть найкращу зафіксовану відповідь для кожного компонента. NT — неможливо перевірити, не нуль балів.","Choose the best observed response for each component. NT means not testable, not zero points."),style=MaterialTheme.typography.bodyMedium)
   "lrinec"->Text(t("Внесіть лабораторні значення в указаних одиницях. Низький бал не виключає некротизуючу інфекцію.","Enter laboratory results in the stated units. A low score does not rule out necrotizing infection."),style=MaterialTheme.typography.bodyMedium)
@@ -268,6 +288,6 @@ private fun fieldHelp(id:String,i:Int):L?=when(id){
   OutlinedButton(onClick={set(((n?:0)-1).coerceAtLeast(0).toString())},enabled=n!=null&&n>0){Text("−")}
   OutlinedTextField(value=value,onValueChange={set(it)},modifier=Modifier.weight(1f),singleLine=true,shape=RoundedCornerShape(12.dp),placeholder={Text(tr(lang,"Кількість","Count"))},isError=value.isNotBlank()&&(n==null||n<0||n>f.max.toInt()),keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Number))
   OutlinedButton(onClick={set(((n?:0)+1).coerceAtMost(f.max.toInt()).toString())},enabled=n==null||n<f.max.toInt()){Text("+")}
-  TextButton(onClick={set("0")}){Text("0")}
+  TextButton(onClick={set("0")}){Text(tr(lang,"Немає","None"))}
  }
 }
