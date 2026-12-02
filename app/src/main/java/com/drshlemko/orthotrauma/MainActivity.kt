@@ -148,6 +148,7 @@ private val sections=listOf(
  LaunchedEffect(page,immersive){webNavVisible=true}
  var saved by remember{mutableStateOf(decodeSaved(prefs.getString("web_bookmarks",null)))}
  var history by remember{mutableStateOf(decodeSaved(prefs.getString("web_history",null)))}
+ var clearHistoryDialog by rememberSaveable{mutableStateOf(false)}
  var update by remember{mutableStateOf<AvailableUpdate?>(null)}
  var status by remember{mutableStateOf("idle")}
  var updateDialog by remember{mutableStateOf(false)}
@@ -185,6 +186,20 @@ private val sections=listOf(
   labelLarge=type(baseTypography.labelLarge,14,20,FontWeight.Medium),labelMedium=type(baseTypography.labelMedium,13,18,FontWeight.Medium),labelSmall=type(baseTypography.labelSmall,12,17,FontWeight.Medium))
  MaterialTheme(colorScheme=colors,typography=typography){
  if(updateDialog&&update!=null&&!immersive){val u=update!!;AlertDialog(onDismissRequest={updateDialog=false},title={Text(t("Доступне оновлення","Update available"))},text={Text(u.tag)},confirmButton={TextButton(onClick={updateDialog=false;context.openExternal(u.url)}){Text(t("Завантажити","Download"))}},dismissButton={TextButton(onClick={updateDialog=false}){Text(t("Пізніше","Later"))}})}
+ if(clearHistoryDialog && page=="history"){
+  AlertDialog(
+   onDismissRequest={clearHistoryDialog=false},
+   icon={Icon(painterResource(R.drawable.ic_trash),null)},
+   title={Text(t("Очистити історію?","Clear history?"))},
+   text={Text(t("Усі записи історії перегляду буде видалено. Закладки залишаться.","All browsing history will be removed. Bookmarks will be kept."))},
+   confirmButton={TextButton(onClick={
+    history=emptyList()
+    prefs.edit().remove("web_history").apply()
+    clearHistoryDialog=false
+   }){Text(t("Очистити","Clear"),color=colors.error)}},
+   dismissButton={TextButton(onClick={clearHistoryDialog=false}){Text(t("Скасувати","Cancel"))}}
+  )
+ }
  CompositionLocalProvider(LocalContentColor provides colors.onSurface){
  Box(Modifier.fillMaxSize().background(bg)){
  Scaffold(
@@ -316,13 +331,22 @@ private val sections=listOf(
      }
      HorizontalDivider(color=colors.outline.copy(alpha=.16f),modifier=Modifier.padding(start=49.dp))
     }
-    item{TextButton(onClick={page="history"}){Text(t("Історія перегляду","Browsing history"))}}
+    item{TextButton(onClick={page="history"}){Icon(painterResource(R.drawable.ic_history),null,modifier=Modifier.size(20.dp));Spacer(Modifier.width(8.dp));Text(t("Історія перегляду","Browsing history"))}}
     item{TextButton(onClick={open(SITE+"p/blog-page_20.html")}){Text(t("Про автора","About the author"))}}
    }else if(page=="saved"||page=="history"){
-    item{Text(if(page=="saved")t("Закладки","Bookmarks") else t("Історія","History"),style=MaterialTheme.typography.headlineSmall)}
+    item{
+     Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
+      Text(if(page=="saved")t("Закладки","Bookmarks") else t("Історія","History"),Modifier.weight(1f),style=MaterialTheme.typography.headlineSmall)
+      if(page=="history"){
+       IconButton(onClick={clearHistoryDialog=true},enabled=history.isNotEmpty(),modifier=Modifier.size(48.dp)){
+        Icon(painterResource(R.drawable.ic_trash),t("Очистити всю історію","Clear all history"),modifier=Modifier.size(24.dp))
+       }
+      }
+     }
+    }
     val list=if(page=="saved")saved else history
     if(list.isEmpty())item{Text(t("Поки що порожньо","Nothing here yet"),color=colors.onSurfaceVariant)}
-    items(list,key={it.url}){s->Surface(onClick={open(s.url)},shape=RoundedCornerShape(12.dp),color=Color.Transparent,contentColor=colors.onSurface){Row(Modifier.fillMaxWidth().padding(12.dp),verticalAlignment=Alignment.CenterVertically){Text(s.title,Modifier.weight(1f),style=MaterialTheme.typography.bodyLarge);IconButton(onClick={if(page=="saved"){saved=saved.filterNot{it.url==s.url};prefs.edit().putString("web_bookmarks",encodeSaved(saved)).apply()}else{history=history.filterNot{it.url==s.url};prefs.edit().putString("web_history",encodeSaved(history)).apply()}}){Icon(painterResource(R.drawable.ic_close),t("Видалити","Remove"))}}}}
+    items(list,key={it.url}){s->Surface(onClick={open(s.url)},shape=RoundedCornerShape(12.dp),color=Color.Transparent,contentColor=colors.onSurface){Row(Modifier.fillMaxWidth().padding(12.dp),verticalAlignment=Alignment.CenterVertically){Text(s.title,Modifier.weight(1f),style=MaterialTheme.typography.bodyLarge);IconButton(onClick={if(page=="saved"){saved=saved.filterNot{it.url==s.url};prefs.edit().putString("web_bookmarks",encodeSaved(saved)).apply()}else{history=history.filterNot{it.url==s.url};prefs.edit().putString("web_history",encodeSaved(history)).apply()}}){Icon(painterResource(R.drawable.ic_close),t("Видалити","Remove"),modifier=Modifier.size(20.dp))}}}}
    }else{
     item{Text(t("Налаштування","Settings"),style=MaterialTheme.typography.headlineSmall)}
     item{Text(t("Оформлення","Appearance"),style=MaterialTheme.typography.titleMedium);FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp)){listOf("system" to t("Система","System"),"light" to t("Світла","Light"),"dark" to t("Темна","Dark"),"amoled" to "AMOLED").forEach{(v,label)->FilterChip(selected=theme==v,onClick={theme=v;prefs.edit().putString("theme",v).apply()},label={Text(label,style=MaterialTheme.typography.labelSmall)})}}}
