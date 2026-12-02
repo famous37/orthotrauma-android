@@ -39,6 +39,8 @@ import androidx.compose.ui.semantics.contentDescription
 import android.os.SystemClock
 import android.view.MotionEvent
 import androidx.compose.foundation.background
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -160,6 +162,7 @@ private val sections=listOf(
  var update by remember{mutableStateOf<AvailableUpdate?>(null)}
  var status by remember{mutableStateOf("idle")}
  var updateDialog by remember{mutableStateOf(false)}
+ var privacyDialog by rememberSaveable{mutableStateOf(false)}
  val scope=rememberCoroutineScope()
  val keyboard=LocalSoftwareKeyboardController.current
  fun checkUpdates(manual: Boolean) {
@@ -196,6 +199,7 @@ private val sections=listOf(
  val colors=if(dark)darkColorScheme(primary=accent,onPrimary=Color(0xFF103733),primaryContainer=Color(0xFF244B47),onPrimaryContainer=Color(0xFFC6F1E9),secondary=accent,secondaryContainer=Color(0xFF28413E),onSecondaryContainer=Color(0xFFD1E8E3),surface=bg,background=bg,onSurface=Color(0xFFE5F0EE),onBackground=Color(0xFFE5F0EE),surfaceVariant=panel,onSurfaceVariant=Color(0xFFD1E2DF),outline=Color(0xFF708984))else lightColorScheme(primary=accent,onPrimary=Color.White,primaryContainer=Color(0xFFD6EBE5),onPrimaryContainer=Color(0xFF144B45),secondary=accent,secondaryContainer=Color(0xFFDCECE7),onSecondaryContainer=Color(0xFF184842),surface=bg,background=bg,onSurface=Color(0xFF142B29),onBackground=Color(0xFF142B29),surfaceVariant=panel,onSurfaceVariant=Color(0xFF344D49),outline=Color(0xFF819994))
  val typography=remember(fontPercent){OrthoUi.typography(fontPercent)}
  MaterialTheme(colorScheme=colors,typography=typography){
+ if(privacyDialog){PrivacyPolicyDialog(lang,onDismiss={privacyDialog=false},onOnline={context.openExternal(PRIVACY_POLICY_URL)})}
  if(updateDialog&&update!=null&&!immersive){val u=update!!;AlertDialog(onDismissRequest={updateDialog=false},title={Text(t("Доступне оновлення","Update available"))},text={Text(u.tag)},confirmButton={TextButton(onClick={updateDialog=false;context.openExternal(u.url)}){Text(t("Завантажити","Download"))}},dismissButton={TextButton(onClick={updateDialog=false}){Text(t("Пізніше","Later"))}})}
  if(clearHistoryDialog && page=="history"){
   AlertDialog(
@@ -392,7 +396,8 @@ private val sections=listOf(
       }
      }
     }
-    item{TextButton(onClick={open(SITE)}){Text("drshlemko.com")};Text(t("Професійний освітній ресурс. Клінічні рішення потребують перевірки актуальних протоколів.","Professional educational resource. Verify current protocols before clinical decisions."),style=MaterialTheme.typography.bodySmall)}
+    item{OrthoListRow(R.drawable.ic_info,t("Політика конфіденційності","Privacy policy")){privacyDialog=true}}
+    item{TextButton(onClick={open(SITE)}){Text("drshlemko.com")};Text(t("Професійний освітній ресурс. Не є медичним виробом і не призначений для діагностики, лікування, виліковування чи профілактики захворювань. За медичною порадою звертайтеся до кваліфікованого фахівця.","Professional educational resource. Not a medical device; does not diagnose, treat, cure or prevent any medical condition. Consult a qualified healthcare professional for medical advice."),style=MaterialTheme.typography.bodySmall)}
    }
   }
  }

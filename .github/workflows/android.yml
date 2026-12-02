@@ -74,6 +74,7 @@ jobs:
           gradle --no-daemon -Pdistribution=play :app:bundleRelease
           cp app/build/outputs/bundle/release/app-release.aab "dist/OrthoTrauma-Play-$CODE.aab"
           jarsigner -verify "dist/OrthoTrauma-Play-$CODE.aab"
+          (cd dist && sha256sum *.apk *.aab > SHA256SUMS.txt)
       - uses: actions/upload-artifact@v4
         with:
           name: OrthoTrauma-signed
@@ -95,13 +96,13 @@ jobs:
             echo "Release already exists; increment versionCode and versionName before publishing again."
           else
             if [[ "$VERSION" == *-* ]]; then
-              gh release create "$TAG" dist/*.apk --target "$GITHUB_SHA" --generate-notes --prerelease
+              gh release create "$TAG" dist/*.apk dist/*.aab dist/SHA256SUMS.txt --target "$GITHUB_SHA" --generate-notes --prerelease
             else
               NOTES="docs/release-$VERSION.md"
               if [[ -f "$NOTES" ]]; then
-                gh release create "$TAG" dist/*.apk --target "$GITHUB_SHA" --title "OrthoTrauma $VERSION" --notes-file "$NOTES" --latest
+                gh release create "$TAG" dist/*.apk dist/*.aab dist/SHA256SUMS.txt --target "$GITHUB_SHA" --title "OrthoTrauma $VERSION" --notes-file "$NOTES" --latest
               else
-                gh release create "$TAG" dist/*.apk --target "$GITHUB_SHA" --title "OrthoTrauma $VERSION" --generate-notes --latest
+                gh release create "$TAG" dist/*.apk dist/*.aab dist/SHA256SUMS.txt --target "$GITHUB_SHA" --title "OrthoTrauma $VERSION" --generate-notes --latest
               fi
             fi
           fi

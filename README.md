@@ -11,3 +11,7 @@ Alpha 7: removed antibiotic dosing. Added AIS severity legend, MESS examples, la
 
 ## Signing
 Use existing permanent PKCS12 key, alias orthotrauma. Keep key private. GitHub Actions secrets ORTHO_KEYSTORE_BASE64 and ORTHO_KEYSTORE_PASSWORD. Same applicationId and certificate as Alpha 2. CI tests and signs APK/AAB; Play build disables external updater.
+
+## Stable 1.0.3
+
+[Latest release](https://github.com/famous37/orthotrauma-android/releases/latest) includes the signed APK and separate Play AAB. [Privacy policy / Політика конфіденційності](PRIVACY_POLICY.md) is also bundled offline in Settings. [Google Play submission guide](docs/google-play.md).

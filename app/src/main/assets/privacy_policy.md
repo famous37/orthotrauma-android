@@ -1,0 +1,52 @@
+# OrthoTrauma — Privacy Policy / Політика конфіденційності
+
+Effective / Чинна з: 2 December 2026 / 2 грудня 2026 року.
+Developer / Розробник: Dr. Vasyl Shlemko / Д-р Василь Шлемко.
+Application ID: com.drshlemko.orthotrauma.
+Privacy contact / Контакт: drvasylshlemko@gmail.com.
+
+## English
+
+1. Scope and purpose
+OrthoTrauma is an educational and professional orthopaedic reference for medical professionals and adult learners. This policy covers the Android application, including its Google Play and GitHub distributions. No account or registration is required.
+
+2. Local clinical calculations
+The native calculators process entered clinical values on the device, without transmitting them to a server. The app has no patient record database, no dedicated cloud synchronisation, and no fields for patient names or identifiers. Temporary calculator state can be retained by Android during screen or process restoration; it is not a patient record. Do not enter identifiable patient information into website searches, web forms, feedback or email.
+
+3. Local storage and retention
+Language, theme, font size, bookmarks, browsing history (up to 100 entries), and GitHub update preferences and last-check time are stored in app-private storage. WebView may retain first-party cookies, site storage and cache. Bookmarks and browsing history remain until removed or app data is cleared; history is limited to the most recent 100 entries. Android backup is disabled in the app manifest. Use History → Clear all history, remove bookmarks individually, or Android Settings → Apps → OrthoTrauma → Storage → Clear storage to erase all local app data, including WebView data. Uninstalling normally removes local app data. Clearing local records does not delete records held by websites or other providers.
+
+4. Internet and website content
+Internet access is used to open the author's website, its Blogger-hosted content, AO Surgery Reference and links selected by the user. Requests can disclose IP address, browser/device information, language, requested pages and search terms to website operators and their infrastructure providers. First-party cookies and web storage may be used by websites; third-party cookies are disabled in the embedded WebView. Sites can load third-party resources or use their own analytics, cookies, forms and services. These practices may involve additional data collection and retention under the relevant site's policies. Native calculator entries are not attached to website requests. External links and user-initiated sharing are handled by other apps/services and their privacy policies. Relevant policies: https://policies.google.com/privacy and https://www.aofoundation.org/ (AO's privacy information).
+
+5. Updates and distribution
+The GitHub APK can optionally check public GitHub releases, no more than once per 24 hours automatically while in use, or on manual request. Such HTTPS requests can disclose IP address and routine request metadata to GitHub. Automatic checks can be disabled in Settings. GitHub's privacy statement: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement. The Google Play build disables the GitHub updater; Google Play manages distribution and updates under Google's privacy policy.
+
+6. Advertising, disclosure and security
+The native app contains no dedicated advertising SDK, advertising identifier access, analytics SDK, or developer-operated account/clinical data upload service. The developer does not sell personal data. Website operators may process data independently as described above. The manifest requests INTERNET only; no runtime access to contacts, camera, microphone, location or Health Connect is requested. The app prohibits cleartext network traffic and blocks mixed content in WebView. No security method is absolute. Google Play and Android may separately process installation, diagnostics or other information under their own settings and policies.
+
+7. Contact, rights and changes
+For privacy questions or requests concerning access, correction or deletion of information held by the developer, contact drvasylshlemko@gmail.com. If you contact the developer, your email address and message are used to respond and may be retained as necessary for that purpose, legal obligations or security; you can request deletion. Website-provider retention is governed by their policies. Do not send patient-identifiable information. The app is not directed at children. This policy may be revised as functionality changes; the effective date will be updated.
+
+## Українська
+
+1. Сфера дії та призначення
+OrthoTrauma — освітній і професійний довідник з ортопедії та травматології для медичних фахівців і дорослих, які навчаються. Політика поширюється на Android-застосунок, зокрема версії Google Play та GitHub. Реєстрація й обліковий запис не потрібні.
+
+2. Локальні клінічні розрахунки
+Вбудовані калькулятори обробляють введені клінічні показники на пристрої без передавання їх на сервер. Застосунок не має бази медичних карток, окремої хмарної синхронізації чи полів для імен та ідентифікаторів пацієнтів. Android може тимчасово зберігати стан калькулятора для відновлення екрана або процесу; це не медична картка. Не вводьте ідентифікаційні дані пацієнтів у пошук на сайті, вебформи, відгуки чи електронні листи.
+
+3. Локальне зберігання та видалення
+Мова, тема, розмір шрифту, закладки, історія перегляду (до 100 записів), налаштування і час перевірки оновлень GitHub зберігаються у приватному сховищі застосунку. WebView може зберігати власні cookies сайтів, вебсховище та кеш. Закладки й історія зберігаються до видалення або очищення даних; історія обмежена останніми 100 записами. Резервне копіювання Android вимкнене в маніфесті. Історію можна очистити в розділі «Історія», закладки — видалити окремо. Для видалення всіх локальних даних, включно з WebView, скористайтеся налаштуваннями Android → Застосунки → OrthoTrauma → Сховище → Очистити дані. Видалення застосунку зазвичай видаляє локальні дані. Очищення локальних записів не видаляє дані, що зберігаються вебсайтами чи іншими службами.
+
+4. Інтернет і вебвміст
+Інтернет використовується для відкриття авторського сайту, матеріалів на платформі Blogger, AO Surgery Reference та вибраних користувачем посилань. Запити можуть передавати IP-адресу, відомості про браузер і пристрій, мову, запитані сторінки та пошукові запити операторам сайтів і постачальникам їхньої інфраструктури. Сайти можуть використовувати власні cookies і вебсховище; сторонні cookies у вбудованому WebView вимкнені. Вебсайти можуть завантажувати сторонні ресурси, використовувати власну аналітику, форми та служби, які обробляють і зберігають дані відповідно до їхніх політик. Введені у нативні калькулятори дані не додаються до вебзапитів. Зовнішні посилання та поширення за ініціативою користувача обробляють інші застосунки й служби. Політики: https://policies.google.com/privacy та https://www.aofoundation.org/ (інформація про конфіденційність AO).
+
+5. Оновлення та поширення
+APK із GitHub може перевіряти публічні релізи GitHub автоматично не частіше ніж раз на 24 години під час користування або за ручним запитом. HTTPS-запити можуть передавати GitHub IP-адресу та звичайні метадані запиту. Автоперевірку можна вимкнути в налаштуваннях. Політика GitHub: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement. У збірці Google Play зовнішню перевірку GitHub вимкнено; поширення й оновлення здійснює Google Play відповідно до політики Google.
+
+6. Реклама, розкриття даних і безпека
+Нативний застосунок не містить спеціальних рекламних SDK, доступу до рекламного ідентифікатора, SDK аналітики або сервісу розробника для облікових записів чи завантаження клінічних даних. Розробник не продає персональні дані. Оператори сайтів можуть обробляти дані самостійно, як описано вище. Маніфест запитує лише INTERNET; доступ до контактів, камери, мікрофона, геолокації чи Health Connect не запитується. Незашифрований мережевий трафік заборонено, змішаний вміст WebView блокується. Абсолютної безпеки не існує. Google Play і Android можуть окремо обробляти дані встановлення, діагностики та інші відомості відповідно до своїх налаштувань і політик.
+
+7. Контакти, права та зміни
+З питань конфіденційності, доступу, виправлення або видалення інформації, якою володіє розробник, звертайтеся на drvasylshlemko@gmail.com. Якщо ви пишете розробнику, адреса електронної пошти та зміст повідомлення використовуються для відповіді й можуть зберігатися за потреби для цієї мети, правових зобов'язань або безпеки; ви можете попросити про видалення. Строки зберігання даних операторами сайтів визначають їхні політики. Не надсилайте ідентифікаційні дані пацієнтів. Застосунок не орієнтований на дітей. Політика може оновлюватися зі змінами функціональності; дата чинності буде змінена.
