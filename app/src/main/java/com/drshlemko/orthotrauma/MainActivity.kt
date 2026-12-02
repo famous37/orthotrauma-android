@@ -141,7 +141,7 @@ private val sections=listOf(
  LaunchedEffect(dark,immersive){(context as? MainActivity)?.bars(dark,immersive)}
  var moreMenu by remember{mutableStateOf(false)}
  var canForward by remember{mutableStateOf(false)}
- val chrome=bg.copy(alpha=.76f)
+ val chrome=bg.copy(alpha=.80f)
  var webNavVisible by rememberSaveable{mutableStateOf(true)}
  LaunchedEffect(page,immersive){webNavVisible=true}
  var saved by remember{mutableStateOf(decodeSaved(prefs.getString("web_bookmarks",null)))}
@@ -236,7 +236,7 @@ private val sections=listOf(
   }
  ){padding->
   if(page=="web"){
-   Column(Modifier.fillMaxSize().then(if(immersive)Modifier else Modifier.padding(padding))){
+   Column(Modifier.fillMaxSize().then(if(immersive)Modifier else Modifier.padding(top=padding.calculateTopPadding()))){
     if(!immersive&&progress<100)LinearProgressIndicator(progress={progress/100f},modifier=Modifier.fillMaxWidth().height(2.dp))
     if(!immersive&&failed)Text(t("Сторінка недоступна. Перевірте з’єднання та оновіть.","Page unavailable. Check connection and reload."),color=colors.error,modifier=Modifier.padding(12.dp))
     val latestLang by rememberUpdatedState(lang)

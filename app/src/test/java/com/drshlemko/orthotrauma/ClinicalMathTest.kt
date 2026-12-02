@@ -29,4 +29,16 @@ class ClinicalMathTest {
   org.junit.Assert.assertEquals(7.0,ClinicalMath.tractionReference(70.0),0.00001)
   org.junit.Assert.assertEquals(2.0,ClinicalMath.tractionReference(20.0),0.00001)
  }
+ @org.junit.Test fun pediatricBmiReference(){
+  val r=PediatricBmi.reference(1,24)
+  org.junit.Assert.assertEquals(19.27889813,r.p95,0.00000001)
+  for(sex in 1..2)for(month in 24..239){
+   val ref=PediatricBmi.reference(sex,month)
+   org.junit.Assert.assertTrue(ref.p5<ref.p85&&ref.p85<ref.p95)
+   val median=PediatricBmi.calculate(sex,month,ref.m,100.0)
+   org.junit.Assert.assertEquals(50.0,median.percentile!!,0.001)
+   org.junit.Assert.assertEquals(1,median.category)
+   org.junit.Assert.assertEquals(4,PediatricBmi.calculate(sex,month,ref.p95*1.21,100.0).category)
+  }
+ }
 }
