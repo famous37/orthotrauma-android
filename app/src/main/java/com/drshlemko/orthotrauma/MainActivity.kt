@@ -23,6 +23,20 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.Image
 import androidx.compose.ui.res.painterResource
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.contentDescription
+import android.os.SystemClock
+import android.view.MotionEvent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -98,8 +112,8 @@ private val sections=listOf(
  val context=LocalContext.current
  val prefs=remember{context.getSharedPreferences("ortho_settings",Context.MODE_PRIVATE)}
  val sys=LocalConfiguration.current.locales[0].language
- var mode by remember{mutableStateOf(prefs.getString("language","system")?:"system")}
- val lang=if(mode=="system")systemLanguage(sys) else mode
+ var mode by remember{mutableStateOf(prefs.getString("language",null)?.takeIf{it=="uk"||it=="en"}?:systemLanguage(sys))}
+ val lang=mode
  fun t(uk:String,en:String)=if(lang=="uk")uk else en
  var theme by remember{mutableStateOf(prefs.getString("theme","system")?:"system")}
  var fontPercent by remember{mutableIntStateOf(prefs.getInt("font_percent",100).coerceIn(85,130))}
@@ -125,11 +139,11 @@ private val sections=listOf(
  LaunchedEffect(dark,immersive){(context as? MainActivity)?.bars(dark,immersive)}
  var moreMenu by remember{mutableStateOf(false)}
  var canForward by remember{mutableStateOf(false)}
- val chrome=bg.copy(alpha=.86f)
- var pageEpoch by remember{mutableIntStateOf(0)}
+ val chrome=bg.copy(alpha=.94f)
+ var webNavVisible by rememberSaveable{mutableStateOf(true)}
+ LaunchedEffect(page,immersive){webNavVisible=true}
  var saved by remember{mutableStateOf(decodeSaved(prefs.getString("web_bookmarks",null)))}
  var history by remember{mutableStateOf(decodeSaved(prefs.getString("web_history",null)))}
- var languageMenu by remember{mutableStateOf(false)}
  var update by remember{mutableStateOf<AvailableUpdate?>(null)}
  var status by remember{mutableStateOf("idle")}
  var updateDialog by remember{mutableStateOf(false)}
@@ -150,7 +164,7 @@ private val sections=listOf(
  }
  LaunchedEffect(Unit) { checkUpdates(false) }
 
- fun open(url:String){if(!trusted(Uri.parse(url))){context.openExternal(url);return};request=url;currentUrl=url;currentTitle="OrthoTrauma";serial++;page="web";full=false;keyboard?.hide()}
+ fun open(url:String){if(!trusted(Uri.parse(url))){context.openExternal(url);return};request=url;currentUrl=url;currentTitle="OrthoTrauma";serial++;page="web";full=false;webNavVisible=true;keyboard?.hide()}
  fun back(){when{customView!=null->{val cb=customCallback;customCallback=null;customView=null;cb?.onCustomViewHidden()};full->full=false;page=="web"&&web?.canGoBack()==true->web?.goBack();else->page="home"}}
  BackHandler(page!="home"||full||customView!=null){back()}
  fun bookmark(){if(!trusted(Uri.parse(currentUrl)))return;saved=if(saved.any{it.url==currentUrl})saved.filterNot{it.url==currentUrl}else listOf(SavedPage(currentTitle,currentUrl))+saved;prefs.edit().putString("web_bookmarks",encodeSaved(saved)).apply()}
@@ -191,19 +205,21 @@ private val sections=listOf(
        }
       }
      }
-     Box{
-      TextButton(onClick={languageMenu=true},contentPadding=PaddingValues(horizontal=7.dp),modifier=Modifier.widthIn(min=44.dp)){Text(if(lang=="uk")"UA" else "EN",style=MaterialTheme.typography.labelLarge)}
-      DropdownMenu(expanded=languageMenu,onDismissRequest={languageMenu=false}){listOf("uk" to "Українська","en" to "English","system" to t("Мова системи","System language")).forEach{(v,label)->DropdownMenuItem(text={Text(label)},onClick={mode=v;prefs.edit().putString("language",v).apply();languageMenu=false},trailingIcon={if(mode==v)Icon(Icons.Outlined.Check,null)})}}
-     }
+     TextButton(onClick={mode=if(lang=="uk")"en" else "uk";prefs.edit().putString("language",mode).apply()},contentPadding=PaddingValues(horizontal=5.dp),modifier=Modifier.widthIn(min=48.dp).semantics{contentDescription=if(lang=="uk")"Switch to English" else "Перемкнути українською"}){Text(if(lang=="uk")"UA" else "EN",style=MaterialTheme.typography.labelLarge)}
+
     }
    }
   },
   bottomBar={
    if(!immersive)Surface(color=chrome,contentColor=colors.onSurface,tonalElevation=0.dp,shadowElevation=0.dp){
     Column(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Bottom+WindowInsetsSides.Horizontal))){
+     AnimatedVisibility(visible=page!="web"||webNavVisible,enter=expandVertically(expandFrom=Alignment.Bottom,animationSpec=tween(180))+fadeIn(tween(150)),exit=shrinkVertically(shrinkTowards=Alignment.Bottom,animationSpec=tween(180))+fadeOut(tween(130))){
      Row(Modifier.fillMaxWidth().height(48.dp).padding(horizontal=8.dp),horizontalArrangement=Arrangement.SpaceEvenly,verticalAlignment=Alignment.CenterVertically){
       @Composable fun nav(icon:Int,label:String,active:Boolean,onClick:()->Unit){
-       IconButton(onClick=onClick,modifier=Modifier.size(48.dp)){Box(Modifier.size(36.dp).clip(RoundedCornerShape(18.dp)).background(if(active)colors.primaryContainer.copy(alpha=.65f)else Color.Transparent),contentAlignment=Alignment.Center){Icon(painterResource(icon),label,modifier=Modifier.size(24.dp),tint=if(active)accent else colors.onSurfaceVariant)}}
+       val tint by animateColorAsState(if(active)accent else colors.onSurfaceVariant,tween(150),label="navTint")
+       val fill by animateColorAsState(if(active)colors.primaryContainer.copy(alpha=.65f)else Color.Transparent,tween(150),label="navFill")
+       val scale by animateFloatAsState(if(active)1.06f else 1f,tween(150),label="navScale")
+       IconButton(onClick=onClick,modifier=Modifier.size(48.dp).semantics{selected=active}){Box(Modifier.size(36.dp).clip(RoundedCornerShape(18.dp)).background(fill),contentAlignment=Alignment.Center){Icon(painterResource(icon),label,modifier=Modifier.size(24.dp).graphicsLayer{scaleX=scale;scaleY=scale},tint=tint)}}
       }
       nav(R.drawable.nav_home,t("Головна","Home"),page=="home"){page="home"}
       nav(R.drawable.nav_web,t("Вебсайт","Website"),page=="web"){if(page!="web")open(currentUrl)}
@@ -211,20 +227,15 @@ private val sections=listOf(
       nav(R.drawable.nav_calc,t("Калькулятори","Calculators"),page=="calculators"){page="calculators"}
       nav(R.drawable.nav_settings,t("Налаштування","Settings"),page=="settings"){page="settings"}
      }
+     }
     }
    }
   }
  ){padding->
   if(page=="web"){
-   val firstParty=Uri.parse(currentUrl).host in setOf("www.drshlemko.com","drshlemko.com","medicine-shlemko.blogspot.com")
-   val top=if(immersive)0.dp else padding.calculateTopPadding()
-   val bottom=if(immersive)0.dp else padding.calculateBottomPadding()
-   LaunchedEffect(web,pageEpoch,immersive,firstParty,top,bottom){
-    if(firstParty)web?.evaluateJavascript(siteInsetsScript(top.value,bottom.value),null)
-   }
-   Column(Modifier.fillMaxSize().then(if(immersive||firstParty)Modifier else Modifier.padding(padding))){
-    if(!immersive&&progress<100&&!firstParty)LinearProgressIndicator(progress={progress/100f},modifier=Modifier.fillMaxWidth().height(2.dp))
-    if(!immersive&&failed)Text(t("Сторінка недоступна. Перевірте з’єднання та оновіть.","Page unavailable. Check connection and reload."),color=colors.error,modifier=Modifier.padding(top=if(firstParty)top else 0.dp).padding(12.dp))
+   Column(Modifier.fillMaxSize().then(if(immersive)Modifier else Modifier.padding(padding))){
+    if(!immersive&&progress<100)LinearProgressIndicator(progress={progress/100f},modifier=Modifier.fillMaxWidth().height(2.dp))
+    if(!immersive&&failed)Text(t("Сторінка недоступна. Перевірте з’єднання та оновіть.","Page unavailable. Check connection and reload."),color=colors.error,modifier=Modifier.padding(12.dp))
     val latestLang by rememberUpdatedState(lang)
     AndroidView(modifier=Modifier.weight(1f).fillMaxWidth(),factory={ctx->WebView(ctx).apply{
      setBackgroundColor(bg.toArgb())
@@ -236,6 +247,24 @@ private val sections=listOf(
      settings.javaScriptCanOpenWindowsAutomatically=false
      settings.builtInZoomControls=true;settings.displayZoomControls=false;settings.textZoom=fontPercent
      settings.cacheMode=WebSettings.LOAD_DEFAULT
+     val threshold=(resources.displayMetrics.density*24).toInt().coerceAtLeast(1)
+     var lastTouch=0L
+     var accumulated=0
+     setOnTouchListener{_,event->
+      if(event.actionMasked==MotionEvent.ACTION_DOWN)accumulated=0
+      if(event.actionMasked==MotionEvent.ACTION_DOWN||event.actionMasked==MotionEvent.ACTION_MOVE||event.actionMasked==MotionEvent.ACTION_UP)lastTouch=SystemClock.uptimeMillis()
+      false
+     }
+     setOnScrollChangeListener{_,_,y,_,oldY->
+      val delta=y-oldY
+      if(y<=threshold){webNavVisible=true;accumulated=0}
+      else if(SystemClock.uptimeMillis()-lastTouch<900&&delta!=0){
+       if((delta>0&&accumulated<0)||(delta<0&&accumulated>0))accumulated=0
+       accumulated+=delta
+       if(accumulated>=threshold){webNavVisible=false;accumulated=0}
+       else if(accumulated<=-threshold){webNavVisible=true;accumulated=0}
+      }
+     }
      CookieManager.getInstance().setAcceptThirdPartyCookies(this,false)
      webChromeClient=object:WebChromeClient(){
       override fun onProgressChanged(view:WebView,newProgress:Int){progress=newProgress}
@@ -245,8 +274,8 @@ private val sections=listOf(
      }
      webViewClient=object:WebViewClient(){
       override fun shouldOverrideUrlLoading(view:WebView,r:WebResourceRequest):Boolean{if(!r.isForMainFrame)return false;if(trusted(r.url))return false;if(r.url.scheme in setOf("https","http","mailto","tel"))ctx.openExternal(r.url.toString());return true}
-      override fun onPageStarted(view:WebView,url:String,icon:android.graphics.Bitmap?){currentUrl=url;failed=false;progress=0}
-      override fun onPageFinished(view:WebView,url:String){if(!trusted(Uri.parse(url)))return;currentUrl=url;request=url;pageEpoch++;canForward=view.canGoForward();currentTitle=view.title?.takeIf{it.isNotBlank()}?:url;if(!failed){history=(listOf(SavedPage(currentTitle,url))+history.filterNot{it.url==url}).take(100);prefs.edit().putString("web_history",encodeSaved(history)).apply()};progress=100}
+      override fun onPageStarted(view:WebView,url:String,icon:android.graphics.Bitmap?){currentUrl=url;failed=false;progress=0;webNavVisible=true;accumulated=0;lastTouch=0L}
+      override fun onPageFinished(view:WebView,url:String){if(!trusted(Uri.parse(url)))return;currentUrl=url;request=url;canForward=view.canGoForward();currentTitle=view.title?.takeIf{it.isNotBlank()}?:url;if(!failed){history=(listOf(SavedPage(currentTitle,url))+history.filterNot{it.url==url}).take(100);prefs.edit().putString("web_history",encodeSaved(history)).apply()};progress=100}
       override fun doUpdateVisitedHistory(view:WebView,url:String,isReload:Boolean){canForward=view.canGoForward()}
       override fun onReceivedError(view:WebView,r:WebResourceRequest,e:WebResourceError){if(r.isForMainFrame)failed=true}
      }
@@ -299,27 +328,13 @@ private val sections=listOf(
  }
 }
 
-// Keep the original page layout; add reversible clearance for the native overlay.
-private fun siteInsetsScript(top:Float,bottom:Float):String = """
-(function(){
- const id='ortho-native-insets';
- const old=document.getElementById(id); if(old)old.remove();
- if(!document.body || ($top===0 && $bottom===0))return;
- const body=getComputedStyle(document.body);
- const t=parseFloat(body.paddingTop)||0, b=parseFloat(body.paddingBottom)||0;
- const style=document.createElement('style');style.id=id;
- style.textContent='body { padding-top: '+(t+$top)+'px !important; padding-bottom: '+(b+$bottom)+'px !important; } html { scroll-padding-top: '+$top+'px; scroll-padding-bottom: '+$bottom+'px; }';
- document.head.appendChild(style);
-})();
-""".trimIndent()
-
 @Composable private fun ChromeIcon(
  icon:androidx.compose.ui.graphics.vector.ImageVector,
  label:String,
  tint:Color=MaterialTheme.colorScheme.onSurface,
  onClick:()->Unit
 ){
- IconButton(onClick=onClick,modifier=Modifier.size(44.dp)){
+ IconButton(onClick=onClick,modifier=Modifier.size(48.dp)){
   Icon(icon,label,tint=tint,modifier=Modifier.size(22.dp))
  }
 }

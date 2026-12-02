@@ -12,6 +12,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
+import kotlinx.coroutines.launch
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -144,7 +149,9 @@ private fun groupIcon(id:String)=when(id){
   }
  }else key(calc.id){
   var values by rememberSaveable{mutableStateOf(ArrayList(List(calc.fields.size){""}))}
-  var details by remember{mutableStateOf(false)}
+  var details by rememberSaveable{mutableStateOf(false)}
+  val listState=rememberLazyListState()
+  val scope=rememberCoroutineScope()
   val answered=calc.fields.indices.count{i->fieldValid(calc,i,values[i])}
   val valid=answered==calc.fields.size
   val complete=valid&&countsComplete(calc.id,values.toList())
@@ -156,10 +163,10 @@ private fun groupIcon(id:String)=when(id){
     IconButton(onClick={values=ArrayList(List(calc.fields.size){""})}){Icon(Icons.Outlined.Refresh,t("Скинути","Reset"))}
    }
    LinearProgressIndicator(progress={answered.toFloat()/calc.fields.size},modifier=Modifier.fillMaxWidth().height(2.dp))
-   Row(Modifier.fillMaxWidth().padding(horizontal=18.dp,vertical=5.dp),verticalAlignment=Alignment.CenterVertically){Text(t("Заповнено","Completed")+" $answered / "+calc.fields.size,style=MaterialTheme.typography.labelMedium,color=colors.onSurfaceVariant);Spacer(Modifier.weight(1f));if(result!=null)Text(t("Результат нижче","Result below"),style=MaterialTheme.typography.labelMedium,color=colors.primary)}
-   LazyColumn(Modifier.weight(1f).fillMaxWidth(),contentPadding=PaddingValues(horizontal=18.dp,vertical=14.dp),verticalArrangement=Arrangement.spacedBy(15.dp)){
+   Row(Modifier.fillMaxWidth().padding(horizontal=18.dp,vertical=5.dp),verticalAlignment=Alignment.CenterVertically){Text(t("Заповнено","Completed")+" $answered / "+calc.fields.size,style=MaterialTheme.typography.labelMedium,color=colors.onSurfaceVariant);Spacer(Modifier.weight(1f));if(result!=null)TextButton(onClick={scope.launch{listState.animateScrollToItem(2+calc.fields.size+(if(calc.id in setOf("DASH","QuickDASH","lefs"))1 else 0))}}){Text(t("До результату","View result"))}}
+   LazyColumn(Modifier.weight(1f).fillMaxWidth(),state=listState,contentPadding=PaddingValues(horizontal=18.dp,vertical=14.dp),verticalArrangement=Arrangement.spacedBy(15.dp)){
     item{Column(verticalArrangement=Arrangement.spacedBy(8.dp)){Text(purposeFor(calc.id).get(lang),style=MaterialTheme.typography.bodyLarge,color=colors.onSurface);CalculatorIntro(calc,lang,context)}}
-    item{var showExample by rememberSaveable{mutableStateOf(true)};TextButton(onClick={showExample=!showExample}){Icon(Icons.Outlined.Info,null,modifier=Modifier.size(18.dp));Spacer(Modifier.width(8.dp));Text(t("Приклад розрахунку","Worked example"));Icon(if(showExample)Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,null)};if(showExample)Text(exampleFor(calc.id).get(lang),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}
+    item{var showExample by rememberSaveable{mutableStateOf(false)};TextButton(onClick={showExample=!showExample}){Icon(Icons.Outlined.Info,null,modifier=Modifier.size(18.dp));Spacer(Modifier.width(8.dp));Text(t("Приклад розрахунку","Worked example"));Icon(if(showExample)Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,null)};AnimatedVisibility(showExample,enter=fadeIn(),exit=fadeOut()){Text(exampleFor(calc.id).get(lang),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}}
    items(calc.fields.size){i->
      val f=calc.fields[i]
      val set:(String)->Unit={v->values=ArrayList(values).apply{this[i]=v;if(calc.id=="mess"&&i==1){if(v=="0")this[2]="0" else if(this[2]=="0")this[2]=""}}}
@@ -194,7 +201,7 @@ private fun groupIcon(id:String)=when(id){
          }
         }
        }
-      }else NumberEntry(f,values[i],lang,set,calc.id=="renal"&&i==3)
+      }else if((calc.id=="renal"&&i==2)||(calc.id=="lrinec"&&i in listOf(2,4,5))) UnitEntry(calc.id,i,f,values[i],lang,set) else NumberEntry(f,values[i],lang,set,calc.id=="renal"&&i==3)
       if(calc.id=="lrinec"&&fieldValid(calc,i,values[i]))Text(t("Бал цього показника: ","Points for this value: ")+labPoints(i,values[i].replace(',' , '.').toDouble()),style=MaterialTheme.typography.labelLarge,color=colors.primary)
      }
     }
@@ -213,6 +220,26 @@ private fun groupIcon(id:String)=when(id){
  }
 }
 
+@Composable private fun UnitEntry(id:String,i:Int,f:Field,value:String,lang:String,set:(String)->Unit){
+ val units=when{
+  id=="renal"->Triple("mg/dL","µmol/L",88.4)
+  i==2->Triple("g/dL","g/L",10.0)
+  i==4->Triple("µmol/L","mg/dL",1.0/88.4)
+  else->Triple("mmol/L","mg/dL",18.0)
+ }
+ var alt by rememberSaveable{mutableStateOf(false)}
+ var raw by rememberSaveable{mutableStateOf("")}
+ LaunchedEffect(value){if(value.isBlank()&&raw.replace(',','.').toDoubleOrNull()!=null)raw=""}
+ Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
+  FilterChip(selected=!alt,onClick={if(alt){alt=false;raw=value}},label={Text(units.first)})
+  FilterChip(selected=alt,onClick={if(!alt){alt=true;raw=value.replace(',','.').toDoubleOrNull()?.let{String.format(Locale.ROOT,"%.3f",it*units.third).trimEnd('0').trimEnd('.')}?:value}},label={Text(units.second)})
+ }
+ val number=value.replace(',','.').toDoubleOrNull()
+ val invalid=(value.isNotBlank()&&(number==null||!number.isFinite()||number !in f.min..f.max))||(alt&&raw.isNotBlank()&&number==null)
+ OutlinedTextField(value=if(alt)raw else value,onValueChange={s->raw=s;set(if(alt)s.replace(',','.').toDoubleOrNull()?.let{(it/units.third).toString()}?:"" else s)},modifier=Modifier.fillMaxWidth(),singleLine=true,isError=invalid,shape=RoundedCornerShape(12.dp),placeholder={Text(tr(lang,"Введіть значення","Enter value"))},suffix={Text(if(alt)units.second else units.first)},keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Decimal,imeAction=ImeAction.Next))
+ if(alt&&number!=null&&number.isFinite())Text(tr(lang,"Для формули: ","For calculation: ")+String.format(Locale.ROOT,"%.3f",number)+" "+units.first,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+ if(invalid)Text(tr(lang,"Перевірте число та одиниці вимірювання","Check the value and units"),color=MaterialTheme.colorScheme.error,style=MaterialTheme.typography.bodySmall)
+}
 @Composable private fun NumberEntry(f:Field,value:String,lang:String,onChange:(String)->Unit,optional:Boolean){
  val parsed=value.replace(',','.').toDoubleOrNull()
  val invalid=value.isNotBlank()&&(parsed==null||!parsed.isFinite()||parsed !in f.min..f.max||(f.whole&&value.toIntOrNull()==null))
@@ -258,14 +285,7 @@ private fun responseMeaning(id:String,i:Int):L{
   else->l("Труднощі виконання дії: 1 — немає, 2 — легкі, 3 — помірні, 4 — тяжкі, 5 — неможливо.","Activity difficulty: 1 — none, 2 — mild, 3 — moderate, 4 — severe, 5 — unable.")
  }
 }
-private fun labPoints(i:Int,x:Double):Int=when(i){
- 0->if(x>=150)4 else 0
- 1->if(x<15)0 else if(x<=25)1 else 2
- 2->if(x>13.5)0 else if(x>=11)1 else 2
- 3->if(x<135)2 else 0
- 4->if(x>141)2 else 0
- else->if(x>10)1 else 0
-}
+private fun labPoints(i:Int,x:Double):Int=ClinicalMath.lrinecComponent(i,x)
 private fun resultMeaning(id:String,v:List<String>,lang:String):String=when(id){
  "gcs"->{val n=ClinicalMath.gcs(p(v,0),p(v,1),p(v,2));when{n==null->tr(lang,"Компонент не оцінюється. Загальний бал не визначають.","A component is not testable; no total.");n<=8->tr(lang,"У контексті ЧМТ: тяжке порушення (3–8).","In TBI: severe range (3–8).");n<=12->tr(lang,"У контексті ЧМТ: середня тяжкість (9–12).","In TBI: moderate range (9–12).");else->tr(lang,"У контексті ЧМТ: легка категорія (13–15).","In TBI: mild range (13–15).")}}
  "iss","niss"->tr(lang,"0 — відсутність закодованих травм; до 75 — найбільша анатомічна тяжкість. Більше балів = тяжча травма.","0 = no coded injury; up to 75 = greatest anatomical severity. Higher means more severe injury.")
@@ -320,9 +340,9 @@ private fun fieldHelp(id:String,i:Int):L?=when(id){
   }
   "DASH","QuickDASH","lefs","caprini"->{
    Text(if(calc.id=="caprini")t("Спочатку пройдіть повну форму 2013. Нижче внесіть кількість підтверджених пунктів кожної ваги, включно з нулем. Приклади не є повним переліком.","Complete the 2013 form first. Enter the number of confirmed items at each weight, including zero. Examples are not exhaustive.")else t("Заповніть оригінальну анкету. Нижче виберіть бал кожного пункту; застосунок підрахує результат. Для DASH можна пропустити до 3 пунктів, для QuickDASH — 1, для LEFS потрібні всі 20.","Complete the original questionnaire. Select each item score below; the app calculates the total. DASH allows up to 3 omitted items, QuickDASH 1, and LEFS requires all 20."),style=MaterialTheme.typography.bodyMedium)
-   val url=when(calc.id){"caprini"->"https://pmc.ncbi.nlm.nih.gov/articles/PMC6714938/";"lefs"->"https://www.sralab.org/rehabilitation-measures/lower-extremity-functional-scale";else->"https://dash.iwh.on.ca/download"}
+   val url=when(calc.id){"caprini"->"https://pmc.ncbi.nlm.nih.gov/articles/PMC6714938/";"lefs"->"https://www.sralab.org/rehabilitation-measures/lower-extremity-functional-scale";else->if(lang=="uk")"https://dash.iwh.on.ca/translations" else if(calc.id=="QuickDASH")"https://dash.iwh.on.ca/quickdash" else "https://dash.iwh.on.ca/dash"}
    FilledTonalButton(onClick={runCatching{context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(url))) }},modifier=Modifier.fillMaxWidth()){Text(t("Відкрити анкету та інструкції","Open questionnaire and instructions"))}
-   if(calc.id=="DASH"||calc.id=="QuickDASH")TextButton(onClick={runCatching{context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("https://www.iwh.on.ca/tools-and-guides/dash-outcome-measure")))}}){Text(t("Альтернативне джерело IWH","Alternative IWH source"))}
+   if(calc.id=="DASH"||calc.id=="QuickDASH"){TextButton(onClick={runCatching{context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("https://dash.iwh.on.ca/scoring-instructions")))}}){Text(t("Офіційні правила підрахунку IWH","Official IWH scoring instructions"))};Text(t("Перенесіть бали з офіційної форми; цей екран не є самою анкетою.","Transfer scores from the official form; this screen is not the questionnaire."),style=MaterialTheme.typography.bodySmall)}
   }
   "gcs"->Text(t("Оберіть найкращу зафіксовану відповідь для кожного компонента. NT — неможливо перевірити, не нуль балів.","Choose the best observed response for each component. NT means not testable, not zero points."),style=MaterialTheme.typography.bodyMedium)
   "lrinec"->Text(t("Внесіть лабораторні значення в указаних одиницях. Низький бал не виключає некротизуючу інфекцію.","Enter laboratory results in the stated units. A low score does not rule out necrotizing infection."),style=MaterialTheme.typography.bodyMedium)

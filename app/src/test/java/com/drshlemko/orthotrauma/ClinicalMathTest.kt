@@ -10,4 +10,17 @@ class ClinicalMathTest {
  @Test fun outcomes(){assertEquals(0.0,ClinicalMath.dash(27,27,false),0.01);assertEquals(100.0,ClinicalMath.dash(11,55,true),0.01);assertEquals(80,ClinicalMath.lefs(List(20){4}));assertEquals(12,ClinicalMath.rust(List(4){3}));assertEquals(11,ClinicalMath.caprini(listOf(1,1,1,1)))}
  @Test fun date(){assertEquals("2028-03-01",ClinicalMath.followup("2028-02-28",2).toString())}
  @Test(expected=IllegalArgumentException::class) fun invalidDash(){ClinicalMath.dash(9,30,true)}
+ @org.junit.Test fun lrinecBoundaries(){
+  org.junit.Assert.assertEquals(0,ClinicalMath.lrinec(149.9,14.9,13.6,135.0,141.0,10.0))
+  org.junit.Assert.assertEquals(13,ClinicalMath.lrinec(150.0,25.1,10.9,134.9,141.1,10.1))
+  org.junit.Assert.assertEquals(1,ClinicalMath.lrinecComponent(1,25.0))
+  org.junit.Assert.assertEquals(1,ClinicalMath.lrinecComponent(2,11.0))
+  org.junit.Assert.assertEquals(1,ClinicalMath.lrinecComponent(2,13.5))
+ }
+ @org.junit.Test fun functionalScoreLimits(){
+  org.junit.Assert.assertEquals(0.0,ClinicalMath.dash(27,27,false),0.0001)
+  org.junit.Assert.assertEquals(100.0,ClinicalMath.dash(10,50,true),0.0001)
+  org.junit.Assert.assertEquals(80,ClinicalMath.lefs(List(20){4}))
+  org.junit.Assert.assertEquals(4,ClinicalMath.rust(List(4){1}))
+ }
 }
