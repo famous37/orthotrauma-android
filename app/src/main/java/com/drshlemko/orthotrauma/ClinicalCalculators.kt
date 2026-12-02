@@ -138,17 +138,20 @@ private fun fieldValid(calc:Calc,i:Int,v:String):Boolean{
 }
 private fun groupIcon(id:String)=when(id){
  "gcs"->R.drawable.ic_brain
- "iss","niss"->R.drawable.ic_score
- "mess"->R.drawable.nav_clinical
+ "iss"->R.drawable.ic_iss
+ "niss"->R.drawable.ic_niss
+ "mess"->R.drawable.ic_mess
  "rust"->R.drawable.ic_bone
  "traction"->R.drawable.ic_traction
- "bmi","bmi_child"->R.drawable.ic_scale
+ "bmi"->R.drawable.ic_scale
+ "bmi_child"->R.drawable.ic_growth
  "infant"->R.drawable.ic_infant
  "lrinec"->R.drawable.ic_lab
  "renal"->R.drawable.ic_kidney
  "DASH","QuickDASH"->R.drawable.ic_arm
  "lefs"->R.drawable.ic_leg
  "follow"->R.drawable.ic_calendar
+ "caprini"->R.drawable.ic_vte
  else->R.drawable.ic_heart
 }
 
@@ -173,12 +176,12 @@ private fun groupIcon(id:String)=when(id){
      items(matches,key={it.id}){c->
       Surface(onClick={selected=c.id},shape=RoundedCornerShape(12.dp),color=Color.Transparent,contentColor=colors.onSurface){
        Row(Modifier.fillMaxWidth().heightIn(min=60.dp).padding(horizontal=7.dp,vertical=10.dp),verticalAlignment=Alignment.CenterVertically){
-        Icon(painterResource(groupIcon(c.id)),null,tint=colors.primary,modifier=Modifier.size(24.dp));Spacer(Modifier.width(15.dp))
+        Box(Modifier.size(36.dp),contentAlignment=Alignment.Center){Icon(painterResource(groupIcon(c.id)),null,tint=colors.primary,modifier=Modifier.size(30.dp))};Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)){Text(c.title,style=MaterialTheme.typography.titleMedium);Text(c.subtitle.get(lang),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)}
         Icon(painterResource(R.drawable.ic_chevron),null,tint=colors.onSurfaceVariant,modifier=Modifier.size(19.dp))
        }
       }
-      HorizontalDivider(color=colors.outline.copy(alpha=.15f),modifier=Modifier.padding(start=45.dp))
+      HorizontalDivider(color=colors.outline.copy(alpha=.15f),modifier=Modifier.padding(start=55.dp))
      }
     }
    }
