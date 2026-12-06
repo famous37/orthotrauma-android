@@ -6,8 +6,9 @@ src=root/"app/src/main/res"
 out=Path("dist")
 if out.exists(): shutil.rmtree(out)
 shutil.copytree("site",out)
-bundle=list(Path("build/dist/js").rglob("clinical.js"))
-assert len(bundle)==1, bundle
+bundle=list(Path("build").rglob("clinical.js"))
+assert len(bundle)==1, f"Expected one production bundle, found: {bundle}; JS outputs: {list(Path('build').rglob('*.js'))[:25]}"
+print(f"Using webpack bundle: {bundle[0]}")
 shutil.copyfile(bundle[0],out/"clinical.js")
 brand=src/"drawable-nodpi/brand_tree.png"
 shutil.copyfile(brand,out/"brand.png")
