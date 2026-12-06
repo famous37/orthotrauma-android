@@ -1,0 +1,52 @@
+
+private fun fixed(n:Double, digits:Int):String = n.asDynamic().toFixed(digits) as String
+private fun signed(n:Double):String = (if(n>=0) "+" else "")+fixed(n,2)
+internal class LocalDate private constructor(private val millis:Double) {
+    companion object {
+        fun parse(value:String):LocalDate {
+            require(Regex("[0-9]{4}-[0-9]{2}-[0-9]{2}").matches(value))
+            val date=kotlin.js.Date(value+"T00:00:00Z")
+            require(date.getTime().isFinite() && date.toISOString().take(10)==value)
+            return LocalDate(date.getTime())
+        }
+    }
+    fun plusDays(days:Long)=LocalDate(millis+days.toDouble()*86400000.0)
+    override fun toString()=kotlin.js.Date(millis).toISOString().take(10)
+}
+private fun optional(id:String,i:Int)=id=="renal"&&i==3||id=="traction"&&i==2
+private fun obj():dynamic=js("({})")
+private fun localized(x:L):dynamic { val o=obj();o.uk=x.uk;o.en=x.en;return o }
+private fun field(c:Calc,f:Field,i:Int):dynamic {
+    val o=obj();o.label=localized(f.label);o.min=f.min;o.max=f.max;o.whole=f.whole;o.date=f.date;o.optional=optional(c.id,i)
+    val help=fieldHelp(c.id,i);o.help=help?.let{localized(it)}
+    if(c.id in setOf("DASH","QuickDASH","lefs"))o.response=localized(responseMeaning(c.id,i))
+    val choices=if(c.id in setOf("iss","niss"))aisLabels.mapIndexed{n,l->Choice(n.toString(),l)} else f.choices
+    o.choices=choices.map{ch->val a=obj();a.value=ch.value;a.name=localized(ch.name);a}.toTypedArray()
+    return o
+}
+fun main(){
+    val catalog=catalogForUi()
+    val api=obj()
+    api.catalog=groups.map{g->val o=obj();o.name=localized(g.name);o.items=g.ids.map{id->
+        val c=catalog.first{it.id==id};val a=obj();a.id=c.id;a.title=c.title;a.subtitle=localized(c.subtitle);a.purpose=localized(purposeFor(id));a.example=localized(exampleFor(id));a.note=localized(c.note);a.formula=c.formula
+        a.fields=c.fields.mapIndexed{i,f->field(c,f,i)}.toTypedArray()
+        a.sources=c.sources.map{(label,url)->val b=obj();b.label=label;b.url=url;b}.toTypedArray()
+        a
+    }.toTypedArray();o}.toTypedArray()
+    api.calculate={id:String, values:Array<String>,lang:String->
+        val c=catalog.first{it.id==id};val v=values.toList();val o=obj()
+        require(v.size==c.fields.size)
+        val valid=v.mapIndexed{i,x->fieldValid(c,i,x)}
+        o.valid=valid.toTypedArray()
+        o.complete=valid.all{it}&&countsComplete(id,v)
+        if(o.complete==true){
+            runCatching{
+                o.result=c.result(v,lang);o.meaning=resultMeaning(id,v,lang)
+                if(id in setOf("gcs","mess","lrinec","renal","rust","caprini","infant"))o.safety=resultSafety(id,lang)
+            }.onFailure{o.result=null;o.complete=false}
+        }
+        o
+    }
+    val global:dynamic=js("globalThis")
+    global.orthoClinical=api
+}
