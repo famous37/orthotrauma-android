@@ -1,27 +1,37 @@
-# OrthoTrauma
-Clinical Reference by Dr. Vasyl Shlemko — https://www.drshlemko.com/
+# OrthoTrauma — Clinical Reference
 
-**Current stable release: 1.0.3**
+**Orthopaedics and trauma surgery | Ортопедія і травматологія**
 
-[Latest release / Останній реліз](https://github.com/famous37/orthotrauma-android/releases/latest) · [Feedback / Відгуки](https://github.com/famous37/orthotrauma-android/issues) · [Privacy policy / Політика конфіденційності](PRIVACY_POLICY.md)
+[![Google Play](https://img.shields.io/badge/Google%20Play-Download-34A853?logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.drshlemko.orthotrauma)
 
-Clinical reference for orthopaedic and trauma surgery, with access to professional articles, clinical algorithms and an offline module of clinical scoring and calculation tools: GCS, ISS/NISS, MESS, Caprini, LRINEC, renal function estimation, functional scores and fracture healing assessment. Bilingual navigation, bookmarks, search, reading themes and fullscreen mode. Online articles require connectivity; calculators work offline. Intended to support, not replace, professional clinical judgment.
+[Google Play](https://play.google.com/store/apps/details?id=com.drshlemko.orthotrauma) · [Download APK / Завантажити APK](https://github.com/famous37/orthotrauma-android/releases/latest) · [Official website / Офіційний сайт](https://www.drshlemko.com/)
 
-**Українською:** клінічний довідник для ортопедів-травматологів та інших медичних фахівців. Професійні статті, клінічні алгоритми, автономні калькулятори та шкали, пошук, закладки, двомовна навігація, теми оформлення та повноекранний режим. Статті вебсайту потребують інтернету. APK та окремий AAB для Google Play доступні в останньому релізі.
+## English
 
-## Development history
+OrthoTrauma is a free bilingual clinical and educational reference for orthopaedic and trauma surgeons, physicians, residents and medical students. Developed by **Dr. Vasyl Shlemko, Orthopaedic & Trauma Surgeon**.
 
-Alpha 5: Offline calculator module with GCS, ISS/NISS, MESS, Caprini 2013 weighted worksheet scoring, LRINEC, CKD-EPI 2021, Cockcroft–Gault, DASH/QuickDASH scoring, LEFS, RUST and clinician-selected follow-up dates. Not a substitute for clinical judgment. No questionnaire reproduction or patient data storage. References and limitations in each tool.
+- Clinical articles, practical management algorithms and educational resources.
+- Orthopaedics, traumatology, anatomy and rehabilitation.
+- Offline clinical calculators and assessment tools: GCS, ISS/NISS, MESS, Caprini, LRINEC, renal function estimation, DASH/QuickDASH, LEFS and RUST.
+- English and Ukrainian navigation, search, bookmarks and comfortable reading modes.
+- Light, dark and AMOLED themes. No account required.
 
-Alpha 4: Immersive fullscreen hides all native and system chrome; Android Back exits reader fullscreen without navigating. Compact single-row controls, translucent native surfaces, transparent system bars, original website content remains unchanged. Browser actions are in the top-right overflow menu.
+Online reference materials require an internet connection; native clinical calculators work offline.
 
-Alpha 3: Native bilingual Android navigation with original website pages, website search and topics, bookmarks, history, sharing, zoom, fullscreen, dark/AMOLED native chrome, GitHub updater. Article titles and original interactive content come directly from the website. No automatic medical translation. Website theme is independent of native theme. A complete offline article library is not yet implemented.
+## Українська
 
-Alpha 7: removed antibiotic dosing. Added AIS severity legend, MESS examples, laboratory-unit guidance, links to official questionnaires, response-count entry for DASH/QuickDASH/LEFS, and examples for Caprini worksheet scoring. Full questionnaires and AIS injury coding manuals are not reproduced. Clinical validation still required.
+OrthoTrauma — безкоштовний двомовний клінічний та освітній довідник для ортопедів-травматологів, лікарів інших спеціальностей, інтернів і студентів медичних закладів. Автор — **д-р Василь Шлемко, лікар ортопед-травматолог**.
 
-## Signing
-Use existing permanent PKCS12 key, alias orthotrauma. Keep key private. GitHub Actions secrets ORTHO_KEYSTORE_BASE64 and ORTHO_KEYSTORE_PASSWORD. Same applicationId and certificate as Alpha 2. CI tests and signs APK/AAB; Play build disables external updater.
+- Клінічні статті, практичні алгоритми ведення пацієнтів та навчальні матеріали.
+- Ортопедія, травматологія, анатомія та реабілітація.
+- Автономні клінічні калькулятори й шкали: GCS, ISS/NISS, MESS, Caprini, LRINEC, оцінка функції нирок, DASH/QuickDASH, LEFS та RUST.
+- Українська й англійська навігація, пошук, закладки та зручний режим читання.
+- Світла, темна й AMOLED теми. Без обов'язкової реєстрації.
 
-## Stable 1.0.3
+Для перегляду онлайн-матеріалів потрібне підключення до інтернету. Вбудовані клінічні калькулятори працюють офлайн.
 
-[Latest release](https://github.com/famous37/orthotrauma-android/releases/latest) includes the signed APK and separate Play AAB. [Privacy policy / Політика конфіденційності](PRIVACY_POLICY.md) is also bundled offline in Settings. [Google Play submission guide](docs/google-play.md).
+---
+
+**Clinical use / Клінічне використання:** The application is an educational reference and does not replace independent clinical judgment, current clinical guidelines or professional assessment. / Застосунок має освітньо-довідкове призначення та не замінює самостійного клінічного рішення, чинних клінічних настанов і професійного обстеження.
+
+[Privacy policy / Політика конфіденційності](PRIVACY_POLICY.md) · [Feedback / Зворотний зв'язок](https://github.com/famous37/orthotrauma-android/issues)
