@@ -2,7 +2,7 @@ name: OrthoTrauma Web
 on:
   push:
     branches: [main]
-    paths: ['web/**', 'app/src/main/java/com/drshlemko/orthotrauma/**', 'app/src/main/res/**', 'PRIVACY_POLICY.md', '.github/workflows/web.yml']
+    paths: ['web/**', 'app/src/main/assets/library.json', 'tools/check_library.py', 'app/src/main/java/com/drshlemko/orthotrauma/**', 'app/src/main/res/**', 'PRIVACY_POLICY.md', '.github/workflows/web.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,6 +27,7 @@ jobs:
         with:
           node-version: '22'
       - run: python3 -m pip install Pillow
+      - run: python3 tools/check_library.py
       - name: Compile shared clinical engine
         working-directory: web
         run: gradle --no-daemon browserProductionWebpack

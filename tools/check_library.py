@@ -1,0 +1,38 @@
+"""Validate the bilingual Android asset used to generate the browser library."""
+from datetime import date
+import json
+from pathlib import Path
+import re
+from urllib.parse import urlsplit
+
+root = Path(__file__).resolve().parents[1]
+lib = json.loads((root / 'app/src/main/assets/library.json').read_text(encoding='utf-8'))
+src = (root / 'app/src/main/java/com/drshlemko/orthotrauma/ClinicalCalculators.kt').read_text()
+groups = src.split('private val groups=listOf(', 1)[1].split('private fun catalogForUi', 1)[0]
+ids = [item for group in re.findall(r'listOf\((.*?)\)', groups) for item in re.findall(r'"([^"]+)"', group)]
+assert len(ids) == len(set(ids)) == 16 and set(ids) == set(lib['tools']), ids
+assert all(isinstance(items, list) and items and all(map(str.strip, items)) for items in lib['tools'].values())
+
+def bilingual(pair):
+    assert set(pair) == {'uk', 'en'}
+    assert all(isinstance(item, str) and item.strip() and '<script' not in item.lower() for item in pair.values())
+    assert re.search('[А-Яа-яІіЄєҐґЇї]', pair['uk']) and re.search('[A-Za-z]', pair['en']), pair
+
+seen = set()
+for item in lib['articles']:
+    ident = item['id']
+    assert re.fullmatch('[a-z][a-z0-9-]+', ident) and ident not in seen
+    seen.add(ident)
+    bilingual(item['title'])
+    date.fromisoformat(item['reviewed'])
+    assert item['keywords'] and all(map(str.strip, item['keywords']))
+    assert len(item['sections']) >= 3
+    for section in item['sections']:
+        bilingual(section['title'])
+        bilingual(section['body'])
+    assert item['sources']
+    for source in item['sources']:
+        url = urlsplit(source['url'])
+        assert url.scheme == 'https' and url.hostname and not url.username and source['label'].strip()
+assert len(seen) >= 8
+print('Validated', len(seen), 'bilingual guides,', sum(len(x['sections']) for x in lib['articles']), 'sections,', len(ids), 'tools')

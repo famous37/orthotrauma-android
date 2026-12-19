@@ -71,6 +71,9 @@ import androidx.compose.ui.draw.clip
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import androidx.compose.foundation.lazy.rememberLazyListState
 import kotlinx.coroutines.delay
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -129,6 +132,32 @@ private val sections=listOf(
  val accent=if(dark)Color(0xFFB1E8DD) else Color(0xFF125B53)
  var page by rememberSaveable{mutableStateOf("home")}
  var query by rememberSaveable{mutableStateOf("")}
+ var library by remember { mutableStateOf<List<LibraryItem>?>(null) }
+ var libraryFailed by remember { mutableStateOf(false) }
+ LaunchedEffect(Unit) {
+  try {
+   library = withContext(Dispatchers.IO) { loadLibrary(context.applicationContext) }
+  } catch (cancelled: CancellationException) { throw cancelled }
+  catch (_: Exception) { libraryFailed = true }
+ }
+ var favorites by remember { mutableStateOf(readFavoriteIds(prefs.getString("clinical_favorites_v1", null))) }
+ val pinned = remember(library, favorites) {
+  val byKey = library.orEmpty().associateBy { it.key }
+  favorites.mapNotNull { byKey[it] }
+ }
+ val results = remember(query, library) { library.orEmpty().matching(query) }
+ val guides = remember(library) { library.orEmpty().filter { it.guide != null } }
+ var articleKey by rememberSaveable { mutableStateOf("") }
+ var directTool by rememberSaveable { mutableStateOf<String?>(null) }
+ var returnPage by rememberSaveable { mutableStateOf("home") }
+ val article = guides.firstOrNull { it.key == articleKey }
+ val homeState = rememberLazyListState()
+ val articlesState = rememberLazyListState()
+ val savedState = rememberLazyListState()
+ fun toggleFavorite(key: String) {
+  favorites = if (key in favorites) favorites - key else listOf(key) + favorites
+  prefs.edit().putString("clinical_favorites_v1", JSONArray(favorites).toString()).apply()
+ }
  var request by rememberSaveable{mutableStateOf(SITE)}
  var serial by rememberSaveable{mutableIntStateOf(0)}
  var currentUrl by rememberSaveable{mutableStateOf(SITE)}
@@ -191,8 +220,29 @@ private val sections=listOf(
  }
 
  fun open(url:String){if(!trusted(Uri.parse(url))){context.openExternal(url);return};request=url;currentUrl=url;currentTitle="OrthoTrauma";serial++;page="web";full=false;webNavVisible=true;keyboard?.hide()}
- fun back(){when{customView!=null->{val cb=customCallback;customCallback=null;customView=null;cb?.onCustomViewHidden()};full->full=false;page=="web"&&web?.canGoBack()==true->web?.goBack();else->page="home"}}
- BackHandler(page!="home"||full||customView!=null){back()}
+ fun openEntry(entry: LibraryItem) {
+  keyboard?.hide()
+  returnPage = page
+  if (entry.guide == null) {
+   directTool = entry.key
+   page = "calculators"
+  } else {
+   articleKey = entry.key
+   page = "reading"
+  }
+ }
+ fun calculatorList() { directTool = null; keyboard?.hide(); page = "calculators" }
+ fun back() {
+  when {
+   customView != null -> { val cb=customCallback;customCallback=null;customView=null;cb?.onCustomViewHidden() }
+   full -> full = false
+   page == "web" && web?.canGoBack() == true -> web?.goBack()
+   page == "reading" || (page == "calculators" && directTool != null) -> page = returnPage
+   page == "home" -> query = ""
+   else -> page = "home"
+  }
+ }
+ BackHandler(page!="home" || full || customView!=null || query.isNotEmpty()) { back() }
  fun bookmark(){if(!trusted(Uri.parse(currentUrl)))return;saved=if(saved.any{it.url==currentUrl})saved.filterNot{it.url==currentUrl}else listOf(SavedPage(currentTitle,currentUrl))+saved;prefs.edit().putString("web_bookmarks",encodeSaved(saved)).apply()}
  fun search(){if(query.isNotBlank())open(SITE+"search?q="+Uri.encode(query.trim()))}
  fun share(){context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,currentTitle+"\n"+currentUrl),null))}
@@ -255,10 +305,10 @@ private val sections=listOf(
        val fill by animateColorAsState(if(active)colors.primaryContainer.copy(alpha=.65f)else Color.Transparent,tween(150),label="navFill")
        IconButton(onClick=onClick,modifier=Modifier.size(OrthoUi.TouchTarget).semantics{selected=active}){Box(Modifier.size(OrthoUi.NavigationIndicator),contentAlignment=Alignment.Center){Box(Modifier.matchParentSize().clip(RoundedCornerShape(50)).background(fill));OrthoIcon(icon,label,modifier=Modifier.align(Alignment.Center),size=OrthoUi.NavigationIcon,tint=tint)}}
       }
-      nav(R.drawable.nav_bottom_home,t("Головна","Home"),page=="home"){page="home"}
+      nav(R.drawable.nav_bottom_home,t("Головна","Home"),page in setOf("home","articles","reading")){if(page=="home")query="";page="home"}
       nav(R.drawable.nav_bottom_web,t("Вебсайт","Website"),page=="web"){if(page!="web")open(currentUrl)}
       nav(R.drawable.nav_bottom_saved,t("Закладки","Bookmarks"),page=="saved"){page="saved"}
-      nav(R.drawable.nav_bottom_calc,t("Калькулятори","Calculators"),page=="calculators"){page="calculators"}
+      nav(R.drawable.nav_bottom_calc,t("Калькулятори","Calculators"),page=="calculators"){if(page!="calculators")calculatorList()}
       nav(R.drawable.nav_bottom_settings,t("Налаштування","Settings"),page=="settings"){page="settings"}
      }
      }
@@ -340,11 +390,70 @@ private val sections=listOf(
     if(!immersive&&progress<100)LinearProgressIndicator(progress={progress/100f},modifier=Modifier.align(Alignment.TopCenter).padding(top=if(overlay)top else 0.dp).fillMaxWidth().height(2.dp))
     if(!immersive&&failed)Text(t("Сторінка недоступна. Перевірте з’єднання та оновіть.","Page unavailable. Check connection and reload."),color=colors.error,modifier=Modifier.align(Alignment.TopCenter).padding(top=if(overlay)top+8.dp else 8.dp).background(bg).padding(12.dp))
    }
-  }else if(page=="calculators"){ClinicalCalculators(lang,Modifier.fillMaxSize(),padding)}else LazyColumn(Modifier.fillMaxHeight().widthIn(max=900.dp).fillMaxWidth(),contentPadding=OrthoScrollPadding(padding),verticalArrangement=Arrangement.spacedBy(8.dp)){
+  } else if(page=="calculators") {
+   ClinicalCalculators(lang,Modifier.fillMaxSize(),padding,initialId=directTool,
+    favoriteIds=favorites.toSet(),onFavorite=::toggleFavorite,onDirectBack=::back,libraryItems=library.orEmpty())
+  } else if (page == "reading" && article != null) {
+   Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+    OfflineReader(article, lang, padding, article.key in favorites,
+     onBack = ::back, onToggle = { toggleFavorite(article.key) },
+     onSource = { context.openExternal(it) })
+   }
+  } else {
+   val otherState = key(page) { rememberLazyListState() }
+   val state = when(page) {
+    "home" -> homeState
+    "articles" -> articlesState
+    "saved" -> savedState
+    else -> otherState
+   }
+   Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+   LazyColumn(Modifier.fillMaxHeight().widthIn(max=900.dp).fillMaxWidth().imePadding(),
+    state=state,contentPadding=OrthoScrollPadding(padding),verticalArrangement=Arrangement.spacedBy(8.dp)){
+   if (libraryFailed && page in setOf("home","articles","reading","saved")) item {
+    Text(t("Не вдалося відкрити офлайн-бібліотеку.","Could not open the offline library."),color=colors.error)
+   }
    if(page=="home"){
-    item{Row(verticalAlignment=Alignment.CenterVertically){Column(Modifier.weight(1f)){Text(t("Клінічний довідник","Clinical Reference"),style=MaterialTheme.typography.headlineSmall);Text("Dr. Vasyl Shlemko",style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}}}
-    item{OrthoListRow(R.drawable.nav_calc,t("Клінічні калькулятори","Clinical calculators"),t("Шкали та розрахунки · офлайн","Scores and calculations · offline"),highlighted=true){page="calculators"}}
-    item{OutlinedTextField(query,{query=it},Modifier.fillMaxWidth(),shape=RoundedCornerShape(OrthoUi.FieldRadius),singleLine=true,textStyle=MaterialTheme.typography.bodyLarge,placeholder={Text(t("Пошук на сайті","Search website"))},leadingIcon={OrthoIcon(R.drawable.ic_search,null)},trailingIcon={IconButton(onClick={search()}){OrthoIcon(R.drawable.ic_forward,t("Шукати","Search"))}},keyboardOptions=KeyboardOptions(imeAction=ImeAction.Search),keyboardActions=KeyboardActions(onSearch={search()}))}
+    item{Text(t("Клінічний довідник","Clinical Reference"),style=MaterialTheme.typography.headlineSmall);Text("Dr. Vasyl Shlemko",style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}
+    item {
+     OutlinedTextField(query,{ query = it },Modifier.fillMaxWidth(),
+      shape=RoundedCornerShape(OrthoUi.FieldRadius),singleLine=true,
+      textStyle=MaterialTheme.typography.bodyLarge,
+      placeholder={Text(t("Шкали та статті","Scores and articles"))},
+      leadingIcon={OrthoIcon(R.drawable.ic_search,null)},
+      trailingIcon={if(query.isNotEmpty()) IconButton(onClick={query=""}){
+       OrthoIcon(R.drawable.ic_close,t("Очистити пошук","Clear search"))
+      }},
+      keyboardOptions=KeyboardOptions(imeAction=ImeAction.Search),
+      keyboardActions=KeyboardActions(onSearch={keyboard?.hide()}))
+    }
+    if (query.isNotBlank()) {
+     item {
+      TextButton(onClick={search()}) {
+       OrthoIcon(R.drawable.nav_web,null,size=OrthoUi.SmallIcon)
+       Spacer(Modifier.width(6.dp))
+       Text(t("Пошук на сайті","Search website"))
+      }
+      Text(t("На пристрої","On device") + " · " + results.size,style=MaterialTheme.typography.labelLarge,color=colors.primary)
+     }
+     if (library == null && !libraryFailed) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
+     if (library != null && results.isEmpty()) item {
+      Text(t("Збігів немає. Спробуйте іншу назву або скорочення.",
+       "No matches. Try a different term or abbreviation."), style=MaterialTheme.typography.bodyMedium)
+     }
+     libraryRows(results,favorites,lang,::openEntry,::toggleFavorite)
+    } else {
+    item{OrthoListRow(R.drawable.nav_calc,t("Клінічні калькулятори","Clinical calculators"),t("Шкали та розрахунки · офлайн","Scores and calculations · offline"),highlighted=true){calculatorList()}}
+    item{OrthoListRow(R.drawable.nav_clinical,t("Офлайн-бібліотека","Offline library"),t("Статті українською та англійською","Articles in Ukrainian and English"),highlighted=true){page="articles"}}
+    if(pinned.isNotEmpty()) {
+     item {
+      Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
+       Text(t("Обране","Favorites"),style=MaterialTheme.typography.labelLarge,color=colors.primary,modifier=Modifier.weight(1f))
+       if (pinned.size > 4) TextButton(onClick={page="saved"}) { Text(t("Усі","View all")) }
+      }
+     }
+     libraryRows(pinned.take(4),favorites,lang,::openEntry,::toggleFavorite)
+    }
     item{FilledTonalButton(onClick={open(SITE)},modifier=Modifier.fillMaxWidth(),shape=RoundedCornerShape(16.dp)){OrthoIcon(R.drawable.nav_web,null,size=OrthoUi.ActionIcon);Spacer(Modifier.width(10.dp));Text(t("Усі публікації · drshlemko.com","All publications · drshlemko.com"));Spacer(Modifier.weight(1f));OrthoIcon(R.drawable.ic_chevron,null,size=OrthoUi.Chevron)}}
     item{Spacer(Modifier.height(8.dp));Text(t("Розділи","Browse"),style=MaterialTheme.typography.labelLarge,color=colors.primary)}
     items(sections,key={it.path}){section->
@@ -353,6 +462,17 @@ private val sections=listOf(
     }
     item{TextButton(onClick={page="history"}){OrthoIcon(R.drawable.ic_history,null,size=OrthoUi.SmallIcon);Spacer(Modifier.width(8.dp));Text(t("Історія перегляду","Browsing history"))}}
     item{TextButton(onClick={open(SITE+"p/blog-page_20.html")}){Text(t("Про автора","About the author"))}}
+    }
+   } else if (page == "articles" || page == "reading") {
+    item {
+     TextButton(onClick=::back) {
+      OrthoIcon(R.drawable.ic_back,null)
+      Text(t("Назад","Back"))
+     }
+     Text(t("Офлайн-бібліотека","Offline library"),style=MaterialTheme.typography.headlineSmall)
+    }
+    if (library == null && !libraryFailed) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
+    libraryRows(guides,favorites,lang,::openEntry,::toggleFavorite)
    }else if(page=="saved"||page=="history"){
     item{
      Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
@@ -365,14 +485,20 @@ private val sections=listOf(
      }
     }
     val list=if(page=="saved")saved else history
-    if(list.isEmpty())item{Text(t("Поки що порожньо","Nothing here yet"),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}
+    if(page == "saved" && pinned.isNotEmpty()) {
+     item { Text(t("Обране","Favorites"),style=MaterialTheme.typography.labelLarge,color=colors.primary) }
+     libraryRows(pinned,favorites,lang,::openEntry,::toggleFavorite)
+     if (list.isNotEmpty()) item { Text(t("Вебсторінки","Web pages"),style=MaterialTheme.typography.labelLarge,color=colors.primary) }
+    }
+    if(list.isEmpty() && (page=="history" || favorites.isEmpty()))item{Text(t("Поки що порожньо","Nothing here yet"),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}
     items(list,key={it.url}){s->Surface(onClick={open(s.url)},shape=RoundedCornerShape(12.dp),color=Color.Transparent,contentColor=colors.onSurface){Row(Modifier.fillMaxWidth().padding(12.dp),verticalAlignment=Alignment.CenterVertically){Text(s.title,Modifier.weight(1f),style=MaterialTheme.typography.titleMedium);IconButton(onClick={if(page=="saved"){saved=saved.filterNot{it.url==s.url};prefs.edit().putString("web_bookmarks",encodeSaved(saved)).apply()}else{history=history.filterNot{it.url==s.url};prefs.edit().putString("web_history",encodeSaved(history)).apply()}}){OrthoIcon(R.drawable.ic_close,t("Видалити","Remove"),size=OrthoUi.ActionIcon)}}}}
    }else{
     item{Text(t("Налаштування","Settings"),style=MaterialTheme.typography.headlineSmall)}
     item{Text(t("Оформлення","Appearance"),style=MaterialTheme.typography.titleMedium);FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp)){listOf("system" to t("Система","System"),"light" to t("Світла","Light"),"dark" to t("Темна","Dark"),"amoled" to "AMOLED").forEach{(v,label)->OrthoChoiceChip(selected=theme==v,onClick={theme=v;prefs.edit().putString("theme",v).apply()},label={Text(label)})}}}
     item{Text(t("Розмір шрифту","Font size"),style=MaterialTheme.typography.titleMedium);Text("$fontPercent%",color=accent,style=MaterialTheme.typography.bodyLarge);Slider(value=fontPercent.toFloat(),onValueChange={fontPercent=it.toInt();prefs.edit().putInt("font_percent",fontPercent).apply()},valueRange=85f..130f,steps=8);Text(t("Оцінка стану пацієнта","Patient assessment"),style=MaterialTheme.typography.bodyLarge);TextButton(onClick={fontPercent=100;prefs.edit().putInt("font_percent",100).apply()}){Text(t("Стандартний розмір","Default size"))}}
     
-    item{HorizontalDivider(color=colors.outline.copy(alpha=.18f));Spacer(Modifier.height(8.dp));Text("OrthoTrauma "+BuildConfig.VERSION_NAME,style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}
+    item{HorizontalDivider(color=colors.outline.copy(alpha=.18f));Spacer(Modifier.height(8.dp));Text("OrthoTrauma "+BuildConfig.VERSION_NAME +
+     (if(BuildConfig.VERSION_NAME.contains("-")) t(" · Внутрішнє тестування"," · Internal testing") else ""),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}
     if(BuildConfig.GITHUB_UPDATES)item{
      Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
       Text(t("Оновлення","Updates"),style=MaterialTheme.typography.titleMedium)
@@ -398,6 +524,8 @@ private val sections=listOf(
     }
     item{OrthoListRow(R.drawable.ic_info,t("Політика конфіденційності","Privacy policy")){privacyDialog=true}}
     item{TextButton(onClick={open(SITE)}){Text("drshlemko.com")};Text(t("Професійний освітній ресурс. Не є медичним виробом і не призначений для діагностики, лікування, виліковування чи профілактики захворювань. За медичною порадою звертайтеся до кваліфікованого фахівця.","Professional educational resource. Not a medical device; does not diagnose, treat, cure or prevent any medical condition. Consult a qualified healthcare professional for medical advice."),style=MaterialTheme.typography.bodySmall)}
+   }
+   }
    }
   }
  }

@@ -1,6 +1,7 @@
 package com.drshlemko.orthotrauma
 
 import kotlin.math.pow
+import kotlin.math.roundToInt
 import kotlin.math.min
 import kotlin.math.max
 import java.time.LocalDate
@@ -24,6 +25,21 @@ internal object ClinicalMath {
  }}
  fun lrinec(crp:Double,wbc:Double,hb:Double,na:Double,cr:Double,glu:Double):Int = listOf(crp,wbc,hb,na,cr,glu).mapIndexed{index,x->lrinecComponent(index,x)}.sum()
  fun egfr(age:Int,female:Boolean,scr:Double):Double {require(age>=18&&scr.isFinite()&&scr>0);val k=if(female)0.7 else 0.9;val a=if(female)-0.241 else -0.302;return 142*min(scr/k,1.0).pow(a)*max(scr/k,1.0).pow(-1.2)*0.9938.pow(age)*(if(female)1.012 else 1.0)}
+ // KDIGO 2024 tables 2 and 11. Only round for reporting, never for a downstream calculation.
+ data class GfrReport(val value:Int, val category:String)
+ fun reportGfr(raw:Double):GfrReport {
+  require(raw.isFinite() && raw>=0)
+  val n=raw.roundToInt()
+  val category=when {
+   n>=90 -> "G1"
+   n>=60 -> "G2"
+   n>=45 -> "G3a"
+   n>=30 -> "G3b"
+   n>=15 -> "G4"
+   else -> "G5"
+  }
+  return GfrReport(n,category)
+ }
  fun crcl(age:Int,female:Boolean,scr:Double,weight:Double):Double {require(age in 18..139&&scr.isFinite()&&scr>0&&weight.isFinite()&&weight>0);return (140-age)*weight/(72*scr)*(if(female)0.85 else 1.0)}
  fun dash(count:Int,sum:Int,quick:Boolean):Double {require(count in (if(quick)10..11 else 27..30)&&sum in count..5*count);return (sum.toDouble()/count-1)*25}
  fun lefs(scores:List<Int>):Int{require(scores.size==20&&scores.all{it in 0..4});return scores.sum()}

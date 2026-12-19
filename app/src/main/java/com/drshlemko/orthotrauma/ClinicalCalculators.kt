@@ -44,7 +44,10 @@ private fun source(name:String,url:String)=name to url
 private val sex=pick("Стать для формули","Sex for equation",Choice("0",l("Чоловіча","Male")),Choice("1",l("Жіноча","Female")))
 private val age=num("Вік, років","Age, years",18.0,120.0,true)
 private val scr=num("Креатинін, мг/дл","Creatinine, mg/dL",0.1,30.0)
-private val renalNote=l("Для дорослих зі стабільним креатиніном. Не для ГУН, вагітності чи діалізу; крайні розміри тіла, ампутації та м'язова маса знижують точність. Для дозування використовуйте метод, зазначений у протоколі препарату.","Adults with stable creatinine only. Not for AKI, pregnancy or dialysis; extreme body size, amputation and muscle mass affect accuracy. Use the renal estimate specified by the drug protocol.")
+private fun renalReport(values:List<String>)=ClinicalMath.reportGfr(
+ ClinicalMath.egfr(p(values,0),p(values,1)==1,d(values,2))
+)
+private val renalNote=l("Для дорослих зі стабільним креатиніном. Категорію G визначено за округленим до цілого значенням eGFR. Не для ГУН, вагітності чи діалізу; крайні розміри тіла, ампутації та м'язова маса знижують точність. Для дозування використовуйте метод, зазначений у протоколі препарату.","Adults with stable creatinine only. The G category uses the reported eGFR rounded to the nearest whole number. Not for AKI, pregnancy or dialysis; extreme body size, amputation and muscle mass affect accuracy. Use the renal estimate specified by the drug protocol.")
 private val aisNote=l("Вводьте вже встановлені коди тяжкості AIS (однієї редакції); 0 — відсутність травми, а не невідомий код. AIS 6 → 75. Більше балів означає тяжчу анатомічну травму; не самостійний критерій лікування.","Enter established AIS severities from one edition; 0 means no injury, not unknown. AIS 6 → 75. Higher values indicate greater anatomical injury severity; not a standalone treatment criterion.")
 private val calculators:List<Calc> get() = listOf(
  Calc("gcs","GCS",l("Шкала коми Глазго","Glasgow Coma Scale"),listOf(
@@ -64,7 +67,10 @@ private val calculators:List<Calc> get() = listOf(
  ),"Tissue + ischemia × (2 if >6 h) + shock + age points (<30:0; 30–50:1; >50:2)",l("Історично ≥7 асоціювали з ампутацією; сучасна прогностична точність обмежена. Не приймайте рішення про ампутацію за балом; невідкладна оцінка перфузії, реваскуляризації та реконструкції.","Historically ≥7 was associated with amputation; modern predictive accuracy is limited. Never decide amputation from the score alone; urgent assessment of perfusion, revascularization and reconstruction."),listOf(source("Johansen et al., 1990","https://pubmed.ncbi.nlm.nih.gov/2342140/"))){v,_->"MESS = "+ClinicalMath.mess(p(v,0),p(v,1),d(v,2),p(v,3),p(v,4))},
  Calc("caprini","Caprini 2013",l("Ризик ВТЕ · підрахунок балів","VTE risk · worksheet scoring"),listOf(1,2,3,5).map{num("Кількість підтверджених факторів по $it б.","Number of confirmed $it-point factors",0.0,40.0,true)},"1n₁ + 2n₂ + 3n₃ + 5n₅",l("Спочатку заповніть офіційну форму Caprini 2013 за посиланням. Це підрахунок груп, а не повний опитувальник. Загальні категорії: 0 дуже низький, 1–2 низький, 3–4 помірний, ≥5 високий; пороги залежать від популяції. В ортопедії враховуйте тип операції та ризик кровотечі, не призначайте профілактику лише за балом.","Complete the official 2013 form first. This totals groups, not a full questionnaire. General categories: 0 very low, 1–2 low, 3–4 moderate, ≥5 high; thresholds vary by population. Orthopaedic procedure and bleeding risk govern prophylaxis, not this score alone."),listOf(source("Caprini 2013 — form and instructions","https://pmc.ncbi.nlm.nih.gov/articles/PMC6714938/"),source("Cronin et al., 2019 (2013 RAM)","https://doi.org/10.1177/1076029619838052"))){v,_->"Caprini = "+ClinicalMath.caprini(v.map{it.toInt()})},
  Calc("lrinec","LRINEC",l("Некротизуюча інфекція м'яких тканин","Necrotizing soft tissue infection"),listOf(num("СРБ, мг/л","CRP, mg/L"),num("Лейкоцити, ×10⁹/л","WBC, ×10⁹/L",0.0,500.0),num("Гемоглобін, г/дл","Hemoglobin, g/dL",0.1,30.0),num("Натрій, ммоль/л","Sodium, mmol/L",50.0,250.0),num("Креатинін, мкмоль/л","Creatinine, µmol/L",1.0,5000.0),num("Глюкоза, ммоль/л","Glucose, mmol/L",0.1,150.0)),"CRP ≥150:4; WBC 15–25:1, >25:2; Hb 11–13.5:1, <11:2; Na <135:2; Cr >141:2; glucose >10:1.",l("≥6 підвищує підозру; ≥8 вища специфічність. Низький бал НЕ виключає некротизуючу інфекцію. За клінічної підозри термінова хірургічна оцінка без очікування бала.","≥6 increases suspicion; ≥8 has higher specificity. A low score does NOT exclude NSTI. Urgent surgical assessment if suspected; do not wait for this score."),listOf(source("Wong et al., 2004","https://doi.org/10.1097/01.CCM.0000129486.35458.7D"),source("Fernando et al., 2019","https://pubmed.ncbi.nlm.nih.gov/29672405/"))){v,_->"LRINEC = "+ClinicalMath.lrinec(d(v,0),d(v,1),d(v,2),d(v,3),d(v,4),d(v,5))+" / 13"},
- Calc("egfr","eGFR",l("CKD-EPI 2021, креатинін","CKD-EPI 2021 creatinine"),listOf(age,sex,scr),"142 × min(Scr/k,1)^α × max(Scr/k,1)^−1.200 × 0.9938^age × (1.012 if female); k=0.7/0.9, α=−0.241/−0.302 (F/M).",renalNote,listOf(source("Inker et al., 2021","https://pubmed.ncbi.nlm.nih.gov/34554658/"),source("NIDDK equations","https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults"))){v,lang->val n=ClinicalMath.egfr(p(v,0),p(v,1)==1,d(v,2));val g=when{n>=90->"G1";n>=60->"G2";n>=45->"G3a";n>=30->"G3b";n>=15->"G4";else->"G5"};fmt(n)+" mL/min/1.73 m² · "+g},
+ Calc("egfr","eGFR",l("CKD-EPI 2021, креатинін","CKD-EPI 2021 creatinine"),listOf(age,sex,scr),"142 × min(Scr/k,1)^α × max(Scr/k,1)^−1.200 × 0.9938^age × (1.012 if female); k=0.7/0.9, α=−0.241/−0.302 (F/M).",renalNote,listOf(source("Inker et al., 2021","https://pubmed.ncbi.nlm.nih.gov/34554658/"),source("KDIGO 2024 · Tables 2, 11","https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf"),source("NIDDK equations","https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults"))){v,_->
+  val report=renalReport(v)
+  "${report.value} mL/min/1.73 m² · ${report.category}"
+ },
  Calc("crcl","CrCl",l("Cockcroft–Gault","Cockcroft–Gault"),listOf(age,sex,scr,num("Обрана для формули маса, кг","Clinician-selected dosing weight, kg",10.0,400.0)),"(140 − age) × weight / (72 × Scr) × (0.85 if female)",l("Маса тіла для формули визначається клініцистом відповідно до протоколу (фактична, ідеальна або скоригована). "+renalNote.uk,"Clinician selects weight according to protocol (actual, ideal or adjusted). "+renalNote.en),listOf(source("Cockcroft & Gault, 1976","https://pubmed.ncbi.nlm.nih.gov/1244564/"))){v,_->fmt(ClinicalMath.crcl(p(v,0),p(v,1)==1,d(v,2),d(v,3)))+" mL/min"},
  *listOf(false,true).map{quick->val name=if(quick)"QuickDASH" else "DASH";val max=if(quick)11 else 30;val min=if(quick)10 else 27
   Calc(name,name,l("Функція плеча, руки та кисті","Shoulder, arm and hand function"),listOf(num("Кількість відповідей","Answered items",min.toDouble(),max.toDouble(),true),num("Сума балів відповідей (1–5)","Sum of response scores (1–5)",min.toDouble(),(5*max).toDouble(),true)),"[(sum / n) − 1] × 25; n ≥ $min",l("Використовуйте офіційну анкету IWH. 0 — найкраща функція, 100 — найбільші обмеження. Не включайте додаткові модулі роботи/спорту. Тексти анкет не відтворюються.","Use the official IWH questionnaire. 0 = best function, 100 = greatest disability. Do not mix optional work/sport modules. Questionnaire wording is not reproduced."),listOf(source("IWH official scoring instructions","https://dash.iwh.on.ca/scoring-instructions"),source("IWH official questionnaires","https://dash.iwh.on.ca/download"))){v,_->fmt(ClinicalMath.dash(p(v,0),p(v,1),quick))+" / 100"}
@@ -157,34 +163,57 @@ private fun groupIcon(id:String)=when(id){
  else->R.drawable.ic_heart
 }
 
+internal fun clinicalToolIcon(id:String):Int=groupIcon(id)
+internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
+ catalogForUi().map { Triple(it.id,it.title,it.subtitle.get(lang)) }
+
 @OptIn(ExperimentalLayoutApi::class)
-@Composable internal fun ClinicalCalculators(lang:String,modifier:Modifier=Modifier,insets:PaddingValues=PaddingValues(0.dp)){
+@Composable internal fun ClinicalCalculators(
+ lang:String, modifier:Modifier=Modifier, insets:PaddingValues=PaddingValues(0.dp),
+ initialId:String?=null, favoriteIds:Set<String> = emptySet(),
+ onFavorite:(String)->Unit={}, onDirectBack:()->Unit={}, libraryItems:List<LibraryItem> = emptyList()
+){
  val context=LocalContext.current
  val catalog=remember{catalogForUi()}
  val colors=MaterialTheme.colorScheme
- var selected by rememberSaveable{mutableStateOf<String?>(null)}
+ var selected by rememberSaveable(initialId){mutableStateOf(initialId)}
  var query by rememberSaveable{mutableStateOf("")}
  val calc=catalog.firstOrNull{it.id==selected}
  fun t(uk:String,en:String)=tr(lang,uk,en)
- BackHandler(calc!=null){selected=null}
+ fun closeTool(){if(initialId!=null)onDirectBack() else selected=null}
+ BackHandler(calc!=null){closeTool()}
  if(calc==null){
+  val matchingIds=remember(query,libraryItems,catalog){
+   when {
+    query.isBlank() -> catalog.map { it.id }.toSet()
+    libraryItems.isEmpty() -> catalog.filter {
+     (it.title+" "+it.subtitle.uk+" "+it.subtitle.en).contains(query.trim(),ignoreCase=true)
+    }.map { it.id }.toSet()
+    else -> libraryItems.filter { it.guide==null }.matching(query).map { it.key }.toSet()
+   }
+  }
   LazyColumn(modifier.fillMaxSize(),contentPadding=OrthoScrollPadding(insets),verticalArrangement=Arrangement.spacedBy(2.dp)){
    item{Text(t("Клінічні калькулятори","Clinical calculators"),style=MaterialTheme.typography.headlineSmall,color=colors.onSurface);Text(t("Офлайн · клінічні шкали","Offline · clinical scores"),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)}
    item{Spacer(Modifier.height(10.dp));OutlinedTextField(query,{query=it},Modifier.fillMaxWidth(),singleLine=true,textStyle=MaterialTheme.typography.bodyLarge,shape=RoundedCornerShape(OrthoUi.FieldRadius),leadingIcon={OrthoIcon(R.drawable.ic_search,null)},placeholder={Text(t("Знайти шкалу","Find a score"))},trailingIcon={if(query.isNotEmpty())IconButton(onClick={query=""}){OrthoIcon(R.drawable.ic_close,t("Очистити","Clear"))}})}
    groups.forEach{group->
-    val matches=group.ids.mapNotNull{id->catalog.firstOrNull{it.id==id}}.filter{query.isBlank()||(it.title+" "+it.subtitle.uk+" "+it.subtitle.en).contains(query.trim(),ignoreCase=true)}
+    val matches=group.ids.filter { it in matchingIds }.mapNotNull{id->catalog.firstOrNull{it.id==id}}
     if(matches.isNotEmpty()){
      item{Spacer(Modifier.height(15.dp));Text(group.name.get(lang),style=MaterialTheme.typography.labelLarge,color=colors.primary)}
      items(matches,key={it.id}){c->
-      OrthoListRow(groupIcon(c.id),c.title,c.subtitle.get(lang)){selected=c.id}
+      Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
+       Box(Modifier.weight(1f)){OrthoListRow(groupIcon(c.id),c.title,c.subtitle.get(lang)){selected=c.id}}
+       FavoriteButton(c.title,c.id in favoriteIds,lang){onFavorite(c.id)}
+      }
       OrthoListDivider()
      }
     }
    }
-   if(catalog.none{(it.title+" "+it.subtitle.uk+" "+it.subtitle.en).contains(query.trim(),true)})item{Text(t("Нічого не знайдено","No matches"),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}
+   if(matchingIds.isEmpty())item{Text(t("Нічого не знайдено","No matches"),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}
   }
  }else key(calc.id){
   var values by rememberSaveable{mutableStateOf(ArrayList(List(calc.fields.size){""}))}
+  // A reference exam belongs only to this comparison, never to saved state or bookmarks.
+  var rustBaseline by remember { mutableStateOf<List<String>?>(null) }
   var resetEpoch by rememberSaveable{mutableIntStateOf(0)}
   var details by rememberSaveable{mutableStateOf(false)}
   var showLimit by rememberSaveable{mutableStateOf(false)}
@@ -201,9 +230,10 @@ private fun groupIcon(id:String)=when(id){
   val keyboardVisible=WindowInsets.ime.getBottom(density)>0
   Column(modifier.fillMaxSize().padding(top=insets.calculateTopPadding(),start=insets.calculateStartPadding(layoutDirection),end=insets.calculateEndPadding(layoutDirection)).imePadding()){
    Row(Modifier.fillMaxWidth().padding(horizontal=10.dp),verticalAlignment=Alignment.CenterVertically){
-    IconButton(onClick={selected=null}){OrthoIcon(R.drawable.ic_back,t("Назад","Back"),size=OrthoUi.ActionIcon)}
+    IconButton(onClick={closeTool()}){OrthoIcon(R.drawable.ic_back,t("Назад","Back"),size=OrthoUi.ActionIcon)}
     Column(Modifier.weight(1f)){Text(calc.title,style=MaterialTheme.typography.titleLarge,color=colors.onSurface);Text(calc.subtitle.get(lang),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)}
-    IconButton(onClick={values=ArrayList(List(calc.fields.size){""});resetEpoch++;showLimit=false}){OrthoIcon(R.drawable.ic_reload,t("Скинути","Reset"),size=OrthoUi.ActionIcon)}
+    FavoriteButton(calc.title,calc.id in favoriteIds,lang){onFavorite(calc.id)}
+    IconButton(onClick={values=ArrayList(List(calc.fields.size){""});resetEpoch++;showLimit=false;rustBaseline=null}){OrthoIcon(R.drawable.ic_reload,t("Скинути","Reset"),size=OrthoUi.ActionIcon)}
    }
    LinearProgressIndicator(progress={(answered.toFloat()/required).coerceIn(0f,1f)},modifier=Modifier.fillMaxWidth().height(2.dp))
    Row(Modifier.fillMaxWidth().padding(horizontal=18.dp,vertical=5.dp),verticalAlignment=Alignment.CenterVertically){Text(""+answered.coerceAtMost(required)+" / "+required,style=MaterialTheme.typography.labelMedium,color=colors.onSurfaceVariant);Spacer(Modifier.weight(1f));if(result!=null)TextButton(onClick={scope.launch{listState.animateScrollToItem(2+calc.fields.size+(if(calc.id in setOf("DASH","QuickDASH","lefs"))1 else 0))}}){Text(t("До результату","View result"))}}
@@ -212,10 +242,15 @@ private fun groupIcon(id:String)=when(id){
     item{var showExample by rememberSaveable{mutableStateOf(false)};TextButton(onClick={showExample=!showExample}){OrthoIcon(R.drawable.ic_info,null,size=OrthoUi.SmallIcon);Spacer(Modifier.width(8.dp));Text(t("Приклад розрахунку","Worked example"));OrthoIcon(if(showExample)R.drawable.ic_up else R.drawable.ic_down,null,size=OrthoUi.SmallIcon)};AnimatedVisibility(showExample,enter=fadeIn(),exit=fadeOut()){Text(exampleFor(calc.id).get(lang),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}}
    items(calc.fields.size){i->
      val f=calc.fields[i]
-     val set:(String)->Unit={v->values=ArrayList(values).apply{this[i]=v;if(calc.id=="mess"&&i==1){if(v=="0")this[2]="0" else if(this[2]=="0")this[2]=""};if(calc.id=="rust"&&i==0&&values[0]!=v){for(j in 1..4)this[j]=""}}}
+     val withUnits=(calc.id=="renal"&&i==2)||(calc.id=="lrinec"&&i in listOf(2,4,5))
+     val label=if(withUnits)f.label.get(lang).substringBefore(',') else f.label.get(lang)
+     val set:(String)->Unit={v->values=ArrayList(values).apply{this[i]=v;if(calc.id=="mess"&&i==1){if(v=="0")this[2]="0" else if(this[2]=="0")this[2]=""};if(calc.id=="rust"&&i==0&&values[0]!=v){rustBaseline=null;for(j in 1..4)this[j]=""}}}
      Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
-      if(calc.id!="traction"||i!=2)Text(f.label.get(lang),style=MaterialTheme.typography.titleMedium,color=colors.onSurface) else if(values[i].isNotBlank())Text(t("Задана межа: ","Set limit: ")+values[i]+t(" кг"," kg"),style=MaterialTheme.typography.labelLarge,color=colors.onSurfaceVariant)
+      if(calc.id!="traction"||i!=2)Text(label,style=MaterialTheme.typography.titleMedium,color=colors.onSurface) else if(values[i].isNotBlank())Text(t("Задана межа: ","Set limit: ")+values[i]+t(" кг"," kg"),style=MaterialTheme.typography.labelLarge,color=colors.onSurfaceVariant)
       if(calc.id in setOf("DASH","QuickDASH","lefs")&&(i==0||(calc.id!="lefs"&&responseMeaning(calc.id,i)!=responseMeaning(calc.id,i-1))))Text(responseMeaning(calc.id,i).get(lang),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)
+      if(calc.id=="rust" && i>0)rustBaseline?.let{prior->
+       Text(t("Попередній бал","Previous score")+" · "+prior[i],style=MaterialTheme.typography.labelLarge,color=colors.primary)
+      }
       fieldHelp(calc.id,i)?.let{Text(it.get(lang),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)}
        if(calc.id=="mess"&&i==2&&values[1].isNotBlank()&&values[1]!="0"&&values[2].replace(',','.').toDoubleOrNull()?.let{it>6}==true)Text(t("Ішемічний компонент ×2","Ischemia component ×2"),style=MaterialTheme.typography.labelLarge,color=colors.primary)
       if(calc.id=="traction"&&i==2){
@@ -249,7 +284,7 @@ private fun groupIcon(id:String)=when(id){
          }
         }
        }
-      }else if((calc.id=="renal"&&i==2)||(calc.id=="lrinec"&&i in listOf(2,4,5))) key(resetEpoch){UnitEntry(calc.id,i,f,values[i],lang,set)} else NumberEntry(f,values[i],lang,set,(calc.id=="renal"&&i==3)||(calc.id=="traction"&&i==2))
+      }else if(withUnits) key(resetEpoch){UnitEntry(calc.id,i,f,values[i],lang,set)} else NumberEntry(f,values[i],lang,set,(calc.id=="renal"&&i==3)||(calc.id=="traction"&&i==2))
       if(calc.id=="lrinec"&&fieldValid(calc,i,values[i]))Text(t("Бал цього показника: ","Points for this value: ")+labPoints(i,values[i].replace(',' , '.').toDouble()),style=MaterialTheme.typography.labelLarge,color=colors.primary)
      }
     }
@@ -258,6 +293,28 @@ private fun groupIcon(id:String)=when(id){
      Text(t("Результат","Result"),style=MaterialTheme.typography.titleMedium)
      if(result!=null){Text(result.substringBefore("\n"),style=MaterialTheme.typography.headlineSmall,color=colors.primary);val extra=result.substringAfter("\n","");if(extra.isNotBlank())Text(extra,style=MaterialTheme.typography.bodyMedium);val meaning=resultMeaning(calc.id,values,lang);if(meaning.isNotBlank())Text(meaning,style=MaterialTheme.typography.bodyMedium,color=if(calc.id=="traction"&&values[2].replace(',' , '.').toDoubleOrNull()?.let{ClinicalMath.tractionReference(d(values,1))>it}==true)colors.error else colors.onSurface)}
      else Text(when{complete->t("Перевірте введені значення","Check entered values");valid->t("Недостатньо відповідей","Not enough responses");else->t("Введіть дані","Enter data")},style=MaterialTheme.typography.bodyMedium)
+      if(calc.id=="rust") {
+       val previous=rustBaseline
+       if(previous!=null && previous[0]==values[0]){
+        Text(t("Попереднє → поточне обстеження","Previous → current examination"),style=MaterialTheme.typography.titleMedium)
+        for(i in 1..4) {
+         Text(calc.fields[i].label.get(lang)+"  "+previous[i]+" → "+values[i].ifBlank{"—"},style=MaterialTheme.typography.bodyMedium)
+        }
+        val before=ClinicalMath.rust(previous.drop(1).map{it.toInt()})
+        val after=if(result!=null) ClinicalMath.rust(values.drop(1).map{it.toInt()}).toString() else "—"
+        Text("RUST   $before → $after",style=MaterialTheme.typography.titleMedium)
+       }
+       if(result!=null){
+        Text(t("Порівнюйте знімки тієї самої кістки з одного боку тіла. Попередні бали доступні лише до виходу зі шкали або скидання.", "Compare the same bone and side. Prior scores are temporary and cleared when you leave the tool or reset."),style=MaterialTheme.typography.bodySmall)
+        OutlinedButton(onClick={
+         rustBaseline=values.toList()
+         values=arrayListOf(values[0],"","","","")
+         scope.launch{listState.animateScrollToItem(3)}
+        },modifier=Modifier.fillMaxWidth()){
+         Text(if(previous==null)t("Взяти за основу","Use as baseline") else t("Замінити попереднє обстеження","Replace baseline"))
+        }
+       }
+      }
     }}}
     item{if(calc.id=="traction")Text(t("Контроль: вісь, довжина, шкіра, нейроваскулярний статус.","Monitor alignment, length, skin and neurovascular status."),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant) else if(calc.id in setOf("gcs","mess","lrinec","renal","rust","caprini","infant"))Text(resultSafety(calc.id,lang),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)}
     item{TextButton(onClick={details=!details}){Text(t("Формула та першоджерела","Formula and references"));Spacer(Modifier.width(8.dp));OrthoIcon(if(details)R.drawable.ic_up else R.drawable.ic_down,null,size=OrthoUi.SmallIcon)}}
@@ -436,7 +493,7 @@ private fun resultMeaning(id:String,v:List<String>,lang:String):String=when(id){
  "iss","niss"->{val scores=v.map{it.toInt()}.sortedDescending().take(3);val n=ClinicalMath.injury(v.map{it.toInt()});val equation=if(6 in scores)tAIS6(lang)else scores.joinToString(" + "){"$it²"}+" = "+n;equation+"\n"+tr(lang,"0 — немає закодованих травм; до 75 — найбільша анатомічна тяжкість. Це не фізіологічна оцінка чи індивідуальна ймовірність смерті.","0 = no coded injury; up to 75 = greatest anatomical severity. Not a physiological assessment or individual mortality probability.")}
  "mess"->{val ischemia=p(v,1)*(if(d(v,2)>6)2 else 1);val agePoints=if(p(v,4)<30)0 else if(p(v,4)<=50)1 else 2;val n=ClinicalMath.mess(p(v,0),p(v,1),d(v,2),p(v,3),p(v,4));tr(lang,"Тканини / ішемія / шок / вік: ","Tissue / ischemia / shock / age: ")+p(v,0)+" + "+ischemia+" + "+p(v,3)+" + "+agePoints+" = "+n+"\n"+tr(lang,"Поріг ≥7 історичний; рішення щодо реконструкції або ампутації не визначається лише балом.","Historical threshold ≥7; reconstruction or amputation cannot be determined by score alone.")}
  "lrinec"->{val n=ClinicalMath.lrinec(d(v,0),d(v,1),d(v,2),d(v,3),d(v,4),d(v,5));tr(lang,if(n>=8)"≥8: високий лабораторний бал. За підозри потрібна невідкладна оцінка." else if(n>=6)"6–7: підвищує підозру. Не затримуйте оцінку." else "0–5: низький бал НЕ виключає некротизуючу інфекцію.",if(n>=8)"≥8: high laboratory score. Urgent assessment if suspected." else if(n>=6)"6–7: increases suspicion. Do not delay assessment." else "0–5: low score does NOT rule out necrotizing infection.")}
- "renal"->{val n=ClinicalMath.egfr(p(v,0),p(v,1)==1,d(v,2));val description=when{n>=90->l("G1 — нормальна або висока","G1 — normal or high");n>=60->l("G2 — незначно знижена","G2 — mildly decreased");n>=45->l("G3a — легко-помірно знижена","G3a — mildly to moderately decreased");n>=30->l("G3b — помірно-значно знижена","G3b — moderately to severely decreased");n>=15->l("G4 — значно знижена","G4 — severely decreased");else->l("G5 — ниркова недостатність (категорія GFR)","G5 — kidney failure (GFR category)")};description.get(lang)+"\n"+tr(lang,"G1–G2 без інших ознак ураження не встановлюють ХХН. Для ХХН зміни мають тривати ≥3 місяців; оцінюйте також альбумінурію.","G1–G2 without other kidney damage markers do not establish CKD. CKD requires persistence for ≥3 months; also assess albuminuria.")}
+ "renal"->{val description=when(renalReport(v).category){"G1"->l("G1 — нормальна або висока","G1 — normal or high");"G2"->l("G2 — незначно знижена","G2 — mildly decreased");"G3a"->l("G3a — легко-помірно знижена","G3a — mildly to moderately decreased");"G3b"->l("G3b — помірно-значно знижена","G3b — moderately to severely decreased");"G4"->l("G4 — значно знижена","G4 — severely decreased");else->l("G5 — ниркова недостатність (категорія GFR)","G5 — kidney failure (GFR category)")};description.get(lang)+"\n"+tr(lang,"G1–G2 без інших ознак ураження не встановлюють ХХН. Для ХХН зміни мають тривати ≥3 місяців; оцінюйте також альбумінурію.","G1–G2 without other kidney damage markers do not establish CKD. CKD requires persistence for ≥3 months; also assess albuminuria.")}
  "DASH","QuickDASH"->tr(lang,"0 — найкраща функція, 100 — найбільші обмеження. Це не відсоток інвалідності; порівнюйте однакову шкалу в динаміці.","0 = best function; 100 = greatest limitation. Not a disability percentage; compare the same measure over time.")
  "lefs"->tr(lang,"0 — найгірша функція, 80 — найкраща. Зростання бала означає покращення.","0 = worst function; 80 = best. A rising score indicates improvement.")
  "rust"->v.drop(1).joinToString(" + ")+" = "+ClinicalMath.rust(v.drop(1).map{it.toInt()})+"\n"+tr(lang,"4 — мінімум ознак мозолі; 12 — місткова мозоль усіх чотирьох поверхонь. Порівнюйте послідовні знімки, враховуйте біль, стабільність і метод фіксації. Бал не є самостійним дозволом на навантаження.","4 = minimal callus signs; 12 = bridging callus at all four cortices. Compare serial films and assess pain, stability and fixation. Score alone does not clear weight bearing.")

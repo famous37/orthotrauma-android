@@ -1,1 +1,28 @@
-const CACHE='ortho-__BUILD__';const SHELL=['./','./index.html','./style.css','./app.js','./clinical.js','./manifest.webmanifest','./brand.png','./icon-192.png','./icon-512.png','./icons.json','./privacy.txt'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL))));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('ortho-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin||!new URL(e.request.url).pathname.startsWith(new URL(self.registration.scope).pathname))return;e.respondWith(caches.open(CACHE).then(async c=>{if(e.request.mode==='navigate'){try{return await fetch(e.request)}catch{return c.match('./index.html')}}return (await c.match(e.request))||fetch(e.request)}))});
+// Each installed copy owns its cache. An upgrade waits for open tabs to close
+// so that a new HTML shell never runs with the previous clinical engine.
+const prefix = 'orthotrauma:' + self.registration.scope + ':';
+const cacheName = prefix + '__BUILD__';
+const resources = ['index.html','style.css','app.js','clinical.js','library.js',
+ 'manifest.webmanifest','brand.png','icon-192.png','icon-512.png','privacy.txt'];
+const assets = new Set(resources.map(p => new URL(p, self.registration.scope).href));
+self.addEventListener('install', event => {
+ event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(
+  [...assets].map(url => new Request(url, {cache:'reload'}))
+ )));
+});
+self.addEventListener('activate', event => {
+ event.waitUntil((async () => {
+  const keys = await caches.keys();
+  await Promise.all(keys.filter(k => k.startsWith(prefix) && k !== cacheName).map(k => caches.delete(k)));
+  await self.clients.claim();
+ })());
+});
+self.addEventListener('fetch', event => {
+ const r = event.request;
+ if (r.method !== 'GET' || !r.url.startsWith(self.registration.scope)) return;
+ const url = new URL(r.url);
+ url.search = '';
+ const key = url.href === self.registration.scope ? new URL('index.html',self.registration.scope).href : url.href;
+ if (!assets.has(key)) return;
+ event.respondWith(caches.open(cacheName).then(async cache => (await cache.match(key)) || fetch(r)));
+});

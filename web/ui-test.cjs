@@ -1,0 +1,140 @@
+'use strict';
+// Run from web/ after python3 assemble.py, with playwright-core and Chrome.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const http = require('node:http');
+const {pathToFileURL} = require('node:url');
+const {chromium} = require('playwright-core');
+const chrome = process.env.CHROME_BIN ||
+  ['/usr/bin/google-chrome','/usr/bin/chromium'].find(f=>fs.existsSync(f));
+const mime = {
+  html:'text/html', js:'text/javascript', css:'text/css', json:'application/json',
+  webmanifest:'application/manifest+json', png:'image/png', txt:'text/plain'
+};
+const server = http.createServer((req,res)=>{
+  const file = new URL(req.url, 'http://localhost').pathname.slice(1) || 'index.html';
+  if (!/^[\w.-]+$/.test(file) || !mime[path.extname(file).slice(1)]) {
+    res.writeHead(404).end(); return;
+  }
+  fs.readFile(path.join(__dirname,'dist',file),(err,body)=>{
+    if (err) { res.writeHead(404).end(); return; }
+    res.writeHead(200,{'Content-Type':mime[path.extname(file).slice(1)],'Cache-Control':'no-store'});
+    res.end(body);
+  });
+});
+
+async function exercise(browser,url,standalone){
+  const locale = standalone ? 'en-US' : 'uk-UA';
+  const context = await browser.newContext({
+    locale, viewport:standalone ? {width:1280,height:850} : {width:320,height:690}
+  });
+  const page = await context.newPage();
+  page.setDefaultTimeout(9000);
+  const errors = [], externalRequests = [];
+  page.on('pageerror',e=>{ console.error(e); errors.push(e.message); });
+  page.on('request',r=>{
+    if(/^https?:/.test(r.url()) && !r.url().startsWith('http://127.0.0.1:'))externalRequests.push(r.url());
+  });
+  const click = css=>page.locator(css).first().click();
+  const nav = route=>click('nav a[href="#'+route+'"]');
+  const search = q=>page.locator('input[type=search]').fill(q);
+  const width = async()=>{
+    const extra = await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);
+    assert.ok(extra<=1,'Overflow by '+extra+' px on '+page.url());
+  };
+  const check = (i,v)=>page.check('input[name="f'+i+'"][value="'+v+'"]');
+  const score = async n=>{ for(let i=1;i<=4;i++)await check(i,n); };
+  try {
+    if(standalone)await context.setOffline(true);
+    await page.goto(url);
+    await page.waitForSelector('#main input[type=search]');
+    if(!standalone){
+      await page.waitForFunction(()=>Boolean(navigator.serviceWorker?.controller));
+      await context.setOffline(true);
+      await page.reload();
+      await page.waitForSelector('#main input[type=search]');
+    }
+    assert.equal(await page.getAttribute('html','lang'),locale.slice(0,2));
+    assert.equal(await page.evaluate(()=>globalThis.orthoClinical.catalog.flatMap(g=>g.items).length),16);
+    assert.ok(await page.evaluate(()=>globalThis.orthoLibrary.articles.length>=8));
+    await width();
+    await click('a[href="#library"]');
+    await page.waitForSelector('a[href="#article/open-fracture"]');
+    assert.ok(await page.locator('a[href^="#article/"]').count()>=8);
+    await click('a[href="#article/open-fracture"]');
+    await page.waitForSelector('article .prose');
+    const title=await page.textContent('article h1');
+    await click('.toolbar [aria-pressed="false"]');
+    await click('#language');
+    assert.notEqual(await page.textContent('article h1'),title);
+    assert.equal(await page.locator('.toolbar button').getAttribute('aria-pressed'),'true');
+    await width();
+    await nav('saved');
+    await page.waitForSelector('.saved-row a[href="#article/open-fracture"]');
+    await nav('home');
+    for(const term of ['рентґен','рентген','X-ray','Пулюй']){
+      await search(term);
+      assert.ok(await page.locator('a[href="#calc/rust"]').count()>=1,term);
+    }
+    await search('compound fracture');
+    await page.waitForSelector('a[href="#article/open-fracture"]');
+    await search('креатинін');
+    await click('a[href="#calc/renal"]');
+    await page.locator('form fieldset').first().locator('input').fill('69');
+    await check(1,'0');
+    await page.selectOption('.unit select','1');
+    await page.fill('.unit input','144,976'); // 1.64 mg/dL
+    await click('.toolbar [aria-pressed="false"]');
+    await click('#language');
+    assert.equal(await page.inputValue('.unit input'),'144,976');
+    assert.equal(await page.inputValue('.unit select'),'1');
+    assert.equal(await page.textContent('.result strong'),'45 mL/min/1.73 m² · G3a');
+    await page.selectOption('.unit select','0');
+    assert.equal(await page.inputValue('.unit input'),'1.64');
+    await width();
+    await nav('calculators');
+    await click('a[href="#calc/rust"]');
+    await check(0,'tibia');await score(2);
+    await click('.result button');
+    assert.equal(await page.textContent('tbody tr:last-child td'),'8');
+    assert.equal(await page.locator('.result strong').count(),0);
+    await score(3);await click('#language');
+    assert.equal(await page.textContent('tbody tr:last-child td:last-child'),'12');
+    await width();
+    await check(0,'radius');
+    assert.equal(await page.locator('.comparison').count(),0);
+    assert.equal(await page.locator('.result strong').count(),0);
+    await score(1);await click('.result button');await click('.toolbar button:last-child');
+    assert.equal(await page.locator('.comparison').count(),0);
+    assert.equal(await page.locator('input:checked').count(),0);
+    await nav('settings');
+    await page.locator('input[type=range]').press('End');
+    await page.selectOption('main select','amoled');
+    await width();
+    await nav('home');await search('');await width();
+    await page.waitForSelector('a[href="#article/open-fracture"]');
+    await page.waitForSelector('a[href="#calc/renal"]');
+    if(!standalone){
+      await page.reload();
+      await page.waitForSelector('a[href="#calc/renal"]');
+      const keys=await page.evaluate(()=>Object.keys(localStorage));
+      assert.ok(keys.every(k=>['ortho.lang','ortho.theme','ortho.font','ortho.saved'].includes(k)));
+      assert.ok(!await page.evaluate(()=>JSON.stringify(localStorage).includes('144,976')));
+    }
+    assert.deepEqual(errors,[]);
+    assert.deepEqual(externalRequests,[]);
+    console.log('PASS',standalone?'standalone offline desktop':'offline PWA mobile',locale,
+      'bilingual search, saved items, articles, units, eGFR, RUST, themes and width');
+  } finally { await context.close(); }
+}
+
+(async()=>{
+  const browser=await chromium.launch({executablePath:chrome,headless:true});
+  try{
+    await new Promise((resolve,reject)=>server.once('error',reject).listen(0,'127.0.0.1',resolve));
+    await exercise(browser,'http://127.0.0.1:'+server.address().port+'/',false);
+    await exercise(browser,pathToFileURL(path.resolve(__dirname,'OrthoTrauma-1.1.0-offline.html')).href,true);
+  } finally { server.close();await browser.close(); }
+})().catch(e=>{console.error(e);process.exitCode=1;});
+

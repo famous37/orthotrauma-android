@@ -6,7 +6,11 @@ src=root/"app/src/main/res"
 out=Path("dist")
 if out.exists(): shutil.rmtree(out)
 shutil.copytree("site",out)
-bundle=list(Path("build").rglob("clinical.js"))
+# The webpack task emits a separate copied distribution in some Gradle versions.
+bundles=list(Path("build").rglob("clinical.js"))
+bundle=[p for p in bundles if p.parent.name == "productionExecutable"] or bundles
+if len(bundle)>1 and len({p.read_bytes() for p in bundle})==1:
+    bundle=bundle[:1]
 assert len(bundle)==1, f"Expected one production bundle, found: {bundle}; JS outputs: {list(Path('build').rglob('*.js'))[:25]}"
 print(f"Using webpack bundle: {bundle[0]}")
 shutil.copyfile(bundle[0],out/"clinical.js")
@@ -31,10 +35,34 @@ for p in (src/"drawable").glob("*.xml"):
         if not x.get(ns+"strokeColor"): attrs["fill"]="#142b29";attrs["stroke"]="none"
         paths.append("<path "+" ".join(k+'="'+html.escape(v,quote=True)+'"' for k,v in attrs.items())+"/>")
     icons[p.stem]='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'">'+"".join(paths)+"</svg>"
-(out/"icons.json").write_text(json.dumps(icons))
+library=json.loads((root/"app/src/main/assets/library.json").read_text(encoding="utf-8"))
+def compact(value):
+    return json.dumps(value,ensure_ascii=False,separators=(",",":"))
+(out/"library.js").write_text(
+    "globalThis.orthoLibrary="+compact(library)+";\n"+
+    "globalThis.orthoIcons="+compact(icons)+";\n", encoding="utf-8"
+)
 shutil.copyfile(root/"PRIVACY_POLICY.md",out/"privacy.txt")
 h=hashlib.sha256()
 for p in sorted(out.iterdir()):
     if p.is_file():h.update(p.read_bytes())
 p=out/"sw.js";p.write_text(p.read_text().replace("__BUILD__",h.hexdigest()[:16]))
 (out/".nojekyll").touch()
+
+# A portable browser build for clinicians who cannot install a web server.
+# Keep all scripts in their original execution order after the document body.
+import base64, re
+page=(out/"index.html").read_text(encoding="utf-8")
+page=re.sub(r'<link[^>]+rel="(?:manifest|icon|apple-touch-icon)"[^>]*>', '', page)
+page=page.replace('<link rel="stylesheet" href="style.css">', '<style>'+(out/"style.css").read_text()+'</style>')
+page=page.replace('src="brand.png"', 'src="data:image/png;base64,'+base64.b64encode(brand.read_bytes()).decode('ascii')+'"')
+scripts=re.findall(r'<script defer src="([^"]+)"></script>',page)
+assert scripts==["clinical.js","library.js","app.js"], scripts
+inline=[]
+for file in scripts:
+    page=page.replace(f'<script defer src="{file}"></script>','')
+    code=(out/file).read_text(encoding="utf-8")
+    code=re.sub(r'</script',lambda m: '<'+chr(92)+'/script',code,flags=re.I)
+    inline.append('<script>'+code+'</script>')
+page=page.replace('</body>', '\n'.join(inline)+'</body>')
+Path("OrthoTrauma-1.1.0-offline.html").write_text(page, encoding='utf-8')

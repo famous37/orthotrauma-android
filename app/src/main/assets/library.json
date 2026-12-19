@@ -1,0 +1,863 @@
+{
+  "version": "1.1.0",
+  "tools": {
+    "gcs": [
+      "шкг",
+      "глазго",
+      "свідомість",
+      "очі мова рухи",
+      "черепно-мозкова травма",
+      "ЧМТ",
+      "consciousness",
+      "brain injury",
+      "Glasgow coma"
+    ],
+    "iss": [
+      "AIS",
+      "анатомічна тяжкість травми",
+      "тяжкість ушкоджень",
+      "політравма",
+      "polytrauma",
+      "trauma severity"
+    ],
+    "niss": [
+      "AIS",
+      "політравма",
+      "нова шкала тяжкости ушкоджень",
+      "polytrauma",
+      "multiple injuries"
+    ],
+    "mess": [
+      "ішемія",
+      "судини",
+      "травма кінцівки",
+      "ампутація",
+      "реконструкція",
+      "ischaemia",
+      "ischemia",
+      "amputation",
+      "limb salvage"
+    ],
+    "rust": [
+      "зрощення",
+      "кістковий мозоль",
+      "рентген",
+      "рентґен",
+      "пулюй",
+      "пулюївські знімки",
+      "radiograph",
+      "x-ray",
+      "xray",
+      "tibial union",
+      "healing",
+      "callus",
+      "великогомілкова кістка",
+      "діафіз",
+      "діяфіз",
+      "кортикальний шар",
+      "порівняння"
+    ],
+    "traction": [
+      "витягнення",
+      "витяжіння",
+      "скелетне",
+      "шкірне",
+      "вантаж",
+      "стегно",
+      "стегнова",
+      "femur",
+      "femoral shaft",
+      "skin",
+      "skeletal"
+    ],
+    "infant": [
+      "маса тіла дитини",
+      "немовля",
+      "ВООЗ",
+      "зріст",
+      "довжина тіла",
+      "вага",
+      "WLZ",
+      "WAZ",
+      "z-score",
+      "WHO",
+      "baby",
+      "weight for length"
+    ],
+    "bmi_child": [
+      "індекс маси тіла",
+      "ІМТ",
+      "вага",
+      "зріст",
+      "діти",
+      "перцентиль",
+      "BMI",
+      "pediatric",
+      "paediatric",
+      "percentile",
+      "CDC"
+    ],
+    "bmi": [
+      "індекс маси тіла",
+      "ІМТ",
+      "вага",
+      "зріст",
+      "ожиріння",
+      "obesity",
+      "weight",
+      "height",
+      "adult"
+    ],
+    "lrinec": [
+      "фасціїт",
+      "некротизуючий фасциїт",
+      "некротизувальний фасціїт",
+      "інфекція",
+      "м’які тканини",
+      "necrotizing fasciitis",
+      "necrotising",
+      "NSTI",
+      "CRP",
+      "СРБ"
+    ],
+    "renal": [
+      "креатинін",
+      "кліренс",
+      "нирки",
+      "ниркова функція",
+      "швидкість клубочкової фільтрації",
+      "ШКФ",
+      "рШКФ",
+      "Кокрофт",
+      "Голт",
+      "creatinine",
+      "kidneys",
+      "kidney function",
+      "renal function",
+      "CKD EPI",
+      "Cockcroft Gault",
+      "GFR"
+    ],
+    "DASH": [
+      "плече",
+      "кисть",
+      "рука",
+      "верхня кінцівка",
+      "верхньої кінцівки",
+      "функціональні шкали",
+      "upper limb",
+      "disability",
+      "arm shoulder hand"
+    ],
+    "QuickDASH": [
+      "quick dash",
+      "коротка анкета",
+      "кисть",
+      "плече",
+      "верхня кінцівка",
+      "верхньої кінцівки",
+      "upper limb",
+      "hand",
+      "disability"
+    ],
+    "lefs": [
+      "шкала функції",
+      "нога",
+      "нижня кінцівка",
+      "стопа",
+      "коліно",
+      "нижньої кінцівки",
+      "lower extremity functional scale",
+      "ankle",
+      "knee",
+      "foot"
+    ],
+    "caprini": [
+      "ВТЕ",
+      "ТГВ",
+      "ТЕЛА",
+      "тромбоз",
+      "тромбоемболія",
+      "Капріні",
+      "Каприні",
+      "venous thromboembolism",
+      "thrombosis",
+      "DVT",
+      "VTE",
+      "pulmonary embolism"
+    ],
+    "follow": [
+      "контрольний огляд",
+      "дата",
+      "календар",
+      "інтервал",
+      "термін",
+      "після операції",
+      "спостереження",
+      "followup",
+      "follow up",
+      "appointment",
+      "date",
+      "planner",
+      "weeks"
+    ]
+  },
+  "articles": [
+    {
+      "id": "open-fracture",
+      "title": {
+        "uk": "Відкритий перелом довгої кістки",
+        "en": "Open long bone fracture"
+      },
+      "keywords": [
+        "відкриті переломи",
+        "антибіотикопрофілактика",
+        "правець",
+        "дебридмент",
+        "остеосинтез",
+        "рана",
+        "ортопластика",
+        "compound fracture",
+        "open fractures",
+        "tibia",
+        "debridement",
+        "antibiotics",
+        "tetanus",
+        "orthoplastic",
+        "soft tissue cover",
+        "відкриті переломи довгих кісток",
+        "open tibia",
+        "відкритий перелом гомілки"
+      ],
+      "sections": [
+        {
+          "title": {
+            "uk": "Перші дії",
+            "en": "First priorities"
+          },
+          "body": {
+            "uk": "Зупиніть кровотечу й усуньте загрози життю. Якщо антибіотик ще не введено, введіть його внутрішньовенно негайно за місцевим протоколом, бажано впродовж години від травми. Зафіксуйте час травми та введення препарату. Перевірте щеплення проти правця й показання до вакцинації та протиправцевого імуноглобуліну.",
+            "en": "Control bleeding and address life threats. Give intravenous antibiotic prophylaxis immediately per local guidance if not already given, ideally within an hour of injury. Record both times. Check tetanus immunisation and assess the need for a vaccine and tetanus immune globulin."
+          }
+        },
+        {
+          "title": {
+            "uk": "Рана й іммобілізація",
+            "en": "Wound protection and splinting"
+          },
+          "body": {
+            "uk": "Видаліть лише грубі забруднення. Не промивайте рану в приймальному відділенні. Накрийте її марлею, змоченою фізіологічним розчином, та герметичною плівкою. Відновіть вісь кінцівки й накладіть шину. До й після втручання запишіть час, пульсацію, чутливість і рухову функцію з обох боків.",
+            "en": "Remove gross debris only. Avoid irrigation in the emergency department. Apply saline-moistened gauze under an occlusive film. Realign and splint the limb. Before and after intervention, document pulses, sensation and motor function on both sides with the examination times."
+          }
+        },
+        {
+          "title": {
+            "uk": "Переведення й хірургічна обробка",
+            "en": "Transfer and debridement"
+          },
+          "body": {
+            "uk": "Одразу залучіть ортопеда й пластичного хірурга. За відсутности такої допомоги терміново узгодьте переведення. Ішемія, компартмент-синдром або значне забруднення, зокрема ґрунтом чи стічними водами, потребують негайної операції. За BOAST інші ізольовані високоенергетичні переломи обробіть у межах 12 годин від травми, низькоенергетичні — у межах 24 годин.",
+            "en": "Involve orthopaedic and plastic surgeons immediately. Arrange urgent transfer if combined care is unavailable. Operate immediately for ischaemia, compartment syndrome or heavy contamination such as farm soil or sewage. BOAST targets for other injuries are debridement within 12 hours of injury for isolated high-energy fractures and 24 hours for low-energy fractures."
+          }
+        },
+        {
+          "title": {
+            "uk": "Фіксація та закриття",
+            "en": "Fixation and cover"
+          },
+          "body": {
+            "uk": "Остаточний внутрішній остеосинтез виконуйте лише за можливости відразу закрити дефект м’яких тканин. Якщо під час першої обробки рану закрити неможливо, заплануйте остаточне покриття впродовж 72 годин від травми.",
+            "en": "Use definitive internal fixation only if definitive soft tissue cover can follow immediately. If cover is not feasible during initial debridement, achieve it within 72 hours of injury."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "label": "BOAST · Open fractures (2017)",
+          "url": "https://www.boa.ac.uk/resource/boast-4-pdf.html"
+        },
+        {
+          "label": "NICE NG37 · 1.2–1.3",
+          "url": "https://www.nice.org.uk/guidance/ng37/chapter/recommendations"
+        },
+        {
+          "label": "CDC · Tetanus prophylaxis (2026)",
+          "url": "https://www.cdc.gov/tetanus/hcp/clinical-guidance/"
+        }
+      ],
+      "reviewed": "2026-12-19"
+    },
+    {
+      "id": "acute-compartment-syndrome",
+      "title": {
+        "uk": "Гострий компартмент-синдром кінцівки",
+        "en": "Acute limb compartment syndrome"
+      },
+      "keywords": [
+        "ГКС",
+        "компартмент синдром",
+        "фасціотомія",
+        "гострий футлярний синдром",
+        "внутрішньофасціальний тиск",
+        "фасціальне ложе",
+        "ACS",
+        "fasciotomy",
+        "compartment pressure",
+        "ΔP",
+        "delta P",
+        "passive stretch",
+        "crush injury"
+      ],
+      "sections": [
+        {
+          "title": {
+            "uk": "Коли запідозрити",
+            "en": "When to suspect it"
+          },
+          "body": {
+            "uk": "Непропорційно сильний біль, зростання потреби в знеболенні й біль за пасивного розтягнення м’язів вимагають негайного огляду хірурга. Збережений дистальний пульс не виключає синдрому. За чітких клінічних ознак гострого синдрому негайно виконайте декомпресію, не чекаючи вимірювання тиску.",
+            "en": "Pain disproportionate to the injury, increasing analgesic requirements and pain on passive muscle stretch warrant immediate surgical review. A palpable distal pulse does not exclude the syndrome. If the clinical diagnosis is clear, decompress immediately without waiting for pressure readings."
+          }
+        },
+        {
+          "title": {
+            "uk": "Повторні огляди",
+            "en": "Serial examinations"
+          },
+          "body": {
+            "uk": "За підозри розсічіть усі шари циркулярної пов’язки до шкіри. Підніміть кінцівку до рівня серця. Повторно огляньте в межах 30 хвилин, а за погіршення — негайно. У пацієнтів групи ризику щогодини фіксуйте час, стан свідомости, біль, відповідь на знеболення, кровообіг, чутливість і рухи.",
+            "en": "If suspected, release circumferential dressings through all layers down to the skin. Position the limb at heart level. Reassess within 30 minutes or immediately if worsening. In patients at risk, record hourly findings with time, consciousness level, pain, response to analgesia, perfusion, sensation and movement."
+          }
+        },
+        {
+          "title": {
+            "uk": "Якщо огляд ненадійний",
+            "en": "When examination is unreliable"
+          },
+          "body": {
+            "uk": "За порушення свідомости чи регіонарної блокади залучіть досвідченого ортопеда. Розгляньте вимірювання тиску в усіх підозрілих ложах одночасно з артеріальним тиском. ΔP = діастолічний артеріальний тиск мінус тиск у ложі. За BOAST ΔP < 30 мм рт. ст. означає підвищений ризик. Окремий показник оцінюйте разом із клінічною динамікою.",
+            "en": "With impaired consciousness or a regional block, involve a senior orthopaedic surgeon. Consider measuring pressures in every suspected compartment with concurrent blood pressure. ΔP equals diastolic blood pressure minus compartment pressure. BOAST considers ΔP below 30 mmHg a marker of increased risk. Interpret readings alongside the clinical course."
+          }
+        },
+        {
+          "title": {
+            "uk": "Фасціотомія",
+            "en": "Fasciotomy"
+          },
+          "body": {
+            "uk": "Відкрийте всі уражені ложа й видаліть нежиттєздатні тканини. На гомілці декомпресуйте чотири ложа через два розрізи. Узгодьте лікування з пластичним хірургом у межах 24 годин після фасціотомії. Повторну ревізію виконайте в межах 72 годин або раніше за показаннями.",
+            "en": "Release all involved compartments and excise nonviable tissue. For the lower leg, use two incisions to decompress all four compartments. Discuss with plastic surgery within 24 hours of fasciotomy. Re-explore within 72 hours or sooner if indicated."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "label": "BOAST · Compartment syndrome (2025)",
+          "url": "https://www.boa.ac.uk/resource/boast-10-pdf.html"
+        },
+        {
+          "label": "AO Surgery Reference · Compartment syndrome",
+          "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/further-reading/compartment-syndrome-arm"
+        },
+        {
+          "label": "Sussex Trauma Network · Compartment syndrome",
+          "url": "https://www.bsuh.nhs.uk/stn/wp-content/uploads/sites/18/2019/07/STN-guidelines-compartment-syndrome.pdf"
+        }
+      ],
+      "reviewed": "2026-12-19"
+    },
+    {
+      "id": "limb-arterial-injury",
+      "title": {
+        "uk": "Ушкодження артерії при травмі кінцівки",
+        "en": "Arterial injury in limb trauma"
+      },
+      "keywords": [
+        "судинна травма",
+        "ушкодження судин",
+        "ішемія",
+        "пульс",
+        "реваскуляризація",
+        "турнікет",
+        "ангіографія",
+        "шунт",
+        "vascular injury",
+        "limb ischaemia",
+        "limb ischemia",
+        "arterial trauma",
+        "pulseless",
+        "CTA",
+        "shunt",
+        "tourniquet"
+      ],
+      "sections": [
+        {
+          "title": {
+            "uk": "Контроль кровотечі",
+            "en": "Haemorrhage control"
+          },
+          "body": {
+            "uk": "Застосуйте прямий тиск, тампонаду або турнікет за показаннями. Не затискайте судини наосліп. За гемодинамічної нестабільности й неконтрольованої кровотечі одночасно проводьте реанімаційні заходи та невідкладну операцію. Для надвиросткових переломів плечової кістки в дітей є окремий алгоритм.",
+            "en": "Use direct pressure, packing or a tourniquet as indicated. Avoid blind clamping. If bleeding is uncontrolled and the patient is unstable, proceed to emergency surgery alongside resuscitation. Children with supracondylar humeral fractures follow a separate pathway."
+          }
+        },
+        {
+          "title": {
+            "uk": "Перша оцінка",
+            "en": "Initial assessment"
+          },
+          "body": {
+            "uk": "Порівняйте пульс на обох кінцівках, перевірте чутливість і рухи, зазначте час. Якщо кінцівка деформована й пульсу немає, негайно відновіть вісь, вправте вивих за його наявности та накладіть шину. Повторіть і задокументуйте огляд. Залучіть ортопеда й судинного хірурга. Якщо відновити кровоплин на місці неможливо, негайно організуйте екстрене переведення.",
+            "en": "Compare pulses, sensation and movement bilaterally and note the time. Urgently realign a deformed pulseless limb, reduce any dislocation and splint. Repeat and record the examination. Involve orthopaedic and vascular surgeons. Activate emergency transfer immediately if local revascularisation is unavailable."
+          }
+        },
+        {
+          "title": {
+            "uk": "Ревізія чи КТ-ангіографія",
+            "en": "Exploration or CT angiography"
+          },
+          "body": {
+            "uk": "Якщо після репозиції пульс не пальпується, кровотеча триває або гематома збільшується, негайно виконайте хірургічну ревізію. Якщо стан стабільний і немає цих ознак, але підозра зберігається, зокрема за ослабленого пульсу, виконайте КТ-ангіографію без затримки реваскуляризації.",
+            "en": "Proceed to immediate exploration if an absent palpable pulse, ongoing blood loss or an expanding haematoma persists after realignment. In stable patients without those signs but with persistent concern, such as a weaker pulse on the injured side, obtain CT angiography without delaying reperfusion."
+          }
+        },
+        {
+          "title": {
+            "uk": "Відновлення кровоплину",
+            "en": "Restoring flow"
+          },
+          "body": {
+            "uk": "Безпечного часу ішемії немає. BOAST 2026 рекомендує розпочати реваскуляризацію негайно, у межах години від прибуття до лікарні. За припинення кровоплину при переломі довгої кістки спочатку встановіть тимчасовий судинний шунт, потім стабілізуйте перелом і виконайте остаточну реконструкцію артерії. Оцініть потребу у фасціотомії.",
+            "en": "There is no safe interval of ischaemia. BOAST 2026 calls for immediate revascularisation, starting within one hour of hospital arrival. For a devascularised limb with a long bone fracture, restore flow with a temporary shunt, stabilise the fracture, then reconstruct the artery. Assess the need for fasciotomy."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "label": "BOAST · Arterial injuries (2026)",
+          "url": "https://www.boa.ac.uk/resource/diagnosis-and-management-of-arterial-injuries-associated-with-musculoskeletal-trauma.html"
+        },
+        {
+          "label": "NICE NG37 · 1.2–1.3",
+          "url": "https://www.nice.org.uk/guidance/ng37/chapter/recommendations"
+        }
+      ],
+      "reviewed": "2026-12-19"
+    },
+    {
+      "id": "child-supracondylar-fracture",
+      "title": {
+        "uk": "Надвиростковий перелом плечової кістки зі зміщенням у дитини",
+        "en": "Displaced supracondylar humeral fracture in a child"
+      },
+      "keywords": [
+        "дитяча травма",
+        "надвиростковий перелом",
+        "черезвиростковий",
+        "діти",
+        "дитячий лікоть",
+        "плечова артерія",
+        "спиці Кіршнера",
+        "педіатрія",
+        "Gartland",
+        "paediatric elbow",
+        "pediatric elbow",
+        "pink pulseless hand",
+        "brachial artery",
+        "K-wire",
+        "AIN",
+        "CRPP"
+      ],
+      "sections": [
+        {
+          "title": {
+            "uk": "Огляд при надходженні",
+            "en": "Examination on arrival"
+          },
+          "body": {
+            "uk": "Запишіть час огляду, пульс на променевій артерії, час капілярного наповнення пальців, колір і температуру кисти. Окремо перевірте функцію променевого, ліктьового й серединного нервів, зокрема переднього міжкісткового нерва. Зазначте, що перевірити не вдалося. Повторіть огляд безпосередньо перед операцією.",
+            "en": "Record examination time, radial pulse, digital capillary refill, hand colour and temperature. Test radial, ulnar and median nerve function separately, including the anterior interosseous branch. Record any component that cannot be assessed. Repeat immediately before surgery."
+          }
+        },
+        {
+          "title": {
+            "uk": "Терміновість",
+            "en": "Timing"
+          },
+          "body": {
+            "uk": "Відсутній променевий пульс, порушення перфузії кисти, відкритий перелом або загроза некрозу шкіри потребують невідкладного оперативного лікування. За ознак ішемії одразу залучіть хірурга з досвідом реконструкції дрібних судин. Решту операцій за BOAST плануйте на день травми.",
+            "en": "Absent radial pulse, impaired hand perfusion, an open fracture or threatened skin requires urgent surgery. If ischaemia is present, involve a surgeon competent in small vessel repair immediately. For other operative cases, BOAST recommends surgery on the day of injury."
+          }
+        },
+        {
+          "title": {
+            "uk": "Репозиція та фіксація",
+            "en": "Reduction and fixation"
+          },
+          "body": {
+            "uk": "Після репозиції проведіть щонайменше дві спиці Кіршнера із захопленням кортикального шару проксимального фраґмента. Розбіжні латеральні спиці зменшують ризик ушкодження ліктьового нерва. За медіального введення захистіть нерв і задокументуйте спосіб захисту. Перевірте вісь і стабільність фіксації.",
+            "en": "After reduction, place at least two K-wires engaging the cortex of the proximal fragment. Divergent lateral pins reduce the risk of ulnar nerve injury. If using a medial pin, protect the nerve and document the technique. Confirm alignment and stability."
+          }
+        },
+        {
+          "title": {
+            "uk": "Кровообіг після фіксації",
+            "en": "Circulation after fixation"
+          },
+          "body": {
+            "uk": "Негайно повторіть огляд. Якщо ішемія зберігається, потрібна невідкладна ревізія плечової артерії. За теплої рожевої кисти з належною перфузією навіть без пальпованого пульсу потрібне пильне стаціонарне спостереження. Контролюйте функцію нервів та ознаки компартмент-синдрому. За погіршення перфузії негайно залучіть хірурга.",
+            "en": "Reassess immediately. Persistent ischaemia requires emergency brachial artery exploration. A warm, pink, well-perfused hand without a palpable pulse requires close inpatient observation. Monitor nerve function and signs of compartment syndrome. Escalate any deterioration in perfusion immediately to the surgical team."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "label": "BOAST · Supracondylar fractures in children (2020)",
+          "url": "https://www.boa.ac.uk/resource/boast-11-pdf.html"
+        },
+        {
+          "label": "AO Surgery Reference · Paediatric distal humerus",
+          "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/pediatric-trauma/distal-humerus/further-reading/patient-examination"
+        }
+      ],
+      "reviewed": "2026-12-19"
+    },
+    {
+      "id": "fri",
+      "title": {
+        "uk": "Інфекція, пов’язана з переломом (FRI)",
+        "en": "Fracture-related infection (FRI)"
+      },
+      "keywords": [
+        "FRI",
+        "DAIR",
+        "osteomyelitis",
+        "остеомієліт",
+        "післятравматичний",
+        "інфекція після остеосинтезу",
+        "інфіковане незрощення",
+        "нориця",
+        "посів",
+        "implant infection",
+        "infected nonunion",
+        "deep tissue sampling"
+      ],
+      "sections": [
+        {
+          "title": {
+            "uk": "Коли запідозрити інфекцію",
+            "en": "When to investigate"
+          },
+          "body": {
+            "uk": "Нові або тривалі виділення з рани, посилення болю, почервоніння, розхитування імплантата чи незрощення потребують дообстеження. Один позитивний посів глибокої тканини посилює підозру. Нормальний С-реактивний білок не виключає FRI.",
+            "en": "Investigate new or persistent wound drainage, increasing pain, erythema, implant loosening or nonunion. One positive deep tissue culture raises suspicion. A normal C-reactive protein level cannot exclude FRI."
+          }
+        },
+        {
+          "title": {
+            "uk": "Критерії підтвердження",
+            "en": "Confirmatory findings"
+          },
+          "body": {
+            "uk": "Достатньо однієї ознаки. Це гній, нориця чи дефект рани зі сполученням із кісткою або імплантатом, фенотипово однакові збудники у двох чи більше окремих глибоких пробах або мікроорганізми в гістологічному препараті глибокої тканини. Якщо від перелому минуло понад 8 тижнів, додатковим критерієм є виявлення більш як 5 нейтрофілів у полі зору за збільшення ×400.",
+            "en": "Any one finding confirms FRI. Look for pus, a sinus or wound defect communicating with bone or implant, phenotypically matching organisms in at least two separate deep specimens, or microorganisms on deep tissue histology. More than 8 weeks after fracture, over 5 neutrophils per high-power field at ×400 also confirms FRI."
+          }
+        },
+        {
+          "title": {
+            "uk": "Забір матеріалу й антибіотики",
+            "en": "Sampling and antibiotics"
+          },
+          "body": {
+            "uk": "За сепсису негайно розпочніть лікування. Візьміть кров на посів, якщо це не затримає антибіотикотерапію. У стабільного пацієнта під час операції до початку емпіричної терапії візьміть щонайменше п’ять глибоких проб на посів, кожну окремим стерильним інструментом. Окремо надішліть тканину на гістологію. Одразу після забору розпочніть емпіричну терапію за місцевим протоколом і скоригуйте її за чутливістю збудників.",
+            "en": "In sepsis, treat immediately. Obtain blood cultures if this will not delay antibiotics. In a stable patient, collect at least five deep specimens for culture at surgery before starting empiric treatment. Use fresh sterile instruments for each specimen. Send separate tissue for histology. Start empiric therapy promptly after sampling according to local protocols and tailor it to susceptibilities."
+          }
+        },
+        {
+          "title": {
+            "uk": "Тактика щодо фіксатора",
+            "en": "Fixation strategy"
+          },
+          "body": {
+            "uk": "Висічіть нежиттєздатні тканини, усуньте залишкові порожнини та забезпечте м’якотканинне покриття. До зрощення розглядайте збереження імплантата за стабільної фіксації, прийнятної репозиції й можливости повноцінної санації. За нестабільности замініть фіксатор і відновіть стабільність. Після зрощення розгляньте видалення інфікованого імплантата.",
+            "en": "Excise nonviable tissue, manage dead space and secure soft tissue cover. Before union, consider implant retention if fixation is stable, reduction acceptable and adequate debridement feasible. Exchange unstable fixation and restore stability. After union, consider removing the infected implant."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "label": "McNally et al. · EFORT Open Reviews, 2020",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7608516/"
+        },
+        {
+          "label": "Metsemakers et al. · FRI Consensus Group, 2020",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7351827/"
+        },
+        {
+          "label": "Dr Vasyl Shlemko · FRI and post-traumatic osteomyelitis",
+          "url": "https://www.drshlemko.com/2026/06/fracture-related-infection-and-post.html"
+        }
+      ],
+      "reviewed": "2026-12-19"
+    },
+    {
+      "id": "ankle-fracture",
+      "title": {
+        "uk": "Закриті переломи кісточок у дорослих",
+        "en": "Closed ankle fractures in adults"
+      },
+      "keywords": [
+        "перелом кісточок",
+        "щиколотка",
+        "щиколотки",
+        "гомілковостопний суглоб",
+        "надп’ятково-гомілковий суглоб",
+        "синдесмоз",
+        "Вебер",
+        "Weber",
+        "malleolus",
+        "malleolar",
+        "Maisonneuve",
+        "syndesmosis",
+        "mortise",
+        "рентген",
+        "рентґен",
+        "пулюй",
+        "X-ray",
+        "radiograph",
+        "пулюївське обстеження",
+        "пулюївські знімки",
+        "xray",
+        "radiographs"
+      ],
+      "sections": [
+        {
+          "title": {
+            "uk": "Деформація потребує термінової репозиції",
+            "en": "Urgent reduction of a deformed ankle"
+          },
+          "body": {
+            "uk": "Для відкритих переломів і переломів пілона застосовуйте окремі протоколи. Оцініть шкіру, пульс, чутливість і рухи пальців. За явної деформації терміново виконайте репозицію та накладіть шину. Зробіть знімки до репозиції, якщо це не спричинить небезпечної затримки. Після неї повторно задокументуйте нейроваскулярний статус і перевірте положення уламків на знімках.",
+            "en": "Use separate pathways for open injuries and pilon fractures. Check skin, pulses, sensation and toe movement. Urgently reduce and splint a clinically deformed ankle. Obtain films first if this will not cause unsafe delay. Repeat and document the neurovascular examination and verify alignment on post-reduction films."
+          }
+        },
+        {
+          "title": {
+            "uk": "Знімки та супутні ушкодження",
+            "en": "Imaging and associated injuries"
+          },
+          "body": {
+            "uk": "Отримайте пулюївські знімки в проєкції суглобової вилки та строгій бічній проєкції. Пропальпуйте малогомілкову кістку по всій довжині. За підозри на ушкодження Мезоннева виконайте знімки всієї гомілки. За складної конфігурації, особливо з переломом задньої кісточки, розгляньте КТ.",
+            "en": "Obtain mortise and true lateral ankle views. Palpate the entire fibula. If a Maisonneuve injury is suspected, image the whole lower leg. Consider CT for complex patterns, particularly those involving the posterior malleolus."
+          }
+        },
+        {
+          "title": {
+            "uk": "Якщо стабільність збережена або сумнівна",
+            "en": "Stable or uncertain mortise"
+          },
+          "body": {
+            "uk": "За стабільного перелому забезпечте знеболення, зовнішню підтримку та навантаження за переносимістю. Якщо стабільність сумнівна, організуйте повторний огляд і знімки впродовж двох тижнів, за можливости під навантаженням.",
+            "en": "Treat stable fractures with analgesia, support and weight bearing as tolerated. If stability is uncertain, arrange review and repeat radiographs within two weeks, with weight bearing if feasible."
+          }
+        },
+        {
+          "title": {
+            "uk": "Якщо суглобова вилка нестабільна",
+            "en": "Unstable mortise"
+          },
+          "body": {
+            "uk": "Плануйте ранню фіксацію з урахуванням стану м’яких тканин і супутніх захворювань. Після відновлення суглобової вилки перевірте синдесмоз і стабілізуйте його за наявности нестабільности. За периферичної нейропатії, проблем із покривними тканинами чи сумнівної міцности фіксації визначте режим навантаження індивідуально.",
+            "en": "Plan early fixation according to soft tissue condition and comorbidities. Once the mortise is restored, test the syndesmosis and stabilise it if unstable. Individualise loading for peripheral neuropathy, soft tissue compromise or concerns about fixation stability."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "label": "BOASt · The Management of Ankle Fractures, 2016",
+          "url": "https://www.boa.ac.uk/resource/boast-12-pdf.html"
+        }
+      ],
+      "reviewed": "2026-12-19"
+    },
+    {
+      "id": "distal-radius",
+      "title": {
+        "uk": "Перелом дистального відділу променевої кістки в дорослих",
+        "en": "Distal radius fracture in adults"
+      },
+      "keywords": [
+        "дистальний радіус",
+        "променева кістка",
+        "типове місце",
+        "зап’ясток",
+        "перелом Коллеса",
+        "Сміта",
+        "DRF",
+        "distal radial",
+        "Colles",
+        "Smith",
+        "wrist",
+        "рентген",
+        "рентґен",
+        "пулюй",
+        "X-ray",
+        "radiograph",
+        "пулюївське обстеження",
+        "пулюївські знімки",
+        "xray",
+        "radiographs",
+        "перелом променевої кістки",
+        "перелом променя",
+        "зап’ястя"
+      ],
+      "sections": [
+        {
+          "title": {
+            "uk": "Огляд і знімки",
+            "en": "Examination and imaging"
+          },
+          "body": {
+            "uk": "Огляньте шкіру та перевірте перфузію кисти. Задокументуйте чутливість і рухи, особливо функцію серединного нерва, до й після репозиції. Наростання неврологічного дефіциту потребує термінової повторної оцінки. Виконайте пулюївські знімки зап’ястка в задньопередній і бічній проєкціях.",
+            "en": "Inspect the skin and assess hand perfusion. Record sensation and motor function, particularly median nerve function, before and after reduction. Reassess progressive neurological deficits urgently. Obtain posteroanterior and lateral radiographs centred on the wrist."
+          }
+        },
+        {
+          "title": {
+            "uk": "Показання до обговорення фіксації",
+            "en": "When to discuss fixation"
+          },
+          "body": {
+            "uk": "За даними AAOS/ASSH, у пацієнтів молодшого віку, переважно до 65 років, на користь операції свідчить хоча б одна ознака після репозиції. Це вкорочення променевої кістки понад 3 мм, тильний нахил понад 10° або внутрішньосуглобове зміщення чи сходинка понад 2 мм. Врахуйте функціональні потреби. За долонного зміщення розгляньте відкриту репозицію й фіксацію пластиною.",
+            "en": "In younger adults, generally under 65 in the AAOS/ASSH evidence, any of three findings after reduction supports fixation. Look for radial shortening over 3 mm, dorsal tilt over 10° or articular displacement or step-off over 2 mm. Consider functional demands. For volar displacement, consider open reduction and plate fixation."
+          }
+        },
+        {
+          "title": {
+            "uk": "Консервативне лікування",
+            "en": "Nonoperative treatment"
+          },
+          "body": {
+            "uk": "У пацієнтів віком від 65 років за тильного зміщення без значної деформації чи неврологічного дефіциту розгляньте консервативне лікування. Ґіпсову пов’язку моделюйте в трьох точках, утримуючи зап’ясток у нейтральному положенні без форсованого долонного згинання. За стабільного перелому й зменшення болю розгляньте ранні рухи зі знімним ортезом.",
+            "en": "From age 65, consider nonoperative care for dorsal displacement without major deformity or neurological compromise. Use three-point cast moulding with the wrist neutral and avoid forced palmar flexion. For stable fractures, consider early movement using a removable support as pain settles."
+          }
+        },
+        {
+          "title": {
+            "uk": "Контроль після репозиції",
+            "en": "Review after reduction"
+          },
+          "body": {
+            "uk": "Організуйте огляд ортопеда впродовж 72 годин. Повторіть знімки через 1–2 тижні після травми чи репозиції, якщо перелом потенційно нестабільний і повторне зміщення змінить тактику на оперативну. Після низькоенергетичної травми оцініть ризик падінь і стан кісткової тканини.",
+            "en": "Arrange fracture service review within 72 hours. Repeat films 1–2 weeks after injury or manipulation if the pattern may be unstable and redisplacement would prompt surgery. Assess falls risk and bone health after a low-energy injury."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "label": "AAOS / ASSH · Management of Distal Radius Fractures, 2020",
+          "url": "https://www.aaos.org/globalassets/quality-and-practice-resources/distal-radius/drfcpg.pdf"
+        },
+        {
+          "label": "BOASt · The Management of Distal Radial Fractures, 2017",
+          "url": "https://www.boa.ac.uk/resource/boast-16-pdf.html"
+        }
+      ],
+      "reviewed": "2026-12-19"
+    },
+    {
+      "id": "tibial-rust",
+      "title": {
+        "uk": "RUST після інтрамедулярної фіксації великогомілкової кістки",
+        "en": "RUST after tibial shaft nailing"
+      },
+      "keywords": [
+        "RUST",
+        "зрощення",
+        "незрощення",
+        "мозоль",
+        "великогомілкова кістка",
+        "діафіз",
+        "діяфіз",
+        "стрижень",
+        "остеосинтез",
+        "контроль",
+        "рентген",
+        "рентґен",
+        "пулюй",
+        "X-ray",
+        "radiograph",
+        "IM nail",
+        "IMN",
+        "tibia",
+        "union",
+        "healing",
+        "follow-up",
+        "callus",
+        "пулюївське обстеження",
+        "пулюївські знімки",
+        "xray",
+        "radiographs",
+        "рентгенографія",
+        "зрощення перелому"
+      ],
+      "sections": [
+        {
+          "title": {
+            "uk": "Коли оглядати",
+            "en": "Review schedule"
+          },
+          "body": {
+            "uk": "Після інтрамедулярного остеосинтезу перелому діяфіза великогомілкової кістки орієнтуйтеся на огляди через 2, 6 і 12 тижнів, далі кожні 6–12 тижнів до зрощення й відновлення функції. Оцініть рану, біль під час навантаження, ходу, обсяг рухів у колінному та надп’ятково-гомілковому суглобах.",
+            "en": "After intramedullary nailing of a tibial shaft fracture, consider review at 2, 6 and 12 weeks, then every 6–12 weeks until union and functional recovery. Assess the wound, pain on loading, gait and knee and ankle motion."
+          }
+        },
+        {
+          "title": {
+            "uk": "Чотири кортикальні поверхні",
+            "en": "Four cortices"
+          },
+          "body": {
+            "uk": "Порівняйте пулюївські знімки в однакових проєкціях. На передньозадньому знімку оцініть медіальну та латеральну поверхні, на бічному — передню та задню. Якщо хоча б однієї поверхні не видно, зазначте це й залиште загальну суму невизначеною.",
+            "en": "Compare films in matching projections. Score the medial and lateral cortices on the anteroposterior view and the anterior and posterior cortices on the lateral view. If any cortex is obscured, document this and leave the total unreported."
+          }
+        },
+        {
+          "title": {
+            "uk": "Як нараховувати бали",
+            "en": "Scoring each cortex"
+          },
+          "body": {
+            "uk": "1 бал — видно лінію перелому, кістковий мозоль відсутній.\n2 бали — є кістковий мозоль, лінію перелому ще видно.\n3 бали — сформувався суцільний кістковий місток без видимої лінії перелому в ньому.\nСума становить 4–12 балів. Порівнюйте також зміни кожної поверхні окремо.",
+            "en": "1 point — visible fracture line without callus.\n2 points — callus present with a visible fracture line.\n3 points — continuous bridging callus with no fracture line through the bridge.\nThe total ranges from 4 to 12. Track changes at each cortex individually."
+          }
+        },
+        {
+          "title": {
+            "uk": "Навантаження й позаплановий огляд",
+            "en": "Loading and earlier review"
+          },
+          "body": {
+            "uk": "Визначайте навантаження з огляду на стабільність фіксації, характер перелому, стан м’яких тканин і біль. Окремий бал RUST не визначає дозволеного навантаження. За посилення болю, нових виділень із рани, втрати осі або пошкодження фіксатора огляньте пацієнта позапланово.",
+            "en": "Base loading on fixation stability, fracture pattern, soft tissues and pain. A RUST score alone cannot determine permitted weight bearing. Review sooner for increasing pain, new wound drainage, loss of alignment or hardware failure."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "label": "Whelan et al. · J Trauma, 2010",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19996801/"
+        },
+        {
+          "label": "RUST · Bone & Joint Research, 2016",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5009237/"
+        },
+        {
+          "label": "AO Surgery Reference · Tibial shaft nailing, aftercare",
+          "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/tibial-shaft/basic-technique/nailing-without-image-intensification"
+        }
+      ],
+      "reviewed": "2026-12-19"
+    }
+  ]
+}

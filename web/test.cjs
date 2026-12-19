@@ -14,6 +14,25 @@ calc('mess',[2,2,7,1,35],/8/);
 calc('lrinec',[180,18,12,132,100,8],/8 \/ 13/);
 calc('renal',[60,0,1,72],/CrCl: 80 mL\/min/);
 calc('renal',[60,0,1,''],/G2/);
+for(const lang of ['uk','en']){
+    function report(age,creatinine,value,category) {
+        const r=a.calculate('renal',[String(age),'0',String(creatinine),''],lang);
+        assert.equal(r.complete,true);
+        assert.equal(r.result, value+' mL/min/1.73 m² · '+category);
+        assert.ok(r.meaning.startsWith(category+' '));
+    }
+    report(69,'1,64',45,'G3a');
+    // Use inputs either side of each rounding boundary in the adult male equation.
+    const categories=['G5','G4','G3b','G3a','G2','G1'];
+    [15,30,45,60,90].forEach((cutoff,i)=>{
+        const scrFor=raw=>0.9 * Math.pow((142 * Math.pow(0.9938,40))/raw, 1/1.2);
+        report(40,scrFor(cutoff-0.51),cutoff-1,categories[i]);
+        report(40,scrFor(cutoff-0.49),cutoff,categories[i+1]);
+    });
+    for(const value of ['','0','4']){
+        assert.equal(a.calculate('rust',['tibia','1','2','2',value],lang).complete,false);
+    }
+}
 calc('rust',['tibia',3,2,2,1],/8 \/ 12/);
 calc('traction',[0,70,5],/7/);
 assert.match(a.calculate('traction',['0','70','5'],'en').meaning,/do not apply/);

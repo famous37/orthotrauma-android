@@ -1,17 +1,19 @@
 plugins { id("com.android.application"); id("org.jetbrains.kotlin.android"); id("org.jetbrains.kotlin.plugin.compose") }
 val signingPath = System.getenv("ORTHO_KEYSTORE_PATH")
 val signingPassword = System.getenv("ORTHO_KEYSTORE_PASSWORD")
-val play = providers.gradleProperty("distribution").orNull == "play"
+val distribution = providers.gradleProperty("distribution").orNull ?: "github"
+val internalApk = distribution == "internal"
 android {
  namespace = "com.drshlemko.orthotrauma"
  compileSdk = 36
  defaultConfig {
-  applicationId = "com.drshlemko.orthotrauma"
+  applicationId = if (internalApk) "com.drshlemko.orthotrauma.internal" else "com.drshlemko.orthotrauma"
   minSdk = 26
   targetSdk = 36
-  versionCode = 103
-  versionName = "1.0.3"
-  buildConfigField("boolean", "GITHUB_UPDATES", (!play).toString())
+  versionCode = 110
+  versionName = "1.1.0-internal.1"
+  manifestPlaceholders["orthoLabel"] = if (internalApk) "OrthoTrauma Test" else "OrthoTrauma"
+  buildConfigField("boolean", "GITHUB_UPDATES", (distribution == "github").toString())
  }
  buildFeatures { compose = true; buildConfig = true }
  signingConfigs {
