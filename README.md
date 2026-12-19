@@ -1,5 +1,11 @@
 # OrthoTrauma — Clinical Reference
 
+**1.1.0-internal.1 · Тестова гілка / Internal branch**
+
+[Збірки й перевірки / Builds and checks](https://github.com/famous37/orthotrauma-android/actions/workflows/internal.yml?query=branch%3Atest%2F1.1-internal) · [Інструкція / Test guide](docs/internal-1.1.md) · [План / Roadmap](docs/roadmap-1.1-2.0.md)
+
+Google Play і посилання на стабільний APK нижче ведуть до публічного випуску. The links below point to the public release.
+
 **Orthopaedics and trauma surgery | Ортопедія і травматологія**
 
 [![Google Play](https://img.shields.io/badge/Google%20Play-Download-34A853?logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.drshlemko.orthotrauma)
@@ -16,7 +22,7 @@ OrthoTrauma is a free bilingual clinical and educational reference for orthopaed
 - English and Ukrainian navigation, search, bookmarks and comfortable reading modes.
 - Light, dark and AMOLED themes. No account required.
 
-Online reference materials require an internet connection; native clinical calculators work offline.
+The 16 calculators and 8 bundled guides work offline. The full website and external references require internet access. Use unified local search, favorite tools and guides, and compare two RUST examinations in one session.
 
 ## Українська
 
@@ -28,7 +34,7 @@ OrthoTrauma — безкоштовний двомовний клінічний �
 - Українська й англійська навігація, пошук, закладки та зручний режим читання.
 - Світла, темна й AMOLED теми. Без обов'язкової реєстрації.
 
-Для перегляду онлайн-матеріалів потрібне підключення до інтернету. Вбудовані клінічні калькулятори працюють офлайн.
+Без мережі доступні 16 калькуляторів і 8 двомовних статей. Працюють спільний пошук, обране й порівняння двох обстежень RUST у межах сеансу. Для перегляду повного сайту та першоджерел потрібен інтернет.
 
 ---
 

@@ -62,6 +62,10 @@ def main():
     assert shell('settings','get','global','airplane_mode_on')=='1'
     adb('logcat','-c')
     launch()
+    locate('OrthoTrauma')
+    if any(node.get('content-desc')=='Switch to English' for node in tree()):
+        snapshot('00-home-uk')
+        tap('Switch to English')
     locate('Offline library')
     snapshot('01-home-en')
     tap('Offline library')
@@ -81,7 +85,8 @@ def main():
     tap('android.widget.EditText','class')
     shell('input','text','creatinine')
     time.sleep(.8)
-    shell('input','keyevent','KEYCODE_ENTER')
+    if 'mInputShown=true' in shell('dumpsys','input_method'):
+        shell('input','keyevent','KEYCODE_BACK')
     time.sleep(.6)
     tap('eGFR / CrCl')
     locate('Додати до обраного · eGFR / CrCl')
