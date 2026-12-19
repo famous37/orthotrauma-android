@@ -49,7 +49,9 @@ const scoreIndex=new Map(all.map(c=>[c.id,normalize([
  c.id,c.title,both(c.subtitle),...(library?.tools?.[c.id]||[])
 ].join(' '))]));
 const articleIndex=new Map(articles.map(a=>[a.id,normalize([
- both(a.title),...a.keywords,...a.sections.map(s=>both(s.title)+' '+both(s.body))
+ both(a.title),...a.keywords,...a.sections.flatMap(s=>[
+  both(s.title),both(s.body),...(s.figure?[both(s.figure.title),both(s.figure.alt),...s.figure.legend.map(both)]:[])
+ ]),...(a.case?[both(a.case.question),both(a.case.answer)]:[])
 ].join(' '))]));
 function matches(index,id,q){
  const text=index.get(id);
@@ -314,6 +316,25 @@ function articleList(m){
   return found.length;
  });
 }
+function appendGuidePlate(root,plate){
+ const svg=globalThis.orthoFigures?.[plate.id];
+ if(!svg)return;
+ const img=h('img');
+ // The adjacent visible description and numbered key carry the accessible text.
+ img.alt='';
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+ const entries=h('ol');
+ for(const label of plate.legend)entries.append(h('li',l(label)));
+ const caption=append(h('figcaption'),entries,h('p',l(plate.alt),'muted'));
+ root.append(append(h('figure',null,'guide-plate'),h('h3',l(plate.title)),img,caption));
+}
+function appendGuideCase(root,example){
+ const details=append(h('details'),h('summary',t('Показати відповідь','Show answer')),h('p',l(example.answer)));
+ const setLabel=()=>{details.querySelector('summary').textContent=details.open?t('Сховати відповідь','Hide answer'):t('Показати відповідь','Show answer')};
+ details.ontoggle=setLabel;
+ setLabel();
+ root.append(append(h('section',null,'guide-case'),h('h2',t('Клінічний випадок','Clinical case')),h('p',l(example.question)),details));
+}
 function article(m,id,fromDuty=false){
  const a=articles.find(a=>a.id===id);
  if(!a)return articleList(m);
@@ -338,7 +359,11 @@ function article(m,id,fromDuty=false){
    text.append(links);
   }
  }
- for(const s of a.sections)append(text,h('h2',l(s.title)),h('p',l(s.body),'prose'));
+ for(const s of a.sections){
+  append(text,h('h2',l(s.title)),h('p',l(s.body),'prose'));
+  if(s.figure)appendGuidePlate(text,s.figure);
+ }
+ if(a.case)appendGuideCase(text,a.case);
  text.append(h('h2',t('Першоджерела','References')));
  for(const s of a.sources)if(/^https:\/\//.test(s.url))text.append(append(h('p'),link(s.label,s.url)));
  append(m,toolbar,text);
@@ -739,7 +764,12 @@ function render(){
  $('footer').replaceChildren(h('p',t('Для медичних фахівців. Не замінює клінічне рішення.',
   'For healthcare professionals. Does not replace clinical judgment.')),link('Dr. Vasyl Shlemko',site));
 }
-$('language').onclick=()=>{lang=lang==='uk'?'en':'uk';put('lang',lang);render()};
+$('language').onclick=()=>{
+ const answerOpen=document.querySelector('.guide-case details')?.open;
+ lang=lang==='uk'?'en':'uk';put('lang',lang);render();
+ const example=document.querySelector('.guide-case details');
+ if(answerOpen && example)example.open=true;
+};
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0);$('main').focus({preventScroll:true})});
 document.querySelector('.skip').onclick=e=>{e.preventDefault();$('main').focus()};
 render();

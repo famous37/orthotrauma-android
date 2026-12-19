@@ -1,6 +1,7 @@
 from pathlib import Path
 import shutil, json, xml.etree.ElementTree as ET, hashlib
 from PIL import Image
+from guide_art import guide_art
 root=Path("..")
 src=root/"app/src/main/res"
 out=Path("dist")
@@ -26,7 +27,7 @@ ns="{http://schemas.android.com/apk/res/android}"
 icons={}
 for p in (src/"drawable").glob("*.xml"):
     tree=ET.parse(p).getroot()
-    if tree.tag!="vector": continue
+    if tree.tag!="vector" or p.stem.startswith("guide_"): continue
     import html
     w=tree.attrib.get(ns+"viewportWidth","24");h=tree.attrib.get(ns+"viewportHeight","24")
     paths=[]
@@ -42,7 +43,8 @@ def compact(value):
 (out/"library.js").write_text(
     "globalThis.orthoLibrary="+compact(library)+";\n"+
     "globalThis.orthoAtlas="+compact(atlas)+";\n"+
-    "globalThis.orthoIcons="+compact(icons)+";\n", encoding="utf-8"
+    "globalThis.orthoIcons="+compact(icons)+";\n"+
+    "globalThis.orthoFigures="+compact(guide_art(src/"drawable"))+";\n", encoding="utf-8"
 )
 shutil.copyfile(root/"PRIVACY_POLICY.md",out/"privacy.txt")
 h=hashlib.sha256()

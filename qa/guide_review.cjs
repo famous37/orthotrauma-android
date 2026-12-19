@@ -1,0 +1,63 @@
+'use strict';
+const {chromium}=require('playwright-core');
+const fs=require('node:fs'), assert=require('node:assert/strict');
+const {pathToFileURL}=require('node:url');
+const data=JSON.parse(fs.readFileSync('app/src/main/assets/library.json','utf8'));
+const {execFileSync}=require('node:child_process');
+const art=JSON.parse(execFileSync('python3',['-c',"from web.guide_art import guide_art; import json;print(json.dumps(guide_art('app/src/main/res/drawable')))"]));
+fs.mkdirSync('review',{recursive:true});
+(async()=>{
+ const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome'});
+ try {
+  for(const [width,scale,theme] of [[320,1.3,'light'],[390,1,'light'],[768,1.3,'dark'],[1280,1,'dark']]){
+   const page=await browser.newPage({viewport:{width,height:820},offline:true,colorScheme:theme});
+   page.setDefaultTimeout(3500);
+   const errors=[];
+   page.on('pageerror',e=>errors.push(e.message));
+   page.on('request',r=>{if(/^https?:/.test(r.url()))errors.push(r.url())});
+   const check=async label=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),label);
+   await page.goto(pathToFileURL('docs/OrthoTrauma-guides-01.html').href);
+   await page.evaluate(s=>document.documentElement.style.fontSize=s*100+'%',scale);
+   await page.evaluate(()=>document.querySelectorAll('details').forEach(n=>n.open=true));
+   assert.equal(await page.locator('figure svg').count(),6);
+   await check('editorial document');
+   await page.click('#uk-1 a[href="#en-1"]');
+   assert.ok(page.url().endsWith('#en-1'));
+   if(width===390)await page.locator('#uk-1').screenshot({path:'review/proof.png'});
+   // Exercise only the checked-in reader source with local fixtures, no app build.
+   await page.goto('about:blank');
+   await page.setContent('<html><body><a class="skip"></a><button id="language"></button><main id="main"></main><nav id="nav"></nav><footer id="footer"></footer></body></html>');
+   await page.addStyleTag({path:'web/site/style.css'});
+   await page.evaluate(({data,art})=>{globalThis.orthoLibrary=data;globalThis.orthoFigures=art},{data,art});
+   await page.addScriptTag({path:'web/site/app.js'});
+   assert.deepEqual(errors,[]);
+   for(const locale of ['uk','en']){
+    await page.evaluate(({scale,theme,locale})=>{lang=locale; font=scale*100; globalThis.setPalette=theme;},{scale,theme,locale});
+    await page.evaluate(()=>{theme=globalThis.setPalette});
+    for(const a of data.articles){
+      await page.evaluate(id=>{const m=document.getElementById('main');m.replaceChildren();appearance();article(m,id,false)},a.id);
+      assert.equal(await page.locator('article h1').textContent(),a.title[locale]);
+      assert.deepEqual(await page.locator('article .prose').allTextContents(),a.sections.map(s=>s.body[locale]));
+      assert.deepEqual(await page.locator('article a').evaluateAll(ns=>ns.map(n=>n.getAttribute('href'))),a.sources.map(s=>s.url));
+      const f=a.sections.find(x=>x.figure)?.figure;
+      assert.equal(await page.locator('article img').count(),f?1:0);
+      if(f){
+        await page.locator('figure img').evaluate(img=>img.decode());
+        assert.deepEqual(await page.locator('figure li').allTextContents(),f.legend.map(x=>x[locale]));
+        const answer=page.locator('.guide-case details p');
+        assert.equal(await answer.isVisible(),false);
+        await page.locator('summary').click();
+        assert.equal(await answer.textContent(),a.case.answer[locale]);
+        assert.ok(await answer.isVisible());
+        assert.ok(await page.evaluate(q=>matches(articleIndex,q.id,q.word),{id:a.id,word:f.legend[1][locale]}));
+        if(width===390 || width===320 || width===768)await page.locator('figure').screenshot({path:'review/'+width+'-'+locale+'-'+f.id+'.png'});
+      }
+      await check(a.id+' '+width+' '+locale);
+    }
+   }
+   assert.deepEqual(errors,[]);
+   console.log('PASS',width,scale,theme,'both languages, all 16 source articles and editorial proof');
+   await page.close();
+  }
+ } finally {await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

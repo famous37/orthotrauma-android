@@ -324,7 +324,11 @@
         "soft tissue cover",
         "відкриті переломи довгих кісток",
         "open tibia",
-        "відкритий перелом гомілки"
+        "відкритий перелом гомілки",
+        "відкрита рана",
+        "пункційна рана",
+        "TIG",
+        "профілактика правця"
       ],
       "sections": [
         {
@@ -333,38 +337,83 @@
             "en": "First priorities"
           },
           "body": {
-            "uk": "Зупиніть кровотечу й усуньте загрози життю. Якщо антибіотик ще не введено, введіть його внутрішньовенно негайно за місцевим протоколом, бажано впродовж години від травми. Зафіксуйте час травми та введення препарату. Перевірте щеплення проти правця й показання до вакцинації та протиправцевого імуноглобуліну.",
-            "en": "Control bleeding and address life threats. Give intravenous antibiotic prophylaxis immediately per local guidance if not already given, ideally within an hour of injury. Record both times. Check tetanus immunisation and assess the need for a vaccine and tetanus immune globulin."
+            "uk": "Зупиніть загрозливу кровотечу й усуньте інші загрози життю. Рану в ділянці перелому вважайте ознакою відкритого перелому, навіть якщо крізь неї не видно кістки.\n\nЯкщо антибіотик ще не ввели, розпочніть внутрішньовенну профілактику негайно за місцевим протоколом. Ціль — перша доза впродовж години від травми. Запишіть час травми й час першої дози.",
+            "en": "Control life-threatening bleeding and address other immediate threats to life. Treat a fracture with a wound in the same area as open, even when no bone is visible.\n\nIf prophylaxis has not yet been given, start IV antibiotics immediately according to the local protocol. Aim for the first dose within one hour of injury. Record the time of injury and the first dose."
           }
         },
         {
           "title": {
-            "uk": "Рана й іммобілізація",
-            "en": "Wound protection and splinting"
+            "uk": "Що можна оцінити під час першого огляду",
+            "en": "What to look for on first exposure"
           },
           "body": {
-            "uk": "Видаліть лише грубі забруднення. Не промивайте рану в приймальному відділенні. Накрийте її марлею, змоченою фізіологічним розчином, та герметичною плівкою. Відновіть вісь кінцівки й накладіть шину. До й після втручання запишіть час, пульсацію, чутливість і рухову функцію з обох боків.",
-            "en": "Remove gross debris only. Avoid irrigation in the emergency department. Apply saline-moistened gauze under an occlusive film. Realign and splint the limb. Before and after intervention, document pulses, sensation and motor function on both sides with the examination times."
+            "uk": "Уточніть механізм травми й характер забруднення. Огляньте шкіру з усіх боків. Зафіксуйте розташування рани, стан її країв і видиме забруднення. За можливости сфотографуйте рану під час першого огляду за правилами закладу. Розмір шкірного дефекту може приховувати значне глибоке ушкодження.",
+            "en": "Ask about the mechanism and contamination. Inspect all sides of the limb. Document the site, wound margins and visible debris. Photograph the wound at first exposure under the institution’s clinical photography policy where possible. A small skin defect can conceal extensive deep injury."
+          },
+          "figure": {
+            "id": "guide_open",
+            "title": {
+              "uk": "Як рана сполучається з переломом",
+              "en": "How the wound reaches the fracture"
+            },
+            "alt": {
+              "uk": "Поздовжній зріз. Від невеликої рани шкіри косий канал проходить крізь м’які тканини до щілини перелому.",
+              "en": "Longitudinal view. An oblique tract connects a small skin wound to the fracture through soft tissue."
+            },
+            "legend": [
+              {
+                "uk": "Невелика рана шкіри",
+                "en": "Small skin wound"
+              },
+              {
+                "uk": "Рановий канал у м’яких тканинах",
+                "en": "Wound tract through soft tissue"
+              },
+              {
+                "uk": "Щілина перелому",
+                "en": "Fracture gap"
+              }
+            ]
           }
         },
         {
           "title": {
-            "uk": "Переведення й хірургічна обробка",
-            "en": "Transfer and debridement"
+            "uk": "Пов’язка, репозиція і шина",
+            "en": "Dressing, realignment and splinting"
           },
           "body": {
-            "uk": "Одразу залучіть ортопеда й пластичного хірурга. За відсутности такої допомоги терміново узгодьте переведення. Ішемія, компартмент-синдром або значне забруднення, зокрема ґрунтом чи стічними водами, потребують негайної операції. За BOAST інші ізольовані високоенергетичні переломи обробіть у межах 12 годин від травми, низькоенергетичні — у межах 24 годин.",
-            "en": "Involve orthopaedic and plastic surgeons immediately. Arrange urgent transfer if combined care is unavailable. Operate immediately for ischaemia, compartment syndrome or heavy contamination such as farm soil or sewage. BOAST targets for other injuries are debridement within 12 hours of injury for isolated high-energy fractures and 24 hours for low-energy fractures."
+            "uk": "Приберіть лише грубі сторонні забруднення. До оперативної обробки не промивайте рану в приймальному відділенні. Накрийте її стерильною марлею, змоченою фізіологічним розчином, і герметичною плівкою.\n\nДо відновлення осі та після шинування порівняйте обидві кінцівки. Запишіть час, пульс на кожній доступній дистальній артерії, чутливість і рухи в зоні кожного нерва. Якщо пульс не відновився, негайно залучіть судинного хірурга для ревізії.",
+            "en": "Remove only gross debris. Avoid emergency department irrigation before operative debridement. Apply sterile saline-moistened gauze under an occlusive film.\n\nCompare both limbs before realignment and after splinting. Document the time, each accessible distal pulse and motor and sensory function by nerve. Persistent absence of a palpable pulse requires immediate surgical exploration with vascular input."
           }
         },
         {
           "title": {
-            "uk": "Фіксація та закриття",
-            "en": "Fixation and cover"
+            "uk": "Коли потрібна операційна",
+            "en": "Timing of debridement"
           },
           "body": {
-            "uk": "Остаточний внутрішній остеосинтез виконуйте лише за можливости відразу закрити дефект м’яких тканин. Якщо під час першої обробки рану закрити неможливо, заплануйте остаточне покриття впродовж 72 годин від травми.",
-            "en": "Use definitive internal fixation only if definitive soft tissue cover can follow immediately. If cover is not feasible during initial debridement, achieve it within 72 hours of injury."
+            "uk": "Одразу узгодьте з ортопедом і пластичним хірургом обробку, фіксацію й покриття дефекту. Якщо такої допомоги немає, організуйте термінове переведення. Відлік за BOAST починається від травми.\n\nНегайно — при ішемії, компартмент-синдромі або значному забрудненні, зокрема сільськогосподарському, водному чи стічними водами.\nДо 12 годин — при інших ізольованих високоенергетичних відкритих переломах.\nДо 24 годин — при решті низькоенергетичних відкритих переломів.",
+            "en": "Plan debridement, fixation and cover with orthopaedic and plastic surgeons from the start. Arrange urgent transfer if combined care is unavailable. BOAST timings run from injury.\n\nImmediately for ischaemia, compartment syndrome or heavy contamination, including agricultural, aquatic or sewage exposure.\nWithin 12 hours for other isolated high-energy open fractures.\nWithin 24 hours for remaining low-energy open fractures."
+          }
+        },
+        {
+          "title": {
+            "uk": "Фіксація і покриття дефекту",
+            "en": "Fixation and soft tissue cover"
+          },
+          "body": {
+            "uk": "Після обробки перед наступним етапом тієї самої операції змініть інструменти, повторно обробіть операційне поле й накрийте його стерильною білизною. Остаточну внутрішню фіксацію виконуйте лише за можливости відразу забезпечити остаточне покриття. Якщо під час первинної обробки дефект не закрито, забезпечте покриття в межах 72 годин від травми.",
+            "en": "After debridement, use fresh instruments and repeat skin preparation and draping before the next procedure in the same session. Proceed to definitive internal fixation only when definitive cover can follow immediately. If cover is deferred at initial debridement, achieve it within 72 hours of injury."
+          }
+        },
+        {
+          "title": {
+            "uk": "Правець — окреме рішення",
+            "en": "Tetanus is a separate decision"
+          },
+          "body": {
+            "uk": "За CDC відкритий перелом належить до ран високого ризику. За завершеного первинного курсу й останньої дози менш ніж 5 років тому додаткова доза вакцини не потрібна. Якщо минуло 5 років або більше, показана ревакцинація.\n\nЯкщо анамнез невідомий, щеплень не було або курс незавершений, показані вакцина й людський протиправцевий імуноглобулін (TIG). При ВІЛ-інфекції або тяжкому імунодефіциті TIG показаний незалежно від щеплень. Профілактична доза TIG за CDC — 250 МО внутрішньом’язово одноразово. Звірте з національним протоколом.",
+            "en": "CDC classifies open fractures as dirty or major wounds. After a complete primary series, no vaccine dose is needed if the last dose was less than 5 years ago. Give a booster if 5 years or more have elapsed.\n\nWith unknown, absent or incomplete primary immunisation, give vaccine and human tetanus immune globulin (TIG). HIV infection or severe immunodeficiency also warrants TIG regardless of vaccination history. CDC prophylaxis is 250 IU of TIG intramuscularly once. Check the national protocol."
           }
         }
       ],
@@ -380,9 +429,23 @@
         {
           "label": "CDC · Tetanus prophylaxis (2026)",
           "url": "https://www.cdc.gov/tetanus/hcp/clinical-guidance/"
+        },
+        {
+          "label": "AAOS · Open fractures",
+          "url": "https://www.orthoinfo.org/diseases--conditions/broken-bones/open-fractures/"
         }
       ],
-      "reviewed": "2026-12-19"
+      "reviewed": "2026-12-19",
+      "case": {
+        "question": {
+          "uk": "Перелом гомілки з точковою раною, значно забрудненою стічними водами. Чи можна чекати добу через низьку енергію травми?",
+          "en": "A low-energy tibial fracture with a puncture wound heavily contaminated by sewage. Can debridement wait 24 hours?"
+        },
+        "answer": {
+          "uk": "Ні. За значного забруднення потрібна негайна обробка. У цьому випадку термін визначає забруднення рани, навіть якщо дефект шкіри малий.",
+          "en": "No. Heavy contamination calls for immediate debridement. In this case the exposure determines urgency even though the skin wound is small."
+        }
+      }
     },
     {
       "id": "acute-compartment-syndrome",
@@ -403,47 +466,100 @@
         "ΔP",
         "delta P",
         "passive stretch",
-        "crush injury"
+        "crush injury",
+        "камбалоподібний м’яз",
+        "глибоке заднє ложе",
+        "soleus",
+        "deep posterior compartment"
       ],
       "sections": [
         {
           "title": {
-            "uk": "Коли запідозрити",
-            "en": "When to suspect it"
+            "uk": "Коли діяти негайно",
+            "en": "When to act immediately"
           },
           "body": {
-            "uk": "Непропорційно сильний біль, зростання потреби в знеболенні й біль за пасивного розтягнення м’язів вимагають негайного огляду хірурга. Збережений дистальний пульс не виключає синдрому. За чітких клінічних ознак гострого синдрому негайно виконайте декомпресію, не чекаючи вимірювання тиску.",
-            "en": "Pain disproportionate to the injury, increasing analgesic requirements and pain on passive muscle stretch warrant immediate surgical review. A palpable distal pulse does not exclude the syndrome. If the clinical diagnosis is clear, decompress immediately without waiting for pressure readings."
+            "uk": "Негайно залучіть хірурга, якщо після травми чи операції біль посилюється попри знеболення, не відповідає тяжкості ушкодження або різко зростає при пасивному розтягненні м’язів. Якщо клінічний діягноз очевидний, декомпресію виконуйте без очікування на вимірювання тиску.\n\nПульс на стопі може зберігатися, коли капілярного кровоплину в м’язах і нервах уже недостатньо. Не чекайте зникнення пульсу чи появи паралічу.",
+            "en": "After injury or surgery, escalating pain despite analgesia, pain out of proportion or marked pain on passive muscle stretch warrants immediate surgical review. A clear clinical diagnosis requires immediate decompression without waiting for pressure measurements.\n\nA foot pulse may persist when capillary flow to muscle and nerve is already inadequate. Do not wait for loss of pulse or paralysis."
           }
         },
         {
           "title": {
-            "uk": "Повторні огляди",
-            "en": "Serial examinations"
+            "uk": "Підозра зберігається, висновок ще неясний",
+            "en": "When the diagnosis is still uncertain"
           },
           "body": {
-            "uk": "За підозри розсічіть усі шари циркулярної пов’язки до шкіри. Підніміть кінцівку до рівня серця. Повторно огляньте в межах 30 хвилин, а за погіршення — негайно. У пацієнтів групи ризику щогодини фіксуйте час, стан свідомости, біль, відповідь на знеболення, кровообіг, чутливість і рухи.",
-            "en": "If suspected, release circumferential dressings through all layers down to the skin. Position the limb at heart level. Reassess within 30 minutes or immediately if worsening. In patients at risk, record hourly findings with time, consciousness level, pain, response to analgesia, perfusion, sensation and movement."
+            "uk": "Розсічіть усі циркулярні шари пов’язки й підкладки до шкіри. Розташуйте кінцівку на рівні серця. Повторіть огляд у межах 30 хвилин, а при погіршенні — одразу.\n\nУ пацієнта групи ризику щогодини записуйте час, стан свідомости, біль, відповідь на знеболення, кровоплин, чутливість і рухи. Зазначте, що змінилося, хто ухвалив рішення й коли наступний огляд.",
+            "en": "Split every circumferential layer, including padding, down to the skin. Position the limb at heart level. Reassess within 30 minutes or immediately if symptoms worsen.\n\nFor patients at risk, record the time, level of consciousness, pain, response to analgesia, perfusion, sensation and movement hourly. State what changed, who made the decision and when to reassess."
           }
         },
         {
           "title": {
-            "uk": "Якщо огляд ненадійний",
-            "en": "When examination is unreliable"
+            "uk": "Якщо больову відповідь оцінити неможливо",
+            "en": "When pain cannot be assessed reliably"
           },
           "body": {
-            "uk": "За порушення свідомости чи регіонарної блокади залучіть досвідченого ортопеда. Розгляньте вимірювання тиску в усіх підозрілих ложах одночасно з артеріальним тиском. ΔP = діастолічний артеріальний тиск мінус тиск у ложі. За BOAST ΔP < 30 мм рт. ст. означає підвищений ризик. Окремий показник оцінюйте разом із клінічною динамікою.",
-            "en": "With impaired consciousness or a regional block, involve a senior orthopaedic surgeon. Consider measuring pressures in every suspected compartment with concurrent blood pressure. ΔP equals diastolic blood pressure minus compartment pressure. BOAST considers ΔP below 30 mmHg a marker of increased risk. Interpret readings alongside the clinical course."
+            "uk": "За порушеної свідомости або реґіонарної блокади залучіть досвідченого ортопеда. Розгляньте вимірювання тиску в кожному підозрілому ложі з одночасною реєстрацією артеріального тиску. Після перелому великогомілкової кістки NICE радить пильний нагляд упродовж 48 годин після травми або фіксації. Якщо огляд ненадійний, розгляньте безперервний моніторинг тиску.",
+            "en": "With impaired consciousness or a regional block, involve a senior orthopaedic surgeon. Consider measuring pressure in every suspect compartment with concurrent blood pressure. For tibial fractures, NICE advises vigilance for 48 hours after injury or fixation. Consider continuous monitoring when the examination is unreliable."
           }
         },
         {
           "title": {
-            "uk": "Фасціотомія",
-            "en": "Fasciotomy"
+            "uk": "Як читати ΔP",
+            "en": "Interpreting ΔP"
           },
           "body": {
-            "uk": "Відкрийте всі уражені ложа й видаліть нежиттєздатні тканини. На гомілці декомпресуйте чотири ложа через два розрізи. Узгодьте лікування з пластичним хірургом у межах 24 годин після фасціотомії. Повторну ревізію виконайте в межах 72 годин або раніше за показаннями.",
-            "en": "Release all involved compartments and excise nonviable tissue. For the lower leg, use two incisions to decompress all four compartments. Discuss with plastic surgery within 24 hours of fasciotomy. Re-explore within 72 hours or sooner if indicated."
+            "uk": "Від діастолічного артеріального тиску відніміть тиск у конкретному ложі. Записуйте обидва значення, назву ложа й час.\n\nЗа BOAST різниця менш як 30 мм рт. ст. свідчить про підвищений ризик. Якщо тиск у самому ложі перевищує 40 мм рт. ст., терміново розгляньте декомпресію. Рішення про операцію чи подальший нагляд ухвалює старший ортопед з урахуванням клінічної динаміки.",
+            "en": "Subtract the pressure in the compartment being assessed from the diastolic blood pressure. Record both readings, the compartment and the time.\n\nBOAST associates a difference below 30 mmHg with increased risk. Consider urgent decompression if absolute compartment pressure exceeds 40 mmHg. The senior orthopaedic surgeon decides between surgery and continued monitoring in the context of the clinical trend."
+          }
+        },
+        {
+          "title": {
+            "uk": "Чотири ложа гомілки",
+            "en": "The four compartments of the leg"
+          },
+          "body": {
+            "uk": "Для гострого компартмент-синдрому гомілки BOAST рекомендує декомпресію всіх чотирьох лож через два розрізи. Передньобічний доступ відкриває переднє й бічне ложа. Задньомедіальний дає доступ до обох задніх лож.\n\nГлибоке заднє ложе лежить під камбалоподібним м’язом. Відкриття поверхневого заднього ложа саме по собі не підтверджує декомпресії глибокого.",
+            "en": "For acute compartment syndrome of the leg, BOAST recommends two incisions to decompress all four compartments. The anterolateral approach exposes the anterior and lateral compartments. The posteromedial approach gives access to both posterior compartments.\n\nThe deep posterior compartment lies beneath soleus. Releasing the superficial posterior compartment alone does not demonstrate release of the deep compartment."
+          },
+          "figure": {
+            "id": "guide_leg",
+            "title": {
+              "uk": "Поперечний зріз гомілки",
+              "en": "Cross-section of the leg"
+            },
+            "alt": {
+              "uk": "Спереду — вгорі. Великогомілкова кістка ліворуч на схемі, малогомілкова праворуч. Глибоке заднє ложе лежить між кістками та поверхневим заднім ложем.",
+              "en": "Anterior is up. The tibia is on the left of the diagram and the fibula on the right. The deep posterior compartment lies between the bones and the superficial posterior compartment."
+            },
+            "legend": [
+              {
+                "uk": "Переднє ложе",
+                "en": "Anterior compartment"
+              },
+              {
+                "uk": "Бічне ложе",
+                "en": "Lateral compartment"
+              },
+              {
+                "uk": "Глибоке заднє ложе",
+                "en": "Deep posterior compartment"
+              },
+              {
+                "uk": "Поверхневе заднє ложе",
+                "en": "Superficial posterior compartment"
+              }
+            ]
+          }
+        },
+        {
+          "title": {
+            "uk": "Після фасціотомії",
+            "en": "After fasciotomy"
+          },
+          "body": {
+            "uk": "Оцініть і задокументуйте життєздатність м’язів кожного ложа, видаліть нежиттєздатні тканини. Залучіть пластичного хірурга в межах 24 годин після фасціотомії. Заплануйте ревізію в межах 72 годин або раніше за показаннями.\n\nЗа пізнього виявлення синдрому ризик операції високий. Двоє старших хірургів мають спільно оцінити доцільність оперативного й консервативного лікування. Оцініть функцію нирок і потребу в нефропротекції.",
+            "en": "Document muscle viability and debridement in each compartment. Excise nonviable tissue. Discuss soft tissue management with a plastic surgeon within 24 hours of fasciotomy. Plan re-exploration within 72 hours or earlier if indicated.\n\nLate presentation carries substantial operative risk. Two senior surgeons should assess the individual balance of risks, including whether to manage nonoperatively. Assess and protect renal function."
           }
         }
       ],
@@ -453,15 +569,29 @@
           "url": "https://www.boa.ac.uk/resource/boast-10-pdf.html"
         },
         {
-          "label": "AO Surgery Reference · Compartment syndrome",
-          "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/further-reading/compartment-syndrome-arm"
+          "label": "AO Surgery Reference · Compartment syndrome in the leg, §§ 5–6",
+          "url": "https://surgeryreference.aofoundation.org/cmf/reconstruction/further-reading/compartment-syndrome-in-the-leg"
         },
         {
           "label": "Sussex Trauma Network · Compartment syndrome",
           "url": "https://www.bsuh.nhs.uk/stn/wp-content/uploads/sites/18/2019/07/STN-guidelines-compartment-syndrome.pdf"
+        },
+        {
+          "label": "NICE NG37 · 1.2.7",
+          "url": "https://www.nice.org.uk/guidance/ng37/chapter/recommendations"
         }
       ],
-      "reviewed": "2026-12-19"
+      "reviewed": "2026-12-19",
+      "case": {
+        "question": {
+          "uk": "Тиск у ложі залишається 35 мм рт. ст. Діастолічний тиск знизився з 80 до 60. Що змінилося?",
+          "en": "Compartment pressure remains 35 mmHg. Diastolic pressure falls from 80 to 60 mmHg. What has changed?"
+        },
+        "answer": {
+          "uk": "ΔP зменшилася з 45 до 25 мм рт. ст. Ризик зріс, хоча тиск у ложі не змінився. Негайно повторіть клінічну оцінку зі старшим ортопедом. Якщо діягноз очевидний, не відкладайте декомпресію.",
+          "en": "ΔP fell from 45 to 25 mmHg. Risk increased despite an unchanged compartment pressure. Reassess immediately with a senior orthopaedic surgeon. Do not delay decompression when the diagnosis is clear."
+        }
+      }
     },
     {
       "id": "limb-arterial-injury",
@@ -485,47 +615,87 @@
         "pulseless",
         "CTA",
         "shunt",
-        "tourniquet"
+        "tourniquet",
+        "асиметрія пульсу",
+        "доплер",
+        "вивих коліна",
+        "Doppler",
+        "knee dislocation"
       ],
       "sections": [
         {
           "title": {
-            "uk": "Контроль кровотечі",
-            "en": "Haemorrhage control"
+            "uk": "Спочатку зупиніть кровотечу",
+            "en": "Control bleeding first"
           },
           "body": {
-            "uk": "Застосуйте прямий тиск, тампонаду або турнікет за показаннями. Не затискайте судини наосліп. За гемодинамічної нестабільности й неконтрольованої кровотечі одночасно проводьте реанімаційні заходи та невідкладну операцію. Для надвиросткових переломів плечової кістки в дітей є окремий алгоритм.",
-            "en": "Use direct pressure, packing or a tourniquet as indicated. Avoid blind clamping. If bleeding is uncontrolled and the patient is unstable, proceed to emergency surgery alongside resuscitation. Children with supracondylar humeral fractures follow a separate pathway."
+            "uk": "Притисніть рану, за потреби застосуйте тампонаду або турнікет. Не затискайте судини наосліп. При неконтрольованій кровотечі й гемодинамічній нестабільності проводьте реанімаційні заходи одночасно з невідкладною операцією.\n\nЗалучіть ортопеда й судинного хірурга відразу при підозрі на артеріальне ушкодження. Якщо на місці відновити кровоплин неможливо, негайно узгодьте екстрене переведення.",
+            "en": "Apply direct pressure, wound packing or a tourniquet as indicated. Avoid blind clamping. When haemorrhage is uncontrolled and the patient is haemodynamically unstable, resuscitate and operate simultaneously.\n\nInvolve senior orthopaedic and vascular surgeons as soon as arterial injury is suspected. Activate emergency transfer immediately if local revascularisation is unavailable."
           }
         },
         {
           "title": {
-            "uk": "Перша оцінка",
-            "en": "Initial assessment"
+            "uk": "Деформація і відсутній пульс",
+            "en": "Deformity with an absent pulse"
           },
           "body": {
-            "uk": "Порівняйте пульс на обох кінцівках, перевірте чутливість і рухи, зазначте час. Якщо кінцівка деформована й пульсу немає, негайно відновіть вісь, вправте вивих за його наявности та накладіть шину. Повторіть і задокументуйте огляд. Залучіть ортопеда й судинного хірурга. Якщо відновити кровоплин на місці неможливо, негайно організуйте екстрене переведення.",
-            "en": "Compare pulses, sensation and movement bilaterally and note the time. Urgently realign a deformed pulseless limb, reduce any dislocation and splint. Repeat and record the examination. Involve orthopaedic and vascular surgeons. Activate emergency transfer immediately if local revascularisation is unavailable."
+            "uk": "Порівняйте пульс з обох боків. Назвіть артерію, перевірте рухи й чутливість за окремими нервами, запишіть час. Якщо кінцівка деформована й пульсу немає, негайно відновіть вісь, вправте вивих за його наявности й накладіть шину. Повторіть той самий огляд із зазначенням часу.\n\nУ дитини з надвиростковим переломом плечової кістки й теплою, добре перфузованою кистю без пульсу застосуйте окремий дитячий алгоритм.",
+            "en": "Compare pulses on the two sides. Name the artery, test movement and sensation by nerve and record the time. Immediately realign a deformed pulseless limb, reduce any dislocation and splint. Repeat and time the same examination.\n\nA child with a supracondylar humeral fracture and a warm, well-perfused but pulseless hand needs the separate paediatric pathway."
           }
         },
         {
           "title": {
-            "uk": "Ревізія чи КТ-ангіографія",
-            "en": "Exploration or CT angiography"
+            "uk": "Після репозиції — ревізія чи КТ-ангіографія?",
+            "en": "After reduction, exploration or CT angiography?"
           },
           "body": {
-            "uk": "Якщо після репозиції пульс не пальпується, кровотеча триває або гематома збільшується, негайно виконайте хірургічну ревізію. Якщо стан стабільний і немає цих ознак, але підозра зберігається, зокрема за ослабленого пульсу, виконайте КТ-ангіографію без затримки реваскуляризації.",
-            "en": "Proceed to immediate exploration if an absent palpable pulse, ongoing blood loss or an expanding haematoma persists after realignment. In stable patients without those signs but with persistent concern, such as a weaker pulse on the injured side, obtain CT angiography without delaying reperfusion."
+            "uk": "Негайна ревізія за NICE NG37. Достатньо однієї ознаки після репозиції — пульс не пальпується, кровотеча триває або гематома збільшується. Ангіографія не має затримувати відновлення кровоплину.\n\nТермінова КТ-ангіографія. Виконайте її, якщо пацієнт стабільний, зазначених ознак немає, але пульс слабший, ніж на іншій кінцівці, або підозра зберігається з іншої причини. Нормальне капілярне наповнення або наявність доплерівського сиґналу не виключає ушкодження.",
+            "en": "If a pulse remains impalpable, blood loss continues or a haematoma is expanding, any one of these signs warrants immediate surgical exploration under NICE NG37. Angiography must not delay reperfusion.\n\nIf the patient is stable without these signs but a pulse is weaker than on the other side, or another concern persists, obtain urgent CT angiography. Neither normal capillary refill nor a Doppler signal excludes arterial injury."
           }
         },
         {
           "title": {
-            "uk": "Відновлення кровоплину",
-            "en": "Restoring flow"
+            "uk": "Коли почати реваскуляризацію",
+            "en": "When to start revascularisation"
           },
           "body": {
-            "uk": "Безпечного часу ішемії немає. BOAST 2026 рекомендує розпочати реваскуляризацію негайно, у межах години від прибуття до лікарні. За припинення кровоплину при переломі довгої кістки спочатку встановіть тимчасовий судинний шунт, потім стабілізуйте перелом і виконайте остаточну реконструкцію артерії. Оцініть потребу у фасціотомії.",
-            "en": "There is no safe interval of ischaemia. BOAST 2026 calls for immediate revascularisation, starting within one hour of hospital arrival. For a devascularised limb with a long bone fracture, restore flow with a temporary shunt, stabilise the fracture, then reconstruct the artery. Assess the need for fasciotomy."
+            "uk": "Безпечного проміжку ішемії немає. BOAST 2026 вимагає розпочати реваскуляризацію негайно, у межах однієї години від прибуття до лікарні. Це час до початку втручання. Занотуйте також час травми й відновлення кровоплину.",
+            "en": "There is no safe interval of ischaemia. BOAST 2026 calls for immediate revascularisation, commencing within one hour of hospital arrival. This is a target for starting the intervention. Record injury time and the time flow returns as well."
+          }
+        },
+        {
+          "title": {
+            "uk": "Кровоплин, стабілізація, реконструкція",
+            "en": "Flow, stabilisation and reconstruction"
+          },
+          "body": {
+            "uk": "Якщо при переломі довгої кістки припинилося артеріальне кровопостачання кінцівки, першим оперативним етапом відновіть кровоплин тимчасовим внутрішньосудинним шунтом. Після відновлення кровоплину швидко стабілізуйте перелом, потім виконайте остаточну реконструкцію артерії.\n\nПісля реваскуляризації оцініть потребу у фасціотомії. Якщо від неї відмовилися, задокументуйте обґрунтування та прізвище відповідального хірурга. Організуйте нагляд за пацієнтом у відділенні, де команда вміє розпізнати погіршення перфузії кінцівки.",
+            "en": "For a devascularised limb following a long bone fracture, use a temporary intravascular shunt as the first operative step to restore flow. Once perfusion returns, stabilise the fracture promptly and then perform definitive arterial reconstruction.\n\nAssess the need for fasciotomy after revascularisation. If it is deferred, document the reason and name the senior decision maker. Arrange ongoing observation by staff trained to detect changes in limb perfusion."
+          },
+          "figure": {
+            "id": "guide_shunt",
+            "title": {
+              "uk": "Тимчасове відновлення кровоплину",
+              "en": "Temporary restoration of flow"
+            },
+            "alt": {
+              "uk": "Стрілки показують, як кров проходить через шунт з проксимального відрізка артерії в дистальний. Схема пояснює принцип, без деталей фіксації шунта.",
+              "en": "Arrows show blood flowing through the shunt from the proximal arterial segment to the distal one. This schematic omits shunt fixation details."
+            },
+            "legend": [
+              {
+                "uk": "Проксимальний відрізок артерії",
+                "en": "Proximal arterial segment"
+              },
+              {
+                "uk": "Тимчасовий шунт",
+                "en": "Temporary shunt"
+              },
+              {
+                "uk": "Дистальний відрізок артерії",
+                "en": "Distal arterial segment"
+              }
+            ]
           }
         }
       ],
@@ -537,9 +707,23 @@
         {
           "label": "NICE NG37 · 1.2–1.3",
           "url": "https://www.nice.org.uk/guidance/ng37/chapter/recommendations"
+        },
+        {
+          "label": "Feliciano · Pitfalls in the management of peripheral vascular injuries",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5877918/"
         }
       ],
-      "reviewed": "2026-12-19"
+      "reviewed": "2026-12-19",
+      "case": {
+        "question": {
+          "uk": "Після вправлення вивиху коліна стопа тепла, пульс пальпується, але він слабший, ніж на іншій стопі. Пацієнт стабільний. Чи достатньо спостереження?",
+          "en": "After knee reduction the foot is warm and the pulse is palpable but weaker than on the other side. The patient is stable. Is observation sufficient?"
+        },
+        "answer": {
+          "uk": "Ні. Асиметрія пульсу після репозиції підтримує підозру на ушкодження артерії. Залучіть судинного хірурга й терміново виконайте КТ-ангіографію за відсутности показань до негайної ревізії.",
+          "en": "No. Asymmetry after reduction sustains suspicion of arterial injury. Involve the vascular surgeon and obtain urgent CT angiography if there is no indication for immediate exploration."
+        }
+      }
     },
     {
       "id": "child-supracondylar-fracture",

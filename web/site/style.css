@@ -244,3 +244,17 @@ article h2{margin-top:1.7em}
  .atlas-progress,.atlas-count button,.atlas-history button>span:last-child,#atlas-unsure{display:none}
  .atlas-surface{break-inside:avoid;box-shadow:none}
 }
+
+/* Clinical illustrations use native text and share Android vector paths. */
+.guide-plate{margin:16px 0 20px;break-inside:avoid}
+.guide-plate h3{font-size:1rem;margin:0 0 10px}
+.guide-plate img{display:block;width:100%;max-width:480px;margin:auto;border-radius:12px}
+.guide-plate ol{padding-left:1.45em;font-size:.94rem;line-height:1.4;margin:12px 0 8px}
+.guide-plate li{padding:2px 0 2px 4px}
+.guide-plate li::marker{color:var(--accent);font-weight:700}
+.guide-plate p,.guide-case p{line-height:1.55}
+.guide-case{margin:22px 0 14px;background:var(--panel);border-radius:16px;padding:16px;break-inside:avoid}
+.guide-case h2{margin:0;font-size:1.04rem}
+.guide-case details{border:0;padding:0;margin:0}
+.guide-case summary{min-height:44px;line-height:1.4;padding:11px 0}
+.guide-case p{margin:8px 0}

@@ -1,7 +1,16 @@
 package com.drshlemko.orthotrauma
 
 import android.content.Context
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
@@ -22,12 +31,26 @@ internal data class LibraryText(val uk: String, val en: String) {
     fun get(lang: String) = if (lang == "uk") uk else en
     fun both() = "$uk $en"
 }
-internal data class GuideSection(val title: LibraryText, val body: LibraryText)
+internal data class GuidePlate(val drawable: Int, val title: LibraryText, val alt: LibraryText, val legend: List<LibraryText>)
+internal data class GuideCase(val question: LibraryText, val answer: LibraryText)
+internal data class GuideSection(val title: LibraryText, val body: LibraryText, val figure: GuidePlate? = null)
+
+private fun JSONObject.plate(): GuidePlate? {
+    val resource = when (optString("id")) {
+        "guide_open" -> R.drawable.guide_open
+        "guide_leg" -> R.drawable.guide_leg
+        "guide_shunt" -> R.drawable.guide_shunt
+        else -> return null
+    }
+    return GuidePlate(resource, localized("title"), localized("alt"),
+        getJSONArray("legend").mapObjects { LibraryText(it.getString("uk"), it.getString("en")) })
+}
 internal data class GuideSource(val label: String, val url: String)
 internal data class Guide(
     val sections: List<GuideSection>,
     val sources: List<GuideSource>,
-    val reviewed: String
+    val reviewed: String,
+    val example: GuideCase? = null
 )
 internal data class LibraryItem(
     val key: String,
@@ -93,16 +116,26 @@ internal fun loadLibrary(context: Context): ClinicalLibrary {
     val articles = root.getJSONArray("articles").mapObjects { obj ->
         val title = obj.localized("title")
         val sections = obj.getJSONArray("sections").mapObjects {
-            GuideSection(it.localized("title"), it.localized("body"))
+            GuideSection(it.localized("title"), it.localized("body"), it.optJSONObject("figure")?.plate())
         }
         val sources = obj.getJSONArray("sources").mapObjects {
             GuideSource(it.getString("label"), it.getString("url"))
         }.filter { it.url.startsWith("https://") }
         val keywords = obj.getJSONArray("keywords").strings().joinToString(" ")
-        val body = sections.joinToString(" ") { "${it.title.both()} ${it.body.both()}" }
+        val example = obj.optJSONObject("case")?.let { GuideCase(it.localized("question"), it.localized("answer")) }
+        val body = buildString {
+            for (section in sections) {
+                append(" ").append(section.title.both()).append(" ").append(section.body.both())
+                section.figure?.let { fig ->
+                    append(" ").append(fig.title.both()).append(" ").append(fig.alt.both())
+                    fig.legend.forEach { append(" ").append(it.both()) }
+                }
+            }
+            example?.let { append(" ").append(it.question.both()).append(" ").append(it.answer.both()) }
+        }
         LibraryItem("article:" + obj.getString("id"), title, null,
             normalizeLibraryText("${title.both()} $keywords $body"),
-            Guide(sections, sources, obj.getString("reviewed")))
+            Guide(sections, sources, obj.getString("reviewed"), example))
     }
     val systems = context.assets.open("atlas.json").bufferedReader(Charsets.UTF_8).use { reader ->
         val atlas = JSONObject(reader.readText())
@@ -194,8 +227,39 @@ internal fun OfflineReader(
         }
         items(guide.sections) { section ->
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(section.title.get(lang), style = type.titleMedium, color = colors.primary)
+                Text(section.title.get(lang), Modifier.semantics { heading() }, style = type.titleMedium, color = colors.primary)
                 SelectionContainer { Text(section.body.get(lang), style = type.bodyLarge) }
+                section.figure?.let { figure ->
+                    Spacer(Modifier.height(2.dp))
+                    Text(figure.title.get(lang), style = type.titleSmall)
+                    Image(painterResource(figure.drawable), null,
+                        modifier = Modifier.align(Alignment.CenterHorizontally)
+                            .widthIn(max = 480.dp).fillMaxWidth().clip(MaterialTheme.shapes.medium),
+                        contentScale = androidx.compose.ui.layout.ContentScale.FillWidth)
+                    figure.legend.forEachIndexed { i, label ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text((i + 1).toString(), color = colors.primary, style = type.titleSmall)
+                            Text(label.get(lang), style = type.bodyMedium)
+                        }
+                    }
+                    Text(figure.alt.get(lang), color = colors.onSurfaceVariant, style = type.bodyMedium)
+                }
+            }
+        }
+        guide.example?.let { example ->
+            item(key = "case:" + entry.key) {
+                var expanded by rememberSaveable(entry.key) { mutableStateOf(false) }
+                Surface(shape = MaterialTheme.shapes.medium, color = colors.surfaceVariant) {
+                    Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text(if (uk) "Клінічний випадок" else "Clinical case", style = type.titleSmall)
+                        Text(example.question.get(lang), style = type.bodyLarge)
+                        TextButton(onClick = { expanded = !expanded }) {
+                            Text(if (expanded) (if (uk) "Сховати відповідь" else "Hide answer")
+                                else (if (uk) "Показати відповідь" else "Show answer"))
+                        }
+                        if (expanded) Text(example.answer.get(lang), style = type.bodyLarge)
+                    }
+                }
             }
         }
         item {

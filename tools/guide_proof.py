@@ -1,0 +1,64 @@
+"""Standalone, script-free editorial proof. No app build, site bundle or patient data."""
+from html import escape
+from pathlib import Path
+import json,sys
+root=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(root/'web'))
+from guide_art import guide_art
+data=json.loads((root/'app/src/main/assets/library.json').read_text())
+art=guide_art(root/'app/src/main/res/drawable')
+guides=[a for a in data['articles'] if 'case' in a]
+out=['''<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OrthoTrauma · Травма кінцівки / Limb trauma</title>
+<style>
+*{box-sizing:border-box}html{--ink:#18383c;--pine:#09685d;--bg:#fcfdfb;--rule:#c4d9d6;--well:#eaf4f1;--sub:#466162;color:var(--ink);background:var(--bg);font:100%/1.55 system-ui,sans-serif;scroll-padding-top:16px}
+body{max-width:44rem;margin:auto;padding:18px clamp(14px,4vw,36px);overflow-wrap:anywhere}
+b,a,summary,h3,li::marker{color:var(--pine)}a{text-underline-offset:3px}
+header{display:flex;align-items:center;justify-content:space-between;font-size:1.1rem;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+h1{font-size:clamp(1.7rem,5vw,2.25rem);letter-spacing:-.035em;line-height:1.15;margin:.65em 0 .4em}
+h2{font-size:1.55rem;line-height:1.25;margin:.3em 0 .7em}
+h3{font-size:1.12rem;line-height:1.32;margin:1.4em 0 .5em}
+p{margin:.6em 0 1em}small,.muted,figcaption{font-size:.91rem;color:var(--sub)}
+nav a{display:flex;align-items:center;gap:12px;min-height:48px;text-decoration:none;border-top:1px solid var(--rule);padding:10px 2px;font-weight:600}
+nav span{font-variant-numeric:tabular-nums;color:var(--sub);font-size:.86rem}
+article{border-top:2px solid var(--pine);margin-top:25px;padding-top:14px}
+article>div{display:flex;justify-content:space-between;align-items:center}
+figure{margin:1em 0 1.6em;break-inside:avoid}
+svg{display:block;width:100%;height:auto;max-width:470px;margin:10px auto;border-radius:14px}
+li{padding:2px 0 2px 4px}li::marker{font-weight:700}ol,ul{padding-left:1.35em;margin:10px 0}ul{font-size:.92rem}
+aside{background:var(--well);padding:16px;border-radius:14px;margin:22px 0;break-inside:avoid}
+aside h3,aside p{margin:0 0 8px}summary{padding:10px 0;font-weight:650;cursor:pointer}
+:focus-visible{outline:3px solid var(--pine);outline-offset:3px}
+@media(prefers-color-scheme:dark){html{--ink:#edf7f5;--pine:#99e4d5;--bg:#0e2125;--well:#1e3838;--rule:#42605e;--sub:#b4caca}}
+@media print{nav,header a,article>div a{display:none}h3{break-after:avoid}article{break-before:page}details>p{display:block!important}}
+</style><body>''']
+for lang,other in [('uk','en'),('en','uk')]:
+    def tr(uk,en):return uk if lang=='uk' else en
+    def l(pair):return escape(pair[lang])
+    out.append(f"""<section lang="{lang}" id="{lang}"><header><b>OrthoTrauma</b><a href="#{other}">{tr('English','Українська')}</a></header>
+    <h1>{tr('Травма кінцівки','Limb trauma')}</h1>
+    <p class="muted">{tr('Матеріали для фахової рецензії','For professional review')} · 19.12.2026</p><nav>""")
+    for i,a in enumerate(guides,1):
+        out.append(f'<a href="#{lang}-{i}"><span>0{i}</span>{l(a["title"])}</a>')
+    out.append('</nav>')
+    for i,a in enumerate(guides,1):
+        out.append(f'<article id="{lang}-{i}"><div><a href="#{lang}">{tr("↑ Зміст","↑ Contents")}</a><a href="#{other}-{i}">{tr("English","Українська")}</a></div><h2>{l(a["title"])}</h2>')
+        for s in a['sections']:
+            out.append('<h3>'+l(s['title'])+'</h3>')
+            for part in l(s['body']).split('\n\n'):
+                if '\n' in part:
+                    out.append('<ul>'+''.join('<li>'+v+'</li>' for v in part.splitlines())+'</ul>')
+                else:out.append('<p>'+part+'</p>')
+            if (f:=s.get('figure')):
+                out.append('<figure><b>'+l(f['title'])+'</b>'+art[f['id']].replace('<svg ','<svg aria-hidden="true" ')+'<figcaption><ol>')
+                out.extend('<li>'+l(v)+'</li>' for v in f['legend'])
+                out.append('</ol>'+l(f['alt'])+'</figcaption></figure>')
+        case=a['case']
+        out.append('<aside><h3>'+tr('Клінічний випадок','Clinical case')+'</h3><p>'+l(case['question'])+'</p><details><summary>'+tr('Розбір випадку','Case discussion')+'</summary><p>'+l(case['answer'])+'</p></details></aside>')
+        out.append('<details><summary>'+tr('Першоджерела','References')+'</summary><ul>')
+        for ref in a['sources']:
+            out.append(f'<li><a href="{escape(ref["url"])}">{escape(ref["label"])}</a></li>')
+        out.append('</ul></details></article>')
+    out.append(f'<p><a href="#{lang}">{tr("↑ Зміст","↑ Contents")}</a></p></section>')
+out.append('</body></html>')
+(root/'docs/OrthoTrauma-guides-01.html').write_text('\n'.join(out)+'\n')
