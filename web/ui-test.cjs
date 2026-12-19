@@ -107,6 +107,11 @@ async function exercise(browser,url,standalone){
     await select('field-radial_pulse','absent');
     await click('#nv-record');
     assert.equal(await page.locator('.nv-table .changed').count(),1);
+    if(!standalone) {
+      const labelsFillRow=await page.locator('.nv-table tbody th').evaluateAll(labels=>
+        labels.length>0 && labels.every(label=>label.offsetWidth>=label.parentElement.offsetWidth-2));
+      assert.ok(labelsFillRow,'Mobile comparison labels must span the full row');
+    }
     assert.equal(await page.locator('.nv-info').count(),2);
     assert.equal(await stored(),beforeExam);
     await width();
