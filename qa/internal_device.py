@@ -23,10 +23,28 @@ def snapshot(name):
     print('Screenshot', name, flush=True)
 
 def tree():
-    shell('uiautomator','dump','/sdcard/ortho.xml')
+    # Web content can briefly replace the root node. Do not reuse a stale dump.
+    for attempt in range(4):
+        result = shell('uiautomator','dump','/sdcard/ortho.xml')
+        if 'dumped to' in result:
+            break
+        time.sleep(.7)
+    else:
+        raise AssertionError('No fresh UI hierarchy')
     data = adb('exec-out','cat','/sdcard/ortho.xml')
     (out / 'current.xml').write_text(data)
-    return [node for node in ElementTree.fromstring(data).iter('node') if node.get('package') == PKG]
+    root=ElementTree.fromstring(data)
+    # On a busy CI machine the stock launcher can stall during its first boot.
+    # Wait only for Quickstep. Never dismiss an OrthoTrauma failure.
+    title=root.find(".//node[@package='android'][@resource-id='android:id/alertTitle']")
+    wait=root.find(".//node[@package='android'][@resource-id='android:id/aerr_wait']")
+    if title is not None and title.get('text')=="Quickstep isn't responding" and wait is not None:
+        print('Waiting for the emulator launcher',flush=True)
+        left,top,right,bottom=map(int,re.findall(r'\d+',wait.get('bounds')))
+        shell('input','tap',(left+right)//2,(top+bottom)//2)
+        time.sleep(2)
+        return []
+    return [node for node in root.iter('node') if node.get('package') == PKG]
 
 def locate(value, attr=None, scroll=False):
     last = []
@@ -65,6 +83,8 @@ def launch():
 
 def check_atlas():
     tap('Перемкнути українською')
+    locate('Атлас класифікацій')
+    snapshot('13-home-uk')
     tap('Атлас класифікацій',scroll=True)
     locate('Діти')
     snapshot('13-atlas-uk')
@@ -180,7 +200,31 @@ def check_browser():
         tap('Вебсайт','content-desc')
         time.sleep(3)
         snapshot('24-web-resume')
-        print('Live WebView visible on return',any(n.get('class')=='android.webkit.WebView' for n in tree()),flush=True)
+        nodes=tree()
+        print('Live WebView visible on return',any(n.get('class')=='android.webkit.WebView' for n in nodes),flush=True)
+        # The external blog can change. Only interact with an actual, visible
+        # article link on the site, never a fixed coordinate on web content.
+        for n in nodes:
+            if not n.get('content-desc','').startswith('Open article: '):
+                continue
+            x1,y1,x2,y2=map(int,re.findall(r'-?\d+',n.get('bounds')))
+            if not (x2>x1 and y2>y1 and 360<(y1+y2)//2<2000):
+                continue
+            shell('input','tap',(x1+x2)//2,(y1+y2)//2)
+            time.sleep(5)
+            snapshot('25-web-article')
+            # Pixel 6 toolbar, within the title even when the Forward button appears.
+            shell('input','swipe',300,190,515,190,240)
+            time.sleep(3)
+            snapshot('26-web-history-back')
+            forward=any(n.get('content-desc')=='Вперед' for n in tree())
+            print('Forward button after right swipe',forward,flush=True)
+            if forward:
+                shell('input','swipe',515,190,300,190,240)
+                time.sleep(4)
+                snapshot('27-web-history-forward')
+                print('Forward button after left swipe',any(n.get('content-desc')=='Вперед' for n in tree()),flush=True)
+            break
 
 def main():
     print(adb('devices'))
@@ -195,6 +239,7 @@ def main():
         launch()
         locate('Classification atlas')
         if sys.argv[1]=='atlas':
+            snapshot('13-home-en')
             check_atlas()
         elif sys.argv[1]=='browser':
             check_browser()
