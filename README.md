@@ -1,8 +1,8 @@
 # OrthoTrauma — Clinical Reference
 
-**Етапи 1–2 · 7 ілюстрованих статей із 16 / Stages 1–2 · 7 of 16 guides illustrated**
+**Етапи 1–3 · 12 ілюстрованих статей із 16 / Stages 1–3 · 12 of 16 guides illustrated**
 
-[Травма кінцівки / Limb trauma](docs/OrthoTrauma-guides-01.html) · [Переломи й вивихи / Fractures and dislocations](docs/OrthoTrauma-guides-02.html) · [Джерела й етапи / Sources and stages](docs/illustrated-guides.md)
+[Травма кінцівки / Limb trauma](docs/OrthoTrauma-guides-01.html) · [Переломи й вивихи / Fractures and dislocations](docs/OrthoTrauma-guides-02.html) · [Тяжка травма / Major trauma](docs/OrthoTrauma-guides-03.html) · [Джерела й етапи / Sources and stages](docs/illustrated-guides.md)
 
 Зміни статей у цій гілці ще не входять до збірок нижче. The builds below predate these editorial changes.
 
