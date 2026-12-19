@@ -77,3 +77,38 @@ print('PASS bilingual numeric tokens, including decimals and thresholds')
 calc=(root/'app/src/main/java/com/drshlemko/orthotrauma/ClinicalCalculators.kt').read_text()
 assert 'ch(2,"Мозоль із видимою щілиною","Callus with a visible gap")' in calc
 assert 'ch(3,"Суцільний кістковий місток","Continuous bridging callus")' in calc
+
+# The media is optional. For each selected study check source, rights, identity,
+# translated captions and agreement between the two reader implementations.
+import hashlib
+from guide_art import study_art
+photos=root/'app/src/main/res/drawable-nodpi'
+available=study_art(photos)
+expected={
+    'limb-arterial-injury':'popliteal', 'child-supracondylar-fracture':'elbow',
+    'distal-radius':'radius', 'ankle-fracture':'ankle', 'dislocations':'shoulder',
+    'polytrauma':'chest', 'pelvis':'pelvis', 'spine':'cervical', 'nsti':'fascia'
+}
+licences={
+    'CC BY-SA 3.0':'licenses/by-sa/3.0/', 'CC BY 3.0':'licenses/by/3.0/',
+    'CC BY-SA 4.0':'licenses/by-sa/4.0/', 'CC BY 4.0':'licenses/by/4.0/',
+    'CC0 1.0':'publicdomain/zero/1.0/'
+}
+assert set(available)=={'study_'+s for s in expected.values()}
+for a in data['articles']:
+    im=a.get('imaging')
+    if a['id'] not in expected:
+        assert not im
+        continue
+    ident=im['id']
+    assert ident=='study_'+expected[a['id']]
+    assert '"'+ident+'" -> R.drawable.'+ident in reader
+    raw=(photos/(ident+'.webp')).read_bytes()
+    assert raw[:4]==b'RIFF' and raw[8:12]==b'WEBP' and b'EXIF' not in raw and b'XMP ' not in raw
+    assert hashlib.sha256(raw).hexdigest()==im['sha256']
+    assert im['author'] and im['url']=='https://commons.wikimedia.org/wiki/File:'+im['original'].replace(' ','_')
+    assert im['licenseUrl']=='https://creativecommons.org/'+licences[im['license']]
+    for key in ['title','technique','findings','impression','changes']:
+        check(im[key])
+        assert numeric_tokens(im[key]['uk'])==numeric_tokens(im[key]['en'])
+print('PASS',len(available),'offline imaging studies with paired reports, hashes and licences')

@@ -2,6 +2,18 @@ package com.drshlemko.orthotrauma
 
 import android.content.Context
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTransformGestures
+import androidx.compose.runtime.remember
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -35,6 +47,33 @@ internal data class LibraryText(val uk: String, val en: String) {
     fun both() = "$uk $en"
 }
 internal data class GuidePlate(val drawable: Int, val title: LibraryText, val alt: LibraryText, val legend: List<LibraryText>)
+internal data class GuideStudy(
+    val drawable: Int,
+    val title: LibraryText, val technique: LibraryText, val findings: LibraryText,
+    val impression: LibraryText, val changes: LibraryText,
+    val source: GuideSource, val licence: GuideSource
+)
+
+private fun JSONObject.study(): GuideStudy? {
+    val drawable = when (getString("id")) {
+        "study_elbow" -> R.drawable.study_elbow
+        "study_radius" -> R.drawable.study_radius
+        "study_ankle" -> R.drawable.study_ankle
+        "study_pelvis" -> R.drawable.study_pelvis
+        "study_chest" -> R.drawable.study_chest
+        "study_shoulder" -> R.drawable.study_shoulder
+        "study_cervical" -> R.drawable.study_cervical
+        "study_fascia" -> R.drawable.study_fascia
+        "study_popliteal" -> R.drawable.study_popliteal
+        else -> return null
+    }
+    val source = getString("url").takeIf { it.startsWith("https://commons.wikimedia.org/wiki/File:") } ?: return null
+    val licence = getString("licenseUrl").takeIf { it.startsWith("https://creativecommons.org/") } ?: return null
+    return GuideStudy(drawable, localized("title"), localized("technique"), localized("findings"),
+        localized("impression"), localized("changes"),
+        GuideSource(getString("author"), source), GuideSource(getString("license"), licence))
+}
+
 internal data class GuideCase(val question: LibraryText, val answer: LibraryText)
 internal data class GuideSection(
     val title: LibraryText,
@@ -83,7 +122,8 @@ internal data class Guide(
     val sections: List<GuideSection>,
     val sources: List<GuideSource>,
     val reviewed: String,
-    val example: GuideCase? = null
+    val example: GuideCase? = null,
+    val imaging: GuideStudy? = null
 )
 internal data class LibraryItem(
     val key: String,
@@ -160,6 +200,7 @@ internal fun loadLibrary(context: Context): ClinicalLibrary {
             GuideSource(it.getString("label"), it.getString("url"))
         }.filter { it.url.startsWith("https://") }
         val keywords = obj.getJSONArray("keywords").strings().joinToString(" ")
+        val imaging = obj.optJSONObject("imaging")?.study()
         val example = obj.optJSONObject("case")?.let { GuideCase(it.localized("question"), it.localized("answer")) }
         val body = buildString {
             for (section in sections) {
@@ -169,11 +210,15 @@ internal fun loadLibrary(context: Context): ClinicalLibrary {
                     fig.legend.forEach { append(" ").append(it.both()) }
                 }
             }
+            imaging?.let { im ->
+                append(" ").append(im.title.both()).append(" ").append(im.technique.both())
+                append(" ").append(im.findings.both()).append(" ").append(im.impression.both())
+            }
             example?.let { append(" ").append(it.question.both()).append(" ").append(it.answer.both()) }
         }
         LibraryItem("article:" + obj.getString("id"), title, null,
             normalizeLibraryText("${title.both()} $keywords $body"),
-            Guide(sections, sources, obj.getString("reviewed"), example))
+            Guide(sections, sources, obj.getString("reviewed"), example, imaging))
     }
     val systems = context.assets.open("atlas.json").bufferedReader(Charsets.UTF_8).use { reader ->
         val atlas = JSONObject(reader.readText())
@@ -286,6 +331,9 @@ internal fun OfflineReader(
                 }
             }
         }
+        guide.imaging?.let { study ->
+            item(key = "study:" + entry.key) { StudyPanel(study, lang, onSource) }
+        }
         guide.example?.let { example ->
             item(key = "case:" + entry.key) {
                 var expanded by rememberSaveable(entry.key) { mutableStateOf(false) }
@@ -312,6 +360,78 @@ internal fun OfflineReader(
                 OrthoIcon(R.drawable.ic_external, null, size = OrthoUi.SmallIcon)
                 Spacer(Modifier.width(8.dp))
                 Text(source.label, modifier = Modifier.weight(1f))
+            }
+        }
+    }
+}
+
+@Composable
+private fun StudyPanel(study: GuideStudy, lang: String, onSource: (String) -> Unit) {
+    val uk = lang == "uk"
+    val type = MaterialTheme.typography
+    val painter = painterResource(study.drawable)
+    var open by rememberSaveable(study.drawable) { mutableStateOf(false) }
+    val enlarge = if (uk) "Збільшити знімок" else "Enlarge image"
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(study.title.get(lang), Modifier.semantics { heading() }, style = type.titleMedium,
+            color = MaterialTheme.colorScheme.primary)
+        Image(painter, study.technique.get(lang),
+            Modifier.align(Alignment.CenterHorizontally).widthIn(max = 560.dp).fillMaxWidth()
+                .aspectRatio(painter.intrinsicSize.width / painter.intrinsicSize.height)
+                .clickable(onClickLabel = enlarge) { open = true })
+        TextButton(onClick = { open = true }) { Text(enlarge) }
+        SelectionContainer {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(if (uk) "Техніка" else "Technique", style = type.titleSmall)
+                Text(study.technique.get(lang), style = type.bodyLarge)
+                Text(if (uk) "Знахідки" else "Findings", style = type.titleSmall)
+                Text(study.findings.get(lang), style = type.bodyLarge)
+                Text(if (uk) "Висновок" else "Impression", style = type.titleSmall)
+                Text(study.impression.get(lang), style = type.bodyLarge)
+            }
+        }
+        Text(study.changes.get(lang), style = type.bodySmall)
+        TextButton(onClick = { onSource(study.source.url) }) { Text(study.source.label) }
+        TextButton(onClick = { onSource(study.licence.url) }) { Text(study.licence.label) }
+    }
+    if (open) StudyViewer(painter, study.technique.get(lang), uk) { open = false }
+}
+
+@Composable
+private fun StudyViewer(painter: Painter, description: String, uk: Boolean, dismiss: () -> Unit) {
+    Dialog(onDismissRequest = dismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        var zoom by remember { mutableStateOf(1f) }
+        var pan by remember { mutableStateOf(Offset.Zero) }
+        Surface(Modifier.fillMaxSize()) {
+            Column(Modifier.safeDrawingPadding()) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    TextButton(onClick = {
+                        zoom = if (zoom > 1f) 1f else 2f
+                        pan = Offset.Zero
+                    }) { Text(if (zoom == 1f) "2×" else if (uk) "Умістити" else "Fit") }
+                    TextButton(onClick = dismiss) { Text(if (uk) "Закрити" else "Close") }
+                }
+                Box(Modifier.fillMaxWidth().weight(1f).background(Color.Black).clipToBounds()
+                    .pointerInput(painter) {
+                        detectTransformGestures { centre, movement, factor, _ ->
+                            val next = (zoom * factor).coerceIn(1f, 5f)
+                            val anchor = centre - Offset(size.width / 2f, size.height / 2f)
+                            val requested = anchor + (pan - anchor) * (next / zoom) + movement
+                            val image = painter.intrinsicSize
+                            val fit = minOf(size.width / image.width, size.height / image.height)
+                            val x = ((image.width * fit * next - size.width) / 2f).coerceAtLeast(0f)
+                            val y = ((image.height * fit * next - size.height) / 2f).coerceAtLeast(0f)
+                            pan = Offset(requested.x.coerceIn(-x, x), requested.y.coerceIn(-y, y))
+                            zoom = next
+                        }
+                    }) {
+                    Image(painter, description, Modifier.fillMaxSize().graphicsLayer {
+                        scaleX = zoom
+                        scaleY = zoom
+                        translationX = pan.x
+                        translationY = pan.y
+                    })
+                }
             }
         }
     }

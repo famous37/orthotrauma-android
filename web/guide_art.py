@@ -21,3 +21,10 @@ def guide_art(directory):
             ET.SubElement(svg,'path',attrs)
         art[p.stem]=ET.tostring(svg,encoding='unicode')
     return art
+
+
+def study_art(directory):
+    """Keep the selected teaching copies inside the existing offline library."""
+    from base64 import b64encode
+    return {p.stem: "data:image/webp;base64," + b64encode(p.read_bytes()).decode("ascii")
+            for p in sorted(Path(directory).glob("study_*.webp"))}

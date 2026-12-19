@@ -51,7 +51,8 @@ const scoreIndex=new Map(all.map(c=>[c.id,normalize([
 const articleIndex=new Map(articles.map(a=>[a.id,normalize([
  both(a.title),...a.keywords,...a.sections.flatMap(s=>[
   both(s.title),both(s.body),...(s.figure?[both(s.figure.title),both(s.figure.alt),...s.figure.legend.map(both)]:[])
- ]),...(a.case?[both(a.case.question),both(a.case.answer)]:[])
+ ]),...(a.imaging?['title','technique','findings','impression'].map(key=>both(a.imaging[key])):[]),
+ ...(a.case?[both(a.case.question),both(a.case.answer)]:[])
 ].join(' '))]));
 function matches(index,id,q){
  const text=index.get(id);
@@ -348,6 +349,43 @@ function appendGuideCase(root,example){
  setLabel();
  root.append(append(h('section',null,'guide-case'),h('h2',t('Клінічний випадок','Clinical case')),h('p',l(example.question)),details));
 }
+function appendStudy(root,study){
+ const uri=globalThis.orthoStudies?.[study.id];
+ if(!uri)return;
+ const box=h('section',null,'study');
+ const img=h('img');
+ img.src=uri;
+ img.alt=l(study.technique);
+ const zoomLabel=t('Збільшити знімок','Enlarge image');
+ const open=button(null,()=>{
+  const viewer=h('dialog',null,'study-viewer');
+  viewer.setAttribute('aria-label',l(study.title));
+  const image=img.cloneNode();
+  const pane=append(h('div',null,'study-scroll'),image);
+  pane.tabIndex=0;
+  const resize=button('2×',()=>{
+   const enlarged=pane.classList.toggle('enlarged');
+   resize.textContent=enlarged?t('Умістити','Fit'):'2×';
+   pane.scrollLeft=(pane.scrollWidth-pane.clientWidth)/2;
+   pane.scrollTop=(pane.scrollHeight-pane.clientHeight)/2;
+  });
+  const close=button(t('Закрити','Close'),()=>viewer.close());
+  append(viewer,append(h('div',null,'study-controls'),resize,close),pane);
+  viewer.addEventListener('close',()=>viewer.remove(),{once:true});
+  box.append(viewer);
+  viewer.showModal();
+ });
+ open.className='study-open';
+ open.setAttribute('aria-label',zoomLabel+' · '+l(study.technique));
+ append(open,img,h('span',zoomLabel));
+ append(box,h('h2',l(study.title)),open);
+ for(const [label,key] of [[t('Техніка','Technique'),'technique'],[t('Знахідки','Findings'),'findings'],[t('Висновок','Impression'),'impression']]){
+  box.append(append(h('p'),h('strong',label+' '),l(study[key])));
+ }
+ box.append(append(h('p',null,'muted'),link(study.author,study.url),' · ',
+  link(study.license,study.licenseUrl),' · '+l(study.changes)));
+ root.append(box);
+}
 function article(m,id,fromDuty=false){
  const a=articles.find(a=>a.id===id);
  if(!a)return articleList(m);
@@ -376,6 +414,7 @@ function article(m,id,fromDuty=false){
   append(text,h('h2',l(s.title)),guideParagraph(s));
   if(s.figure)appendGuidePlate(text,s.figure);
  }
+ if(a.imaging)appendStudy(text,a.imaging);
  if(a.case)appendGuideCase(text,a.case);
  text.append(h('h2',t('Першоджерела','References')));
  for(const s of a.sources)if(/^https:\/\//.test(s.url))text.append(append(h('p'),link(s.label,s.url)));

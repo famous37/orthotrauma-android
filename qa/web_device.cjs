@@ -101,7 +101,8 @@ async function verify(browser,locale,width,height,scheme){
       await page.evaluate(id=>location.hash='article/'+id,a.id);
       await page.waitForFunction(title=>document.querySelector('article h1')?.textContent===title,a.title[lang]);
       assert.deepEqual(await page.locator('article .prose').allTextContents(),a.sections.map(s=>s.body[lang]));
-      assert.deepEqual(await page.locator('article a').evaluateAll(as=>as.map(a=>a.getAttribute('href'))),a.sources.map(s=>s.url));
+      assert.deepEqual(await page.locator('article > p a').evaluateAll(as=>as.map(a=>a.getAttribute('href'))),a.sources.map(s=>s.url));
+      assert.deepEqual(await page.locator('article .study a').evaluateAll(as=>as.map(a=>a.href)),a.imaging?[a.imaging.url,a.imaging.licenseUrl]:[]);
       await noOverflow(a.id);
       if(a.id==='pelvis')await shot('guide');
     }

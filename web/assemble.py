@@ -1,7 +1,7 @@
 from pathlib import Path
 import shutil, json, xml.etree.ElementTree as ET, hashlib
 from PIL import Image
-from guide_art import guide_art
+from guide_art import guide_art, study_art
 root=Path("..")
 src=root/"app/src/main/res"
 out=Path("dist")
@@ -44,6 +44,7 @@ def compact(value):
     "globalThis.orthoLibrary="+compact(library)+";\n"+
     "globalThis.orthoAtlas="+compact(atlas)+";\n"+
     "globalThis.orthoIcons="+compact(icons)+";\n"+
+    "globalThis.orthoStudies="+compact(study_art(src/"drawable-nodpi"))+";\n"+
     "globalThis.orthoFigures="+compact(guide_art(src/"drawable"))+";\n", encoding="utf-8"
 )
 shutil.copyfile(root/"PRIVACY_POLICY.md",out/"privacy.txt")

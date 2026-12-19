@@ -392,8 +392,8 @@
             "en": "Dressing, realignment and splinting"
           },
           "body": {
-            "uk": "Видаліть лише грубі забруднення. До оперативної обробки не промивайте рану в приймальному відділенні. Накрийте її стерильною марлею, змоченою фізіологічним розчином, і герметичною плівкою.\n\nДо відновлення осі та після шинування порівняйте обидві кінцівки. Запишіть час, пульс на кожній доступній дистальній артерії, чутливість і рухи в зоні кожного нерва. Якщо пульс не відновився, негайно залучіть судинного хірурга для ревізії.",
-            "en": "Remove only gross debris. Avoid emergency department irrigation before operative debridement. Apply sterile saline-moistened gauze under an occlusive film.\n\nCompare both limbs before realignment and after splinting. Document the time, each accessible distal pulse and motor and sensory function by nerve. Persistent absence of a palpable pulse requires immediate surgical exploration with vascular input."
+            "uk": "Видаліть лише грубі забруднення. До оперативної обробки не промивайте рану в приймальному відділенні. Накрийте її стерильною марлею, змоченою фізіологічним розчином, і герметичною плівкою.\n\nДо відновлення осі та після шинування порівняйте обидві кінцівки. Запишіть час, пульс на кожній доступній дистальній артерії, чутливість і рухи в зоні кожного нерва. Відновіть вісь кінцівки й накладіть шину. Якщо після репозиції пульс не пальпується, кровотеча триває або гематома збільшується, негайно організуйте ревізію за участю судинного хірурга.\n\nВиняток для дитини з надвиростковим переломом плечової кістки. За відсутности пульсу терміново репонуйте й стабілізуйте перелом. Якщо після цього кисть добре перфузована, можливе пильне стаціонарне спостереження. Якщо ішемія зберігається, негайно ревізуйте плечову артерію. Відкриту рану обробіть оперативно.",
+            "en": "Remove only gross debris. Avoid emergency department irrigation before operative debridement. Apply sterile saline-moistened gauze under an occlusive film.\n\nCompare both limbs before realignment and after splinting. Document the time, each accessible distal pulse and motor and sensory function by nerve. Realign and splint the limb. Any persistent absence of a palpable pulse, ongoing blood loss or expanding haematoma after realignment warrants immediate exploration with vascular input.\n\nIn a child with a pulseless hand after a supracondylar humeral fracture, urgently reduce and stabilise the fracture. A well-perfused hand after reduction may be closely observed in hospital. Persistent ischaemia requires immediate brachial artery exploration. An open wound still requires operative debridement."
           },
           "emphasis": [
             {
@@ -479,6 +479,10 @@
         {
           "label": "AAOS · Open fractures",
           "url": "https://www.orthoinfo.org/diseases--conditions/broken-bones/open-fractures/"
+        },
+        {
+          "label": "BOAST · Supracondylar fractures in children (2020)",
+          "url": "https://www.boa.ac.uk/resource/boast-11-pdf.html"
         }
       ],
       "reviewed": "2026-12-19",
@@ -541,8 +545,8 @@
             "en": "When the diagnosis is still uncertain"
           },
           "body": {
-            "uk": "Розсічіть усі циркулярні шари пов’язки й підкладки до шкіри. Розташуйте кінцівку на рівні серця. Повторіть огляд у межах 30 хвилин, а при погіршенні — одразу.\n\nУ пацієнта групи ризику щогодини записуйте час, стан свідомости, біль, відповідь на знеболення, кровоплин, чутливість і рухи. Зазначте, що змінилося, хто ухвалив рішення й коли наступний огляд.",
-            "en": "Split every circumferential layer, including padding, down to the skin. Position the limb at heart level. Reassess within 30 minutes or immediately if symptoms worsen.\n\nFor patients at risk, record the time, level of consciousness, pain, response to analgesia, perfusion, sensation and movement hourly. State what changed, who made the decision and when to reassess."
+            "uk": "Розсічіть усі циркулярні шари пов’язки й підкладки до шкіри. Розташуйте кінцівку на рівні серця. Повторіть огляд у межах 30 хвилин, а при погіршенні — одразу.\n\nУ пацієнта групи ризику щогодини записуйте час, стан свідомости, біль, відповідь на знеболення, кровоплин, чутливість і рухи. Зазначте, що змінилося, хто ухвалив рішення й коли наступний огляд.\n\nПорівнюйте біль за однакового знеболення. Записуйте препарат, дозу, час і швидкість введення, особливо для опіоїдів. Зростання потреби у знеболенні потребує позачергового огляду.",
+            "en": "Split every circumferential layer, including padding, down to the skin. Position the limb at heart level. Reassess within 30 minutes or immediately if symptoms worsen.\n\nFor patients at risk, record the time, level of consciousness, pain, response to analgesia, perfusion, sensation and movement hourly. State what changed, who made the decision and when to reassess.\n\nInterpret pain against the analgesia given. Record drug, dose, time and administration rate, particularly for opioids. Reassess promptly if analgesic requirements increase."
           },
           "emphasis": [
             {
@@ -759,8 +763,8 @@
             "en": "After reduction, exploration or CT angiography?"
           },
           "body": {
-            "uk": "За NICE NG37 негайна ревізія потрібна, якщо після репозиції зберігається хоча б одна ознака — пульс не пальпується, кровотеча триває або гематома збільшується. Ангіографія не має затримувати відновлення кровоплину.\n\nЯкщо пацієнт стабільний і цих ознак немає, але пульс слабший, ніж на іншій кінцівці, або підозра зберігається з іншої причини, терміново виконайте КТ-ангіографію. Нормальне капілярне наповнення або наявність доплерівського сиґналу не виключає ушкодження.",
-            "en": "If a pulse remains impalpable, blood loss continues or a haematoma is expanding, any one of these signs warrants immediate surgical exploration under NICE NG37. Angiography must not delay reperfusion.\n\nIf the patient is stable without these signs but a pulse is weaker than on the other side, or another concern persists, obtain urgent CT angiography. Neither normal capillary refill nor a Doppler signal excludes arterial injury."
+            "uk": "За NICE NG37 негайна ревізія потрібна, якщо після репозиції зберігається хоча б одна ознака — пульс не пальпується, кровотеча триває або гематома збільшується. Ангіографія не має затримувати відновлення кровоплину.\n\nЯкщо пацієнт стабільний і цих ознак немає, але пульс слабший, ніж на іншій кінцівці, або підозра зберігається з іншої причини, терміново виконайте КТ-ангіографію. Нормальне капілярне наповнення або наявність доплерівського сиґналу не виключає ушкодження.\n\nЯкщо вже плануєте КТ усього тіла, ще до сканування повідомте радіолога, яку кінцівку треба дослідити в артеріяльну фазу. За показаннями виконайте обидва дослідження за один візит.",
+            "en": "If a pulse remains impalpable, blood loss continues or a haematoma is expanding, any one of these signs warrants immediate surgical exploration under NICE NG37. Angiography must not delay reperfusion.\n\nIf the patient is stable without these signs but a pulse is weaker than on the other side, or another concern persists, obtain urgent CT angiography. Neither normal capillary refill nor a Doppler signal excludes arterial injury.\n\nWhen whole-body CT is already planned, tell radiology before scanning which limb requires an arterial phase. Acquire the indicated angiogram during the same visit."
           },
           "emphasis": [
             {
@@ -854,6 +858,35 @@
         "answer": {
           "uk": "Ні. Асиметрія пульсу після репозиції підтримує підозру на ушкодження артерії. Залучіть судинного хірурга й терміново виконайте КТ-ангіографію за відсутности показань до негайної ревізії.",
           "en": "No. Asymmetry after reduction sustains suspicion of arterial injury. Involve the vascular surgeon and obtain urgent CT angiography if there is no indication for immediate exploration."
+        }
+      },
+      "imaging": {
+        "id": "study_popliteal",
+        "url": "https://commons.wikimedia.org/wiki/File:CTAngioOcclusionRtPop.jpg",
+        "original": "CTAngioOcclusionRtPop.jpg",
+        "author": "Anthony Dean Godfrey, Fadi Hindi, Callum Ettles, Mark Pemberton, Perbinder Grewal",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "sha256": "74f5e6f4453ebc1f3b3b35259ef9c14dc38b177259c8b1e943bf4cfed5d5d70d",
+        "title": {
+          "uk": "Простежте обидві підколінні артерії",
+          "en": "Trace both popliteal arteries"
+        },
+        "technique": {
+          "uk": "КТ-ангіографія обох нижніх кінцівок. Об’ємна реконструкція, вигляд ззаду.",
+          "en": "CT angiography of both legs. Volume rendering viewed from behind."
+        },
+        "findings": {
+          "uk": "Ліворуч на зображенні контрастована артерія перетинає рівень суглобової щілини. Праворуч на рівні коліна контрастування раптово обривається біля стрілки.",
+          "en": "On the left of the image the opacified artery crosses the joint line. On the right the contrast column ends abruptly at the knee near the arrow."
+        },
+        "impression": {
+          "uk": "Оклюзія правої підколінної артерії після вивиху гомілки. Реконструкція показує рівень оклюзії. Для оцінки дистального русла потрібна вся серія.",
+          "en": "Right popliteal artery occlusion after knee dislocation. The rendering localises the occlusion. Assess distal runoff on the full series."
+        },
+        "changes": {
+          "uk": "Копія у форматі WebP.",
+          "en": "Converted to WebP."
         }
       }
     },
@@ -984,8 +1017,8 @@
             "en": "Reassess the hand after reduction"
           },
           "body": {
-            "uk": "Якщо ішемія зберігається, потрібна негайна ревізія плечової артерії. Якщо кисть тепла, рожева, капілярне наповнення нормальне, а пульс не пальпується, BOAST допускає пильне стаціонарне спостереження без рутинної ревізії.\n\nПовторюйте судинний і неврологічний огляд, доки існує ризик ішемії чи компартмент-синдрому. За погіршення перфузії або підозри на компартмент-синдром негайно переоцініть кінцівку із хірургом. Новий парез після фіксації потребує оцінки старшого хірурга. Запишіть план контрольних знімків і видалення спиць.",
-            "en": "Persistent ischaemia requires immediate brachial artery exploration. For a warm pink hand with normal refill but no palpable pulse, BOAST allows close inpatient monitoring without routine exploration.\n\nRepeat vascular and neurological checks while ischaemia or compartment syndrome remains a risk. Deteriorating perfusion or suspected compartment syndrome requires immediate surgical reassessment. A new palsy after fixation warrants senior review. Document plans for follow-up imaging and wire removal."
+            "uk": "Якщо ішемія зберігається, потрібна негайна ревізія плечової артерії. Якщо кисть тепла, рожева, капілярне наповнення нормальне, а пульс не пальпується, BOAST допускає пильне стаціонарне спостереження без рутинної ревізії.\n\nПовторюйте судинний і неврологічний огляд, доки існує ризик ішемії чи компартмент-синдрому. За погіршення перфузії або підозри на компартмент-синдром негайно переоцініть кінцівку із хірургом. За нового парезу зіставте функцію нерва до й після фіксації. За підозри на ятрогенне ушкодження до виписки задокументуйте огляд зі старшим хірургом і рішення щодо ревізії нерва. Запишіть план контрольних знімків і видалення спиць.",
+            "en": "Persistent ischaemia requires immediate brachial artery exploration. For a warm pink hand with normal refill but no palpable pulse, BOAST allows close inpatient monitoring without routine exploration.\n\nRepeat vascular and neurological checks while ischaemia or compartment syndrome remains a risk. Deteriorating perfusion or suspected compartment syndrome requires immediate surgical reassessment. For a new palsy compare nerve function before and after fixation. If iatrogenic injury is suspected, document a senior surgical assessment and the decision about nerve exploration before discharge. Document plans for follow-up imaging and wire removal."
           },
           "emphasis": [
             {
@@ -1030,6 +1063,35 @@
         "answer": {
           "uk": "Ні. Змінилася перфузія. Негайно викличте операційну команду, повторіть судинний огляд і оцініть ризик компартмент-синдрому. За стійкої ішемії після репозиції терміново ревізуйте плечову артерію.",
           "en": "No. Perfusion has changed. Call the operating team now, repeat the vascular examination and assess for compartment syndrome. Persistent ischaemia after reduction requires urgent brachial artery exploration."
+        }
+      },
+      "imaging": {
+        "id": "study_elbow",
+        "url": "https://commons.wikimedia.org/wiki/File:Supracondylar09.JPG",
+        "original": "Supracondylar09.JPG",
+        "author": "James Heilman, MD",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "sha256": "7d54e8a10ebc808a3d4e415de702dc167898b3e3bbcdaeecd44345a84064cb4e",
+        "title": {
+          "uk": "Де закінчується вісь плечової кістки?",
+          "en": "Where does the humeral shaft end?"
+        },
+        "technique": {
+          "uk": "Бічна рентґенограма ліктя дитини.",
+          "en": "Lateral radiograph of a child’s elbow."
+        },
+        "findings": {
+          "uk": "Простежте передній контур плечової кістки (H) до перелому. Дистальний фраґмент зміщений назад разом із передпліччям. Стрілка вказує на перелом. R — променева кістка, U — ліктьова.",
+          "en": "Follow the anterior cortex of the humerus (H) to the break. The distal fragment and forearm are displaced posteriorly. The arrow marks the fracture. R denotes the radius and U the ulna."
+        },
+        "impression": {
+          "uk": "Надвиростковий перелом розгинального типу зі зміщенням. За цим знімком неможливо оцінити перфузію кисти.",
+          "en": "Displaced extension-type supracondylar fracture. Hand perfusion requires clinical assessment."
+        },
+        "changes": {
+          "uk": "Зменшено, формат WebP.",
+          "en": "Resized and converted to WebP."
         }
       }
     },
@@ -1136,8 +1198,8 @@
             "en": "Planning before the first antibiotic dose"
           },
           "body": {
-            "uk": "У стабільного пацієнта з’ясуйте дати травми та операцій, початок симптомів, попередні антибіотики й час останньої дози. Порівняйте знімки щодо осі, лізису, зрощення і стану фіксатора. Заздалегідь погодьте з лабораторією, які матеріали вона прийме.\n\nПід час ревізії до початку емпіричної терапії візьміть щонайменше 5 окремих глибоких проб на мікробіологічне дослідження. Для кожної використовуйте окремий стерильний інструмент і контейнер, позначте анатомічне місце. Поверхневий мазок з нориці не замінює глибоких проб. За хронічної інфекції або сумнівного гострого випадку BOAST передбачає ще 2 проби для гістології.",
-            "en": "In a stable patient establish injury and operation dates, symptom onset, previous antibiotics and the last dose. Compare alignment, osteolysis, union and implant integrity on serial films. Agree with the laboratory in advance which specimens it can receive.\n\nDuring surgery obtain at least 5 separate deep samples for microbiology before starting empirical therapy. Use a separate sterile instrument and container for each and label the anatomical site. A superficial sinus swab cannot replace deep samples. For chronic infection or an uncertain acute diagnosis, BOAST specifies 2 further samples for histology."
+            "uk": "У стабільного пацієнта з’ясуйте дати травми та операцій, початок симптомів, попередні антибіотики й час останньої дози. Порівняйте знімки щодо осі, лізису, зрощення і стану фіксатора. Заздалегідь погодьте з лабораторією, які матеріали вона прийме.\n\nПід час ревізії до початку емпіричної терапії візьміть щонайменше 5 окремих глибоких проб на мікробіологічне дослідження. Для кожної використовуйте окремий стерильний інструмент і контейнер, позначте анатомічне місце. Поверхневий мазок з нориці не замінює глибоких проб. За хронічної інфекції або сумнівного гострого випадку BOAST передбачає ще 2 проби для гістології.\n\nЯкщо інфекція не гостра й пацієнт стабільний, погодьте з мікробіологом перерву в антибіотикотерапії перед плановим забором проб. BOAST радить щонайменше 2 тижні. За сепсису чи потреби в терміновій санації не чекайте.",
+            "en": "In a stable patient establish injury and operation dates, symptom onset, previous antibiotics and the last dose. Compare alignment, osteolysis, union and implant integrity on serial films. Agree with the laboratory in advance which specimens it can receive.\n\nDuring surgery obtain at least 5 separate deep samples for microbiology before starting empirical therapy. Use a separate sterile instrument and container for each and label the anatomical site. A superficial sinus swab cannot replace deep samples. For chronic infection or an uncertain acute diagnosis, BOAST specifies 2 further samples for histology.\n\nFor stable, non-acute infection discuss an antibiotic-free interval before elective sampling with microbiology. BOAST advises at least 2 weeks in this setting. Never delay sepsis treatment or urgent source control to achieve this interval."
           },
           "emphasis": [
             {
@@ -1168,8 +1230,8 @@
             "en": "When to review antimicrobial therapy"
           },
           "body": {
-            "uk": "За підтвердженої інфекції або високої підозри розпочніть емпіричну внутрішньовенну терапію одразу після взяття проб. Врахуйте попередні ізоляти, антибіотики, алергію, функцію нирок і місцеву резистентність. Через 48 годин перегляньте попередні результати з мікробіологом. Щойно є дані про чутливість, звузьте спектр.\n\nПісля повного видалення імплантата зі зрощеної кістки орієнтиром часто є 6 тижнів. За збереження конструкції й доступности терапії з активністю проти біоплівки консенсус пропонує 12 тижнів. Це орієнтири для різних хірургічних ситуацій. В одному порівняльному дослідженні довші курси не зменшили частоти рецидивів. Узгодьте тривалість, шлях введення і контроль токсичности з інфекціоністом.",
-            "en": "For confirmed or strongly suspected infection start empirical IV antibiotics immediately after sampling. Account for prior isolates and antibiotics, allergy, renal function and local resistance. At 48 hours review preliminary results with microbiology. Narrow therapy when susceptibilities are available.\n\nAfter complete implant removal from a united fracture, 6 weeks is a common reference duration. With retained fixation and an available biofilm-active regimen, consensus suggests 12 weeks. These estimates address different surgical scenarios. A comparative study did not find fewer recurrences with longer courses. Agree duration, route and toxicity monitoring with the infection specialist."
+            "uk": "За підтвердженої інфекції або високої підозри розпочніть емпіричну внутрішньовенну терапію одразу після взяття проб. Врахуйте попередні ізоляти, антибіотики, алергію, функцію нирок і місцеву резистентність. Через 48 годин перегляньте попередні результати з мікробіологом. Щойно є дані про чутливість, звузьте спектр.\n\nПісля повного видалення імплантата зі зрощеної кістки орієнтиром часто є 6 тижнів. За збереження конструкції й доступности терапії з активністю проти біоплівки консенсус пропонує 12 тижнів. Це орієнтири для різних хірургічних ситуацій. В одному порівняльному дослідженні довші курси не зменшили частоти рецидивів. Узгодьте тривалість, шлях введення і контроль токсичности з інфекціоністом.\n\nЯкщо ерадикація зі збереженим фіксатором малоймовірна, а конструкція стабільна й перелом зростається, обговоріть супресивну терапію до безпечного видалення фіксатора. Консенсус передбачає ще 1–2 тижні терапії після його видалення. За нестабільности чи відсутности прогресу зрощення перегляньте хірургічний план.",
+            "en": "For confirmed or strongly suspected infection start empirical IV antibiotics immediately after sampling. Account for prior isolates and antibiotics, allergy, renal function and local resistance. At 48 hours review preliminary results with microbiology. Narrow therapy when susceptibilities are available.\n\nAfter complete implant removal from a united fracture, 6 weeks is a common reference duration. With retained fixation and an available biofilm-active regimen, consensus suggests 12 weeks. These estimates address different surgical scenarios. A comparative study did not find fewer recurrences with longer courses. Agree duration, route and toxicity monitoring with the infection specialist.\n\nIf eradication with retained hardware is unlikely but fixation is stable and healing progresses, discuss suppression until the implant can be removed safely. Consensus suggests continuing for 1–2 weeks after removal in this pathway. Reconsider surgery if fixation is unstable or healing stalls."
           },
           "emphasis": [
             {
@@ -1285,8 +1347,8 @@
             "en": "Deformity and threatened skin"
           },
           "body": {
-            "uk": "Цей алгоритм стосується закритих переломів кісточок у дорослих. Для переломів пілона та відкритих переломів застосуйте окремі протоколи.\n\nЗніміть взуття, огляньте шкіру з усіх боків, запишіть пульс на тильній артерії стопи й задній великогомілковій артерії, чутливість і рухи пальців. За явної деформації терміново репонуйте й накладіть шину. Знімки перед репозицією доречні, якщо не затримають її. Після шинування повторіть огляд і підтвердьте репозицію на знімках до переведення з приймального відділення.",
-            "en": "This pathway applies to closed malleolar fractures in adults. Use separate protocols for pilon and open fractures.\n\nRemove footwear, inspect the skin circumferentially and document dorsalis pedis and posterior tibial pulses, sensation and toe movement. For a clinically deformed ankle, reduce and splint urgently. Obtain pre-reduction films if this will not cause a harmful delay. Re-examine after splinting and confirm reduction on radiographs before transfer from the emergency department."
+            "uk": "Цей алгоритм стосується закритих переломів кісточок у дорослих. Для переломів пілона та відкритих переломів застосуйте окремі протоколи.\n\nЗніміть взуття, огляньте шкіру з усіх боків, запишіть пульс на тильній артерії стопи й задній великогомілковій артерії, чутливість і рухи пальців. За явної деформації терміново репонуйте й накладіть шину. Знімки перед репозицією доречні, якщо не затримають її. Після шинування повторіть огляд і підтвердьте репозицію на знімках до переведення з приймального відділення.\n\nДо вибору режиму навантаження уточніть, як пацієнт ходив до травми, чи має діябет, нейропатію або хворобу периферичних артерій. При іммобілізації оцініть ризик венозної тромбоемболії за місцевим протоколом.",
+            "en": "This pathway applies to closed malleolar fractures in adults. Use separate protocols for pilon and open fractures.\n\nRemove footwear, inspect the skin circumferentially and document dorsalis pedis and posterior tibial pulses, sensation and toe movement. For a clinically deformed ankle, reduce and splint urgently. Obtain pre-reduction films if this will not cause a harmful delay. Re-examine after splinting and confirm reduction on radiographs before transfer from the emergency department.\n\nBefore prescribing weight bearing, check pre-injury mobility, diabetes, neuropathy and peripheral arterial disease. Assess venous thromboembolism risk during immobilisation according to local policy."
           },
           "emphasis": [
             {
@@ -1416,6 +1478,35 @@
         "answer": {
           "uk": "Ні. Спершу перевірте якість проєкції. Підтверджене зміщення означає втрату конгруентности під навантаженням. Припиніть навантаження, відновіть і захистіть положення в шині, повторіть нейроваскулярний огляд та терміново перегляньте план фіксації.",
           "en": "No. Check projection quality first. Confirmed shift represents loss of congruity under load. Stop weight bearing, restore and protect alignment in a splint, repeat the neurovascular examination and urgently review the fixation plan."
+        }
+      },
+      "imaging": {
+        "id": "study_ankle",
+        "url": "https://commons.wikimedia.org/wiki/File:Weber-Fraktur.jpg",
+        "original": "Weber-Fraktur.jpg",
+        "author": "Ordercrazy (Thomas Springer)",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sha256": "3d75efc5c324f2e8411bb0347c7a0d3e8677b211191423a3f0545c3cc29114f1",
+        "title": {
+          "uk": "Погляньте на присередній бік суглоба",
+          "en": "Look across to the medial side"
+        },
+        "technique": {
+          "uk": "Пряма рентґенограма правого надп’ятково-гомілкового суглоба.",
+          "en": "Frontal radiograph of the right ankle."
+        },
+        "findings": {
+          "uk": "Коса лінія перелому малогомілкової кістки простежується проксимальніше від синдесмозу. Біля верхівки присередньої кісточки видно невеликий кістковий фраґмент.",
+          "en": "The oblique fibular fracture extends above the syndesmosis. A small bone fragment lies at the tip of the medial malleolus."
+        },
+        "impression": {
+          "uk": "Перелом малогомілкової кістки з підозрою на присередній відривний перелом. Оцініть конґруентність вилки й стабільність синдесмозу. Ступінь ушкодження зв’язок за однією проєкцією не визначити.",
+          "en": "Fibular fracture with suspected medial avulsion. Assess mortise congruity and syndesmotic stability. This single view cannot grade ligament injury."
+        },
+        "changes": {
+          "uk": "Зменшено, формат WebP.",
+          "en": "Resized and converted to WebP."
         }
       }
     },
@@ -1564,8 +1655,8 @@
             "en": "Immobilisation and review"
           },
           "body": {
-            "uk": "Організуйте огляд у травматологічній амбулаторії впродовж 72 годин. Ґіпсову пов’язку моделюйте в трьох точках без форсованого долонного згинання. За стабільного перелому зі зменшенням болю розпочинайте рухи зі знімним ортезом.\n\nПовторіть знімки через 1–2 тижні після травми або репозиції, якщо перелом нестабільний і втрата положення змінить тактику на оперативну. На четвертому тижні після травми розгляньте зняття ґіпсу й початок рухів. Оцініть ризик падінь і стан кісткової тканини.",
-            "en": "Arrange fracture clinic assessment within 72 hours. Use three-point cast moulding without forced palmar flexion. For a stable injury start motion with a removable support as pain allows.\n\nRepeat imaging at 1–2 weeks after injury or reduction if the fracture appears unstable and loss of position would prompt surgery. At four weeks from injury consider cast removal and mobilisation. Assess falls risk and bone health."
+            "uk": "Організуйте огляд у травматологічній амбулаторії впродовж 72 годин. Моделюйте ґіпсову пов’язку в трьох точках, утримуючи зап’ясток у нейтральному положенні без форсованого долонного згинання. За стабільного перелому зі зменшенням болю розпочинайте рухи зі знімним ортезом.\n\nПовторіть знімки через 1–2 тижні після травми або репозиції, якщо перелом нестабільний і втрата положення змінить тактику на оперативну. На четвертому тижні після травми розгляньте зняття ґіпсу й початок рухів. Оцініть ризик падінь і стан кісткової тканини.",
+            "en": "Arrange fracture clinic assessment within 72 hours. Use three-point moulding with the wrist in neutral flexion. Avoid forced palmar flexion. For a stable injury start motion with a removable support as pain allows.\n\nRepeat imaging at 1–2 weeks after injury or reduction if the fracture appears unstable and loss of position would prompt surgery. At four weeks from injury consider cast removal and mobilisation. Assess falls risk and bone health."
           },
           "emphasis": [
             {
@@ -1602,6 +1693,35 @@
         "answer": {
           "uk": "Ні. Сходинка 3 мм перевищує окремий критерій AAOS/ASSH. Обговоріть оперативне відновлення суглобової поверхні з огляду на професійне навантаження. Якщо обрано операцію, BOAST відводить до 72 годин від травми.",
           "en": "No. A 3 mm step exceeds a separate AAOS/ASSH threshold. Discuss operative restoration of congruity in light of occupational demands. If surgery is chosen, the BOAST target is within 72 hours of injury."
+        }
+      },
+      "imaging": {
+        "id": "study_radius",
+        "url": "https://commons.wikimedia.org/wiki/File:Colles_fracture.JPG",
+        "original": "Colles fracture.JPG",
+        "author": "Ashish j29",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "sha256": "f110cd5a070694891d6e9bc528b411114a92febe8380a4378a9c7cf5c1fedc4c",
+        "title": {
+          "uk": "Куди нахилена суглобова поверхня?",
+          "en": "Which way does the joint surface tilt?"
+        },
+        "technique": {
+          "uk": "Три проєкції зап’ястка. Порівняйте ділянки, позначені колами.",
+          "en": "Three wrist projections. Compare the circled regions."
+        },
+        "findings": {
+          "uk": "На середньому знімку простежте тильний контур променевої кістки. На рівні перелому видно сходинку й тильний нахил дистального фраґмента.",
+          "en": "Trace the dorsal radial cortex on the middle image. There is a cortical step at the fracture and dorsal angulation of the distal fragment."
+        },
+        "impression": {
+          "uk": "Перелом дистального відділу променевої кістки зі зміщенням. Для рішення щодо фіксації повторіть виміри після репозиції на стандартних знімках.",
+          "en": "Displaced distal radius fracture. Repeat measurements on standard post-reduction views when deciding on fixation."
+        },
+        "changes": {
+          "uk": "Зменшено, формат WebP.",
+          "en": "Resized and converted to WebP."
         }
       }
     },
@@ -1692,8 +1812,8 @@
             "en": "Distinguishing 2 from 3 points"
           },
           "body": {
-            "uk": "На кожній поверхні спершу знайдіть мозоль, потім простежте його через усю зону перелому. За уточненням у Bone & Joint Research оцінюють безперервність самого мозоля. Стара лінія в кортикальному шарі може ще проглядатися під уже суцільним кістковим містком.\n\nУ сумі можливі 4–12 балів. Зберігайте всі чотири складники. За однакової суми розташування ділянок без містка може відрізнятися.",
-            "en": "For each cortex locate the callus and trace it across the fracture. The Bone & Joint Research clarification focuses on continuity of the callus itself. The original cortical fracture line may remain visible beneath a continuous bridge.\n\nThe total ranges from 4–12. Keep all four component scores. Identical totals can conceal different patterns of incomplete bridging."
+            "uk": "На кожній поверхні спершу знайдіть мозоль, потім простежте його через усю зону перелому. За уточненням у Bone & Joint Research оцінюють безперервність самого мозоля. Стара лінія в кортикальному шарі може ще проглядатися під уже суцільним кістковим містком.\n\nУ сумі можливі 4–12 балів. Зберігайте всі чотири складники. За однакової суми розташування ділянок без містка може відрізнятися.\n\nЯкщо кінці фраґментів торкаються один одного, спершу знайдіть новоутворений місток за межами первинного кортикального контуру. Сам контакт фраґментів не доводить безперервности мозоля.",
+            "en": "For each cortex locate the callus and trace it across the fracture. The Bone & Joint Research clarification focuses on continuity of the callus itself. The original cortical fracture line may remain visible beneath a continuous bridge.\n\nThe total ranges from 4–12. Keep all four component scores. Identical totals can conceal different patterns of incomplete bridging.\n\nIf the fragments touch, look for a new bridge outside the original cortical outline. Contact between fracture ends alone does not establish continuity of callus."
           },
           "emphasis": [
             {
@@ -1930,8 +2050,8 @@
             "en": "Tranexamic acid. Time from injury"
           },
           "body": {
-            "uk": "За значної кровотечі або високого її ризику перевірте час травми й догоспітальні дози. Почніть якнайшвидше, у межах 3 годин від травми. Введіть 1 г внутрішньовенно за 10 хвилин, далі 1 г внутрішньовенно впродовж 8 годин. Не повторюйте вже введену навантажувальну дозу.\n\nПісля трьох годин NICE допускає початок лікування лише за наявности доказів гіперфібринолізу. Перевірте інструкцію до препарату. Серед протипоказань — гострий артеріяльний або венозний тромбоз, тяжка ниркова недостатність і судоми в анамнезі. За легшого порушення функції нирок потрібна корекція дози.",
-            "en": "For significant bleeding or high bleeding risk, check the injury time and prehospital doses. Start as early as possible, within 3 hours of injury. Give 1 g IV over 10 minutes, then 1 g IV over 8 hours. Do not duplicate a loading dose already given.\n\nBeyond three hours NICE permits initiation only with evidence of hyperfibrinolysis. Check the product information. Contraindications include acute arterial or venous thrombosis, severe renal impairment and a history of convulsions. Lesser degrees of renal impairment require dose adjustment."
+            "uk": "За значної кровотечі або високого її ризику перевірте час травми й догоспітальні дози. Почніть якнайшвидше, у межах 3 годин від травми. Введіть 1 г внутрішньовенно за 10 хвилин, далі 1 г внутрішньовенно впродовж 8 годин. Не повторюйте вже введену навантажувальну дозу.\n\nПісля трьох годин NICE допускає початок лікування лише за наявности доказів гіперфібринолізу. Перевірте інструкцію до препарату. Серед протипоказань — гострий артеріяльний або венозний тромбоз, тяжка ниркова недостатність і судоми в анамнезі. За легшого порушення функції нирок потрібна корекція дози.\n\nПозначте шприц назвою препарату й шляхом введення відразу після набирання. Цей розчин транексамової кислоти призначений лише для внутрішньовенного введення. Інтратекальне й епідуральне введення протипоказані.",
+            "en": "For significant bleeding or high bleeding risk, check the injury time and prehospital doses. Start as early as possible, within 3 hours of injury. Give 1 g IV over 10 minutes, then 1 g IV over 8 hours. Do not duplicate a loading dose already given.\n\nBeyond three hours NICE permits initiation only with evidence of hyperfibrinolysis. Check the product information. Contraindications include acute arterial or venous thrombosis, severe renal impairment and a history of convulsions. Lesser degrees of renal impairment require dose adjustment.\n\nLabel the syringe with the drug and route immediately after drawing it up. This tranexamic acid preparation is for IV use only. Intrathecal and epidural administration are contraindicated."
           },
           "emphasis": [
             {
@@ -2004,6 +2124,35 @@
         "answer": {
           "uk": "Стійкої відповіді немає. Повторіть первинний огляд, перевірте грудну клітку, таз, живіт і стегна. Продовжуйте трансфузію та готуйте невідкладний гемостаз. Зараз потрібні лише дослідження, які визначають найближче втручання.",
           "en": "The response was transient. Repeat the primary survey and check the chest, pelvis, abdomen and thighs. Continue transfusion and prepare for urgent haemorrhage control. Limit imaging now to tests that determine the immediate intervention."
+        }
+      },
+      "imaging": {
+        "id": "study_chest",
+        "url": "https://commons.wikimedia.org/wiki/File:Apical_pneumothorax_shown_on_CT_and_chest_X-ray_with_left_first_rib_fracture.png",
+        "original": "Apical pneumothorax shown on CT and chest X-ray with left first rib fracture.png",
+        "author": "Cerevisae",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sha256": "c79d640092b97ace6c4faa422213b3565729e52d199c1d19af4e1b61fbf5c0a7",
+        "title": {
+          "uk": "Зіставте верхівки обох легень",
+          "en": "Compare both lung apices"
+        },
+        "technique": {
+          "uk": "Ліворуч — аксіальний зріз КТ, праворуч — передньозадня рентґенограма грудної клітки лежачи.",
+          "en": "Axial CT on the left and supine AP chest radiograph on the right."
+        },
+        "findings": {
+          "uk": "На КТ біля обох верхівок видно плевральне повітря без легеневого рисунка. У легенях поруч є ділянки ущільнення. Позначено перелом першого ребра зліва.",
+          "en": "CT shows pleural air without lung markings at both apices, with adjacent parenchymal opacities. A left first rib fracture is marked."
+        },
+        "impression": {
+          "uk": "Двобічний верхівковий пневмоторакс після травми. Напружений пневмоторакс розпізнають клінічно. За нестабільної гемодинаміки чи тяжкого розладу дихання не чекайте на КТ для декомпресії.",
+          "en": "Bilateral traumatic apical pneumothoraces. Tension is a clinical diagnosis. If suspected with instability or severe respiratory compromise, decompress without waiting for CT."
+        },
+        "changes": {
+          "uk": "Зменшено, формат WebP.",
+          "en": "Resized and converted to WebP."
         }
       }
     },
@@ -2120,8 +2269,8 @@
             "en": "Choosing a route to haemorrhage control"
           },
           "body": {
-            "uk": "За стійкої відповіді на реанімацію виконайте КТ із внутрішньовенним контрастуванням. Якщо шок триває, обмежте візуалізацію тим, що негайно спрямовує втручання. За підтвердженої активної артеріяльної кровотечі з таза з’ясуйте, чи потрібна невідкладна лапаротомія через травму живота.\n\nТак — організуйте тампонаду таза в межах невідкладної операції. Зберігайте механічну стабілізацію.\nНі — негайно залучіть інтервенційного радіолога для селективної емболізації.\n\nЯкщо емболізація недоступна й пацієнт не відповідає на реанімацію, терміново обговоріть із підготовленою командою хірургічну тампонаду та тимчасову зовнішню фіксацію. Не відкладайте доступний гемостаз до прибуття транспорту.",
-            "en": "Obtain contrast-enhanced CT after a sustained response to resuscitation. In persistent shock limit imaging to what immediately directs intervention. For active pelvic arterial bleeding, ask whether emergency laparotomy is needed for abdominal injury.\n\nYes — arrange pelvic packing during emergency surgery. Maintain mechanical stabilisation.\nNo — involve interventional radiology immediately for selective embolisation.\n\nIf embolisation is unavailable and resuscitation fails, urgently discuss surgical packing and temporary external fixation with a suitably trained team. Do not defer available haemorrhage control while awaiting transport."
+            "uk": "За стійкої відповіді на реанімацію виконайте КТ із внутрішньовенним контрастуванням. Якщо шок триває, обмежте візуалізацію тим, що негайно спрямовує втручання. За підтвердженої активної артеріяльної кровотечі з таза з’ясуйте, чи потрібна невідкладна лапаротомія через травму живота.\n\nТак — організуйте тампонаду таза в межах невідкладної операції. Зберігайте механічну стабілізацію.\nНі — негайно залучіть інтервенційного радіолога для селективної емболізації.\n\nЯкщо емболізація недоступна й пацієнт не відповідає на реанімацію, терміново обговоріть із підготовленою командою хірургічну тампонаду та тимчасову зовнішню фіксацію. Не відкладайте доступний гемостаз до прибуття транспорту.\n\nПід час невідкладної лапаротомії з контролю ушкоджень при тупій політравмі залиште бандаж на місці. Відкладіть знімок зі знятим бандажем до стабілізації гемодинаміки.",
+            "en": "Obtain contrast-enhanced CT after a sustained response to resuscitation. In persistent shock limit imaging to what immediately directs intervention. For active pelvic arterial bleeding, ask whether emergency laparotomy is needed for abdominal injury.\n\nYes — arrange pelvic packing during emergency surgery. Maintain mechanical stabilisation.\nNo — involve interventional radiology immediately for selective embolisation.\n\nIf embolisation is unavailable and resuscitation fails, urgently discuss surgical packing and temporary external fixation with a suitably trained team. Do not defer available haemorrhage control while awaiting transport.\n\nDuring damage control laparotomy for blunt polytrauma keep the binder in place. Defer the post-removal radiograph until haemodynamics have stabilised."
           },
           "emphasis": [
             {
@@ -2174,6 +2323,35 @@
         "answer": {
           "uk": "За NICE відлік починається о 06:40. Це граничний інтервал. Після узгодження стабілізації зніміть бандаж щойно це безпечно. За політравми BOAST рекомендує знімок після зняття, бо бандаж міг тимчасово усунути діастаз.",
           "en": "NICE starts the clock at 06:40. This is an upper limit. Agree on stabilisation and remove the binder as soon as safe. In polytrauma BOAST recommends a post-removal radiograph because the binder may have temporarily reduced the diastasis."
+        }
+      },
+      "imaging": {
+        "id": "study_pelvis",
+        "url": "https://commons.wikimedia.org/wiki/File:Diastasis_symphysis_pubis_1300500.JPG",
+        "original": "Diastasis symphysis pubis 1300500.JPG",
+        "author": "© Nevit Dilmen",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "sha256": "c10d2b39a4aea240122d354d87759f21fd616a3fed07c18427f741cd0b143a5d",
+        "title": {
+          "uk": "Порівняйте краї лобкового симфізу",
+          "en": "Compare the margins of the pubic symphysis"
+        },
+        "technique": {
+          "uk": "Передньозадня рентґенограма таза.",
+          "en": "AP pelvic radiograph."
+        },
+        "findings": {
+          "uk": "Стрілка вказує на значне розходження лобкових кісток. Ширину щілини в міліметрах за цією копією без масштабу визначити неможливо.",
+          "en": "The arrow marks wide separation of the pubic bones. This copy has no calibration for measurement in millimetres."
+        },
+        "impression": {
+          "uk": "Травматичний діястаз симфізу. Оцініть задній відділ тазового кільця на КТ, коли дозволить стан пацієнта. Знімок не визначає джерела кровотечі.",
+          "en": "Traumatic symphyseal diastasis. Assess the posterior ring on CT when physiology permits. The radiograph cannot localise active bleeding."
+        },
+        "changes": {
+          "uk": "Зменшено, формат WebP.",
+          "en": "Resized and converted to WebP."
         }
       }
     },
@@ -2238,8 +2416,8 @@
             "en": "Is the part still attached?"
           },
           "body": {
-            "uk": "За неповної ампутації збережіть навіть вузький тканинний місток. У ньому можуть залишатися вени й нерви. Підтримайте сегмент без натягу й перекручування. Накрийте стерильною пов’язкою без стискання й зафіксуйте шиною. Задокументуйте перфузію, чутливість і рухи до та після шинування. За ішемії терміново узгодьте реваскуляризацію.\n\nЗа повної ампутації окремо накрийте куксу стерильною пов’язкою. Зніміть каблучки з травмованої кисти, перевірте потребу в профілактиці правця й розпочніть внутрішньовенну антибіотикопрофілактику за місцевим протоколом відкритих переломів.",
-            "en": "In partial amputation preserve even a narrow tissue bridge. It may contain veins and nerves. Support the part without tension or twisting. Apply a sterile non-constricting dressing and splint. Document perfusion, sensation and movement before and after splinting. Urgently arrange revascularisation assessment for ischaemia.\n\nIn complete amputation cover the stump separately with a sterile dressing. Remove rings from an injured hand, assess tetanus prophylaxis and start IV antibiotic prophylaxis according to the local open fracture protocol."
+            "uk": "За неповної ампутації збережіть навіть вузький тканинний місток. У ньому можуть залишатися вени й нерви. Підтримайте сегмент без натягу й перекручування. Накрийте стерильною пов’язкою без стискання й зафіксуйте шиною. Задокументуйте перфузію, чутливість і рухи до та після шинування. За ішемії терміново узгодьте реваскуляризацію.\n\nЗа повної ампутації окремо накрийте куксу стерильною пов’язкою. За обох типів ампутації зніміть каблучки з травмованої кисти, перевірте потребу в профілактиці правця й розпочніть внутрішньовенну антибіотикопрофілактику за місцевим протоколом відкритих переломів.",
+            "en": "In partial amputation preserve even a narrow tissue bridge. It may contain veins and nerves. Support the part without tension or twisting. Apply a sterile non-constricting dressing and splint. Document perfusion, sensation and movement before and after splinting. Urgently arrange revascularisation assessment for ischaemia.\n\nIn complete amputation cover the stump separately with a sterile dressing. For both partial and complete injuries, remove rings from an injured hand, assess tetanus prophylaxis and start IV antibiotic prophylaxis according to the local open fracture protocol."
           },
           "emphasis": [
             {
@@ -2443,8 +2621,8 @@
             "en": "Hyperkalaemia. First actions in hospital"
           },
           "body": {
-            "uk": "За K⁺ ≥ 6,0 ммоль/л терміново запишіть ЕКГ у 12 відведеннях. За K⁺ ≥ 6,5 ммоль/л починайте невідкладне лікування навіть за нормальної ЕКГ. За характерних змін ЕКГ дійте негайно. Забезпечте безперервний моніторинг і залучіть інтенсивіста.\n\nНаведені початкові дози за UKKA стосуються дорослого зі збереженим кровообігом поза передзупинковим станом. За зупинки кровообігу або загрози її настання негайно переходьте до відповідного реанімаційного протоколу.\n\nЗа змін ЕКГ, пов’язаних із гіперкаліємією, введіть 30 мл 10% кальцію глюконату внутрішньовенно за 10 хвилин. Повторно оцініть ЕКГ. Кальцій захищає міокард, але не знижує рівня калію. Не замінюйте його таким самим об’ємом кальцію хлориду.",
-            "en": "At K⁺ ≥ 6.0 mmol/L obtain an urgent 12-lead ECG. At K⁺ ≥ 6.5 mmol/L start emergency treatment even with a normal ECG. Act immediately on ECG features of hyperkalaemia. Provide continuous monitoring and involve critical care.\n\nThe initial UKKA doses below apply to adults with a circulation who are not in peri-arrest. In cardiac arrest or peri-arrest switch immediately to the appropriate resuscitation protocol.\n\nFor ECG changes due to hyperkalaemia give 30 mL of 10% calcium gluconate IV over 10 minutes. Reassess the ECG. Calcium protects the myocardium but does not lower potassium. Never substitute an equal volume of calcium chloride."
+            "uk": "За K⁺ ≥ 6,0 ммоль/л терміново запишіть ЕКГ у 12 відведеннях. За K⁺ ≥ 6,5 ммоль/л починайте невідкладне лікування навіть за нормальної ЕКГ. За характерних змін ЕКГ дійте негайно. Забезпечте безперервний моніторинг і залучіть інтенсивіста.\n\nНаведені початкові дози за UKKA стосуються дорослого зі збереженим кровообігом поза передзупинковим станом. За зупинки кровообігу або загрози її настання негайно переходьте до відповідного реанімаційного протоколу.\n\nЗа змін ЕКГ, пов’язаних із гіперкаліємією, введіть 30 мл 10% кальцію глюконату внутрішньовенно за 10 хвилин. Повторіть ЕКГ після введення. Якщо небезпечні зміни зберігаються або повертаються, негайно оцініть потребу в повторній дозі кальцію за протоколом невідкладної допомоги. Паралельно розпочніть зниження калію. Кальцій захищає міокард, але не знижує рівня калію. Не замінюйте його таким самим об’ємом кальцію хлориду.",
+            "en": "At K⁺ ≥ 6.0 mmol/L obtain an urgent 12-lead ECG. At K⁺ ≥ 6.5 mmol/L start emergency treatment even with a normal ECG. Act immediately on ECG features of hyperkalaemia. Provide continuous monitoring and involve critical care.\n\nThe initial UKKA doses below apply to adults with a circulation who are not in peri-arrest. In cardiac arrest or peri-arrest switch immediately to the appropriate resuscitation protocol.\n\nFor ECG changes due to hyperkalaemia give 30 mL of 10% calcium gluconate IV over 10 minutes. Repeat the ECG after administration. If toxic changes persist or recur, immediately reassess the need for further calcium under the emergency protocol. Start potassium-lowering treatment in parallel. Calcium protects the myocardium but does not lower potassium. Never substitute an equal volume of calcium chloride."
           },
           "emphasis": [
             {
@@ -2684,8 +2862,8 @@
             "en": "Small aspirate. Which test comes first?"
           },
           "body": {
-            "uk": "Якщо матеріалу мало, пріоритет за SANJO такий.\n\nСпершу — ідентифікація збудника, зокрема посів.\nДалі — кількість лейкоцитів і частка нейтрофілів.\nПотім — кристали.\n\nПонад 50 000 лейкоцитів/мкл підвищує ймовірність інфекції, але не підтверджує її самостійно. Менше ніж 25 000/мкл знижує ймовірність, однак не виключає інфекції. За імуносупресії ці пороги менш надійні. Негативне забарвлення за Ґрамом і виявлення кристалів не дають підстав припинити обстеження за високої клінічної підозри.",
-            "en": "When volume is limited, SANJO prioritises the following.\n\nFirst — pathogen identification, including culture.\nNext — white cell count and neutrophil percentage.\nThen — crystals.\n\nMore than 50 000 white cells/µL increases the likelihood of infection but cannot establish it alone. Fewer than 25 000/µL lowers the likelihood without excluding infection. These thresholds are less reliable during immunosuppression. A negative Gram stain or the presence of crystals cannot close the investigation when clinical suspicion remains high."
+            "uk": "Якщо матеріалу мало, пріоритет за SANJO такий.\n\nСпершу — ідентифікація збудника, зокрема посів.\nДалі — кількість лейкоцитів і частка нейтрофілів.\nПотім — кристали.\n\nПонад 50 000 лейкоцитів/мкл підвищує ймовірність інфекції, але не підтверджує її самостійно. Менше ніж 25 000/мкл знижує ймовірність, однак не виключає інфекції. За імуносупресії ці пороги менш надійні. Негативне забарвлення за Ґрамом і виявлення кристалів не дають підстав припинити обстеження за високої клінічної підозри.\n\nДля посіву спрямуйте щонайменше 1 мл синовіяльної рідини в стерильній пробірці, якщо об’єм дозволяє. Якщо після забору на посів, підрахунку клітин і дослідження кристалів залишилася рідина, внесіть її у флакони для гемокультури.",
+            "en": "When volume is limited, SANJO prioritises the following.\n\nFirst — pathogen identification, including culture.\nNext — white cell count and neutrophil percentage.\nThen — crystals.\n\nMore than 50 000 white cells/µL increases the likelihood of infection but cannot establish it alone. Fewer than 25 000/µL lowers the likelihood without excluding infection. These thresholds are less reliable during immunosuppression. A negative Gram stain or the presence of crystals cannot close the investigation when clinical suspicion remains high.\n\nSend at least 1 mL of synovial fluid for culture in a sterile tube if volume permits. Inoculate blood culture bottles with fluid left after sampling for culture, cell count and crystal analysis."
           },
           "emphasis": [
             {
@@ -2929,8 +3107,8 @@
             "en": "When to narrow treatment"
           },
           "body": {
-            "uk": "За підтвердженої мономікробної інфекції Streptococcus pyogenes перейдіть на бензилпеніцилін із кліндаміцином. Для дорослого зі збереженою функцією нирок приклад у межах доз IDSA — бензилпеніцилін 4 млн одиниць внутрішньовенно кожні 4 години та кліндаміцин 900 мг внутрішньовенно інфузійно кожні 8 годин. Перевірте чутливість, алергію на пеніциліни, кліндаміцин або лінкоміцин. За діареї оцініть ризик коліту, пов’язаного з Clostridioides difficile.\n\nЗа IDSA припинення терапії розглядають після завершення всіх необхідних санацій, клінічного поліпшення та відсутности гарячки протягом 48–72 годин. Бактеріємія, остеомієліт чи інше глибоке вогнище потребують окремого плану.",
-            "en": "For confirmed monomicrobial Streptococcus pyogenes infection narrow to benzylpenicillin plus clindamycin. An example within IDSA ranges for an adult with preserved renal function is benzylpenicillin 4 million units IV every 4 hours and clindamycin 900 mg by IV infusion every 8 hours. Check susceptibility and allergies to penicillins, clindamycin or lincomycin. Assess diarrhoea for possible Clostridioides difficile colitis.\n\nIDSA suggests considering discontinuation once no further debridement is needed, the patient has improved and fever has been absent for 48–72 hours. Bacteraemia, osteomyelitis or another deep focus requires a separate plan."
+            "uk": "За підтвердженої мономікробної інфекції Streptococcus pyogenes перейдіть на бензилпеніцилін із кліндаміцином. Для дорослого зі збереженою функцією нирок приклад у межах доз IDSA — бензилпеніцилін 4 млн одиниць внутрішньовенно кожні 4 години та кліндаміцин 900 мг кожні 8 годин внутрішньовенно інфузійно впродовж щонайменше 30 хвилин. Уникайте швидкого болюсного введення. Перевірте чутливість, алергію на пеніциліни, кліндаміцин або лінкоміцин. За діареї оцініть ризик коліту, пов’язаного з Clostridioides difficile.\n\nЗа IDSA припинення терапії розглядають після завершення всіх необхідних санацій, клінічного поліпшення та відсутности гарячки протягом 48–72 годин. Бактеріємія, остеомієліт чи інше глибоке вогнище потребують окремого плану.",
+            "en": "For confirmed monomicrobial Streptococcus pyogenes infection narrow to benzylpenicillin plus clindamycin. An example within IDSA ranges for an adult with preserved renal function is benzylpenicillin 4 million units IV every 4 hours and clindamycin 900 mg IV every 8 hours infused over at least 30 minutes. Avoid rapid IV bolus administration. Check susceptibility and allergies to penicillins, clindamycin or lincomycin. Assess diarrhoea for possible Clostridioides difficile colitis.\n\nIDSA suggests considering discontinuation once no further debridement is needed, the patient has improved and fever has been absent for 48–72 hours. Bacteraemia, osteomyelitis or another deep focus requires a separate plan."
           },
           "emphasis": [
             {
@@ -2987,6 +3165,35 @@
         "answer": {
           "uk": "Ні. Повторно залучіть операційну й анестезіологічну команди негайно. Паралельно оцініть інші причини шоку й перевірте антибіотикотерапію. Прогресування місцевих змін і шоку потребує невідкладної повторної ревізії.",
           "en": "No. Recall the surgical and anaesthesia teams immediately. Assess other causes of shock and review antibiotics in parallel. Progressive local disease with worsening shock requires emergency re-exploration."
+        }
+      },
+      "imaging": {
+        "id": "study_fascia",
+        "url": "https://commons.wikimedia.org/wiki/File:Pnecrotisingfasc.png",
+        "original": "Pnecrotisingfasc.png",
+        "author": "James Heilman, MD",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "sha256": "938afc1ea66e0740ed4730d0a32d16d7ee482423978604865a3f46fdcf019717",
+        "title": {
+          "uk": "Газ у м’яких тканинах поза черевною порожниною",
+          "en": "Soft tissue gas outside the abdominal cavity"
+        },
+        "technique": {
+          "uk": "Аксіальний зріз КТ живота.",
+          "en": "Axial abdominal CT."
+        },
+        "findings": {
+          "uk": "В обведеній ділянці газ поширюється вздовж правої бічної стінки живота, поверхнево від м’язів. Порівняйте з протилежним боком.",
+          "en": "In the circled area gas tracks along the right lateral abdominal wall superficial to muscle. Compare with the opposite side."
+        },
+        "impression": {
+          "uk": "У цьому випадку некротизувальної інфекції видно поширення газу вздовж тканинних площин. Відсутність газу не виключає інфекції. За клінічної підозри не відкладайте ревізії заради КТ.",
+          "en": "This case of necrotising infection shows gas dissecting along tissue planes. Absence of gas cannot exclude infection. Do not delay exploration for CT when clinical suspicion is high."
+        },
+        "changes": {
+          "uk": "Копія у форматі WebP.",
+          "en": "Converted to WebP."
         }
       }
     },
@@ -3070,8 +3277,8 @@
             "en": "Knee. When CT angiography is urgent"
           },
           "body": {
-            "uk": "Якщо пульс слабший, ніж на здоровій нозі, або КПІ ≤ 0,90, негайно залучіть судинного хірурга й організуйте КТ-ангіографію, якщо немає показань до негайної ревізії. За високого ризику, зокрема після високоенергетичної травми або за парезу малогомілкового нерва, виконайте КТ-ангіографію навіть за нормального індексу.\n\nЧастина центрів виконує КТ-ангіографію при кожному вивиху гомілки. За вибіркового протоколу низький ризик, симетричний пульс і КПІ понад 0,90 дозволяють серійні огляди з повторним КПІ під наглядом. Якщо такого нагляду забезпечити неможливо, потрібна ангіографічна оцінка або переведення.",
-            "en": "For a weaker pulse than on the uninjured side or ABI ≤ 0.90, involve vascular surgery immediately and obtain CT angiography unless immediate exploration is indicated. In high-risk cases, including high-energy trauma or peroneal palsy, obtain CT angiography even with a normal index.\n\nSome centres obtain CT angiography for every tibiofemoral dislocation. Under a selective protocol, low-risk patients with symmetric pulses and ABI above 0.90 may undergo monitored serial examinations with repeat ABI. If reliable observation is unavailable, arrange angiographic assessment or transfer."
+            "uk": "Якщо пульс слабший, ніж на здоровій нозі, або КПІ ≤ 0,90, негайно залучіть судинного хірурга й організуйте КТ-ангіографію, якщо немає показань до негайної ревізії. За високого ризику, зокрема після високоенергетичної травми або за парезу малогомілкового нерва, виконайте КТ-ангіографію навіть за нормального індексу.\n\nЧастина центрів виконує КТ-ангіографію при кожному вивиху гомілки. За вибіркового протоколу низький ризик, симетричний пульс і КПІ понад 0,90 дозволяють серійні огляди з повторним КПІ під наглядом. Якщо такого нагляду забезпечити неможливо, потрібна ангіографічна оцінка або переведення.\n\nГраничне значення 0,90 різні протоколи трактують по-різному. Тут за MSD обрано обережніший поріг. У дослідженні Mills серійне спостереження при КПІ ≥ 0,90 проводили в стаціонарі з відстроченим дуплексним скануванням. Одного вимірювання для виписки недостатньо.",
+            "en": "For a weaker pulse than on the uninjured side or ABI ≤ 0.90, involve vascular surgery immediately and obtain CT angiography unless immediate exploration is indicated. In high-risk cases, including high-energy trauma or peroneal palsy, obtain CT angiography even with a normal index.\n\nSome centres obtain CT angiography for every tibiofemoral dislocation. Under a selective protocol, low-risk patients with symmetric pulses and ABI above 0.90 may undergo monitored serial examinations with repeat ABI. If reliable observation is unavailable, arrange angiographic assessment or transfer.\n\nProtocols differ at exactly 0.90. This pathway uses the more cautious MSD threshold. In the Mills study, patients with ABI ≥ 0.90 underwent inpatient serial examinations and delayed duplex ultrasound. A single reading is insufficient for discharge."
           },
           "emphasis": [
             {
@@ -3166,6 +3373,10 @@
         {
           "label": "NICE NG37 · Vascular injury, recommendations 1.2.1–1.2.5",
           "url": "https://www.nice.org.uk/guidance/ng37/chapter/recommendations"
+        },
+        {
+          "label": "Mills et al. · ABI after knee dislocation · J Trauma 2004",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15211135/"
         }
       ],
       "reviewed": "2026-12-19",
@@ -3177,6 +3388,35 @@
         "answer": {
           "uk": "Ні. Перевірте, чи не зміщена головка назад, в аксилярній або лопатковій Y-проєкції. Не долайте блок силою. Перевірте супутні переломи та функцію пахвового нерва й організуйте термінову ортопедичну допомогу.",
           "en": "No. Look for posterior displacement on an axillary or scapular Y view. Do not force rotation. Check for associated fractures, document axillary nerve function and arrange urgent orthopaedic care."
+        }
+      },
+      "imaging": {
+        "id": "study_shoulder",
+        "url": "https://commons.wikimedia.org/wiki/File:Inverse_Hill-Sachs-Laesion_-_posterior_shoulder_dislocation_-_CT_axial_und_Roe_001.jpg",
+        "original": "Inverse Hill-Sachs-Laesion - posterior shoulder dislocation - CT axial und Roe 001.jpg",
+        "author": "Hellerhoff",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "sha256": "0dece2d3ff4db8a626ebc1352d536b488ef4d9d7de48a33ff5e54948253d0500",
+        "title": {
+          "uk": "Задній край суглобової западини як орієнтир",
+          "en": "Use the posterior glenoid rim as a landmark"
+        },
+        "technique": {
+          "uk": "Аксіальний зріз КТ і пряма рентґенограма плечового суглоба.",
+          "en": "Axial CT and frontal shoulder radiograph."
+        },
+        "findings": {
+          "uk": "На КТ головка плечової кістки зміщена назад. Задній край западини входить у втиснений дефект передньоприсередньої поверхні головки. На прямому знімку напрямок зміщення менш очевидний.",
+          "en": "On CT the humeral head lies posteriorly. The posterior glenoid rim engages an impaction defect on the anteromedial head. The direction of displacement is less apparent on the frontal view."
+        },
+        "impression": {
+          "uk": "Задній вивих плеча із зачепленням за край западини й зворотним дефектом Гілла — Сакса. Перед вправленням оцініть супутні переломи.",
+          "en": "Locked posterior shoulder dislocation with a reverse Hill–Sachs lesion. Assess associated fractures before reduction."
+        },
+        "changes": {
+          "uk": "Зменшено, формат WebP.",
+          "en": "Resized and converted to WebP."
         }
       }
     },
@@ -3237,8 +3477,8 @@
             "en": "Establish a neurological baseline"
           },
           "body": {
-            "uk": "Зазначте час огляду. Окремо для правого й лівого боку запишіть силу ключових м’язів за шкалою 0–5, чутливість до легкого дотику й уколу. Позначте функції, які неможливо перевірити через біль, перелом чи седацію. Не прирівнюйте їх до нуля.\n\nЩоб оцінити повноту ушкодження, перевірте збереження функцій S4–S5. Врахуйте періанальну чутливість, відчуття глибокого анального тиску та довільне скорочення зовнішнього анального сфінктера. Відсутности рухів у ногах замало для висновку про повне ушкодження.\n\nЗа BOAST підготовлений фахівець заповнює форму ISNCSCI впродовж двох годин від госпіталізації. Повторюйте огляд перед значними втручаннями й після них, а за зміни стану — негайно.",
-            "en": "Record the time. Document key muscle strength on a 0–5 scale, light touch and pinprick on each side separately. Mark functions that pain, fracture or sedation make untestable. Do not score them as zero.\n\nTo assess completeness, check for sacral sparing at S4–S5. Consider perianal sensation, deep anal pressure and voluntary external anal sphincter contraction. Absent leg movement alone cannot establish a complete injury.\n\nBOAST calls for a trained clinician to complete the ISNCSCI chart within two hours of admission. Repeat before and after major interventions and immediately with clinical change."
+            "uk": "Зазначте час огляду. Окремо для правого й лівого боку запишіть силу ключових м’язів за шкалою 0–5, чутливість до легкого дотику й уколу. Позначте функції, які неможливо перевірити через біль, перелом чи седацію. Не прирівнюйте їх до нуля.\n\nЩоб оцінити повноту ушкодження, перевірте збереження функцій S4–S5. Врахуйте періанальну чутливість, відчуття глибокого анального тиску та довільне скорочення зовнішнього анального сфінктера. Відсутности рухів у ногах замало для висновку про повне ушкодження.\n\nЗа BOAST підготовлений фахівець заповнює форму ISNCSCI впродовж двох годин від госпіталізації. У стаціонарі повторюйте оцінку за ISNCSCI щотижня, перед значними втручаннями й після них, а за зміни стану — негайно.",
+            "en": "Record the time. Document key muscle strength on a 0–5 scale, light touch and pinprick on each side separately. Mark functions that pain, fracture or sedation make untestable. Do not score them as zero.\n\nTo assess completeness, check for sacral sparing at S4–S5. Consider perianal sensation, deep anal pressure and voluntary external anal sphincter contraction. Absent leg movement alone cannot establish a complete injury.\n\nBOAST calls for a trained clinician to complete the ISNCSCI chart within two hours of admission. Repeat the ISNCSCI assessment weekly during admission, before and after major interventions and immediately with clinical change."
           },
           "emphasis": [
             {
@@ -3364,6 +3604,35 @@
         "answer": {
           "uk": "Ні. Задокументуйте час погіршення, повторіть огляд, перевірте вентиляцію й тиск. Збережіть обмеження рухів, негайно зв’яжіться зі спінальним центром і узгодьте термінове переведення для МРТ та оцінки потреби в декомпресії.",
           "en": "No. Document when deterioration occurred, repeat the examination and check ventilation and pressure. Maintain spinal movement restrictions, contact the spine centre now and arrange urgent transfer for MRI and assessment for decompression."
+        }
+      },
+      "imaging": {
+        "id": "study_cervical",
+        "url": "https://commons.wikimedia.org/wiki/File:Cervical_fracture_dislocation_C6-C7.jpeg",
+        "original": "Cervical fracture dislocation C6-C7.jpeg",
+        "author": "Frank Gaillard (Radiopaedia)",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "sha256": "b6850aa756e891cc81d8bcdfd0efe07a6ec2b262cfb486c902be1dd6b516c1fd",
+        "title": {
+          "uk": "Простежте задній контур тіл хребців",
+          "en": "Trace the posterior vertebral body line"
+        },
+        "technique": {
+          "uk": "Саґітальна реконструкція КТ шийного відділу хребта в кістковому вікні.",
+          "en": "Sagittal cervical spine CT reconstruction in a bone window."
+        },
+        "findings": {
+          "uk": "На рівні C6–C7 задній контур тіл хребців утворює виразну сходинку. Тіло C6 зміщене вперед відносно C7, хребтовий канал звужений.",
+          "en": "The posterior vertebral body line shows a marked step at C6–C7. C6 is displaced anteriorly relative to C7 with narrowing of the spinal canal."
+        },
+        "impression": {
+          "uk": "Переломовивих C6–C7 із вираженим зміщенням. Терміново залучіть спінального хірурга. Ступінь ушкодження спинного мозку за кістковим вікном не визначити.",
+          "en": "Markedly displaced C6–C7 fracture-dislocation. Obtain immediate spine surgical input. This bone window cannot grade cord injury."
+        },
+        "changes": {
+          "uk": "Кадровано до ділянки хребта. Формат WebP.",
+          "en": "Cropped to the spine. Converted to WebP."
         }
       }
     }

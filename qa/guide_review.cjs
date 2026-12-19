@@ -5,9 +5,10 @@ const {pathToFileURL}=require('node:url');
 const data=JSON.parse(fs.readFileSync('app/src/main/assets/library.json','utf8'));
 const {execFileSync}=require('node:child_process');
 const art=JSON.parse(execFileSync('python3',['-c',"from web.guide_art import guide_art; import json;print(json.dumps(guide_art('app/src/main/res/drawable')))"]));
+const studies=JSON.parse(execFileSync('python3',['-c',"from web.guide_art import study_art; import json;print(json.dumps(study_art('app/src/main/res/drawable-nodpi')))"],{maxBuffer:4*1024*1024}));
 fs.mkdirSync('review',{recursive:true});
 (async()=>{
- const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome'});
+ const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/usr/bin/google-chrome'});
  try {
   for(const [width,scale,theme] of [[320,1.3,'light'],[390,1,'light'],[768,1.3,'dark'],[1280,1,'dark']]){
    const page=await browser.newPage({viewport:{width,height:820},offline:true,colorScheme:theme});
@@ -46,6 +47,14 @@ fs.mkdirSync('review',{recursive:true});
       const article=page.locator('#'+lang+'-'+i);
       const title=await article.locator('h2').textContent();
       const src=data.articles.find(a=>a.title[lang]===title);
+      assert.equal(await article.locator('.study img').count(),src.imaging?1:0);
+      if(src.imaging){
+        const im=src.imaging;
+        await article.locator('.study img').evaluate(img=>img.decode());
+        assert.equal(await article.locator('.study img').getAttribute('alt'),im.technique[lang]);
+        assert.deepEqual(await article.locator('.study a').evaluateAll(ns=>ns.map(n=>n.href)),[im.url,im.licenseUrl]);
+        assert.ok((await article.locator('.study').textContent()).includes(im.impression[lang]));
+      }
       assert.equal(await article.locator('aside details p').textContent(),src.case.answer[lang]);
       assert.deepEqual(await article.locator('details a').evaluateAll(ns=>ns.map(n=>n.getAttribute('href'))),src.sources.map(s=>s.url));
       assert.deepEqual(await article.locator('strong').allTextContents(),src.sections.flatMap(s=>(s.emphasis||[]).map(p=>p[lang])));
@@ -60,7 +69,7 @@ fs.mkdirSync('review',{recursive:true});
    await page.goto('about:blank');
    await page.setContent('<html><body><a class="skip"></a><button id="language"></button><main id="main"></main><nav id="nav"></nav><footer id="footer"></footer></body></html>');
    await page.addStyleTag({path:'web/site/style.css'});
-   await page.evaluate(({data,art})=>{globalThis.orthoLibrary=data;globalThis.orthoFigures=art},{data,art});
+   await page.evaluate(({data,art,studies})=>{globalThis.orthoLibrary=data;globalThis.orthoFigures=art;globalThis.orthoStudies=studies},{data,art,studies});
    await page.addScriptTag({path:'web/site/app.js'});
    assert.deepEqual(errors,[]);
    for(const locale of ['uk','en']){
@@ -70,11 +79,11 @@ fs.mkdirSync('review',{recursive:true});
       await page.evaluate(id=>{const m=document.getElementById('main');m.replaceChildren();appearance();article(m,id,false)},a.id);
       assert.equal(await page.locator('article h1').textContent(),a.title[locale]);
       assert.deepEqual(await page.locator('article .prose').allTextContents(),a.sections.map(s=>s.body[locale]));
-      assert.deepEqual(await page.locator('article a').evaluateAll(ns=>ns.map(n=>n.getAttribute('href'))),a.sources.map(s=>s.url));
+      assert.deepEqual(await page.locator('article > p a').evaluateAll(ns=>ns.map(n=>n.getAttribute('href'))),a.sources.map(s=>s.url));
       assert.deepEqual(await page.locator('article .prose strong').allTextContents(),
         a.sections.flatMap(s=>(s.emphasis||[]).map(item=>item[locale])));
       const f=a.sections.find(x=>x.figure)?.figure;
-      assert.equal(await page.locator('article img').count(),f?1:0);
+      assert.equal(await page.locator('article figure img').count(),f?1:0);
       if(f){
         await page.locator('figure img').evaluate(img=>img.decode());
         assert.deepEqual(await page.locator('figure li').allTextContents(),f.legend.map(x=>x[locale]));
@@ -85,6 +94,29 @@ fs.mkdirSync('review',{recursive:true});
         assert.ok(await answer.isVisible());
         assert.ok(await page.evaluate(q=>matches(articleIndex,q.id,q.word),{id:a.id,word:f.legend[1][locale]}));
         if(width===390 || width===320 || width===768)await page.locator('figure').screenshot({style:"body > nav{visibility:hidden}",path:'review/'+width+'-'+locale+'-'+f.id+'.png'});
+      }
+      const im=a.imaging;
+      assert.equal(await page.locator('article .study').count(),im?1:0);
+      if(im){
+        const panel=page.locator('.study');
+        await panel.locator('img').evaluate(img=>img.decode());
+        assert.equal(await panel.locator('img').getAttribute('alt'),im.technique[locale]);
+        assert.deepEqual(await panel.locator('a').evaluateAll(ns=>ns.map(n=>n.href)),[im.url,im.licenseUrl]);
+        for(const key of ['title','findings','impression','changes']){
+          assert.ok((await panel.textContent()).includes(im[key][locale]));
+        }
+        assert.ok(await page.evaluate(q=>matches(articleIndex,q.id,q.word),{id:a.id,word:im.findings[locale]}));
+        if((width===320 && locale==='uk')||(width===768 && locale==='en'))
+          await panel.screenshot({style:'body > nav{visibility:hidden}',path:'review/'+width+'-'+locale+'-'+im.id+'.png'});
+        await panel.locator('.study-open').click();
+        const dialog=page.locator('dialog[open]');
+        await dialog.locator('img').evaluate(img=>img.decode());
+        await dialog.locator('button').first().click();
+        assert.ok(await dialog.locator('.study-scroll').evaluate(n=>n.scrollWidth>n.clientWidth && n.scrollHeight>n.clientHeight));
+        await dialog.locator('button').first().click();
+        if(locale==='uk')await page.keyboard.press('Escape');
+        else await dialog.locator('button').last().click();
+        await page.waitForSelector('dialog',{state:'detached'});
       }
       await check(a.id+' '+width+' '+locale);
     }

@@ -4,7 +4,8 @@ from pathlib import Path
 import json,sys
 root=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(root/'web'))
-from guide_art import guide_art
+from guide_art import guide_art, study_art
+studies=study_art(root/"app/src/main/res/drawable-nodpi")
 data=json.loads((root/'app/src/main/assets/library.json').read_text())
 art=guide_art(root/'app/src/main/res/drawable')
 articles = {a['id']: a for a in data['articles'] if 'case' in a}
@@ -37,6 +38,9 @@ nav a{display:flex;align-items:center;gap:12px;min-height:48px;text-decoration:n
 nav span{flex:0 0 2.4ch;white-space:nowrap;overflow-wrap:normal;font-variant-numeric:tabular-nums;color:var(--sub);font-size:.86rem}
 article{border-top:2px solid var(--pine);margin-top:25px;padding-top:14px}
 article>div{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.study{margin:1.6em 0;overflow-wrap:anywhere}
+.study img{display:block;width:100%;height:auto;max-height:75vh;object-fit:contain;background:#090b0f}
+.study p{margin:.6em 0}.study small a{padding-block:.25em}
 figure{margin:1em 0 1.6em;break-inside:avoid}
 svg{display:block;width:100%;height:auto;max-width:470px;margin:10px auto;border-radius:14px}
 li{padding:2px 0 2px 4px}li::marker{font-weight:700}ol,ul{padding-left:1.35em;margin:10px 0}ul{font-size:.92rem}
@@ -73,6 +77,12 @@ aside h3,aside p{margin:0 0 8px}summary{padding:10px 0;font-weight:650;cursor:po
                     out.append('<figure><b>'+l(f['title'])+'</b>'+art[f['id']].replace('<svg ','<svg aria-hidden="true" ')+'<figcaption><ol>')
                     out.extend('<li>'+l(v)+'</li>' for v in f['legend'])
                     out.append('</ol>'+l(f['alt'])+'</figcaption></figure>')
+            if (im:=a.get("imaging")):
+                out.append('<section class="study"><h3>'+l(im["title"])+'</h3>')
+                out.append('<img alt="'+l(im["technique"])+'" src="'+studies[im["id"]]+'">')
+                for key,label in [('technique',tr('Техніка','Technique')),('findings',tr('Знахідки','Findings')),('impression',tr('Висновок','Impression'))]:
+                    out.append('<p><b>'+label+'</b> '+l(im[key])+'</p>')
+                out.append(f'<small><a href="{escape(im["url"])}">{escape(im["author"])}</a> · <a href="{escape(im["licenseUrl"])}">{escape(im["license"])}</a> · {l(im["changes"])}</small></section>')
             case=a['case']
             out.append('<aside><h3>'+tr('Клінічний випадок','Clinical case')+'</h3><p>'+l(case['question'])+'</p><details><summary>'+tr('Розбір випадку','Case discussion')+'</summary><p>'+l(case['answer'])+'</p></details></aside>')
             out.append('<details><summary>'+tr('Першоджерела','References')+'</summary><ul>')
