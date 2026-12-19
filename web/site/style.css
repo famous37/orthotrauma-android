@@ -350,7 +350,7 @@ body:has(.reader-sheet[open]){overflow:hidden}
 }
 @media print{.reader-tools,.plate-zoom,.guide-jumps{display:none}}
 
-/* The edge scrims remain fixed. Only the dock moves, so an article never reflows. */
+/* The edge scrims remain fixed. Move the controls independently of document flow. */
 @media screen{
  html{--edge:rgba(15,46,48,.075);--veil:rgba(245,249,248,.53)}
  html[data-theme=dark]{--edge:rgba(0,7,10,.29);--veil:rgba(16,28,32,.54)}
@@ -363,7 +363,7 @@ body:has(.reader-sheet[open]){overflow:hidden}
   body::after{mask-image:linear-gradient(to top,black,transparent);-webkit-mask-image:linear-gradient(to top,black,transparent)}
  }
  #nav{transition:transform .26s cubic-bezier(.22,.75,.25,1),opacity .2s ease}
- .dock-away #nav:not(:focus-within){transform:translateY(calc(100% + 28px + env(safe-area-inset-bottom))) scale(.95);opacity:0;pointer-events:none}
+ .dock-away #nav{transform:translateY(calc(100% + 28px + env(safe-area-inset-bottom))) scale(.95);opacity:0;pointer-events:none}
 }
 @media(prefers-reduced-motion:reduce){#nav{transition:none}}
 @media(prefers-reduced-transparency:reduce){body::before,body::after{display:none}.reader-tools{background:var(--surface)}}
@@ -384,12 +384,12 @@ body:has(.reader-sheet[open]){overflow:hidden}
 .results>.row,.entry-row,main[data-view=saved] .saved-row{margin:0 0 9px;padding:0 10px;min-height:70px}
 .entry-row,main[data-view=saved] .saved-row{display:flex;gap:6px;align-items:center;padding-right:6px}
 .entry-row .row,.saved-row .row{min-width:0;flex:1;border:0;gap:11px;padding:12px 2px;border-radius:12px}
-.entry-row .row>span:not(.glyph),.results>.row>span:not(.glyph){display:grid;gap:2px}
+.entry-row .row>span:not(.icon-well),.results>.row>span:not(.icon-well){display:grid;gap:2px}
 .entry-row .row strong,.results>.row strong{line-height:1.32}
 .entry-row .row small,.results>.row small{line-height:1.38}
 .entry-row .pin{width:46px;height:46px;border:0;background:none;font-size:0;gap:0;flex:none;padding:0;border-radius:50%}
 .entry-row .pin .glyph{width:21px;height:21px}
-.entry-row .row>.glyph:first-child,.results>.row>.glyph:first-child,.saved-row .row>.glyph:first-child,.atlas-heading>.glyph{width:40px;height:40px;color:var(--card-ink);background-color:var(--card-ink);mask-size:25px;-webkit-mask-size:25px}
+.atlas-heading>.glyph{width:40px;height:40px;color:var(--card-ink);background-color:var(--card-ink);mask-size:25px;-webkit-mask-size:25px}
 .tool-icon,.empty-state>.glyph{flex:none;display:grid;place-items:center;color:var(--accent);background:var(--highlight);border-radius:16px;width:50px;height:50px}
 .tool-icon .glyph{width:28px;height:28px}
 .empty-state{text-align:center;padding:32px 18px;max-width:460px;margin:24px auto}
@@ -416,7 +416,7 @@ main[data-view=duty]>.primary-row{background:var(--highlight);border:0;border-ra
 @media(max-width:355px){
  .section-heading{gap:8px}
  .entry-row .row,.saved-row .row{gap:5px}
- .entry-row .row>.glyph:first-child,.saved-row .row>.glyph:first-child{width:29px}
+ .entry-row .row>.icon-well,.saved-row .row>.icon-well{width:34px;height:36px}
  .entry-row{padding-left:6px;gap:1px}
  .toolbar:not(.reader-tools) .back-link{font-size:0;gap:0;padding:0}
 }
@@ -496,3 +496,42 @@ main[data-view=tool] .result{border-radius:18px;padding:16px 18px;scroll-margin-
 @media(max-width:355px){.guide-plate,.study{padding:10px}.reader-tools .reader-contents{font-size:.8rem}}
 @media(prefers-reduced-transparency:reduce){.reader-tools{background:var(--surface)}}
 @media print{.entry-row,.guide-plate,.study{border:none;box-shadow:none}.section-heading .back-link,.icon-action,.pin{display:none}}
+
+/* Reading mode keeps navigation accessible under the safe area. */
+@media screen{
+ header{transition:transform .24s cubic-bezier(.22,.75,.25,1),opacity .18s ease}
+ .dock-away header{transform:translateY(-110%);opacity:0}
+ .dock-away header>*{pointer-events:none}
+ .reader-tools{z-index:4;transition:top .25s cubic-bezier(.22,.75,.25,1);border-radius:30px;
+  background:color-mix(in srgb,var(--surface) 94%,transparent);box-shadow:0 3px 14px #09292c17,inset 0 1px #ffffff0a}
+ .dock-away .reader-tools{top:calc(7px + env(safe-area-inset-top))}
+ .reader-tools.reader-jump{transition:none}
+ .reader-tools .reader-contents{background:var(--highlight);color:var(--accent);border-radius:24px}
+ .reader-tools .reader-count{line-height:1.14;letter-spacing:.015em}
+ .reader-tools::after{inset-inline:28px}
+ .reader-tools button:disabled{cursor:default}
+ .reader-tools+article h2{font-weight:650;letter-spacing:-.01em}
+ .reader-tools+article .prose{line-height:1.62}
+ .reader-tools+article .guide-plate{padding:clamp(12px,3.6vw,18px)}
+ .reader-tools+article .plate-zoom{border-radius:50%;background:var(--tint);color:var(--accent)}
+ .row .icon-well{display:grid;place-items:center;flex:none;width:42px;height:42px;
+  color:var(--card-ink);border-radius:14px;background:var(--tint)}
+ .row .icon-well .glyph{width:26px;height:26px}
+ .row>.glyph:last-child{color:var(--accent);opacity:.8}
+ main[data-view=website] :is(.online-row,.primary-row,.row:not(.online-row .row)){
+  border-radius:18px;border:1px solid var(--card-edge);margin:0 0 9px;
+  min-height:68px;background:var(--surface);padding:10px;box-shadow:var(--shadow)}
+ main[data-view=website] .online-row{padding:0 6px 0 10px;gap:6px}
+ main[data-view=website] .online-row .row{padding:10px 0;gap:10px;border:0}
+ main[data-view=website] .online-row .row>.glyph:last-child{display:none}
+ main[data-view=website] .primary-row{background:var(--highlight);border-color:var(--line)}
+ main[data-view=website] .primary-row .icon-well{background:var(--accent);color:var(--surface)}
+ .entry-row,.atlas-region button,.quick-tools a,.online-row,.launchers .row,.row .icon-well{
+  transition:background-color .17s,border-color .17s,box-shadow .17s}
+ :is(.entry-row,.online-row,.quick-tools a,.launchers .row,.atlas-region button):focus-within{
+  border-color:var(--accent)}
+ :is(.entry-row,.online-row,.quick-tools a,.launchers .row,.atlas-region button):active{background:var(--highlight)}
+}
+@media(max-width:355px){.row .icon-well{width:34px;height:36px;border-radius:12px}.row .icon-well .glyph{width:23px;height:23px}}
+@media(prefers-reduced-motion:reduce){header,.reader-tools,.entry-row,.atlas-region button,.quick-tools a,.online-row,.launchers .row,.row .icon-well{transition:none}}
+@media(prefers-reduced-transparency:reduce){.reader-tools{background:var(--surface)}}

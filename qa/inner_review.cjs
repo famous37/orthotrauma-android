@@ -69,6 +69,12 @@ async function review(page,width,locale,check){
  assert.equal(await page.locator('.saved-row').count(),3);
  await snap('saved');
  await page.evaluate(()=>{saved=[]});
+ await go('website','.online-row');
+ await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+ await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+ assert.ok(await page.evaluate(()=>!document.body.classList.contains('dock-away') &&
+    getComputedStyle(document.getElementById('nav')).opacity==='1' && scrollY>0),'browser list stays pinned');
+ await snap('browser-list');
  await go('article/ankle-fracture','.reader-tools');
  await snap('reader');
  const dock=page.locator('#nav');
@@ -76,15 +82,25 @@ async function review(page,width,locale,check){
   await page.evaluate(dy=>scrollBy(0,dy),dy);
   await page.waitForFunction(hidden=>document.body.classList.contains('dock-away')===hidden,dy>0);
  };
+ const header=page.locator('header');
+ const tools=page.locator('.reader-tools');
+ const resting=(await tools.boundingBox()).y;
  const initial=await page.evaluate(()=>document.documentElement.scrollHeight);
  await scrolled(250);
  await page.waitForFunction(()=>getComputedStyle(document.getElementById('nav')).opacity==='0');
+ await page.waitForFunction(()=>document.querySelector('header').getBoundingClientRect().bottom<=0 &&
+     document.querySelector('.reader-tools').getBoundingClientRect().top<10);
+ assert.ok(await tools.isVisible());
+ assert.ok((await tools.boundingBox()).y>=0);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollHeight),initial);
  await page.evaluate(()=>scrollBy(0,-4));
  await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
  assert.ok(await page.evaluate(()=>document.body.classList.contains('dock-away')));
  await scrolled(-50);
  await page.waitForFunction(()=>getComputedStyle(document.getElementById('nav')).opacity==='1');
+ await page.waitForFunction(()=>getComputedStyle(document.querySelector('header')).opacity==='1' &&
+    document.querySelector('.reader-tools').getBoundingClientRect().top>=65);
+ assert.ok((await header.boundingBox()).y>=0 && resting>=65);
  assert.ok(await dock.evaluate(n=>n.getBoundingClientRect().bottom<=innerHeight));
  await scrolled(100);
  await page.evaluate(()=>scrollTo(0,0));
@@ -94,7 +110,13 @@ async function review(page,width,locale,check){
  const ankle=await page.evaluate(()=>articles.find(a=>a.id==='ankle-fracture').sections.findIndex(s=>s.step===3));
  await page.locator('.reader-index button').nth(ankle+1).click();
  await page.waitForFunction(()=>getComputedStyle(document.getElementById('nav')).opacity==='0');
+ assert.ok((await tools.boundingBox()).y<10);
+ assert.ok(await page.evaluate(()=>document.activeElement.getBoundingClientRect().top>=document.querySelector('.reader-tools').getBoundingClientRect().bottom));
  await snap('operative-step');
+ await page.locator('.reader-move').first().click();
+ assert.ok(await page.evaluate(()=>document.body.classList.contains('dock-away')));
+ await go('website','.online-row');
+ assert.ok(!await page.evaluate(()=>document.body.classList.contains('dock-away')));
  await go('home','.launchers');
  assert.ok(!await page.evaluate(()=>document.body.classList.contains('dock-away')));
  console.log('PASS internal views, atlas filters, pins, calculator UI and dock reversal',width,locale);

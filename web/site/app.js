@@ -35,7 +35,7 @@ const sections=[
 ];
 const iconMap={shock:'ic_heart',abi:'ic_leg',api:'ic_vte',delta:'ic_mess',rts:'ic_iss',gcs:'ic_brain',iss:'ic_iss',niss:'ic_niss',mess:'ic_mess',rust:'ic_bone',traction:'ic_traction',infant:'ic_infant',bmi:'ic_scale',bmi_child:'ic_growth',lrinec:'ic_lab',renal:'ic_kidney',DASH:'ic_arm',QuickDASH:'ic_arm',lefs:'ic_leg',caprini:'ic_vte',follow:'ic_calendar'};
 const catalog=api?.catalog||[],all=catalog.flatMap(g=>g.items);
-function row(title,sub,url,icon){const a=link('',url,'row');const label=append(h('span'),h('strong',title),sub?h('small',sub):null);append(a,image(icon),label,image('ic_chevron'));return a}
+function row(title,sub,url,icon){const a=link('',url,'row');const label=append(h('span'),h('strong',title),sub?h('small',sub):null);append(a,append(h('span',null,'icon-well'),image(icon)),label,image('ic_chevron'));return a}
 function searchBox(placeholder,onInput){const i=h('input');i.type='search';i.placeholder=placeholder;i.setAttribute('aria-label',placeholder);i.addEventListener('input',()=>onInput(i.value));return i}
 
 const library=globalThis.orthoLibrary;
@@ -320,9 +320,6 @@ function home(m){
    primaryRow(atlasTitle(),t('Переломи в дорослих і дітей','Adult and paediatric fractures'),'#atlas','ic_atlas'),
    primaryRow(t('Клінічні калькулятори','Clinical calculators'),t('Шкали, індекси й розрахунки','Scores, indices and calculations'),'#calculators','nav_calc'),
    primaryRow(t('Статті','Articles'),t('Техніка операцій і реабілітація','Surgical techniques and rehabilitation'),'#library','ic_library')));
-  for(const glyph of body.querySelectorAll('.launchers .row>.glyph:first-child')){
-   const well=h('span',null,'icon-well');glyph.replaceWith(well);well.append(glyph);
-  }
   const shortcuts=saved.filter(key=>!key.startsWith('site:')).map(resource).filter(Boolean).slice(0,4);
   if(shortcuts.length)append(body,h('h2',t('Швидкий доступ','Quick access')),...shortcuts);
   return 0;
@@ -461,9 +458,18 @@ function appendStudy(root,study){
 function goToPart(heading){
  heading.focus({preventScroll:true});
  const bar=document.querySelector('.reader-tools');
+ // Direct jumps use the final inset. Arrow direction is independent of scroll gestures.
+ const first=heading.tagName==='H1';
+ if(readingScroll){
+  bar.classList.add('reader-jump');
+  document.body.classList.toggle('dock-away',!first);
+ }
  const inset=parseFloat(getComputedStyle(bar).top)+bar.offsetHeight+12;
- window.scrollBy(0,heading.getBoundingClientRect().top-inset);
+ if(first)window.scrollTo(0,0);
+ else window.scrollBy(0,heading.getBoundingClientRect().top-inset);
+ lastY=scrollY;travel=0;
  updateReader();
+ bar.classList.remove('reader-jump');
 }
 function readingPart(headings){
  if(window.scrollY+innerHeight>=document.documentElement.scrollHeight-2)return headings.length-1;
@@ -523,6 +529,7 @@ function readerControls(toolbar,text){
  const prev=step(-1,t('Попередній розділ','Previous section'));
  const next=step(1,t('Наступний розділ','Next section'));
  toolbar.className='toolbar reader-tools';
+ toolbar.addEventListener('transitionend',e=>{if(e.propertyName==='top')updateReader()});
  toolbar.replaceChildren(back,prev,chooser,next,save);
  let last=-1;
  function update(){
@@ -848,7 +855,7 @@ function nav(page){
  }
 }
 function website(m){
- append(m,h('h1',t('Браузер','Browser')));
+ sectionHeading(m,t('Браузер','Browser'));
  const search=searchBox(t('Пошук на drshlemko.com','Search drshlemko.com'),v=>{queries.website=v;submit.disabled=!v.trim()});
  search.autocomplete='off';
  search.value=queries.website;
@@ -1062,7 +1069,7 @@ function resetDock(enabled){
  document.body.classList.remove('dock-away');
 }
 function followScroll(){
- if(!readingScroll)return;
+ if(!readingScroll || !$('options').hidden)return;
  const y=Math.max(0,Math.min(scrollY,document.documentElement.scrollHeight-innerHeight));
  const delta=y-lastY;
  lastY=y;
@@ -1073,14 +1080,16 @@ function followScroll(){
  if(delta*travel<0)travel=0;
  travel+=delta;
  if(travel>=32){
-  if(!$('nav').matches(':focus-within'))document.body.classList.add('dock-away');
+  if(!document.querySelector('#nav :focus-visible,header :focus-visible'))document.body.classList.add('dock-away');
   travel=0;
  }else if(travel<=-14){
   document.body.classList.remove('dock-away');travel=0;
  }
 }
 window.addEventListener('scroll',followScroll,{passive:true});
-$('nav').addEventListener('focusin',()=>resetDock(readingScroll));
+for(const region of [$('nav'),document.querySelector('header')]){
+ region.addEventListener('focusin',()=>resetDock(readingScroll));
+}
 function render(){
  appearance();
  const hash=location.hash.slice(1)||'home',m=$('main');
@@ -1092,7 +1101,7 @@ function render(){
  if(route!=='atlas/'+branch?.id)branch=null;
  const page=route.startsWith('atlas/')?'atlas':route.startsWith('calc/')?'calculators':route.startsWith('article/')?'library':route;
  m.dataset.view=route.startsWith('article/')?'reader':route.startsWith('calc/')?'tool':route.startsWith('atlas/')?'classification':page;
- resetDock(m.dataset.view==='reader'||page==='website');
+ resetDock(m.dataset.view==='reader');
  nav(fromDuty||['atlas','duty','exam','library'].includes(page)?'home':page);
  document.querySelector('.skip').textContent=t('До вмісту','Skip to content');
  $('language').textContent=lang==='uk'?'UA':'EN';
