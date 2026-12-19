@@ -118,6 +118,10 @@ async function exercise(browser,url,standalone){
     if(!standalone){
       await page.reload();
       await page.waitForSelector('a[href="#calc/renal"]');
+      await click('a[href="#article/open-fracture"]');
+      await page.waitForSelector('article .prose');
+      await page.reload();
+      await page.waitForSelector('article .prose');
       const keys=await page.evaluate(()=>Object.keys(localStorage));
       assert.ok(keys.every(k=>['ortho.lang','ortho.theme','ortho.font','ortho.saved'].includes(k)));
       assert.ok(!await page.evaluate(()=>JSON.stringify(localStorage).includes('144,976')));

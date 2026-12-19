@@ -21,8 +21,10 @@ self.addEventListener('fetch', event => {
  const r = event.request;
  if (r.method !== 'GET' || !r.url.startsWith(self.registration.scope)) return;
  const url = new URL(r.url);
+ // A reload at /#home or /#article/... must resolve to the same cached document.
  url.search = '';
- const key = url.href === self.registration.scope ? new URL('index.html',self.registration.scope).href : url.href;
+ url.hash = '';
+ const key = r.mode === 'navigate' || url.href === self.registration.scope ? new URL('index.html',self.registration.scope).href : url.href;
  if (!assets.has(key)) return;
  event.respondWith(caches.open(cacheName).then(async cache => (await cache.match(key)) || fetch(r)));
 });

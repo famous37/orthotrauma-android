@@ -8,26 +8,19 @@ permissions:
   contents: read
 concurrency:
   group: internal-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   check:
     if: github.ref == 'refs/heads/test/1.1-internal'
     runs-on: ubuntu-latest
-    outputs:
-      ready: ${{ steps.stage.outputs.ready }}
     steps:
       - uses: actions/checkout@v4
       - name: Validate source set
-        id: stage
         run: |
           python3 tools/check_icons.py
-          if [[ -f app/src/main/assets/library.json ]]; then
-            python3 tools/check_library.py
-            echo 'ready=true' >> "$GITHUB_OUTPUT"
-          fi
+          python3 tools/check_library.py
   web:
     needs: check
-    if: needs.check.outputs.ready == 'true'
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -67,7 +60,6 @@ jobs:
           if-no-files-found: error
   android:
     needs: check
-    if: needs.check.outputs.ready == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -86,6 +78,16 @@ jobs:
           set -euo pipefail
           gradle --no-daemon -Pdistribution=internal :app:testDebugUnitTest :app:lintDebug :app:assembleRelease
           gradle --no-daemon -Pdistribution=play :app:bundleRelease
+      - name: Confirm Android test count
+        run: |
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+          suites=[ET.parse(p).getroot() for p in Path("app/build/test-results/testDebugUnitTest").glob("TEST-*.xml")]
+          totals={k:sum(int(s.get(k,"0")) for s in suites) for k in ["tests","failures","errors","skipped"]}
+          print("JUnit", totals)
+          assert totals["tests"]>20 and not totals["failures"] and not totals["errors"]
+          PYTHON
       - name: Sign and verify the permanent identity
         env:
           ORTHO_KEYSTORE_BASE64: ${{ secrets.ORTHO_KEYSTORE_BASE64 }}
