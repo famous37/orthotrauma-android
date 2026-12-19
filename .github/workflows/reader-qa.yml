@@ -26,8 +26,8 @@ jobs:
         if: env.FIXTURE != 'true'
         with:
           github-token: ${{ github.token }}
-          run-id: 50552435129
-          name: OrthoTrauma-1.3.0-internal.6-signed-APK
+          run-id: 50554229279
+          name: OrthoTrauma-1.3.0-internal.7-signed-APK
           path: candidate
       - uses: actions/setup-java@v4
         if: env.FIXTURE == 'true'
@@ -55,8 +55,8 @@ jobs:
           if [[ "$FIXTURE" == "true" ]]; then
             APK=app/build/outputs/apk/debug/app-debug.apk
           else
-            APK=candidate/OrthoTrauma-1.3.0-internal.6.apk
-            echo "f9fa8978d691c88ba6e05e4080916ff74eaca8ca564e9539cbb4f5f7b650d0dd  $APK" | sha256sum -c -
+            APK=candidate/OrthoTrauma-1.3.0-internal.7.apk
+            echo "32a3000e4f45d18f29409f9d47bf8d927cd20a9d8b4ef7efa65d8b2f8e141040  $APK" | sha256sum -c -
           fi
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
           IMAGE='system-images;android-35;default;x86_64'
@@ -111,6 +111,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ${{ env.FIXTURE == 'true' && 'WebView-fixture' || 'Reader-Android-135' }}-${{ matrix.renderer }}
+          name: ${{ env.FIXTURE == 'true' && 'WebView-fixture' || 'Reader-Android-136' }}-${{ matrix.renderer }}
           path: screen-check/
           if-no-files-found: ignore
