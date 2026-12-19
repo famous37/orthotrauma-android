@@ -116,7 +116,7 @@ fs.mkdirSync('review',{recursive:true});
    }
    // Exercise only the checked-in reader source with local fixtures, no app build.
    await page.goto('about:blank');
-   await page.setContent('<html><body><a class="skip" href="#main"></a><button id="language"></button><main id="main" tabindex="-1"></main><nav id="nav"></nav><footer id="footer"></footer></body></html>');
+   await page.setContent('<html><body><a class="skip" href="#main"></a><header><button id="language"></button></header><main id="main" tabindex="-1"></main><nav id="nav"></nav><footer id="footer"></footer></body></html>');
    await page.addStyleTag({path:'web/site/style.css'});
    await page.evaluate(({data,art,studies})=>{globalThis.orthoLibrary=data;globalThis.orthoFigures=art;globalThis.orthoStudies=studies},{data,art,studies});
    await page.addScriptTag({path:'web/site/app.js'});
@@ -189,9 +189,63 @@ fs.mkdirSync('review',{recursive:true});
         else await dialog.locator('button').last().click();
         await page.waitForSelector('dialog',{state:'detached'});
       }
+      if(a.id==='ankle-fracture'){
+        await page.evaluate(()=>window.scrollTo(0,0));
+        await page.locator('.reader-contents').click();
+        const sheet=page.locator('.reader-sheet[open]');
+        const entries=sheet.locator('.reader-index button');
+        assert.equal(await entries.count(),a.sections.length+4);
+        const target=a.sections.findIndex(s=>s.step===3);
+        assert.ok(target>0);
+        await entries.nth(target+1).click();
+        const heading=page.locator('article > h2').nth(target);
+        assert.equal(await heading.textContent(),a.sections[target].title[locale]);
+        await page.waitForFunction(n=>document.querySelector('.reader-count').textContent.startsWith(n+' /'),target+1);
+        const unobscured=()=>page.evaluate(()=>{
+          const bar=document.querySelector('.reader-tools').getBoundingClientRect();
+          const focus=document.activeElement.getBoundingClientRect();
+          return document.activeElement.tagName==='H2' && focus.top>=bar.bottom-1 && focus.bottom<innerHeight;
+        });
+        assert.ok(await unobscured(),'section visible below toolbar');
+        for(const [i,offset] of [[1,1],[0,0]]){
+          await page.locator('.reader-move').nth(i).click();
+          assert.equal(await page.evaluate(()=>document.activeElement.textContent),a.sections[target+offset].title[locale]);
+          assert.ok(await unobscured());
+        }
+        await page.locator('.reader-contents').click();
+        assert.equal(await sheet.locator('[aria-current]').evaluate(x=>x.lastElementChild.textContent),a.sections[target].title[locale]);
+        await page.keyboard.press('Escape');
+        await page.waitForSelector('.reader-sheet',{state:'detached'});
+        const plate=page.locator('article figure').nth(3);
+        await plate.locator('.plate-open').click();
+        const modal=page.locator('.study-viewer[open]');
+        await modal.locator('img').evaluate(img=>img.decode());
+        const action=modal.locator('button');
+        await action.first().click();
+        await action.nth(1).click();
+        assert.deepEqual(await modal.locator('.viewer-key li').allTextContents(),a.sections[target].figure.legend.map(k=>k[locale]));
+        assert.ok(await modal.locator('.viewer-key').isVisible());
+        assert.ok(await modal.evaluate(d=>d.scrollWidth<=d.clientWidth+1),'viewer fits');
+        if(width===390 || width===320)await page.screenshot({path:'review/reader-key-'+width+'-'+locale+'.png'});
+        await action.nth(1).click();
+        await action.last().click();
+        await page.waitForSelector('dialog',{state:'detached'});
+        assert.ok(await plate.locator('.plate-open').evaluate(el=>el===document.activeElement));
+        console.log('PASS reader controls, contents, diagram zoom and labels',width,locale);
+      }
       await check(a.id+' '+width+' '+locale);
     }
    }
+   await page.evaluate(()=>{location.hash='article/ankle-fracture'});
+   await page.waitForSelector('.reader-contents');
+   await page.locator('.reader-contents').click();
+   const ankle=data.articles.find(a=>a.id==='ankle-fracture');
+   const step=ankle.sections.findIndex(s=>s.step===4);
+   await page.locator('.reader-index button').nth(step+1).click();
+   await page.click('#language');
+   assert.equal(await page.locator('article > h2').nth(step).textContent(),ankle.sections[step].title.uk);
+   await page.waitForFunction(n=>document.querySelector('.reader-count').textContent.startsWith(n+' /'),step+1);
+   await page.click('#language');
    await page.evaluate(()=>{location.hash='article/open-fracture'});
    await page.waitForSelector('.guide-case summary');
    await page.click('.guide-case summary');

@@ -271,3 +271,48 @@ article h2{margin-top:1.7em}
 .study-scroll{display:flex;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
 .study-scroll img{display:block;flex:none;margin:auto;width:100%;height:100%;max-width:none;object-fit:contain}
 body:has(.study-viewer[open]){overflow:hidden}
+
+/* The reader toolbar shares the text column and stays below the app header. */
+.reader-tools{position:sticky;z-index:2;top:calc(60px + env(safe-area-inset-top));display:grid;grid-template-columns:44px 44px minmax(0,1fr) 44px 44px;gap:0;max-width:68ch;margin:-12px auto 18px;padding-block:3px 5px;background:var(--chrome);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.reader-tools::after{content:"";position:absolute;bottom:0;inset-inline:0;height:2px;background:linear-gradient(90deg,var(--accent) var(--read),var(--line) var(--read))}
+.reader-tools button,.reader-tools .back-link{border:0;background:transparent;min-width:0;padding:0;justify-content:center;border-radius:12px;min-height:44px}
+.reader-tools .back-link,.reader-tools button:last-child{font-size:0;gap:0}
+.reader-tools .glyph{width:23px;height:23px}
+.reader-tools .reader-move{font:normal 30px/1 system-ui,sans-serif;padding-bottom:4px}
+.reader-tools .reader-move:disabled{opacity:.3}
+.reader-tools .reader-contents{background:var(--tint);font-weight:650;font-size:.89rem;line-height:1.15;gap:1px;flex-direction:column}
+.reader-count{font-size:.72rem;color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
+.reader-count:empty{display:none}
+.reader-tools + article :is(h1,h2){scroll-margin-top:54px}
+.reader-tools + article .guide-jumps{gap:7px}
+.guide-jumps button{font-size:.91rem;flex:1 1 auto;min-width:0;padding-inline:10px}
+.reader-sheet{color:var(--text);background:var(--bg);width:min(calc(100% - 24px),34rem);padding:0;max-height:80vh;max-height:80dvh;border:none;border-radius:20px;overflow:hidden}
+.reader-sheet[open]{display:flex;flex-direction:column}
+.reader-sheet::backdrop{background:rgba(5,18,20,.52)}
+.sheet-title{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px 8px 18px;border-bottom:1px solid var(--line)}
+.sheet-title button{padding:6px 10px;font-size:.9rem}
+.reader-index{overflow:auto;overscroll-behavior:contain;padding:6px}
+.reader-index button{width:100%;display:grid;grid-template-columns:2.4ch 1fr;align-items:baseline;border:0;background:none;border-radius:12px;text-align:left;gap:10px;line-height:1.35;min-height:48px;color:var(--text);padding:12px}
+.reader-index button span:first-child{color:var(--accent);font-size:.8em;font-weight:650;font-variant-numeric:tabular-nums}
+.reader-index button[aria-current],.reader-index button:hover{background:var(--highlight);color:var(--accent)}
+.reader-index button[aria-current]{font-weight:650}
+.reader-index button:focus-visible{outline-offset:-3px}
+body:has(.reader-sheet[open]){overflow:hidden}
+.plate-open{display:block;position:relative;width:100%;max-width:480px;padding:0;border:0;margin:auto;cursor:zoom-in}
+.guide-plate h3{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.plate-zoom{display:block;flex:none;width:20px;height:20px;color:var(--accent);position:relative}
+.plate-zoom::before{content:"+";display:grid;place-items:center;width:13px;height:13px;font:600 14px/1 system-ui;border:2px solid currentColor;border-radius:50%}
+.plate-zoom::after{content:"";position:absolute;width:8px;height:2px;right:-1px;bottom:2px;border-radius:1px;background:currentColor;transform:rotate(45deg)}
+.plate-open img{height:auto}
+.guide-plate .study-scroll img{max-width:none;border-radius:0}
+.study-controls{flex-wrap:wrap;align-items:center;gap:4px;padding-inline:8px}
+.study-controls button{padding-inline:9px;min-width:44px;font-size:.9rem}
+.study-controls button[aria-expanded=true]{background:var(--highlight);border-color:var(--accent)}
+.viewer-key{overflow:auto;overscroll-behavior:contain;max-height:36vh;max-height:36dvh;background:var(--bg);padding:14px 16px calc(12px + env(safe-area-inset-bottom))}
+@media(min-width:480px){.reader-tools .reader-contents{flex-direction:row;gap:12px}}
+@media(max-height:480px) and (orientation:landscape){
+ .study-viewer[open]:has(.viewer-key:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) 40%;grid-template-rows:auto minmax(0,1fr)}
+ .study-controls{grid-column:1/-1}
+ .viewer-key{max-height:none}
+}
+@media print{.reader-tools,.plate-zoom,.guide-jumps{display:none}}

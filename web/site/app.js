@@ -330,37 +330,11 @@ function guideParagraph(section){
  p.append(raw.slice(cursor));
  return p;
 }
-function appendGuidePlate(root,plate){
- const svg=globalThis.orthoFigures?.[plate.id];
- if(!svg)return;
- const img=h('img');
- // The adjacent visible description and numbered key carry the accessible text.
- img.alt='';
- img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
- const entries=h('ol');
- for(const label of plate.legend)entries.append(h('li',l(label)));
- const caption=append(h('figcaption'),entries,h('p',l(plate.alt),'muted'));
- root.append(append(h('figure',null,'guide-plate'),h('h3',l(plate.title)),img,caption));
-}
-function appendGuideCase(root,example){
- const details=append(h('details'),h('summary',t('Показати відповідь','Show answer')),h('p',l(example.answer)));
- const setLabel=()=>{details.querySelector('summary').textContent=details.open?t('Сховати відповідь','Hide answer'):t('Показати відповідь','Show answer')};
- details.ontoggle=setLabel;
- setLabel();
- root.append(append(h('section',null,'guide-case'),h('h2',t('Клінічний випадок','Clinical case')),h('p',l(example.question)),details));
-}
-function appendStudy(root,study){
- const uri=globalThis.orthoStudies?.[study.id];
- if(!uri)return;
- const box=h('section',null,'study');
- const img=h('img');
- img.src=uri;
- img.alt=l(study.technique);
- const zoomLabel=t('Збільшити знімок','Enlarge image');
- const open=button(null,()=>{
+function openIllustration(box,img,title,legend){
   const viewer=h('dialog',null,'study-viewer');
-  viewer.setAttribute('aria-label',l(study.title));
+  viewer.setAttribute('aria-label',title);
   const image=img.cloneNode();
+  if(legend)image.alt=title;
   const pane=append(h('div',null,'study-scroll'),image);
   pane.tabIndex=0;
   let enlarged=false;
@@ -382,13 +356,70 @@ function appendStudy(root,study){
    fitImage();
   });
   const close=button(t('Закрити','Close'),()=>viewer.close());
-  append(viewer,append(h('div',null,'study-controls'),resize,close),pane);
+  const controls=append(h('div',null,'study-controls'),resize);
+  if(legend){
+   const key=legend.cloneNode(true);
+   key.hidden=true;
+   key.id='viewer-key';
+   key.className='viewer-key';
+   key.tabIndex=0;
+   key.prepend(h('strong',title));
+   const labels=button(t('Підписи','Labels'),()=>{
+    key.hidden=!key.hidden;
+    labels.setAttribute('aria-expanded',String(!key.hidden));
+   });
+   labels.setAttribute('aria-controls',key.id);
+   labels.setAttribute('aria-expanded','false');
+   controls.append(labels);
+   viewer.append(key);
+  }
+  controls.append(close);
+  viewer.prepend(controls,pane);
   const observer=new ResizeObserver(fitImage);
   observer.observe(pane);
   viewer.addEventListener('close',()=>{observer.disconnect();viewer.remove()},{once:true});
   box.append(viewer);
   viewer.showModal();
- });
+}
+function appendGuidePlate(root,plate){
+ const svg=globalThis.orthoFigures?.[plate.id];
+ if(!svg)return;
+ const img=h('img');
+ // The adjacent visible description and numbered key carry the accessible text.
+ img.alt='';
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+ const entries=h('ol');
+ for(const label of plate.legend)entries.append(h('li',l(label)));
+ const caption=append(h('figcaption'),entries,h('p',l(plate.alt),'muted'));
+ const panel=h('figure',null,'guide-plate');
+ img.width=Number(svg.match(/width="(\d+)"/)?.[1]||360);
+ img.height=Number(svg.match(/height="(\d+)"/)?.[1]||233);
+ const open=button(null,()=>openIllustration(panel,img,l(plate.title),caption));
+ open.className='plate-open';
+ open.setAttribute('aria-label',t('Збільшити схему','Enlarge diagram')+' · '+l(plate.title));
+ const badge=h('span',null,'plate-zoom');
+ badge.setAttribute('aria-hidden','true');
+ const heading=h('h3',l(plate.title));
+ heading.append(badge);
+ open.append(img);
+ root.append(append(panel,heading,open,caption));
+}
+function appendGuideCase(root,example){
+ const details=append(h('details'),h('summary',t('Показати відповідь','Show answer')),h('p',l(example.answer)));
+ const setLabel=()=>{details.querySelector('summary').textContent=details.open?t('Сховати відповідь','Hide answer'):t('Показати відповідь','Show answer')};
+ details.ontoggle=setLabel;
+ setLabel();
+ root.append(append(h('section',null,'guide-case'),h('h2',t('Клінічний випадок','Clinical case')),h('p',l(example.question)),details));
+}
+function appendStudy(root,study){
+ const uri=globalThis.orthoStudies?.[study.id];
+ if(!uri)return;
+ const box=h('section',null,'study');
+ const img=h('img');
+ img.src=uri;
+ img.alt=l(study.technique);
+ const zoomLabel=t('Збільшити знімок','Enlarge image');
+ const open=button(null,()=>openIllustration(box,img,l(study.title)));
  open.className='study-open';
  open.setAttribute('aria-label',zoomLabel+' · '+l(study.technique));
  append(open,img,h('span',zoomLabel));
@@ -400,6 +431,87 @@ function appendStudy(root,study){
   link(study.license,study.licenseUrl),' · '+l(study.changes)));
  root.append(box);
 }
+// One index drives the reader controls, contents sheet and language switch.
+function goToPart(heading){
+ heading.focus({preventScroll:true});
+ heading.scrollIntoView({block:'start'});
+}
+function readingPart(headings){
+ if(window.scrollY+innerHeight>=document.documentElement.scrollHeight-2)return headings.length-1;
+ const edge=(document.querySelector('.reader-tools')?.getBoundingClientRect().bottom||0)+24;
+ let i=0;
+ while(i+1<headings.length && headings[i+1].getBoundingClientRect().top<=edge)i++;
+ return i;
+}
+function readerControls(toolbar,text){
+ const parts=[...text.querySelectorAll('h1,h2')];
+ parts.forEach(heading=>heading.tabIndex=-1);
+ const back=toolbar.firstElementChild,save=toolbar.lastElementChild;
+ toolbar.setAttribute('role','group');
+ toolbar.setAttribute('aria-label',t('Навігація статтею','Article navigation'));
+ back.setAttribute('aria-label',back.textContent);
+ const title=t('Зміст','Contents');
+ const chooser=button(null,()=>{
+  const sheet=h('dialog',null,'reader-sheet');
+  sheet.setAttribute('aria-label',title);
+  const close=button(t('Закрити','Close'),()=>sheet.close());
+  const list=h('div',null,'reader-index');
+  const current=readingPart(parts);
+  parts.forEach((heading,index)=>{
+   const item=button(null,()=>{
+    sheet.close();
+    goToPart(heading);
+   });
+   const num=h('span',index?String(index).padStart(2,'0'):'↑');
+   num.setAttribute('aria-hidden','true');
+   append(item,num,h('span',index?heading.textContent:t('На початок','Back to top')));
+   if(index===current)item.setAttribute('aria-current','location');
+   list.append(item);
+  });
+  append(sheet,append(h('div',null,'sheet-title'),h('strong',title),close),list);
+  sheet.addEventListener('close',()=>sheet.remove(),{once:true});
+  text.append(sheet);
+  sheet.showModal();
+  const active=list.children[current];
+  active.focus({preventScroll:true});
+  active.scrollIntoView({block:'nearest'});
+ });
+ chooser.className='reader-contents';
+ chooser.setAttribute('aria-haspopup','dialog');
+ const count=h('span',null,'reader-count');
+ append(chooser,h('span',title),count);
+ const step=(offset,label)=>{
+  const b=button(offset<0?'‹':'›',()=>{
+   const next=parts[readingPart(parts)+offset];
+   if(next)goToPart(next);
+  });
+  b.className='reader-move';
+  b.setAttribute('aria-label',label);
+  return b;
+ };
+ const prev=step(-1,t('Попередній розділ','Previous section'));
+ const next=step(1,t('Наступний розділ','Next section'));
+ toolbar.className='toolbar reader-tools';
+ toolbar.replaceChildren(back,prev,chooser,next,save);
+ let last=-1;
+ function update(){
+  const index=readingPart(parts);
+  if(index===last)return;
+  last=index;
+  count.textContent=index?index+' / '+(parts.length-1):'';
+  chooser.setAttribute('aria-label',title+' · '+parts[index].textContent);
+  prev.disabled=index===0;
+  next.disabled=index===parts.length-1;
+  toolbar.style.setProperty('--read',100*index/(parts.length-1)+'%');
+ }
+ update();
+ return update;
+}
+function updateReader(){
+ document.querySelector('.reader-tools')?.updatePart();
+}
+window.addEventListener('scroll',updateReader,{passive:true});
+window.addEventListener('resize',updateReader);
 function article(m,id,fromDuty=false){
  const a=articles.find(a=>a.id===id);
  if(!a)return articleList(m);
@@ -433,8 +545,7 @@ function article(m,id,fromDuty=false){
    heading.dataset.target=s.target;
    const label=s.target==='operative'?t('Операційна тактика','Operative planning'):t('Реабілітація','Rehabilitation');
    jumps.append(button(label,()=>{
-    heading.focus({preventScroll:true});
-    heading.scrollIntoView({block:'start'});
+    goToPart(heading);
    }));
   }
   append(text,heading,guideParagraph(s));
@@ -445,6 +556,7 @@ function article(m,id,fromDuty=false){
  text.append(h('h2',t('Першоджерела','References')));
  for(const s of a.sources)if(/^https:\/\//.test(s.url))text.append(append(h('p'),link(s.label,s.url)));
  append(m,toolbar,text);
+ toolbar.updatePart=readerControls(toolbar,text);
 }
 
 // Clinical entries remain in this tab's memory, never in hashes or storage.
@@ -845,9 +957,16 @@ function render(){
 }
 $('language').onclick=()=>{
  const answerOpen=document.querySelector('.guide-case details')?.open;
+ const old=Array.from(document.querySelectorAll('.reader-tools + article :is(h1,h2)'));
+ const part=old.length?readingPart(old):0;
  lang=lang==='uk'?'en':'uk';put('lang',lang);render();
  const example=document.querySelector('.guide-case details');
  if(answerOpen && example)example.open=true;
+ if(part){
+  const anchor=document.querySelectorAll('.reader-tools + article :is(h1,h2)')[part];
+  if(anchor)anchor.scrollIntoView({block:'start'});
+ }
+ updateReader();
 };
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0);$('main').focus({preventScroll:true})});
 document.querySelector('.skip').onclick=e=>{e.preventDefault();$('main').focus()};

@@ -6,6 +6,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -21,6 +26,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.lazy.LazyColumn
@@ -342,92 +348,193 @@ internal fun OfflineReader(
     val type = MaterialTheme.typography
     val scroll = rememberLazyListState()
     val scope = rememberCoroutineScope()
-    LazyColumn(Modifier.fillMaxHeight().widthIn(max = 760.dp).fillMaxWidth(),
-        state = scroll,
-        contentPadding = OrthoScrollPadding(insets),
-        verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        item {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                TextButton(onClick = onBack) {
-                    OrthoIcon(R.drawable.ic_back, null)
-                    Text(if (uk) "Назад" else "Back")
-                }
-                Spacer(Modifier.weight(1f))
-                FavoriteButton(title, favorite, lang, onToggle)
-            }
-            Text(title, style = type.headlineSmall)
-            Spacer(Modifier.height(6.dp))
-            Text((if (uk) "Офлайн · Переглянуто " else "Offline · Reviewed ") + date,
-                style = type.bodySmall, color = colors.onSurfaceVariant)
-            guide.sections.forEachIndexed { index, section ->
-                val caption = when (section.target) {
-                    "operative" -> if (uk) "Операційна тактика" else "Operative planning"
-                    "rehab" -> if (uk) "Реабілітація" else "Rehabilitation"
-                    else -> null
-                }
-                if (caption != null) {
-                    // The title and both shortcuts occupy a single header item.
-                    TextButton(onClick = { scope.launch { scroll.scrollToItem(index + 1) } }) {
-                        Text(caption)
-                    }
-                }
-            }
+    // Header, sections, optional study and case, then the references heading.
+    // Each destination corresponds to one LazyColumn item, including the header.
+    val labels = remember(guide, lang) {
+        buildList {
+            add(if (uk) "На початок" else "Back to top")
+            guide.sections.forEach { add(it.title.get(lang)) }
+            guide.imaging?.let { add(it.title.get(lang)) }
+            if (guide.example != null) add(if (uk) "Клінічний випадок" else "Clinical case")
+            add(if (uk) "Джерела онлайн" else "Online references")
         }
-        items(guide.sections) { section ->
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(section.title.get(lang), Modifier.semantics { heading() }, style = type.titleMedium, color = colors.primary)
-                SelectionContainer { Text(section.annotatedBody(lang), style = type.bodyLarge) }
-                section.figure?.let { figure ->
-                    Spacer(Modifier.height(2.dp))
-                    Text(figure.title.get(lang), style = type.titleSmall)
-                    val illustration = painterResource(figure.drawable)
-                    Image(illustration, null,
-                        modifier = Modifier.align(Alignment.CenterHorizontally)
-                            .widthIn(max = 480.dp).fillMaxWidth()
-                            .aspectRatio(illustration.intrinsicSize.width / illustration.intrinsicSize.height)
-                            .clip(MaterialTheme.shapes.medium))
-                    figure.legend.forEachIndexed { i, label ->
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text((i + 1).toString(), color = colors.primary, style = type.titleSmall)
-                            Text(label.get(lang), style = type.bodyMedium)
+    }
+    val current by remember(scroll, labels) {
+        derivedStateOf {
+            if (!scroll.canScrollForward && scroll.canScrollBackward) labels.lastIndex
+            else scroll.firstVisibleItemIndex.coerceAtMost(labels.lastIndex)
+        }
+    }
+    var showIndex by rememberSaveable(entry.key) { mutableStateOf(false) }
+    fun jump(index: Int) {
+        if (index in labels.indices) scope.launch { scroll.scrollToItem(index) }
+    }
+    if (showIndex) {
+        ReaderIndex(labels, current, uk, { showIndex = false }) { index ->
+            showIndex = false
+            jump(index)
+        }
+    }
+    Column(Modifier.fillMaxHeight().widthIn(max = 760.dp).fillMaxWidth()
+        .padding(top = insets.calculateTopPadding())) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = onBack) { OrthoIcon(R.drawable.ic_back, if (uk) "Назад" else "Back") }
+            IconButton(onClick = { jump(current - 1) }, enabled = current > 0) {
+                Text("‹", style = type.headlineSmall, modifier = Modifier.semantics {
+                    contentDescription = if (uk) "Попередній розділ" else "Previous section"
+                })
+            }
+            FilledTonalButton(onClick = { showIndex = true },
+                modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                shape = MaterialTheme.shapes.medium,
+                contentPadding = PaddingValues(horizontal = 3.dp, vertical = 2.dp)) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(if (uk) "Зміст" else "Contents", style = type.labelLarge,
+                        maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    if (current > 0) Text("$current / ${labels.lastIndex}", style = type.labelSmall)
+                }
+            }
+            IconButton(onClick = { jump(current + 1) }, enabled = current < labels.lastIndex) {
+                Text("›", style = type.headlineSmall, modifier = Modifier.semantics {
+                    contentDescription = if (uk) "Наступний розділ" else "Next section"
+                })
+            }
+            FavoriteButton(title, favorite, lang, onToggle)
+        }
+        LinearProgressIndicator(progress = { current.toFloat() / labels.lastIndex },
+            modifier = Modifier.fillMaxWidth().height(2.dp))
+        LazyColumn(Modifier.weight(1f).fillMaxWidth(),
+            state = scroll,
+            contentPadding = OrthoScrollPadding(PaddingValues(bottom = insets.calculateBottomPadding())),
+            verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            item {
+                Text(title, style = type.headlineSmall)
+                Spacer(Modifier.height(6.dp))
+                Text((if (uk) "Офлайн · Переглянуто " else "Offline · Reviewed ") + date,
+                    style = type.bodySmall, color = colors.onSurfaceVariant)
+                guide.sections.forEachIndexed { index, section ->
+                    val caption = when (section.target) {
+                        "operative" -> if (uk) "Операційна тактика" else "Operative planning"
+                        "rehab" -> if (uk) "Реабілітація" else "Rehabilitation"
+                        else -> null
+                    }
+                    if (caption != null) {
+                        TextButton(onClick = { jump(index + 1) }) {
+                            Text(caption)
                         }
                     }
-                    Text(figure.alt.get(lang), color = colors.onSurfaceVariant, style = type.bodyMedium)
                 }
             }
-        }
-        guide.imaging?.let { study ->
-            item(key = "study:" + entry.key) { StudyPanel(study, lang, onSource) }
-        }
-        guide.example?.let { example ->
-            item(key = "case:" + entry.key) {
-                var expanded by rememberSaveable(entry.key) { mutableStateOf(false) }
-                Surface(shape = MaterialTheme.shapes.medium, color = colors.surfaceVariant) {
-                    Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text(if (uk) "Клінічний випадок" else "Clinical case", style = type.titleSmall)
-                        Text(example.question.get(lang), style = type.bodyLarge)
-                        TextButton(onClick = { expanded = !expanded }) {
-                            Text(if (expanded) (if (uk) "Сховати відповідь" else "Hide answer")
-                                else (if (uk) "Показати відповідь" else "Show answer"))
+            items(guide.sections) { section ->
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(section.title.get(lang), Modifier.semantics { heading() }, style = type.titleMedium, color = colors.primary)
+                    SelectionContainer { Text(section.annotatedBody(lang), style = type.bodyLarge) }
+                    section.figure?.let { figure ->
+                        Spacer(Modifier.height(2.dp))
+                        val illustration = painterResource(figure.drawable)
+                        var open by rememberSaveable(figure.drawable) { mutableStateOf(false) }
+                        val enlarge = if (uk) "Збільшити схему" else "Enlarge diagram"
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Text(figure.title.get(lang), Modifier.weight(1f), style = type.titleSmall)
+                            OrthoIcon(R.drawable.ic_zoom_in, null, tint = colors.primary, size = 20.dp)
                         }
-                        if (expanded) Text(example.answer.get(lang), style = type.bodyLarge)
+                        Image(illustration, figure.title.get(lang),
+                            Modifier.align(Alignment.CenterHorizontally)
+                                .widthIn(max = 480.dp).fillMaxWidth()
+                                .aspectRatio(illustration.intrinsicSize.width / illustration.intrinsicSize.height)
+                                .clip(MaterialTheme.shapes.medium)
+                                .clickable(onClickLabel = enlarge) { open = true })
+                        PlateKey(figure, lang)
+                        if (open) StudyViewer(illustration, figure.title.get(lang), uk, figure) { open = false }
                     }
                 }
             }
-        }
-        item {
-            HorizontalDivider()
-            Spacer(Modifier.height(12.dp))
-            Text(if (uk) "Джерела онлайн" else "Online references", style = type.titleMedium)
-        }
-        items(guide.sources) { source ->
-            TextButton(onClick = { onSource(source.url) }) {
-                OrthoIcon(R.drawable.ic_external, null, size = OrthoUi.SmallIcon)
-                Spacer(Modifier.width(8.dp))
-                Text(source.label, modifier = Modifier.weight(1f))
+            guide.imaging?.let { study ->
+                item(key = "study:" + entry.key) { StudyPanel(study, lang, onSource) }
+            }
+            guide.example?.let { example ->
+                item(key = "case:" + entry.key) {
+                    var expanded by rememberSaveable(entry.key) { mutableStateOf(false) }
+                    Surface(shape = MaterialTheme.shapes.medium, color = colors.surfaceVariant) {
+                        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text(if (uk) "Клінічний випадок" else "Clinical case", style = type.titleSmall)
+                            Text(example.question.get(lang), style = type.bodyLarge)
+                            TextButton(onClick = { expanded = !expanded }) {
+                                Text(if (expanded) (if (uk) "Сховати відповідь" else "Hide answer")
+                                    else (if (uk) "Показати відповідь" else "Show answer"))
+                            }
+                            if (expanded) Text(example.answer.get(lang), style = type.bodyLarge)
+                        }
+                    }
+                }
+            }
+            item {
+                HorizontalDivider()
+                Spacer(Modifier.height(12.dp))
+                Text(if (uk) "Джерела онлайн" else "Online references", style = type.titleMedium)
+            }
+            items(guide.sources) { source ->
+                TextButton(onClick = { onSource(source.url) }) {
+                    OrthoIcon(R.drawable.ic_external, null, size = OrthoUi.SmallIcon)
+                    Spacer(Modifier.width(8.dp))
+                    Text(source.label, modifier = Modifier.weight(1f))
+                }
             }
         }
     }
+}
+
+@Composable
+private fun ReaderIndex(labels: List<String>, current: Int, uk: Boolean,
+                        close: () -> Unit, choose: (Int) -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val list = rememberLazyListState(initialFirstVisibleItemIndex = (current - 1).coerceAtLeast(0))
+    Dialog(onDismissRequest = close, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Surface(Modifier.safeDrawingPadding().padding(12.dp).widthIn(max = 540.dp)
+            .fillMaxWidth().fillMaxHeight(.82f), shape = MaterialTheme.shapes.large) {
+            Column {
+                Row(Modifier.fillMaxWidth().padding(start = 18.dp, end = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically) {
+                    Text(if (uk) "Зміст" else "Contents", Modifier.weight(1f),
+                        style = MaterialTheme.typography.titleMedium)
+                    IconButton(onClick = close) {
+                        OrthoIcon(R.drawable.ic_close, if (uk) "Закрити" else "Close")
+                    }
+                }
+                HorizontalDivider()
+                LazyColumn(Modifier.weight(1f), state = list, contentPadding = PaddingValues(6.dp)) {
+                    items(labels.size) { index ->
+                        val active = index == current
+                        Row(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium)
+                            .background(if (active) colors.primaryContainer else Color.Transparent)
+                            .semantics { selected = active }.clickable { choose(index) }
+                            .heightIn(min = 48.dp).padding(horizontal = 12.dp, vertical = 10.dp),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Text(if (index == 0) "↑" else index.toString().padStart(2, '0'),
+                                color = colors.primary, style = MaterialTheme.typography.labelLarge)
+                            Text(labels[index], style = MaterialTheme.typography.bodyLarge,
+                                fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PlateKey(figure: GuidePlate, lang: String) {
+    val type = MaterialTheme.typography
+    val colors = MaterialTheme.colorScheme
+    figure.legend.forEachIndexed { i, label ->
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text((i + 1).toString(), color = colors.primary, style = type.titleSmall)
+            Text(label.get(lang), style = type.bodyMedium)
+        }
+    }
+    Text(figure.alt.get(lang), color = colors.onSurfaceVariant, style = type.bodyMedium)
 }
 
 @Composable
@@ -463,10 +570,11 @@ private fun StudyPanel(study: GuideStudy, lang: String, onSource: (String) -> Un
 }
 
 @Composable
-private fun StudyViewer(painter: Painter, description: String, uk: Boolean, dismiss: () -> Unit) {
+private fun StudyViewer(painter: Painter, description: String, uk: Boolean, figure: GuidePlate? = null, dismiss: () -> Unit) {
     Dialog(onDismissRequest = dismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         var zoom by remember { mutableStateOf(1f) }
         var pan by remember { mutableStateOf(Offset.Zero) }
+        var showLabels by rememberSaveable { mutableStateOf(false) }
         Surface(Modifier.fillMaxSize()) {
             Column(Modifier.safeDrawingPadding()) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -474,7 +582,15 @@ private fun StudyViewer(painter: Painter, description: String, uk: Boolean, dism
                         zoom = if (zoom > 1f) 1f else 2f
                         pan = Offset.Zero
                     }) { Text(if (zoom == 1f) "2×" else if (uk) "Умістити" else "Fit") }
-                    TextButton(onClick = dismiss) { Text(if (uk) "Закрити" else "Close") }
+                    if (figure != null) TextButton(onClick = {
+                        showLabels = !showLabels
+                        pan = Offset.Zero
+                    }, modifier = Modifier.semantics { selected = showLabels }) {
+                        Text(if (uk) "Підписи" else "Labels")
+                    }
+                    IconButton(onClick = dismiss) {
+                        OrthoIcon(R.drawable.ic_close, if (uk) "Закрити" else "Close")
+                    }
                 }
                 Box(Modifier.fillMaxWidth().weight(1f).background(Color.Black).clipToBounds()
                     .pointerInput(painter) {
@@ -496,6 +612,14 @@ private fun StudyViewer(painter: Painter, description: String, uk: Boolean, dism
                         translationX = pan.x
                         translationY = pan.y
                     })
+                }
+                if (showLabels && figure != null) {
+                    Column(Modifier.fillMaxWidth().weight(.55f, fill = false)
+                        .verticalScroll(rememberScrollState()).padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text(description, style = MaterialTheme.typography.titleSmall)
+                        PlateKey(figure, if (uk) "uk" else "en")
+                    }
                 }
             }
         }
