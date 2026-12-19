@@ -1,4 +1,4 @@
-"""Optional integration test against the live author site on an API 35 Pixel 6 AVD."""
+"""API 35 debug WebView with isolated in-memory HTML responses and airplane mode."""
 from pathlib import Path
 from subprocess import check_output
 import re
@@ -65,18 +65,22 @@ def swipe(n, back):
 def run():
     apk,=Path('package').glob('*.apk')
     assert b'Success' in adb('install',apk)
+    shell('cmd','connectivity','airplane-mode','enable')
+    shell('svc','wifi','disable')
+    shell('svc','data','disable')
+    assert shell('settings','get','global','airplane_mode_on').strip()=='1'
     shell('am','start','-W','-n',package+'/com.drshlemko.orthotrauma.MainActivity')
     sleep(2)
     tap(wait_node(lambda n:n.get('content-desc')=='Website','Website'))
-    home=title(lambda t:'Clinical Opinions' in t)
+    home=title(lambda t:t=='Clinical Opinions fixture index')
     original=home.get('text')
-    # Match a visible article on the live site. Ignore offscreen links.
+    # Match a visible link and confirm both page titles on every transition.
     link=wait_node(lambda n: (n.get('content-desc','').startswith('Open article: ') or
             n.get('content-desc')=='Read more »')
             and 370<sum(bounds(n)[1::2])//2<2070,'visible article link')
     screenshot('28-home')
     tap(link)
-    changed=title(lambda t:t!=original and 'drshlemko.com' not in t)
+    changed=title(lambda t:t=='OrthoTrauma fixture article')
     article=changed.get('text')
     print('Open',original,'->',article,flush=True)
     screenshot('29-article')

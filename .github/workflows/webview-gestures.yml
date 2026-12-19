@@ -1,8 +1,8 @@
-name: Test live WebView history on the signed internal APK
+name: Exercise WebView history with local pages in a debug build
 on:
   push:
     branches: ['test/1.3-internal']
-    paths: ['qa/webview_history.py','.github/workflows/webview-gestures.yml']
+    paths: ['qa/webview_history.py','qa/webview_fixture.py','.github/workflows/webview-gestures.yml']
   workflow_dispatch:
 permissions:
   actions: read
@@ -21,25 +21,26 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Fetch the tested artifact without rebuilding or re-signing
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Build isolated debug fixture with two local pages
+        shell: bash
         run: |
           set -euo pipefail
-          RUN=$(cat qa/apk-run.txt)
-          [[ "$RUN" =~ ^[0-9]+$ ]]
-          SHA=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq 'select(.head_branch == "test/1.3-internal" and .path == ".github/workflows/internal.yml") | .head_sha')
-          test -n "$SHA"
-          git diff --exit-code "$SHA" HEAD -- app/ gradle.properties settings.gradle.kts build.gradle.kts
-          gh run download "$RUN" --name OrthoTrauma-1.3.0-signed-APK --dir package
-          (cd package && sha256sum -c SHA256SUMS.txt)
-          "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)/apksigner" verify --print-certs package/*.apk | grep -i 'certificate SHA-256 digest: 5de203fe3edd88344108d5889698418a588648f87bb8379c301f4c29619b4c6e'
+          python3 qa/webview_fixture.py
+          gradle --no-daemon -Pdistribution=internal :app:assembleDebug
+          mkdir package
+          cp app/build/outputs/apk/debug/app-debug.apk package/
       - name: Enable hardware acceleration
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - name: Exercise history on the author’s website
+      - name: Test title swipes and history after a tab switch without network
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
