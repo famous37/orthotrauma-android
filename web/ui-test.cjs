@@ -37,7 +37,14 @@ async function exercise(browser,url,standalone){
     if(/^https?:/.test(r.url()) && !r.url().startsWith('http://127.0.0.1:'))externalRequests.push(r.url());
   });
   const click = css=>page.locator(css).first().click();
-  const nav = route=>click('nav a[href="#'+route+'"]');
+  const nav = async route=>{
+    // The atlas and home both have a search input. Wait for hashchange to
+    // replace the previous view before filling the new page's field.
+    const oldHeading=await page.locator('main h1').first().elementHandle();
+    await click('nav a[href="#'+route+'"]');
+    await page.waitForFunction(({node,route})=>!node.isConnected && location.hash==='#'+route,{node:oldHeading,route});
+    await oldHeading.dispose();
+  };
   const search = q=>page.locator('input[type=search]').fill(q);
   const width = async()=>{
     const extra = await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);
