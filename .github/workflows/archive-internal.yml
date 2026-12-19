@@ -1,14 +1,14 @@
 name: Archive verified internal builds as a draft
 on:
   push:
-    branches: ['test/1.2-internal']
+    branches: ['test/1.3-internal']
     paths: ['qa/archive.json', '.github/workflows/archive-internal.yml']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   archive:
-    if: github.ref == 'refs/heads/test/1.2-internal'
+    if: github.ref == 'refs/heads/test/1.3-internal'
     runs-on: ubuntu-latest
     permissions:
       actions: read
@@ -29,7 +29,7 @@ jobs:
           DEVICE_RUN=$(jq -r '.device' qa/archive.json)
           UI_RUN=$(jq -r '.browser_review' qa/archive.json)
           test "$WEB_RUN" = "$(cat qa/web-run.txt)"
-          TAG=v1.2.0-internal.1
+          TAG=v1.3.0-internal.1
           # The web artifact may finish before a parallel Android rebuild.
           for i in {1..24}; do
             [[ "$WEB_RUN" =~ ^[0-9]+$ ]]
@@ -40,40 +40,71 @@ jobs:
           for RUN in "$APK_RUN" "$WEB_RUN" "$DEVICE_RUN" "$UI_RUN"; do
             [[ "$RUN" =~ ^[0-9]+$ ]]
             gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" > "$RUN.json"
-            jq -e '.head_branch=="test/1.2-internal" and .status=="completed"' "$RUN.json"
+            jq -e '.head_branch=="test/1.3-internal" and .status=="completed"' "$RUN.json"
           done
-          for RUN in "$APK_RUN" "$WEB_RUN"; do
-            jq -e '.path==".github/workflows/internal.yml" and .conclusion=="success"' "$RUN.json"
+          # An Android artifact and a web artifact may come from different
+          # builds. Check every producing job, the source set and independent QA.
+          for JOB in android web; do
+            if [[ "$JOB" == android ]]; then RUN="$APK_RUN"; else RUN="$WEB_RUN"; fi
+            jq -e '.path==".github/workflows/internal.yml" and .event=="push"' "$RUN.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/jobs?filter=latest" |
+              jq -e --arg job "$JOB" '.jobs | (any(.name=="check" and .conclusion=="success")) and (any(.name==$job and .conclusion=="success"))'
           done
           jq -e '.path==".github/workflows/device-test.yml" and .conclusion=="success"' "$DEVICE_RUN.json"
           jq -e '.path==".github/workflows/internal-web-review.yml" and .conclusion=="success"' "$UI_RUN.json"
-          git diff --exit-code "$(jq -r .head_sha "$UI_RUN.json")" HEAD -- qa/web-run.txt qa/web_device.cjs web/ app/
-          git diff --exit-code "$(jq -r .head_sha "$DEVICE_RUN.json")" HEAD -- qa/apk-run.txt qa/internal_device.py app/
-          git diff --exit-code "$(jq -r .head_sha "$APK_RUN.json")" HEAD -- app/ build.gradle.kts settings.gradle.kts gradle.properties
-          git diff --exit-code "$(jq -r .head_sha "$WEB_RUN.json")" HEAD -- web/ app/ PRIVACY_POLICY.md
-          gh run download "$APK_RUN" --name OrthoTrauma-1.2.0-signed-APK --dir apk
-          gh run download "$APK_RUN" --name OrthoTrauma-1.2.0-Play-AAB --dir bundle
-          gh run download "$WEB_RUN" --name OrthoTrauma-1.2.0-internal-Web --dir browser
+          git diff --exit-code "$(jq -r .head_sha "$UI_RUN.json")" HEAD -- qa/web-run.txt qa/web_device.cjs qa/web_large_text.cjs web/ app/ .github/workflows/internal-web-review.yml
+          git diff --exit-code "$(jq -r .head_sha "$DEVICE_RUN.json")" HEAD -- qa/apk-run.txt qa/internal_device.py app/ .github/workflows/device-test.yml
+          git diff --exit-code "$(jq -r .head_sha "$APK_RUN.json")" HEAD -- app/ build.gradle.kts settings.gradle.kts gradle.properties .github/workflows/internal.yml tools/ PRIVACY_POLICY.md
+          git diff --exit-code "$(jq -r .head_sha "$WEB_RUN.json")" HEAD -- web/ app/ PRIVACY_POLICY.md .github/workflows/internal.yml tools/
+          gh run download "$APK_RUN" --name OrthoTrauma-1.3.0-signed-APK --dir apk
+          gh run download "$APK_RUN" --name OrthoTrauma-1.3.0-Play-AAB --dir bundle
+          gh run download "$WEB_RUN" --name OrthoTrauma-1.3.0-internal-Web --dir browser
           (cd apk && sha256sum -c SHA256SUMS.txt)
           (cd bundle && sha256sum -c SHA256SUMS.txt)
           python3 qa/verify_artifacts.py
           node qa/trauma_checks.cjs browser/dist/clinical.js
           gh run download "$DEVICE_RUN" --name Internal-Android-offline-screens --dir evidence/android
+          gh run download "$DEVICE_RUN" --name Internal-Android-atlas-screens --dir evidence/atlas
+          gh run download "$DEVICE_RUN" --name Internal-Android-browser-screens --dir evidence/webview
+          test -f evidence/atlas/17-garden-iv.png
+          test -f evidence/webview/21-offline-fallback.png
           gh run download "$UI_RUN" --name Internal-web-screens --dir evidence/browser
           gh run download "$APK_RUN" --name Android-checks --dir evidence/lint
+          test -f evidence/lint/tests/testDebugUnitTest/index.html
           test -f evidence/android/12-new-case-uk.png
           test -f evidence/browser/uk-360-lower.png
-          cp docs/verification-1.2.md qa/archive.json apk/certificate.txt apk/package.txt evidence/
+          test -f evidence/browser/scaled-uk-UA-412-atlas.png
+          test -f evidence/webview/20-web-immersive.png
+          test -f evidence/atlas/16-garden-landscape.png
+          NAV_RUN=$(jq -r '.debug_history // empty' qa/archive.json)
+          if [[ -n "$NAV_RUN" ]]; then
+            [[ "$NAV_RUN" =~ ^[0-9]+$ ]]
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$NAV_RUN" > "$NAV_RUN.json"
+            jq -e '.head_branch=="test/1.3-internal" and .path==".github/workflows/webview-gestures.yml" and .conclusion=="success"' "$NAV_RUN.json"
+            git diff --exit-code "$(jq -r .head_sha "$NAV_RUN.json")" HEAD -- app/ qa/webview_history.py qa/webview_fixture.py .github/workflows/webview-gestures.yml build.gradle.kts settings.gradle.kts gradle.properties
+            gh run download "$NAV_RUN" --name Internal-WebView-history --dir evidence/webview
+            test -f evidence/webview/32-restored-history.png
+          fi
+          cp docs/verification-1.3.md qa/archive.json apk/certificate.txt apk/package.txt evidence/
           mkdir -p archive
           cp apk/*.apk bundle/*.aab browser/*.html archive/
-          (cd evidence && zip -q ../archive/OrthoTrauma-1.2.0-QA.zip *.md *.json *.txt android/*.png browser/*.png lint/lint-results-debug.txt)
-          (cd browser/dist && zip -q -r ../../archive/OrthoTrauma-1.2.0-PWA.zip .)
+          (cd evidence && zip -q ../archive/OrthoTrauma-1.3.0-QA.zip *.md *.json *.txt android/*.png browser/*.png atlas/*.png webview/*.png lint/lint-results-debug.txt)
+          (cd evidence && zip -qr ../archive/OrthoTrauma-1.3.0-QA.zip lint/tests/testDebugUnitTest)
+          (cd browser/dist && zip -q -r ../../archive/OrthoTrauma-1.3.0-PWA.zip .)
           (cd archive && sha256sum *.apk *.aab *.html *.zip > SHA256SUMS.txt && cat SHA256SUMS.txt)
           test "$(sha256sum archive/*.html | cut -d' ' -f1)" = "$(jq -r .html_sha256 qa/archive.json)"
           test "$(sha256sum archive/*.apk | cut -d' ' -f1)" = "$(jq -r .apk_sha256 qa/archive.json)"
           test "$(sha256sum archive/*.aab | cut -d' ' -f1)" = "$(jq -r .aab_sha256 qa/archive.json)"
+          unzip -tq archive/OrthoTrauma-1.3.0-PWA.zip
+          unzip -tq archive/OrthoTrauma-1.3.0-QA.zip
           if gh release view "$TAG" >/dev/null 2>&1; then
             echo "An archive already exists. Existing assets are preserved."
             exit 1
           fi
-          gh release create "$TAG" archive/* --draft --prerelease --target "$GITHUB_SHA" --title "OrthoTrauma 1.2.0 · Internal 1 · UA/EN" --notes-file docs/internal-1.2.md
+          gh release create "$TAG" archive/* --draft --prerelease --target "$GITHUB_SHA" --title "OrthoTrauma 1.3.0 · Internal 1 · UA/EN" --notes-file docs/internal-1.3.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OrthoTrauma-1.3.0-internal-archive
+          path: archive/*
+          if-no-files-found: error
+          retention-days: 7
