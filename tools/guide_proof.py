@@ -7,9 +7,19 @@ sys.path.insert(0,str(root/'web'))
 from guide_art import guide_art
 data=json.loads((root/'app/src/main/assets/library.json').read_text())
 art=guide_art(root/'app/src/main/res/drawable')
-guides=[a for a in data['articles'] if 'case' in a]
-out=['''<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OrthoTrauma · Травма кінцівки / Limb trauma</title>
+articles = {a['id']: a for a in data['articles'] if 'case' in a}
+stages = [
+    ('Травма кінцівки', 'Limb trauma',
+     ['open-fracture','acute-compartment-syndrome','limb-arterial-injury']),
+    ('Переломи й вивихи', 'Fractures and dislocations',
+     ['child-supracondylar-fracture','distal-radius','ankle-fracture','dislocations']),
+]
+ids = [key for _,_,group in stages for key in group]
+assert sorted(ids) == sorted(articles)
+
+def render(uk_title,en_title,guides):
+    out=['''<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OrthoTrauma · '''+escape(uk_title)+' / '+escape(en_title)+'''</title>
 <style>
 *{box-sizing:border-box}html{--ink:#18383c;--pine:#09685d;--bg:#fcfdfb;--rule:#c4d9d6;--well:#eaf4f1;--sub:#466162;color:var(--ink);background:var(--bg);font:100%/1.55 system-ui,sans-serif;scroll-padding-top:16px}
 body{max-width:44rem;margin:auto;padding:18px clamp(14px,4vw,36px);overflow-wrap:anywhere}
@@ -32,37 +42,41 @@ aside h3,aside p{margin:0 0 8px}summary{padding:10px 0;font-weight:650;cursor:po
 @media(prefers-color-scheme:dark){html{--ink:#edf7f5;--pine:#99e4d5;--bg:#0e2125;--well:#1e3838;--rule:#42605e;--sub:#b4caca}}
 @media print{nav,header a,article>div a{display:none}h3{break-after:avoid}article{break-before:page}details>p{display:block!important}}
 </style><body>''']
-for lang,other in [('uk','en'),('en','uk')]:
-    def tr(uk,en):return uk if lang=='uk' else en
-    def l(pair):return escape(pair[lang])
-    out.append(f"""<section lang="{lang}" id="{lang}"><header><b>OrthoTrauma</b><a href="#{other}">{tr('English','Українська')}</a></header>
-    <h1>{tr('Травма кінцівки','Limb trauma')}</h1>
+    for lang,other in [('uk','en'),('en','uk')]:
+        def tr(uk,en):return uk if lang=='uk' else en
+        def l(pair):return escape(pair[lang])
+        out.append(f"""<section lang="{lang}" id="{lang}"><header><b>OrthoTrauma</b><a href="#{other}">{tr('English','Українська')}</a></header>
+    <h1>{tr(uk_title,en_title)}</h1>
     <p class="muted">{tr('Матеріали для фахової рецензії','For professional review')} · 19.12.2026</p><nav>""")
-    for i,a in enumerate(guides,1):
-        out.append(f'<a href="#{lang}-{i}"><span>0{i}</span>{l(a["title"])}</a>')
-    out.append('</nav>')
-    for i,a in enumerate(guides,1):
-        out.append(f'<article id="{lang}-{i}"><div><a href="#{lang}">{tr("↑ Зміст","↑ Contents")}</a><a href="#{other}-{i}">{tr("English","Українська")}</a></div><h2>{l(a["title"])}</h2>')
-        for s in a['sections']:
-            out.append('<h3>'+l(s['title'])+'</h3>')
-            body=l(s['body'])
-            for mark in s.get('emphasis',[]):
-                term=l(mark)
-                body=body.replace(term,'<strong>'+term+'</strong>')
-            for part in body.split('\n\n'):
-                if '\n' in part:
-                    out.append('<ul>'+''.join('<li>'+v+'</li>' for v in part.splitlines())+'</ul>')
-                else:out.append('<p>'+part+'</p>')
-            if (f:=s.get('figure')):
-                out.append('<figure><b>'+l(f['title'])+'</b>'+art[f['id']].replace('<svg ','<svg aria-hidden="true" ')+'<figcaption><ol>')
-                out.extend('<li>'+l(v)+'</li>' for v in f['legend'])
-                out.append('</ol>'+l(f['alt'])+'</figcaption></figure>')
-        case=a['case']
-        out.append('<aside><h3>'+tr('Клінічний випадок','Clinical case')+'</h3><p>'+l(case['question'])+'</p><details><summary>'+tr('Розбір випадку','Case discussion')+'</summary><p>'+l(case['answer'])+'</p></details></aside>')
-        out.append('<details><summary>'+tr('Першоджерела','References')+'</summary><ul>')
-        for ref in a['sources']:
-            out.append(f'<li><a href="{escape(ref["url"])}">{escape(ref["label"])}</a></li>')
-        out.append('</ul></details></article>')
-    out.append(f'<p><a href="#{lang}">{tr("↑ Зміст","↑ Contents")}</a></p></section>')
-out.append('</body></html>')
-(root/'docs/OrthoTrauma-guides-01.html').write_text('\n'.join(out)+'\n')
+        for i,a in enumerate(guides,1):
+            out.append(f'<a href="#{lang}-{i}"><span>0{i}</span>{l(a["title"])}</a>')
+        out.append('</nav>')
+        for i,a in enumerate(guides,1):
+            out.append(f'<article id="{lang}-{i}"><div><a href="#{lang}">{tr("↑ Зміст","↑ Contents")}</a><a href="#{other}-{i}">{tr("English","Українська")}</a></div><h2>{l(a["title"])}</h2>')
+            for s in a['sections']:
+                out.append('<h3>'+l(s['title'])+'</h3>')
+                body=l(s['body'])
+                for mark in s.get('emphasis',[]):
+                    term=l(mark)
+                    body=body.replace(term,'<strong>'+term+'</strong>')
+                for part in body.split('\n\n'):
+                    if '\n' in part:
+                        out.append('<ul>'+''.join('<li>'+v+'</li>' for v in part.splitlines())+'</ul>')
+                    else:out.append('<p>'+part+'</p>')
+                if (f:=s.get('figure')):
+                    out.append('<figure><b>'+l(f['title'])+'</b>'+art[f['id']].replace('<svg ','<svg aria-hidden="true" ')+'<figcaption><ol>')
+                    out.extend('<li>'+l(v)+'</li>' for v in f['legend'])
+                    out.append('</ol>'+l(f['alt'])+'</figcaption></figure>')
+            case=a['case']
+            out.append('<aside><h3>'+tr('Клінічний випадок','Clinical case')+'</h3><p>'+l(case['question'])+'</p><details><summary>'+tr('Розбір випадку','Case discussion')+'</summary><p>'+l(case['answer'])+'</p></details></aside>')
+            out.append('<details><summary>'+tr('Першоджерела','References')+'</summary><ul>')
+            for ref in a['sources']:
+                out.append(f'<li><a href="{escape(ref["url"])}">{escape(ref["label"])}</a></li>')
+            out.append('</ul></details></article>')
+        out.append(f'<p><a href="#{lang}">{tr("↑ Зміст","↑ Contents")}</a></p></section>')
+    out.append('</body></html>')
+    return '\n'.join(out)+'\n'
+
+for stage,(uk,en,group) in enumerate(stages,1):
+    (root/f'docs/OrthoTrauma-guides-{stage:02}.html').write_text(
+        render(uk,en,[articles[key] for key in group]),encoding='utf-8')

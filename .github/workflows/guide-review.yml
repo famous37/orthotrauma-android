@@ -2,7 +2,7 @@ name: Editorial proof and source checks only
 on:
   push:
     branches: ['editorial/1.3-illustrated-guides']
-    paths: ['.github/workflows/guide-review.yml','qa/guide_review.cjs','docs/OrthoTrauma-guides-01.html','tools/check_illustrations.py','tools/guide_proof.py','app/src/main/assets/library.json','app/src/main/res/drawable/guide_*.xml','web/site/app.js','web/site/style.css','web/guide_art.py']
+    paths: ['.github/workflows/guide-review.yml','qa/guide_review.cjs','docs/OrthoTrauma-guides-*.html','tools/check_illustrations.py','tools/guide_proof.py','app/src/main/assets/library.json','app/src/main/res/drawable/guide_*.xml','web/site/app.js','web/site/style.css','web/guide_art.py']
 permissions:
   contents: read
 jobs:
@@ -19,7 +19,7 @@ jobs:
           python3 tools/check_illustrations.py
           python3 tools/check_icons.py
           python3 tools/guide_proof.py
-          git diff --exit-code -- docs/OrthoTrauma-guides-01.html
+          git diff --exit-code -- docs/OrthoTrauma-guides-*.html
           node --check web/site/app.js
       - name: Inspect the editorial document and the article reader in Chromium
         run: |

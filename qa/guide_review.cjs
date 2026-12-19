@@ -16,14 +16,26 @@ fs.mkdirSync('review',{recursive:true});
    page.on('pageerror',e=>errors.push(e.message));
    page.on('request',r=>{if(/^https?:/.test(r.url()))errors.push(r.url())});
    const check=async label=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),label);
-   await page.goto(pathToFileURL('docs/OrthoTrauma-guides-01.html').href);
-   await page.evaluate(s=>document.documentElement.style.fontSize=s*100+'%',scale);
-   await page.evaluate(()=>document.querySelectorAll('details').forEach(n=>n.open=true));
-   assert.equal(await page.locator('figure svg').count(),6);
-   await check('editorial document');
-   await page.click('#uk-1 a[href="#en-1"]');
-   assert.ok(page.url().endsWith('#en-1'));
-   if(width===390)await page.locator('#uk-1').screenshot({path:'review/proof.png'});
+   for(const [stage,count] of [['01',3],['02',4]]){
+    await page.goto(pathToFileURL('docs/OrthoTrauma-guides-'+stage+'.html').href);
+    await page.evaluate(s=>document.documentElement.style.fontSize=s*100+'%',scale);
+    await page.evaluate(()=>document.querySelectorAll('details').forEach(n=>n.open=true));
+    assert.equal(await page.locator('figure svg').count(),count*2);
+    await check('editorial document '+stage);
+    for(let i=1;i<=count;i++){
+     await page.click('#uk-'+i+' a[href="#en-'+i+'"]');
+     assert.ok(page.url().endsWith('#en-'+i));
+     for (const lang of ['uk','en']){
+      const article=page.locator('#'+lang+'-'+i);
+      const title=await article.locator('h2').textContent();
+      const src=data.articles.find(a=>a.title[lang]===title);
+      assert.equal(await article.locator('aside details p').textContent(),src.case.answer[lang]);
+      assert.deepEqual(await article.locator('figcaption li').allTextContents(),
+        src.sections.find(s=>s.figure).figure.legend.map(key=>key[lang]));
+     }
+    }
+    if(width===390)await page.locator('#uk-1').screenshot({path:'review/proof-'+stage+'.png'});
+   }
    // Exercise only the checked-in reader source with local fixtures, no app build.
    await page.goto('about:blank');
    await page.setContent('<html><body><a class="skip"></a><button id="language"></button><main id="main"></main><nav id="nav"></nav><footer id="footer"></footer></body></html>');

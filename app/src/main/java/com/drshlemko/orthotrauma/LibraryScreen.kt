@@ -59,6 +59,10 @@ private fun JSONObject.plate(): GuidePlate? {
     val resource = when (optString("id")) {
         "guide_open" -> R.drawable.guide_open
         "guide_leg" -> R.drawable.guide_leg
+        "guide_elbow" -> R.drawable.guide_elbow
+        "guide_radius" -> R.drawable.guide_radius
+        "guide_ankle" -> R.drawable.guide_ankle
+        "guide_shoulder" -> R.drawable.guide_shoulder
         "guide_shunt" -> R.drawable.guide_shunt
         else -> return null
     }

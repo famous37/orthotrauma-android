@@ -9,6 +9,12 @@ data=json.loads((root/'app/src/main/assets/library.json').read_text())
 art=guide_art(root/'app/src/main/res/drawable')
 reader=(root/'app/src/main/java/com/drshlemko/orthotrauma/LibraryScreen.kt').read_text()
 index={'open-fracture':('guide_open',3),'acute-compartment-syndrome':('guide_leg',4),'limb-arterial-injury':('guide_shunt',3)}
+index.update({
+    'child-supracondylar-fracture': ('guide_elbow',3),
+    'distal-radius': ('guide_radius',4),
+    'ankle-fracture': ('guide_ankle',4),
+    'dislocations': ('guide_shoulder',3),
+})
 def check(pair):
     assert set(pair)=={'uk','en'} and all(v.strip() for v in pair.values())
     assert re.search('[а-яіїєґ]',pair['uk'],re.I) and not re.search('[а-яіїєґ]',pair['en'],re.I),pair
@@ -38,4 +44,4 @@ for a in data['articles']:
         assert a['case']['question'][lang].endswith('?')
     ids.add(f['id'])
 assert ids==set(art) and len(ids)==len(index)
-print('PASS',len(ids),'illustrated bilingual guides, ten landmarks, three case discussions')
+print('PASS',len(ids),'illustrated bilingual guides with cases,',sum(n for _,n in index.values()),'landmarks')
