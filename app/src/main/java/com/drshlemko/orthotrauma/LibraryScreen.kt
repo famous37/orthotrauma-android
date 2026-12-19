@@ -11,7 +11,9 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.semantics.selected
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
@@ -349,10 +351,12 @@ internal fun OfflineReader(
     val guide = entry.guide ?: return
     val title = entry.title.get(lang)
     val uk = lang == "uk"
-    val date = runCatching {
-        LocalDate.parse(guide.reviewed).format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
-            .withLocale(Locale.forLanguageTag(if (uk) "uk-UA" else "en-GB")))
-    }.getOrDefault(guide.reviewed)
+    val date = remember(guide.reviewed, uk) {
+        runCatching {
+            LocalDate.parse(guide.reviewed).format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
+                .withLocale(Locale.forLanguageTag(if (uk) "uk-UA" else "en-GB")))
+        }.getOrDefault(guide.reviewed)
+    }
     val colors = MaterialTheme.colorScheme
     val type = MaterialTheme.typography
     val scroll = rememberLazyListState()
@@ -423,18 +427,28 @@ internal fun OfflineReader(
                 FavoriteButton(title, favorite, lang, onToggle)
             }
             val contents: @Composable RowScope.() -> Unit = {
-                Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                BoxWithConstraints(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                    val name = if (uk) "Зміст" else "Contents"
+                    val labelWidth = with(LocalDensity.current) { type.labelLarge.fontSize.toDp() } *
+                        (if (uk) 3.4f else 4.8f)
+                    val compact = maxWidth < labelWidth + 6.dp ||
+                        with(LocalDensity.current) { type.labelLarge.lineHeight.toDp() + 15.sp.toDp() } > 44.dp
                     FilledTonalButton(onClick = { showIndex = true },
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                        modifier = Modifier.fillMaxWidth().height(OrthoUi.TouchTarget).semantics {
+                            contentDescription = "$name · ${labels[current]}"
+                        },
                         shape = RoundedCornerShape(24.dp),
                         colors = ButtonDefaults.filledTonalButtonColors(containerColor = colors.primaryContainer,
                             contentColor = colors.onPrimaryContainer),
                         contentPadding = PaddingValues(horizontal = 3.dp, vertical = 2.dp)) {
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text(if (uk) "Зміст" else "Contents", style = type.labelLarge,
-                                maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            if (current > 0) Text("$current / ${labels.lastIndex}", style = type.labelSmall.copy(
-                                fontSize = 12.sp, lineHeight = 15.sp), maxLines = 1, color = colors.onPrimaryContainer)
+                        if (compact) {
+                            OrthoIcon(R.drawable.ic_library, null)
+                        } else {
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                Text(name, style = type.labelLarge, maxLines = 1)
+                                if (current > 0) Text("$current / ${labels.lastIndex}", style = type.labelSmall.copy(
+                                    fontSize = 12.sp, lineHeight = 15.sp), maxLines = 1, color = colors.onPrimaryContainer)
+                            }
                         }
                     }
                     if (current > 0) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth()
@@ -662,50 +676,79 @@ private fun StudyViewer(painter: Painter, description: String, uk: Boolean, figu
         var zoom by remember { mutableStateOf(1f) }
         var pan by remember { mutableStateOf(Offset.Zero) }
         var showLabels by rememberSaveable { mutableStateOf(false) }
+        val image = painter.intrinsicSize
+        fun transform(centre: Offset, movement: Offset, factor: Float, width: Int, height: Int) {
+            if (width <= 0 || height <= 0 || image.width <= 0 || image.height <= 0) return
+            val next = (zoom * factor).coerceIn(1f, 5f)
+            val anchor = centre - Offset(width / 2f, height / 2f)
+            val requested = anchor + (pan - anchor) * (next / zoom) + movement
+            val fit = minOf(width / image.width, height / image.height)
+            val x = ((image.width * fit * next - width) / 2f).coerceAtLeast(0f)
+            val y = ((image.height * fit * next - height) / 2f).coerceAtLeast(0f)
+            pan = Offset(requested.x.coerceIn(-x, x), requested.y.coerceIn(-y, y))
+            zoom = next
+        }
+        val picture: @Composable (Modifier) -> Unit = { modifier ->
+            Box(modifier.background(Color.Black).clipToBounds()
+                .pointerInput(painter) {
+                    detectTapGestures(onDoubleTap = { point ->
+                        transform(point, Offset.Zero, if (zoom > 1f) 1f / zoom else 2f, size.width, size.height)
+                    })
+                }
+                .pointerInput(painter) {
+                    detectTransformGestures { centre, movement, factor, _ ->
+                        transform(centre, movement, factor, size.width, size.height)
+                    }
+                }) {
+                Image(painter, description, Modifier.fillMaxSize().graphicsLayer {
+                    scaleX = zoom
+                    scaleY = zoom
+                    translationX = pan.x
+                    translationY = pan.y
+                })
+            }
+        }
+        val key: @Composable (Modifier) -> Unit = { modifier ->
+            if (showLabels && figure != null) {
+                Column(modifier.verticalScroll(rememberScrollState()).padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(description, style = MaterialTheme.typography.titleSmall)
+                    PlateKey(figure, if (uk) "uk" else "en")
+                }
+            }
+        }
         Surface(Modifier.fillMaxSize()) {
             Column(Modifier.safeDrawingPadding()) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    TextButton(onClick = {
+                Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                    IconButton(onClick = {
                         zoom = if (zoom > 1f) 1f else 2f
                         pan = Offset.Zero
-                    }) { Text(if (zoom == 1f) "2×" else if (uk) "Умістити" else "Fit") }
-                    if (figure != null) TextButton(onClick = {
+                    }) {
+                        if (zoom > 1f) OrthoIcon(R.drawable.ic_exit_fullscreen, if (uk) "Умістити" else "Fit")
+                        else OrthoIcon(R.drawable.ic_zoom_in, if (uk) "Збільшити 2×" else "Zoom 2×")
+                    }
+                    if (figure != null) FilledTonalButton(onClick = {
                         showLabels = !showLabels
                         pan = Offset.Zero
-                    }, modifier = Modifier.semantics { selected = showLabels }) {
+                    }, modifier = Modifier.weight(1f, fill = false).semantics { selected = showLabels }) {
                         Text(if (uk) "Підписи" else "Labels")
                     }
                     IconButton(onClick = dismiss) {
                         OrthoIcon(R.drawable.ic_close, if (uk) "Закрити" else "Close")
                     }
                 }
-                Box(Modifier.fillMaxWidth().weight(1f).background(Color.Black).clipToBounds()
-                    .pointerInput(painter) {
-                        detectTransformGestures { centre, movement, factor, _ ->
-                            val next = (zoom * factor).coerceIn(1f, 5f)
-                            val anchor = centre - Offset(size.width / 2f, size.height / 2f)
-                            val requested = anchor + (pan - anchor) * (next / zoom) + movement
-                            val image = painter.intrinsicSize
-                            val fit = minOf(size.width / image.width, size.height / image.height)
-                            val x = ((image.width * fit * next - size.width) / 2f).coerceAtLeast(0f)
-                            val y = ((image.height * fit * next - size.height) / 2f).coerceAtLeast(0f)
-                            pan = Offset(requested.x.coerceIn(-x, x), requested.y.coerceIn(-y, y))
-                            zoom = next
+                BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
+                    if (maxWidth > maxHeight && maxWidth >= 540.dp) {
+                        Row(Modifier.fillMaxSize()) {
+                            picture(Modifier.weight(1f).fillMaxHeight())
+                            key(Modifier.weight(.68f).fillMaxHeight())
                         }
-                    }) {
-                    Image(painter, description, Modifier.fillMaxSize().graphicsLayer {
-                        scaleX = zoom
-                        scaleY = zoom
-                        translationX = pan.x
-                        translationY = pan.y
-                    })
-                }
-                if (showLabels && figure != null) {
-                    Column(Modifier.fillMaxWidth().weight(.55f, fill = false)
-                        .verticalScroll(rememberScrollState()).padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text(description, style = MaterialTheme.typography.titleSmall)
-                        PlateKey(figure, if (uk) "uk" else "en")
+                    } else {
+                        Column(Modifier.fillMaxSize()) {
+                            picture(Modifier.fillMaxWidth().weight(1f))
+                            key(Modifier.fillMaxWidth().weight(.55f, fill = false))
+                        }
                     }
                 }
             }

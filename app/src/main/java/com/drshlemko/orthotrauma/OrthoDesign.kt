@@ -30,10 +30,10 @@ internal object OrthoUi {
     val Chevron = SmallIcon
     val Radio = ActionIcon
     val TouchTarget = 48.dp
-    val ListMinHeight = 60.dp
+    val ListMinHeight = 68.dp
     val ListIconGap = 12.dp
-    val ListHorizontalPadding = 8.dp
-    val ListVerticalPadding = 9.dp
+    val ListHorizontalPadding = 10.dp
+    val ListVerticalPadding = 11.dp
     val ListDividerInset = ListHorizontalPadding + ListIconSlot + ListIconGap
     val HeaderGap = 8.dp
     val HeaderHeight = TouchTarget + HeaderGap * 2
@@ -42,6 +42,9 @@ internal object OrthoUi {
     val DockClearance = DockHeight + DockGap * 2
     val BrandSize = 38.dp
     val ScreenPadding = 16.dp
+    val CardRadius = 18.dp
+    val CardGap = 10.dp
+    val ContentWidth = 820.dp
     val FieldRadius = 16.dp
     const val LightChromeAlpha = .91f
     const val DarkChromeAlpha = .92f
@@ -106,7 +109,7 @@ internal fun OrthoCard(
     content: @Composable ColumnScope.() -> Unit
 ) {
     val colors = MaterialTheme.colorScheme
-    Surface(modifier = modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp),
+    Surface(modifier = modifier.fillMaxWidth(), shape = RoundedCornerShape(OrthoUi.CardRadius),
         color = colors.surface, contentColor = colors.onSurface,
         border = BorderStroke(1.dp, colors.outline.copy(alpha = .25f))) {
         Column(Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -144,15 +147,16 @@ internal fun OrthoListRow(
     onClick: () -> Unit
 ) {
     val colors = MaterialTheme.colorScheme
-    Surface(shape = RoundedCornerShape(18.dp),
+    Surface(shape = RoundedCornerShape(OrthoUi.CardRadius),
         color = if (highlighted) colors.primaryContainer else colors.surface,
         border = BorderStroke(1.dp, if (highlighted) colors.primary.copy(alpha = .24f) else colors.outline.copy(alpha = .21f)), contentColor = colors.onSurface) {
         Row(Modifier.fillMaxWidth().padding(end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            Row(Modifier.weight(1f).clickable(onClick = onClick).heightIn(min = 68.dp)
-                .padding(start = 10.dp, end = 7.dp, top = 11.dp, bottom = 11.dp),
+            Row(Modifier.weight(1f).clickable(onClick = onClick).heightIn(min = OrthoUi.ListMinHeight)
+                .padding(start = OrthoUi.ListHorizontalPadding, end = 7.dp,
+                    top = OrthoUi.ListVerticalPadding, bottom = OrthoUi.ListVerticalPadding),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Surface(shape = RoundedCornerShape(13.dp),
+                Surface(shape = RoundedCornerShape(14.dp),
                     color = if (highlighted) colors.primary else colors.surfaceVariant) {
                     OrthoListIcon(icon, if (highlighted) colors.onPrimary else colors.primary)
                 }
@@ -171,7 +175,7 @@ internal fun OrthoListRow(
 
 @Composable
 internal fun OrthoChoiceChip(selected: Boolean, onClick: () -> Unit, label: @Composable () -> Unit) {
-    FilterChip(selected = selected, onClick = onClick, shape = RoundedCornerShape(18.dp),
+    FilterChip(selected = selected, onClick = onClick, shape = RoundedCornerShape(OrthoUi.CardRadius),
         label = { ProvideTextStyle(MaterialTheme.typography.labelLarge) { label() } })
 }
 
@@ -227,7 +231,7 @@ internal fun StartModules(
         val action = when(i) { 0 -> onDuty; 1 -> onAtlas; 2 -> onTools; else -> onLibrary }
         Surface(
             modifier = modifier,
-            shape = RoundedCornerShape(18.dp),
+            shape = RoundedCornerShape(OrthoUi.CardRadius),
             color = if (i == 0) colors.primaryContainer else colors.surface,
             border = BorderStroke(1.dp, if (i == 0) colors.primaryContainer else colors.outline.copy(alpha=.26f)),
             onClick = action
@@ -247,9 +251,9 @@ internal fun StartModules(
             }
         }
     }
-    val scale=androidx.compose.ui.platform.LocalDensity.current.fontScale
+    val scale=androidx.compose.ui.platform.LocalDensity.current.fontScale * type.bodyLarge.fontSize.value / 16f
     BoxWithConstraints(Modifier.fillMaxWidth()) {
-        val twoColumns=maxWidth >= (690*scale.coerceAtLeast(1f)).dp
+        val twoColumns=maxWidth >= (648*scale.coerceAtLeast(1f)).dp
         Column(verticalArrangement=Arrangement.spacedBy(10.dp)) {
             if(twoColumns) {
                 for (start in listOf(0,2)) {

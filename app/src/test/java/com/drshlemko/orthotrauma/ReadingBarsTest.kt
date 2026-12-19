@@ -108,4 +108,27 @@ class ReadingBarsTest {
         motion.down(40f, 200f, 0)
         assertNull(motion.move(40f, 80f, false))
     }
+
+    @Test fun tabletCutoutRespectsTheCappedReaderWidth() {
+        // A compact row is centred within 560 dp even on a 1200 dp tablet.
+        val edge = readerEdge(1200.dp, 48.dp, 80.dp, 130.dp)
+        assertEquals(0.dp, edge.gap)
+        assertTrue(edge.start >= 136.dp || edge.top >= 48.dp)
+    }
+
+    @Test fun centredControlsHaveRoomForThreeFullButtonsOnEachHalf() {
+        for (width in 280..1280 step 4) {
+            val centre = width / 2
+            val edge = readerEdge(width.dp, 42.dp, (centre - 18).dp, (centre + 18).dp)
+            if (edge.gap > 0.dp) {
+                assertTrue(minOf(width - 16, 560) - edge.gap.value >= 296)
+            } else assertTrue(edge.top >= 42.dp || edge.start > 0.dp || edge.end > 0.dp)
+        }
+    }
+
+    @Test fun rootLabelAndArchiveAreDirectories() {
+        assertFalse(isReadingPath("/label/"))
+        assertFalse(isReadingPath("/2026/01/"))
+        assertTrue(isReadingPath("/2026/01/ankle.html"))
+    }
 }

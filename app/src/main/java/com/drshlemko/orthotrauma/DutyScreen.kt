@@ -127,7 +127,7 @@ internal fun DutyScreen(
     }
     val tools = config.tools.mapNotNull(byKey::get)
     val articles = config.articles.mapNotNull(byKey::get)
-    LazyColumn(Modifier.fillMaxHeight().widthIn(max = 800.dp).fillMaxWidth().imePadding(),
+    LazyColumn(Modifier.fillMaxHeight().widthIn(max = OrthoUi.ContentWidth).fillMaxWidth().imePadding(),
         state = state, contentPadding = OrthoScrollPadding(insets),
         verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item {
@@ -318,6 +318,21 @@ internal fun ExamScreen(
     }
     val recording = !reviewing && current != null && region != null && session.stage != null
     val stageIndex = if (session.history.isEmpty()) 4 else 5
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val available = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp.dp -
+        insets.calculateTopPadding() - insets.calculateBottomPadding()
+    val inlineSave = available < 340.dp || density.fontScale * type.bodyLarge.fontSize.value > 21f
+    val recordPanel: @Composable () -> Unit = {
+        if (recording && current != null && region != null) {
+            Column(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
+                Text(current.text.get(lang) + " · " + region.choice.text.get(lang) + " · " +
+                    t("Заповнено", "Recorded") + " $count/$expected", style = type.bodySmall)
+                Button(onClick = ::saveExam, enabled = count > 0, modifier = Modifier.fillMaxWidth()) {
+                    Text(saveTitle)
+                }
+            }
+        }
+    }
     Column(Modifier.fillMaxHeight().widthIn(max = 760.dp).fillMaxWidth()
         .padding(bottom = insets.calculateBottomPadding())) {
     LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = state,
@@ -394,6 +409,7 @@ internal fun ExamScreen(
                 }
             }
         }
+        if (inlineSave && recording) item { recordPanel() }
         item {
             HorizontalDivider()
             Text(t("Першоджерела", "References"), style = type.titleMedium)
@@ -406,15 +422,10 @@ internal fun ExamScreen(
             }
         }
     }
-    if (recording && current != null && region != null) {
+    if (!inlineSave && recording) {
         HorizontalDivider()
-        Column(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 6.dp)) {
-            Text(current.text.get(lang) + " · " + region.choice.text.get(lang) + " · " +
-                t("Заповнено", "Recorded") + " $count/$expected", style = type.bodySmall)
-            Button(onClick = ::saveExam, enabled = count > 0, modifier = Modifier.fillMaxWidth()) {
-                Text(saveTitle)
-            }
-        }
+        Box(Modifier.padding(OrthoScrollPadding(insets, topGap = 0.dp, bottomGap = 0.dp,
+            includeTop = false, includeBottom = false))) { recordPanel() }
     }
     }
 }

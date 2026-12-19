@@ -148,7 +148,7 @@ internal fun AtlasScreen(
     }
     BackHandler { back() }
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-        val frame = Modifier.widthIn(max = 800.dp).fillMaxSize()
+        val frame = Modifier.widthIn(max = OrthoUi.ContentWidth).fillMaxSize()
         when {
             systems == null -> LinearProgressIndicator(Modifier.padding(insets).fillMaxWidth())
             systems.isEmpty() -> Column(frame.padding(insets).padding(20.dp)) {
@@ -165,7 +165,7 @@ internal fun AtlasScreen(
             }
             else -> AtlasDirectory(
                 systems, lang, frame, insets, directoryState, population, region, query, ::back, favoriteIds, onFavorite,
-                onPopulation = { population = it; region = "" },
+                onPopulation = { population = it; region = ""; directoryState.requestScrollToItem(0) },
                 onRegion = { keyboard?.hide(); directoryState.requestScrollToItem(0); region = it },
                 onQuery = { query = it; if (it.isNotEmpty()) region = "" },
                 onOpen = { keyboard?.hide(); currentId = it }
@@ -187,15 +187,18 @@ private fun AtlasDirectory(
     val keyboard = LocalSoftwareKeyboardController.current
     val type = MaterialTheme.typography
     val colors = MaterialTheme.colorScheme
-    val terms = normalizeLibraryText(query).split(' ')
-    val visible = systems.filter { item ->
-        (population == "all" || population == item.population) &&
-            (region.isEmpty() || region == item.region.id) && terms.all { it in item.index }
+    val groups = remember(systems, population, region, query) {
+        val terms = normalizeLibraryText(query).split(' ')
+        systems.filter { item ->
+            (population == "all" || population == item.population) &&
+                (region.isEmpty() || region == item.region.id) && terms.all { it in item.index }
+        }.groupBy { it.region }
     }
-    val groups = visible.groupBy { it.region }
     BoxWithConstraints(modifier.imePadding()) {
-        val scale = LocalDensity.current.fontScale
-        val columns = ((maxWidth.value - 40) / (126 * scale)).toInt().coerceIn(1, 3)
+        val scale = LocalDensity.current.fontScale * type.bodyLarge.fontSize.value / 16f
+        val usable = maxWidth - insets.calculateLeftPadding(androidx.compose.ui.unit.LayoutDirection.Ltr) -
+            insets.calculateRightPadding(androidx.compose.ui.unit.LayoutDirection.Ltr)
+        val columns = ((usable.value - 22) / (146 * scale.coerceAtLeast(1f))).toInt().coerceIn(1, 4)
         LazyColumn(Modifier.fillMaxSize(), state = state, contentPadding = OrthoScrollPadding(insets),
             verticalArrangement = Arrangement.spacedBy(10.dp)) {
             item {
@@ -223,7 +226,7 @@ private fun AtlasDirectory(
             }
             if (query.isBlank() && region.isEmpty()) {
                 item {
-                    Text(t("Класифікації", "Systems") + " · " + visible.size,
+                    Text(t("Класифікації", "Systems") + " · " + groups.values.sumOf { it.size },
                         style = type.titleSmall, color = colors.onSurfaceVariant)
                 }
                 items(groups.entries.chunked(columns)) { row ->
@@ -231,18 +234,17 @@ private fun AtlasDirectory(
                         horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         row.forEach { (area, entries) ->
                             Surface(onClick = { onRegion(area.id) }, modifier = Modifier.weight(1f).fillMaxHeight(),
-                                shape = RoundedCornerShape(18.dp), color = colors.surface,
+                                shape = RoundedCornerShape(OrthoUi.CardRadius), color = colors.surface,
                                 border = BorderStroke(1.dp, colors.outline.copy(alpha = .25f)),
                                 contentColor = colors.onSurface) {
                                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                                        OrthoListIcon(area.icon, colors.primary)
+                                        OrthoIcon(area.icon, null, size = 30.dp, tint = colors.primary)
                                         Spacer(Modifier.weight(1f))
                                         Surface(shape = RoundedCornerShape(16.dp), color = colors.primaryContainer) {
                                             Text(entries.size.toString(), Modifier.padding(horizontal = 9.dp, vertical = 3.dp),
                                                 color = colors.primary, style = type.titleSmall)
                                         }
-                                        OrthoIcon(R.drawable.ic_chevron, null, size = OrthoUi.SmallIcon)
                                     }
                                     Text(area.title.get(lang), style = type.titleMedium)
                                 }

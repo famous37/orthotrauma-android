@@ -59,7 +59,9 @@ internal fun readerEdge(width: Dp, safeTop: Dp, left: Dp?, right: Dp?): ReaderEd
     val half = width / 2f
     // Leave a full 48 dp hit target for each arrow and the bookmark.
     val gap = (maxOf(half - left, right - half) + guard) * 2f
-    if (width - gap >= 312.dp) return ReaderEdge(gap = gap, top = offset)
+    // The reader is capped on tablets. Enforce the minimum on the actual
+    // panel, including its outer margins and each group's inner padding.
+    if (minOf(width - 16.dp, 560.dp) - gap >= 296.dp) return ReaderEdge(gap = gap, top = offset)
     if (width - right - guard >= 284.dp) return ReaderEdge(start = right + guard, top = offset)
     if (left - guard >= 284.dp) return ReaderEdge(end = width - left + guard, top = offset)
     // No room beside a wide notch. Keep all five actions accessible below it.
@@ -77,6 +79,12 @@ internal fun currentReaderEdge(): ReaderEdge {
     val bounds = ViewCompat.getRootWindowInsets(view)?.displayCutout?.boundingRects.orEmpty()
         .filter { it.top < safe && it.bottom > 0 && !it.isEmpty }
     val width = if (windowWidth > 0) windowWidth else view.rootView.width
+    // A side navigation bar can shift the centre of the available column.
+    // Keep the compact bar below the top cutout in that mixed case.
+    if (WindowInsets.safeDrawing.getLeft(density, androidx.compose.ui.unit.LayoutDirection.Ltr) > 0 ||
+        WindowInsets.safeDrawing.getRight(density, androidx.compose.ui.unit.LayoutDirection.Ltr) > 0) {
+        return with(density) { ReaderEdge(top = safe.toDp()) }
+    }
     return with(density) {
         readerEdge(width.toDp(), safe.toDp(),
             bounds.minOfOrNull { it.left }?.toDp(), bounds.maxOfOrNull { it.right }?.toDp())
@@ -84,12 +92,15 @@ internal fun currentReaderEdge(): ReaderEdge {
 }
 
 // Menus, site search and archive pages are destinations, not reading surfaces.
+private val archivePath = Regex("""\d{4}(/\d{1,2})?""")
+private val directoryPaths = setOf("index.html", "search", "label", "p/dr.html",
+    "p/blog-page_23.html", "p/human-anatomy-atlas-muscles-vessels.html", "p/blog-page_19.html")
+
 internal fun isReadingPath(path: String): Boolean {
     val page = path.trim('/').lowercase()
-    return page.isNotEmpty() && page !in setOf("index.html", "search", "p/dr.html",
-        "p/blog-page_23.html", "p/human-anatomy-atlas-muscles-vessels.html", "p/blog-page_19.html") &&
+    return page.isNotEmpty() && page !in directoryPaths &&
         !page.startsWith("search/") && !page.startsWith("label/") &&
-        !page.endsWith("_archive.html") && !page.matches(Regex("""\d{4}(/\d{1,2})?"""))
+        !page.endsWith("_archive.html") && !archivePath.matches(page)
 }
 
 @Composable

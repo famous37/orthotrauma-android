@@ -239,7 +239,8 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
 @Composable internal fun ClinicalCalculators(
  lang:String, modifier:Modifier=Modifier, insets:PaddingValues=PaddingValues(0.dp),
  initialId:String?=null, favoriteIds:Set<String> = emptySet(),
- onFavorite:(String)->Unit={}, onDirectBack:()->Unit={}, libraryItems:List<LibraryItem> = emptyList()
+ onFavorite:(String)->Unit={}, onDirectBack:()->Unit={}, libraryItems:List<LibraryItem> = emptyList(),
+ directoryState:androidx.compose.foundation.lazy.LazyListState=rememberLazyListState()
 ){
  val context=LocalContext.current
  val catalog=remember{catalogForUi()}
@@ -260,9 +261,9 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
     else -> libraryItems.filter { it.guide==null }.matching(query).map { it.key }.toSet()
    }
   }
-  LazyColumn(modifier.fillMaxSize(),contentPadding=OrthoScrollPadding(insets),verticalArrangement=Arrangement.spacedBy(9.dp)){
+  LazyColumn(modifier.fillMaxSize().imePadding(),state=directoryState,contentPadding=OrthoScrollPadding(insets),verticalArrangement=Arrangement.spacedBy(OrthoUi.CardGap)){
    item{DirectoryHeading(t("Клінічні калькулятори","Clinical calculators"),lang,onDirectBack)}
-   item{OutlinedTextField(query,{query=it},Modifier.fillMaxWidth(),singleLine=true,textStyle=MaterialTheme.typography.bodyLarge,shape=RoundedCornerShape(OrthoUi.FieldRadius),leadingIcon={OrthoIcon(R.drawable.ic_search,null)},placeholder={Text(t("Знайти шкалу","Find a score"))},trailingIcon={if(query.isNotEmpty())IconButton(onClick={query=""}){OrthoIcon(R.drawable.ic_close,t("Очистити","Clear"))}})}
+   item{OutlinedTextField(query,{query=it;directoryState.requestScrollToItem(0)},Modifier.fillMaxWidth(),singleLine=true,textStyle=MaterialTheme.typography.bodyLarge,shape=RoundedCornerShape(OrthoUi.FieldRadius),leadingIcon={OrthoIcon(R.drawable.ic_search,null)},placeholder={Text(t("Знайти шкалу","Find a score"))},trailingIcon={if(query.isNotEmpty())IconButton(onClick={query=""}){OrthoIcon(R.drawable.ic_close,t("Очистити","Clear"))}})}
    groups.forEach{group->
     val matches=group.ids.filter { it in matchingIds }.mapNotNull{id->catalog.firstOrNull{it.id==id}}
     if(matches.isNotEmpty()){
@@ -294,19 +295,47 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
   val layoutDirection=androidx.compose.ui.platform.LocalLayoutDirection.current
   val density=androidx.compose.ui.platform.LocalDensity.current
   val keyboardVisible=WindowInsets.ime.getBottom(density)>0
-  Column(modifier.fillMaxSize().padding(top=insets.calculateTopPadding(),start=insets.calculateStartPadding(layoutDirection),end=insets.calculateEndPadding(layoutDirection)).imePadding()){
-   FloatingPanel(colors.surfaceVariant.copy(alpha=.84f),Modifier.padding(horizontal=12.dp,vertical=4.dp)){
-   Row(Modifier.fillMaxWidth().padding(3.dp),verticalAlignment=Alignment.CenterVertically){
-    IconButton(onClick={closeTool()}){OrthoIcon(R.drawable.ic_back,t("Назад","Back"),size=OrthoUi.ActionIcon)}
-    Text(calc.title,Modifier.weight(1f),style=MaterialTheme.typography.titleMedium,color=colors.onSurface)
-    FavoriteButton(calc.title,calc.id in favoriteIds,lang){onFavorite(calc.id)}
-    IconButton(onClick={values=ArrayList(List(calc.fields.size){""});resetEpoch++;showLimit=false;rustBaseline=null}){OrthoIcon(R.drawable.ic_reload,t("Скинути","Reset"),size=OrthoUi.ActionIcon)}
+  val keyboard=androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
+  val extraCount=if(calc.id in setOf("DASH","QuickDASH","lefs"))1 else 0
+  val resultIndex=2+calc.fields.size+extraCount
+  val controls: @Composable ()->Unit = {
+   Column {
+    FloatingPanel(colors.surface,Modifier.fillMaxWidth()){
+     Row(Modifier.fillMaxWidth().padding(3.dp),verticalAlignment=Alignment.CenterVertically){
+      IconButton(onClick={keyboard?.hide();closeTool()}){OrthoIcon(R.drawable.ic_back,t("Назад","Back"))}
+      Text(calc.title,Modifier.weight(1f),style=MaterialTheme.typography.titleMedium)
+      FavoriteButton(calc.title,calc.id in favoriteIds,lang){onFavorite(calc.id)}
+      IconButton(onClick={values=ArrayList(List(calc.fields.size){""});resetEpoch++;showLimit=false;rustBaseline=null}){
+       OrthoIcon(R.drawable.ic_reload,t("Скинути","Reset"))
+      }
+     }
+    }
+    // Reserve the result action before completion so the last answer never moves the form.
+    Row(Modifier.fillMaxWidth().padding(start=6.dp),verticalAlignment=Alignment.CenterVertically,
+        horizontalArrangement=Arrangement.spacedBy(10.dp)){
+     LinearProgressIndicator(progress={(answered.toFloat()/required).coerceIn(0f,1f)},
+       modifier=Modifier.weight(1f).height(5.dp))
+     Text("${answered.coerceAtMost(required)} / $required",style=MaterialTheme.typography.labelMedium,color=colors.onSurfaceVariant)
+     IconButton(enabled=result!=null,onClick={
+      keyboard?.hide()
+      scope.launch{listState.animateScrollToItem(resultIndex)}
+     }){OrthoIcon(R.drawable.ic_down,t("До результату","View result"))}
+    }
    }
-   }
-   LinearProgressIndicator(progress={(answered.toFloat()/required).coerceIn(0f,1f)},modifier=Modifier.fillMaxWidth().padding(horizontal=18.dp).height(4.dp))
-   Row(Modifier.fillMaxWidth().padding(horizontal=18.dp,vertical=5.dp),verticalAlignment=Alignment.CenterVertically){Text(""+answered.coerceAtMost(required)+" / "+required,style=MaterialTheme.typography.labelMedium,color=colors.onSurfaceVariant);Spacer(Modifier.weight(1f));if(result!=null)TextButton(onClick={scope.launch{listState.animateScrollToItem(2+calc.fields.size+(if(calc.id in setOf("DASH","QuickDASH","lefs"))1 else 0))}}){Text(t("До результату","View result"))}}
-   LazyColumn(Modifier.weight(1f).fillMaxWidth(),state=listState,contentPadding=OrthoScrollPadding(PaddingValues(bottom=insets.calculateBottomPadding()),bottomGap=16.dp,includeTop=false,includeBottom=!keyboardVisible),verticalArrangement=Arrangement.spacedBy(12.dp)){
+  }
+  BoxWithConstraints(modifier.fillMaxSize().padding(top=insets.calculateTopPadding(),
+    start=insets.calculateStartPadding(layoutDirection),end=insets.calculateEndPadding(layoutDirection)).imePadding()){
+   // A fixed title and progress bar can exhaust the viewport above the keyboard.
+   // Share the first list item with the intro so field and result indices stay stable.
+   val inline=maxHeight<360.dp || density.fontScale*MaterialTheme.typography.bodyLarge.fontSize.value>21f || maxWidth<340.dp
+   Column(Modifier.fillMaxSize()){
+    if(!inline)Box(Modifier.padding(horizontal=OrthoUi.ScreenPadding,vertical=4.dp)){controls()}
+    LazyColumn(Modifier.weight(1f).fillMaxWidth(),state=listState,
+      contentPadding=OrthoScrollPadding(PaddingValues(bottom=insets.calculateBottomPadding()),
+        topGap=if(inline)8.dp else 0.dp,bottomGap=16.dp,includeTop=false,includeBottom=!keyboardVisible),
+      verticalArrangement=Arrangement.spacedBy(12.dp)){
     item{Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
+     if(inline)controls()
      Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(10.dp)){
       Surface(shape=RoundedCornerShape(15.dp),color=colors.primaryContainer){
        Box(Modifier.size(48.dp),contentAlignment=Alignment.Center){OrthoIcon(groupIcon(calc.id),null,size=28.dp,tint=colors.primary)}
@@ -394,12 +423,13 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
     item{if(calc.id=="traction")Text(t("Контроль: вісь, довжина, шкіра, нейроваскулярний статус.","Monitor alignment, length, skin and neurovascular status."),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant) else if(calc.id in dutyTools || calc.id in setOf("gcs","mess","lrinec","renal","rust","caprini","infant"))Text(resultSafety(calc.id,lang),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)}
     item{TextButton(onClick={details=!details}){Text(t("Формула та першоджерела","Formula and references"));Spacer(Modifier.width(8.dp));OrthoIcon(if(details)R.drawable.ic_up else R.drawable.ic_down,null,size=OrthoUi.SmallIcon)}}
     if(details)item{Text(t("Формула","Formula"),style=MaterialTheme.typography.titleMedium);Text(calc.formula,style=MaterialTheme.typography.bodyMedium);Spacer(Modifier.height(8.dp));Text(t("Застосування та обмеження","Use and limitations"),style=MaterialTheme.typography.titleMedium);Text(calc.note.get(lang),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant);Spacer(Modifier.height(8.dp));Text(t("Першоджерела","References"),style=MaterialTheme.typography.titleMedium);calc.sources.forEach{(label,url)->TextButton(onClick={runCatching{context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(url)))}}){Text(label)}}}
+    }
    }
-
   }
  }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable private fun UnitEntry(id:String,i:Int,f:Field,value:String,lang:String,set:(String)->Unit){
  val units=when{
   id=="renal"->Triple("mg/dL","µmol/L",88.4)
@@ -410,7 +440,7 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
  var alt by rememberSaveable{mutableStateOf(false)}
  var raw by rememberSaveable{mutableStateOf("")}
  LaunchedEffect(value){if(value.isBlank()&&raw.replace(',','.').toDoubleOrNull()!=null)raw=""}
- Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
+ FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){
   OrthoChoiceChip(selected=!alt,onClick={if(alt){alt=false;raw=value}},label={Text(units.first)})
   OrthoChoiceChip(selected=alt,onClick={if(!alt){alt=true;raw=value.replace(',','.').toDoubleOrNull()?.let{String.format(Locale.ROOT,"%.3f",it*units.third).trimEnd('0').trimEnd('.')}?:value}},label={Text(units.second)})
  }

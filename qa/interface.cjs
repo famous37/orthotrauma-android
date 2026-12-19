@@ -35,6 +35,8 @@ async function audit(browser,lang,[width,height,font,theme]) {
         location.hash=route;
       });
       await new Promise(requestAnimationFrame);
+      const dockNode=document.getElementById("nav");
+      await Promise.all(dockNode.getAnimations().map(animation=>animation.finished.catch(()=>{})));
       const main=document.querySelector('main');
       const rect=s=>document.querySelector(s).getBoundingClientRect();
       const header=rect('header .actions'), dock=rect('#nav');
