@@ -10,7 +10,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
-import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalWindowInfo
+import kotlin.math.abs
 import androidx.core.view.ViewCompat
 import kotlinx.coroutines.flow.collect
 import androidx.compose.foundation.selection.selectable
@@ -66,17 +67,18 @@ internal fun readerEdge(width: Dp, safeTop: Dp, left: Dp?, right: Dp?): ReaderEd
 }
 
 @Composable
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 internal fun currentReaderEdge(): ReaderEdge {
     val density = LocalDensity.current
     val view = LocalView.current
-    val config = LocalConfiguration.current
+    val windowWidth = LocalWindowInfo.current.containerSize.width
     val safe = WindowInsets.displayCutout.getTop(density)
     if (safe == 0) return ReaderEdge()
     val bounds = ViewCompat.getRootWindowInsets(view)?.displayCutout?.boundingRects.orEmpty()
         .filter { it.top < safe && it.bottom > 0 && !it.isEmpty }
-    val width = view.rootView.width
+    val width = if (windowWidth > 0) windowWidth else view.rootView.width
     return with(density) {
-        readerEdge(if (width > 0) width.toDp() else config.screenWidthDp.dp, safe.toDp(),
+        readerEdge(width.toDp(), safe.toDp(),
             bounds.minOfOrNull { it.left }?.toDp(), bounds.maxOfOrNull { it.right }?.toDp())
     }
 }
@@ -113,6 +115,62 @@ internal class DockMotion(density: Float) {
         }
         reset()
         return visible
+    }
+}
+
+/** WebView can deliver the first scroll callback well after the finger lifts.
+ * Track the drag itself and let actual page movement finish a short fling.
+ * Ignore opposite layout corrections while the system bars are animating.
+ */
+internal class WebDockMotion(private val density: Float) {
+    private var originX = 0f
+    private var anchorY = 0f
+    private var previousY = 0f
+    private var initialScroll = 0
+    private var tracking = false
+    private var direction = 0
+
+    fun reset() {
+        tracking = false
+        direction = 0
+    }
+
+    fun down(x: Float, y: Float, scrollY: Int) {
+        originX = x
+        anchorY = y
+        previousY = y
+        initialScroll = scrollY
+        direction = 0
+        tracking = true
+    }
+
+    fun move(x: Float, y: Float, canAdvance: Boolean): Boolean? {
+        if (!tracking) return null
+        val dy = previousY - y
+        if (dy * (anchorY - previousY) < 0f) anchorY = previousY
+        previousY = y
+        val distance = anchorY - y
+        if (abs(distance) < 8f * density) return null
+        if (direction == 0 && abs(x - originX) > abs(distance)) {
+            reset()
+            return null
+        }
+        direction = if (distance > 0) 1 else -1
+        return when {
+            distance <= -14f * density -> true
+            canAdvance && distance >= 32f * density && initialScroll + distance > 40f * density -> false
+            else -> null
+        }
+    }
+
+    fun scrolled(y: Int): Boolean? {
+        if (!tracking) return null
+        return when {
+            direction > 0 && y > 40f * density && y - initialScroll >= 32f * density -> false
+            direction < 0 && (y <= 40f * density || initialScroll - y >= 14f * density) -> true
+            y <= 0 && initialScroll > 0 -> true
+            else -> null
+        }
     }
 }
 

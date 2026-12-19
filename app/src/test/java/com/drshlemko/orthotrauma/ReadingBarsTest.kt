@@ -74,4 +74,38 @@ class ReadingBarsTest {
         assertEquals(36.dp, readerEdge(360.dp, 36.dp, null, null).top)
         assertEquals(40.dp, readerEdge(320.dp, 40.dp, 140.dp, 180.dp).top)
     }
+
+    @Test fun webDragCanBeatTheFirstRenderedFrame() {
+        val motion = WebDockMotion(2f)
+        motion.down(200f, 500f, 0)
+        assertNull(motion.move(201f, 460f, true))
+        assertEquals(false, motion.move(201f, 380f, true))
+        assertNull(motion.scrolled(10))
+        assertEquals(false, motion.scrolled(190))
+        assertNull(motion.scrolled(70))
+        assertEquals(true, motion.move(201f, 425f, true))
+    }
+
+    @Test fun shortFlingUsesActualPageDisplacement() {
+        val motion = WebDockMotion(2f)
+        motion.down(90f, 200f, 0)
+        assertNull(motion.move(90f, 178f, true))
+        assertNull(motion.scrolled(35))
+        assertEquals(false, motion.scrolled(155))
+        motion.down(90f, 90f, 155)
+        assertEquals(true, motion.move(90f, 125f, true))
+    }
+
+    @Test fun horizontalSwipePinchAndShortPagesDoNotCollapse() {
+        val motion = WebDockMotion(1f)
+        motion.down(40f, 200f, 0)
+        assertNull(motion.move(160f, 140f, true))
+        assertNull(motion.scrolled(90))
+        motion.down(40f, 200f, 0)
+        motion.reset()
+        assertNull(motion.move(40f, 90f, true))
+        assertNull(motion.scrolled(170))
+        motion.down(40f, 200f, 0)
+        assertNull(motion.move(40f, 80f, false))
+    }
 }

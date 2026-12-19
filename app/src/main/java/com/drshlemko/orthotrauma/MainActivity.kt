@@ -24,7 +24,6 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.contentDescription
-import android.os.SystemClock
 import android.view.MotionEvent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.rememberScrollState
@@ -542,23 +541,21 @@ private val sections=listOf(
      settings.useWideViewPort=true
      settings.builtInZoomControls=true;settings.displayZoomControls=false;settings.textZoom=fontPercent;settings.standardFontFamily="sans-serif";settings.sansSerifFontFamily="sans-serif"
      settings.cacheMode=WebSettings.LOAD_DEFAULT
-     val motion=DockMotion(resources.displayMetrics.density)
+     val motion=WebDockMotion(resources.displayMetrics.density)
      var articlePage=isReadingPath(Uri.parse(currentUrl).path.orEmpty())
-     var lastTouch=0L
-     var pinching=false
-     setOnTouchListener{_,event->
-      if(event.actionMasked==MotionEvent.ACTION_DOWN){motion.reset();pinching=false}
-      if(event.pointerCount>1)pinching=true
-      if(pinching || event.actionMasked==MotionEvent.ACTION_CANCEL){lastTouch=0L;motion.reset();return@setOnTouchListener false}
-      if(event.actionMasked==MotionEvent.ACTION_DOWN||event.actionMasked==MotionEvent.ACTION_MOVE||event.actionMasked==MotionEvent.ACTION_UP)lastTouch=SystemClock.uptimeMillis()
+     setOnTouchListener{v,event->
+      if (!articlePage || web !== v || full || moreMenu || event.pointerCount>1 ||
+          event.actionMasked==MotionEvent.ACTION_CANCEL) {
+       motion.reset()
+      } else when(event.actionMasked) {
+       MotionEvent.ACTION_DOWN -> motion.down(event.x,event.y,v.scrollY)
+       MotionEvent.ACTION_MOVE, MotionEvent.ACTION_UP ->
+        motion.move(event.x,event.y,v.canScrollVertically(1))?.let { dockVisible=it }
+      }
       false
      }
-     setOnScrollChangeListener{_,_,y,_,oldY->
-      if(!articlePage || pinching || web !== this || full || moreMenu)return@setOnScrollChangeListener
-      val nearStart=y<=motion.top
-      if(nearStart || SystemClock.uptimeMillis()-lastTouch<900) {
-       motion.change((y-oldY).toFloat(),nearStart)?.let { dockVisible=it }
-      }
+     setOnScrollChangeListener{v,_,y,_,_->
+      if(articlePage && web === v && !full && !moreMenu) motion.scrolled(y)?.let { dockVisible=it }
      }
      CookieManager.getInstance().setAcceptThirdPartyCookies(this,false)
      webChromeClient=object:WebChromeClient(){
@@ -601,7 +598,7 @@ private val sections=listOf(
         view.stopLoading();browserError="blocked";progress=100;dockVisible=true;return
        }
        articlePage=isReadingPath(Uri.parse(url).path.orEmpty())
-       currentUrl=url;request=url;browserError=null;progress=0;dockVisible=true;motion.reset();lastTouch=0L
+       currentUrl=url;request=url;browserError=null;progress=0;dockVisible=true;motion.reset()
       }
       override fun onPageFinished(view:WebView,url:String){
        if(web!==view || !BrowserPolicy.embedded(url) || view.url!=url)return
@@ -618,7 +615,7 @@ private val sections=listOf(
        if(BrowserPolicy.embedded(url)){
         if(Uri.parse(currentUrl).path!=Uri.parse(url).path){
          articlePage=isReadingPath(Uri.parse(url).path.orEmpty())
-         motion.reset();lastTouch=0L;dockVisible=true
+         motion.reset();dockVisible=true
         }
         currentUrl=url;request=url
        }

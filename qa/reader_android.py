@@ -180,6 +180,7 @@ def browser_article(theme):
     button=bounds(pick(n,"Назад","Back"))
     print("WebView begins",y,"back arrow bounds",button,flush=True)
     assert y >= button[3], "toolbar covers WebView"
+    assert y <= max(56*density,camera[3])+2, "unused space above WebView"
     # Verify the upper hit area above the original padded Compose header.
     tap(n,"Додати закладку","Add bookmark")
     n=snap(theme+"-saved-reading")
