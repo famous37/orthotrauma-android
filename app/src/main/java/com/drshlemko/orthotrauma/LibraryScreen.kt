@@ -39,10 +39,10 @@ internal data class LibraryItem(
     val icon get() = if (guide == null) clinicalToolIcon(key) else R.drawable.nav_clinical
 }
 
-private fun JSONArray.strings() = List(length()) { getString(it) }
-private fun <T> JSONArray.mapObjects(transform: (JSONObject) -> T) =
+internal fun JSONArray.strings() = List(length()) { getString(it) }
+internal fun <T> JSONArray.mapObjects(transform: (JSONObject) -> T) =
     List(length()) { transform(getJSONObject(it)) }
-private fun JSONObject.localized(key: String) = getJSONObject(key).let {
+internal fun JSONObject.localized(key: String) = getJSONObject(key).let {
     LibraryText(it.getString("uk"), it.getString("en"))
 }
 
@@ -71,7 +71,8 @@ internal fun List<LibraryItem>.matching(query: String): List<LibraryItem> {
         }
 }
 
-internal fun loadLibrary(context: Context): List<LibraryItem> {
+internal data class ClinicalLibrary(val entries: List<LibraryItem>, val duty: DutyConfig)
+internal fun loadLibrary(context: Context): ClinicalLibrary {
     val root = context.assets.open("library.json").bufferedReader(Charsets.UTF_8).use {
         JSONObject(it.readText())
     }
@@ -98,7 +99,7 @@ internal fun loadLibrary(context: Context): List<LibraryItem> {
             normalizeLibraryText("${title.both()} $keywords $body"),
             Guide(sections, sources, obj.getString("reviewed")))
     }
-    return tools + articles
+    return ClinicalLibrary(tools + articles, parseDuty(root.getJSONObject("duty")))
 }
 
 internal fun readFavoriteIds(raw: String?): List<String> =

@@ -76,6 +76,7 @@ import kotlinx.coroutines.withContext
 import androidx.compose.foundation.lazy.rememberLazyListState
 import kotlinx.coroutines.delay
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.LifecycleEventObserver
 import org.json.JSONArray
 import org.json.JSONObject
@@ -90,7 +91,7 @@ private fun decodeSaved(raw:String?):List<SavedPage> = runCatching {
 }.getOrDefault(emptyList())
 private fun encodeSaved(items:List<SavedPage>)=JSONArray().apply{items.forEach{put(JSONObject().put("title",it.title).put("url",it.url))}}.toString()
 class MainActivity:ComponentActivity(){
- override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);enableEdgeToEdge();setContent{OrthoApp()}}
+ override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);enableEdgeToEdge();val session=ViewModelProvider(this)[DutySession::class.java];setContent{OrthoApp(session)}}
  fun bars(dark:Boolean, immersive:Boolean){
   enableEdgeToEdge(
    statusBarStyle=if(dark)SystemBarStyle.dark(android.graphics.Color.TRANSPARENT) else SystemBarStyle.light(android.graphics.Color.TRANSPARENT,android.graphics.Color.TRANSPARENT),
@@ -117,7 +118,7 @@ private val sections=listOf(
  Section("Інтерактивні тести","Interactive Tests","p/blog-page_19.html",R.drawable.nav_quiz)
 )
 @OptIn(ExperimentalMaterial3Api::class,ExperimentalLayoutApi::class)
-@Composable private fun OrthoApp(){
+@Composable private fun OrthoApp(session: DutySession){
  val context=LocalContext.current
  val prefs=remember{context.getSharedPreferences("ortho_settings",Context.MODE_PRIVATE)}
  val sys=LocalConfiguration.current.locales[0].language
@@ -133,10 +134,16 @@ private val sections=listOf(
  var page by rememberSaveable{mutableStateOf("home")}
  var query by rememberSaveable{mutableStateOf("")}
  var library by remember { mutableStateOf<List<LibraryItem>?>(null) }
+ var duty by remember { mutableStateOf<DutyConfig?>(null) }
+ val dutyState = rememberLazyListState()
+ val examState = rememberLazyListState()
+ var dutyQuery by remember { mutableStateOf("") }
  var libraryFailed by remember { mutableStateOf(false) }
  LaunchedEffect(Unit) {
   try {
-   library = withContext(Dispatchers.IO) { loadLibrary(context.applicationContext) }
+   val loaded = withContext(Dispatchers.IO) { loadLibrary(context.applicationContext) }
+   library = loaded.entries
+   duty = loaded.duty
   } catch (cancelled: CancellationException) { throw cancelled }
   catch (_: Exception) { libraryFailed = true }
  }
@@ -238,6 +245,7 @@ private val sections=listOf(
    full -> full = false
    page == "web" && web?.canGoBack() == true -> web?.goBack()
    page == "reading" || (page == "calculators" && directTool != null) -> page = returnPage
+   page == "exam" -> page = "duty"
    page == "home" -> query = ""
    else -> page = "home"
   }
@@ -305,7 +313,7 @@ private val sections=listOf(
        val fill by animateColorAsState(if(active)colors.primaryContainer.copy(alpha=.65f)else Color.Transparent,tween(150),label="navFill")
        IconButton(onClick=onClick,modifier=Modifier.size(OrthoUi.TouchTarget).semantics{selected=active}){Box(Modifier.size(OrthoUi.NavigationIndicator),contentAlignment=Alignment.Center){Box(Modifier.matchParentSize().clip(RoundedCornerShape(50)).background(fill));OrthoIcon(icon,label,modifier=Modifier.align(Alignment.Center),size=OrthoUi.NavigationIcon,tint=tint)}}
       }
-      nav(R.drawable.nav_bottom_home,t("Головна","Home"),page in setOf("home","articles","reading")){if(page=="home")query="";page="home"}
+      nav(R.drawable.nav_bottom_home,t("Головна","Home"),page in setOf("home","articles","reading","duty","exam")){if(page=="home")query="";page="home"}
       nav(R.drawable.nav_bottom_web,t("Вебсайт","Website"),page=="web"){if(page!="web")open(currentUrl)}
       nav(R.drawable.nav_bottom_saved,t("Закладки","Bookmarks"),page=="saved"){page="saved"}
       nav(R.drawable.nav_bottom_calc,t("Калькулятори","Calculators"),page=="calculators"){if(page!="calculators")calculatorList()}
@@ -390,6 +398,18 @@ private val sections=listOf(
     if(!immersive&&progress<100)LinearProgressIndicator(progress={progress/100f},modifier=Modifier.align(Alignment.TopCenter).padding(top=if(overlay)top else 0.dp).fillMaxWidth().height(2.dp))
     if(!immersive&&failed)Text(t("Сторінка недоступна. Перевірте з’єднання та оновіть.","Page unavailable. Check connection and reload."),color=colors.error,modifier=Modifier.align(Alignment.TopCenter).padding(top=if(overlay)top+8.dp else 8.dp).background(bg).padding(12.dp))
    }
+  } else if(page=="duty" || page=="exam") {
+   Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+    val config = duty
+    when {
+     libraryFailed -> Text(t("Не вдалося завантажити довідник.","Unable to load the library."),Modifier.padding(padding))
+     config == null -> LinearProgressIndicator(Modifier.padding(padding).fillMaxWidth())
+     page=="exam" -> ExamScreen(config,session,lang,padding,examState,::back) { context.openExternal(it) }
+     else -> DutyScreen(config,library.orEmpty(),lang,padding,dutyState,dutyQuery,
+      onQuery={dutyQuery=it},onBack=::back,onExam={keyboard?.hide();page="exam"},
+      onOpen=::openEntry,active=session.active)
+    }
+   }
   } else if(page=="calculators") {
    ClinicalCalculators(lang,Modifier.fillMaxSize(),padding,initialId=directTool,
     favoriteIds=favorites.toSet(),onFavorite=::toggleFavorite,onDirectBack=::back,libraryItems=library.orEmpty())
@@ -443,6 +463,14 @@ private val sections=listOf(
      }
      libraryRows(results,favorites,lang,::openEntry,::toggleFavorite)
     } else {
+    item {
+     OrthoListRow(R.drawable.ic_heart,t("Чергування","On call"),
+      if (session.active) t("Є дані огляду в цьому сеансі","Exam data in this session")
+      else t("Невідкладні стани й огляд кінцівок","Emergencies and limb assessment"),highlighted=true) {
+       keyboard?.hide()
+       page = "duty"
+     }
+    }
     item{OrthoListRow(R.drawable.nav_calc,t("Клінічні калькулятори","Clinical calculators"),t("Шкали та розрахунки · офлайн","Scores and calculations · offline"),highlighted=true){calculatorList()}}
     item{OrthoListRow(R.drawable.nav_clinical,t("Офлайн-бібліотека","Offline library"),t("Статті українською та англійською","Articles in Ukrainian and English"),highlighted=true){page="articles"}}
     if(pinned.isNotEmpty()) {

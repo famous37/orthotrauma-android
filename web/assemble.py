@@ -65,4 +65,4 @@ for file in scripts:
     code=re.sub(r'</script',lambda m: '<'+chr(92)+'/script',code,flags=re.I)
     inline.append('<script>'+code+'</script>')
 page=page.replace('</body>', '\n'.join(inline)+'</body>')
-Path("OrthoTrauma-1.1.0-offline.html").write_text(page, encoding='utf-8')
+Path("OrthoTrauma-1.2.0-offline.html").write_text(page, encoding='utf-8')

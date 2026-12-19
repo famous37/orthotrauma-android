@@ -7,6 +7,42 @@ import kotlin.math.max
 import java.time.LocalDate
 
 internal object ClinicalMath {
+ // Work in integers to keep rounding and exact cutoffs identical on JVM and JS.
+ // Ratios use ten-thousandths, except the standard two-decimal resting ABI.
+ private fun ratioUnits(n:Int,d:Int,scale:Int):Int {
+  require(n in 1..400 && d in 1..400)
+  return (n*scale + d/2)/d
+ }
+ fun shockUnits(hr:Int,sbp:Int):Int {
+  require(hr in 1..350)
+  return ratioUnits(hr,sbp,10000)
+ }
+ fun abiHundredths(dp:Int,pt:Int,right:Int,left:Int):Int {
+  require(listOf(dp,pt,right,left).all{it in 1..400})
+  return ratioUnits(max(dp,pt),max(right,left),100)
+ }
+ fun apiUnits(distal:Int,upper:Int):Int = ratioUnits(distal,upper,10000)
+ fun apiBelowCutoff(distal:Int,upper:Int):Boolean {
+  require(distal in 1..400 && upper in 1..400)
+  return 10*distal < 9*upper
+ }
+ fun deltaPressure(diastolic:Int,compartment:Int):Int {
+  require(diastolic in 1..300 && compartment in 0..300)
+  return diastolic-compartment
+ }
+ data class RevisedTrauma(val gcsCode:Int,val sbpCode:Int,val rrCode:Int) {
+  val triage:Int get() = gcsCode+sbpCode+rrCode
+  val weightedUnits:Int get() = 9368*gcsCode+7326*sbpCode+2908*rrCode
+ }
+ fun revisedTrauma(gcs:Int,sbp:Int,rr:Int):RevisedTrauma {
+  require(gcs in 3..15 && sbp in 0..400 && rr in 0..150)
+  return RevisedTrauma(
+   when { gcs>=13->4; gcs>=9->3; gcs>=6->2; gcs>=4->1; else->0 },
+   when { sbp>=90->4; sbp>=76->3; sbp>=50->2; sbp>0->1; else->0 },
+   when { rr>=30->3; rr>=10->4; rr>=6->2; rr>=1->1; else->0 }
+  )
+ }
+
  fun bmi(kg:Double,cm:Double):Double {require(kg.isFinite()&&cm.isFinite()&&kg>0&&cm>0);return kg/(cm/100).pow(2)}
  fun bmiCategory(bmi:Double):Int {require(bmi.isFinite()&&bmi>0);return when{bmi<18.5->0;bmi<25->1;bmi<30->2;bmi<35->3;bmi<40->4;else->5}}
  fun tractionReference(kg:Double):Double {require(kg.isFinite()&&kg>0);return kg*0.10}

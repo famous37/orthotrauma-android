@@ -56,12 +56,89 @@ async function exercise(browser,url,standalone){
       await page.waitForSelector('#main input[type=search]');
     }
     assert.equal(await page.getAttribute('html','lang'),locale.slice(0,2));
-    assert.equal(await page.evaluate(()=>globalThis.orthoClinical.catalog.flatMap(g=>g.items).length),16);
-    assert.ok(await page.evaluate(()=>globalThis.orthoLibrary.articles.length>=8));
+    assert.equal(await page.evaluate(()=>globalThis.orthoClinical.catalog.flatMap(g=>g.items).length),21);
+    assert.ok(await page.evaluate(()=>globalThis.orthoLibrary.articles.length>=16));
     await width();
+    // Test the entire on-call path without a network connection.
+    await click('a[href="#duty"]');
+    await page.waitForSelector('.quick-tools');
+    assert.equal(await page.locator('.quick-tools a').count(),6);
+    assert.equal(await page.locator('a[href^="#duty/article/"]').count(),12);
+    await width();
+    await search('compound fracture');
+    await click('a[href="#duty/article/open-fracture"]');
+    await page.waitForSelector('article .prose');
+    await click('.toolbar a[href="#duty"]');
+    await search('');
+    for(const [id,values] of Object.entries({
+      shock:[120,100],abi:[115,105,120,125],api:[85,110],delta:[65,40],rts:[15,120,18]
+    })){
+      await click('a[href="#duty/calc/'+id+'"]');
+      await page.waitForSelector('form fieldset');
+      const inputs=page.locator('form fieldset input');
+      assert.equal(await inputs.count(),values.length,id);
+      for(let j=0;j<values.length;j++)await inputs.nth(j).fill(String(values[j]));
+      await page.waitForSelector('.result strong');
+      const expected={shock:/1[.,]20/,abi:/0[.,]92/,api:/0[.,]7727/,delta:/25/,rts:/7[.,]8408/};
+      assert.match(await page.textContent('.result strong'),expected[id],id);
+      await width();
+      await click('.toolbar a[href="#duty"]');
+    }
+    const stored=()=>page.evaluate(()=>JSON.stringify([localStorage,sessionStorage]));
+    const beforeExam=await stored();
+    await click('a[href="#exam"]');
+    const select=(key,value)=>page.selectOption('#nv-'+key,value);
+    await select('region','upper');
+    await select('affected','right');
+    await select('stage','initial');
+    const radial='#nv-field-radial_pulse';
+    assert.equal(await page.inputValue(radial),'');
+    assert.ok(await page.isDisabled('#nv-record'));
+    await select('field-radial_pulse','present');
+    assert.ok(await page.isDisabled('#nv-affected'));
+    await click('[data-side="left"]');
+    assert.equal(await page.inputValue(radial),'');
+    await select('field-radial_pulse','nt');
+    await click('#nv-record');
+    assert.equal(await page.inputValue(radial),'');
+    assert.equal(await page.inputValue('#nv-stage'),'');
+    assert.equal(await page.locator('.nv-table').count(),2);
+    await select('stage','post-reduction');
+    await select('field-radial_pulse','absent');
+    await click('#nv-record');
+    assert.equal(await page.locator('.nv-table .changed').count(),1);
+    assert.equal(await page.locator('.nv-info').count(),2);
+    assert.equal(await stored(),beforeExam);
+    await width();
+    const examTitle=await page.textContent('main h1');
+    await click('#language');
+    assert.notEqual(await page.textContent('main h1'),examTitle);
+    assert.equal(await page.locator('.nv-table .changed').count(),1);
+    await click('#language');
+    await click('.toolbar a[href="#duty"]');
+    await click('a[href="#exam"]');
+    await page.waitForSelector('.nv-table .changed');
+    page.once('dialog',d=>d.dismiss());
+    await click('#nv-reset');
+    assert.equal(await page.locator('.nv-info').count(),2);
+    page.once('dialog',d=>d.accept());
+    await click('#nv-reset');
+    assert.equal(await page.inputValue('#nv-region'),'');
+    assert.equal(await page.locator('.nv-info').count(),0);
+    await select('region','lower');
+    await select('affected','left');
+    await select('stage','post-op');
+    await select('field-dp_pulse','weak');
+    await click('#nv-record');
+    await page.waitForSelector('.nv-info');
+    await page.reload();
+    await page.waitForSelector('#nv-region');
+    assert.equal(await page.inputValue('#nv-region'),'');
+    assert.equal(await page.locator('.nv-info').count(),0);
+    await nav('home');
     await click('a[href="#library"]');
     await page.waitForSelector('a[href="#article/open-fracture"]');
-    assert.ok(await page.locator('a[href^="#article/"]').count()>=8);
+    assert.ok(await page.locator('a[href^="#article/"]').count()>=16);
     await click('a[href="#article/open-fracture"]');
     await page.waitForSelector('article .prose');
     const title=await page.textContent('article h1');
@@ -129,7 +206,7 @@ async function exercise(browser,url,standalone){
     assert.deepEqual(errors,[]);
     assert.deepEqual(externalRequests,[]);
     console.log('PASS',standalone?'standalone offline desktop':'offline PWA mobile',locale,
-      'bilingual search, saved items, articles, units, eGFR, RUST, themes and width');
+      'on call, five acute tools, serial bilateral findings, privacy, search, saved items, articles, units, eGFR, RUST, themes and width');
   } finally { await context.close(); }
 }
 
@@ -138,7 +215,7 @@ async function exercise(browser,url,standalone){
   try{
     await new Promise((resolve,reject)=>server.once('error',reject).listen(0,'127.0.0.1',resolve));
     await exercise(browser,'http://127.0.0.1:'+server.address().port+'/',false);
-    await exercise(browser,pathToFileURL(path.resolve(__dirname,'OrthoTrauma-1.1.0-offline.html')).href,true);
+    await exercise(browser,pathToFileURL(path.resolve(__dirname,'OrthoTrauma-1.2.0-offline.html')).href,true);
   } finally { server.close();await browser.close(); }
 })().catch(e=>{console.error(e);process.exitCode=1;});
 

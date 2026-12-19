@@ -42,7 +42,7 @@ fun main(){
         if(o.complete==true){
             runCatching{
                 o.result=c.result(v,lang);o.meaning=resultMeaning(id,v,lang)
-                if(id in setOf("gcs","mess","lrinec","renal","rust","caprini","infant"))o.safety=resultSafety(id,lang)
+                if(id in dutyTools || id in setOf("gcs","mess","lrinec","renal","rust","caprini","infant"))o.safety=resultSafety(id,lang)
             }.onFailure{o.result=null;o.complete=false}
         }
         o

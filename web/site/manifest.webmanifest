@@ -1,7 +1,11 @@
 {
   "id": "./",
-  "name": "OrthoTrauma — Clinical Reference (Internal)",
+  "name": "OrthoTrauma 1.2 · Internal",
   "short_name": "OrthoTrauma",
+  "shortcuts": [
+    {"name":"Чергування · On call","url":"./#duty"},
+    {"name":"Огляд · Exam","url":"./#exam"}
+  ],
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

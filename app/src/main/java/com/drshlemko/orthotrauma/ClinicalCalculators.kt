@@ -49,7 +49,69 @@ private fun renalReport(values:List<String>)=ClinicalMath.reportGfr(
 )
 private val renalNote=l("Для дорослих зі стабільним креатиніном. Категорію G визначено за округленим до цілого значенням eGFR. Не для ГУН, вагітності чи діалізу; крайні розміри тіла, ампутації та м'язова маса знижують точність. Для дозування використовуйте метод, зазначений у протоколі препарату.","Adults with stable creatinine only. The G category uses the reported eGFR rounded to the nearest whole number. Not for AKI, pregnancy or dialysis; extreme body size, amputation and muscle mass affect accuracy. Use the renal estimate specified by the drug protocol.")
 private val aisNote=l("Вводьте вже встановлені коди тяжкості AIS (однієї редакції); 0 — відсутність травми, а не невідомий код. AIS 6 → 75. Більше балів означає тяжчу анатомічну травму; не самостійний критерій лікування.","Enter established AIS severities from one edition; 0 means no injury, not unknown. AIS 6 → 75. Higher values indicate greater anatomical injury severity; not a standalone treatment criterion.")
+private val dutyTools=setOf("shock","abi","api","delta","rts")
+private fun measured(uk:String,en:String,min:Int=1,max:Int=400)=num(uk,en,min.toDouble(),max.toDouble(),true)
+private fun decimalUnits(units:Int,lang:String,digits:Int=4,compact:Boolean=false):String {
+ val s=units.toString().padStart(digits+1,'0')
+ val tail=s.takeLast(digits)
+ return s.dropLast(digits)+(if(lang=="uk") "," else ".")+
+  (if(compact) tail.trimEnd('0').padEnd(2,'0') else tail)
+}
+private fun revised(v:List<String>)=ClinicalMath.revisedTrauma(p(v,0),p(v,1),p(v,2))
+private fun ankleIndex(v:List<String>)=ClinicalMath.abiHundredths(p(v,0),p(v,1),p(v,2),p(v,3))
 private val calculators:List<Calc> get() = listOf(
+ Calc("shock","SI",l("Шоковий індекс у дорослих","Adult shock index"),listOf(
+  measured("Частота серцевих скорочень, уд/хв","Heart rate, beats/min",max=350),
+  measured("Систолічний АТ, мм рт. ст.","Systolic BP, mmHg")
+ ),"SI = HR / SBP",
+  l("Оцініть динаміку, перфузію, механізм травми й відповідь на реанімаційні заходи. У літніх людей та на тлі β-блокаторів тахікардія може бути менш вираженою.",
+    "Review trends, perfusion, injury mechanism and response to resuscitation. Older age and beta blockers may blunt tachycardia."),
+  listOf(source("European trauma bleeding guideline · 2023","https://pmc.ncbi.nlm.nih.gov/articles/PMC9977110/"),
+    source("National Guideline for Field Triage · 2021","https://pmc.ncbi.nlm.nih.gov/articles/PMC9323557/"),
+    source("Shock index · limitations","https://pmc.ncbi.nlm.nih.gov/articles/PMC6698590/"))
+ ){v,lang->"SI = "+decimalUnits(ClinicalMath.shockUnits(p(v,0),p(v,1)),lang,compact=true)},
+ Calc("abi","ABI",l("Кісточково-плечовий індекс у спокої","Resting ankle–brachial index"),listOf(
+  measured("Тильна артерія стопи, мм рт. ст.","Dorsalis pedis, mmHg"),
+  measured("Задня великогомілкова артерія, мм рт. ст.","Posterior tibial, mmHg"),
+  measured("Права плечова артерія, мм рт. ст.","Right brachial, mmHg"),
+  measured("Ліва плечова артерія, мм рт. ст.","Left brachial, mmHg")
+ ),"ABI = max(DP, PT) / max(BP R, BP L)",
+  l("Потрібні чотири виміряні систолічні тиски. Категорія відповідає ABI, округленому до сотих. Якщо сигнал не визначається або судина не стискається, не підставляйте умовних значень. За діабету чи ХХН індекс може бути хибно високим.",
+    "Enter four measured systolic pressures. Categories use the ABI reported to two decimal places. Do not impute absent signals or pressures in noncompressible vessels. Diabetes or CKD may elevate ABI spuriously."),
+  listOf(source("ACC/AHA · PAD guideline 2024","https://pmc.ncbi.nlm.nih.gov/articles/pmid/38743805/"),
+    source("Stanford Medicine 25 · ABI","https://med.stanford.edu/stanfordmedicine25/the25/ankle-brachial-index.html"))
+ ){v,lang->"ABI = "+decimalUnits(ankleIndex(v),lang,2)},
+ Calc("api","API",l("Індекс артеріального тиску при травмі","Trauma arterial pressure index"),listOf(
+  measured("Дистальніше ушкодження, мм рт. ст.","Distal to injury, mmHg"),
+  measured("На неушкодженій верхній кінцівці, мм рт. ст.","Uninjured upper limb, mmHg")
+ ),"API = SBP distal / SBP upper",
+  l("Метод WTA для гемодинамічно стабільного пацієнта. Порівнюйте доплерівські систолічні тиски. За відсутности надійних вимірювань або за супутньої артеріальної хвороби індекс ненадійний. Поріг оцінено до округлення.",
+    "WTA method for a haemodynamically stable patient. Compare Doppler systolic pressures. Unreliable readings or pre-existing arterial disease limit interpretation. The threshold uses the unrounded ratio."),
+  listOf(source("WTA · API measurement","https://www.westerntrauma.org/western-trauma-association-algorithms/evaluation-and-management-of-peripheral-vascular-injury/note-e/"),
+    source("WTA · Imaging","https://www.westerntrauma.org/western-trauma-association-algorithms/evaluation-and-management-of-peripheral-vascular-injury/note-h/"),
+    source("BOASt · Arterial injury 2026","https://www.boa.ac.uk/resource/diagnosis-and-management-of-arterial-injuries-associated-with-musculoskeletal-trauma.html"))
+ ){v,lang->"API = "+decimalUnits(ClinicalMath.apiUnits(p(v,0),p(v,1)),lang,compact=true)},
+ Calc("delta","ΔP",l("Перфузійний градієнт у фасціальному ложі","Compartment pressure differential"),listOf(
+  measured("Діастолічний АТ, мм рт. ст.","Diastolic BP, mmHg",max=300),
+  measured("Тиск у фасціальному ложі, мм рт. ст.","Intracompartmental pressure, mmHg",0,300)
+ ),"ΔP = DBP − ICP",
+  l("Оцініть усі підозрілі ложа окремо з одночасним вимірюванням АТ. За непевної клінічної картини потрібні серійні огляди та невідкладна оцінка досвідченим ортопедом.",
+    "Assess each suspected compartment separately with concurrent BP. If findings are equivocal, seek urgent senior orthopaedic review and perform serial examinations."),
+  listOf(source("BOASt · Compartment syndrome 2025","https://www.boa.ac.uk/resource/boast-10-pdf.html"))
+ ){v,lang->"ΔP = "+ClinicalMath.deltaPressure(p(v,0),p(v,1))+tr(lang," мм рт. ст."," mmHg")},
+ Calc("rts","RTS",l("Переглянута шкала травми","Revised Trauma Score"),listOf(
+  measured("Сума GCS, 3–15","Total GCS, 3–15",3,15),
+  measured("Систолічний АТ, мм рт. ст.","Systolic BP, mmHg",0),
+  measured("Частота дихання, за хвилину","Respiratory rate, breaths/min",0,150)
+ ),"T-RTS = G + S + R\nRTS = 0.9368 × G + 0.7326 × S + 0.2908 × R",
+  l("Використовуються коди GCS, систолічного АТ та частоти дихання. Коди від 0 до 4 відповідно.\nGCS · 3 / 4–5 / 6–8 / 9–12 / 13–15\nАТ · 0 / 1–49 / 50–75 / 76–89 / ≥90\nЧД · 0 / 1–5 / 6–9 / ≥30 / 10–29",
+    "G, S and R are coded GCS, systolic BP and respiratory rate. Codes 0 through 4, respectively.\nGCS · 3 / 4–5 / 6–8 / 9–12 / 13–15\nSBP · 0 / 1–49 / 50–75 / 76–89 / ≥90\nRR · 0 / 1–5 / 6–9 / ≥30 / 10–29"),
+  listOf(source("Champion et al. · 1989","https://pubmed.ncbi.nlm.nih.gov/2657085/"),
+    source("Revised Trauma Score · Table 1–3","https://samples.jblearning.com/9780763784096/84096_CH01_Chatburn.pdf#page=4"))
+ ){v,lang->
+  val r=revised(v)
+  "T-RTS = "+r.triage+" / 12\n"+tr(lang,"Зважена RTS = ","Weighted RTS = ")+decimalUnits(r.weightedUnits,lang)
+ },
  Calc("gcs","GCS",l("Шкала коми Глазго","Glasgow Coma Scale"),listOf(
   pick("Відкривання очей","Eye opening",ch(4,"Спонтанне","Spontaneous"),ch(3,"На звук","To sound"),ch(2,"На тиск","To pressure"),ch(1,"Відсутнє","None"),Choice("0",l("NT · Не оцінюється","NT · Not testable"))),
   pick("Вербальна відповідь","Verbal response",ch(5,"Орієнтована","Oriented"),ch(4,"Сплутана","Confused"),ch(3,"Окремі слова","Words"),ch(2,"Звуки","Sounds"),ch(1,"Відсутня","None"),Choice("0",l("NT · Не оцінюється","NT · Not testable"))),
@@ -109,6 +171,7 @@ private val calculators:List<Calc> get() = listOf(
 )
 private data class Group(val name:L,val ids:List<String>)
 private val groups=listOf(
+ Group(l("Невідкладна оцінка","Emergency assessment"),listOf("shock","abi","api","delta","rts")),
  Group(l("Травма та зрощення","Trauma & healing"),listOf("gcs","iss","niss","mess","rust","traction")),
  Group(l("Загальні розрахунки","General calculations"),listOf("infant","bmi_child","bmi")),
  Group(l("Інфекція","Infection"),listOf("lrinec")),
@@ -144,6 +207,11 @@ private fun rustContext(bone:String,lang:String):String=when(bone){
  else->tr(lang,"Описова оцінка 4 кортикальних поверхонь; пороги RUST для цієї кістки не встановлені.","Descriptive four-cortex assessment; RUST thresholds are not established for this bone.")
 }
 private fun groupIcon(id:String)=when(id){
+ "shock"->R.drawable.ic_heart
+ "abi"->R.drawable.ic_leg
+ "api"->R.drawable.ic_vte
+ "delta"->R.drawable.ic_mess
+ "rts"->R.drawable.ic_iss
  "gcs"->R.drawable.ic_brain
  "iss"->R.drawable.ic_iss
  "niss"->R.drawable.ic_niss
@@ -316,7 +384,7 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
        }
       }
     }}}
-    item{if(calc.id=="traction")Text(t("Контроль: вісь, довжина, шкіра, нейроваскулярний статус.","Monitor alignment, length, skin and neurovascular status."),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant) else if(calc.id in setOf("gcs","mess","lrinec","renal","rust","caprini","infant"))Text(resultSafety(calc.id,lang),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)}
+    item{if(calc.id=="traction")Text(t("Контроль: вісь, довжина, шкіра, нейроваскулярний статус.","Monitor alignment, length, skin and neurovascular status."),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant) else if(calc.id in dutyTools || calc.id in setOf("gcs","mess","lrinec","renal","rust","caprini","infant"))Text(resultSafety(calc.id,lang),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)}
     item{TextButton(onClick={details=!details}){Text(t("Формула та першоджерела","Formula and references"));Spacer(Modifier.width(8.dp));OrthoIcon(if(details)R.drawable.ic_up else R.drawable.ic_down,null,size=OrthoUi.SmallIcon)}}
     if(details)item{Text(t("Формула","Formula"),style=MaterialTheme.typography.titleMedium);Text(calc.formula,style=MaterialTheme.typography.bodyMedium);Spacer(Modifier.height(8.dp));Text(t("Застосування та обмеження","Use and limitations"),style=MaterialTheme.typography.titleMedium);Text(calc.note.get(lang),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant);Spacer(Modifier.height(8.dp));Text(t("Першоджерела","References"),style=MaterialTheme.typography.titleMedium);calc.sources.forEach{(label,url)->TextButton(onClick={runCatching{context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(url)))}}){Text(label)}}}
    }
@@ -428,6 +496,14 @@ private fun functionalCounts(original:Calc):Calc{
  return original.copy(fields=fields,result={v,_->val scores=v.mapNotNull{it.toIntOrNull()};if(lefs){ClinicalMath.lefs(scores).toString()+" / 80"}else fmt(ClinicalMath.dash(scores.size,scores.sum(),original.id=="QuickDASH"))+" / 100"})
 }
 private fun purposeFor(id:String):L=when(id){
+ "shock"->l("Порівняйте одночасно виміряні ЧСС і систолічний АТ у дорослого з травмою.","Use simultaneous heart rate and systolic BP in an adult with trauma.")
+ "abi"->l("Оцініть одну ногу в спокої лежачи. Введіть доплерівські систолічні тиски на цій стопі й обох руках.","Assess one leg at rest with the patient supine. Enter Doppler systolic pressures at that ankle and both arms.")
+ "api"->l("Допоміжна оцінка за стабільної гемодинаміки. За ішемії або неконтрольованої кровотечі не чекайте розрахунку.",
+    "Adjunct for stable patients. Never wait for a score in limb ischaemia or uncontrolled bleeding.")
+ "delta"->l("Використовуйте одночасні вимірювання. За клінічно встановленого компартмент-синдрому не чекайте розрахунку.",
+    "Use simultaneous pressures. Do not wait for a calculation if acute compartment syndrome is clinically established.")
+ "rts"->l("Введіть фактичні показники з одного огляду. За відсутности надійної GCS або частоти спонтанного дихання не обчислюйте бал.",
+    "Enter raw observations from one assessment. Do not calculate if GCS or spontaneous respiratory rate cannot be reliably assessed.")
  "infant"->l("ВООЗ: маса до довжини (WLZ) та маса до віку (WAZ).","WHO: weight-for-length (WLZ) and weight-for-age (WAZ).")
  "bmi_child"->l("Оцінка ІМТ з урахуванням статі й точного віку за таблицями CDC.","BMI assessment using sex and exact age in CDC reference tables.")
  "bmi"->l("Співвідношення маси тіла до квадрата зросту. Для дорослих від 20 років — категорії CDC; для дітей потрібні перцентилі.","Weight relative to squared height. CDC adult categories from age 20; children require percentiles.")
@@ -473,6 +549,11 @@ private fun responseMeaning(id:String,i:Int):L{
 }
 private fun labPoints(i:Int,x:Double):Int=ClinicalMath.lrinecComponent(i,x)
 private fun resultSafety(id:String,lang:String):String=when(id){
+ "shock"->tr(lang,"Навіть низький SI не виключає кровотечі чи шоку. Рішення про трансфузію потребує комплексної оцінки.","Low SI cannot exclude bleeding or shock. Base transfusion decisions on the full clinical picture.")
+ "abi"->tr(lang,"ABI у спокої не виключає гострого травматичного ушкодження судин.","Resting ABI cannot rule out acute traumatic vascular injury.")
+ "api"->tr(lang,"За ознак ішемії або неконтрольованої кровотечі дійте негайно. Не затримуйте реваскуляризацію.","Act immediately for ischaemia or uncontrolled bleeding. Do not delay revascularisation.")
+ "delta"->tr(lang,"Клінічно встановлений гострий компартмент-синдром потребує негайної декомпресії незалежно від ΔP.","Clinically established acute compartment syndrome requires immediate decompression regardless of ΔP.")
+ "rts"->tr(lang,"Бал не визначає індивідуальної ймовірности виживання. Не відкладайте невідкладну допомогу.","This score does not predict individual survival. Never delay emergency care.")
  "infant"->tr(lang,"Для доношених дітей без набряків; при недоношеності — коригований вік або спеціальна шкала.","Term infants without oedema; for prematurity use corrected age or appropriate reference.")
  "gcs"->tr(lang,"Оцінювати після стабілізації; врахувати седацію й інтубацію.","Assess after stabilization; consider sedation and intubation.")
  "mess"->tr(lang,"Рішення про ампутацію не ґрунтується лише на MESS.","MESS alone does not determine amputation.")
@@ -482,6 +563,37 @@ private fun resultSafety(id:String,lang:String):String=when(id){
  else->tr(lang,"Профілактика ВТЕ залежить від операції та ризику кровотечі.","VTE prophylaxis depends on procedure and bleeding risk.")
 }
 private fun resultMeaning(id:String,v:List<String>,lang:String):String=when(id){
+ "shock"->if(p(v,0)>p(v,1))
+  tr(lang,"ЧСС перевищує систолічний АТ за числовим значенням. Це ознака високого ризику при травмі. Негайно оцініть перфузію та можливу кровотечу.",
+   "Heart rate exceeds systolic BP numerically, a high-risk field triage finding in adult trauma. Reassess perfusion and possible haemorrhage immediately.")
+ else tr(lang,"ЧСС за числовим значенням не перевищує систолічний АТ. Оцініть ознаки гіпоперфузії та зміни в часі.",
+   "Heart rate does not exceed systolic BP numerically. Assess for hypoperfusion and review serial readings.")
+ "abi"->when(ankleIndex(v)){
+  in 0..90 -> tr(lang,"≤0,90 · Патологічний результат. Можливе захворювання периферичних артерій.","≤0.90 · Abnormal. Consider peripheral artery disease.")
+  in 91..99 -> tr(lang,"0,91–0,99 · Межовий результат. За симптомів під час ходьби розгляньте ABI після навантаження.","0.91–0.99 · Borderline. Consider exercise ABI for exertional symptoms.")
+  in 100..140 -> tr(lang,"1,00–1,40 · Нормальний діапазон у спокої. За симптомів під час ходьби розгляньте ABI після навантаження.","1.00–1.40 · Normal resting range. Consider exercise ABI for exertional symptoms.")
+  else -> tr(lang,">1,40 · Імовірна нестисливість артерій. За підозри на артеріальну хворобу визначте пальце-плечовий індекс із реєстрацією пульсових хвиль.",">1.40 · Likely noncompressible arteries. Obtain a toe–brachial index with waveforms if PAD is suspected.")
+ }
+ "api"->if(ClinicalMath.apiBelowCutoff(p(v,0),p(v,1)))
+  tr(lang,"API <0,90 · Підозра на ушкодження артерії. Потрібна термінова судинна оцінка та візуалізація, якщо це не затримає невідкладного втручання.",
+   "API <0.90 · Suspect arterial injury. Arrange urgent vascular assessment and imaging if this will not delay emergency intervention.")
+ else tr(lang,"API ≥0,90 · Ушкодження артерії не виключено. Асиметрія пульсу або інші підозрілі ознаки потребують негайної судинної оцінки незалежно від API.",
+   "API ≥0.90 · Arterial injury remains possible. Unequal pulses or other suspicious findings require immediate vascular evaluation regardless of API.")
+ "delta"->{
+  val delta=ClinicalMath.deltaPressure(p(v,0),p(v,1))
+  val risk=when {
+   delta<30 -> tr(lang,"ΔP <30 · Підвищений ризик гострого компартмент-синдрому. Потрібна невідкладна оцінка ортопеда.","ΔP <30 · Increased risk of acute compartment syndrome. Urgent orthopaedic review is required.")
+   delta==30 -> tr(lang,"ΔP = 30 · Межове значення. За підозри потрібна невідкладна оцінка та повторні огляди.","ΔP = 30 · Boundary value. If suspected, obtain urgent review and serial examinations.")
+   else -> tr(lang,"ΔP >30 · Окреме вимірювання не виключає компартмент-синдрому. Врахуйте динаміку симптомів.","ΔP >30 · A single measurement cannot exclude compartment syndrome. Assess the clinical trend.")
+  }
+  risk+if(p(v,1)>40) tr(lang,"\nТиск у ложі >40 мм рт. ст. За BOASt слід терміново розглянути декомпресію.","\nCompartment pressure >40 mmHg. BOASt advises considering urgent decompression.") else ""
+ }
+ "rts"->{
+  val r=revised(v)
+  tr(lang,"Коди GCS / АТ / ЧД","GCS / SBP / RR codes")+" · "+r.gcsCode+" / "+r.sbpCode+" / "+r.rrCode+
+   tr(lang,"\nT-RTS застосовують для сортування, зважену RTS — для аналізу наслідків травми. Менший бал означає тяжчі фізіологічні порушення.",
+    "\nT-RTS supports triage. Weighted RTS is used in outcome analysis. Lower scores indicate greater physiological derangement.")
+ }
  "infant"->{val x=InfantGrowth.calculate(p(v,0),p(v,1),d(v,2),d(v,3));if(kotlin.math.abs(x.wlz)>5||x.waz< -6||x.waz>5)tr(lang,"Значення поза межами перевірки ВООЗ. Повторіть вимірювання.","Outside WHO plausibility flags. Repeat measurements.")else{val w=when{ x.wlz< -3->l("Тяжке виснаження","Severe wasting");x.wlz< -2->l("Помірне виснаження","Moderate wasting");x.wlz>3->l("Ожиріння","Obesity");x.wlz>2->l("Надлишкова маса","Overweight");x.wlz>1->l("Ризик надлишкової маси","Risk of overweight");else->l("Маса до довжини в межах нормативу","Weight-for-length within reference")};val a=when{x.waz< -3->l("Виражено низька маса за віком","Severely low weight-for-age");x.waz< -2->l("Низька маса за віком","Low weight-for-age");else->l("Немає низької маси за віком","No low weight-for-age")};"WLZ: "+w.get(lang)+"\nWAZ: "+a.get(lang)}}
 
  "bmi_child"->{val x=PediatricBmi.calculate(p(v,0),p(v,1)*12+p(v,2),d(v,3),d(v,4));when(x.category){0->tr(lang,"<P5 — недостатня маса","<P5 — underweight");1->tr(lang,"P5–<P85 — нормальна маса","P5–<P85 — healthy weight");2->tr(lang,"P85–<P95 — надлишкова маса","P85–<P95 — overweight");3->tr(lang,"≥P95 — ожиріння","≥P95 — obesity");else->tr(lang,"Тяжке ожиріння: ≥120% P95 або ІМТ ≥35.","Severe obesity: ≥120% P95 or BMI ≥35.")}}
@@ -502,6 +614,11 @@ private fun resultMeaning(id:String,v:List<String>,lang:String):String=when(id){
 }
 private fun tAIS6(lang:String)=tr(lang,"AIS 6 → 75 за правилом шкали.","AIS 6 → 75 by scoring rule.")
 private fun exampleFor(id:String):L=when(id){
+ "shock"->l("ЧСС 108/хв, систолічний АТ 90 мм рт. ст. SI = 108 / 90 = 1,20.","HR 108/min, systolic BP 90 mmHg. SI = 108 / 90 = 1.20.")
+ "abi"->l("На стопі 96 і 108, на руках 120 і 115 мм рт. ст. ABI = 108 / 120 = 0,90.","Ankle pressures 96 and 108, arm pressures 120 and 115 mmHg. ABI = 108 / 120 = 0.90.")
+ "api"->l("Дистально 96, на неушкодженій руці 120 мм рт. ст. API = 96 / 120 = 0,80.","Distal pressure 96, uninjured arm pressure 120 mmHg. API = 96 / 120 = 0.80.")
+ "delta"->l("Діастолічний АТ 65, тиск у ложі 38 мм рт. ст. ΔP = 65 − 38 = 27 мм рт. ст.","Diastolic BP 65, compartment pressure 38 mmHg. ΔP = 65 − 38 = 27 mmHg.")
+ "rts"->l("GCS 12, систолічний АТ 85 мм рт. ст., ЧД 8/хв. Коди 3, 3, 2. T-RTS = 8, зважена RTS = 5,5898.","GCS 12, systolic BP 85 mmHg, RR 8/min. Codes 3, 3, 2. T-RTS = 8, weighted RTS = 5.5898.")
  "infant"->l("Приклад: хлопчик, 180 днів, 7,8 кг, 67 см. Оцінюються обидва Z-score.","Example: boy, 180 days, 7.8 kg, 67 cm. Both z-scores are calculated.")
  "bmi_child"->l("Наприклад: хлопчик 10 років 6 місяців, 35 кг, 140 см. ІМТ 17,9 кг/м²; категорія визначається за віковою таблицею.","Example: boy aged 10 years 6 months, 35 kg, 140 cm. BMI 17.9 kg/m²; category is determined from the age-specific reference.")
  "bmi"->l("Дорослий 35 років, 80 кг, 180 см: 80 / 1,8² = 24,7 кг/м² (нормальна маса).","Adult age 35, 80 kg, 180 cm: 80 / 1.8² = 24.7 kg/m² (healthy weight).")
@@ -520,6 +637,11 @@ private fun exampleFor(id:String):L=when(id){
  else->l("Дата операції 2026-12-02, інтервал 14 днів: контроль 2026-12-16. Інтервал визначає лікар.","Surgery 2026-12-02, interval 14 days: follow-up 2026-12-16. Clinician selects interval.")
 }
 private fun fieldHelp(id:String,i:Int):L?=when(id){
+ "shock"->if(i==1)l("Якщо тиск не вдається виміряти, не підставляйте число.","Do not impute an unmeasurable pressure.") else null
+ "abi"->if(i==0)l("Перші два показники мають стосуватися однієї стопи.","Both ankle readings must come from the same foot.") else null
+ "api"->if(i==0)l("Виміряйте систолічний тиск за допомогою доплера. Відсутній сигнал потребує невідкладної оцінки.","Measure Doppler systolic pressure. An absent signal requires urgent assessment.") else null
+ "delta"->if(i==0)l("Введіть діастолічний тиск, не середній і не систолічний.","Enter the diastolic reading. Avoid using mean or systolic BP.") else null
+ "rts"->if(i==0)l("За наявности компонента NT не підставляйте умовної суми.","Do not estimate a GCS total if any component is NT.") else l("Нуль означає відсутність показника під час огляду. Невідоме значення залиште порожнім.","Use zero only for an observed absence. Leave unknown measurements blank.")
  "infant"->when(i){0->l("Стать визначає референтну таблицю ВООЗ.","Sex selects the WHO reference table.");1->l("Календарні дні від народження (день народження = 0). 0–730 днів.","Calendar days since birth (birth = day 0). 0–730 days.");2->l("Фактично виміряна маса без одягу або з урахуванням тари. У кг, не грамах.","Measured weight without clothing or with tare deducted. kg, not grams.");3->l("Вимірювання лежачи, 45–110 см. Не підмінювати зростом стоячи.","Recumbent length, 45–110 cm. Do not substitute standing height.");else->null}
  "bmi_child"->when(i){0->l("Стать, за якою обирається референтна крива.","Sex used to select the reference curve.");1->l("Повні роки, від 2 до 19.","Completed years, 2 through 19.");2->l("Місяці після останнього дня народження, від 0 до 11.","Months since last birthday, 0 through 11.");3->l("Виміряна маса тіла у кг.","Measured weight in kg.");else->l("Виміряний зріст стоячи, у см.","Measured standing height in cm.")}
  "bmi"->when(i){0->l("Від 20 років. Для молодших оберіть окремий дитячий калькулятор.","From age 20. For younger patients select the separate child calculator.");1->l("Виміряна маса у кілограмах, наприклад 80.","Measured weight in kilograms, e.g. 80.");else->l("Зріст у сантиметрах, наприклад 180, не 1,80.","Height in centimetres, e.g. 180, not 1.80.")}

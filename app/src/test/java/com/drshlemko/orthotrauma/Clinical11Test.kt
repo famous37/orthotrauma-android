@@ -43,7 +43,7 @@ class Clinical11Test {
     @Test fun catalogHasMatchingUniqueIdsAcrossLanguages() {
         val uk = clinicalToolList("uk")
         val en = clinicalToolList("en")
-        assertEquals(16, uk.map { it.first }.distinct().size)
+        assertEquals(21, uk.map { it.first }.distinct().size)
         assertEquals(uk.map { it.first }, en.map { it.first })
         assertTrue((uk + en).all { it.second.isNotBlank() && it.third.isNotBlank() })
     }

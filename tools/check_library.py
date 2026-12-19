@@ -10,7 +10,7 @@ lib = json.loads((root / 'app/src/main/assets/library.json').read_text(encoding=
 src = (root / 'app/src/main/java/com/drshlemko/orthotrauma/ClinicalCalculators.kt').read_text()
 groups = src.split('private val groups=listOf(', 1)[1].split('private fun catalogForUi', 1)[0]
 ids = [item for group in re.findall(r'listOf\((.*?)\)', groups) for item in re.findall(r'"([^"]+)"', group)]
-assert len(ids) == len(set(ids)) == 16 and set(ids) == set(lib['tools']), ids
+assert len(ids) == len(set(ids)) == 21 and set(ids) == set(lib['tools']), ids
 assert all(isinstance(items, list) and items and all(map(str.strip, items)) for items in lib['tools'].values())
 
 def bilingual(pair):
@@ -34,5 +34,32 @@ for item in lib['articles']:
     for source in item['sources']:
         url = urlsplit(source['url'])
         assert url.scheme == 'https' and url.hostname and not url.username and source['label'].strip()
-assert len(seen) >= 8
+assert len(seen) == 16
+duty = lib['duty']
+assert len(set(duty['articles'])) == len(duty['articles']) == 12
+assert set(duty['articles']).issubset(seen)
+assert set(duty['tools']) == {'shock','api','abi','delta','rts','gcs'}
+assert set(duty['tools']).issubset(ids)
+bilingual(duty['caution'])
+nv = duty['nv']
+bilingual(nv['note'])
+for source in nv['sources']:
+    assert source['url'].startswith('https://') and source['label']
+def keys(rows):
+    keys = {row['id'] for row in rows}
+    assert len(keys)==len(rows) and all(keys)
+    for row in rows:
+        assert all(row[lang].strip() for lang in ('uk','en'))
+    return keys
+assert keys(nv['sides']) == {'left','right'}
+assert keys(nv['regions']) == {'upper','lower'}
+assert keys(nv['stages']) == {'initial','post-reduction','post-splint','repeat','post-op'}
+for region in nv['regions']:
+    assert len(keys(region['fields'])) >= 16
+    assert all(f['type'] in nv['options'] for f in region['fields'])
+for choices in nv['options'].values():
+    assert 'nt' in keys(choices)
+assert {f'm{i}' for i in range(6)} <= keys(nv['options']['motor'])
+assert (root/'PRIVACY_POLICY.md').read_bytes()==(root/'app/src/main/assets/privacy_policy.md').read_bytes()
+print('On call validated 12 unique pathways, 6 quick tools, 2 regions, 5 stages, bilateral structured findings')
 print('Validated', len(seen), 'bilingual guides,', sum(len(x['sections']) for x in lib['articles']), 'sections,', len(ids), 'tools')

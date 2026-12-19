@@ -3,7 +3,7 @@ require(require('node:path').resolve(process.argv[2]));
 const a=globalThis.orthoClinical;
 assert(a);
 const ids=a.catalog.flatMap(g=>g.items.map(c=>c.id));
-assert.equal(ids.length,16);
+assert.equal(ids.length,21);
 function calc(id,v,expected){for(const lang of ['uk','en']){const r=a.calculate(id,v.map(String),lang);assert(r.complete,id+': '+JSON.stringify(r));assert.match(r.result,expected,id)}}
 calc('gcs',[3,4,6],/13 \/ 15/);
 calc('gcs',[3,0,6],/NT/);
@@ -47,4 +47,52 @@ calc('follow',['2024-02-28',2],/2024-03-01/);
 assert.equal(a.calculate('follow',['2024-02-30','2'],'en').complete,false);
 assert.equal(a.calculate('gcs',['3','','6'],'en').complete,false);
 assert.equal(a.calculate('QuickDASH',[...Array(9).fill('2'),'skip','skip'],'en').complete,false);
-console.log('All 16 clinical modules passed smoke tests in both languages.');
+const additions=['shock','abi','api','delta','rts'];
+assert.equal(new Set(ids).size,21);
+for (const lang of ['uk','en']) {
+    const dec = s=>lang==='uk'?s.replaceAll('.',','):s;
+    function run(id,args) {
+        const r=a.calculate(id,args.map(String),lang);
+        assert.equal(r.complete,true,id+JSON.stringify(r));
+        assert.ok(r.safety.length>10 && r.meaning.length>10, id);
+        return r;
+    }
+    for(const id of additions){
+        const item=a.catalog.flatMap(g=>g.items).find(c=>c.id===id);
+        assert.ok(item.purpose[lang] && item.example[lang] && item.note[lang],id);
+        assert.ok(item.sources.length>0 && item.sources.every(s=>s.url.startsWith('https://')));
+        assert.ok(item.fields.every(f=>f.label[lang] && f.whole));
+        const sample=item.fields.map(f=>String(f.min));
+        for(let i=0;i<sample.length;i++){
+            for(const invalid of ['','-1','1.5','NaN','Infinity',String(item.fields[i].max+1)]) {
+                const v=sample.slice();v[i]=invalid;
+                assert.equal(a.calculate(id,v,lang).complete,false,id+' '+v);
+            }
+        }
+    }
+    assert.equal(run('shock',[108,90]).result,dec('SI = 1.20'));
+    assert.equal(run('shock',[100,100]).meaning,run('shock',[99,100]).meaning);
+    assert.notEqual(run('shock',[100,100]).meaning,run('shock',[101,100]).meaning);
+    assert.equal(run('abi',[96,108,120,115]).result,dec('ABI = 0.90'));
+    const abi=n=>run('abi',[n,80,98,100]).meaning;
+    assert.notEqual(abi(90),abi(91));assert.equal(abi(91),abi(99));
+    assert.notEqual(abi(99),abi(100));assert.equal(abi(100),abi(140));assert.notEqual(abi(140),abi(141));
+    assert.equal(run('api',[98,109]).result,dec('API = 0.8991'));
+    assert.ok(run('api',[98,109]).meaning.startsWith(dec('API <0.90')));
+    assert.ok(run('api',[108,120]).meaning.startsWith(dec('API ≥0.90')));
+    assert.match(run('delta',[45,50]).result,/ΔP = -5 /);
+    assert.match(run('delta',[69,40]).meaning,/ΔP <30/);
+    assert.match(run('delta',[70,40]).meaning,/ΔP = 30/);
+    assert.doesNotMatch(run('delta',[70,40]).meaning,/>40/);
+    assert.match(run('delta',[85,41]).meaning,/>40/);
+    const mixed=run('rts',[12,85,8]);
+    assert.match(mixed.result,/T-RTS = 8 \/ 12/);
+    assert.ok(mixed.result.endsWith(dec('5.5898')));
+    assert.ok(run('rts',[15,110,29]).result.endsWith(dec('7.8408')));
+    assert.ok(run('rts',[3,0,0]).result.endsWith(dec('0.0000')));
+    assert.match(run('rts',[13,90,30]).result,/T-RTS = 11 \/ 12/);
+    for (const id of ['shock','api']) {
+        assert.equal(a.calculate(id,['80','0'],lang).complete,false);
+    }
+}
+console.log('All 21 clinical modules passed smoke tests in both languages.');
