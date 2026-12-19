@@ -458,14 +458,14 @@ function appendStudy(root,study){
  root.append(box);
 }
 // One index drives the reader controls, contents sheet and language switch.
-function goToPart(heading){
+function goToPart(heading,keepExpanded=false){
  heading.focus({preventScroll:true});
  const bar=document.querySelector('.reader-tools');
  // Direct jumps use the final inset. Arrow direction is independent of scroll gestures.
  const first=heading.tagName==='H1';
  if(readingScroll){
   bar.classList.add('reader-jump');
-  document.body.classList.toggle('dock-away',!first);
+  document.body.classList.toggle('dock-away',!first&&!keepExpanded);
  }
  const inset=parseFloat(getComputedStyle(bar).top)+bar.offsetHeight+12;
  if(first)window.scrollTo(0,0);
@@ -1133,7 +1133,7 @@ $('language').onclick=()=>{
  if(answerOpen && example)example.open=true;
  if(part){
   const anchor=document.querySelectorAll('.reader-tools + article :is(h1,h2)')[part];
-  if(anchor)goToPart(anchor);
+  if(anchor)goToPart(anchor,true);
  }
  updateReader();
 };

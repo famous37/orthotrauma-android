@@ -337,20 +337,31 @@ fs.mkdirSync('review',{recursive:true});
       await check(a.id+' '+width+' '+locale);
     }
    }
+   const switchReaderLanguage=async()=>{
+    // As on a phone, scroll back slightly to bring the language control into view.
+    await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+    if(await page.evaluate(()=>document.body.classList.contains('dock-away'))){
+     await page.evaluate(()=>window.scrollBy(0,-20));
+    }
+    await page.waitForFunction(()=>!document.body.classList.contains('dock-away') &&
+      document.querySelector('header').getBoundingClientRect().top===0 &&
+      document.querySelector('.reader-tools').getBoundingClientRect().top>=65);
+    await page.click('#language');
+   };
    await page.evaluate(()=>{location.hash='article/ankle-fracture'});
    await page.waitForSelector('.reader-contents');
    await page.locator('.reader-contents').click();
    const ankle=data.articles.find(a=>a.id==='ankle-fracture');
    const step=ankle.sections.findIndex(s=>s.step===4);
    await page.locator('.reader-index button').nth(step+1).click();
-   await page.click('#language');
+   await switchReaderLanguage();
    assert.equal(await page.locator('article > h2').nth(step).textContent(),ankle.sections[step].title.uk);
    await page.waitForFunction(n=>document.querySelector('.reader-count').textContent.startsWith(n+' /'),step+1);
-   await page.click('#language');
+   await switchReaderLanguage();
    await page.evaluate(()=>{location.hash='article/open-fracture'});
    await page.waitForSelector('.guide-case summary');
    await page.click('.guide-case summary');
-   await page.click('#language');
+   await switchReaderLanguage();
    assert.equal(await page.locator('.guide-case details p').textContent(),data.articles[0].case.answer.uk);
    assert.ok(await page.locator('.guide-case details p').isVisible());
    assert.deepEqual(errors,[]);
