@@ -1,0 +1,57 @@
+name: Test live WebView history on the signed internal APK
+on:
+  push:
+    branches: ['test/1.3-internal']
+    paths: ['qa/webview_history.py','.github/workflows/webview-gestures.yml']
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  device:
+    if: github.ref == 'refs/heads/test/1.3-internal'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Fetch the tested artifact without rebuilding or re-signing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          RUN=$(cat qa/apk-run.txt)
+          [[ "$RUN" =~ ^[0-9]+$ ]]
+          SHA=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq 'select(.head_branch == "test/1.3-internal" and .path == ".github/workflows/internal.yml") | .head_sha')
+          test -n "$SHA"
+          git diff --exit-code "$SHA" HEAD -- app/ gradle.properties settings.gradle.kts build.gradle.kts
+          gh run download "$RUN" --name OrthoTrauma-1.3.0-signed-APK --dir package
+          (cd package && sha256sum -c SHA256SUMS.txt)
+          "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)/apksigner" verify --print-certs package/*.apk | grep -i 'certificate SHA-256 digest: 5de203fe3edd88344108d5889698418a588648f87bb8379c301f4c29619b4c6e'
+      - name: Enable hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Exercise history on the author’s website
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: default
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect -camera-back none
+          script: python3 -u qa/webview_history.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Internal-WebView-history
+          path: qa-results/
+          if-no-files-found: ignore
