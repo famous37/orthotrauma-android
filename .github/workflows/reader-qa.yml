@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        renderer: [mesa, swiftshader]
+        renderer: [lavapipe, swangle]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -48,15 +48,10 @@ jobs:
           fi
           emulator -list-avds | grep -Fx reader
           mkdir -p screen-check
-          if [[ "$BACKEND" == "mesa" ]]; then
-            emulator -help-gpu >screen-check/gpu.txt 2>&1 || true
-            export LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe
-            gpu=host
-            if grep -iq lavapipe screen-check/gpu.txt; then gpu=lavapipe; fi
-            xvfb-run -a emulator -avd reader -no-window -no-snapshot -no-audio -no-boot-anim -gpu "$gpu" -feature -Vulkan -cores 2 -memory 3072 -camera-back none -camera-front none >screen-check/boot.log 2>&1 &
-          else
-            emulator -avd reader -no-window -no-snapshot -no-audio -no-boot-anim -gpu swiftshader_indirect -cores 2 -memory 3072 -camera-back none -camera-front none >screen-check/boot.log 2>&1 &
-          fi
+          # Use the emulator's supported GLES translation path. Legacy
+          # swiftshader_indirect crashes the host process on headless Linux.
+          emulator -help-gpu >screen-check/gpu.txt 2>&1 || true
+          xvfb-run -a emulator -avd reader -no-window -no-snapshot -no-audio -no-boot-anim -gpu "$BACKEND" -feature -Vulkan -cores 2 -memory 3072 -camera-back none -camera-front none >screen-check/boot.log 2>&1 &
           trap 'adb emu kill || true' EXIT
           pid=$!
           for _ in {1..60}; do
@@ -70,8 +65,18 @@ jobs:
           adb shell wm dismiss-keyguard
           # Keep the display profile stable through the first hardware-accelerated frame.
           sleep 5
-          adb shell wm size 810x1800
-          adb shell wm density 324
+          if [[ "$BACKEND" == "swangle" ]]; then
+            adb shell wm size 1080x2404
+            adb shell wm density 432
+            gestures=com.android.internal.systemui.navbar.gestural
+            if adb shell cmd overlay list | grep -F "$gestures"; then
+              adb shell cmd overlay enable-exclusive --category "$gestures"
+            fi
+          else
+            adb shell wm size 810x1800
+            adb shell wm density 324
+          fi
+          adb shell dumpsys window displays | grep -E 'DisplayCutout|InsetsSource.*(navigationBars|statusBars)' >screen-check/profile.txt || true
           adb install -r "$APK"
           adb logcat -c
           adb logcat -s AndroidRuntime:E libc:F OpenGLRenderer:W HWUI:W ActivityTaskManager:I >screen-check/render.log &
