@@ -2,6 +2,7 @@ package com.drshlemko.orthotrauma
 
 import android.content.Context
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTransformGestures
@@ -305,7 +306,11 @@ internal fun FavoriteButton(title: String, active: Boolean, lang: String, toggle
         lang == "uk" -> "Додати до обраного"
         else -> "Add to favorites"
     }
-    IconToggleButton(checked = active, onCheckedChange = { toggle() }) {
+    IconToggleButton(checked = active, onCheckedChange = { toggle() },
+        colors = IconButtonDefaults.iconToggleButtonColors(
+            contentColor = MaterialTheme.colorScheme.primary,
+            checkedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+            checkedContentColor = MaterialTheme.colorScheme.primary)) {
         OrthoIcon(if (active) R.drawable.ic_bookmark_on else R.drawable.ic_bookmark,
             "$action · $title")
     }
@@ -320,22 +325,21 @@ internal fun LazyListScope.libraryRows(
 ) {
     items(entries, key = { it.key }) { entry ->
         val label = entry.title.get(lang)
-        val subtitle = entry.subtitle?.get(lang)
-            ?: if (lang == "uk") "Стаття · офлайн" else "Article · offline"
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.weight(1f)) {
-                OrthoListRow(entry.icon, label, subtitle) { onOpen(entry) }
-            }
+        val subtitle = entry.guide?.let { guide ->
+            val figures = guide.sections.count { it.figure != null }
+            val count = guide.sections.size.toString() + if (lang == "uk") " розд." else " sections"
+            if (figures == 0) count else count + (if (lang == "uk") "  /  Ілюстрації · " else "  /  Figures · ") + figures
+        } ?: entry.subtitle?.get(lang)
+        OrthoListRow(entry.icon, label, subtitle, accessory = {
             FavoriteButton(label, entry.key in saved, lang) { toggle(entry.key) }
-        }
-        OrthoListDivider()
+        }) { onOpen(entry) }
     }
 }
 
 @Composable
 internal fun OfflineReader(
     entry: LibraryItem, lang: String, insets: PaddingValues, favorite: Boolean,
-    onBack: () -> Unit, onToggle: () -> Unit, onSource: (String) -> Unit
+    onBack: () -> Unit, onToggle: () -> Unit, onDock: (Boolean) -> Unit, onSource: (String) -> Unit
 ) {
     val guide = entry.guide ?: return
     val title = entry.title.get(lang)
@@ -347,6 +351,7 @@ internal fun OfflineReader(
     val colors = MaterialTheme.colorScheme
     val type = MaterialTheme.typography
     val scroll = rememberLazyListState()
+    ObserveDockScroll(scroll, onDock)
     val scope = rememberCoroutineScope()
     // Header, sections, optional study and case, then the references heading.
     // Each destination corresponds to one LazyColumn item, including the header.
@@ -377,8 +382,9 @@ internal fun OfflineReader(
     }
     Column(Modifier.fillMaxHeight().widthIn(max = 760.dp).fillMaxWidth()
         .padding(top = insets.calculateTopPadding())) {
-        Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp),
-            verticalAlignment = Alignment.CenterVertically) {
+        FloatingPanel(colors.surfaceVariant.copy(alpha = .86f), Modifier.align(Alignment.CenterHorizontally)
+            .padding(horizontal = 10.dp, vertical = 4.dp).widthIn(max = 560.dp).fillMaxWidth()) {
+        Row(Modifier.fillMaxWidth().padding(3.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) { OrthoIcon(R.drawable.ic_back, if (uk) "Назад" else "Back") }
             IconButton(onClick = { jump(current - 1) }, enabled = current > 0) {
                 OrthoIcon(R.drawable.ic_chevron, if (uk) "Попередній розділ" else "Previous section",
@@ -386,7 +392,7 @@ internal fun OfflineReader(
             }
             FilledTonalButton(onClick = { showIndex = true },
                 modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                shape = MaterialTheme.shapes.medium,
+                shape = RoundedCornerShape(22.dp),
                 contentPadding = PaddingValues(horizontal = 3.dp, vertical = 2.dp)) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(if (uk) "Зміст" else "Contents", style = type.labelLarge,
@@ -399,8 +405,9 @@ internal fun OfflineReader(
             }
             FavoriteButton(title, favorite, lang, onToggle)
         }
+        }
         LinearProgressIndicator(progress = { current.toFloat() / labels.lastIndex },
-            modifier = Modifier.fillMaxWidth().height(2.dp))
+            modifier = Modifier.align(Alignment.CenterHorizontally).widthIn(max = 500.dp).fillMaxWidth().padding(horizontal = 26.dp).height(2.dp))
         LazyColumn(Modifier.weight(1f).fillMaxWidth(),
             state = scroll,
             contentPadding = OrthoScrollPadding(PaddingValues(bottom = insets.calculateBottomPadding())),
@@ -426,9 +433,9 @@ internal fun OfflineReader(
             items(guide.sections) { section ->
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(section.title.get(lang), Modifier.semantics { heading() }, style = type.titleMedium, color = colors.primary)
-                    SelectionContainer { Text(section.annotatedBody(lang), style = type.bodyLarge) }
+                    SelectionContainer { Text(section.annotatedBody(lang), style = type.bodyLarge.copy(lineHeight = type.bodyLarge.fontSize * 1.63f)) }
                     section.figure?.let { figure ->
-                        Spacer(Modifier.height(2.dp))
+                        OrthoCard {
                         val illustration = painterResource(figure.drawable)
                         var open by rememberSaveable(figure.drawable) { mutableStateOf(false) }
                         val enlarge = if (uk) "Збільшити схему" else "Enlarge diagram"
@@ -445,11 +452,12 @@ internal fun OfflineReader(
                                 .clickable(onClickLabel = enlarge) { open = true })
                         PlateKey(figure, lang)
                         if (open) StudyViewer(illustration, figure.title.get(lang), uk, figure) { open = false }
+                        }
                     }
                 }
             }
             guide.imaging?.let { study ->
-                item(key = "study:" + entry.key) { StudyPanel(study, lang, onSource) }
+                item(key = "study:" + entry.key) { OrthoCard { StudyPanel(study, lang, onSource) } }
             }
             guide.example?.let { example ->
                 item(key = "case:" + entry.key) {
@@ -532,7 +540,7 @@ private fun PlateKey(figure: GuidePlate, lang: String) {
             Text(label.get(lang), style = type.bodyMedium)
         }
     }
-    Text(figure.alt.get(lang), color = colors.onSurfaceVariant, style = type.bodyMedium)
+    Text(figure.alt.get(lang), color = colors.onSurfaceVariant, style = type.bodySmall)
 }
 
 @Composable

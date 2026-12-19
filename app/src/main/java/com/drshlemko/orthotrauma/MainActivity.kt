@@ -19,19 +19,8 @@ import androidx.core.view.WindowInsetsControllerCompat
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.Image
 import androidx.compose.ui.res.painterResource
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.shrinkVertically
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.contentDescription
@@ -175,6 +164,10 @@ private val sections=listOf(
  val homeState = rememberLazyListState()
  val browserState = rememberLazyListState()
  val articlesState = rememberLazyListState()
+ var guideQuery by rememberSaveable { mutableStateOf("") }
+ val filteredGuides = remember(guides,guideQuery) {
+  if(guideQuery.isBlank())guides else guides.matching(guideQuery)
+ }
  val savedState = rememberLazyListState()
  fun toggleFavorite(key: String) {
   favorites = if (key in favorites) favorites - key else listOf(key) + favorites
@@ -204,8 +197,8 @@ private val sections=listOf(
   else -> Color.White.copy(alpha=OrthoUi.LightChromeAlpha)
  }
  val earlyWebInsets=remember { runCatching { WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT) }.getOrDefault(false) }
- var webNavVisible by rememberSaveable{mutableStateOf(true)}
- LaunchedEffect(page,immersive){webNavVisible=true}
+ var dockVisible by remember{mutableStateOf(true)}
+ LaunchedEffect(page,immersive){dockVisible=true}
  var saved by remember{mutableStateOf(decodeSaved(prefs.getString("web_bookmarks",null)))}
  var history by remember{mutableStateOf(decodeSaved(prefs.getString("web_history",null)))}
  var clearHistoryDialog by rememberSaveable{mutableStateOf(false)}
@@ -264,7 +257,7 @@ private val sections=listOf(
   if (page != "web") webOrigin = page
   browserSession.discard()
   request=url;currentUrl=url;currentTitle="OrthoTrauma";serial++;page="web"
-  full=false;webNavVisible=true;canForward=false;browserError=null;progress=0;keyboard?.hide()
+  full=false;dockVisible=true;canForward=false;browserError=null;progress=0;keyboard?.hide()
  }
  fun retryPage() {
   moreMenu = false
@@ -277,7 +270,7 @@ private val sections=listOf(
   val v = web ?: return
   if (v.canGoBackOrForward(step)) {
    browserError = null
-   webNavVisible = true
+   dockVisible = true
    v.goBackOrForward(step)
   }
  }
@@ -308,6 +301,7 @@ private val sections=listOf(
    page == "web" -> page = webOrigin
    page == "settings" -> page = settingsOrigin
    page == "history" -> page = "browser"
+   page == "articles" && guideQuery.isNotEmpty() -> guideQuery=""
    page == "browser" && webQuery.isNotEmpty() -> webQuery = ""
    page == "reading" || (page == "calculators" && directTool != null) -> page = returnPage
    page == "atlas" -> page = atlasOrigin
@@ -366,7 +360,7 @@ private val sections=listOf(
   topBar={
    if(!immersive) {
     BoxWithConstraints(Modifier.fillMaxWidth()
-      .background(Brush.verticalGradient(listOf(bg,Color.Transparent)))
+      .background(edgeShade(bg,atTop=true))
       .windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.displayCutout)
         .only(WindowInsetsSides.Top+WindowInsetsSides.Horizontal))
       .padding(horizontal=OrthoUi.ScreenPadding,vertical=8.dp),contentAlignment=Alignment.Center) {
@@ -436,14 +430,10 @@ private val sections=listOf(
   },
   bottomBar={
    if(!immersive) {
-    AnimatedVisibility(visible=page!="web"||webNavVisible,
-      enter=expandVertically(expandFrom=Alignment.Bottom,animationSpec=tween(180))+fadeIn(tween(150)),
-      exit=shrinkVertically(shrinkTowards=Alignment.Bottom,animationSpec=tween(180))+fadeOut(tween(130))) {
-     FloatingDock(page,lang,chrome,home=::goHome,
+    FloatingDock(page,lang,chrome,visible=dockVisible,home=::goHome,
        browser={keyboard?.hide();if(page=="browser")scope.launch{browserState.animateScrollToItem(0)};page="browser"},
        saved={keyboard?.hide();page="saved"},
        tools={if(page!="calculators")calculatorList()})
-    }
    }
   }
  ){padding->
@@ -475,26 +465,21 @@ private val sections=listOf(
      settings.useWideViewPort=true
      settings.builtInZoomControls=true;settings.displayZoomControls=false;settings.textZoom=fontPercent;settings.standardFontFamily="sans-serif";settings.sansSerifFontFamily="sans-serif"
      settings.cacheMode=WebSettings.LOAD_DEFAULT
-     val threshold=(resources.displayMetrics.density*40).toInt().coerceAtLeast(1)
+     val motion=DockMotion(resources.displayMetrics.density)
      var lastTouch=0L
-     var accumulated=0
      var pinching=false
      setOnTouchListener{_,event->
-      if(event.actionMasked==MotionEvent.ACTION_DOWN){accumulated=0;pinching=false}
+      if(event.actionMasked==MotionEvent.ACTION_DOWN){motion.reset();pinching=false}
       if(event.pointerCount>1)pinching=true
-      if(pinching || event.actionMasked==MotionEvent.ACTION_CANCEL){lastTouch=0L;accumulated=0;return@setOnTouchListener false}
+      if(pinching || event.actionMasked==MotionEvent.ACTION_CANCEL){lastTouch=0L;motion.reset();return@setOnTouchListener false}
       if(event.actionMasked==MotionEvent.ACTION_DOWN||event.actionMasked==MotionEvent.ACTION_MOVE||event.actionMasked==MotionEvent.ACTION_UP)lastTouch=SystemClock.uptimeMillis()
       false
      }
      setOnScrollChangeListener{_,_,y,_,oldY->
       if(pinching || web !== this)return@setOnScrollChangeListener
-      val delta=y-oldY
-      if(y<=threshold&&delta<0){webNavVisible=true;accumulated=0}
-      else if(SystemClock.uptimeMillis()-lastTouch<900&&delta!=0){
-       if((delta>0&&accumulated<0)||(delta<0&&accumulated>0))accumulated=0
-       accumulated+=delta
-       if(accumulated>=threshold&&webNavVisible){webNavVisible=false;accumulated=0;lastTouch=0L}
-       else if(accumulated<=-threshold&&!webNavVisible){webNavVisible=true;accumulated=0;lastTouch=0L}
+      val nearStart=y<=motion.top
+      if(nearStart || SystemClock.uptimeMillis()-lastTouch<900) {
+       motion.change((y-oldY).toFloat(),nearStart)?.let { dockVisible=it }
       }
      }
      CookieManager.getInstance().setAcceptThirdPartyCookies(this,false)
@@ -535,9 +520,9 @@ private val sections=listOf(
       override fun onPageStarted(view:WebView,url:String,icon:android.graphics.Bitmap?){
        if(web!==view)return
        if(!BrowserPolicy.embedded(url)) {
-        view.stopLoading();browserError="blocked";progress=100;webNavVisible=true;return
+        view.stopLoading();browserError="blocked";progress=100;dockVisible=true;return
        }
-       currentUrl=url;request=url;browserError=null;progress=0;webNavVisible=true;accumulated=0;lastTouch=0L
+       currentUrl=url;request=url;browserError=null;progress=0;dockVisible=true;motion.reset();lastTouch=0L
       }
       override fun onPageFinished(view:WebView,url:String){
        if(web!==view || !BrowserPolicy.embedded(url) || view.url!=url)return
@@ -557,7 +542,7 @@ private val sections=listOf(
        if(web!==view || !r.isForMainFrame)return
        val url=r.url.toString()
        if(url!=currentUrl && url!=view.url)return
-       browserError=kind;progress=100;webNavVisible=true;full=false;canForward=view.canGoForward()
+       browserError=kind;progress=100;dockVisible=true;full=false;canForward=view.canGoForward()
       }
       override fun onReceivedError(view:WebView,r:WebResourceRequest,e:WebResourceError){
        failure(view,r,"network")
@@ -567,7 +552,7 @@ private val sections=listOf(
       }
       override fun onRenderProcessGone(view:WebView,detail:RenderProcessGoneDetail):Boolean{
        if(web===view){
-        web=null;customView=null;customCallback=null;full=false;webNavVisible=true
+        web=null;customView=null;customCallback=null;full=false;dockVisible=true
         browserSession.discard();progress=100;canForward=false;moreMenu=false;browserError="renderer"
        }
        frame.release(view,rendererLost=true)
@@ -664,15 +649,18 @@ private val sections=listOf(
     }
    }
   } else if(page=="calculators") {
-   ClinicalCalculators(lang,Modifier.fillMaxSize(),padding,initialId=directTool,
+   Box(Modifier.fillMaxSize(),contentAlignment=Alignment.TopCenter){
+   ClinicalCalculators(lang,Modifier.widthIn(max=800.dp).fillMaxSize(),padding,initialId=directTool,
     favoriteIds=favorites.toSet(),onFavorite=::toggleFavorite,onDirectBack=::back,libraryItems=library.orEmpty().filter { it.atlasId == null })
+   }
   } else if (page == "reading" && article != null) {
    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
     OfflineReader(article, lang, padding, article.key in favorites,
-     onBack = ::back, onToggle = { toggleFavorite(article.key) },
+     onBack = ::back, onToggle = { toggleFavorite(article.key) }, onDock = { dockVisible=it },
      onSource = { context.openExternal(it) })
    }
   } else {
+   if(page=="browser")ObserveDockScroll(browserState){dockVisible=it}
    val otherState = key(page) { rememberLazyListState() }
    val state = when(page) {
     "home" -> homeState
@@ -752,29 +740,31 @@ private val sections=listOf(
     }
     items(sections,key={it.path}){section->
      OrthoListRow(section.icon,if(lang=="uk")section.uk else section.en){open(SITE+section.path)}
-     OrthoListDivider()
     }
     item { OrthoListRow(R.drawable.ic_info,t("Про автора","About the author"),"Dr. Vasyl Shlemko"){open(SITE+"p/blog-page_20.html")} }
     item { OrthoListRow(R.drawable.ic_history,t("Історія перегляду","Browsing history")){keyboard?.hide();page="history"} }
    } else if (page == "articles" || page == "reading") {
+    item { DirectoryHeading(t("Статті","Articles"),lang,::back) }
     item {
-     TextButton(onClick=::back) {
-      OrthoIcon(R.drawable.ic_back,null)
-      Text(t("Назад","Back"))
-     }
-     Text(t("Статті","Articles"),style=MaterialTheme.typography.headlineSmall)
+     OutlinedTextField(guideQuery,{ guideQuery=it;articlesState.requestScrollToItem(0) },
+      modifier=Modifier.fillMaxWidth(),singleLine=true,shape=RoundedCornerShape(OrthoUi.FieldRadius),
+      leadingIcon={OrthoIcon(R.drawable.ic_search,null)},
+      trailingIcon={if(guideQuery.isNotEmpty())ChromeIcon(R.drawable.ic_close,t("Очистити","Clear")){guideQuery=""}},
+      placeholder={Text(t("Знайти статтю","Find an article"))},
+      keyboardOptions=KeyboardOptions(imeAction=ImeAction.Search),
+      keyboardActions=KeyboardActions(onSearch={keyboard?.hide()}))
     }
     if (library == null && !libraryFailed) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
-    libraryRows(guides,favorites,lang,::openEntry,::toggleFavorite)
+    if (library != null) item {
+     Text(if(filteredGuides.isEmpty())t("Нічого не знайдено","No matches") else
+       t("На пристрої","On device")+" · "+filteredGuides.size,style=typography.labelLarge,color=colors.primary)
+    }
+    libraryRows(filteredGuides,favorites,lang,::openEntry,::toggleFavorite)
    }else if(page=="saved"||page=="history"){
-    item{
-     Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
-      if(page=="history")ChromeIcon(R.drawable.ic_back,t("Назад","Back")){back()}
-      Text(if(page=="saved")t("Обране","Saved") else t("Історія","History"),Modifier.weight(1f),style=MaterialTheme.typography.headlineSmall)
-      if(page=="history"){
-       IconButton(onClick={clearHistoryDialog=true},enabled=history.isNotEmpty(),modifier=Modifier.size(OrthoUi.TouchTarget)){
-        OrthoIcon(R.drawable.ic_trash,t("Очистити всю історію","Clear all history"),size=OrthoUi.ActionIcon)
-       }
+    item {
+     DirectoryHeading(if(page=="saved")t("Обране","Saved") else t("Історія","History"),lang,::back) {
+      if(page=="history")IconButton(onClick={clearHistoryDialog=true},enabled=history.isNotEmpty()) {
+       OrthoIcon(R.drawable.ic_trash,t("Очистити всю історію","Clear all history"))
       }
      }
     }
@@ -784,18 +774,57 @@ private val sections=listOf(
      libraryRows(pinned,favorites,lang,::openEntry,::toggleFavorite)
      if (list.isNotEmpty()) item { Text(t("Вебсторінки","Web pages"),style=MaterialTheme.typography.labelLarge,color=colors.primary) }
     }
-    if(list.isEmpty() && (page=="history" || favorites.isEmpty()))item{Text(t("Поки що порожньо","Nothing here yet"),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}
-    items(list,key={it.url}){s->Surface(onClick={open(s.url)},shape=RoundedCornerShape(12.dp),color=Color.Transparent,contentColor=colors.onSurface){Row(Modifier.fillMaxWidth().padding(12.dp),verticalAlignment=Alignment.CenterVertically){Text(s.title,Modifier.weight(1f),style=MaterialTheme.typography.titleMedium);IconButton(onClick={if(page=="saved"){saved=saved.filterNot{it.url==s.url};prefs.edit().putString("web_bookmarks",encodeSaved(saved)).apply()}else{history=history.filterNot{it.url==s.url};prefs.edit().putString("web_history",encodeSaved(history)).apply()}}){OrthoIcon(R.drawable.ic_close,t("Видалити","Remove"),size=OrthoUi.ActionIcon)}}}}
-   }else{
-    item {
-     Row(verticalAlignment=Alignment.CenterVertically) {
-      ChromeIcon(R.drawable.ic_back,t("Назад","Back")){back()}
-      Text(t("Налаштування","Settings"),style=typography.headlineSmall)
+    if(list.isEmpty() && (page=="history" || favorites.isEmpty()))item {
+     OrthoCard {
+      OrthoIcon(if(page=="saved")R.drawable.ic_bookmark else R.drawable.ic_history,null,tint=colors.primary)
+      Text(t("Поки що порожньо","Nothing here yet"),style=typography.titleMedium)
+      if(page=="saved"){
+       Text(t("Натисніть значок закладки біля статті, шкали або класифікації.",
+        "Tap the bookmark beside an article, score or classification."),color=colors.onSurfaceVariant)
+       FilledTonalButton(onClick={page="articles"}){Text(t("Перейти до статей","Browse articles"))}
+      }
      }
     }
-    item{Text(t("Оформлення","Appearance"),style=MaterialTheme.typography.titleMedium);FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp)){listOf("system" to t("Система","System"),"light" to t("Світла","Light"),"dark" to t("Темна","Dark"),"amoled" to "AMOLED").forEach{(v,label)->OrthoChoiceChip(selected=theme==v,onClick={theme=v;prefs.edit().putString("theme",v).apply()},label={Text(label)})}}}
-    item{Text(t("Розмір шрифту","Font size"),style=MaterialTheme.typography.titleMedium);Text("$fontPercent%",color=accent,style=MaterialTheme.typography.bodyLarge);Slider(value=fontPercent.toFloat(),onValueChange={fontPercent=it.toInt();prefs.edit().putInt("font_percent",fontPercent).apply()},valueRange=85f..130f,steps=8);Text(t("Оцінка стану пацієнта","Patient assessment"),style=MaterialTheme.typography.bodyLarge);TextButton(onClick={fontPercent=100;prefs.edit().putInt("font_percent",100).apply()}){Text(t("Стандартний розмір","Default size"))}}
-    
+    items(list,key={it.url}){s->
+     OrthoListRow(R.drawable.nav_web,s.title,accessory={
+      ChromeIcon(R.drawable.ic_close,t("Видалити","Remove")+" · "+s.title){
+       if(page=="saved"){
+        saved=saved.filterNot{it.url==s.url}
+        prefs.edit().putString("web_bookmarks",encodeSaved(saved)).apply()
+       }else{
+        history=history.filterNot{it.url==s.url}
+        prefs.edit().putString("web_history",encodeSaved(history)).apply()
+       }
+      }
+     }){open(s.url)}
+    }
+   }else{
+    item { DirectoryHeading(t("Налаштування","Settings"),lang,::back) }
+    item {
+     OrthoCard {
+      Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(10.dp)){
+       OrthoIcon(if(dark)R.drawable.ic_moon else R.drawable.ic_sun,null,tint=accent)
+       Text(t("Оформлення","Appearance"),style=typography.titleMedium)
+      }
+      FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp)){
+       listOf("system" to t("Система","System"),"light" to t("Світла","Light"),
+        "dark" to t("Темна","Dark"),"amoled" to "AMOLED").forEach{(v,label)->
+        OrthoChoiceChip(theme==v,{theme=v;prefs.edit().putString("theme",v).apply()}){Text(label)}
+       }
+      }
+     }
+    }
+    item {
+     OrthoCard {
+      Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
+       Text(t("Розмір шрифту","Font size"),Modifier.weight(1f),style=typography.titleMedium)
+       Text("$fontPercent%",color=accent,style=typography.titleMedium)
+      }
+      Slider(value=fontPercent.toFloat(),onValueChange={fontPercent=it.toInt();prefs.edit().putInt("font_percent",fontPercent).apply()},valueRange=85f..130f,steps=8)
+      Text(t("Оцінка стану пацієнта","Patient assessment"),style=typography.bodyLarge)
+      TextButton(onClick={fontPercent=100;prefs.edit().putInt("font_percent",100).apply()}){Text(t("Стандартний розмір","Default size"))}
+     }
+    }
     item{HorizontalDivider(color=colors.outline.copy(alpha=.18f));Spacer(Modifier.height(8.dp));Text("OrthoTrauma "+BuildConfig.VERSION_NAME +
      (if(BuildConfig.VERSION_NAME.contains("-")) t(" · Внутрішнє тестування"," · Internal testing") else ""),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}
     if(BuildConfig.GITHUB_UPDATES)item{

@@ -2,6 +2,8 @@ package com.drshlemko.orthotrauma
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
@@ -197,15 +199,12 @@ private fun AtlasDirectory(
         LazyColumn(Modifier.fillMaxSize(), state = state, contentPadding = OrthoScrollPadding(insets),
             verticalArrangement = Arrangement.spacedBy(10.dp)) {
             item {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = onBack) { OrthoIcon(R.drawable.ic_back, t("Назад", "Back")) }
-                    Text(t("Атлас класифікацій", "Classification atlas"), style = type.headlineSmall,
-                        modifier = Modifier.semantics { heading() })
-                }
+                DirectoryHeading(t("Атлас класифікацій", "Classification atlas"), lang, onBack)
             }
             item {
                 OutlinedTextField(value = query, onValueChange = onQuery, modifier = Modifier.fillMaxWidth(),
-                    singleLine = true, placeholder = { Text(t("Назва або ділянка", "Name or region")) },
+                    shape = RoundedCornerShape(OrthoUi.FieldRadius), singleLine = true,
+                    placeholder = { Text(t("Назва або ділянка", "Name or region")) },
                     leadingIcon = { OrthoIcon(R.drawable.ic_search, null) },
                     trailingIcon = {
                         if (query.isNotEmpty()) IconButton(onClick = { onQuery("") }) {
@@ -232,13 +231,17 @@ private fun AtlasDirectory(
                         horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         row.forEach { (area, entries) ->
                             Surface(onClick = { onRegion(area.id) }, modifier = Modifier.weight(1f).fillMaxHeight(),
-                                shape = MaterialTheme.shapes.large, color = colors.primaryContainer.copy(alpha = .6f),
+                                shape = RoundedCornerShape(18.dp), color = colors.surface,
+                                border = BorderStroke(1.dp, colors.outline.copy(alpha = .25f)),
                                 contentColor = colors.onSurface) {
                                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                                        OrthoIcon(area.icon, null, tint = colors.primary, size = 36.dp)
+                                        OrthoListIcon(area.icon, colors.primary)
                                         Spacer(Modifier.weight(1f))
-                                        Text(entries.size.toString(), color = colors.primary, style = type.titleSmall)
+                                        Surface(shape = RoundedCornerShape(16.dp), color = colors.primaryContainer) {
+                                            Text(entries.size.toString(), Modifier.padding(horizontal = 9.dp, vertical = 3.dp),
+                                                color = colors.primary, style = type.titleSmall)
+                                        }
                                         OrthoIcon(R.drawable.ic_chevron, null, size = OrthoUi.SmallIcon)
                                     }
                                     Text(area.title.get(lang), style = type.titleMedium)
@@ -260,14 +263,10 @@ private fun AtlasDirectory(
                     }
                     items(entries, key = { it.id }) { item ->
                         val id = "atlas:${item.id}"
-                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                            Box(Modifier.weight(1f)) {
-                                OrthoListRow(area.icon, item.name,
-                                    populationLabel(item.population, lang) + " · " + item.title.get(lang),
-                                    highlighted = true) { onOpen(item.id) }
-                            }
-                            FavoriteButton(item.name, id in favoriteIds, lang) { onFavorite(id) }
-                        }
+                        OrthoListRow(area.icon, item.name,
+                            populationLabel(item.population, lang) + " · " + item.title.get(lang),
+                            accessory = { FavoriteButton(item.name, id in favoriteIds, lang) { onFavorite(id) } }
+                        ) { onOpen(item.id) }
                     }
                 }
             }
@@ -352,9 +351,16 @@ private fun AtlasGuide(
             items(step.options.size) { index ->
                 OutlinedButton(
                     onClick = { onChoose(index) }, modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp),
-                    shape = MaterialTheme.shapes.medium,
+                    shape = RoundedCornerShape(16.dp),
+                    border = BorderStroke(1.dp, colors.outline.copy(alpha = .28f)),
                     contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp)
                 ) {
+                    Surface(shape = RoundedCornerShape(50), color = colors.primaryContainer) {
+                        Box(Modifier.sizeIn(minWidth = 30.dp, minHeight = 30.dp), contentAlignment = Alignment.Center) {
+                            Text((index+1).toString(), style = type.labelLarge, color = colors.primary)
+                        }
+                    }
+                    Spacer(Modifier.width(10.dp))
                     Text(step.options[index].label.get(lang), Modifier.weight(1f),
                         color = colors.onSurface, style = type.titleMedium)
                     OrthoIcon(R.drawable.ic_chevron, null, size = OrthoUi.SmallIcon)

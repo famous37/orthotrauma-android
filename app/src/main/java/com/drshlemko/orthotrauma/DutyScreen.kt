@@ -1,6 +1,7 @@
 package com.drshlemko.orthotrauma
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
@@ -95,15 +96,12 @@ private fun String.local(uk: String, en: String): String = if (this == "uk") uk 
 
 @Composable
 private fun DutyHeader(lang: String, title: String, onBack: () -> Unit, reset: (() -> Unit)? = null) {
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        TextButton(onClick = onBack) {
-            OrthoIcon(R.drawable.ic_back, null)
-            Text(lang.local("Назад", "Back"))
+    DirectoryHeading(title, lang, onBack) {
+        if (reset != null) IconButton(onClick = reset) {
+            OrthoIcon(R.drawable.ic_reload, lang.local("Новий випадок", "New case"),
+                tint = MaterialTheme.colorScheme.error)
         }
-        Spacer(Modifier.weight(1f))
-        if (reset != null) TextButton(onClick = reset) { Text(lang.local("Новий випадок", "New case")) }
     }
-    Text(title, style = MaterialTheme.typography.headlineSmall)
 }
 
 @Composable
@@ -137,11 +135,12 @@ internal fun DutyScreen(
             Spacer(Modifier.height(8.dp))
             OrthoListRow(R.drawable.ic_exam, t("Нейроваскулярний огляд", "Neurovascular exam"),
                 if (active) t("Продовжити поточний випадок", "Continue current case")
-                else t("Обидві кінцівки · повторні огляди", "Both limbs · serial examinations"), true, onExam)
+                else t("Обидві кінцівки · повторні огляди", "Both limbs · serial examinations"), highlighted = true, onClick = onExam)
         }
         item { SafetyNote(config.caution.get(lang)) }
         item {
             OutlinedTextField(query, onQuery, Modifier.fillMaxWidth(), singleLine = true,
+                shape = RoundedCornerShape(OrthoUi.FieldRadius),
                 placeholder = { Text(t("Алгоритми та шкали", "Pathways and scores")) },
                 leadingIcon = { OrthoIcon(R.drawable.ic_search, null) },
                 trailingIcon = { if (query.isNotEmpty()) IconButton(onClick = { onQuery("") }) {
@@ -154,7 +153,11 @@ internal fun DutyScreen(
             Text(t("Швидкі розрахунки", "Quick calculations"), style = type.titleMedium)
             FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 tools.forEach { entry ->
-                    OutlinedButton(onClick = { onOpen(entry) }) { Text(entry.title.get(lang)) }
+                    OutlinedButton(onClick = { onOpen(entry) }, shape = RoundedCornerShape(16.dp)) {
+                        OrthoIcon(entry.icon, null, size = OrthoUi.SmallIcon)
+                        Spacer(Modifier.width(8.dp))
+                        Text(entry.title.get(lang))
+                    }
                 }
             }
         }
@@ -163,7 +166,6 @@ internal fun DutyScreen(
         }
         items(articles, key = { it.key }) { entry ->
             OrthoListRow(entry.icon, entry.title.get(lang)) { onOpen(entry) }
-            OrthoListDivider()
         }
         if (tools.isEmpty() && articles.isEmpty()) item {
             Text(t("Збігів немає", "No matches"), style = type.bodyLarge)
@@ -194,7 +196,7 @@ private fun FieldMenu(field: ExamField, side: DutyChoice, session: DutySession, 
     val none = lang.local("Не заповнено", "Not recorded")
     val value = selected?.text?.get(lang) ?: none
     Box {
-        OutlinedButton(onClick = { expanded = true }, shape = MaterialTheme.shapes.medium,
+        OutlinedButton(onClick = { expanded = true }, shape = RoundedCornerShape(16.dp),
             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
             modifier = Modifier.fillMaxWidth().semantics { contentDescription = "$label · $value" }) {
             Column(Modifier.weight(1f)) {
@@ -334,12 +336,14 @@ internal fun ExamScreen(
         }
         item {
             if (!session.locked) {
+                OrthoCard {
                 ChoiceGroup(t("Ділянка", "Region"), config.regions.map { it.choice }, region?.choice, lang) { chosen ->
                     session.chooseRegion(config.regions.first { it.choice.id == chosen.id })
                 }
                 ChoiceGroup(t("Уражений бік", "Affected side"), config.sides, affected, lang) {
                     session.chooseSide(it)
                     if (session.region != null) scope.launch { state.scrollToItem(3) }
+                }
                 }
             } else if (region != null && affected != null) {
                 Text(region.choice.text.get(lang) + " · " + t("Уражений бік", "Affected side") + " · " +

@@ -2,6 +2,9 @@ package com.drshlemko.orthotrauma
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -94,49 +97,79 @@ internal fun OrthoListIcon(resource: Int, tint: Color) {
     }
 }
 
-/** One layout and optical icon slot for every clinical and home list entry. */
+/** Shared surface for forms, menus and illustration panels. */
+@Composable
+internal fun OrthoCard(
+    modifier: Modifier = Modifier,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    val colors = MaterialTheme.colorScheme
+    Surface(modifier = modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp),
+        color = colors.surface, contentColor = colors.onSurface,
+        border = BorderStroke(1.dp, colors.outline.copy(alpha = .25f))) {
+        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp),
+            content = content)
+    }
+}
+
+@Composable
+internal fun DirectoryHeading(
+    title: String, lang: String, back: () -> Unit, action: (@Composable () -> Unit)? = null
+) {
+    val colors = MaterialTheme.colorScheme
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Surface(onClick = back, shape = RoundedCornerShape(50),
+            modifier = Modifier.size(OrthoUi.TouchTarget), color = colors.surface,
+            border = BorderStroke(1.dp, colors.outline.copy(alpha = .25f))) {
+            Box(contentAlignment = Alignment.Center) {
+                OrthoIcon(R.drawable.ic_back, if (lang == "uk") "Назад" else "Back", tint = colors.primary)
+            }
+        }
+        Text(title, Modifier.weight(1f).semantics { heading() },
+            style = MaterialTheme.typography.headlineSmall)
+        action?.invoke()
+    }
+}
+
 @Composable
 internal fun OrthoListRow(
     icon: Int,
     title: String,
     subtitle: String? = null,
     highlighted: Boolean = false,
+    accessory: (@Composable () -> Unit)? = null,
     onClick: () -> Unit
 ) {
     val colors = MaterialTheme.colorScheme
-    Surface(
-        onClick = onClick,
-        shape = RoundedCornerShape(OrthoUi.FieldRadius),
-        color = if (highlighted) colors.primaryContainer.copy(alpha = .55f) else Color.Transparent,
-        contentColor = colors.onSurface
-    ) {
-        Row(
-            Modifier.fillMaxWidth().heightIn(min = OrthoUi.ListMinHeight)
-                .padding(horizontal = OrthoUi.ListHorizontalPadding, vertical = OrthoUi.ListVerticalPadding),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            OrthoListIcon(icon, colors.primary)
-            Spacer(Modifier.width(OrthoUi.ListIconGap))
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(title, style = MaterialTheme.typography.titleMedium)
-                if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+    Surface(shape = RoundedCornerShape(18.dp),
+        color = if (highlighted) colors.primaryContainer else colors.surface,
+        border = BorderStroke(1.dp, colors.outline.copy(alpha = .25f)), contentColor = colors.onSurface) {
+        Row(Modifier.fillMaxWidth().padding(end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.weight(1f).clickable(onClick = onClick).heightIn(min = 68.dp)
+                .padding(start = 10.dp, end = 4.dp, top = 10.dp, bottom = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Surface(shape = RoundedCornerShape(13.dp),
+                    color = if (highlighted) colors.primary else colors.surfaceVariant) {
+                    OrthoListIcon(icon, if (highlighted) colors.onPrimary else colors.primary)
+                }
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    if (!subtitle.isNullOrBlank()) Text(subtitle, style = MaterialTheme.typography.bodySmall,
+                        color = colors.onSurfaceVariant)
+                }
+                if (accessory == null) OrthoIcon(R.drawable.ic_chevron, null,
+                    tint = colors.onSurfaceVariant, size = OrthoUi.Chevron)
             }
-            OrthoIcon(R.drawable.ic_chevron, null, tint = colors.onSurfaceVariant, size = OrthoUi.Chevron)
+            accessory?.invoke()
         }
     }
 }
 
 @Composable
-internal fun OrthoListDivider() {
-    HorizontalDivider(
-        modifier = Modifier.padding(start = OrthoUi.ListDividerInset),
-        color = MaterialTheme.colorScheme.outline.copy(alpha = .24f)
-    )
-}
-
-@Composable
 internal fun OrthoChoiceChip(selected: Boolean, onClick: () -> Unit, label: @Composable () -> Unit) {
-    FilterChip(selected = selected, onClick = onClick,
+    FilterChip(selected = selected, onClick = onClick, shape = RoundedCornerShape(18.dp),
         label = { ProvideTextStyle(MaterialTheme.typography.labelLarge) { label() } })
 }
 

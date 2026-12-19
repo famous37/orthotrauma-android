@@ -5,6 +5,11 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.platform.LocalDensity
+import kotlinx.coroutines.flow.collect
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -18,6 +23,59 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 
+/** Changing the dock must not resize a WebView or change the scroll position. */
+internal class DockMotion(density: Float) {
+    private val hide = 32f * density
+    private val reveal = 14f * density
+    val top = 40f * density
+    private var travel = 0f
+    fun reset() { travel = 0f }
+    fun change(delta: Float, nearStart: Boolean): Boolean? {
+        if (nearStart) { reset(); return true }
+        if (delta * travel < 0f) reset()
+        travel += delta
+        val visible = when {
+            travel >= hide -> false
+            travel <= -reveal -> true
+            else -> return null
+        }
+        reset()
+        return visible
+    }
+}
+
+@Composable
+internal fun ObserveDockScroll(state: LazyListState, setVisible: (Boolean) -> Unit) {
+    val send by rememberUpdatedState(setVisible)
+    val density = LocalDensity.current.density
+    LaunchedEffect(state, density) {
+        val motion = DockMotion(density)
+        var index = state.firstVisibleItemIndex
+        var offset = state.firstVisibleItemScrollOffset
+        var extent = 0
+        snapshotFlow { state.firstVisibleItemIndex to state.firstVisibleItemScrollOffset }.collect { (i, y) ->
+            val layout = state.layoutInfo
+            val size = (layout.visibleItemsInfo.firstOrNull { it.index == i }?.size ?: 0) + layout.mainAxisItemSpacing
+            val delta = when (i - index) {
+                0 -> y - offset
+                1 -> extent - offset + y
+                -1 -> y - size - offset
+                else -> if (i > index) Int.MAX_VALUE else Int.MIN_VALUE
+            }
+            motion.change(delta.toFloat(), i == 0 && y <= motion.top)?.let { send(it) }
+            index = i
+            offset = y
+            extent = size
+        }
+    }
+}
+
+internal fun edgeShade(base: Color, atTop: Boolean): Brush {
+    val dim = if (base.luminance() < .5f) .23f else .065f
+    val stops = listOf(Color.Black.copy(alpha = dim), base.copy(alpha = .28f), Color.Transparent)
+    return Brush.verticalGradient(if (atTop) stops else stops.reversed())
+}
+
 @Composable
 internal fun FloatingPanel(
     glass: Color, modifier: Modifier = Modifier, content: @Composable () -> Unit
@@ -30,21 +88,32 @@ internal fun FloatingPanel(
 
 @Composable
 internal fun FloatingDock(
-    page: String, lang: String, glass: Color,
+    page: String, lang: String, glass: Color, visible: Boolean,
     home: () -> Unit, browser: () -> Unit, saved: () -> Unit, tools: () -> Unit
 ) {
     val colors = MaterialTheme.colorScheme
     val uk = lang == "uk"
+    val position by animateFloatAsState(if (visible) 1f else 0f,
+        animationSpec = tween(if (visible) 210 else 260), label = "dock visibility")
     BoxWithConstraints(
         Modifier.fillMaxWidth()
-            .background(Brush.verticalGradient(listOf(Color.Transparent, colors.background.copy(alpha = .85f))))
+            .background(edgeShade(colors.background, atTop = false))
             .windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.displayCutout)
                 .only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal))
             .padding(horizontal = 12.dp, vertical = OrthoUi.DockGap),
         contentAlignment = Alignment.Center
     ) {
         val width = ((maxWidth + 24.dp) * .72f).coerceIn(240.dp, 336.dp).coerceAtMost(maxWidth)
-        FloatingPanel(glass, Modifier.width(width).height(OrthoUi.DockHeight)) {
+        if (position == 0f) {
+            Spacer(Modifier.height(OrthoUi.DockHeight))
+            return@BoxWithConstraints
+        }
+        FloatingPanel(glass, Modifier.width(width).height(OrthoUi.DockHeight).graphicsLayer {
+            alpha = position
+            translationY = (1f - position) * (size.height + 28.dp.toPx())
+            scaleX = .95f + .05f * position
+            scaleY = scaleX
+        }) {
             Row(Modifier.fillMaxSize().padding(4.dp).selectableGroup(),
                 horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                 @Composable

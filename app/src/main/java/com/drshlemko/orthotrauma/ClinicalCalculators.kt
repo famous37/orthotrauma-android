@@ -260,19 +260,17 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
     else -> libraryItems.filter { it.guide==null }.matching(query).map { it.key }.toSet()
    }
   }
-  LazyColumn(modifier.fillMaxSize(),contentPadding=OrthoScrollPadding(insets),verticalArrangement=Arrangement.spacedBy(2.dp)){
-   item{Text(t("Клінічні калькулятори","Clinical calculators"),style=MaterialTheme.typography.headlineSmall,color=colors.onSurface);Text(t("Офлайн · клінічні шкали","Offline · clinical scores"),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)}
-   item{Spacer(Modifier.height(10.dp));OutlinedTextField(query,{query=it},Modifier.fillMaxWidth(),singleLine=true,textStyle=MaterialTheme.typography.bodyLarge,shape=RoundedCornerShape(OrthoUi.FieldRadius),leadingIcon={OrthoIcon(R.drawable.ic_search,null)},placeholder={Text(t("Знайти шкалу","Find a score"))},trailingIcon={if(query.isNotEmpty())IconButton(onClick={query=""}){OrthoIcon(R.drawable.ic_close,t("Очистити","Clear"))}})}
+  LazyColumn(modifier.fillMaxSize(),contentPadding=OrthoScrollPadding(insets),verticalArrangement=Arrangement.spacedBy(9.dp)){
+   item{DirectoryHeading(t("Клінічні калькулятори","Clinical calculators"),lang,onDirectBack)}
+   item{OutlinedTextField(query,{query=it},Modifier.fillMaxWidth(),singleLine=true,textStyle=MaterialTheme.typography.bodyLarge,shape=RoundedCornerShape(OrthoUi.FieldRadius),leadingIcon={OrthoIcon(R.drawable.ic_search,null)},placeholder={Text(t("Знайти шкалу","Find a score"))},trailingIcon={if(query.isNotEmpty())IconButton(onClick={query=""}){OrthoIcon(R.drawable.ic_close,t("Очистити","Clear"))}})}
    groups.forEach{group->
     val matches=group.ids.filter { it in matchingIds }.mapNotNull{id->catalog.firstOrNull{it.id==id}}
     if(matches.isNotEmpty()){
      item{Spacer(Modifier.height(15.dp));Text(group.name.get(lang),style=MaterialTheme.typography.labelLarge,color=colors.primary)}
      items(matches,key={it.id}){c->
-      Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
-       Box(Modifier.weight(1f)){OrthoListRow(groupIcon(c.id),c.title,c.subtitle.get(lang)){selected=c.id}}
+      OrthoListRow(groupIcon(c.id),c.title,c.subtitle.get(lang),accessory={
        FavoriteButton(c.title,c.id in favoriteIds,lang){onFavorite(c.id)}
-      }
-      OrthoListDivider()
+      }){selected=c.id}
      }
     }
    }
@@ -297,23 +295,32 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
   val density=androidx.compose.ui.platform.LocalDensity.current
   val keyboardVisible=WindowInsets.ime.getBottom(density)>0
   Column(modifier.fillMaxSize().padding(top=insets.calculateTopPadding(),start=insets.calculateStartPadding(layoutDirection),end=insets.calculateEndPadding(layoutDirection)).imePadding()){
-   Row(Modifier.fillMaxWidth().padding(horizontal=10.dp),verticalAlignment=Alignment.CenterVertically){
+   FloatingPanel(colors.surfaceVariant.copy(alpha=.84f),Modifier.padding(horizontal=12.dp,vertical=4.dp)){
+   Row(Modifier.fillMaxWidth().padding(3.dp),verticalAlignment=Alignment.CenterVertically){
     IconButton(onClick={closeTool()}){OrthoIcon(R.drawable.ic_back,t("Назад","Back"),size=OrthoUi.ActionIcon)}
-    Column(Modifier.weight(1f)){Text(calc.title,style=MaterialTheme.typography.titleLarge,color=colors.onSurface);Text(calc.subtitle.get(lang),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)}
+    Text(calc.title,Modifier.weight(1f),style=MaterialTheme.typography.titleMedium,color=colors.onSurface)
     FavoriteButton(calc.title,calc.id in favoriteIds,lang){onFavorite(calc.id)}
     IconButton(onClick={values=ArrayList(List(calc.fields.size){""});resetEpoch++;showLimit=false;rustBaseline=null}){OrthoIcon(R.drawable.ic_reload,t("Скинути","Reset"),size=OrthoUi.ActionIcon)}
    }
-   LinearProgressIndicator(progress={(answered.toFloat()/required).coerceIn(0f,1f)},modifier=Modifier.fillMaxWidth().height(2.dp))
+   }
+   LinearProgressIndicator(progress={(answered.toFloat()/required).coerceIn(0f,1f)},modifier=Modifier.fillMaxWidth().padding(horizontal=18.dp).height(4.dp))
    Row(Modifier.fillMaxWidth().padding(horizontal=18.dp,vertical=5.dp),verticalAlignment=Alignment.CenterVertically){Text(""+answered.coerceAtMost(required)+" / "+required,style=MaterialTheme.typography.labelMedium,color=colors.onSurfaceVariant);Spacer(Modifier.weight(1f));if(result!=null)TextButton(onClick={scope.launch{listState.animateScrollToItem(2+calc.fields.size+(if(calc.id in setOf("DASH","QuickDASH","lefs"))1 else 0))}}){Text(t("До результату","View result"))}}
    LazyColumn(Modifier.weight(1f).fillMaxWidth(),state=listState,contentPadding=OrthoScrollPadding(PaddingValues(bottom=insets.calculateBottomPadding()),bottomGap=16.dp,includeTop=false,includeBottom=!keyboardVisible),verticalArrangement=Arrangement.spacedBy(12.dp)){
-    item{Column(verticalArrangement=Arrangement.spacedBy(6.dp)){Text(purposeFor(calc.id).get(lang),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant);CalculatorIntro(calc,lang,context)}}
+    item{Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
+     Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(10.dp)){
+      Surface(shape=RoundedCornerShape(15.dp),color=colors.primaryContainer){
+       Box(Modifier.size(48.dp),contentAlignment=Alignment.Center){OrthoIcon(groupIcon(calc.id),null,size=28.dp,tint=colors.primary)}
+      }
+      Text(calc.subtitle.get(lang),Modifier.weight(1f),style=MaterialTheme.typography.titleMedium)
+     }
+     Text(purposeFor(calc.id).get(lang),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant);CalculatorIntro(calc,lang,context)}}
     item{var showExample by rememberSaveable{mutableStateOf(false)};TextButton(onClick={showExample=!showExample}){OrthoIcon(R.drawable.ic_info,null,size=OrthoUi.SmallIcon);Spacer(Modifier.width(8.dp));Text(t("Приклад розрахунку","Worked example"));OrthoIcon(if(showExample)R.drawable.ic_up else R.drawable.ic_down,null,size=OrthoUi.SmallIcon)};AnimatedVisibility(showExample,enter=fadeIn(),exit=fadeOut()){Text(exampleFor(calc.id).get(lang),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}}
    items(calc.fields.size){i->
      val f=calc.fields[i]
      val withUnits=(calc.id=="renal"&&i==2)||(calc.id=="lrinec"&&i in listOf(2,4,5))
      val label=if(withUnits)f.label.get(lang).substringBefore(',') else f.label.get(lang)
      val set:(String)->Unit={v->values=ArrayList(values).apply{this[i]=v;if(calc.id=="mess"&&i==1){if(v=="0")this[2]="0" else if(this[2]=="0")this[2]=""};if(calc.id=="rust"&&i==0&&values[0]!=v){rustBaseline=null;for(j in 1..4)this[j]=""}}}
-     Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
+     OrthoCard {
       if(calc.id!="traction"||i!=2)Text(label,style=MaterialTheme.typography.titleMedium,color=colors.onSurface) else if(values[i].isNotBlank())Text(t("Задана межа: ","Set limit: ")+values[i]+t(" кг"," kg"),style=MaterialTheme.typography.labelLarge,color=colors.onSurfaceVariant)
       if(calc.id in setOf("DASH","QuickDASH","lefs")&&(i==0||(calc.id!="lefs"&&responseMeaning(calc.id,i)!=responseMeaning(calc.id,i-1))))Text(responseMeaning(calc.id,i).get(lang),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)
       if(calc.id=="rust" && i>0)rustBaseline?.let{prior->
@@ -346,7 +353,7 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
         FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){f.choices.forEach{c->OrthoChoiceChip(selected=values[i]==c.value,onClick={set(c.value)},label={Text(c.name.get(lang))})}}
        }else f.choices.forEach{c->
         val active=values[i]==c.value
-        Surface(shape=RoundedCornerShape(10.dp),color=if(active)colors.primaryContainer else Color.Transparent,contentColor=if(active)colors.onPrimaryContainer else colors.onSurface){
+        Surface(shape=RoundedCornerShape(13.dp),color=if(active)colors.primaryContainer else colors.surfaceVariant.copy(alpha=.55f),contentColor=if(active)colors.onPrimaryContainer else colors.onSurface){
          Row(Modifier.fillMaxWidth().selectable(selected=active,onClick={set(c.value)},role=Role.RadioButton).heightIn(min=48.dp).padding(horizontal=10.dp,vertical=8.dp),verticalAlignment=Alignment.CenterVertically){
           OrthoIcon(if(active)R.drawable.ic_radio_on else R.drawable.ic_radio_off,null,tint=if(active)colors.primary else colors.onSurfaceVariant,size=OrthoUi.Radio);Spacer(Modifier.width(OrthoUi.ListIconGap));Text(c.name.get(lang),Modifier.weight(1f),style=MaterialTheme.typography.bodyLarge)
          }
@@ -357,7 +364,7 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
      }
     }
     if(calc.id in setOf("DASH","QuickDASH","lefs"))item{Text(t("Враховано відповідей: ","Responses counted: ")+values.count{it.isNotBlank()&&it!="skip"}+" / "+calc.fields.size,style=MaterialTheme.typography.bodyMedium,color=colors.primary)}
-    item{Surface(color=colors.primaryContainer.copy(alpha=.48f),shape=RoundedCornerShape(16.dp),contentColor=colors.onSurface){Column(Modifier.fillMaxWidth().padding(16.dp),verticalArrangement=Arrangement.spacedBy(7.dp)){
+    item{Surface(color=if(result!=null)colors.primaryContainer else colors.surfaceVariant,shape=RoundedCornerShape(18.dp),contentColor=colors.onSurface){Column(Modifier.fillMaxWidth().padding(16.dp),verticalArrangement=Arrangement.spacedBy(7.dp)){
      Text(t("Результат","Result"),style=MaterialTheme.typography.titleMedium)
      if(result!=null){Text(result.substringBefore("\n"),style=MaterialTheme.typography.headlineSmall,color=colors.primary);val extra=result.substringAfter("\n","");if(extra.isNotBlank())Text(extra,style=MaterialTheme.typography.bodyMedium);val meaning=resultMeaning(calc.id,values,lang);if(meaning.isNotBlank())Text(meaning,style=MaterialTheme.typography.bodyMedium,color=if(calc.id=="traction"&&values[2].replace(',' , '.').toDoubleOrNull()?.let{ClinicalMath.tractionReference(d(values,1))>it}==true)colors.error else colors.onSurface)}
      else Text(when{complete->t("Перевірте введені значення","Check entered values");valid->t("Недостатньо відповідей","Not enough responses");else->t("Введіть дані","Enter data")},style=MaterialTheme.typography.bodyMedium)
