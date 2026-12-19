@@ -3,6 +3,7 @@ from pathlib import Path
 from subprocess import check_output, TimeoutExpired, CalledProcessError
 from xml.etree import ElementTree as ET
 import re
+from reader_display import bounds as camera_bounds, shell
 import time
 
 package = "com.drshlemko.orthotrauma.internal"
@@ -20,6 +21,16 @@ def adb(*args):
         return check_output(command, timeout=35)
 
 errors = []
+density = int(shell("wm","density").split()[-1])/160
+camera = camera_bounds()
+def at_top(nodes, labels):
+    x,y,r,b = bounds(pick(nodes,*labels))
+    left,top,right,bottom = camera
+    # Check the actual window, not just relative motion: a retained status
+    # inset previously passed the relative test while leaving an empty strip.
+    assert 0 <= y <= max(0,bottom-56*density) + 22*density, (labels,y,density,camera)
+    assert y >= bottom or r <= left or x >= right, (labels,camera,(x,y,r,b))
+
 
 def check_status(name, expected):
     # The UI tree contains the app window, not the system clock. Inspect WindowManager
@@ -121,6 +132,9 @@ def check(theme):
     assert not pick(n,*home) and not pick(n,*brand)
     compact = toolbar_top(n)
     assert 0 <= compact < top
+    for labels in [("Назад","Back"),contents,("Next section","Наступний розділ"),
+                   ("Previous section","Попередній розділ")]:
+        at_top(n,labels)
     print(theme,"toolbar moved from",top,"to",compact,flush=True)
     tap(n,"Next section","Наступний розділ")
     n=snap(theme+"-next")
@@ -137,7 +151,35 @@ def check(theme):
     assert pick(n,*brand) and pick(n,*home)
     print("PASS",theme,"status bar, browser, dock, contents, reveal, exit",flush=True)
 
+def browser_article():
+    # Exercise the installed WebView when the public page is reachable on CI.
+    # This page is on the site's article path and is long enough for a swipe.
+    launch()
+    n = snap("web-home")
+    tap(n,*browser)
+    n = snap("web-topics")
+    swipe(n)
+    n = snap("web-topics-scrolled")
+    tap(n,"Про автора","About the author")
+    time.sleep(6)
+    n = snap("web-start")
+    if not any(node["class"]=="android.webkit.WebView" for node in n) or pick(n,"Спробувати знову","Retry"):
+        print("SKIP live article: provider or page unavailable",flush=True)
+        return
+    swipe(n)
+    n = snap("web-reading")
+    assert not pick(n,*brand) and not pick(n,*home)
+    for labels in [("Назад","Back"),("Вперед","Forward"),("Додати закладку","Add bookmark")]:
+        at_top(n,labels)
+    y = min(bounds(node)[1] for node in n if node["class"]=="android.webkit.WebView")
+    assert y >= bounds(pick(n,"Назад","Back"))[3], "toolbar covers WebView"
+    swipe(n,True)
+    n=snap("web-return")
+    assert pick(n,*brand) and pick(n,*home)
+    print("PASS WebView chrome, page clearance and reverse scroll",flush=True)
+
 for theme in ["light","dark"]:
     check(theme)
 
+browser_article()
 assert not errors, errors

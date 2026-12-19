@@ -1,0 +1,52 @@
+"""Choose an installed Android display profile for the signed reader UI tests."""
+import os
+from pathlib import Path
+import re
+from subprocess import check_output, run
+import time
+
+def shell(*args):
+    return check_output(["adb","shell",*args],timeout=15,text=True).strip()
+
+def bounds():
+    layout = shell("dumpsys","window","displays")
+    display = next((line for line in layout.splitlines() if "mDisplayCutout=DisplayCutout{" in line), "")
+    rects = re.findall(r"Rect\((\d+), (\d+) - (\d+), (\d+)\)", display)
+    if len(rects)<5:
+        return (0,0,0,0)
+    return tuple(map(int,rects[2]))
+
+def profile():
+    if os.getenv("BACKEND") != "swangle":
+        return
+    installed = shell("cmd","overlay","list")
+    (Path("screen-check")/"overlays.txt").write_text(installed)
+    prefix="com.android.internal.display.cutout.emulation."
+    for kind in ["device","tall","double","hole","corner"]:
+        if kind != "device":
+            if prefix+kind not in installed:
+                continue
+            result=run(["adb","shell","cmd","overlay","enable-exclusive","--category",prefix+kind],timeout=15)
+            if result.returncode:
+                continue
+            time.sleep(2)
+        l,t,r,b = bounds()
+        print("Android display",kind,l,t,r,b,flush=True)
+        if not r>l or b<=0:
+            continue
+        # Choose a central camera or notch with room for 48dp buttons.
+        side=min(l,1080-r)
+        if side>=425:
+            return
+        if side>=350:
+            density=min(420, int(side*160/168))
+            shell("wm","density",str(density))
+            time.sleep(3)
+            print("density for centered notch",density,bounds(),flush=True)
+            return
+        if kind in ("hole","corner"):
+            return
+    raise AssertionError("No usable camera profile found")
+
+if __name__=="__main__":
+    profile()
