@@ -42,7 +42,12 @@ jobs:
           fi
           emulator -list-avds | grep -Fx reader
           mkdir -p screen-check
-          emulator -avd reader -no-window -no-snapshot -no-audio -no-boot-anim -gpu swiftshader_indirect -cores 2 -memory 3072 -camera-back none -camera-front none >screen-check/boot.log 2>&1 &
+          # Avoid the SwiftShader backend on headless Linux.
+          emulator -help-gpu >screen-check/gpu.txt 2>&1 || true
+          export LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe
+          gpu=host
+          if grep -iq lavapipe screen-check/gpu.txt; then gpu=lavapipe; fi
+          xvfb-run -a emulator -avd reader -no-window -no-snapshot -no-audio -no-boot-anim -gpu "$gpu" -feature -Vulkan -cores 2 -memory 3072 -camera-back none -camera-front none >screen-check/boot.log 2>&1 &
           trap 'adb emu kill || true' EXIT
           pid=$!
           for _ in {1..60}; do
@@ -56,9 +61,11 @@ jobs:
           adb shell wm dismiss-keyguard
           # Keep the display profile stable through the first hardware-accelerated frame.
           sleep 5
+          adb shell wm size 810x1800
+          adb shell wm density 324
           adb install -r "$APK"
           adb logcat -c
-          adb logcat -b crash -s AndroidRuntime:E >screen-check/crash.log &
+          adb logcat -s AndroidRuntime:E libc:F OpenGLRenderer:W HWUI:W ActivityTaskManager:I >screen-check/render.log &
           adb shell settings put system screen_off_timeout 600000
           python3 qa/reader_android.py
       - uses: actions/upload-artifact@v4
