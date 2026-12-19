@@ -1598,48 +1598,142 @@
         "TXA",
         "CABCDE",
         "FAST",
-        "damage control"
+        "damage control",
+        "прихована кровотеча",
+        "масивна трансфузія",
+        "геморагічний шок",
+        "occult bleeding",
+        "massive haemorrhage",
+        "massive transfusion",
+        "damage control surgery",
+        "eFAST",
+        "tranexamic acid"
       ],
       "sections": [
         {
           "title": {
-            "uk": "Первинний огляд CABCDE",
-            "en": "CABCDE primary survey"
+            "uk": "Перший огляд. Яка загроза не може чекати?",
+            "en": "Primary survey. What cannot wait?"
           },
           "body": {
-            "uk": "Викличте травматологічну команду. Негайно зупиніть критичну зовнішню кровотечу. Забезпечте прохідність дихальних шляхів із захистом шийного відділу хребта. Оцініть дихання, кровообіг і свідомість. Огляньте все тіло та запобігайте переохолодженню. Якщо підозрюєте напружений пневмоторакс із нестабільною гемодинамікою чи тяжким розладом дихання, виконайте декомпресію до візуалізації.",
-            "en": "Call the trauma team. Control catastrophic external bleeding immediately. Secure the airway with cervical spine protection. Assess breathing, circulation and consciousness. Expose the patient for examination and prevent heat loss. If tension pneumothorax is suspected with haemodynamic instability or severe respiratory compromise, decompress before imaging."
+            "uk": "Викличте травматологічну команду. Доручіть одному з колег зупинити критичну зовнішню кровотечу й записати час накладання турнікета. Одночасно забезпечте прохідність дихальних шляхів, обмежуючи рухи шийного відділу. Перевірте вентиляцію обох легень.\n\nЗа підозри на напружений пневмоторакс із гемодинамічною нестабільністю або тяжким порушенням дихання виконайте декомпресію до візуалізації. Після втручання повторно оцініть дихання й кровообіг. Визначте рівень свідомости за шкалою коми Ґлазґо, огляньте все тіло й запобігайте переохолодженню.",
+            "en": "Activate the trauma team. Delegate immediate control of catastrophic external bleeding and recording of any tourniquet time. In parallel secure the airway while limiting cervical movement. Check ventilation on both sides.\n\nIf tension pneumothorax is suspected with haemodynamic instability or severe respiratory compromise, perform decompression before imaging. Reassess breathing and circulation after the intervention. Record the Glasgow Coma Scale score, expose the patient for examination and prevent heat loss."
+          },
+          "emphasis": [
+            {
+              "uk": "декомпресію до візуалізації",
+              "en": "decompression before imaging"
+            }
+          ]
+        },
+        {
+          "title": {
+            "uk": "Тиск знову падає. Де шукати кров?",
+            "en": "Pressure falls again. Where could the blood be?"
+          },
+          "body": {
+            "uk": "Огляньте пов’язки й перевірте, чи не відновилась зовнішня кровотеча. Паралельно шукайте кров у грудній клітці, животі, заочеревинному просторі й тканинах кінцівок. Можливі кілька одночасних джерел.\n\nНегативне FAST не виключає внутрішньочеревної чи заочеревинної кровотечі. Якщо після початку трансфузії тиск ненадовго підвищився і знову знизився, одразу поверніться до пошуку джерела й контролю кровотечі.",
+            "en": "Inspect dressings for recurrent external bleeding. In parallel check the chest, abdomen, retroperitoneum and limb soft tissues. More than one site may be bleeding.\n\nA negative FAST cannot rule out intraperitoneal or retroperitoneal bleeding. If blood pressure rises briefly after transfusion starts and then falls again, immediately reassess for bleeding and act to control the source."
+          },
+          "emphasis": [
+            {
+              "uk": "Негативне FAST",
+              "en": "A negative FAST"
+            }
+          ],
+          "figure": {
+            "id": "guide_bleed",
+            "title": {
+              "uk": "Чотири зони прихованої крововтрати",
+              "en": "Four regions to check for concealed bleeding"
+            },
+            "alt": {
+              "uk": "Оглядайте обидва боки. Послідовність цифр не визначає пріоритет втручань.",
+              "en": "Examine both sides. Numbers identify regions, not treatment order."
+            },
+            "legend": [
+              {
+                "uk": "Грудна клітка. Чи є гемоторакс?",
+                "en": "Chest. Is there a haemothorax?"
+              },
+              {
+                "uk": "Живіт. Чи є вільна рідина або травма органів?",
+                "en": "Abdomen. Is there free fluid or organ injury?"
+              },
+              {
+                "uk": "Таз і заочеревинний простір. Чи можливе ушкодження тазового кільця?",
+                "en": "Pelvis and retroperitoneum. Could the pelvic ring be disrupted?"
+              },
+              {
+                "uk": "Стегна. Порівняйте об’єм, вісь і напруження тканин.",
+                "en": "Thighs. Compare size, alignment and soft tissue tension."
+              }
+            ]
           }
         },
         {
           "title": {
-            "uk": "Масивна кровотеча",
-            "en": "Major haemorrhage"
+            "uk": "Трансфузія та захист від коагулопатії",
+            "en": "Transfusion and prevention of coagulopathy"
           },
           "body": {
-            "uk": "Забезпечте периферичний венозний доступ, у разі невдачі розгляньте внутрішньокістковий. Активуйте протокол масивної кровотечі за гемодинамікою та відповіддю на реанімацію. Почніть трансфузію за місцевим протоколом і якнайшвидше коригуйте її за показниками згортання.",
-            "en": "Obtain peripheral IV access and consider intraosseous access if this fails. Activate the major haemorrhage protocol according to haemodynamics and response to resuscitation. Begin protocolised blood component therapy and switch to coagulation-guided replacement as soon as possible."
-          }
+            "uk": "Активуйте протокол масивної кровотечі за станом кровообігу та відповіддю на реанімацію. Забезпечте периферичний венозний доступ. Якщо це не вдається, розгляньте внутрішньокістковий. Поки готують кров, призначте відповідального за зв’язок з операційною та службою крові.\n\nПри активній кровотечі NICE пропонує дорослим починати з однієї дози плазми на одну дозу еритроцитів. Дотримуйтеся місцевого протоколу масивної трансфузії. Якнайшвидше переходьте до корекції за результатами досліджень згортання. Контролюйте температуру й іонізований кальцій, коригуйте гіпокальціємію.",
+            "en": "Activate the major haemorrhage protocol according to physiology and response to resuscitation. Establish peripheral IV access. If unsuccessful, consider intraosseous access. Assign a team member to coordinate theatre and blood bank support while blood is prepared.\n\nFor adults with active bleeding NICE advises starting with one unit of plasma per unit of red cells. Follow the local massive transfusion protocol. Move to coagulation-guided replacement as soon as results are available. Track temperature and ionised calcium and correct hypocalcaemia."
+          },
+          "emphasis": [
+            {
+              "uk": "однієї дози плазми на одну дозу еритроцитів",
+              "en": "one unit of plasma per unit of red cells"
+            }
+          ]
         },
         {
           "title": {
-            "uk": "Транексамова кислота",
-            "en": "Tranexamic acid"
+            "uk": "Транексамова кислота. Відлік від травми",
+            "en": "Tranexamic acid. Time from injury"
           },
           "body": {
-            "uk": "За значної кровотечі або її високого ризику введіть якнайшвидше в перші 3 години від травми 1 г внутрішньовенно за 10 хвилин, потім 1 г внутрішньовенно за 8 годин. Уточніть попередні дози. Перевірте протипоказання за інструкцією, зокрема гострий тромбоз, тяжку ниркову недостатність і судоми в анамнезі.",
-            "en": "For significant bleeding or high risk of it, start as soon as possible within 3 hours of injury. Give 1 g IV over 10 minutes, then 1 g IV over 8 hours. Check prior doses and product contraindications, including acute thrombosis, severe renal impairment and a history of seizures."
-          }
+            "uk": "За значної кровотечі або високого її ризику перевірте час травми й догоспітальні дози. Почніть якнайшвидше, у межах 3 годин від травми. Введіть 1 г внутрішньовенно за 10 хвилин, далі 1 г внутрішньовенно впродовж 8 годин. Не повторюйте вже введену навантажувальну дозу.\n\nПісля трьох годин NICE допускає початок лікування лише за наявности доказів гіперфібринолізу. Перевірте інструкцію до препарату. Серед протипоказань — гострий артеріяльний або венозний тромбоз, тяжка ниркова недостатність і судоми в анамнезі. За легшого порушення функції нирок потрібна корекція дози.",
+            "en": "For significant bleeding or high bleeding risk, check the injury time and prehospital doses. Start as early as possible, within 3 hours of injury. Give 1 g IV over 10 minutes, then 1 g IV over 8 hours. Do not duplicate a loading dose already given.\n\nBeyond three hours NICE permits initiation only with evidence of hyperfibrinolysis. Check the product information. Contraindications include acute arterial or venous thrombosis, severe renal impairment and a history of convulsions. Lesser degrees of renal impairment require dose adjustment."
+          },
+          "emphasis": [
+            {
+              "uk": "у межах 3 годин від травми",
+              "en": "within 3 hours of injury"
+            }
+          ]
         },
         {
           "title": {
-            "uk": "Гемостаз і переведення",
-            "en": "Haemostasis and transfer"
+            "uk": "В операційну чи на КТ?",
+            "en": "Theatre or CT?"
           },
           "body": {
-            "uk": "Якщо шок зберігається, обмежте візуалізацію дослідженнями, що негайно визначать спосіб гемостазу. Негативне FAST не виключає кровотечі. Якщо кровотеча триває й гемодинаміка залишається нестабільною попри відновлення об’єму крові, потрібне невідкладне хірургічне втручання в обсязі контролю ушкоджень. Якщо необхідна допомога недоступна, негайно узгодьте переведення з травмоцентром.",
-            "en": "In persistent shock, limit imaging to studies that immediately guide haemorrhage control. A negative FAST cannot exclude bleeding. Patients with ongoing haemorrhage who remain unstable despite volume resuscitation need emergency damage control surgery. If definitive care is unavailable, coordinate urgent transfer with the trauma centre."
-          }
+            "uk": "Якщо шок зберігається попри реанімацію, обмежте візуалізацію тим, що негайно змінить спосіб гемостазу. За неконтрольованої кровотечі й стійкої нестабільности організуйте невідкладне хірургічне втручання в обсязі контролю ушкоджень.\n\nЗа стійкої відповіді на реанімацію або нормальної гемодинаміки розгляньте негайну КТ. При тупій політравмі з підозрою на множинні ушкодження показана КТ усього тіла. Якщо остаточний гемостаз на місці неможливий, одразу залучіть травмоцентр і паралельно виконуйте доступні життєрятівні втручання.",
+            "en": "If shock persists despite resuscitation, limit imaging to tests that will immediately change how bleeding is controlled. For uncontrolled haemorrhage with persistent instability arrange urgent damage control surgery.\n\nWith sustained response to resuscitation or normal haemodynamics, consider immediate CT. Use whole-body CT for major blunt trauma with suspected multiple injuries. If definitive haemorrhage control is unavailable, contact the trauma centre immediately while performing available life-saving interventions."
+          },
+          "emphasis": [
+            {
+              "uk": "негайно змінить спосіб гемостазу",
+              "en": "immediately change how bleeding is controlled"
+            }
+          ]
+        },
+        {
+          "title": {
+            "uk": "Що передати наступній команді",
+            "en": "Handover to the receiving team"
+          },
+          "body": {
+            "uk": "Назвіть час і механізм травми, загрози життю та підозрювані ушкодження. Повідомте показники до і після втручань, оцінку за шкалою Ґлазґо, кількість перелитих компонентів крові, дози й час введення препаратів. Завершіть повідомлення очікуваним часом прибуття й конкретною потребою в операційній, крові або інтервенційному радіологові.",
+            "en": "Give injury time, mechanism, immediate threats and suspected injuries. Report observations before and after interventions, GCS, blood components transfused, drug doses and times. Finish with the estimated arrival time and the specific need for theatre, blood or interventional radiology."
+          },
+          "emphasis": [
+            {
+              "uk": "показники до і після втручань",
+              "en": "observations before and after interventions"
+            }
+          ]
         }
       ],
       "sources": [
@@ -1648,7 +1742,7 @@
           "url": "https://www.nice.org.uk/guidance/ng39/chapter/Recommendations"
         },
         {
-          "label": "European trauma bleeding guideline · 6th edition, recommendation 23",
+          "label": "European trauma bleeding guideline · 6th edition, recommendations 23 and 31",
           "url": "https://doi.org/10.1186/s13054-023-04327-7"
         },
         {
@@ -1658,9 +1752,23 @@
         {
           "label": "NICE NG40 · Major trauma services",
           "url": "https://www.nice.org.uk/guidance/ng40/chapter/Recommendations"
+        },
+        {
+          "label": "Occult sources of bleeding in blunt trauma · Narrative review",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29042693/"
         }
       ],
-      "reviewed": "2026-12-19"
+      "reviewed": "2026-12-19",
+      "case": {
+        "question": {
+          "uk": "Після ДТП систолічний тиск зріс із 74 до 101 мм рт. ст. на початку трансфузії, а за кілька хвилин знизився до 78. FAST негативне. Чи безпечно везти пацієнта до віддаленого кабінету КТ?",
+          "en": "After a collision systolic pressure rises from 74 to 101 mmHg as transfusion starts, then falls to 78 within minutes. FAST is negative. Is transfer to a remote CT suite safe?"
+        },
+        "answer": {
+          "uk": "Стійкої відповіді немає. Повторіть первинний огляд, перевірте грудну клітку, таз, живіт і стегна. Продовжуйте трансфузію та готуйте невідкладний гемостаз. Зараз потрібні лише дослідження, які визначають найближче втручання.",
+          "en": "The response was transient. Repeat the primary survey and check the chest, pelvis, abdomen and thighs. Continue transfusion and prepare for urgent haemorrhage control. Limit imaging now to tests that determine the immediate intervention."
+        }
+      }
     },
     {
       "id": "pelvis",
@@ -1686,48 +1794,120 @@
         "embolization",
         "embolisation",
         "haemorrhage",
-        "hemorrhage"
+        "hemorrhage",
+        "великі вертлюги",
+        "тампонада таза",
+        "передочеревинна тампонада",
+        "greater trochanters",
+        "pelvic packing",
+        "angioembolisation",
+        "post-binder film"
       ],
       "sections": [
         {
           "title": {
-            "uk": "Перші хвилини",
-            "en": "First minutes"
+            "uk": "Підозра на кровотечу з таза",
+            "en": "Suspected pelvic bleeding"
           },
           "body": {
-            "uk": "За підозри на кровотечу з таза після високоенергетичної тупої травми негайно накладіть тазовий бандаж на рівні великих вертлюгів. Якщо бандажа немає, застосуйте складене простирадло за місцевим протоколом. Запишіть час накладання. Активуйте протокол масивної кровотечі та розпочніть трансфузію.",
-            "en": "If pelvic bleeding is suspected after high-energy blunt trauma, immediately centre a pelvic binder over the greater trochanters. If a binder is unavailable, use a folded sheet according to local protocol. Record the application time. Activate the major haemorrhage protocol and begin blood component resuscitation."
+            "uk": "Після високоенергетичної тупої травми за підозри на кровотечу з таза негайно накладіть тазовий бандаж. Активуйте протокол масивної кровотечі. Почніть трансфузію й перевірте час травми та попереднє введення транексамової кислоти за алгоритмом політравми.\n\nОдночасно шукайте інші джерела крововтрати. Якщо місцева команда не може забезпечити остаточний гемостаз, уже під час первинної реанімації узгодьте термінове переведення до травмоцентру.",
+            "en": "After high-energy blunt trauma with suspected pelvic bleeding, apply a pelvic binder immediately. Activate the major haemorrhage protocol. Start transfusion and check injury time and prior tranexamic acid against the polytrauma pathway.\n\nSearch concurrently for other bleeding sites. If definitive control is unavailable locally, arrange urgent trauma centre transfer during initial resuscitation."
+          },
+          "emphasis": [
+            {
+              "uk": "негайно накладіть тазовий бандаж",
+              "en": "apply a pelvic binder immediately"
+            }
+          ]
+        },
+        {
+          "title": {
+            "uk": "Перевірте рівень бандажа",
+            "en": "Check binder level"
+          },
+          "body": {
+            "uk": "Пальпуйте великі вертлюги обох стегнових кісток. Центруйте бандаж на цьому рівні. Перевірте його положення після перекладання пацієнта й запишіть час першого накладання.\n\nЯкщо стандартного бандажа немає, підготовлена команда може застосувати складене простирадло за місцевим протоколом. Перехрестіть його над лобковим симфізом. Розташуйте затискачі поза ділянками майбутньої лапаротомії та судинного доступу.",
+            "en": "Palpate both greater trochanters. Centre the binder at that level. Recheck its position after moving the patient and record the original application time.\n\nIf a commercial binder is unavailable, a trained team can use a folded sheet according to local protocol. Cross it over the pubic symphysis. Keep clamps clear of potential laparotomy and vascular access sites."
+          },
+          "emphasis": [
+            {
+              "uk": "великі вертлюги обох стегнових кісток",
+              "en": "both greater trochanters"
+            }
+          ],
+          "figure": {
+            "id": "guide_binder",
+            "title": {
+              "uk": "Рівень циркулярної компресії",
+              "en": "Level of circumferential compression"
+            },
+            "alt": {
+              "uk": "Вигляд спереду. Умовні вікна показують кісткові орієнтири під стрічкою.",
+              "en": "Anterior view. Cutaway windows reveal the bony landmarks beneath the belt."
+            },
+            "legend": [
+              {
+                "uk": "Гребені клубових кісток. На цьому рівні бандаж лежить надто високо.",
+                "en": "Iliac crests. A binder here is too high."
+              },
+              {
+                "uk": "Великі вертлюги позначено двома зеленими точками.",
+                "en": "The two green dots mark the greater trochanters."
+              },
+              {
+                "uk": "Середина стрічки спереду на рівні лобкового симфізу.",
+                "en": "Anterior midpoint of the belt at the level of the pubic symphysis."
+              }
+            ]
           }
         },
         {
           "title": {
-            "uk": "Пошук джерела",
-            "en": "Localising bleeding"
+            "uk": "Огляд без зайвого переміщення",
+            "en": "Examination with minimal movement"
           },
           "body": {
-            "uk": "Одночасно шукайте інші джерела кровотечі. Уникайте планового повороту на бік до візуалізації. Якщо гемодинаміка стабілізувалася, виконайте КТ із внутрішньовенним контрастуванням. За стійкого шоку не затримуйте гемостаз заради КТ. Огляньте промежину й оцініть можливі ушкодження сечових шляхів і прямої кишки.",
-            "en": "Look concurrently for other bleeding sources. Avoid routine log rolling before imaging. If haemodynamics stabilise, obtain contrast-enhanced CT. In persistent shock, do not delay haemorrhage control for CT. Inspect the perineum and assess for urinary tract and rectal injury."
-          }
+            "uk": "Огляньте доступні ділянки нижньої частини живота, пахвин і промежини. Оцініть імовірність травми уретри, сечового міхура та прямої кишки. За підозри на відкритий перелом таза негайно залучіть загального або колоректального хірурга, за потреби уролога.\n\nДо візуалізації уникайте повороту всім тілом на бік. Винятки за NICE — потреба очистити дихальні шляхи, коли інші заходи неефективні, або підозра на приховане проникне поранення за нестабільної гемодинаміки.",
+            "en": "Inspect the accessible lower abdomen, groins and perineum. Consider urethral, bladder and rectal injury. If an open pelvic fracture is suspected, urgently involve general or colorectal surgery and urology as appropriate.\n\nAvoid routine log rolling before pelvic imaging. NICE exceptions are the need to clear the airway when other measures fail, or suspected occult penetrating injury in an unstable patient."
+          },
+          "emphasis": [
+            {
+              "uk": "відкритий перелом таза",
+              "en": "open pelvic fracture"
+            }
+          ]
         },
         {
           "title": {
-            "uk": "Невідкладний гемостаз",
-            "en": "Urgent haemorrhage control"
+            "uk": "Що визначає шлях до гемостазу",
+            "en": "Choosing a route to haemorrhage control"
           },
           "body": {
-            "uk": "За активної артеріальної кровотечі з таза й потреби в невідкладній лапаротомії через травму живота виконайте тампонаду таза. Якщо за такої кровотечі лапаротомію не показано, залучіть інтервенційного радіолога для емболізації. Якщо вона недоступна й шок триває, терміново розгляньте хірургічну тампонаду та тимчасову стабілізацію. Одразу узгодьте переведення до травмоцентру.",
-            "en": "For active arterial pelvic bleeding, pack the pelvis if abdominal injuries require emergency laparotomy. If laparotomy is not indicated, involve interventional radiology for embolisation. If unavailable and shock persists, urgently consider surgical packing and temporary skeletal stabilisation. Coordinate trauma centre transfer from the outset."
-          }
+            "uk": "За стійкої відповіді на реанімацію виконайте КТ із внутрішньовенним контрастуванням. Якщо шок триває, обмежте візуалізацію тим, що негайно спрямовує втручання. За підтвердженої активної артеріяльної кровотечі з таза з’ясуйте, чи потрібна невідкладна лапаротомія через травму живота.\n\nТак — організуйте тампонаду таза в межах невідкладної операції. Зберігайте механічну стабілізацію.\nНі — негайно залучіть інтервенційного радіолога для селективної емболізації.\n\nЯкщо емболізація недоступна й пацієнт не відповідає на реанімацію, терміново обговоріть із підготовленою командою хірургічну тампонаду та тимчасову зовнішню фіксацію. Не відкладайте доступний гемостаз до прибуття транспорту.",
+            "en": "Obtain contrast-enhanced CT after a sustained response to resuscitation. In persistent shock limit imaging to what immediately directs intervention. For active pelvic arterial bleeding, ask whether emergency laparotomy is needed for abdominal injury.\n\nYes — arrange pelvic packing during emergency surgery. Maintain mechanical stabilisation.\nNo — involve interventional radiology immediately for selective embolisation.\n\nIf embolisation is unavailable and resuscitation fails, urgently discuss surgical packing and temporary external fixation with a suitably trained team. Do not defer available haemorrhage control while awaiting transport."
+          },
+          "emphasis": [
+            {
+              "uk": "чи потрібна невідкладна лапаротомія",
+              "en": "whether emergency laparotomy is needed"
+            }
+          ]
         },
         {
           "title": {
-            "uk": "Безпечне зняття бандажа",
-            "en": "Binder removal"
+            "uk": "Коли і як зняти бандаж",
+            "en": "Planning binder removal"
           },
           "body": {
-            "uk": "Бандаж може приховати зміщення навіть на КТ. Узгодьте стабілізацію з хірургом таза до зняття бандажа. За NICE зніміть його щойно це безпечно, у межах 24 годин від накладання. Після стабілізації та зняття бандажа за політравми зробіть контрольний пулюївський знімок таза.",
-            "en": "A binder can conceal displacement even on CT. Agree a stabilisation plan with the pelvic surgeon before removal. NICE advises removal as soon as safe and within 24 hours of application. In polytrauma, obtain a post-binder pelvic radiograph after resuscitation."
-          }
+            "uk": "На КТ під бандажем зміщення може бути непомітним. Перед зняттям узгодьте з хірургом таза, як утримати нестабільне кільце. За NICE знімайте бандаж якнайшвидше, якщо перелом виключено, він механічно стабільний, бандаж не утримує кільце, кровотеча припинилась або згортання нормальне.\n\nNICE вимагає зняти бандаж у межах 24 годин від накладання. Плануйте заміну стабілізації завчасно. Після реанімації та безпечного зняття бандажа за політравми виконайте контрольний пулюївський знімок таза, навіть якщо первинна КТ не виявила ушкодження.",
+            "en": "Displacement may be concealed on CT with a binder in place. Before removal agree with the pelvic surgeon how to maintain an unstable ring. NICE advises prompt removal if there is no fracture, the fracture is mechanically stable, the binder fails to stabilise it, bleeding has stopped or coagulation is normal.\n\nNICE requires removal within 24 hours of application. Plan alternative stabilisation in advance. Following resuscitation and safe binder removal in polytrauma, obtain a pelvic radiograph even if the initial CT was negative."
+          },
+          "emphasis": [
+            {
+              "uk": "у межах 24 годин від накладання",
+              "en": "within 24 hours of application"
+            }
+          ]
         }
       ],
       "sources": [
@@ -1748,7 +1928,17 @@
           "url": "https://aci.health.nsw.gov.au/ecat/appendices/pelvic-binder"
         }
       ],
-      "reviewed": "2026-12-19"
+      "reviewed": "2026-12-19",
+      "case": {
+        "question": {
+          "uk": "Бандаж наклали о 06:40, до лікарні пацієнт прибув о 09:10. Після трансфузії гемодинаміка стабільна. КТ під бандажем без діастазу. Від якого часу рахувати 24 години і чи потрібен ще знімок?",
+          "en": "The binder was applied at 06:40 and the patient arrived at 09:10. Circulation stabilised after transfusion. CT in the binder shows no diastasis. When does the 24-hour interval start and is another film needed?"
+        },
+        "answer": {
+          "uk": "За NICE відлік починається о 06:40. Це граничний інтервал. Після узгодження стабілізації зніміть бандаж щойно це безпечно. За політравми BOAST рекомендує знімок після зняття, бо бандаж міг тимчасово усунути діастаз.",
+          "en": "NICE starts the clock at 06:40. This is an upper limit. Agree on stabilisation and remove the binder as soon as safe. In polytrauma BOAST recommends a post-removal radiograph because the binder may have temporarily reduced the diastasis."
+        }
+      }
     },
     {
       "id": "amputation",
@@ -1776,48 +1966,127 @@
         "finger",
         "stump",
         "tourniquet",
-        "microsurgery"
+        "microsurgery",
+        "реплантація пальця",
+        "тканинний місток",
+        "тепла ішемія",
+        "холодова ішемія",
+        "охолодження",
+        "digit replantation",
+        "skin bridge",
+        "warm ischaemia",
+        "cold ischaemia",
+        "ice slurry"
       ],
       "sections": [
         {
           "title": {
-            "uk": "Контроль кровотечі",
-            "en": "Bleeding control"
+            "uk": "Гемостаз і два паралельні завдання",
+            "en": "Haemostasis and parallel tasks"
           },
           "body": {
-            "uk": "Негайно притисніть джерело кровотечі. Якщо пряма компресія не спиняє загрозливої для життя кровотечі з кінцівки, накладіть турнікет проксимальніше рани, поза суглобом. Переконайтеся, що кровотечу зупинено, і запишіть час. Не затискайте судини наосліп. Одночасно усувайте інші загрози життю.",
-            "en": "Apply direct pressure immediately. If pressure fails to control life-threatening limb bleeding, apply a tourniquet proximal to the wound, clear of joints. Confirm haemostasis and record the time. Avoid blind vascular clamping. Treat other life threats in parallel."
+            "uk": "Негайно притисніть джерело кровотечі. Якщо пряма компресія не спиняє загрозливої для життя кровотечі з кінцівки, накладіть турнікет проксимальніше рани, поза суглобом. Переконайтеся, що кровотечу зупинено, й запишіть час накладання. Не затискайте судини наосліп.\n\nОдин член команди продовжує первинний огляд, реанімацію та знеболення. Інший зв’язується з центром реплантації й організовує збереження сегмента. Не затримуйте життєрятівних втручань заради пошуку відокремленої частини.",
+            "en": "Apply immediate direct pressure. If pressure fails to control life-threatening limb bleeding, place a tourniquet proximal to the wound, clear of a joint. Confirm bleeding has stopped and record application time. Avoid blind vessel clamping.\n\nOne team member continues the primary survey, resuscitation and analgesia. Another contacts the replantation centre and arranges preservation of the part. Do not delay life-saving treatment to search for a missing part."
+          },
+          "emphasis": [
+            {
+              "uk": "запишіть час накладання",
+              "en": "record application time"
+            }
+          ]
+        },
+        {
+          "title": {
+            "uk": "Чи залишилося з’єднання з кінцівкою?",
+            "en": "Is the part still attached?"
+          },
+          "body": {
+            "uk": "За неповної ампутації збережіть навіть вузький тканинний місток. У ньому можуть залишатися вени й нерви. Підтримайте сегмент без натягу й перекручування. Накрийте стерильною пов’язкою без стискання й зафіксуйте шиною. Задокументуйте перфузію, чутливість і рухи до та після шинування. За ішемії терміново узгодьте реваскуляризацію.\n\nЗа повної ампутації окремо накрийте куксу стерильною пов’язкою. Зніміть каблучки з травмованої кисти, перевірте потребу в профілактиці правця й розпочніть внутрішньовенну антибіотикопрофілактику за місцевим протоколом відкритих переломів.",
+            "en": "In partial amputation preserve even a narrow tissue bridge. It may contain veins and nerves. Support the part without tension or twisting. Apply a sterile non-constricting dressing and splint. Document perfusion, sensation and movement before and after splinting. Urgently arrange revascularisation assessment for ischaemia.\n\nIn complete amputation cover the stump separately with a sterile dressing. Remove rings from an injured hand, assess tetanus prophylaxis and start IV antibiotic prophylaxis according to the local open fracture protocol."
+          },
+          "emphasis": [
+            {
+              "uk": "збережіть навіть вузький тканинний місток",
+              "en": "preserve even a narrow tissue bridge"
+            }
+          ]
+        },
+        {
+          "title": {
+            "uk": "Пакування лише повністю відокремленого сегмента",
+            "en": "Packaging a completely detached part only"
+          },
+          "body": {
+            "uk": "Загорніть сегмент у стерильну марлю, трохи змочену 0,9% розчином натрію хлориду. Помістіть у водонепроникний пакет і герметично закрийте. Занурте закритий пакет у воду з льодом. Тканини мають залишатися ізольованими від води й льоду. Не заморожуйте їх.\n\nЗа відсутности льоду захистіть пакет від нагрівання й не затримуйте транспортування. Збережіть усі знайдені частини, навіть сильно ушкоджені. Промаркуйте пакети, запишіть час травми й початку охолодження та передайте їх разом із пацієнтом.",
+            "en": "Wrap the part in sterile gauze lightly moistened with 0.9% sodium chloride. Place it in a waterproof bag and seal it. Immerse the sealed bag in ice water. Keep tissue isolated from water and ice. Prevent freezing.\n\nIf ice is unavailable, protect the bag from heat and proceed with transport. Preserve all recovered parts, even if badly damaged. Label the bags, record injury and cooling times and send them with the patient."
+          },
+          "emphasis": [
+            {
+              "uk": "закритий пакет у воду з льодом",
+              "en": "sealed bag in ice water"
+            }
+          ],
+          "figure": {
+            "id": "guide_pack",
+            "title": {
+              "uk": "Як ізолювати тканини від льоду",
+              "en": "Packaging cutaway"
+            },
+            "alt": {
+              "uk": "Частину марлі умовно прибрано. Для транспортування загорніть увесь сегмент.",
+              "en": "Part of the gauze is cut away for clarity. Wrap the entire part for transport."
+            },
+            "legend": [
+              {
+                "uk": "Повністю відокремлений палець.",
+                "en": "Completely detached digit."
+              },
+              {
+                "uk": "Злегка волога стерильна марля.",
+                "en": "Lightly moistened sterile gauze."
+              },
+              {
+                "uk": "Герметичний внутрішній пакет.",
+                "en": "Sealed inner bag."
+              },
+              {
+                "uk": "Вода з льодом лише в зовнішній ємності.",
+                "en": "Ice water in the outer container only."
+              }
+            ]
           }
         },
         {
           "title": {
-            "uk": "Кукса або неповний відрив",
-            "en": "Stump or partial amputation"
+            "uk": "Що визначає терміновість реплантації",
+            "en": "What determines replantation urgency"
           },
           "body": {
-            "uk": "Накрийте куксу стерильною пов’язкою. За неповного відриву збережіть тканинні містки, підтримайте сегмент без перекручування й накладіть шину без стискання. Зафіксуйте перфузію, чутливість і рухи до й після шинування. Забезпечте знеболення, перевірте потребу в профілактиці правця та введіть антибіотик за місцевим протоколом відкритих травм.",
-            "en": "Cover the stump with a sterile dressing. For a partial amputation, preserve tissue bridges, support the part without twisting and splint without constriction. Record perfusion, sensation and movement before and after splinting. Provide analgesia, assess tetanus prophylaxis and give antibiotics per the local open injury protocol."
-          }
+            "uk": "Час ішемії рахуйте від припинення кровоплину. Окремо вкажіть час до початку охолодження. Для ампутацій кисти й пальців BSSH наводить цілі для виконання реплантації — до 4 годин для сегмента з м’язами і до 24 годин для пальця. Це орієнтири організації допомоги. Консультація потрібна негайно незалежно від часу, що минув.\n\nОбговоріть рівень і механізм травми, ширину зони розчавлення або відриву, супутні хвороби, професію й очікувану функцію. Разом із пацієнтом та мікрохірургом зіставте можливу функцію після реплантації з результатом формування кукси й реконструкції.",
+            "en": "Count ischaemia from interruption of blood flow. Record the time before cooling separately. For hand and digit injuries BSSH gives reattachment targets of within 4 hours for a part containing muscle and within 24 hours for a digit. These are service targets. Seek immediate advice regardless of elapsed time.\n\nDiscuss level and mechanism, extent of crush or avulsion, comorbidities, occupation and expected function. With the patient and microsurgeon compare likely function after replantation with revision amputation and reconstruction."
+          },
+          "emphasis": [
+            {
+              "uk": "до 4 годин для сегмента з м’язами",
+              "en": "within 4 hours for a part containing muscle"
+            }
+          ]
         },
         {
           "title": {
-            "uk": "Повністю відокремлений сегмент",
-            "en": "Completely detached part"
+            "uk": "Передавання пацієнта та подальша допомога",
+            "en": "Transfer and continuing care"
           },
           "body": {
-            "uk": "Загорніть сегмент у стерильну марлю, злегка змочену фізіологічним розчином, і герметично запакуйте. Помістіть закритий пакет у суміш води з льодом. Уникайте контакту тканин із льодом, заморожування та занурення тканин у рідину. За відсутности льоду захистіть від тепла. Промаркуйте пакет і передайте разом із пацієнтом.",
-            "en": "Wrap the part in sterile gauze lightly moistened with normal saline and seal in a waterproof bag. Place that bag in ice water. Avoid direct ice contact, freezing or immersing the tissue in fluid. If ice is unavailable, protect from heat. Label the bag and send it with the patient."
-          }
-        },
-        {
-          "title": {
-            "uk": "Термінова консультація",
-            "en": "Urgent referral"
+            "uk": "Передайте центру бік, рівень і повноту ампутації, механізм, гемодинаміку, час травми, час накладання турнікета й початку охолодження. Узгодьте маршрут і повідомте очікуваний час прибуття. За можливости передайте знімки кінцівки й сегмента без затримки лікування.\n\nБезпосередньо перед виїздом перевірте наявність пакета й назвіть особу, яка його прийняла. За травми кисти після визначення хірургічної тактики залучіть фахівця з її реабілітації. За потреби організуйте оцінку для протезування та лікування нейропатичного болю.",
+            "en": "Report side, level and completeness of amputation, mechanism, haemodynamics, injury time, tourniquet time and cooling time. Agree on the route and give the estimated arrival time. Send radiographs of the limb and part if available without delaying treatment.\n\nBefore departure confirm the bag is present and identify who received it. Once the surgical plan is clear, involve a hand therapist for hand injuries. Arrange prosthetic assessment and neuropathic pain care as needed."
           },
-          "body": {
-            "uk": "Негайно зв’яжіться з центром реплантації. Передайте час травми й початку охолодження, рівень ампутації, механізм і стан пацієнта. Узгодьте маршрут без затримки життєво необхідного гемостазу.",
-            "en": "Contact a replantation centre immediately. Report injury and cooling times, amputation level, mechanism and clinical condition. Agree the transfer route without delaying lifesaving haemostasis."
-          }
+          "emphasis": [
+            {
+              "uk": "перевірте наявність пакета",
+              "en": "confirm the bag is present"
+            }
+          ]
         }
       ],
       "sources": [
@@ -1840,9 +2109,23 @@
         {
           "label": "Royal Cornwall Hospitals NHS Trust · Hand and digit replantation",
           "url": "https://doclibrary-rcht.cornwall.nhs.uk/DocumentsLibrary/RoyalCornwallHospitalsTrust/Clinical/TraumaAndOrthopaedics/Trauma/HandAndDigitReplantationClinicalGuideline.pdf"
+        },
+        {
+          "label": "BSSH · Revascularisation and replantation standards",
+          "url": "https://www.bssh.ac.uk/_userfiles/pages/files/professionals/Trauma%20standards/6%20Revascularisation%20final.pdf"
         }
       ],
-      "reviewed": "2026-12-19"
+      "reviewed": "2026-12-19",
+      "case": {
+        "question": {
+          "uk": "Після травми пилкою великий палець блідий, з кистю його з’єднує лише вузький місток шкіри. До мікрохірургічного центру дві години. Чи завершити ампутацію, щоб охолодити палець у пакеті?",
+          "en": "After a saw injury a pale thumb remains attached by a narrow skin bridge. The microsurgical centre is two hours away. Should the amputation be completed so the thumb can be cooled in a bag?"
+        },
+        "answer": {
+          "uk": "Ні. Збережіть місток, захистіть палець від перекручування й стискання та повторно оцініть перфузію. Негайно узгодьте переведення для реваскуляризації. Схема пакування стосується лише сегмента, який уже повністю відокремлений.",
+          "en": "No. Preserve the bridge, protect the thumb from twisting or pressure and reassess perfusion. Arrange emergency transfer for revascularisation assessment. The packaging diagram applies only to an already detached part."
+        }
+      }
     },
     {
       "id": "crush",
@@ -1872,48 +2155,159 @@
         "AKI",
         "dialysis",
         "reperfusion",
-        "compartment syndrome"
+        "compartment syndrome",
+        "калій",
+        "інсулін",
+        "моніторинг глікемії",
+        "гіпоглікемія",
+        "анурія",
+        "glucose monitoring",
+        "insulin glucose",
+        "renal replacement therapy",
+        "CK",
+        "UKKA"
       ],
       "sections": [
         {
           "title": {
-            "uk": "Звільнення кінцівки",
-            "en": "Extrication"
+            "uk": "До звільнення кінцівки",
+            "en": "Before releasing the limb"
           },
           "body": {
-            "uk": "Узгодьте з рятувальниками якнайшвидше безпечне звільнення. Підготуйтеся до масивної кровотечі, забезпечте знеболення й за змоги венозний або внутрішньокістковий доступ без затримки звільнення. Турнікет застосовуйте для контролю критичної кровотечі. Не накладайте його з метою відтермінувати реперфузію.",
-            "en": "Coordinate the earliest safe release with rescuers. Prepare for major bleeding, provide analgesia and establish IV or intraosseous access if feasible without delaying release. Use a tourniquet to control catastrophic bleeding. Do not use it to delay reperfusion."
+            "uk": "Узгодьте з рятувальниками якнайшвидше безпечне звільнення. Підготуйте засоби контролю кровотечі, дайте знеболення. Забезпечте венозний або внутрішньокістковий доступ, якщо це не затримує рятувальних дій. Занотуйте орієнтовну тривалість стиснення, обсяг уражених м’язів і час звільнення.\n\nТурнікет застосовуйте за критичної кровотечі. Не затягуйте його задля відтермінування реперфузії. Після звільнення негайно перевірте кровотечу, дихання, перфузію й серцевий ритм.",
+            "en": "Coordinate the earliest safe release with rescuers. Prepare to control bleeding and provide analgesia. Establish IV or intraosseous access when this will not delay rescue. Record estimated compression duration, muscle bulk involved and release time.\n\nUse a tourniquet for catastrophic bleeding. Do not tighten one to delay reperfusion. Immediately reassess bleeding, breathing, perfusion and cardiac rhythm after release."
+          },
+          "emphasis": [
+            {
+              "uk": "якнайшвидше безпечне звільнення",
+              "en": "the earliest safe release"
+            }
+          ]
+        },
+        {
+          "title": {
+            "uk": "Що може змінитися після реперфузії",
+            "en": "What can change after reperfusion"
+          },
+          "body": {
+            "uk": "З ушкоджених м’язів у кров надходять калій і міоглобін. Негайно перевірте калій, глюкозу, кислотно-основний стан, креатинін і креатинкіназу (КК). За наявности газоаналізатора визначте калій біля ліжка, не чекаючи центральної лабораторії. Розпочніть моніторинг ритму. Контролюйте діурез щогодини.\n\nНормальна рання КК не виключає рабдоміолізу. Повторюйте аналіз до виявлення піку, часто через 24–72 години, і підтвердження стійкого зниження. Рішення про лікування небезпечної гіперкаліємії ухвалюйте одразу, незалежно від КК.",
+            "en": "Injured muscle releases potassium and myoglobin. Check potassium, glucose, acid–base status, creatinine and creatine kinase (CK) immediately. If a blood gas analyser is available, measure potassium at the bedside while awaiting the laboratory result. Start cardiac monitoring and record hourly urine output.\n\nA normal early CK does not exclude rhabdomyolysis. Follow serial levels to the peak, often at 24–72 hours, and confirm a consistent decline. Treat dangerous hyperkalaemia immediately regardless of CK."
+          },
+          "emphasis": [
+            {
+              "uk": "Нормальна рання КК",
+              "en": "A normal early CK"
+            }
+          ]
+        },
+        {
+          "title": {
+            "uk": "Гіперкаліємія. Перші дії в стаціонарі",
+            "en": "Hyperkalaemia. First actions in hospital"
+          },
+          "body": {
+            "uk": "За K⁺ ≥ 6,0 ммоль/л терміново запишіть ЕКГ у 12 відведеннях. За K⁺ ≥ 6,5 ммоль/л починайте невідкладне лікування навіть за нормальної ЕКГ. За характерних змін ЕКГ дійте негайно. Забезпечте безперервний моніторинг і залучіть інтенсивіста.\n\nНаведені початкові дози за UKKA стосуються дорослого зі збереженим кровообігом поза передзупинковим станом. За зупинки кровообігу або загрози її настання негайно переходьте до відповідного реанімаційного протоколу.\n\nЗа змін ЕКГ, пов’язаних із гіперкаліємією, введіть 30 мл 10% кальцію глюконату внутрішньовенно за 10 хвилин. Повторно оцініть ЕКГ. Кальцій захищає міокард, але не знижує рівня калію. Не замінюйте його таким самим об’ємом кальцію хлориду.",
+            "en": "At K⁺ ≥ 6.0 mmol/L obtain an urgent 12-lead ECG. At K⁺ ≥ 6.5 mmol/L start emergency treatment even with a normal ECG. Act immediately on ECG features of hyperkalaemia. Provide continuous monitoring and involve critical care.\n\nThe initial UKKA doses below apply to adults with a circulation who are not in peri-arrest. In cardiac arrest or peri-arrest switch immediately to the appropriate resuscitation protocol.\n\nFor ECG changes due to hyperkalaemia give 30 mL of 10% calcium gluconate IV over 10 minutes. Reassess the ECG. Calcium protects the myocardium but does not lower potassium. Never substitute an equal volume of calcium chloride."
+          },
+          "emphasis": [
+            {
+              "uk": "K⁺ ≥ 6,5 ммоль/л",
+              "en": "K⁺ ≥ 6.5 mmol/L"
+            },
+            {
+              "uk": "30 мл 10% кальцію глюконату",
+              "en": "30 mL of 10% calcium gluconate"
+            }
+          ]
+        },
+        {
+          "title": {
+            "uk": "Тимчасове зниження калію та ризик гіпоглікемії",
+            "en": "Temporary potassium reduction and hypoglycaemia risk"
+          },
+          "body": {
+            "uk": "Перед введенням інсуліну перевірте глікемію. За тяжкої гіперкаліємії введіть 10 одиниць розчинного людського інсуліну короткої дії з 25 г глюкози внутрішньовенно за 15–30 хвилин. Додайте сальбутамол 10–20 мг через небулайзер як допоміжний засіб. За K⁺ 6,0–6,4 ммоль/л UKKA пропонує розглянути інсулін із глюкозою залежно від стану та динаміки калію.\n\nЯкщо початкова глікемія нижча за 7,0 ммоль/л, після інсуліну з глюкозою продовжте 10% глюкозу по 50 мл/год упродовж 5 годин внутрішньовенно. Лікуйте наявну гіпоглікемію негайно за локальним протоколом. Паралельно організуйте виведення калію й оцініть потребу в діялізі.",
+            "en": "Check blood glucose before insulin. For severe hyperkalaemia give 10 units of soluble regular human insulin with 25 g of glucose IV over 15–30 minutes. Add nebulised salbutamol 10–20 mg as an adjunct. At K⁺ 6.0–6.4 mmol/L UKKA suggests considering insulin with glucose according to clinical status and potassium trend.\n\nIf baseline glucose is below 7.0 mmol/L, follow the insulin–glucose infusion with IV 10% glucose at 50 mL/hour for 5 hours. Treat existing hypoglycaemia immediately under the local protocol. In parallel arrange potassium removal and assess dialysis needs."
+          },
+          "emphasis": [
+            {
+              "uk": "10 одиниць розчинного людського інсуліну короткої дії з 25 г глюкози",
+              "en": "10 units of soluble regular human insulin with 25 g of glucose"
+            },
+            {
+              "uk": "10% глюкозу по 50 мл/год упродовж 5 годин",
+              "en": "10% glucose at 50 mL/hour for 5 hours"
+            }
+          ]
+        },
+        {
+          "title": {
+            "uk": "Два графіки контролю",
+            "en": "Two monitoring schedules"
+          },
+          "body": {
+            "uk": "Після лікування помірної чи тяжкої гіперкаліємії калій може знову підвищитися. Після інсуліну можлива відстрочена гіпоглікемія. Запишіть час лікування й передайте команді наступний час кожного аналізу.\n\nКалій — щонайменше через 1, 2, 4, 6 і 24 години після виявлення й лікування.\nГлюкоза — перед інсуліном і через 30, 60, 90, 120, 180, 240, 300 і 360 хвилин.\n\nЗа погіршення стану або змін ЕКГ перевіряйте показники негайно, поза графіком.",
+            "en": "Potassium may rebound after treatment of moderate or severe hyperkalaemia. Delayed hypoglycaemia can follow insulin. Record treatment time and hand over when each test is next due.\n\nPotassium — at least 1, 2, 4, 6 and 24 hours after recognition and treatment.\nGlucose — before insulin and at 30, 60, 90, 120, 180, 240, 300 and 360 minutes.\n\nWith deterioration or ECG changes, check immediately regardless of the schedule."
+          },
+          "emphasis": [
+            {
+              "uk": "наступний час кожного аналізу",
+              "en": "when each test is next due"
+            }
+          ],
+          "figure": {
+            "id": "guide_crush",
+            "title": {
+              "uk": "Контроль після інсуліну з глюкозою",
+              "en": "Monitoring after insulin and glucose"
+            },
+            "alt": {
+              "uk": "Шкала в годинах. Нуль позначає початок лікування. Між 6 і 24 годинами шкалу скорочено.",
+              "en": "Scale in hours. Zero marks treatment initiation. The interval between 6 and 24 hours is compressed."
+            },
+            "legend": [
+              {
+                "uk": "Ромби — повторні вимірювання калію. Початковий показник уже відомий.",
+                "en": "Diamonds mark potassium rechecks. The initial value is already known."
+              },
+              {
+                "uk": "Кружки — глікемія. Перші дві години контролюйте кожні 30 хвилин, далі щогодини до шостої години.",
+                "en": "Circles mark glucose checks. Monitor every 30 minutes for two hours, then hourly through hour six."
+              }
+            ]
           }
         },
         {
           "title": {
-            "uk": "Реперфузія та калій",
-            "en": "Reperfusion and potassium"
+            "uk": "Інфузія при рабдоміолізі",
+            "en": "Fluid therapy for rhabdomyolysis"
           },
           "body": {
-            "uk": "Розпочніть моніторинг ЕКГ. Якнайшвидше визначте калій, креатинін, креатинкіназу й кислотно-основний стан. Повторюйте дослідження, оскільки ранні показники можуть бути оманливими. За тяжкої гіперкаліємії (K⁺ ≥ 6,5 ммоль/л за UKKA) або характерних змін ЕКГ негайно розпочніть лікування за місцевим невідкладним протоколом. Нормальна ЕКГ не виключає гіперкаліємії.",
-            "en": "Start ECG monitoring. Check potassium, creatinine, creatine kinase and acid–base status as early as possible. Repeat testing because early results can be misleading. Treat severe hyperkalaemia (K⁺ ≥ 6.5 mmol/L per UKKA) or compatible ECG changes immediately under the local emergency protocol. A normal ECG cannot exclude hyperkalaemia."
-          }
+            "uk": "За геморагічного шоку першочергові гемостаз і компоненти крові. За рабдоміолізу без неконтрольованої кровотечі й перевантаження рідиною AAST наводить можливу стартову швидкість ізотонічного кристалоїду 400 мл/год. Добирайте швидкість за перфузією, станом серця й нирок та відповіддю на інфузію.\n\nОрієнтир діурезу — 1–3 мл/кг/год, з верхньою ціллю 300 мл/год. За стійкої анурії припиніть автоматичне збільшення швидкости. Перевірте прохідність сечового катетера, перфузію і баланс рідини. Не призначайте манітол чи бікарбонат рутинно для профілактики ушкодження нирок.",
+            "en": "In haemorrhagic shock prioritise haemostasis and blood products. In rhabdomyolysis without uncontrolled bleeding or fluid overload, AAST describes 400 mL/hour as a possible initial isotonic crystalloid rate. Individualise according to perfusion, cardiac and renal status and response.\n\nAim for urine output of 1–3 mL/kg/hour, with an upper target of 300 mL/hour. Do not keep increasing the rate in persistent anuria. Check urinary catheter patency, perfusion and fluid balance. Avoid routine mannitol or bicarbonate for kidney injury prevention."
+          },
+          "emphasis": [
+            {
+              "uk": "1–3 мл/кг/год",
+              "en": "1–3 mL/kg/hour"
+            }
+          ]
         },
         {
           "title": {
-            "uk": "Інфузії та діурез",
-            "en": "Fluids and urine output"
+            "uk": "Коли потрібні хірург і нефролог",
+            "en": "When to involve surgery and nephrology"
           },
           "body": {
-            "uk": "За геморагічного шоку пріоритет мають гемостаз і компоненти крові. За рабдоміолізу добирайте об’єм ізотонічного кристалоїду за перфузією, діурезом і супутніми хворобами. Якщо анурія зберігається, не збільшуйте інфузію без повторної оцінки через ризик перевантаження рідиною. Не застосовуйте бікарбонат або манітол рутинно для профілактики ушкодження нирок.",
-            "en": "In haemorrhagic shock prioritise bleeding control and blood components. For rhabdomyolysis, titrate isotonic crystalloid to perfusion, urine output and comorbidities. Persistent anuria warrants reassessment before any further fluid escalation to avoid overload. Avoid routine bicarbonate or mannitol for kidney injury prevention."
-          }
-        },
-        {
-          "title": {
-            "uk": "Коли залучати фахівців",
-            "en": "When to escalate"
+            "uk": "За підозри на компартмент-синдром викличте хірурга негайно. Не виконуйте профілактичної фасціотомії лише через тривале стиснення.\n\nЯкщо діяліз недоступний, домовляйтеся про переведення завчасно. За гіперкаліємії, ацидозу, перевантаження рідиною, набряку легень чи уремічних ускладнень, які не вдається усунути медикаментозно, негайно залучіть нефролога або інтенсивіста для замісної ниркової терапії.",
+            "en": "Obtain immediate surgical review for suspected compartment syndrome. Prolonged compression alone does not justify prophylactic fasciotomy.\n\nWhere dialysis is unavailable, plan transfer early. For hyperkalaemia, acidosis, fluid overload, pulmonary oedema or uraemic complications unresponsive to medical treatment, involve nephrology or critical care immediately for renal replacement therapy."
           },
-          "body": {
-            "uk": "За підозри на компартмент-синдром негайно залучіть хірурга. Саме стиснення не є показанням до фасціотомії. Якщо діяліз недоступний, заздалегідь узгодьте переведення. Якщо попри лікування зберігаються гіперкаліємія, ацидоз чи набряк легень, терміново залучіть нефролога або інтенсивіста для замісної ниркової терапії.",
-            "en": "Seek immediate surgical review for suspected compartment syndrome. Compression alone does not warrant fasciotomy. Arrange early transfer if dialysis is unavailable. Refer immediately to nephrology or critical care for kidney replacement therapy if hyperkalaemia, acidosis or pulmonary oedema persists despite treatment."
-          }
+          "emphasis": [
+            {
+              "uk": "не вдається усунути медикаментозно",
+              "en": "unresponsive to medical treatment"
+            }
+          ]
         }
       ],
       "sources": [
@@ -1923,7 +2317,7 @@
         },
         {
           "label": "AAST · Rhabdomyolysis clinical consensus",
-          "url": "https://tsaco.bmj.com/content/7/1/e000836"
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8804685/"
         },
         {
           "label": "NICE NG148 · Acute kidney injury, § 1.5",
@@ -1934,7 +2328,17 @@
           "url": "https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf"
         }
       ],
-      "reviewed": "2026-12-19"
+      "reviewed": "2026-12-19",
+      "case": {
+        "question": {
+          "uk": "Після звільнення кінцівки K⁺ 6,8 ммоль/л, ЕКГ без характерних змін. Через годину після лікування K⁺ 5,4 ммоль/л, діурезу немає. Чи завершувати моніторинг?",
+          "en": "After limb release K⁺ is 6.8 mmol/L without typical ECG changes. One hour after treatment K⁺ is 5.4 mmol/L and there is no urine output. Can monitoring stop?"
+        },
+        "answer": {
+          "uk": "Ні. Переміщення калію в клітини тимчасове. Продовжуйте моніторинг ритму, калію та глікемії, перевірте катетер і баланс рідини. Терміново узгодьте з нефрологом потребу в діялізі та переведення. Не намагайтеся відновити діурез безперервним збільшенням інфузії.",
+          "en": "No. The intracellular shift is temporary. Continue rhythm, potassium and glucose monitoring and check the catheter and fluid balance. Urgently discuss dialysis needs and transfer with nephrology. Avoid escalating fluid indefinitely to force urine output."
+        }
+      }
     },
     {
       "id": "septic-joint",
@@ -2309,48 +2713,127 @@
         "cervical spine",
         "neurogenic shock",
         "spinal decompression",
-        "paraplegia"
+        "paraplegia",
+        "травма спинного мозку",
+        "крижове збереження",
+        "неврологічний рівень",
+        "компресія спинного мозку",
+        "середній артеріальний тиск",
+        "sacral sparing",
+        "deep anal pressure",
+        "cord compression",
+        "MAP augmentation",
+        "AIS"
       ],
       "sections": [
         {
           "title": {
-            "uk": "Першочергові дії",
-            "en": "Immediate priorities"
+            "uk": "Гіпотензія після травми хребта",
+            "en": "Hypotension after spinal trauma"
           },
           "body": {
-            "uk": "Зупиніть масивну кровотечу. Забезпечте прохідність дихальних шляхів, стабілізуючи шийний відділ руками. Обмежте рухи хребта під час переміщення. Контролюйте дихання й гемодинаміку, негайно усувайте гіпоксемію та гіпотензію. За гіпотензії шукайте приховану кровотечу навіть за підозри на нейрогенний шок.",
-            "en": "Control catastrophic bleeding. Maintain the airway with manual in-line cervical stabilisation. Restrict spinal motion during transfers. Monitor breathing and circulation and promptly correct hypoxaemia and hypotension. Look for occult bleeding even when neurogenic shock is suspected."
+            "uk": "Зупиніть загрозливу кровотечу. Відкрийте дихальні шляхи з ручною стабілізацією шийного відділу. Контролюйте вентиляцію, оксигенацію й тиск, негайно коригуйте гіпоксемію та гіпотензію. Під час кожного переміщення узгоджуйте дії команди, щоб обмежити рухи хребта.\n\nШукайте приховану кровотечу навіть за брадикардії й підозри на нейрогенний шок. Обидва механізми можуть поєднуватись. Нову слабкість, розлад чутливости або погіршення дихання одразу повідомте спінальному хірургові чи нейрохірургові.",
+            "en": "Control life-threatening bleeding. Secure the airway with manual cervical stabilisation. Monitor ventilation, oxygenation and pressure and correct hypoxaemia and hypotension immediately. Coordinate every transfer to limit spinal movement.\n\nLook for occult bleeding even with bradycardia and suspected neurogenic shock. Both mechanisms can coexist. Report new weakness, sensory loss or respiratory deterioration to the spine surgeon or neurosurgeon immediately."
+          },
+          "emphasis": [
+            {
+              "uk": "Шукайте приховану кровотечу",
+              "en": "Look for occult bleeding"
+            }
+          ]
+        },
+        {
+          "title": {
+            "uk": "Зафіксуйте вихідний дефіцит",
+            "en": "Establish a neurological baseline"
+          },
+          "body": {
+            "uk": "Зазначте час огляду. Окремо для правого й лівого боку запишіть силу ключових м’язів за шкалою 0–5, чутливість до легкого дотику й уколу. Позначте функції, які неможливо перевірити через біль, перелом чи седацію. Не прирівнюйте їх до нуля.\n\nЩоб оцінити повноту ушкодження, перевірте збереження функцій S4–S5. Врахуйте періанальну чутливість, відчуття глибокого анального тиску та довільне скорочення зовнішнього анального сфінктера. Відсутности рухів у ногах замало для висновку про повне ушкодження.\n\nЗа BOAST підготовлений фахівець заповнює форму ISNCSCI впродовж двох годин від госпіталізації. Повторюйте огляд перед значними втручаннями й після них, а за зміни стану — негайно.",
+            "en": "Record the time. Document key muscle strength on a 0–5 scale, light touch and pinprick on each side separately. Mark functions that pain, fracture or sedation make untestable. Do not score them as zero.\n\nTo assess completeness, check for sacral sparing at S4–S5. Consider perianal sensation, deep anal pressure and voluntary external anal sphincter contraction. Absent leg movement alone cannot establish a complete injury.\n\nBOAST calls for a trained clinician to complete the ISNCSCI chart within two hours of admission. Repeat before and after major interventions and immediately with clinical change."
+          },
+          "emphasis": [
+            {
+              "uk": "збереження функцій S4–S5",
+              "en": "sacral sparing at S4–S5"
+            }
+          ]
+        },
+        {
+          "title": {
+            "uk": "КТ без перелому, але слабкість зберігається",
+            "en": "No fracture on CT, but weakness persists"
+          },
+          "body": {
+            "uk": "За підозри на травму хребта з неврологічним дефіцитом терміново виконайте КТ. Якщо дефіцит може походити зі спинного мозку, потрібна МРТ після КТ, навіть за відсутности видимих кісткових ушкоджень. Щойно стан дозволяє, виконайте МРТ за протоколом спінальної травми. BOAST для травми спинного мозку передбачає обстеження всього хребта.\n\nОцініть рівень і причину компресії, стан дисків, зв’язок і самого спинного мозку. До узгодження тактики зберігайте обмеження рухів. Якщо МРТ недоступна, зв’яжіться з профільним центром одразу, передайте зображення КТ та обидва неврологічні огляди, якщо вони вже виконані.",
+            "en": "Obtain urgent CT for suspected spinal trauma with neurological deficit. If the deficit may arise from cord injury, obtain MRI after CT even if no bony injury is visible. Perform trauma MRI as soon as safe. BOAST specifies whole-spine MRI for traumatic cord injury.\n\nAssess the site and cause of compression, discs, ligaments and the cord itself. Maintain movement restrictions until a plan is agreed. If MRI is unavailable, contact a specialist centre immediately and send the CT images and both neurological assessments if already available."
+          },
+          "emphasis": [
+            {
+              "uk": "МРТ після КТ",
+              "en": "MRI after CT"
+            }
+          ],
+          "figure": {
+            "id": "guide_cord",
+            "title": {
+              "uk": "Чому важливо оцінити м’які тканини",
+              "en": "Why soft tissue imaging matters"
+            },
+            "alt": {
+              "uk": "Сагітальна схема шийного відділу. Спереду — ліворуч. Показано один із можливих механізмів компресії.",
+              "en": "Sagittal diagram of the cervical spine. Anterior is left. One possible mechanism of compression is shown."
+            },
+            "legend": [
+              {
+                "uk": "Тіло хребця.",
+                "en": "Vertebral body."
+              },
+              {
+                "uk": "Міжхребцевий диск.",
+                "en": "Intervertebral disc."
+              },
+              {
+                "uk": "Ліворуч навколо спинного мозку збережено лікворний простір.",
+                "en": "Left panel. The cerebrospinal fluid space around the cord is preserved."
+              },
+              {
+                "uk": "Праворуч матеріал диска виступає в канал і стискає спинний мозок спереду.",
+                "en": "Right panel. Disc material projects into the canal and compresses the cord anteriorly."
+              }
+            ]
           }
         },
         {
           "title": {
-            "uk": "Неврологічний огляд",
-            "en": "Neurological assessment"
+            "uk": "Перфузія спинного мозку в інтенсивній терапії",
+            "en": "Cord perfusion in critical care"
           },
           "body": {
-            "uk": "За нової слабкости або втрати чутливости негайно зв’яжіться з черговим спінальним хірургом чи нейрохірургом. Зафіксуйте час, м’язову силу й чутливість з обох боків. За BOASt повний огляд за ISNCSCI виконує підготовлений фахівець у межах двох годин від госпіталізації. Повторюйте огляд до й після значних втручань.",
-            "en": "New weakness or sensory loss warrants immediate discussion with the on-call spine surgeon or neurosurgeon. Record time, motor strength and sensation bilaterally. BOASt recommends a full ISNCSCI examination by a trained clinician within two hours of admission. Repeat before and after major interventions."
-          }
+            "uk": "Після первинної реанімації та контролю кровотечі погодьте з інтенсивістом ціль середнього артеріяльного тиску (MAP). За гострої травми спинного мозку AO Spine/Praxis пропонують нижню межу 75–80 мм рт. ст. і радять не підвищувати MAP активно понад 90–95 мм рт. ст. Це обмеження стосується штучного підвищення тиску. Самостійне перевищення верхньої межі саме собою не вимагає зниження тиску.\n\nОрієнтовна тривалість підтримки — 3–7 діб від травми. Обидві рекомендації слабкі, певність доказів дуже низька. Індивідуалізуйте ціль з огляду на супутні ушкодження й ризик ускладнень вазопресорної терапії.",
+            "en": "After initial resuscitation and haemorrhage control agree a mean arterial pressure (MAP) goal with critical care. For acute traumatic cord injury AO Spine/Praxis suggest a lower limit of 75–80 mmHg and no active augmentation above 90–95 mmHg. This ceiling applies to augmentation. Spontaneous pressure above it does not by itself mandate lowering MAP.\n\nSuggested support duration is 3–7 days from injury. Both recommendations are weak with very low certainty of evidence. Individualise targets for concurrent injuries and vasopressor complications."
+          },
+          "emphasis": [
+            {
+              "uk": "не підвищувати MAP активно понад 90–95 мм рт. ст.",
+              "en": "no active augmentation above 90–95 mmHg"
+            }
+          ]
         },
         {
           "title": {
-            "uk": "КТ і МРТ",
-            "en": "CT and MRI"
+            "uk": "Маршрут до декомпресії",
+            "en": "Pathway to decompression"
           },
           "body": {
-            "uk": "За підозри на травму хребта з неврологічним дефіцитом терміново виконайте КТ. Якщо дефіцит може пояснюватися ушкодженням спинного мозку, після КТ виконайте МРТ, щойно це стане безпечно, навіть за нормальної КТ. Зберігайте обмеження рухів до узгодження тактики зі фахівцем.",
-            "en": "Obtain urgent CT for suspected spinal injury with neurological deficit. If cord injury could explain the deficit, follow CT with MRI as soon as safe, even when CT appears normal. Continue spinal precautions pending specialist review."
-          }
-        },
-        {
-          "title": {
-            "uk": "Переведення й декомпресія",
-            "en": "Transfer and decompression"
+            "uk": "За гострого ушкодження спинного мозку з показаннями до декомпресії запропонуйте операцію впродовж 24 годин від травми, якщо це медично можливо. За прогресування дефіциту негайно повторно залучіть хірурга. Не чекайте завершення цього інтервалу.\n\nЯкщо втручання на місці неможливе, узгодьте переведення під час реанімації. Передайте час травми, динаміку сили й чутливости, дані про вентиляцію та підтримку тиску. На час очікування визначте відповідальних за контроль дихання, огляд шкіри, захист ділянок тиску й догляд за сечовим міхуром.",
+            "en": "For acute spinal cord injury requiring decompression, offer surgery within 24 hours of injury when medically feasible. Escalate progressive deficits to the surgeon immediately. Do not wait for this interval to elapse.\n\nIf local surgery is unavailable, arrange transfer during resuscitation. Communicate injury time, motor and sensory trends, ventilation and blood pressure support. While awaiting transfer assign responsibility for respiratory monitoring, skin checks, pressure area protection and bladder care."
           },
-          "body": {
-            "uk": "Якщо МРТ чи спінальна хірургія недоступні, одразу узгодьте переведення з профільним центром. За гострої травми спинного мозку з показаннями до декомпресії AO Spine рекомендує виконати її впродовж 24 годин від травми, якщо стан пацієнта дозволяє.",
-            "en": "If MRI or spinal surgery is unavailable, coordinate urgent transfer with a specialist centre. When decompression is indicated for acute traumatic spinal cord injury, AO Spine recommends surgery within 24 hours of injury when medically feasible."
-          }
+          "emphasis": [
+            {
+              "uk": "впродовж 24 годин від травми",
+              "en": "within 24 hours of injury"
+            }
+          ]
         }
       ],
       "sources": [
@@ -2373,9 +2856,27 @@
         {
           "label": "Critical care after spinal cord injury (2021)",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8074850/"
+        },
+        {
+          "label": "ISNCSCI · International Standards, revised 2019",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8152171/"
+        },
+        {
+          "label": "Role of MRI in acute spinal trauma · Traumatic disc herniation",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4957861/"
         }
       ],
-      "reviewed": "2026-12-19"
+      "reviewed": "2026-12-19",
+      "case": {
+        "question": {
+          "uk": "Після гіперекстензії шиї сила розгиначів зап’ястка знизилася з 4 до 2 балів за годину. На КТ немає перелому. МРТ у районній лікарні доступна лише завтра. Чи можна відкласти консультацію?",
+          "en": "After cervical hyperextension, wrist extension declines from grade 4 to grade 2 over an hour. CT shows no fracture. The district hospital has no MRI until tomorrow. Can consultation wait?"
+        },
+        "answer": {
+          "uk": "Ні. Задокументуйте час погіршення, повторіть огляд, перевірте вентиляцію й тиск. Збережіть обмеження рухів, негайно зв’яжіться зі спінальним центром і узгодьте термінове переведення для МРТ та оцінки потреби в декомпресії.",
+          "en": "No. Document when deterioration occurred, repeat the examination and check ventilation and pressure. Maintain spinal movement restrictions, contact the spine centre now and arrange urgent transfer for MRI and assessment for decompression."
+        }
+      }
     }
   ],
   "duty": {

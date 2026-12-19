@@ -14,6 +14,11 @@ index.update({
     'distal-radius': ('guide_radius',4),
     'ankle-fracture': ('guide_ankle',4),
     'dislocations': ('guide_shoulder',3),
+    'polytrauma': ('guide_bleed',4),
+    'pelvis': ('guide_binder',3),
+    'spine': ('guide_cord',4),
+    'crush': ('guide_crush',2),
+    'amputation': ('guide_pack',4),
 })
 def check(pair):
     assert set(pair)=={'uk','en'} and all(v.strip() for v in pair.values())
@@ -45,3 +50,18 @@ for a in data['articles']:
     ids.add(f['id'])
 assert ids==set(art) and len(ids)==len(index)
 print('PASS',len(ids),'illustrated bilingual guides with cases,',sum(n for _,n in index.values()),'landmarks')
+
+# Check translated numeric tokens, not clinical validity. Keep dose and time
+# order in stage 3 so swapped values cannot silently pass a set comparison.
+def numeric_tokens(raw):
+    return re.findall(r'(?:[<>≤≥] *)?[0-9]+(?:\.[0-9]+)?%?',raw.replace(',','.'))
+
+trauma_ids={'polytrauma','pelvis','spine','crush','amputation'}
+for a in data['articles']:
+    if a['id'] not in trauma_ids:
+        continue
+    assert len(set(a['keywords'])) == len(a['keywords'])
+    for pair in [*[s['body'] for s in a['sections']],*a['case'].values()]:
+        assert numeric_tokens(pair['uk']) == numeric_tokens(pair['en']), (a['id'],pair)
+    assert a['sections'][0]['emphasis']
+print('PASS stage 3 numeric tokens, including decimals and thresholds')

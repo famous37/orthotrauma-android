@@ -16,7 +16,7 @@ fs.mkdirSync('review',{recursive:true});
    page.on('pageerror',e=>errors.push(e.message));
    page.on('request',r=>{if(/^https?:/.test(r.url()))errors.push(r.url())});
    const check=async label=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),label);
-   for(const [stage,count] of [['01',3],['02',4]]){
+   for(const [stage,count] of [['01',3],['02',4],['03',5]]){
     await page.goto(pathToFileURL('docs/OrthoTrauma-guides-'+stage+'.html').href);
     await page.evaluate(s=>document.documentElement.style.fontSize=s*100+'%',scale);
     await page.evaluate(()=>document.querySelectorAll('details').forEach(n=>n.open=true));

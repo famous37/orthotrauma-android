@@ -13,6 +13,8 @@ stages = [
      ['open-fracture','acute-compartment-syndrome','limb-arterial-injury']),
     ('Переломи й вивихи', 'Fractures and dislocations',
      ['child-supracondylar-fracture','distal-radius','ankle-fracture','dislocations']),
+    ('Тяжка травма', 'Major trauma',
+     ['polytrauma','pelvis','spine','crush','amputation']),
 ]
 ids = [key for _,_,group in stages for key in group]
 assert sorted(ids) == sorted(articles)
