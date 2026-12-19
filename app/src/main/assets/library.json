@@ -1020,8 +1020,8 @@
             "en": "Haemostasis and transfer"
           },
           "body": {
-            "uk": "Якщо шок зберігається, обмежте візуалізацію дослідженнями, що негайно визначать спосіб гемостазу. Негативне FAST не виключає кровотечі. За відсутности відповіді на реанімацію потрібне невідкладне хірургічне втручання в обсязі контролю ушкоджень. Якщо необхідна допомога недоступна, негайно узгодьте переведення з травмоцентром.",
-            "en": "In persistent shock, limit imaging to studies that immediately guide haemorrhage control. A negative FAST cannot exclude bleeding. Nonresponders with ongoing haemorrhage need emergency damage control surgery. If definitive care is unavailable, coordinate urgent transfer with the trauma centre."
+            "uk": "Якщо шок зберігається, обмежте візуалізацію дослідженнями, що негайно визначать спосіб гемостазу. Негативне FAST не виключає кровотечі. Якщо кровотеча триває й гемодинаміка залишається нестабільною попри відновлення об’єму крові, потрібне невідкладне хірургічне втручання в обсязі контролю ушкоджень. Якщо необхідна допомога недоступна, негайно узгодьте переведення з травмоцентром.",
+            "en": "In persistent shock, limit imaging to studies that immediately guide haemorrhage control. A negative FAST cannot exclude bleeding. Patients with ongoing haemorrhage who remain unstable despite volume resuscitation need emergency damage control surgery. If definitive care is unavailable, coordinate urgent transfer with the trauma centre."
           }
         }
       ],
@@ -1098,8 +1098,8 @@
             "en": "Urgent haemorrhage control"
           },
           "body": {
-            "uk": "Якщо через супутню травму живота потрібна невідкладна лапаротомія, виконайте тампонаду таза. За активної артеріальної кровотечі без показань до лапаротомії залучіть інтервенційного радіолога для емболізації. Якщо вона недоступна й шок триває, терміново розгляньте хірургічну тампонаду та тимчасову стабілізацію. Одразу узгодьте переведення до травмоцентру.",
-            "en": "If abdominal injury requires emergency laparotomy, pack the pelvis. For active arterial pelvic bleeding without a laparotomy indication, involve interventional radiology for embolisation. If unavailable and shock persists, urgently consider surgical packing and temporary skeletal stabilisation. Coordinate trauma centre transfer from the outset."
+            "uk": "За активної артеріальної кровотечі з таза й потреби в невідкладній лапаротомії через травму живота виконайте тампонаду таза. Якщо за такої кровотечі лапаротомію не показано, залучіть інтервенційного радіолога для емболізації. Якщо вона недоступна й шок триває, терміново розгляньте хірургічну тампонаду та тимчасову стабілізацію. Одразу узгодьте переведення до травмоцентру.",
+            "en": "For active arterial pelvic bleeding, pack the pelvis if abdominal injuries require emergency laparotomy. If laparotomy is not indicated, involve interventional radiology for embolisation. If unavailable and shock persists, urgently consider surgical packing and temporary skeletal stabilisation. Coordinate trauma centre transfer from the outset."
           }
         },
         {
@@ -1523,8 +1523,8 @@
             "en": "Knee and popliteal artery"
           },
           "body": {
-            "uk": "Вивих гомілки вправляйте негайно. Навіть після самовправлення за збереженого пульсу можливе ушкодження підколінної артерії. Повторно оцінюйте кровообіг і функцію малогомілкового нерва. За асиметрії пульсу негайно залучіть судинного хірурга й організуйте КТ-ангіографію. За ішемії не затримуйте реваскуляризацію заради знімків. Якщо неможливо відновити кровоплин на місці, терміново організуйте переведення.",
-            "en": "Reduce a tibiofemoral dislocation immediately. Spontaneous reduction and palpable pulses can mask popliteal injury. Serially assess perfusion and peroneal nerve function. Asymmetric pulses require immediate vascular consultation and CT angiography. Imaging must not delay reperfusion in an ischaemic limb. Arrange emergency transfer if local revascularisation is unavailable."
+            "uk": "Вивих гомілки вправляйте негайно. Навіть після самовправлення за збереженого пульсу можливе ушкодження підколінної артерії. Повторно оцінюйте кровообіг і функцію малогомілкового нерва. Якщо пульс асиметричний, нечіткий або є інші ознаки ушкодження артерії, негайно залучіть судинного хірурга й організуйте КТ-ангіографію. За ішемії не затримуйте реваскуляризацію заради знімків. Якщо неможливо відновити кровоплин на місці, терміново організуйте переведення.",
+            "en": "Reduce a tibiofemoral dislocation immediately. Spontaneous reduction and palpable pulses can mask popliteal injury. Serially assess perfusion and peroneal nerve function. Unequal or difficult-to-palpate pulses or other signs of arterial injury require immediate vascular consultation and CT angiography. Imaging must not delay reperfusion in an ischaemic limb. Arrange emergency transfer if local revascularisation is unavailable."
           }
         },
         {
@@ -2157,8 +2157,8 @@
         ]
       },
       "note": {
-        "uk": "Порівняйте обидві кінцівки. Обирайте лише безпечні для цієї травми проби. Новий неврологічний дефіцит чи погіршення перфузії потребують негайної оцінки хірурга. Пульс не виключає компартмент-синдрому.",
-        "en": "Compare both limbs. Test only movements safe for the injury. A new neurological deficit or deteriorating perfusion needs immediate surgical review. A palpable pulse does not exclude compartment syndrome."
+        "uk": "Порівняйте обидві кінцівки. Обирайте лише безпечні для цієї травми проби. Відсутність чи асиметрія пульсу, погіршення перфузії або новий неврологічний дефіцит потребують негайного огляду хірурга. Нормальне капілярне наповнення чи доплерівський сигнал не виключають судинного ушкодження. Пульс не виключає компартмент-синдрому.",
+        "en": "Compare both limbs. Test only movements safe for the injury. Absent or asymmetric pulses, deteriorating perfusion or a new neurological deficit require immediate surgical review. Normal capillary refill or a Doppler signal cannot exclude vascular injury. A palpable pulse does not exclude compartment syndrome."
       },
       "sources": [
         {

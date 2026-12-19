@@ -40,7 +40,12 @@ jobs:
       - name: Compile shared clinical engine
         run: |
           python3 -m pip install Pillow
-          gradle --no-daemon browserProductionWebpack
+          set -euo pipefail
+          if ! gradle --no-daemon browserProductionWebpack 2>&1 | tee "$RUNNER_TEMP/web-build.log"; then
+            grep -Eq 'status code (429|50[0-4])' "$RUNNER_TEMP/web-build.log" || exit 1
+            echo "Retrying with the Google mirror of Maven Central"
+            gradle --no-daemon -PcentralMirror=true browserProductionWebpack
+          fi
       - name: Assemble and validate both languages
         run: |
           python3 assemble.py
@@ -87,7 +92,7 @@ jobs:
           suites=[ET.parse(p).getroot() for p in Path("app/build/test-results/testDebugUnitTest").glob("TEST-*.xml")]
           totals={k:sum(int(s.get(k,"0")) for s in suites) for k in ["tests","failures","errors","skipped"]}
           print("JUnit", totals)
-          assert totals["tests"]>30 and not totals["failures"] and not totals["errors"]
+          assert totals["tests"]>=41 and not totals["skipped"] and not totals["failures"] and not totals["errors"]
           PYTHON
       - name: Sign and verify the permanent identity
         env:
