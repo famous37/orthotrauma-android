@@ -32,12 +32,14 @@ internal object OrthoUi {
     val ListHorizontalPadding = 8.dp
     val ListVerticalPadding = 9.dp
     val ListDividerInset = ListHorizontalPadding + ListIconSlot + ListIconGap
-    val NavigationIndicator = 36.dp
+    val DockHeight = 64.dp
+    val DockGap = 10.dp
+    val DockClearance = DockHeight + DockGap * 2
     val BrandSize = 40.dp
     val ScreenPadding = 16.dp
     val FieldRadius = 14.dp
-    const val LightChromeAlpha = .92f
-    const val DarkChromeAlpha = .93f
+    const val LightChromeAlpha = .81f
+    const val DarkChromeAlpha = .83f
 
     fun typography(fontPercent: Int): Typography {
         val factor = fontPercent.coerceIn(85, 130) / 100f
@@ -178,14 +180,14 @@ internal fun StartModules(
             0 -> t("Чергування","On call")
             1 -> t("Атлас класифікацій","Classification atlas")
             2 -> t("Клінічні калькулятори","Clinical calculators")
-            else -> t("Офлайн-бібліотека","Offline library")
+            else -> t("Статті","Articles")
         }
         val detail = when(i) {
             0 -> if (activeExam) t("Продовжити огляд кінцівок","Continue limb assessment")
                  else t("Невідкладні стани й огляд кінцівок","Emergencies and limb assessment")
             1 -> t("Переломи в дорослих і дітей","Adult and paediatric fractures")
             2 -> t("Шкали, індекси й розрахунки","Scores, indices and calculations")
-            else -> t("Алгоритми й першоджерела","Pathways and references")
+            else -> t("Техніка операцій і реабілітація","Surgical techniques and rehabilitation")
         }
         val action = when(i) { 0 -> onDuty; 1 -> onAtlas; 2 -> onTools; else -> onLibrary }
         Surface(

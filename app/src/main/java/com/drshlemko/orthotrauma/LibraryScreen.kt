@@ -11,6 +11,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -26,7 +27,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.lazy.LazyColumn
@@ -381,9 +381,8 @@ internal fun OfflineReader(
             verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) { OrthoIcon(R.drawable.ic_back, if (uk) "Назад" else "Back") }
             IconButton(onClick = { jump(current - 1) }, enabled = current > 0) {
-                Text("‹", style = type.headlineSmall, modifier = Modifier.semantics {
-                    contentDescription = if (uk) "Попередній розділ" else "Previous section"
-                })
+                OrthoIcon(R.drawable.ic_chevron, if (uk) "Попередній розділ" else "Previous section",
+                    modifier = Modifier.rotate(180f))
             }
             FilledTonalButton(onClick = { showIndex = true },
                 modifier = Modifier.weight(1f).heightIn(min = 48.dp),
@@ -396,9 +395,7 @@ internal fun OfflineReader(
                 }
             }
             IconButton(onClick = { jump(current + 1) }, enabled = current < labels.lastIndex) {
-                Text("›", style = type.headlineSmall, modifier = Modifier.semantics {
-                    contentDescription = if (uk) "Наступний розділ" else "Next section"
-                })
+                OrthoIcon(R.drawable.ic_chevron, if (uk) "Наступний розділ" else "Next section")
             }
             FavoriteButton(title, favorite, lang, onToggle)
         }
@@ -512,7 +509,8 @@ private fun ReaderIndex(labels: List<String>, current: Int, uk: Boolean,
                             .semantics { selected = active }.clickable { choose(index) }
                             .heightIn(min = 48.dp).padding(horizontal = 12.dp, vertical = 10.dp),
                             horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            Text(if (index == 0) "↑" else index.toString().padStart(2, '0'),
+                            if (index == 0) OrthoIcon(R.drawable.ic_up, null, tint = colors.primary)
+                            else Text(index.toString().padStart(2, '0'),
                                 color = colors.primary, style = MaterialTheme.typography.labelLarge)
                             Text(labels[index], style = MaterialTheme.typography.bodyLarge,
                                 fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal)

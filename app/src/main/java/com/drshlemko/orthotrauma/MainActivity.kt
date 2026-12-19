@@ -20,7 +20,9 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.Image
 import androidx.compose.ui.res.painterResource
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.animateColorAsState
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.slideInVertically
@@ -114,7 +116,7 @@ class MainActivity:ComponentActivity(){
 private data class Section(val uk:String,val en:String,val path:String,val icon:Int)
 private val sections=listOf(
  Section("Клінічні теми","Clinical Topics","p/dr.html",R.drawable.nav_clinical),
- Section("AO Surgery Reference","AO Surgery Reference","p/blog-page_23.html",R.drawable.nav_ao),
+ Section("Бібліотека","Library","p/blog-page_23.html",R.drawable.nav_ao),
  Section("Реабілітація","Rehabilitation","search/label/"+Uri.encode("Реабілітація"),R.drawable.nav_rehab),
  Section("Анатомія людини","Human Anatomy","p/human-anatomy-atlas-muscles-vessels.html",R.drawable.nav_anatomy),
  Section("Ігри з ортопедії","Orthopaedic Games","search/label/Games",R.drawable.nav_games),
@@ -135,6 +137,8 @@ private val sections=listOf(
  val panel=if(dark)Color(0xFF192B30) else Color(0xFFE8F1EF)
  val accent=if(dark)Color(0xFFB1E8DD) else Color(0xFF125B53)
  var page by rememberSaveable{mutableStateOf("home")}
+ var settingsOrigin by rememberSaveable { mutableStateOf("home") }
+ var webQuery by rememberSaveable { mutableStateOf("") }
  var query by rememberSaveable{mutableStateOf("")}
  var library by remember { mutableStateOf<List<LibraryItem>?>(null) }
  var duty by remember { mutableStateOf<DutyConfig?>(null) }
@@ -169,6 +173,7 @@ private val sections=listOf(
  var returnPage by rememberSaveable { mutableStateOf("home") }
  val article = guides.firstOrNull { it.key == articleKey }
  val homeState = rememberLazyListState()
+ val browserState = rememberLazyListState()
  val articlesState = rememberLazyListState()
  val savedState = rememberLazyListState()
  fun toggleFavorite(key: String) {
@@ -193,7 +198,11 @@ private val sections=listOf(
  LaunchedEffect(dark,immersive){(context as? MainActivity)?.bars(dark,immersive)}
  var moreMenu by remember{mutableStateOf(false)}
  var canForward by remember{mutableStateOf(false)}
- val chrome=bg.copy(alpha=if(dark)OrthoUi.DarkChromeAlpha else OrthoUi.LightChromeAlpha)
+ val chrome=when {
+  theme=="amoled" -> Color(0xFF111D1F).copy(alpha=.85f)
+  dark -> Color(0xFF1F343A).copy(alpha=OrthoUi.DarkChromeAlpha)
+  else -> Color.White.copy(alpha=OrthoUi.LightChromeAlpha)
+ }
  val earlyWebInsets=remember { runCatching { WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT) }.getOrDefault(false) }
  var webNavVisible by rememberSaveable{mutableStateOf(true)}
  LaunchedEffect(page,immersive){webNavVisible=true}
@@ -286,12 +295,20 @@ private val sections=listOf(
   }
  }
  fun calculatorList() { directTool = null; keyboard?.hide(); page = "calculators" }
+ fun goHome() {
+  keyboard?.hide()
+  if(page=="home"){query="";scope.launch{homeState.animateScrollToItem(0)}}
+  page="home"
+ }
  fun back() {
   when {
    customView != null -> { val cb=customCallback;customCallback=null;customView=null;cb?.onCustomViewHidden() }
    full -> full = false
    page == "web" && web?.canGoBack() == true -> historyStep(-1)
    page == "web" -> page = webOrigin
+   page == "settings" -> page = settingsOrigin
+   page == "history" -> page = "browser"
+   page == "browser" && webQuery.isNotEmpty() -> webQuery = ""
    page == "reading" || (page == "calculators" && directTool != null) -> page = returnPage
    page == "atlas" -> page = atlasOrigin
    page == "exam" -> page = "duty"
@@ -301,7 +318,7 @@ private val sections=listOf(
  }
  BackHandler(page!="home" || full || customView!=null || query.isNotEmpty()) { back() }
  fun bookmark(){if(!trusted(Uri.parse(currentUrl)))return;saved=if(saved.any{it.url==currentUrl})saved.filterNot{it.url==currentUrl}else listOf(SavedPage(currentTitle,currentUrl))+saved;prefs.edit().putString("web_bookmarks",encodeSaved(saved)).apply()}
- fun search(){if(query.isNotBlank())open(SITE+"search?q="+Uri.encode(query.trim()))}
+ fun search(){if(webQuery.isNotBlank())open(SITE+"search?q="+Uri.encode(webQuery.trim()))}
  fun share(){context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,currentTitle+"\n"+currentUrl),null))}
  val colors=if(dark)darkColorScheme(primary=accent,onPrimary=Color(0xFF103733),primaryContainer=Color(0xFF244B47),onPrimaryContainer=Color(0xFFC6F1E9),secondary=accent,secondaryContainer=Color(0xFF28413E),onSecondaryContainer=Color(0xFFD1E8E3),surface=bg,background=bg,onSurface=Color(0xFFE5F0EE),onBackground=Color(0xFFE5F0EE),surfaceVariant=panel,onSurfaceVariant=Color(0xFFD1E2DF),outline=Color(0xFF708984))else lightColorScheme(primary=accent,onPrimary=Color.White,primaryContainer=Color(0xFFD6EBE5),onPrimaryContainer=Color(0xFF144B45),secondary=accent,secondaryContainer=Color(0xFFDCECE7),onSecondaryContainer=Color(0xFF184842),surface=bg,background=bg,onSurface=Color(0xFF142B29),onBackground=Color(0xFF142B29),surfaceVariant=panel,onSurfaceVariant=Color(0xFF344D49),outline=Color(0xFF819994))
  val typography=remember(fontPercent){OrthoUi.typography(fontPercent)}
@@ -310,8 +327,8 @@ private val sections=listOf(
   AlertDialog(
    onDismissRequest={showGestures=false},
    title={Text(t("Жести у браузері","Browser gestures"))},
-   text={Text(t("Проведіть по заголовку сторінки вправо, щоб повернутися, або вліво, щоб перейти вперед. Для зміни масштабу зведіть або розведіть два пальці на сторінці.",
-    "Swipe the page title right to go back or left to go forward. Pinch or spread two fingers on the page to zoom."))},
+   text={Text(t("Проведіть по назві OrthoTrauma вправо, щоб повернутися, або вліво, щоб перейти вперед. Для зміни масштабу зведіть або розведіть два пальці на сторінці.",
+    "Swipe the OrthoTrauma title right to go back or left to go forward. Pinch or spread two fingers on the page to zoom."))},
    confirmButton={TextButton(onClick={showGestures=false}){Text(t("Зрозуміло","Got it"))}}
   )
  }
@@ -347,58 +364,84 @@ private val sections=listOf(
   containerColor=Color.Transparent,
   contentWindowInsets=WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal),
   topBar={
-   if(!immersive)Surface(color=Color.Transparent,contentColor=colors.onSurface,tonalElevation=0.dp,shadowElevation=0.dp){
-    Row(Modifier.fillMaxWidth().background(chrome).windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Top+WindowInsetsSides.Horizontal)).height(48.dp).padding(horizontal=4.dp),verticalAlignment=Alignment.CenterVertically){
-     if(page=="web")ChromeIcon(R.drawable.ic_back,t("Назад","Back")){back()}
-     if(page!="web"){Image(painterResource(R.drawable.brand_tree),null,Modifier.padding(horizontal=4.dp).size(OrthoUi.BrandSize))}
-     if(page=="web" && canForward && LocalConfiguration.current.screenWidthDp>=380)
-      ChromeIcon(R.drawable.ic_forward,t("Вперед","Forward")){historyStep(1)}
-     val titleModifier=if(page=="web") Modifier.height(48.dp).historySwipe(::historyStep).wrapContentHeight(Alignment.CenterVertically) else Modifier
-     Text(if(page=="web")currentTitle else "OrthoTrauma",Modifier.weight(1f).then(titleModifier).padding(start=if(page=="web")0.dp else 3.dp),maxLines=1,overflow=TextOverflow.Ellipsis,style=MaterialTheme.typography.titleLarge,color=colors.onSurface)
-     if(page=="web"){
-      ChromeIcon(if(saved.any{it.url==currentUrl})R.drawable.ic_bookmark_on else R.drawable.ic_bookmark,t("Закладка","Bookmark"),tint=if(saved.any{it.url==currentUrl})accent else colors.onSurface){bookmark()}
-      ChromeIcon(R.drawable.ic_fullscreen,t("На весь екран","Full screen")){moreMenu=false;full=true}
-      Box{
-       ChromeIcon(R.drawable.ic_more,t("Дії","Actions")){moreMenu=true}
-       DropdownMenu(expanded=moreMenu,onDismissRequest={moreMenu=false}){
-        DropdownMenuItem(text={Text(t("Вперед","Forward"))},leadingIcon={OrthoIcon(R.drawable.ic_forward,null)},enabled=canForward,onClick={moreMenu=false;historyStep(1)})
-        DropdownMenuItem(text={Text(t("Оновити","Reload"))},leadingIcon={OrthoIcon(R.drawable.ic_reload,null)},onClick=::retryPage)
-        DropdownMenuItem(text={Text(t("Збільшити","Zoom in"))},leadingIcon={OrthoIcon(R.drawable.ic_zoom_in,null)},enabled=browserError==null,onClick={moreMenu=false;web?.zoomIn()})
-        DropdownMenuItem(text={Text(t("Зменшити","Zoom out"))},leadingIcon={OrthoIcon(R.drawable.ic_zoom_out,null)},enabled=browserError==null,onClick={moreMenu=false;web?.zoomOut()})
-        DropdownMenuItem(text={Text(t("Жести у браузері","Browser gestures"))},leadingIcon={OrthoIcon(R.drawable.ic_gesture,null)},onClick={moreMenu=false;showGestures=true})
-        DropdownMenuItem(text={Text(t("Поділитися","Share"))},leadingIcon={OrthoIcon(R.drawable.ic_share,null)},onClick={moreMenu=false;share()})
-        DropdownMenuItem(text={Text(t("Відкрити у браузері","Open in browser"))},leadingIcon={OrthoIcon(R.drawable.ic_external,null)},onClick={moreMenu=false;context.openExternal(currentUrl)})
+   if(!immersive) {
+    BoxWithConstraints(Modifier.fillMaxWidth()
+      .background(Brush.verticalGradient(listOf(bg,Color.Transparent)))
+      .windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.displayCutout)
+        .only(WindowInsetsSides.Top+WindowInsetsSides.Horizontal))
+      .padding(horizontal=12.dp,vertical=8.dp),contentAlignment=Alignment.Center) {
+     val room=maxWidth
+     val webPage=page=="web"
+     val showBack=webPage && room>=314.dp
+     val showPin=webPage && room>=374.dp
+     val favoritePage=saved.any{it.url==currentUrl}
+     val bookmarkIcon=if(favoritePage) R.drawable.ic_bookmark_on else R.drawable.ic_bookmark
+     val bookmarkLabel=if(favoritePage)t("Видалити закладку","Remove bookmark") else t("Додати закладку","Add bookmark")
+     Row(Modifier.widthIn(max=900.dp).fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
+      FloatingPanel(chrome) {
+       Row(verticalAlignment=Alignment.CenterVertically) {
+        TextButton(onClick={mode=if(lang=="uk")"en" else "uk";prefs.edit().putString("language",mode).apply()},
+          contentPadding=PaddingValues(0.dp),modifier=Modifier.size(48.dp)
+           .semantics{contentDescription=if(lang=="uk")"Switch to English" else "Перемкнути українською"}) {
+         Text(if(lang=="uk")"UA" else "EN",fontSize=15.sp,fontWeight=FontWeight.Bold,maxLines=1)
+        }
+        if(showBack)ChromeIcon(R.drawable.ic_back,t("Назад","Back")){back()}
+        if(showPin)ChromeIcon(bookmarkIcon,bookmarkLabel,tint=if(favoritePage)accent else colors.onSurface){bookmark()}
+        Box {
+         ChromeIcon(R.drawable.ic_more,t("Дії","Actions")){moreMenu=true}
+         DropdownMenu(expanded=moreMenu,onDismissRequest={moreMenu=false}) {
+          if(webPage) {
+           Text(currentTitle,Modifier.widthIn(max=264.dp).padding(horizontal=16.dp,vertical=8.dp),
+             style=typography.labelLarge,color=colors.primary,maxLines=2,overflow=TextOverflow.Ellipsis)
+           if(!showBack)DropdownMenuItem(text={Text(t("Назад","Back"))},leadingIcon={OrthoIcon(R.drawable.ic_back,null)},onClick={moreMenu=false;back()})
+           if(!showPin)DropdownMenuItem(text={Text(bookmarkLabel)},leadingIcon={OrthoIcon(bookmarkIcon,null)},onClick={moreMenu=false;bookmark()})
+           DropdownMenuItem(text={Text(t("На весь екран","Full screen"))},leadingIcon={OrthoIcon(R.drawable.ic_fullscreen,null)},onClick={moreMenu=false;full=true})
+           DropdownMenuItem(text={Text(t("Вперед","Forward"))},leadingIcon={OrthoIcon(R.drawable.ic_forward,null)},enabled=canForward,onClick={moreMenu=false;historyStep(1)})
+           DropdownMenuItem(text={Text(t("Оновити","Reload"))},leadingIcon={OrthoIcon(R.drawable.ic_reload,null)},onClick=::retryPage)
+           DropdownMenuItem(text={Text(t("Збільшити","Zoom in"))},leadingIcon={OrthoIcon(R.drawable.ic_zoom_in,null)},enabled=browserError==null,onClick={moreMenu=false;web?.zoomIn()})
+           DropdownMenuItem(text={Text(t("Зменшити","Zoom out"))},leadingIcon={OrthoIcon(R.drawable.ic_zoom_out,null)},enabled=browserError==null,onClick={moreMenu=false;web?.zoomOut()})
+           DropdownMenuItem(text={Text(t("Жести у браузері","Browser gestures"))},leadingIcon={OrthoIcon(R.drawable.ic_gesture,null)},onClick={moreMenu=false;showGestures=true})
+           DropdownMenuItem(text={Text(t("Поділитися","Share"))},leadingIcon={OrthoIcon(R.drawable.ic_share,null)},onClick={moreMenu=false;share()})
+           DropdownMenuItem(text={Text(t("Відкрити у браузері","Open in browser"))},leadingIcon={OrthoIcon(R.drawable.ic_external,null)},onClick={moreMenu=false;context.openExternal(currentUrl)})
+           HorizontalDivider()
+          }
+          DropdownMenuItem(text={Text(if(dark)t("Світла тема","Light theme") else t("Темна тема","Dark theme"))},
+           leadingIcon={OrthoIcon(if(dark)R.drawable.ic_sun else R.drawable.ic_moon,null)},
+           onClick={moreMenu=false;theme=if(dark)"light" else "dark";prefs.edit().putString("theme",theme).apply()})
+          DropdownMenuItem(text={Text(t("Налаштування","Settings"))},
+           leadingIcon={OrthoIcon(R.drawable.nav_bottom_settings,null)},
+           onClick={moreMenu=false;keyboard?.hide();if(page!="settings"){settingsOrigin=page;page="settings"}})
+         }
+        }
+       }
+      }
+      Spacer(Modifier.width(8.dp))
+      Box(Modifier.weight(1f),contentAlignment=Alignment.CenterEnd) {
+       FloatingPanel(chrome) {
+        val gesture=if(webPage)Modifier.historySwipe(::historyStep) else Modifier.clickable { goHome() }
+        Row(gesture.height(48.dp).padding(start=7.dp,end=13.dp),verticalAlignment=Alignment.CenterVertically,
+          horizontalArrangement=Arrangement.spacedBy(6.dp)) {
+         Image(painterResource(R.drawable.brand_tree),null,Modifier.size(34.dp)
+          .clip(RoundedCornerShape(50)).background(Color(0xFFF3F9F7)).padding(2.dp))
+         Text("OrthoTrauma",maxLines=1,overflow=TextOverflow.Ellipsis,
+          style=typography.titleMedium,fontSize=if(room<350.dp)15.sp else 17.sp,
+          fontWeight=FontWeight.SemiBold,letterSpacing=(-.3).sp)
+        }
        }
       }
      }
-     TextButton(onClick={mode=if(lang=="uk")"en" else "uk";prefs.edit().putString("language",mode).apply()},contentPadding=PaddingValues(horizontal=5.dp),modifier=Modifier.widthIn(min=OrthoUi.TouchTarget).heightIn(min=OrthoUi.TouchTarget).semantics{contentDescription=if(lang=="uk")"Switch to English" else "Перемкнути українською"}){
-      Surface(shape=RoundedCornerShape(10.dp),color=colors.primaryContainer.copy(alpha=.75f)){
-       Text(if(lang=="uk")"UA" else "EN",color=colors.primary,modifier=Modifier.padding(horizontal=7.dp,vertical=5.dp),style=MaterialTheme.typography.labelLarge)
-      }
-     }
-
     }
    }
   },
   bottomBar={
-   if(!immersive)Surface(color=Color.Transparent,contentColor=colors.onSurface,tonalElevation=0.dp,shadowElevation=0.dp){
-    Column(Modifier.fillMaxWidth()) {
-     AnimatedVisibility(visible=page!="web"||webNavVisible,enter=expandVertically(expandFrom=Alignment.Bottom,animationSpec=tween(180))+fadeIn(tween(150)),exit=shrinkVertically(shrinkTowards=Alignment.Bottom,animationSpec=tween(180))+fadeOut(tween(130))){
-     Column(Modifier.fillMaxWidth().background(chrome).windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Bottom+WindowInsetsSides.Horizontal))){
-     Row(Modifier.fillMaxWidth().height(48.dp).padding(horizontal=8.dp),horizontalArrangement=Arrangement.SpaceEvenly,verticalAlignment=Alignment.CenterVertically){
-      @Composable fun nav(icon:Int,label:String,active:Boolean,onClick:()->Unit){
-       val tint by animateColorAsState(if(active)accent else colors.onSurface,tween(150),label="navTint")
-       val fill by animateColorAsState(if(active)colors.primaryContainer.copy(alpha=.90f)else Color.Transparent,tween(150),label="navFill")
-       IconButton(onClick=onClick,modifier=Modifier.size(OrthoUi.TouchTarget).semantics{selected=active}){Box(Modifier.width(46.dp).height(OrthoUi.NavigationIndicator),contentAlignment=Alignment.Center){Box(Modifier.matchParentSize().clip(RoundedCornerShape(50)).background(fill));OrthoIcon(icon,label,modifier=Modifier.align(Alignment.Center),size=OrthoUi.NavigationIcon,tint=tint)}}
-      }
-      nav(R.drawable.nav_bottom_home,t("Головна","Home"),page in setOf("home","articles","reading","duty","exam","atlas")){if(page=="home"){query="";scope.launch { homeState.animateScrollToItem(0) }};page="home"}
-      nav(R.drawable.nav_bottom_web,t("Вебсайт","Website"),page=="web"){if(page!="web"){webOrigin=page;page="web";keyboard?.hide()}}
-      nav(R.drawable.nav_bottom_saved,t("Закладки","Bookmarks"),page=="saved"){page="saved"}
-      nav(R.drawable.nav_bottom_calc,t("Калькулятори","Calculators"),page=="calculators"){if(page!="calculators")calculatorList()}
-      nav(R.drawable.nav_bottom_settings,t("Налаштування","Settings"),page=="settings"){page="settings"}
-     }
-     }
-     }
+   if(!immersive) {
+    AnimatedVisibility(visible=page!="web"||webNavVisible,
+      enter=expandVertically(expandFrom=Alignment.Bottom,animationSpec=tween(180))+fadeIn(tween(150)),
+      exit=shrinkVertically(shrinkTowards=Alignment.Bottom,animationSpec=tween(180))+fadeOut(tween(130))) {
+     FloatingDock(page,lang,chrome,home=::goHome,
+       browser={keyboard?.hide();if(page=="browser")scope.launch{browserState.animateScrollToItem(0)};page="browser"},
+       saved={keyboard?.hide();page="saved"},
+       tools={if(page!="calculators")calculatorList()})
     }
    }
   }
@@ -408,7 +451,7 @@ private val sections=listOf(
    val overlay=ownSite&&earlyWebInsets
    // Fixed geometry from the first frame. Do not wait for onPageFinished or CSS callbacks.
    val top=if(immersive)0.dp else padding.calculateTopPadding()
-   val bottom=if(immersive)0.dp else WindowInsets.navigationBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Bottom).asPaddingValues().calculateBottomPadding()+48.dp
+   val bottom=if(immersive)0.dp else WindowInsets.navigationBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Bottom).asPaddingValues().calculateBottomPadding()+OrthoUi.DockClearance
    val clearance=BrowserClearance(top.value,bottom.value)
    val latestLang by rememberUpdatedState(lang)
    Box(Modifier.fillMaxSize().then(if(immersive||overlay)Modifier else Modifier.padding(top=top,bottom=padding.calculateBottomPadding()))){
@@ -590,7 +633,7 @@ private val sections=listOf(
          OrthoIcon(R.drawable.ic_reload,null);Spacer(Modifier.width(6.dp))
          Text(t("Спробувати знову","Retry"))
         }
-        TextButton(onClick={full=false;page="articles"}){Text(t("Офлайн-бібліотека","Offline library"))}
+        TextButton(onClick={full=false;page="articles"}){Text(t("Статті","Articles"))}
         TextButton(onClick={full=false;openAtlas(null)}){Text(t("Атлас класифікацій","Classification atlas"))}
        }
       }
@@ -632,6 +675,7 @@ private val sections=listOf(
    val otherState = key(page) { rememberLazyListState() }
    val state = when(page) {
     "home" -> homeState
+    "browser" -> browserState
     "articles" -> articlesState
     "saved" -> savedState
     else -> otherState
@@ -643,12 +687,12 @@ private val sections=listOf(
     Text(t("Не вдалося відкрити офлайн-бібліотеку.","Could not open the offline library."),color=colors.error)
    }
    if(page=="home"){
-    item{Text(t("Клінічний довідник","Clinical Reference"),style=MaterialTheme.typography.headlineSmall);Text("Dr. Vasyl Shlemko",style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}
+    item{Text(t("Клінічний довідник","Clinical Reference"),style=MaterialTheme.typography.headlineSmall);Text(t("Ортопедія та травматологія","Orthopaedic & trauma surgery"),style=typography.bodyMedium,color=colors.onSurfaceVariant)}
     item {
      OutlinedTextField(query,{ query = it },Modifier.fillMaxWidth(),
       shape=RoundedCornerShape(OrthoUi.FieldRadius),singleLine=true,
       textStyle=MaterialTheme.typography.bodyLarge,
-      placeholder={Text(t("Класифікації, шкали, статті","Classifications, scores, articles"))},
+      placeholder={Text(t("Пошук на пристрої","Search on device"))},
       leadingIcon={OrthoIcon(R.drawable.ic_search,null)},
       trailingIcon={if(query.isNotEmpty()) IconButton(onClick={query=""}){
        OrthoIcon(R.drawable.ic_close,t("Очистити пошук","Clear search"))
@@ -658,11 +702,6 @@ private val sections=listOf(
     }
     if (query.isNotBlank()) {
      item {
-      TextButton(onClick={search()}) {
-       OrthoIcon(R.drawable.nav_web,null,size=OrthoUi.SmallIcon)
-       Spacer(Modifier.width(6.dp))
-       Text(t("Пошук на сайті","Search website"))
-      }
       Text(t("На пристрої","On device") + " · " + results.size,style=MaterialTheme.typography.labelLarge,color=colors.primary)
      }
      if (library == null && !libraryFailed) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
@@ -688,29 +727,49 @@ private val sections=listOf(
      }
      libraryRows(pinned.take(4),favorites,lang,::openEntry,::toggleFavorite)
     }
-    item{FilledTonalButton(onClick={open(SITE)},modifier=Modifier.fillMaxWidth(),shape=RoundedCornerShape(16.dp)){OrthoIcon(R.drawable.nav_web,null,size=OrthoUi.ActionIcon);Spacer(Modifier.width(10.dp));Text(t("Усі публікації · drshlemko.com","All publications · drshlemko.com"));Spacer(Modifier.weight(1f));OrthoIcon(R.drawable.ic_chevron,null,size=OrthoUi.Chevron)}}
-    item{Spacer(Modifier.height(8.dp));Text(t("На сайті","On the website"),style=MaterialTheme.typography.labelLarge,color=colors.primary)}
+    }
+   } else if (page=="browser") {
+    item { Text(t("Браузер","Browser"),style=typography.headlineSmall) }
+    item {
+     OutlinedTextField(webQuery,{webQuery=it},Modifier.fillMaxWidth(),singleLine=true,
+      shape=RoundedCornerShape(OrthoUi.FieldRadius),
+      placeholder={Text(t("Пошук на drshlemko.com","Search drshlemko.com"),maxLines=1,overflow=TextOverflow.Ellipsis)},
+      leadingIcon={OrthoIcon(R.drawable.ic_search,null)},
+      trailingIcon={IconButton(onClick=::search,enabled=webQuery.isNotBlank()){
+       OrthoIcon(R.drawable.ic_forward,t("Шукати на сайті","Search website"))
+      }},
+      keyboardOptions=KeyboardOptions(imeAction=ImeAction.Search),
+      keyboardActions=KeyboardActions(onSearch={search()}))
+    }
+    if(serial>0 && browserError==null && (currentUrl!=SITE || currentTitle!="OrthoTrauma")) item {
+     OrthoListRow(R.drawable.ic_history,t("Продовжити перегляд","Continue browsing"),currentTitle) {
+      keyboard?.hide();webOrigin="browser";page="web"
+     }
+    }
+    item {
+     OrthoListRow(R.drawable.nav_web,t("Усі публікації","All publications"),"drshlemko.com",highlighted=true){open(SITE)}
+    }
     items(sections,key={it.path}){section->
      OrthoListRow(section.icon,if(lang=="uk")section.uk else section.en){open(SITE+section.path)}
      OrthoListDivider()
     }
-    item{TextButton(onClick={page="history"}){OrthoIcon(R.drawable.ic_history,null,size=OrthoUi.SmallIcon);Spacer(Modifier.width(8.dp));Text(t("Історія перегляду","Browsing history"))}}
-    item{TextButton(onClick={open(SITE+"p/blog-page_20.html")}){Text(t("Про автора","About the author"))}}
-    }
+    item { OrthoListRow(R.drawable.ic_info,t("Про автора","About the author"),"Dr. Vasyl Shlemko"){open(SITE+"p/blog-page_20.html")} }
+    item { OrthoListRow(R.drawable.ic_history,t("Історія перегляду","Browsing history")){keyboard?.hide();page="history"} }
    } else if (page == "articles" || page == "reading") {
     item {
      TextButton(onClick=::back) {
       OrthoIcon(R.drawable.ic_back,null)
       Text(t("Назад","Back"))
      }
-     Text(t("Офлайн-бібліотека","Offline library"),style=MaterialTheme.typography.headlineSmall)
+     Text(t("Статті","Articles"),style=MaterialTheme.typography.headlineSmall)
     }
     if (library == null && !libraryFailed) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
     libraryRows(guides,favorites,lang,::openEntry,::toggleFavorite)
    }else if(page=="saved"||page=="history"){
     item{
      Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
-      Text(if(page=="saved")t("Закладки","Bookmarks") else t("Історія","History"),Modifier.weight(1f),style=MaterialTheme.typography.headlineSmall)
+      if(page=="history")ChromeIcon(R.drawable.ic_back,t("Назад","Back")){back()}
+      Text(if(page=="saved")t("Обране","Saved") else t("Історія","History"),Modifier.weight(1f),style=MaterialTheme.typography.headlineSmall)
       if(page=="history"){
        IconButton(onClick={clearHistoryDialog=true},enabled=history.isNotEmpty(),modifier=Modifier.size(OrthoUi.TouchTarget)){
         OrthoIcon(R.drawable.ic_trash,t("Очистити всю історію","Clear all history"),size=OrthoUi.ActionIcon)
@@ -720,14 +779,19 @@ private val sections=listOf(
     }
     val list=if(page=="saved")saved else history
     if(page == "saved" && pinned.isNotEmpty()) {
-     item { Text(t("Обране","Favorites"),style=MaterialTheme.typography.labelLarge,color=colors.primary) }
+     item { Text(t("На пристрої","On device"),style=MaterialTheme.typography.labelLarge,color=colors.primary) }
      libraryRows(pinned,favorites,lang,::openEntry,::toggleFavorite)
      if (list.isNotEmpty()) item { Text(t("Вебсторінки","Web pages"),style=MaterialTheme.typography.labelLarge,color=colors.primary) }
     }
     if(list.isEmpty() && (page=="history" || favorites.isEmpty()))item{Text(t("Поки що порожньо","Nothing here yet"),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}
     items(list,key={it.url}){s->Surface(onClick={open(s.url)},shape=RoundedCornerShape(12.dp),color=Color.Transparent,contentColor=colors.onSurface){Row(Modifier.fillMaxWidth().padding(12.dp),verticalAlignment=Alignment.CenterVertically){Text(s.title,Modifier.weight(1f),style=MaterialTheme.typography.titleMedium);IconButton(onClick={if(page=="saved"){saved=saved.filterNot{it.url==s.url};prefs.edit().putString("web_bookmarks",encodeSaved(saved)).apply()}else{history=history.filterNot{it.url==s.url};prefs.edit().putString("web_history",encodeSaved(history)).apply()}}){OrthoIcon(R.drawable.ic_close,t("Видалити","Remove"),size=OrthoUi.ActionIcon)}}}}
    }else{
-    item{Text(t("Налаштування","Settings"),style=MaterialTheme.typography.headlineSmall)}
+    item {
+     Row(verticalAlignment=Alignment.CenterVertically) {
+      ChromeIcon(R.drawable.ic_back,t("Назад","Back")){back()}
+      Text(t("Налаштування","Settings"),style=typography.headlineSmall)
+     }
+    }
     item{Text(t("Оформлення","Appearance"),style=MaterialTheme.typography.titleMedium);FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp)){listOf("system" to t("Система","System"),"light" to t("Світла","Light"),"dark" to t("Темна","Dark"),"amoled" to "AMOLED").forEach{(v,label)->OrthoChoiceChip(selected=theme==v,onClick={theme=v;prefs.edit().putString("theme",v).apply()},label={Text(label)})}}}
     item{Text(t("Розмір шрифту","Font size"),style=MaterialTheme.typography.titleMedium);Text("$fontPercent%",color=accent,style=MaterialTheme.typography.bodyLarge);Slider(value=fontPercent.toFloat(),onValueChange={fontPercent=it.toInt();prefs.edit().putInt("font_percent",fontPercent).apply()},valueRange=85f..130f,steps=8);Text(t("Оцінка стану пацієнта","Patient assessment"),style=MaterialTheme.typography.bodyLarge);TextButton(onClick={fontPercent=100;prefs.edit().putInt("font_percent",100).apply()}){Text(t("Стандартний розмір","Default size"))}}
     
@@ -757,7 +821,7 @@ private val sections=listOf(
      }
     }
     item{OrthoListRow(R.drawable.ic_info,t("Політика конфіденційності","Privacy policy")){privacyDialog=true}}
-    item{TextButton(onClick={open(SITE)}){Text("drshlemko.com")};Text(t("Професійний освітній ресурс. Не є медичним виробом і не призначений для діагностики, лікування, виліковування чи профілактики захворювань. За медичною порадою звертайтеся до кваліфікованого фахівця.","Professional educational resource. Not a medical device; does not diagnose, treat, cure or prevent any medical condition. Consult a qualified healthcare professional for medical advice."),style=MaterialTheme.typography.bodySmall)}
+    item{Text(t("Професійний освітній ресурс. Не є медичним виробом і не призначений для діагностики, лікування, виліковування чи профілактики захворювань. За медичною порадою звертайтеся до кваліфікованого фахівця.","Professional educational resource. Not a medical device; does not diagnose, treat, cure or prevent any medical condition. Consult a qualified healthcare professional for medical advice."),style=MaterialTheme.typography.bodySmall)}
    }
    }
    }
