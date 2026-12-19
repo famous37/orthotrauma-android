@@ -2,6 +2,7 @@
 from pathlib import Path
 from subprocess import check_output, TimeoutExpired, CalledProcessError
 from xml.etree import ElementTree as ET
+import os
 import re
 from reader_display import bounds as camera_bounds, shell
 import time
@@ -151,35 +152,45 @@ def check(theme):
     assert pick(n,*brand) and pick(n,*home)
     print("PASS",theme,"status bar, browser, dock, contents, reveal, exit",flush=True)
 
-def browser_article():
-    # Exercise the installed WebView when the public page is reachable on CI.
-    # This page is on the site's article path and is long enough for a swipe.
+def browser_article(theme):
+    adb("shell","cmd","uimode","night","yes" if theme=="dark" else "no")
     launch()
-    n = snap("web-home")
+    n=snap(theme+"-home")
+    if pick(n,"EN","Перемкнути українською"):
+        tap(n,"EN","Перемкнути українською")
+        n=snap(theme+"-uk")
     tap(n,*browser)
-    n = snap("web-topics")
+    n=snap(theme+"-topics")
     swipe(n)
-    n = snap("web-topics-scrolled")
+    n=snap(theme+"-topics-scrolled")
+    assert pick(n,*home) and pick(n,*brand)
     tap(n,"Про автора","About the author")
-    time.sleep(6)
-    n = snap("web-start")
-    if not any(node["class"]=="android.webkit.WebView" for node in n) or pick(n,"Спробувати знову","Retry"):
-        print("SKIP live article: provider or page unavailable",flush=True)
-        return
+    time.sleep(3)
+    n=snap(theme+"-web-start")
+    assert any("Тестова сторінка" in node["text"] for node in n), "fixture missing"
     swipe(n)
-    n = snap("web-reading")
+    n=snap(theme+"-web-reading")
     assert not pick(n,*brand) and not pick(n,*home)
     for labels in [("Назад","Back"),("Вперед","Forward"),("Додати закладку","Add bookmark")]:
         at_top(n,labels)
-    y = min(bounds(node)[1] for node in n if node["class"]=="android.webkit.WebView")
-    assert y >= bounds(pick(n,"Назад","Back"))[3], "toolbar covers WebView"
+    y=min(bounds(node)[1] for node in n if node["class"]=="android.webkit.WebView")
+    button=bounds(pick(n,"Назад","Back"))
+    print("WebView begins",y,"back arrow bounds",button,flush=True)
+    assert y >= button[3], "toolbar covers WebView"
+    # Verify the upper hit area above the original padded Compose header.
+    tap(n,"Додати закладку","Add bookmark")
+    n=snap(theme+"-saved-reading")
+    assert pick(n,"Видалити закладку","Remove bookmark")
+    tap(n,"Видалити закладку","Remove bookmark")
     swipe(n,True)
-    n=snap("web-return")
+    n=snap(theme+"-web-return")
     assert pick(n,*brand) and pick(n,*home)
-    print("PASS WebView chrome, page clearance and reverse scroll",flush=True)
+    print("PASS WebView chrome, page clearance, bookmark and reverse scroll",flush=True)
 
 for theme in ["light","dark"]:
-    check(theme)
+    if os.getenv("FIXTURE")=="true":
+        browser_article(theme)
+    else:
+        check(theme)
 
-browser_article()
 assert not errors, errors
