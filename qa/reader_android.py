@@ -30,8 +30,8 @@ def check_status(name, expected):
 
 def snap(name):
     time.sleep(.7)
-    data = adb("exec-out", "uiautomator", "dump", "/dev/tty")
     (out / (name + ".png")).write_bytes(adb("exec-out", "screencap", "-p"))
+    data = adb("exec-out", "uiautomator", "dump", "/dev/tty")
     xml = data[data.index(b"<?xml"):data.index(b"</hierarchy>")+len(b"</hierarchy>")]
     (out / (name + ".xml")).write_bytes(xml)
     nodes = [n.attrib for n in ET.fromstring(xml).iter("node") if n.get("package")==package]
