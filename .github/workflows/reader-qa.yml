@@ -19,14 +19,14 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 50547087555
-          name: OrthoTrauma-1.3.0-internal.3-signed-APK
+          run-id: 50549074785
+          name: OrthoTrauma-1.3.0-internal.4-signed-APK
           path: candidate
       - name: Verify APK, start clean emulator and exercise both themes
         run: |
           set -euo pipefail
-          APK=candidate/OrthoTrauma-1.3.0-internal.3.apk
-          echo "880defcba65b447b225c79f9bedd9aef182c73d616b20f7b44cb5449bf9e2cb9  $APK" | sha256sum -c -
+          APK=candidate/OrthoTrauma-1.3.0-internal.4.apk
+          echo "b55aa31ac593ba1c120dc21adf6474653fc263c14b53dda8014745da3c5870b3  $APK" | sha256sum -c -
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
           IMAGE='system-images;android-35;google_apis;x86_64'
           if ! test -w /dev/kvm; then sudo chgrp "$(id -gn)" /dev/kvm && sudo chmod g+rw /dev/kvm; fi
@@ -61,6 +61,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: Reader-Android-132
+          name: Reader-Android-133
           path: screen-check/
           if-no-files-found: ignore

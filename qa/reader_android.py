@@ -12,6 +12,22 @@ out.mkdir(exist_ok=True)
 def adb(*args):
     return check_output(["adb", *map(str, args)], timeout=30)
 
+errors = []
+
+def check_status(name, expected):
+    # The UI tree contains the app window, not the system clock. Inspect WindowManager
+    # for the primary display separately and retain the matching line with the capture.
+    dump = adb("shell","dumpsys","window","displays").decode(errors="replace")
+    lines = [s.strip() for s in dump.splitlines() if re.search("status_?bars?", s, re.I)]
+    (out / (name + ".status.txt")).write_text("\n".join(lines))
+    states = [m.group(1) for line in lines
+              if re.search(r"type=(?:itype_)?status_?bars?\b",line,re.I)
+              if (m := re.search(r"visible=(true|false)",line,re.I))]
+    actual = (states[0].lower()=="true") if states else None
+    print(name,"Android status bar",actual,flush=True)
+    if actual != expected:
+        errors.append((name,actual,expected))
+
 def snap(name):
     time.sleep(.7)
     data = adb("exec-out", "uiautomator", "dump", "/dev/tty")
@@ -21,6 +37,7 @@ def snap(name):
     nodes = [n.attrib for n in ET.fromstring(xml).iter("node") if n.get("package")==package]
     print(name, [n["text"][:30] or n["content-desc"][:30] for n in nodes if n["text"] or n["content-desc"]][:18],flush=True)
     assert nodes, "app not visible"
+    check_status(name, not name.endswith(("-reading","-next","-second-collapse")))
     return nodes
 
 def pick(nodes,*labels):
@@ -88,14 +105,25 @@ def check(theme):
     swipe(n)
     n=snap(theme+"-reading")
     assert not pick(n,*home) and not pick(n,*brand)
-    assert bounds(pick(n,*contents))[1]<top
+    compact = bounds(pick(n,*contents))[1]
+    assert 0 <= compact < top
+    print(theme,"contents moved from",top,"to",compact,flush=True)
     tap(n,"Next section","Наступний розділ")
     n=snap(theme+"-next")
     assert pick(n,*contents) and not pick(n,*brand)
     swipe(n,True)
     n=snap(theme+"-return")
     assert pick(n,*brand) and pick(n,*home) and pick(n,*contents)
-    print("PASS",theme,"browser, brand and dock, navigation, reveal",flush=True)
+    assert abs(bounds(pick(n,*contents))[1] - top) <= 2
+    swipe(n)
+    n=snap(theme+"-second-collapse")
+    assert pick(n,*contents) and not pick(n,*brand)
+    adb("shell","input","keyevent","KEYCODE_BACK")
+    n=snap(theme+"-exit")
+    assert pick(n,*brand) and pick(n,*home)
+    print("PASS",theme,"status bar, browser, dock, contents, reveal, exit",flush=True)
 
 for theme in ["light","dark"]:
     check(theme)
+
+assert not errors, errors
