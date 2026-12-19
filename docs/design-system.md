@@ -17,3 +17,12 @@ Chrome uses theme-relative translucent surfaces (light 76%, dark/AMOLED 80%), wi
 ## Version 1.0.2
 
 Own-site WebView uses fixed edge-to-edge geometry immediately on WebView implementations supporting DOCUMENT_START_SCRIPT. Safe-area CSS is registered before loadUrl, restricted to exact HTTPS own-site origins and the main frame. No onPageFinished-driven layout switch or progress-bar reflow. On older WebViews and external AO pages, retain inset layout throughout loading. No changes to native typography, icons, chrome opacity or clinical content. Network loading time is not eliminated; physical device first-frame behavior needs verification.
+
+
+## 1.3 · Clinical tools and reading
+
+The home screen uses four modules with a single reading order. On wide screens the Android layout changes to two columns and makes room for system text scaling. The atlas exposes age and region before the list. A revision discards the changed response and all subsequent choices. Incomplete observations retain their own state and never generate a grade. The article, calculation and exam routes remain separate.
+
+All 66 functional vector resources use a 24-unit viewport, rounded joins and a 1.8-unit stroke. Bottom and inline navigation assets are checked for exact equality. Web icons are generated from the same vector paths, coloured through CSS masks and hidden from screen readers when the adjacent label supplies the name. The launcher, author mark and remote web content retain their own artwork.
+
+Native browser controls keep a 48 dp target. The title supports horizontal history gestures, while the page handles its own scroll, pinch and selection. Swipes within the atlas act only on the text panel. The serial exam number allows adjacent records to be selected without touching clinical inputs. On-screen buttons remain available. Light and dark top and bottom surfaces retain slight transparency at 92% and 93% opacity respectively to reduce interference from passing text. An explicit exit control is drawn above the offline message in full screen.

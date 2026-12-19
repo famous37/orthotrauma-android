@@ -3,6 +3,7 @@ from pathlib import Path
 from zipfile import ZipFile
 from hashlib import sha256
 import json
+from xml.etree import ElementTree as ET
 root=Path('.')
 lib=Path("app/src/main/assets/library.json").read_bytes()
 atlas=Path("app/src/main/assets/atlas.json").read_bytes()
@@ -26,6 +27,17 @@ with open(root/'browser/dist/library.js') as f:
  j=json.loads(f.readline().strip().partition('=')[2].rstrip(';'))
  assert j==json.loads(lib)
  assert json.loads(f.readline().strip().partition("=")[2].rstrip(";"))==json.loads(atlas)
+ icons=json.loads(f.readline().strip().partition("=")[2].rstrip(";"))
+android="{http://schemas.android.com/apk/res/android}"
+resources={p.stem:p for p in Path('app/src/main/res/drawable').glob('*.xml')
+           if p.stem.startswith(('ic_', 'nav_')) and p.stem != 'ic_launcher'}
+assert len(resources)==66 and resources.keys() <= icons.keys()
+for key,resource in resources.items():
+ xml=ET.parse(resource).getroot()
+ svg=ET.fromstring(icons[key])
+ assert [node.get(android+'pathData') for node in xml]==[node.get('d') for node in svg],key
+ assert [node.get(android+'strokeWidth') for node in xml]==[node.get('stroke-width') for node in svg],key
+print('Matched paths and stroke widths for all 66 vector resources')
 web=(root/'browser')
 standalone=next(web.glob('*.html')).read_bytes()
 assert (web/'dist/library.js').read_bytes() in standalone
