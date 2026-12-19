@@ -1,6 +1,7 @@
 package com.drshlemko.orthotrauma
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -20,23 +21,23 @@ import androidx.compose.ui.unit.sp
 internal object OrthoUi {
     val ActionIcon = 24.dp
     val NavigationIcon = 24.dp
-    val MedicalIcon = 30.dp
+    val MedicalIcon = 28.dp
     val ListIconSlot = 40.dp
     val SmallIcon = 20.dp
     val Chevron = SmallIcon
     val Radio = ActionIcon
     val TouchTarget = 48.dp
-    val ListMinHeight = 64.dp
+    val ListMinHeight = 60.dp
     val ListIconGap = 12.dp
     val ListHorizontalPadding = 8.dp
-    val ListVerticalPadding = 10.dp
+    val ListVerticalPadding = 9.dp
     val ListDividerInset = ListHorizontalPadding + ListIconSlot + ListIconGap
-    val NavigationIndicator = 40.dp
+    val NavigationIndicator = 36.dp
     val BrandSize = 40.dp
-    val ScreenPadding = 20.dp
-    val FieldRadius = 12.dp
-    const val LightChromeAlpha = .76f
-    const val DarkChromeAlpha = .80f
+    val ScreenPadding = 16.dp
+    val FieldRadius = 14.dp
+    const val LightChromeAlpha = .92f
+    const val DarkChromeAlpha = .93f
 
     fun typography(fontPercent: Int): Typography {
         val factor = fontPercent.coerceIn(85, 130) / 100f
@@ -153,4 +154,74 @@ internal fun OrthoScrollPadding(
         top = topGap + if (includeTop) insets.calculateTopPadding() else 0.dp,
         bottom = bottomGap + if (includeBottom) insets.calculateBottomPadding() else 0.dp
     )
+}
+
+
+/** Preserve reading order and generous touch targets even with enlarged system text. */
+@Composable
+internal fun StartModules(
+    lang: String, activeExam: Boolean, onDuty: () -> Unit, onAtlas: () -> Unit,
+    onTools: () -> Unit, onLibrary: () -> Unit
+) {
+    fun t(uk: String, en: String) = if (lang == "uk") uk else en
+    val colors = MaterialTheme.colorScheme
+    val type = MaterialTheme.typography
+    @Composable
+    fun module(i: Int, modifier: Modifier = Modifier) {
+        val icon = when(i) {
+            0 -> R.drawable.ic_heart
+            1 -> R.drawable.ic_atlas
+            2 -> R.drawable.nav_calc
+            else -> R.drawable.ic_library
+        }
+        val title = when(i) {
+            0 -> t("Чергування","On call")
+            1 -> t("Атлас класифікацій","Classification atlas")
+            2 -> t("Клінічні калькулятори","Clinical calculators")
+            else -> t("Офлайн-бібліотека","Offline library")
+        }
+        val detail = when(i) {
+            0 -> if (activeExam) t("Продовжити огляд кінцівок","Continue limb assessment")
+                 else t("Невідкладні стани й огляд кінцівок","Emergencies and limb assessment")
+            1 -> t("Переломи в дорослих і дітей","Adult and paediatric fractures")
+            2 -> t("Шкали, індекси й розрахунки","Scores, indices and calculations")
+            else -> t("Алгоритми й першоджерела","Pathways and references")
+        }
+        val action = when(i) { 0 -> onDuty; 1 -> onAtlas; 2 -> onTools; else -> onLibrary }
+        Surface(
+            modifier = modifier,
+            shape = RoundedCornerShape(16.dp),
+            color = if (i == 0) colors.primaryContainer.copy(alpha=.72f) else colors.surface,
+            border = BorderStroke(1.dp, if (i == 0) colors.primary.copy(alpha=.35f) else colors.outline.copy(alpha=.33f)),
+            onClick = action
+        ) {
+            Row(Modifier.fillMaxWidth().heightIn(min=74.dp).padding(horizontal=12.dp,vertical=10.dp),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+                Surface(shape=RoundedCornerShape(12.dp),color=if(i==0) colors.primary else colors.surfaceVariant) {
+                    Box(Modifier.size(42.dp),contentAlignment=Alignment.Center) {
+                        OrthoIcon(icon, null, tint=if(i==0) colors.onPrimary else colors.primary, size=26.dp)
+                    }
+                }
+                Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(2.dp)) {
+                    Text(title,style=type.titleMedium,color=colors.onSurface)
+                    Text(detail,style=type.bodySmall,color=colors.onSurfaceVariant)
+                }
+                OrthoIcon(R.drawable.ic_chevron,null,tint=colors.primary,size=OrthoUi.Chevron)
+            }
+        }
+    }
+    val scale=androidx.compose.ui.platform.LocalDensity.current.fontScale
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val twoColumns=maxWidth >= (690*scale.coerceAtLeast(1f)).dp
+        Column(verticalArrangement=Arrangement.spacedBy(9.dp)) {
+            if(twoColumns) {
+                for (start in listOf(0,2)) {
+                    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min),horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+                        module(start, Modifier.weight(1f).fillMaxHeight())
+                        module(start+1, Modifier.weight(1f).fillMaxHeight())
+                    }
+                }
+            } else for (i in 0..3) module(i)
+        }
+    }
 }

@@ -1,0 +1,3846 @@
+{
+  "version": "1.3.0",
+  "regions": [
+    {
+      "id": "shoulder",
+      "uk": "Плечовий пояс",
+      "en": "Shoulder",
+      "icon": "ic_shoulder"
+    },
+    {
+      "id": "elbow",
+      "uk": "Лікоть",
+      "en": "Elbow",
+      "icon": "ic_elbow"
+    },
+    {
+      "id": "wrist",
+      "uk": "Зап’ясток",
+      "en": "Wrist",
+      "icon": "ic_wrist"
+    },
+    {
+      "id": "hip",
+      "uk": "Кульшовий суглоб",
+      "en": "Hip",
+      "icon": "ic_hip"
+    },
+    {
+      "id": "knee",
+      "uk": "Коліно",
+      "en": "Knee",
+      "icon": "ic_knee"
+    },
+    {
+      "id": "ankle",
+      "uk": "Гомілковостопний суглоб",
+      "en": "Ankle",
+      "icon": "ic_ankle"
+    },
+    {
+      "id": "general",
+      "uk": "Зона росту",
+      "en": "Growth plate",
+      "icon": "ic_atlas"
+    }
+  ],
+  "systems": [
+    {
+      "id": "allman",
+      "population": "adult",
+      "region": "shoulder",
+      "name": "Allman",
+      "title": {
+        "uk": "Перелом ключиці",
+        "en": "Clavicle fracture"
+      },
+      "scope": {
+        "uk": "У дорослих визначте третину ключиці, у якій стався перелом. Сеґментарне ушкодження описуйте за кожним рівнем окремо.",
+        "en": "Localise an adult clavicle fracture by thirds. Describe each level of a segmental injury separately."
+      },
+      "imaging": {
+        "uk": "На передньозадньому знімку охопіть обидва кінці ключиці. Для тіла й груднинного кінця додайте проєкцію з краніальним нахилом променя. За підозри на загруднинне зміщення потрібна КТ.",
+        "en": "Include both ends on the AP view. Add a cephalic tilt view for the shaft or medial end. Obtain CT if retrosternal displacement is suspected."
+      },
+      "pitfall": {
+        "uk": "Група II вказує лише на локалізацію. Вона не визначає цілости дзьобо-ключичних зв’язок чи стабільности перелому.",
+        "en": "Group II describes location alone. Assess coracoclavicular ligament integrity and stability separately."
+      },
+      "safety": {
+        "uk": "Загроза перфорації шкіри, судинно-нервовий дефіцит або заднє зміщення за груднину потребують негайної оцінки травматологічною командою. Перевірте дихальні шляхи й перфузію руки.",
+        "en": "Threatened skin, neurovascular compromise or retrosternal displacement warrants immediate trauma team assessment. Check the airway and arm perfusion."
+      },
+      "keywords": [
+        "ключиця",
+        "ключиці",
+        "плечовий пояс",
+        "Аллман",
+        "акроміальний",
+        "груднинний",
+        "clavicle",
+        "clavicular",
+        "midshaft",
+        "sternoclavicular",
+        "acromioclavicular"
+      ],
+      "reviewed": "2026-12-19",
+      "sources": [
+        {
+          "label": "Allman · 1967",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/6026010/"
+        },
+        {
+          "label": "AO Surgery Reference · Clavicle assessment",
+          "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/clavicle-fractures/further-reading/clinical-and-radiological-examination"
+        },
+        {
+          "label": "Imaging of traumatic shoulder injuries · Allman groups",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8899241/"
+        },
+        {
+          "label": "American Family Physician · Acute shoulder injuries",
+          "url": "https://www.aafp.org/afp/2023/0500/acute-shoulder-injuries"
+        }
+      ],
+      "steps": [
+        {
+          "id": "start",
+          "question": {
+            "uk": "Чи є окремий осередок перелому ключиці?",
+            "en": "Is there a discrete clavicle fracture?"
+          },
+          "hint": {
+            "uk": "Простежте кортикальний шар до обох суглобів. Ізольований вивих одного з кінців ключиці не належить до груп Allman.",
+            "en": "Trace the cortex to both joints. An isolated joint dislocation falls outside the Allman fracture groups."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Так, рівень перелому видно",
+                "en": "Yes, the fracture level is visible"
+              },
+              "to": "level"
+            },
+            {
+              "label": {
+                "uk": "Лише вивих без перелому",
+                "en": "Isolated dislocation without fracture"
+              },
+              "to": "outside"
+            }
+          ]
+        },
+        {
+          "id": "level",
+          "question": {
+            "uk": "У якій третині міститься перелом?",
+            "en": "Which third contains the fracture?"
+          },
+          "hint": {
+            "uk": "Орієнтуйтеся на місце порушення цілости кістки. Зміщений уламок може проєктуватися на сусідню третину.",
+            "en": "Locate the cortical break. A displaced fragment may project over another third."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Середня третина",
+                "en": "Middle third"
+              },
+              "to": "mid"
+            },
+            {
+              "label": {
+                "uk": "Бічна третина біля акроміона",
+                "en": "Lateral third near the acromion"
+              },
+              "to": "lat"
+            },
+            {
+              "label": {
+                "uk": "Присередня третина біля груднини",
+                "en": "Medial third near the sternum"
+              },
+              "to": "med"
+            }
+          ]
+        }
+      ],
+      "results": [
+        {
+          "id": "mid",
+          "code": "I",
+          "title": {
+            "uk": "Середня третина",
+            "en": "Middle third"
+          },
+          "why": {
+            "uk": "Лінія перелому проходить у середній третині тіла ключиці.",
+            "en": "The fracture crosses the middle third of the clavicle."
+          },
+          "check": {
+            "uk": "Опишіть зміщення, укорочення й уламки. Перевірте шкіру над гострим кінцем уламка.",
+            "en": "Describe displacement, shortening and comminution. Inspect the skin over any sharp fragment."
+          }
+        },
+        {
+          "id": "lat",
+          "code": "II",
+          "title": {
+            "uk": "Акроміальна третина",
+            "en": "Lateral third"
+          },
+          "why": {
+            "uk": "Перелом розташований у третині ключиці з боку акроміона.",
+            "en": "The break lies in the third adjacent to the acromion."
+          },
+          "check": {
+            "uk": "Перевірте акроміально-ключичний суглоб і положення лінії перелому щодо прикріплення дзьобо-ключичних зв’язок.",
+            "en": "Assess the acromioclavicular joint and locate the fracture relative to the coracoclavicular ligament insertions."
+          }
+        },
+        {
+          "id": "med",
+          "code": "III",
+          "title": {
+            "uk": "Груднинна третина",
+            "en": "Medial third"
+          },
+          "why": {
+            "uk": "Перелом розташований у третині ключиці з боку груднини.",
+            "en": "The fracture lies in the third adjacent to the sternum."
+          },
+          "check": {
+            "uk": "Оцініть груднинно-ключичний суглоб. На аксіальних зрізах КТ простежте відношення заднього уламка до структур середостіння.",
+            "en": "Assess the sternoclavicular joint. Use axial CT to establish how a posterior fragment relates to mediastinal structures."
+          }
+        },
+        {
+          "id": "outside",
+          "code": "?",
+          "title": {
+            "uk": "Ізольований вивих",
+            "en": "Isolated dislocation"
+          },
+          "why": {
+            "uk": "Без перелому немає підстав визначати групу Allman.",
+            "en": "There is no fracture to classify by location."
+          },
+          "check": {
+            "uk": "Уточніть уражений суглоб і напрямок вивиху. Задній груднинно-ключичний вивих потребує невідкладної оцінки.",
+            "en": "Identify the joint and direction of displacement. A posterior sternoclavicular dislocation requires emergency assessment."
+          }
+        }
+      ]
+    },
+    {
+      "id": "neer",
+      "population": "adult",
+      "region": "shoulder",
+      "name": "Neer",
+      "title": {
+        "uk": "Проксимальний перелом плечової кістки в дорослих",
+        "en": "Adult proximal humerus fracture"
+      },
+      "scope": {
+        "uk": "Лише класичний підрахунок частин. Окремо описуйте переломовивихи, розкол або втиснення суглобової поверхні головки та вальґусно-вколочені чотиричастинні переломи.",
+        "en": "Classic part count only. Assess fracture-dislocations, head splits, articular impression defects and valgus-impacted four-part patterns separately."
+      },
+      "imaging": {
+        "uk": "Виконайте справжню передньозадню, лопаткову Y-проєкцію й за можливости аксіальну проєкцію плеча. За складної будови перелому уточніть взаємне положення частин на КТ.",
+        "en": "Obtain true AP and scapular Y views, with an axillary view if feasible. Use CT to map the segments in complex fractures."
+      },
+      "pitfall": {
+        "uk": "Кількість ліній перелому не визначає кількости частин. Пороги Neer слугують для класифікації. Окремо вкажіть напрямок і величину зміщення великого горбка навіть за малих значень.",
+        "en": "Fracture line count does not determine part count. Neer thresholds are descriptive. Report the direction and magnitude of even small greater tuberosity displacements."
+      },
+      "safety": {
+        "uk": "Перевірте перфузію кисті й чутливість над дельтоподібним м’язом. За відкритого перелому, переломовивиху або судинно-нервового дефіциту негайно залучіть ортопеда.",
+        "en": "Check hand perfusion and sensation over the deltoid. Open fracture, fracture-dislocation or neurovascular deficit warrants immediate orthopaedic assessment."
+      },
+      "keywords": [
+        "Нір",
+        "Неер",
+        "плече",
+        "плечової кістки",
+        "анатомічна шийка",
+        "хірургічна шийка",
+        "великий горбок",
+        "малий горбок",
+        "proximal humerus",
+        "surgical neck",
+        "tuberosity",
+        "four-part",
+        "shoulder"
+      ],
+      "reviewed": "2026-12-19",
+      "sources": [
+        {
+          "label": "Neer · Classification and evaluation, 1970",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/5455339/"
+        },
+        {
+          "label": "Classifications in Brief · Neer",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3528923/"
+        },
+        {
+          "label": "AO Surgery Reference · Proximal humerus assessment",
+          "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-humerus/further-reading/clinical-and-radiographic-assessment-of-patients-with-suspected-proximal-humeral-fractures"
+        },
+        {
+          "label": "MSD Manual · Proximal humeral fractures",
+          "url": "https://www.msdmanuals.com/professional/injuries-poisoning/fractures/proximal-humeral-fractures"
+        },
+        {
+          "label": "NSW Emergency Care Institute · Proximal humerus",
+          "url": "https://aci.health.nsw.gov.au/networks/eci/clinical/tools/proximal-humerus-fractures"
+        }
+      ],
+      "steps": [
+        {
+          "id": "start",
+          "question": {
+            "uk": "Чи є ушкодження поза класичним підрахунком частин?",
+            "en": "Is a special pattern present that falls outside the classic count?"
+          },
+          "hint": {
+            "uk": "Спершу перевірте суглобову поверхню, положення головки щодо западини та характер вколочення. Врахуйте вже вправлений вивих.",
+            "en": "First check the articular surface, head alignment with the glenoid and impaction pattern. Include a previously reduced dislocation."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Є переломовивих, розкол головки, суглобове втиснення або вальґусно-вколочений чотиричастинний перелом",
+                "en": "Fracture-dislocation, head split, articular impression or valgus-impacted four-part fracture"
+              },
+              "to": "excluded"
+            },
+            {
+              "label": {
+                "uk": "Цих ознак немає",
+                "en": "None of these patterns"
+              },
+              "to": "threshold"
+            }
+          ]
+        },
+        {
+          "id": "threshold",
+          "question": {
+            "uk": "Чи зміщена хоча б одна анатомічна частина більш ніж на 10 мм або під кутом понад 45°?",
+            "en": "Does any segment show separation over 10 mm or angulation over 45°?"
+          },
+          "hint": {
+            "uk": "Оцініть суглобову частину головки, великий і малий горбки та діяфіз. Достатньо одного критерію. Якщо похибка змінює результат, уточніть вимірювання.",
+            "en": "Assess the articular head, greater and lesser tuberosities and shaft. Either criterion suffices. Recheck measurements if uncertainty could change the count."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Ні, жодного порогу не перевищено",
+                "en": "No, neither threshold is exceeded"
+              },
+              "to": "one"
+            },
+            {
+              "label": {
+                "uk": "Так, перевищено хоча б один поріг",
+                "en": "Yes, at least one threshold is exceeded"
+              },
+              "to": "pattern"
+            }
+          ]
+        },
+        {
+          "id": "pattern",
+          "question": {
+            "uk": "Як відокремилися зміщені частини?",
+            "en": "How are the displaced segments separated?"
+          },
+          "hint": {
+            "uk": "Застосуйте ті самі пороги до кожної частини. Простежте зв’язок обох горбків із головкою. Якщо картина нетипова, залиште перелом без коду.",
+            "en": "Apply the same thresholds to each segment. Check whether each tuberosity remains attached to the head. Leave atypical patterns ungraded."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Один горбок або один рівень шийки без окремого зміщення горбків",
+                "en": "One tuberosity alone or one neck level without separate tuberosity displacement"
+              },
+              "to": "two"
+            },
+            {
+              "label": {
+                "uk": "Хірургічна шийка й один горбок, другий з’єднаний із головкою",
+                "en": "Surgical neck and one tuberosity, with the other attached to the head"
+              },
+              "to": "three"
+            },
+            {
+              "label": {
+                "uk": "Головка, обидва горбки й діяфіз зміщені окремо",
+                "en": "Head, both tuberosities and shaft displaced independently"
+              },
+              "to": "four"
+            }
+          ]
+        }
+      ],
+      "results": [
+        {
+          "id": "one",
+          "code": "1",
+          "title": {
+            "uk": "Одна частина",
+            "en": "One-part fracture"
+          },
+          "why": {
+            "uk": "Жодна частина не перевищує порогу зміщення чи кутової деформації.",
+            "en": "No segment exceeds either displacement or angulation threshold."
+          },
+          "check": {
+            "uk": "Вкажіть усі лінії перелому. Перевірте положення великого горбка на додатковій проєкції.",
+            "en": "Report every fracture line. Recheck the greater tuberosity position on a second view."
+          }
+        },
+        {
+          "id": "two",
+          "code": "2",
+          "title": {
+            "uk": "Дві частини",
+            "en": "Two-part fracture"
+          },
+          "why": {
+            "uk": "Один зміщений сеґмент відокремився від решти проксимального відділу.",
+            "en": "One displaced segment separates from the remaining unit."
+          },
+          "check": {
+            "uk": "Уточніть, який горбок або яка шийка ушкоджені. Задокументуйте відстань і кут зміщення.",
+            "en": "Identify the involved tuberosity or specify the anatomical or surgical neck. Record separation and angulation."
+          }
+        },
+        {
+          "id": "three",
+          "code": "3",
+          "title": {
+            "uk": "Три частини",
+            "en": "Three-part fracture"
+          },
+          "why": {
+            "uk": "Є зміщення на рівні хірургічної шийки й окреме зміщення одного горбка. Другий горбок залишається з головкою.",
+            "en": "The surgical neck fracture and one tuberosity are displaced. The other tuberosity remains attached to the head."
+          },
+          "check": {
+            "uk": "Назвіть відокремлений горбок і перевірте ротацію головки та її контакт із діяфізом.",
+            "en": "Name the detached tuberosity and assess head rotation and head–shaft contact."
+          }
+        },
+        {
+          "id": "four",
+          "code": "4",
+          "title": {
+            "uk": "Чотири частини",
+            "en": "Four-part fracture"
+          },
+          "why": {
+            "uk": "Головка втратила зв’язок з обома горбками й діяфізом. Усі чотири частини зміщені.",
+            "en": "The head is separate from both tuberosities and the shaft. All four segments are displaced."
+          },
+          "check": {
+            "uk": "На КТ оцініть задньоприсередню метафізарну опору. Врахуйте підвищений ризик остеонекрозу головки.",
+            "en": "Assess posteromedial metaphyseal support on CT. Recognise the increased risk of humeral head osteonecrosis."
+          }
+        },
+        {
+          "id": "excluded",
+          "code": "?",
+          "title": {
+            "uk": "Особливий тип ушкодження",
+            "en": "Special injury pattern"
+          },
+          "why": {
+            "uk": "Сам підрахунок частин не відображає ключової ознаки ушкодження.",
+            "en": "Part count alone misses the defining feature of this injury."
+          },
+          "check": {
+            "uk": "Окремо опишіть напрямок вивиху, дефект поверхні чи вколочення. Уточніть анатомію на КТ, якщо це не затримує невідкладної допомоги.",
+            "en": "Describe the dislocation direction, articular defect or impaction. Clarify anatomy with CT if this will not delay emergency care."
+          }
+        }
+      ]
+    },
+    {
+      "id": "neer-horowitz",
+      "population": "child",
+      "region": "shoulder",
+      "name": "Neer–Horowitz",
+      "title": {
+        "uk": "Проксимальний перелом плечової кістки в дітей",
+        "en": "Paediatric proximal humerus fracture"
+      },
+      "scope": {
+        "uk": "Для травматичних метафізарних і фізарних переломів за відкритої зони росту. Окремо оцініть патологічний перелом, переломовивих чи ізольований відрив горбка.",
+        "en": "For traumatic metaphyseal or physeal fractures with an open physis. Assess pathological fractures, fracture-dislocations and isolated tuberosity avulsions separately."
+      },
+      "imaging": {
+        "uk": "Отримайте передньозадню й аксіальну проєкції плеча, якщо дозволяє біль. Перевірте центрування головки та стан зони росту. Порівнюйте зміщення й ширину діяфіза на тому самому знімку.",
+        "en": "Obtain AP and axillary shoulder views as tolerated. Check head alignment and the physis. Compare translation with shaft width on the same image."
+      },
+      "pitfall": {
+        "uk": "Ступінь відображає поперечне зміщення. Кут укажіть окремо, а за ушкодження зони росту додайте тип за Salter–Harris. За суперечливих вимірів не визначайте ступеня.",
+        "en": "Grade describes translation. Record angulation separately and add Salter–Harris for physeal injury. Report conflicting measurements without assigning a grade."
+      },
+      "safety": {
+        "uk": "Перевірте пульс, чутливість і рухи кисті. За відкритого перелому, судинно-нервового дефіциту або переломовивиху негайно залучіть дитячого ортопеда.",
+        "en": "Check pulses, hand sensation and movement. An open fracture, neurovascular deficit or fracture-dislocation requires immediate paediatric orthopaedic assessment."
+      },
+      "keywords": [
+        "Нір",
+        "Горовіц",
+        "Горвіц",
+        "Хоровіц",
+        "Хорвіц",
+        "плече",
+        "плечової кістки",
+        "фізарний",
+        "метафіз",
+        "епіфізеоліз",
+        "зона росту",
+        "Neer-Horwitz",
+        "Horowitz",
+        "proximal humerus",
+        "paediatric",
+        "pediatric",
+        "physis",
+        "Salter-Harris"
+      ],
+      "reviewed": "2026-12-19",
+      "sources": [
+        {
+          "label": "Neer & Horwitz · 1965",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/5832735/"
+        },
+        {
+          "label": "JPOSNA · Table 1, 2023",
+          "url": "https://www.jposna.org/index.php/jposna/article/download/580/554#page=5"
+        },
+        {
+          "label": "Kim et al. · Paediatric proximal humerus review",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8733110/"
+        },
+        {
+          "label": "Royal Children’s Hospital · Emergency assessment",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Proximal_humeral_fractures_Emergency_Department/"
+        }
+      ],
+      "steps": [
+        {
+          "id": "start",
+          "question": {
+            "uk": "Яке поперечне зміщення діяфіза відносно проксимального фраґмента?",
+            "en": "How far has the shaft translated relative to the proximal fragment?"
+          },
+          "hint": {
+            "uk": "За таблицею JPOSNA спершу перевірте межу 5 мм на каліброваному знімку. Якщо зміщення менше 5 мм, але сягає третини ширини діяфіза, не призначайте ступеня.",
+            "en": "Use the JPOSNA table and check the 5 mm boundary on a calibrated image. If translation under 5 mm reaches a third of shaft width, leave the grade undetermined."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Менше 5 мм, зокрема без зміщення, і менше третини ширини",
+                "en": "Under 5 mm, including zero, and below one-third of the width"
+              },
+              "to": "i"
+            },
+            {
+              "label": {
+                "uk": "5 мм або більше",
+                "en": "5 mm or more"
+              },
+              "to": "width"
+            }
+          ]
+        },
+        {
+          "id": "width",
+          "question": {
+            "uk": "Яку частку ширини діяфіза становить зміщення?",
+            "en": "What fraction of shaft width is the translation?"
+          },
+          "hint": {
+            "uk": "Поділіть поперечне зміщення на ширину діяфіза. За таблицею JPOSNA обидва граничні значення належать до III ступеня.",
+            "en": "Divide translation by shaft width. The JPOSNA table places both boundary values in grade III."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Менше ⅓",
+                "en": "Less than ⅓"
+              },
+              "to": "ii"
+            },
+            {
+              "label": {
+                "uk": "Від ⅓ до ⅔ включно",
+                "en": "⅓ to ⅔ inclusive"
+              },
+              "to": "iii"
+            },
+            {
+              "label": {
+                "uk": "Понад ⅔",
+                "en": "More than ⅔"
+              },
+              "to": "iv"
+            }
+          ]
+        }
+      ],
+      "results": [
+        {
+          "id": "i",
+          "code": "I",
+          "title": {
+            "uk": "Мінімальне або відсутнє зміщення",
+            "en": "Minimal or no translation"
+          },
+          "why": {
+            "uk": "Поперечне зміщення менше 5 мм і менше третини ширини діяфіза.",
+            "en": "Translation is under 5 mm and less than a third of shaft width."
+          },
+          "check": {
+            "uk": "Перевірте зону росту й виміряйте кут деформації. Вона можлива й без поперечного зміщення.",
+            "en": "Check the physis and measure angulation. Angular deformity can occur without translation."
+          }
+        },
+        {
+          "id": "ii",
+          "code": "II",
+          "title": {
+            "uk": "Зміщення менше третини ширини",
+            "en": "Translation below one-third"
+          },
+          "why": {
+            "uk": "Зміщення сягає 5 мм або більше, але менше третини ширини діяфіза.",
+            "en": "Translation measures at least 5 mm but less than one-third of shaft width."
+          },
+          "check": {
+            "uk": "Вкажіть напрямок і кут деформації. Перевірте, чи немає більшого зміщення в іншій проєкції.",
+            "en": "Record deformity direction and angulation. Check the second view for greater displacement."
+          }
+        },
+        {
+          "id": "iii",
+          "code": "III",
+          "title": {
+            "uk": "Зміщення від третини до двох третин",
+            "en": "Translation of one-third to two-thirds"
+          },
+          "why": {
+            "uk": "Зміщення становить від ⅓ до ⅔ ширини діяфіза включно.",
+            "en": "Translation spans one-third to two-thirds of shaft width, inclusive."
+          },
+          "check": {
+            "uk": "Зіставте кут деформації та залишковий потенціял росту. У підлітка перед закриттям зони росту можливості ремоделювання менші.",
+            "en": "Assess angulation and remaining growth. Adolescents nearing physeal closure have less remodelling potential."
+          }
+        },
+        {
+          "id": "iv",
+          "code": "IV",
+          "title": {
+            "uk": "Зміщення понад дві третини",
+            "en": "Translation above two-thirds"
+          },
+          "why": {
+            "uk": "Поперечне зміщення перевищує ⅔ ширини діяфіза.",
+            "en": "Translation exceeds two-thirds of shaft width."
+          },
+          "check": {
+            "uk": "Терміново обговоріть із дитячим ортопедом. Перевірте контакт уламків і судинно-нервовий статус. Врахуйте вік та кутову деформацію.",
+            "en": "Seek prompt paediatric orthopaedic review. Recheck fragment contact and neurovascular status. Consider age and angulation."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mason",
+      "population": "adult",
+      "region": "elbow",
+      "name": "Mason–Johnston",
+      "title": {
+        "uk": "Перелом головки променевої кістки",
+        "en": "Radial head fracture"
+      },
+      "scope": {
+        "uk": "У дорослих застосовуйте первинні типи Mason і тип IV за Johnston. Ізольований перелом шийки сюди не належить.",
+        "en": "Use the original Mason patterns and Johnston type IV in adults. Exclude isolated radial neck fractures."
+      },
+      "imaging": {
+        "uk": "Отримайте передньозадній і точний бічний знімки ліктя. Оцініть головку, вінцевий відросток та конґруентність суглоба. За складної будови перелому уточніть розташування уламків на КТ.",
+        "en": "Obtain AP and true lateral elbow views. Inspect the radial head, coronoid and joint congruity. Use CT to map complex fragments."
+      },
+      "pitfall": {
+        "uk": "Числові пороги зміщення походять із пізніших модифікацій. Біль або гемартроз можуть імітувати механічний блок ротації.",
+        "en": "Displacement thresholds come from later modifications. Pain or haemarthrosis can mimic a mechanical block to rotation."
+      },
+      "safety": {
+        "uk": "Невправлений вивих або порушена перфузія кисті потребують невідкладного втручання. За болю в зап’ястку чи передпліччі перевірте міжкісткову перетинку та дистальний променево-ліктьовий суглоб.",
+        "en": "An unreduced dislocation or impaired hand perfusion requires emergency care. Wrist or forearm pain warrants assessment of the interosseous membrane and distal radioulnar joint."
+      },
+      "keywords": [
+        "Мейсон",
+        "Масон",
+        "Джонстон",
+        "головка променевої кістки",
+        "лікоть",
+        "вивих",
+        "тріада",
+        "голівка",
+        "radial head",
+        "elbow",
+        "terrible triad",
+        "Essex-Lopresti",
+        "DRUJ"
+      ],
+      "reviewed": "2026-12-19",
+      "sources": [
+        {
+          "label": "Mason · 1954",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/13209035/"
+        },
+        {
+          "label": "Johnston · 1962",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14452145/"
+        },
+        {
+          "label": "Radial head fractures · Classification and associated injuries",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7285971/"
+        },
+        {
+          "label": "Radial head fractures · Clinical assessment",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8283329/"
+        },
+        {
+          "label": "AO Surgery Reference · Complete articular fractures",
+          "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-forearm/radius-complete-articular/definition"
+        },
+        {
+          "label": "MSD Manual · Elbow dislocation",
+          "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-reduce-dislocations-and-subluxations/how-to-reduce-a-posterior-elbow-dislocation"
+        }
+      ],
+      "steps": [
+        {
+          "id": "start",
+          "question": {
+            "uk": "Чи був супутній вивих у ліктьовому суглобі?",
+            "en": "Was there an associated elbow dislocation?"
+          },
+          "hint": {
+            "uk": "Перевірте первинні знімки та запис про вправлення. Після вправлення співвідношення кісток може бути нормальним.",
+            "en": "Check initial films and reduction records. Alignment may already have been restored."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Так, зокрема вже вправлений",
+                "en": "Yes, including a reduced dislocation"
+              },
+              "to": "iv"
+            },
+            {
+              "label": {
+                "uk": "Ні",
+                "en": "No"
+              },
+              "to": "pattern"
+            }
+          ]
+        },
+        {
+          "id": "pattern",
+          "question": {
+            "uk": "Яка будова перелому головки?",
+            "en": "Which fracture pattern is present?"
+          },
+          "hint": {
+            "uk": "Простежте, чи зберігся неушкоджений сектор суглобової поверхні. Якщо картина не відповідає жодному варіянтові, опишіть її без типу.",
+            "en": "Look for a preserved articular sector. If none of the patterns fits, describe the fracture without assigning a type."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Тріщина або крайовий перелом без зміщення",
+                "en": "Fissure or undisplaced rim fracture"
+              },
+              "to": "i"
+            },
+            {
+              "label": {
+                "uk": "Зміщений крайовий сектор головки",
+                "en": "Displaced marginal sector"
+              },
+              "to": "ii"
+            },
+            {
+              "label": {
+                "uk": "Уламковий перелом усієї головки зі зміщенням",
+                "en": "Displaced comminution of the entire head"
+              },
+              "to": "iii"
+            }
+          ]
+        }
+      ],
+      "results": [
+        {
+          "id": "i",
+          "code": "I",
+          "title": {
+            "uk": "Перелом без зміщення",
+            "en": "Undisplaced fracture"
+          },
+          "why": {
+            "uk": "Суглобовий контур збережений, вивиху ліктя не було.",
+            "en": "The articular contour is preserved and there was no elbow dislocation."
+          },
+          "check": {
+            "uk": "Після знеболення перевірте пронацію й супінацію. Стійкий блок вимагає пошуку зміщеного фраґмента.",
+            "en": "Reassess pronation and supination after analgesia. Persistent block warrants a search for a displaced fragment."
+          }
+        },
+        {
+          "id": "ii",
+          "code": "II",
+          "title": {
+            "uk": "Зміщений крайовий перелом",
+            "en": "Displaced marginal fracture"
+          },
+          "why": {
+            "uk": "Зміщено частину суглобової поверхні, решта головки збережена.",
+            "en": "A displaced articular sector leaves part of the head intact."
+          },
+          "check": {
+            "uk": "Виміряйте сходинку, оцініть частку ушкодженої поверхні й наявність справжнього блоку ротації.",
+            "en": "Measure the step-off, estimate the articular area involved and check for a true rotational block."
+          }
+        },
+        {
+          "id": "iii",
+          "code": "III",
+          "title": {
+            "uk": "Уламковий перелом усієї головки",
+            "en": "Comminuted whole-head fracture"
+          },
+          "why": {
+            "uk": "Уся головка розділена на зміщені уламки без супутнього вивиху ліктя.",
+            "en": "The entire head is fragmented and displaced without elbow dislocation."
+          },
+          "check": {
+            "uk": "Оцініть можливість реконструкції та поздовжню стабільність передпліччя. Виключіть ушкодження Essex–Lopresti.",
+            "en": "Assess reconstructibility and longitudinal forearm stability. Exclude an Essex–Lopresti injury."
+          }
+        },
+        {
+          "id": "iv",
+          "code": "IV",
+          "title": {
+            "uk": "Перелом із вивихом ліктя",
+            "en": "Fracture with elbow dislocation"
+          },
+          "why": {
+            "uk": "Вивих ліктя визначає тип IV незалежно від кількости чи зміщення уламків.",
+            "en": "Elbow dislocation determines type IV regardless of fragment count or displacement."
+          },
+          "check": {
+            "uk": "Після вправлення перевірте конґруентність і стабільність ліктя. Супутній перелом вінцевого відростка завершує «жахливу тріаду».",
+            "en": "Reassess elbow congruity and stability after reduction. A coronoid fracture completes the terrible triad."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mayo",
+      "population": "adult",
+      "region": "elbow",
+      "name": "Mayo",
+      "title": {
+        "uk": "Перелом ліктьового відростка",
+        "en": "Olecranon fracture"
+      },
+      "scope": {
+        "uk": "У дорослих оцініть зміщення, стабільність плечо-ліктьового суглоба та кількість уламків. Ізольований перелом вінцевого відростка виключіть.",
+        "en": "Assess displacement, ulnohumeral stability and comminution in adults. Exclude isolated coronoid fractures."
+      },
+      "imaging": {
+        "uk": "Потрібні передньозадня та точна бічна проєкції ліктя. Перевірте блокову вирізку, головку променевої кістки й вінцевий відросток. За складного перелому розгляньте КТ.",
+        "en": "Obtain AP and true lateral elbow views. Inspect the trochlear notch, radial head and coronoid. Consider CT for complex fractures."
+      },
+      "pitfall": {
+        "uk": "Дія триголового м’яза може розвести уламки за стабільного суглоба. Нормальна вісь після вправлення ще не доводить стабільности.",
+        "en": "Triceps pull can separate fragments in a stable joint. Restored alignment after reduction does not establish stability."
+      },
+      "safety": {
+        "uk": "Огляньте шкіру над відростком, перевірте перфузію кисті й функцію ліктьового нерва. Відкрита рана над переломом, ішемія чи невправлений вивих потребують негайної допомоги.",
+        "en": "Inspect the overlying skin, hand perfusion and ulnar nerve function. A wound over the fracture, ischaemia or unreduced dislocation requires immediate assessment."
+      },
+      "keywords": [
+        "ліктьовий відросток",
+        "ліктьового відростка",
+        "лікоть",
+        "Мейо",
+        "олекранон",
+        "відросток",
+        "olecranon",
+        "ulnohumeral",
+        "elbow",
+        "proximal ulna",
+        "triceps"
+      ],
+      "reviewed": "2026-12-19",
+      "sources": [
+        {
+          "label": "Classifications in Brief · Mayo",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6437371/"
+        },
+        {
+          "label": "Harbrecht et al. · CT reliability, 2024",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38440410/"
+        },
+        {
+          "label": "Fractures in Brief · Olecranon",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3492613/"
+        },
+        {
+          "label": "Proximal ulna fractures in adults · Imaging",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8240031/"
+        },
+        {
+          "label": "MSD Manual · Elbow dislocation",
+          "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-reduce-dislocations-and-subluxations/how-to-reduce-a-posterior-elbow-dislocation"
+        }
+      ],
+      "steps": [
+        {
+          "id": "start",
+          "question": {
+            "uk": "Чи зміщені уламки ліктьового відростка?",
+            "en": "Are the olecranon fragments displaced?"
+          },
+          "hint": {
+            "uk": "На точному бічному знімку оцініть розходження уламків і сходинку в блоковій вирізці. За суперечливих ознак уточніть будову перелому.",
+            "en": "Inspect the true lateral view for separation and a trochlear notch step-off. Clarify conflicting findings before grading."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Без зміщення, суглоб стабільний",
+                "en": "Undisplaced with a stable joint"
+              },
+              "to": "first"
+            },
+            {
+              "label": {
+                "uk": "Є зміщення",
+                "en": "Displaced"
+              },
+              "to": "stability"
+            }
+          ]
+        },
+        {
+          "id": "stability",
+          "question": {
+            "uk": "Чи стабільний плечо-ліктьовий суглоб?",
+            "en": "Is the ulnohumeral joint stable?"
+          },
+          "hint": {
+            "uk": "Зіставте первинні знімки й дані оцінки стабільности. Шукайте підвивих або вивих ліктьової кістки відносно блока плечової кістки.",
+            "en": "Review initial alignment and stability findings. Look for ulnar subluxation or dislocation relative to the humeral trochlea."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Стабільний, співвідношення збережені",
+                "en": "Stable with maintained congruity"
+              },
+              "to": "second"
+            },
+            {
+              "label": {
+                "uk": "Нестабільний, зокрема в разі переломовивиху",
+                "en": "Unstable, including fracture-dislocation"
+              },
+              "to": "third"
+            }
+          ]
+        },
+        {
+          "id": "first",
+          "question": {
+            "uk": "Чи є додаткові уламки ліктьового відростка?",
+            "en": "Is the olecranon comminuted?"
+          },
+          "hint": {
+            "uk": "Порахуйте окремі уламки самого відростка. Супутній перелом іншої кістки опишіть окремо.",
+            "en": "Count fragments of the olecranon itself. Report a fracture of another bone separately."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Ні, два основні уламки",
+                "en": "No, two fragments"
+              },
+              "to": "ia"
+            },
+            {
+              "label": {
+                "uk": "Так, понад два уламки",
+                "en": "Yes, more than two fragments"
+              },
+              "to": "ib"
+            }
+          ]
+        },
+        {
+          "id": "second",
+          "question": {
+            "uk": "Чи є додаткові уламки ліктьового відростка?",
+            "en": "Is the olecranon comminuted?"
+          },
+          "hint": {
+            "uk": "Порахуйте окремі уламки самого відростка. Супутній перелом іншої кістки опишіть окремо.",
+            "en": "Count fragments of the olecranon itself. Report a fracture of another bone separately."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Ні, два основні уламки",
+                "en": "No, two fragments"
+              },
+              "to": "iia"
+            },
+            {
+              "label": {
+                "uk": "Так, понад два уламки",
+                "en": "Yes, more than two fragments"
+              },
+              "to": "iib"
+            }
+          ]
+        },
+        {
+          "id": "third",
+          "question": {
+            "uk": "Чи є додаткові уламки ліктьового відростка?",
+            "en": "Is the olecranon comminuted?"
+          },
+          "hint": {
+            "uk": "Порахуйте окремі уламки самого відростка. Супутній перелом іншої кістки опишіть окремо.",
+            "en": "Count fragments of the olecranon itself. Report a fracture of another bone separately."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Ні, два основні уламки",
+                "en": "No, two fragments"
+              },
+              "to": "iiia"
+            },
+            {
+              "label": {
+                "uk": "Так, понад два уламки",
+                "en": "Yes, more than two fragments"
+              },
+              "to": "iiib"
+            }
+          ]
+        }
+      ],
+      "results": [
+        {
+          "id": "ia",
+          "code": "IA",
+          "title": {
+            "uk": "Простий без зміщення",
+            "en": "Simple, undisplaced"
+          },
+          "why": {
+            "uk": "Два уламки без зміщення, суглоб стабільний.",
+            "en": "Two undisplaced fragments with a stable joint."
+          },
+          "check": {
+            "uk": "Якщо безпечно, перевірте активне розгинання проти сили тяжіння для оцінки розгинального апарату.",
+            "en": "When safe, assess the extensor mechanism by checking active extension against gravity."
+          }
+        },
+        {
+          "id": "ib",
+          "code": "IB",
+          "title": {
+            "uk": "Уламковий без зміщення",
+            "en": "Comminuted, undisplaced"
+          },
+          "why": {
+            "uk": "Кілька уламків зберігають анатомічне положення, суглоб стабільний.",
+            "en": "Multiple fragments remain anatomically aligned in a stable joint."
+          },
+          "check": {
+            "uk": "Перевірте центральну частину вирізки на втиснення. За консервативного ведення контролюйте вторинне зміщення.",
+            "en": "Inspect the central notch for impaction. Monitor for secondary displacement during nonoperative care."
+          }
+        },
+        {
+          "id": "iia",
+          "code": "IIA",
+          "title": {
+            "uk": "Простий зі зміщенням, стабільний суглоб",
+            "en": "Simple, displaced, stable joint"
+          },
+          "why": {
+            "uk": "Два уламки розійшлися, плечо-ліктьовий суглоб стабільний.",
+            "en": "Two fragments have separated but the ulnohumeral joint remains stable."
+          },
+          "check": {
+            "uk": "Виміряйте розходження, опишіть напрямок лінії перелому й перевірте цілість розгинального апарату.",
+            "en": "Measure the gap, describe fracture orientation and assess extensor continuity."
+          }
+        },
+        {
+          "id": "iib",
+          "code": "IIB",
+          "title": {
+            "uk": "Уламковий зі зміщенням, стабільний суглоб",
+            "en": "Comminuted, displaced, stable joint"
+          },
+          "why": {
+            "uk": "Є зміщення й додаткові уламки за стабільного плечо-ліктьового суглоба.",
+            "en": "Displacement and comminution coexist with ulnohumeral stability."
+          },
+          "check": {
+            "uk": "На КТ уточніть положення проміжних суглобових уламків і ділянки втиснення для планування реконструкції.",
+            "en": "Use CT to map intermediate articular fragments and impaction for reconstruction planning."
+          }
+        },
+        {
+          "id": "iiia",
+          "code": "IIIA",
+          "title": {
+            "uk": "Простий зі зміщенням, нестабільний суглоб",
+            "en": "Simple, displaced, unstable joint"
+          },
+          "why": {
+            "uk": "Двоуламковий перелом зі зміщенням поєднаний із плечо-ліктьовою нестабільністю.",
+            "en": "A displaced two-part fracture accompanies ulnohumeral instability."
+          },
+          "check": {
+            "uk": "Після вправлення перевірте положення головки променевої кістки й повторно задокументуйте судинно-нервовий статус.",
+            "en": "After reduction, check radial head alignment and document the repeat neurovascular examination."
+          }
+        },
+        {
+          "id": "iiib",
+          "code": "IIIB",
+          "title": {
+            "uk": "Уламковий зі зміщенням, нестабільний суглоб",
+            "en": "Comminuted, displaced, unstable joint"
+          },
+          "why": {
+            "uk": "Зміщення кількох уламків супроводжується плечо-ліктьовою нестабільністю.",
+            "en": "Multiple displaced fragments accompany ulnohumeral instability."
+          },
+          "check": {
+            "uk": "Після невідкладного відновлення співвідношень оцініть на КТ вінцевий відросток, головку променевої кістки й блокову вирізку.",
+            "en": "After urgent realignment, use CT to assess the coronoid, radial head and trochlear notch."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gartland",
+      "population": "child",
+      "region": "elbow",
+      "name": "Gartland · Wilkins / Leitch",
+      "title": {
+        "uk": "Надвиростковий перелом плечової кістки",
+        "en": "Supracondylar humeral fracture"
+      },
+      "scope": {
+        "uk": "Розгинальні надвиросткові переломи в дітей. Згинальні та внутрішньосуглобові переломи оцінюйте окремо.",
+        "en": "Paediatric extension-type supracondylar fractures. Assess flexion-type and intra-articular fractures separately."
+      },
+      "imaging": {
+        "uk": "Пряма та строго бічна проєкції дистального плеча. Оцініть обидві колони, задній кортикальний контакт і передню плечову лінію відносно головочки виростка.",
+        "en": "AP and true lateral views of the distal humerus. Check both columns, posterior cortical contact and the anterior humeral line relative to the capitellum."
+      },
+      "pitfall": {
+        "uk": "Задня жирова подушка вказує на випіт, але не визначає типу перелому. Тип IV встановлюють під час операції.",
+        "en": "A posterior fat pad suggests an effusion but cannot establish fracture type. Type IV is diagnosed intraoperatively."
+      },
+      "safety": {
+        "uk": "Відсутність пульсу на променевій артерії, гіпоперфузія кисті, відкрита травма чи загроза шкірі потребують невідкладної хірургічної оцінки.",
+        "en": "An absent radial pulse, poor hand perfusion, an open injury or threatened skin requires urgent surgical assessment."
+      },
+      "keywords": [
+        "Гартланд",
+        "Ґартланд",
+        "Вілкінс",
+        "лікоть",
+        "надвиростковий",
+        "Бауман",
+        "supracondylar",
+        "humerus",
+        "elbow",
+        "Baumann",
+        "capitellum",
+        "AIN"
+      ],
+      "reviewed": "2026-12-19",
+      "sources": [
+        {
+          "label": "Gartland classification · CORR",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4294919/"
+        },
+        {
+          "label": "Leitch et al. · JBJS 2006",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16651572/"
+        },
+        {
+          "label": "BOASt · Paediatric supracondylar fractures",
+          "url": "https://www.boa.ac.uk/resource/boast-11-pdf.html"
+        },
+        {
+          "label": "RCH Melbourne · Supracondylar fractures",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Supracondylar_fracture_of_the_humerus_Emergency_Department/"
+        }
+      ],
+      "steps": [
+        {
+          "id": "start",
+          "question": {
+            "uk": "Яке положення дистального фрагмента до репозиції?",
+            "en": "How is the distal fragment aligned before reduction?"
+          },
+          "hint": {
+            "uk": "Оцініть зміщення й задній кортикальний контакт на строго бічному знімку.",
+            "en": "Assess displacement and posterior cortical contact on a true lateral view."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Без зміщення й кутової деформації",
+                "en": "No displacement or angulation"
+              },
+              "to": "i"
+            },
+            {
+              "label": {
+                "uk": "Зміщений дозаду зі збереженим заднім контактом",
+                "en": "Posterior displacement with residual posterior contact"
+              },
+              "to": "rotation"
+            },
+            {
+              "label": {
+                "uk": "Повне зміщення без кортикального контакту",
+                "en": "Complete displacement without cortical contact"
+              },
+              "to": "instability"
+            }
+          ]
+        },
+        {
+          "id": "rotation",
+          "question": {
+            "uk": "Чи є ротація або додаткове зміщення фрагмента?",
+            "en": "Is there rotation or additional translation?"
+          },
+          "hint": {
+            "uk": "На прямому знімку перевірте ширину, вісь і контури колон. Фронтальну деформацію опишіть окремо.",
+            "en": "Review column outlines, width and alignment on the AP view. Document coronal deformity separately."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Лише розгинальна кутова деформація",
+                "en": "Extension angulation alone"
+              },
+              "to": "iia"
+            },
+            {
+              "label": {
+                "uk": "Є ротація або трансляція",
+                "en": "Rotation or translation is present"
+              },
+              "to": "iib"
+            }
+          ]
+        },
+        {
+          "id": "instability",
+          "question": {
+            "uk": "Чи підтверджено нестабільність у згинанні й розгинанні під час операції?",
+            "en": "Was instability in both flexion and extension confirmed intraoperatively?"
+          },
+          "hint": {
+            "uk": "Використовуйте висновок хірурга під рентгеноскопічним контролем. Не провокуйте зміщення під час первинного огляду.",
+            "en": "Use the surgeon’s fluoroscopic assessment. Do not provoke displacement in the emergency department."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Є лише рентгенограми або різноспрямованої нестабільності не виявлено",
+                "en": "Radiographs only or no bidirectional instability demonstrated"
+              },
+              "to": "iii"
+            },
+            {
+              "label": {
+                "uk": "Так, підтверджено в обох напрямках",
+                "en": "Yes, confirmed in both directions"
+              },
+              "to": "iv"
+            }
+          ]
+        }
+      ],
+      "results": [
+        {
+          "id": "i",
+          "code": "I",
+          "title": {
+            "uk": "Без зміщення",
+            "en": "Undisplaced fracture"
+          },
+          "why": {
+            "uk": "Контури обох колон збережені, зміщення дистального фрагмента немає.",
+            "en": "Both columns remain aligned without distal fragment displacement."
+          },
+          "check": {
+            "uk": "Перевірте медіальну колону на імпакцію та початковий варус. Вони можуть маскуватися на бічному знімку.",
+            "en": "Check for medial impaction and early varus that the lateral view may conceal."
+          }
+        },
+        {
+          "id": "iia",
+          "code": "IIA",
+          "title": {
+            "uk": "Ізольована екстензія",
+            "en": "Isolated extension"
+          },
+          "why": {
+            "uk": "Задній контакт збережений без трансляції чи ротації.",
+            "en": "Posterior contact persists without translation or rotation."
+          },
+          "check": {
+            "uk": "Перевірте фронтальну вісь і можливість утримати положення без надмірного згинання ліктя.",
+            "en": "Check coronal alignment and whether the position can be maintained without excessive elbow flexion."
+          }
+        },
+        {
+          "id": "iib",
+          "code": "IIB",
+          "title": {
+            "uk": "Ротація або трансляція",
+            "en": "Rotation or translation"
+          },
+          "why": {
+            "uk": "Задній контакт зберігається попри ротацію чи лінійне зміщення.",
+            "en": "Posterior contact remains despite rotation or translation."
+          },
+          "check": {
+            "uk": "Оцініть кут Баумана й медіальну колону. Врахуйте ризик втрати репозиції.",
+            "en": "Assess Baumann’s angle and the medial column. Anticipate loss of reduction."
+          }
+        },
+        {
+          "id": "iii",
+          "code": "III",
+          "title": {
+            "uk": "Повне зміщення за рентгенограмами",
+            "en": "Complete radiographic displacement"
+          },
+          "why": {
+            "uk": "Кортикального контакту немає. Статичні знімки не виключають типу IV.",
+            "en": "No cortical contact remains. Static films cannot exclude type IV."
+          },
+          "check": {
+            "uk": "Повторно оцініть перфузію та функцію променевого, серединного, переднього міжкісткового й ліктьового нервів до та після репозиції.",
+            "en": "Repeat perfusion and radial, median, anterior interosseous and ulnar nerve checks before and after reduction."
+          }
+        },
+        {
+          "id": "iv",
+          "code": "IV",
+          "title": {
+            "uk": "Різноспрямована нестабільність",
+            "en": "Multidirectional instability"
+          },
+          "why": {
+            "uk": "Під рентгеноскопією фрагмент нестабільний і в згинанні, і в розгинанні.",
+            "en": "Fluoroscopy confirms instability in both flexion and extension."
+          },
+          "check": {
+            "uk": "Задокументуйте стабільність після фіксації та повторно перевірте перфузію й функцію нервів.",
+            "en": "Document stability after fixation and reassess perfusion and nerve function."
+          }
+        }
+      ]
+    },
+    {
+      "id": "weiss",
+      "population": "child",
+      "region": "elbow",
+      "name": "Weiss",
+      "title": {
+        "uk": "Перелом латерального виростка плечової кістки",
+        "en": "Lateral humeral condyle fracture"
+      },
+      "scope": {
+        "uk": "Перелом латерального виростка плечової кістки в дитини. Виключіть надвиростковий перелом та ізольований відрив надвиростка.",
+        "en": "Paediatric lateral humeral condyle fracture. Exclude supracondylar fractures and isolated epicondylar avulsions."
+      },
+      "imaging": {
+        "uk": "Оцініть пряму, бічну та внутрішню косу проєкції ліктя. Виміряйте найбільшу відстань між відламками на всіх знімках. За потреби уточніть цілість хряща артрографією.",
+        "en": "Review AP, lateral and internal oblique elbow views. Record the greatest fracture gap across all views. If needed, assess cartilage continuity by arthrography."
+      },
+      "pitfall": {
+        "uk": "Незакостенілий хрящ погано видно на звичайних знімках. Щілина менш як 2 мм не гарантує стабільности. Не розрізняйте II і III типи лише за шириною щілини.",
+        "en": "Plain films poorly show unossified cartilage. A gap below 2 mm does not guarantee stability. Gap width alone cannot distinguish types II and III."
+      },
+      "safety": {
+        "uk": "Навіть за мінімального набряку терміново залучіть дитячого ортопеда. Перевірте шкіру, перфузію та функцію нервів кисти. За ознак ішемії дійте негайно.",
+        "en": "Seek prompt paediatric orthopaedic review even with little swelling. Check skin, hand perfusion and nerve function. Escalate immediately if ischaemia is suspected."
+      },
+      "keywords": [
+        "Вайс",
+        "Вейс",
+        "Вайсс",
+        "лікоть",
+        "діти",
+        "латеральний виросток",
+        "зовнішній виросток",
+        "плечова кістка",
+        "дистальне плече",
+        "хрящ",
+        "артрографія",
+        "elbow",
+        "lateral condyle",
+        "distal humerus",
+        "cartilage hinge",
+        "arthrogram",
+        "pediatric"
+      ],
+      "reviewed": "2026-12-19",
+      "sources": [
+        {
+          "label": "Weiss et al. · Original classification (2009)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19700990/"
+        },
+        {
+          "label": "Song et al. · Internal oblique views (2007)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17200311/"
+        },
+        {
+          "label": "Lari et al. · Articular integrity and arthrography (2022)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36575490/"
+        },
+        {
+          "label": "Royal Children’s Hospital Melbourne · Lateral condyle fractures",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Lateral_condyle_fracture_of_the_humerus_-_Emergency_Department/"
+        }
+      ],
+      "steps": [
+        {
+          "id": "start",
+          "question": {
+            "uk": "Яке найбільше зміщення відламків?",
+            "en": "What is the maximum displacement?"
+          },
+          "hint": {
+            "uk": "Порівняйте всі проєкції, зокрема внутрішню косу. Рівно 2 мм належить до другої групи. За значної похибки уточніть вимір.",
+            "en": "Compare all views, particularly the internal oblique. Exactly 2 mm enters the second branch. Recheck if measurement uncertainty crosses the threshold."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Менш як 2 мм",
+                "en": "Below 2 mm"
+              },
+              "to": "i"
+            },
+            {
+              "label": {
+                "uk": "2 мм або більше",
+                "en": "2 mm or more"
+              },
+              "to": "cartilage"
+            }
+          ]
+        },
+        {
+          "id": "cartilage",
+          "question": {
+            "uk": "Чи збережена безперервність суглобового хряща?",
+            "en": "Is the articular cartilage continuous?"
+          },
+          "hint": {
+            "uk": "Оцініть контур суглобової поверхні на артрограмі або під час операції. Якщо цілість невідома, залиште тип невизначеним.",
+            "en": "Assess the articular contour on arthrography or direct operative inspection. Leave ungraded if continuity is uncertain."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Так, суглобова поверхня ціла",
+                "en": "Yes, articular surface intact"
+              },
+              "to": "ii"
+            },
+            {
+              "label": {
+                "uk": "Ні, є розрив суглобової поверхні",
+                "en": "No, articular surface disrupted"
+              },
+              "to": "iii"
+            }
+          ]
+        }
+      ],
+      "results": [
+        {
+          "id": "i",
+          "code": "I",
+          "title": {
+            "uk": "Зміщення < 2 мм",
+            "en": "Displacement < 2 mm"
+          },
+          "why": {
+            "uk": "Найбільша видима щілина менша за 2 мм. Цей критерій не засвідчує цілости хряща.",
+            "en": "The largest visible gap is below 2 mm. This criterion does not establish cartilage integrity."
+          },
+          "check": {
+            "uk": "За підозри на нестабільність уточніть стан хряща. За лікування іммобілізацією організуйте контрольні знімки впродовж тижня.",
+            "en": "Clarify cartilage integrity if instability is suspected. If managed by immobilisation, arrange repeat imaging within one week."
+          }
+        },
+        {
+          "id": "ii",
+          "code": "II",
+          "title": {
+            "uk": "Зміщення ≥ 2 мм, хрящ цілий",
+            "en": "Displacement ≥ 2 mm, cartilage intact"
+          },
+          "why": {
+            "uk": "Попри розходження кісткових відламків суглобовий хрящ залишається безперервним.",
+            "en": "The articular cartilage remains continuous despite separation of the bony fragments."
+          },
+          "check": {
+            "uk": "Перевірте ротацію відламка та стабільність. Обговоріть з ортопедом спосіб репозиції й фіксації.",
+            "en": "Check fragment rotation and stability. Discuss reduction and fixation options with orthopaedics."
+          }
+        },
+        {
+          "id": "iii",
+          "code": "III",
+          "title": {
+            "uk": "Зміщення ≥ 2 мм, хрящ ушкоджений",
+            "en": "Displacement ≥ 2 mm, cartilage disrupted"
+          },
+          "why": {
+            "uk": "Зміщення поєднане з підтвердженим порушенням безперервности суглобової поверхні.",
+            "en": "Displacement is accompanied by confirmed disruption of the articular surface."
+          },
+          "check": {
+            "uk": "Оцініть сходинку суглобової поверхні й ротацію відламка. Узгодьте відновлення конґруентности з дитячим ортопедом.",
+            "en": "Assess the articular step and fragment rotation. Plan restoration of congruence with paediatric orthopaedics."
+          }
+        }
+      ]
+    },
+    {
+      "id": "wrist",
+      "population": "adult",
+      "region": "wrist",
+      "name": "Frykman",
+      "title": {
+        "uk": "Перелом дистального відділу променевої кістки",
+        "en": "Distal radius fracture"
+      },
+      "scope": {
+        "uk": "У дорослих оцініть дві суглобові поверхні променевої кістки. Для парних типів тут потрібен перелом шилоподібного відростка ліктьової кістки. Інші переломи її дистального відділу описуйте поза цим алгоритмом.",
+        "en": "Assess both articular surfaces of the adult distal radius. This version requires an ulnar styloid fracture for even types. Describe other distal ulnar fractures outside this pathway."
+      },
+      "imaging": {
+        "uk": "Отримайте задньопередній і точний бічний знімки зап’ястка. За сумнівного поширення лінії на суглоб, особливо на ліктьову вирізку, розгляньте КТ.",
+        "en": "Obtain PA and true lateral wrist views. Consider CT for uncertain joint extension, especially at the sigmoid notch."
+      },
+      "pitfall": {
+        "uk": "Тип не відображає укорочення, нахилу чи ступеня зміщення. Перелом шилоподібного відростка сам собою не доводить нестабільности.",
+        "en": "Type does not encode shortening, tilt or displacement. A styloid fracture alone does not establish instability."
+      },
+      "safety": {
+        "uk": "Перевірте шкіру, перфузію та чутливість пальців. Наростання болю й оніміння в зоні серединного нерва потребує негайної оцінки щодо гострого синдрому зап’ясткового каналу.",
+        "en": "Assess skin, perfusion and digital sensation. Progressive pain and numbness in the median distribution require immediate assessment for acute carpal tunnel syndrome."
+      },
+      "keywords": [
+        "променева кістка",
+        "зап’ясток",
+        "зап'ясток",
+        "Фрікман",
+        "Фрайкман",
+        "Фрикман",
+        "шилоподібний відросток",
+        "ліктьова вирізка",
+        "дистальний метаепіфіз",
+        "distal radius",
+        "wrist",
+        "ulnar styloid",
+        "radiocarpal",
+        "sigmoid notch",
+        "DRUJ"
+      ],
+      "reviewed": "2026-12-19",
+      "sources": [
+        {
+          "label": "Frykman · 1967",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/4175195/"
+        },
+        {
+          "label": "UW Emergency Radiology · Frykman I–VIII",
+          "url": "https://faculty.washington.edu/jeff8rob/trauma-radiology-reference-resource/9-upper-extremity/frykman-classification-of-distal-radial-fractures/"
+        },
+        {
+          "label": "BOASt · Distal radial fractures",
+          "url": "https://www.boa.ac.uk/resource/boast-16-pdf.html"
+        },
+        {
+          "label": "Sigmoid notch assessment with CT",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11279570/"
+        },
+        {
+          "label": "AO Surgery Reference · DRUJ assessment",
+          "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/distal-forearm/extraarticular-simple-fracture-of-the-ulna/orif-lag-screw-and-protection-plate"
+        },
+        {
+          "label": "Median neuropathy after distal radius fracture",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35365264/"
+        }
+      ],
+      "steps": [
+        {
+          "id": "start",
+          "question": {
+            "uk": "Чи сягає перелом променево-зап’ясткового суглоба?",
+            "en": "Does the fracture enter the radiocarpal joint?"
+          },
+          "hint": {
+            "uk": "Простежте суглобові ямки для човноподібної та півмісяцевої кісток. Ліктьову вирізку оцініть наступним кроком.",
+            "en": "Trace the scaphoid and lunate fossae. Assess the sigmoid notch separately in the next step."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Ні, зап’ясткова поверхня ціла",
+                "en": "No, the radiocarpal surface is intact"
+              },
+              "to": "no-rc"
+            },
+            {
+              "label": {
+                "uk": "Так, ушкоджено принаймні одну ямку",
+                "en": "Yes, at least one fossa is fractured"
+              },
+              "to": "rc"
+            }
+          ]
+        },
+        {
+          "id": "no-rc",
+          "question": {
+            "uk": "Чи проходить перелом через ліктьову вирізку променевої кістки?",
+            "en": "Does the fracture enter the sigmoid notch of the radius?"
+          },
+          "hint": {
+            "uk": "Ця вирізка утворює суглоб із головкою ліктьової кістки. Перевірте її контур на аксіальних зрізах КТ, якщо рентгенограм недостатньо.",
+            "en": "The notch articulates with the ulnar head. Review its contour on axial CT if radiographs are inconclusive."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Ні, поверхня вирізки ціла",
+                "en": "No, the notch surface is intact"
+              },
+              "to": "extra"
+            },
+            {
+              "label": {
+                "uk": "Так, лінія виходить на поверхню вирізки",
+                "en": "Yes, the fracture reaches the notch surface"
+              },
+              "to": "ulnar"
+            }
+          ]
+        },
+        {
+          "id": "rc",
+          "question": {
+            "uk": "Чи проходить перелом через ліктьову вирізку променевої кістки?",
+            "en": "Does the fracture enter the sigmoid notch of the radius?"
+          },
+          "hint": {
+            "uk": "Ця вирізка утворює суглоб із головкою ліктьової кістки. Перевірте її контур на аксіальних зрізах КТ, якщо рентгенограм недостатньо.",
+            "en": "The notch articulates with the ulnar head. Review its contour on axial CT if radiographs are inconclusive."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Ні, поверхня вирізки ціла",
+                "en": "No, the notch surface is intact"
+              },
+              "to": "radio"
+            },
+            {
+              "label": {
+                "uk": "Так, лінія виходить на поверхню вирізки",
+                "en": "Yes, the fracture reaches the notch surface"
+              },
+              "to": "both"
+            }
+          ]
+        },
+        {
+          "id": "extra",
+          "question": {
+            "uk": "Чи є свіжий перелом шилоподібного відростка ліктьової кістки?",
+            "en": "Is there an acute ulnar styloid fracture?"
+          },
+          "hint": {
+            "uk": "Огляньте основу й верхівку відростка. Не враховуйте давнього незрощеного уламка.",
+            "en": "Inspect the base and tip. Exclude a pre-existing ununited fragment."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Ні",
+                "en": "No"
+              },
+              "to": "i"
+            },
+            {
+              "label": {
+                "uk": "Так",
+                "en": "Yes"
+              },
+              "to": "ii"
+            }
+          ]
+        },
+        {
+          "id": "radio",
+          "question": {
+            "uk": "Чи є свіжий перелом шилоподібного відростка ліктьової кістки?",
+            "en": "Is there an acute ulnar styloid fracture?"
+          },
+          "hint": {
+            "uk": "Огляньте основу й верхівку відростка. Не враховуйте давнього незрощеного уламка.",
+            "en": "Inspect the base and tip. Exclude a pre-existing ununited fragment."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Ні",
+                "en": "No"
+              },
+              "to": "iii"
+            },
+            {
+              "label": {
+                "uk": "Так",
+                "en": "Yes"
+              },
+              "to": "iv"
+            }
+          ]
+        },
+        {
+          "id": "ulnar",
+          "question": {
+            "uk": "Чи є свіжий перелом шилоподібного відростка ліктьової кістки?",
+            "en": "Is there an acute ulnar styloid fracture?"
+          },
+          "hint": {
+            "uk": "Огляньте основу й верхівку відростка. Не враховуйте давнього незрощеного уламка.",
+            "en": "Inspect the base and tip. Exclude a pre-existing ununited fragment."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Ні",
+                "en": "No"
+              },
+              "to": "v"
+            },
+            {
+              "label": {
+                "uk": "Так",
+                "en": "Yes"
+              },
+              "to": "vi"
+            }
+          ]
+        },
+        {
+          "id": "both",
+          "question": {
+            "uk": "Чи є свіжий перелом шилоподібного відростка ліктьової кістки?",
+            "en": "Is there an acute ulnar styloid fracture?"
+          },
+          "hint": {
+            "uk": "Огляньте основу й верхівку відростка. Не враховуйте давнього незрощеного уламка.",
+            "en": "Inspect the base and tip. Exclude a pre-existing ununited fragment."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Ні",
+                "en": "No"
+              },
+              "to": "vii"
+            },
+            {
+              "label": {
+                "uk": "Так",
+                "en": "Yes"
+              },
+              "to": "viii"
+            }
+          ]
+        }
+      ],
+      "results": [
+        {
+          "id": "i",
+          "code": "I",
+          "title": {
+            "uk": "Позасуглобовий перелом",
+            "en": "Extra-articular fracture"
+          },
+          "why": {
+            "uk": "Обидві суглобові поверхні променевої кістки цілі. Шилоподібний відросток ліктьової кістки цілий.",
+            "en": "Both radial articular surfaces are intact. The ulnar styloid is intact."
+          },
+          "check": {
+            "uk": "Виміряйте висоту променевої кістки, її радіяльний нахил і долонний нахил суглобової поверхні.",
+            "en": "Measure radial height, radial inclination and volar tilt."
+          }
+        },
+        {
+          "id": "ii",
+          "code": "II",
+          "title": {
+            "uk": "Позасуглобовий перелом і перелом шилоподібного відростка",
+            "en": "Extra-articular fracture with ulnar styloid fracture"
+          },
+          "why": {
+            "uk": "Обидві суглобові поверхні променевої кістки цілі. Є свіжий перелом шилоподібного відростка ліктьової кістки.",
+            "en": "Both radial articular surfaces are intact. There is an acute ulnar styloid fracture."
+          },
+          "check": {
+            "uk": "Уточніть рівень перелому відростка. Після відновлення довжини променевої кістки оцініть стабільність дистального променево-ліктьового суглоба.",
+            "en": "Locate the styloid fracture. Assess distal radioulnar stability after restoring radial length."
+          }
+        },
+        {
+          "id": "iii",
+          "code": "III",
+          "title": {
+            "uk": "Променево-зап’ястковий суглоб",
+            "en": "Radiocarpal joint"
+          },
+          "why": {
+            "uk": "Лінія сягає лише зап’ясткової поверхні променевої кістки. Шилоподібний відросток ліктьової кістки цілий.",
+            "en": "Only the radiocarpal surface is involved. The ulnar styloid is intact."
+          },
+          "check": {
+            "uk": "Виміряйте суглобову сходинку й щілину між уламками. Перевірте положення зап’ястка відносно променевої кістки.",
+            "en": "Measure articular step-off and gap. Check carpal alignment relative to the radius."
+          }
+        },
+        {
+          "id": "iv",
+          "code": "IV",
+          "title": {
+            "uk": "Променево-зап’ястковий суглоб + перелом шилоподібного відростка",
+            "en": "Radiocarpal joint + ulnar styloid fracture"
+          },
+          "why": {
+            "uk": "Лінія сягає лише зап’ясткової поверхні променевої кістки. Є свіжий перелом шилоподібного відростка ліктьової кістки.",
+            "en": "Only the radiocarpal surface is involved. There is an acute ulnar styloid fracture."
+          },
+          "check": {
+            "uk": "Оцініть конґруентність променево-зап’ясткового суглоба. За перелому основи відростка перевірте дистальну променево-ліктьову стабільність.",
+            "en": "Assess radiocarpal congruity. With a styloid base fracture, check distal radioulnar stability."
+          }
+        },
+        {
+          "id": "v",
+          "code": "V",
+          "title": {
+            "uk": "Дистальний променево-ліктьовий суглоб",
+            "en": "Distal radioulnar joint"
+          },
+          "why": {
+            "uk": "Ушкоджена лише ліктьова вирізка променевої кістки. Шилоподібний відросток ліктьової кістки цілий.",
+            "en": "Only the sigmoid notch is involved. The ulnar styloid is intact."
+          },
+          "check": {
+            "uk": "Перевірте положення головки ліктьової кістки у вирізці. Після стабілізації оцініть пронацію й супінацію.",
+            "en": "Check ulnar head alignment within the notch. Assess pronation and supination after stabilisation."
+          }
+        },
+        {
+          "id": "vi",
+          "code": "VI",
+          "title": {
+            "uk": "Дистальний променево-ліктьовий суглоб + перелом шилоподібного відростка",
+            "en": "Distal radioulnar joint + ulnar styloid fracture"
+          },
+          "why": {
+            "uk": "Ушкоджена лише ліктьова вирізка променевої кістки. Є свіжий перелом шилоподібного відростка ліктьової кістки.",
+            "en": "Only the sigmoid notch is involved. There is an acute ulnar styloid fracture."
+          },
+          "check": {
+            "uk": "Знайдіть сходинку у вирізці та визначте рівень перелому відростка. Після відновлення променевої кістки перевірте стабільність суглоба.",
+            "en": "Look for a notch step-off and locate the styloid fracture. Check distal radioulnar stability after radial realignment."
+          }
+        },
+        {
+          "id": "vii",
+          "code": "VII",
+          "title": {
+            "uk": "Обидва суглоби",
+            "en": "Both joints"
+          },
+          "why": {
+            "uk": "Лінії сягають зап’ясткової поверхні й ліктьової вирізки. Шилоподібний відросток ліктьової кістки цілий.",
+            "en": "Fracture lines reach both the radiocarpal surface and the sigmoid notch. The ulnar styloid is intact."
+          },
+          "check": {
+            "uk": "Окремо виміряйте зміщення на кожній суглобовій поверхні. Цілий відросток не гарантує стабільности дистального променево-ліктьового суглоба.",
+            "en": "Measure displacement at each joint separately. An intact styloid does not guarantee distal radioulnar stability."
+          }
+        },
+        {
+          "id": "viii",
+          "code": "VIII",
+          "title": {
+            "uk": "Обидва суглоби + перелом шилоподібного відростка",
+            "en": "Both joints + ulnar styloid fracture"
+          },
+          "why": {
+            "uk": "Лінії сягають зап’ясткової поверхні й ліктьової вирізки. Є свіжий перелом шилоподібного відростка ліктьової кістки.",
+            "en": "Fracture lines reach both the radiocarpal surface and the sigmoid notch. There is an acute ulnar styloid fracture."
+          },
+          "check": {
+            "uk": "Оцініть обидві суглобові поверхні на КТ. Після відновлення променевої кістки повторно оцініть стабільність дистального променево-ліктьового суглоба.",
+            "en": "Assess both joint surfaces on CT. Recheck distal radioulnar stability after restoring the radius."
+          }
+        }
+      ]
+    },
+    {
+      "id": "pediatric-wrist",
+      "population": "child",
+      "region": "wrist",
+      "name": "Torus / Greenstick / Complete",
+      "title": {
+        "uk": "Переломи дистального метафіза променевої кістки",
+        "en": "Distal radial metaphyseal fractures"
+      },
+      "scope": {
+        "uk": "Морфологія метафізарного перелому променевої кістки в дитини. Переломи зони росту та ізольовану пластичну деформацію оцінюйте окремо.",
+        "en": "Metaphyseal fracture patterns of the paediatric distal radius. Assess physeal fractures and isolated plastic bowing separately."
+      },
+      "imaging": {
+        "uk": "Пряма та бічна проєкції променево-зап’ясткового суглоба. Простежте обидва кортикальні контури в кожній проєкції й окремо оцініть ліктьову кістку.",
+        "en": "Obtain AP and lateral wrist views. Trace both cortices on each view and assess the ulna separately."
+      },
+      "pitfall": {
+        "uk": "Мінімально зміщений повний перелом на бічному знімку може нагадувати торусний. Перевірте протилежний кортикальний шар на прямому знімку.",
+        "en": "A minimally displaced complete fracture may mimic a buckle on the lateral view. Check the opposite cortex on the AP view."
+      },
+      "safety": {
+        "uk": "Відкрита рана, порушення чутливості чи кровообігу або наростання болю після іммобілізації потребують негайного повторного огляду ортопеда.",
+        "en": "An open wound, altered sensation, poor perfusion or increasing pain after immobilisation requires immediate orthopaedic reassessment."
+      },
+      "keywords": [
+        "зелена гілка",
+        "зеленої гілки",
+        "торус",
+        "торусний",
+        "пряжка",
+        "дистальний метафіз",
+        "променева кістка",
+        "зап’ясток",
+        "зап'ястя",
+        "кортикальний шар",
+        "buckle",
+        "greenstick",
+        "torus",
+        "radius",
+        "wrist",
+        "cortex",
+        "metaphysis"
+      ],
+      "reviewed": "2026-12-19",
+      "sources": [
+        {
+          "label": "AO Surgery Reference · Torus and greenstick",
+          "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/pediatric-trauma/distal-forearm/23r-m-21/definition"
+        },
+        {
+          "label": "RCH Melbourne · Distal metaphyseal fractures",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Distal_radius_and_or_ulna_metaphyseal_fractures_Emergency_Department_setting/"
+        },
+        {
+          "label": "Randsborg & Sivertsen · Acta Orthop 2009",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2823323/"
+        }
+      ],
+      "steps": [
+        {
+          "id": "start",
+          "question": {
+            "uk": "Чи перерваний кортикальний шар променевої кістки?",
+            "en": "Is there a cortical break in the radius?"
+          },
+          "hint": {
+            "uk": "Відрізняйте локальне випинання на боці стиснення від чіткої щілини перелому. Виключіть поширення до зони росту.",
+            "en": "Distinguish focal compression buckling from a discrete cortical break. Exclude extension to the physis."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Лише локальне випинання без розриву чи зміщення",
+                "en": "Focal buckling alone without a break or displacement"
+              },
+              "to": "torus"
+            },
+            {
+              "label": {
+                "uk": "Є чіткий розрив кортикального шару",
+                "en": "A definite cortical break is present"
+              },
+              "to": "break"
+            }
+          ]
+        },
+        {
+          "id": "break",
+          "question": {
+            "uk": "Чи проходить лінія через обидва кортикальні шари?",
+            "en": "Does the line break both cortices?"
+          },
+          "hint": {
+            "uk": "За кутової деформації опуклий бік зазнає розтягу, а увігнутий — стиснення.",
+            "en": "With angulation, the convex side is under tension and the concave side under compression."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Ні, розрив на боці розтягу, протилежний шар зігнутий і безперервний",
+                "en": "No, the tension cortex is broken and the opposite cortex bends but remains continuous"
+              },
+              "to": "greenstick"
+            },
+            {
+              "label": {
+                "uk": "Так, обидва шари перервані",
+                "en": "Yes, both cortices are broken"
+              },
+              "to": "complete"
+            }
+          ]
+        }
+      ],
+      "results": [
+        {
+          "id": "torus",
+          "code": "Torus",
+          "title": {
+            "uk": "Торусний перелом",
+            "en": "Buckle fracture"
+          },
+          "why": {
+            "uk": "Є локальна компресійна деформація без розриву на боці розтягу.",
+            "en": "Local compression buckling spares the tension cortex."
+          },
+          "check": {
+            "uk": "Перед вибором спрощеної іммобілізації підтвердьте ізольований стабільний характер ушкодження в обох проєкціях.",
+            "en": "Confirm an isolated stable injury on both views before selecting simple splintage."
+          }
+        },
+        {
+          "id": "greenstick",
+          "code": "Greenstick",
+          "title": {
+            "uk": "Перелом за типом зеленої гілки",
+            "en": "Greenstick fracture"
+          },
+          "why": {
+            "uk": "На опуклому боці кортикальний шар розірваний, на увігнутому зігнутий.",
+            "en": "The convex cortex breaks while the concave cortex bends."
+          },
+          "check": {
+            "uk": "Виміряйте кут в обох площинах. Заплануйте рентгенологічний контроль через ризик прогресування деформації.",
+            "en": "Measure angulation in both planes. Arrange radiographic review because deformity can progress."
+          }
+        },
+        {
+          "id": "complete",
+          "code": "Complete",
+          "title": {
+            "uk": "Повний метафізарний перелом",
+            "en": "Complete metaphyseal fracture"
+          },
+          "why": {
+            "uk": "Лінія перетинає обидва кортикальні шари навіть за мінімального зміщення.",
+            "en": "The fracture interrupts both cortices even if displacement is minimal."
+          },
+          "check": {
+            "uk": "Оцініть кут, трансляцію, укорочення та супутнє ушкодження ліктьової кістки. Організуйте огляд зі знімками протягом 7 днів.",
+            "en": "Assess angulation, translation, shortening and associated ulnar injury. Arrange review with radiographs within 7 days."
+          }
+        }
+      ]
+    },
+    {
+      "id": "garden",
+      "population": "adult",
+      "region": "hip",
+      "name": "Garden",
+      "title": {
+        "uk": "Перелом шийки стегнової кістки · зміщення",
+        "en": "Femoral neck fracture · displacement"
+      },
+      "scope": {
+        "uk": "Внутрішньокапсульний перелом шийки стегнової кістки до репозиції. Для вертлюгових переломів застосуйте іншу класифікацію.",
+        "en": "Intracapsular femoral neck fracture before reduction. Use a separate classification for trochanteric fractures."
+      },
+      "imaging": {
+        "uk": "Тип визначайте на прямому знімку кульшового суглоба. Окремо оцініть нахил голівки на бічному знімку горизонтальним променем.",
+        "en": "Grade on the AP hip view. Assess head tilt separately on a cross-table lateral view."
+      },
+      "pitfall": {
+        "uk": "Типи I та II важко розрізнити. За сумніву опишіть вколочення та зміщення словами. На прямому знімку можна пропустити задній нахил.",
+        "en": "Types I and II are difficult to distinguish. If uncertain, describe impaction and displacement in words. The AP view can miss posterior tilt."
+      },
+      "safety": {
+        "uk": "За стійкої підозри попри негативні знімки забезпечте знеболення й організуйте МРТ. Якщо МРТ протипоказана або недоступна впродовж 24 годин, розгляньте КТ.",
+        "en": "If suspicion persists despite negative radiographs, provide analgesia and arrange MRI. Consider CT if MRI is contraindicated or unavailable within 24 hours."
+      },
+      "keywords": [
+        "Гарден",
+        "Ґарден",
+        "Гардена",
+        "шийка стегна",
+        "голівка стегна",
+        "субкапітальний",
+        "вколочений",
+        "вальгус",
+        "варус",
+        "кульшовий суглоб",
+        "задній нахил",
+        "intracapsular",
+        "hip fracture",
+        "subcapital",
+        "valgus impacted",
+        "posterior tilt",
+        "varus"
+      ],
+      "reviewed": "2026-12-19",
+      "sources": [
+        {
+          "label": "Garden · Low-angle fixation in fractures of the femoral neck (1961)",
+          "url": "https://doi.org/10.1302/0301-620X.43B4.647"
+        },
+        {
+          "label": "Clinical Orthopaedics and Related Research · Garden classification",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6259691/"
+        },
+        {
+          "label": "Dolatowski et al. · Posterior tilt in Garden I–II (2016)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26937557/"
+        },
+        {
+          "label": "AO Surgery Reference · Impacted or nondisplaced subcapital fractures",
+          "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-femur/femoral-neck-fracture-subcapital-impacted-or-nondisplaced/definition"
+        },
+        {
+          "label": "AO Surgery Reference · Displaced subcapital fractures",
+          "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-femur/femoral-neck-fracture-subcapital-displaced/definition"
+        },
+        {
+          "label": "NICE · Hip fracture, CG124",
+          "url": "https://www.nice.org.uk/guidance/cg124/chapter/recommendations"
+        }
+      ],
+      "steps": [
+        {
+          "id": "start",
+          "question": {
+            "uk": "Як розташована голівка відносно шийки на прямому знімку?",
+            "en": "How does the head align with the neck on the AP view?"
+          },
+          "hint": {
+            "uk": "Простежте обидва кортикальні контури шийки. Вальгусне вколочення належить до першої групи.",
+            "en": "Trace both cortices of the neck. Group valgus impaction with undisplaced patterns."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Без зміщення або вальгусне вколочення",
+                "en": "Undisplaced or valgus impacted"
+              },
+              "to": "aligned"
+            },
+            {
+              "label": {
+                "uk": "Варус або зміщення відламків",
+                "en": "Varus or translation"
+              },
+              "to": "displaced"
+            }
+          ]
+        },
+        {
+          "id": "aligned",
+          "question": {
+            "uk": "Чи проходить лінія перелому крізь усю шийку без вколочення?",
+            "en": "Does the fracture cross the entire neck without impaction?"
+          },
+          "hint": {
+            "uk": "Перевірте медіальний кортикальний шар і наявність перекриття латеральних контурів.",
+            "en": "Check the medial cortex and look for lateral cortical overlap."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Неповний перелом або вальгусне вколочення",
+                "en": "Incomplete or valgus impacted"
+              },
+              "to": "i"
+            },
+            {
+              "label": {
+                "uk": "Повний перелом без зміщення й вколочення",
+                "en": "Complete, undisplaced and unimpacted"
+              },
+              "to": "ii"
+            }
+          ]
+        },
+        {
+          "id": "displaced",
+          "question": {
+            "uk": "Чи зберігся контакт голівки із шийкою?",
+            "en": "Is there residual head–neck contact?"
+          },
+          "hint": {
+            "uk": "Шукайте зіставлення поверхонь зламу. Проєкційне накладання тіней може імітувати контакт.",
+            "en": "Look for apposition of the fracture surfaces. Projected overlap can mimic contact."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Частковий контакт",
+                "en": "Partial contact"
+              },
+              "to": "iii"
+            },
+            {
+              "label": {
+                "uk": "Контакт утрачено",
+                "en": "No contact"
+              },
+              "to": "iv"
+            }
+          ]
+        }
+      ],
+      "results": [
+        {
+          "id": "i",
+          "code": "I",
+          "title": {
+            "uk": "Неповний або вальгусно вколочений",
+            "en": "Incomplete or valgus impacted"
+          },
+          "why": {
+            "uk": "Медіальний кортикальний шар виглядає цілим або голівка вколочена у вальгусі.",
+            "en": "The medial cortex appears intact or the head is impacted in valgus."
+          },
+          "check": {
+            "uk": "Перевірте задній нахил на бічному знімку. Виражений нахил підвищує ризик неспроможности фіксації.",
+            "en": "Check posterior tilt on the lateral view. Marked tilt increases the risk of fixation failure."
+          }
+        },
+        {
+          "id": "ii",
+          "code": "II",
+          "title": {
+            "uk": "Повний без зміщення",
+            "en": "Complete and undisplaced"
+          },
+          "why": {
+            "uk": "Лінія сягає обох кортикальних шарів без зміщення чи вколочення.",
+            "en": "The fracture reaches both cortices without displacement or impaction."
+          },
+          "check": {
+            "uk": "Перевірте бічний знімок на зміщення. Без вколочення можливе вторинне зміщення.",
+            "en": "Review the lateral view for displacement. Loss of alignment is possible without impaction."
+          }
+        },
+        {
+          "id": "iii",
+          "code": "III",
+          "title": {
+            "uk": "Повний із частковим зміщенням",
+            "en": "Complete and partially displaced"
+          },
+          "why": {
+            "uk": "Голівка зміщена, часто у варусі, зі збереженням часткового контакту із шийкою.",
+            "en": "The head is displaced, often in varus, with residual contact at the neck."
+          },
+          "check": {
+            "uk": "Уточніть ротацію на бічному знімку й терміново обговоріть зміщений перелом з ортопедом.",
+            "en": "Assess rotation on the lateral view and discuss the displaced fracture urgently with orthopaedics."
+          }
+        },
+        {
+          "id": "iv",
+          "code": "IV",
+          "title": {
+            "uk": "Повний із повним зміщенням",
+            "en": "Complete and fully displaced"
+          },
+          "why": {
+            "uk": "Поверхні зламу голівки та шийки втратили контакт.",
+            "en": "The fracture surfaces of the head and neck have lost all contact."
+          },
+          "check": {
+            "uk": "Підтвердьте зміщення у двох проєкціях. Через ризик порушення кровопостачання голівки потрібна термінова оцінка ортопеда.",
+            "en": "Confirm displacement in two views. The risk to femoral head perfusion warrants urgent orthopaedic review."
+          }
+        }
+      ]
+    },
+    {
+      "id": "pauwels",
+      "population": "adult",
+      "region": "hip",
+      "name": "Pauwels",
+      "title": {
+        "uk": "Перелом шийки стегнової кістки · кут нахилу",
+        "en": "Femoral neck fracture · inclination"
+      },
+      "scope": {
+        "uk": "Внутрішньокапсульний перелом шийки з чіткою основною лінією зламу. Якщо за багатоуламкового перелому її неможливо провести, тип не визначайте.",
+        "en": "Intracapsular neck fracture with a discernible main fracture line. Leave ungraded if comminution obscures that line."
+      },
+      "imaging": {
+        "uk": "На прямому знімку виміряйте гострий кут між лінією зламу дистального відламка й горизонталлю. Найкраща оцінка під час операції після репозиції.",
+        "en": "On the AP view measure the acute angle between the distal fragment fracture line and the horizontal. Assessment is best on intraoperative imaging after reduction."
+      },
+      "pitfall": {
+        "uk": "Ротація й відведення змінюють видимий кут. Тут за AO обидві межі 30° та 50° належать до II типу. У публікаціях межі різняться. Запишіть виміряний кут.",
+        "en": "Rotation and abduction alter the apparent angle. Following AO, both 30° and 50° are type II here. Published boundaries vary. Record the measured angle."
+      },
+      "safety": {
+        "uk": "За зміщення терміново залучіть ортопеда. Не відкладайте допомогу заради вимірювання кута.",
+        "en": "Displacement warrants urgent orthopaedic review. Do not delay care to measure the angle."
+      },
+      "keywords": [
+        "Паувельс",
+        "Пауельс",
+        "Пауелс",
+        "Пауельса",
+        "шийка стегна",
+        "трансцервікальний",
+        "кут перелому",
+        "зсув",
+        "стиснення",
+        "вертикальний",
+        "hip fracture",
+        "transcervical",
+        "inclination",
+        "shear",
+        "vertical fracture",
+        "Pauwels angle"
+      ],
+      "reviewed": "2026-12-19",
+      "sources": [
+        {
+          "label": "AO Surgery Reference · Transcervical fractures, Pauwels angles",
+          "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-femur/femoral-neck-fracture-transcervical-simple-or-multifragmentary/definition"
+        },
+        {
+          "label": "Bartoníček · Original Pauwels definitions (2001)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11433141/"
+        },
+        {
+          "label": "van Embden et al. · Interobserver agreement (2011)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21146815/"
+        },
+        {
+          "label": "An update on the Pauwels classification (2016)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5154085/"
+        },
+        {
+          "label": "NICE · Hip fracture, CG124",
+          "url": "https://www.nice.org.uk/guidance/cg124/chapter/recommendations"
+        }
+      ],
+      "steps": [
+        {
+          "id": "start",
+          "question": {
+            "uk": "Чи кут нахилу менший за 30°?",
+            "en": "Is the inclination below 30°?"
+          },
+          "hint": {
+            "uk": "Відлік від горизонталі. Якщо похибка проєкції може змінити тип, утримайтеся від класифікації.",
+            "en": "Measure from the horizontal. Leave ungraded if projection error could change the type."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Так, менш як 30°",
+                "en": "Yes, below 30°"
+              },
+              "to": "i"
+            },
+            {
+              "label": {
+                "uk": "Ні, 30° або більше",
+                "en": "No, 30° or more"
+              },
+              "to": "steeper"
+            }
+          ]
+        },
+        {
+          "id": "steeper",
+          "question": {
+            "uk": "Чи перевищує кут 50°?",
+            "en": "Does the angle exceed 50°?"
+          },
+          "hint": {
+            "uk": "За обраною методикою AO значення рівно 50° входить до середнього діапазону.",
+            "en": "Under the AO convention, exactly 50° falls in the intermediate range."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "30°–50° включно",
+                "en": "30°–50° inclusive"
+              },
+              "to": "ii"
+            },
+            {
+              "label": {
+                "uk": "Понад 50°",
+                "en": "Over 50°"
+              },
+              "to": "iii"
+            }
+          ]
+        }
+      ],
+      "results": [
+        {
+          "id": "i",
+          "code": "I",
+          "title": {
+            "uk": "Малий нахил · < 30°",
+            "en": "Low inclination · < 30°"
+          },
+          "why": {
+            "uk": "За пологої лінії зламу в моделі Пауельса переважає стискання.",
+            "en": "Compression predominates across a shallow fracture line in the Pauwels model."
+          },
+          "check": {
+            "uk": "Окремо оцініть зміщення та вколочення. Малий кут сам по собі не гарантує стабільности.",
+            "en": "Assess displacement and impaction separately. A low angle alone cannot establish stability."
+          }
+        },
+        {
+          "id": "ii",
+          "code": "II",
+          "title": {
+            "uk": "Проміжний нахил · 30°–50°",
+            "en": "Intermediate inclination · 30°–50°"
+          },
+          "why": {
+            "uk": "Зі збільшенням нахилу зростає складова навантаження вздовж площини зламу.",
+            "en": "Increasing inclination raises the shear component along the fracture plane."
+          },
+          "check": {
+            "uk": "Поблизу меж перевірте проєкцію та порівняйте виміри після репозиції, якщо її виконано.",
+            "en": "Near a boundary, check projection and compare measurements after reduction if performed."
+          }
+        },
+        {
+          "id": "iii",
+          "code": "III",
+          "title": {
+            "uk": "Крутий нахил · > 50°",
+            "en": "Steep inclination · > 50°"
+          },
+          "why": {
+            "uk": "За крутої лінії зламу переважає зсув і зростає ризик варусного колапсу.",
+            "en": "Shear predominates across a steep fracture line, increasing the risk of varus collapse."
+          },
+          "check": {
+            "uk": "Оцініть наявність подрібнення та варусу. Якщо плануєте остеосинтез, врахуйте опір конструкції зсуву.",
+            "en": "Assess comminution and varus. If planning fixation, consider how the construct will resist shear."
+          }
+        }
+      ]
+    },
+    {
+      "id": "delbet",
+      "population": "child",
+      "region": "hip",
+      "name": "Delbet · Colonna",
+      "title": {
+        "uk": "Переломи проксимального відділу стегнової кістки",
+        "en": "Proximal femur fractures"
+      },
+      "scope": {
+        "uk": "Гострі травматичні переломи від зони росту головки до міжвертлюгової ділянки в дітей. Виключіть юнацький епіфізеоліз головки стегнової кістки та патологічний перелом.",
+        "en": "Acute traumatic fractures from the capital physis to the intertrochanteric region in children. Exclude slipped capital femoral epiphysis and pathological fracture."
+      },
+      "imaging": {
+        "uk": "Пряма проєкція таза, аксіальна проєкція кульшового суглоба горизонтальним променем і знімки всього стегна у двох проєкціях. Не відводьте стегно для проєкції Лауенштейна.",
+        "en": "AP pelvis, cross-table lateral hip and orthogonal views of the entire femur. Avoid frog-leg positioning."
+      },
+      "pitfall": {
+        "uk": "Зміщення шийки відносно головки не обов’язково означає вивих. Перевірте положення головки відносно кульшової западини.",
+        "en": "Displacement of the neck relative to the head does not establish dislocation. Locate the head relative to the acetabulum."
+      },
+      "safety": {
+        "uk": "Виключіть навантаження й негайно залучіть дитячого ортопеда навіть за відсутності зміщення. Після високоенергетичної травми виключіть супутні ушкодження.",
+        "en": "Keep the limb non-weight-bearing and involve paediatric orthopaedics immediately, even without displacement. Screen for associated injuries after high-energy trauma."
+      },
+      "keywords": [
+        "Дельбе",
+        "Дельбет",
+        "Колонна",
+        "шийка стегна",
+        "кульшовий суглоб",
+        "епіфізеоліз",
+        "міжвертлюговий",
+        "остеонекроз",
+        "hip",
+        "femoral neck",
+        "transcervical",
+        "basicervical",
+        "intertrochanteric",
+        "AVN"
+      ],
+      "reviewed": "2026-12-19",
+      "sources": [
+        {
+          "label": "RCH Melbourne · Neck of femur",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/neck_of_femur_emergency/"
+        },
+        {
+          "label": "Pediatric proximal femur fractures · 2018",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5909031/"
+        },
+        {
+          "label": "Avascular necrosis · Cincinnati series",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16766935/"
+        },
+        {
+          "label": "Avascular necrosis · Meta-analysis 2025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41220016/"
+        }
+      ],
+      "steps": [
+        {
+          "id": "start",
+          "question": {
+            "uk": "Де проходить основна лінія перелому?",
+            "en": "Where is the main fracture line?"
+          },
+          "hint": {
+            "uk": "Визначте рівень за анатомічними орієнтирами проксимального фрагмента в обох проєкціях.",
+            "en": "Use the anatomy of the proximal fragment on both views to locate the fracture."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Уздовж зони росту головки",
+                "en": "Through the capital physis"
+              },
+              "to": "head"
+            },
+            {
+              "label": {
+                "uk": "Через шийку або її основу",
+                "en": "Across the femoral neck or its base"
+              },
+              "to": "neck"
+            },
+            {
+              "label": {
+                "uk": "Між великим і малим вертлюгами",
+                "en": "Between the greater and lesser trochanters"
+              },
+              "to": "iv"
+            }
+          ]
+        },
+        {
+          "id": "head",
+          "question": {
+            "uk": "Чи була головка вивихнута на первинних знімках?",
+            "en": "Was the head dislocated on initial imaging?"
+          },
+          "hint": {
+            "uk": "На аксіальній проєкції оцініть відповідність головки та кульшової западини до репозиції.",
+            "en": "Assess head–acetabulum congruity on the cross-table lateral view before reduction."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Ні, головка в западині",
+                "en": "No, head within the acetabulum"
+              },
+              "to": "ia"
+            },
+            {
+              "label": {
+                "uk": "Так, головка поза западиною",
+                "en": "Yes, head outside the acetabulum"
+              },
+              "to": "ib"
+            }
+          ]
+        },
+        {
+          "id": "neck",
+          "question": {
+            "uk": "На якому рівні переривається шийка?",
+            "en": "At what level is the neck interrupted?"
+          },
+          "hint": {
+            "uk": "Знайдіть перехід шийки у вертлюгову ділянку. Для типу III лінія проходить саме на цій межі.",
+            "en": "Identify the junction of the neck and trochanteric region. Type III follows this junction."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "У середній частині шийки",
+                "en": "Through the middle of the neck"
+              },
+              "to": "ii"
+            },
+            {
+              "label": {
+                "uk": "Біля основи шийки",
+                "en": "At the base of the neck"
+              },
+              "to": "iii"
+            }
+          ]
+        }
+      ],
+      "results": [
+        {
+          "id": "ia",
+          "code": "IA",
+          "title": {
+            "uk": "Травматичний епіфізеоліз без вивиху",
+            "en": "Traumatic physeal separation without dislocation"
+          },
+          "why": {
+            "uk": "Головка відокремлена від шийки на рівні зони росту, але залишається в западині.",
+            "en": "The head separates from the neck through the physis but remains in the socket."
+          },
+          "check": {
+            "uk": "Опишіть ступінь зміщення та нахил епіфіза. Потрібне спостереження щодо остеонекрозу й передчасного закриття зони росту.",
+            "en": "Document epiphyseal displacement and tilt. Monitor for osteonecrosis and premature physeal closure."
+          }
+        },
+        {
+          "id": "ib",
+          "code": "IB",
+          "title": {
+            "uk": "Травматичний епіфізеоліз із вивихом",
+            "en": "Traumatic physeal separation with dislocation"
+          },
+          "why": {
+            "uk": "Відокремлена головка стегнової кістки вийшла з кульшової западини.",
+            "en": "The separated femoral head lies outside the acetabulum."
+          },
+          "check": {
+            "uk": "Визначте напрямок вивиху й негайно узгодьте репозицію з дитячим ортопедом. Ризик остеонекрозу особливо високий.",
+            "en": "Identify dislocation direction and coordinate reduction immediately with paediatric orthopaedics. Osteonecrosis risk is particularly high."
+          }
+        },
+        {
+          "id": "ii",
+          "code": "II",
+          "title": {
+            "uk": "Трансцервікальний перелом",
+            "en": "Transcervical fracture"
+          },
+          "why": {
+            "uk": "Лінія перетинає шийку між зоною росту й основою шийки.",
+            "en": "The fracture crosses the neck between the physis and the neck base."
+          },
+          "check": {
+            "uk": "Виміряйте зміщення та нахил лінії перелому. Перевірте задній нахил на аксіальному знімку й заплануйте нагляд щодо остеонекрозу.",
+            "en": "Measure displacement and fracture inclination. Check posterior tilt on the lateral view and arrange surveillance for osteonecrosis."
+          }
+        },
+        {
+          "id": "iii",
+          "code": "III",
+          "title": {
+            "uk": "Базицервікальний перелом",
+            "en": "Basicervical fracture"
+          },
+          "why": {
+            "uk": "Лінія проходить на переході шийки у вертлюгову ділянку.",
+            "en": "The fracture follows the cervicotrochanteric junction."
+          },
+          "check": {
+            "uk": "Виміряйте шийково-діафізарний кут. Контролюйте можливий розвиток варусної деформації в динаміці.",
+            "en": "Measure the neck–shaft angle. Monitor for progressive coxa vara."
+          }
+        },
+        {
+          "id": "iv",
+          "code": "IV",
+          "title": {
+            "uk": "Міжвертлюговий перелом",
+            "en": "Intertrochanteric fracture"
+          },
+          "why": {
+            "uk": "Перелом проходить через вертлюгову ділянку дистальніше основи шийки.",
+            "en": "The fracture runs through the trochanteric region distal to the neck base."
+          },
+          "check": {
+            "uk": "Оцініть укорочення, варус і поширення перелому нижче малого вертлюга. Це впливає на стабільність.",
+            "en": "Check shortening, varus and extension below the lesser trochanter when assessing stability."
+          }
+        }
+      ]
+    },
+    {
+      "id": "schatzker",
+      "population": "adult",
+      "region": "knee",
+      "name": "Schatzker",
+      "title": {
+        "uk": "Перелом плато великогомілкової кістки",
+        "en": "Tibial plateau fracture"
+      },
+      "scope": {
+        "uk": "Внутрішньосуглобові переломи плато. Виключіть ізольований відрив міжвиросткового підвищення й позасуглобовий перелом метафіза.",
+        "en": "Articular plateau fractures. Exclude isolated tibial spine avulsion and extra-articular metaphyseal fractures."
+      },
+      "imaging": {
+        "uk": "Оцініть прямий і бічний знімки коліна з проксимальним відділом гомілки. На КТ у трьох площинах простежте розкол, втиснення й задні фраґменти.",
+        "en": "Review AP and lateral knee views including the proximal tibia. Use multiplanar CT to map splits, depression and posterior fragments."
+      },
+      "pitfall": {
+        "uk": "Задній зсувний фраґмент можна пропустити на прямому знімку. Опишіть його окремо. Якщо картина не вкладається у класичні типи, опишіть морфологію за КТ.",
+        "en": "The AP view may miss a posterior shear fragment. Describe it separately. If the pattern does not fit a classic type, document the CT morphology."
+      },
+      "safety": {
+        "uk": "Повторно оцінюйте кровообіг, нерви й м’язові футляри. Асиметрія пульсу, непропорційний біль чи біль за пасивного розтягнення потребують негайної оцінки хірурга.",
+        "en": "Repeat neurovascular and compartment examinations. Asymmetric pulses, disproportionate pain or pain on passive stretch warrant immediate surgical review."
+      },
+      "keywords": [
+        "Шацкер",
+        "Шатцкер",
+        "Шацкера",
+        "коліно",
+        "плато",
+        "великогомілкова кістка",
+        "виросток",
+        "розкол",
+        "втиснення",
+        "імпресія",
+        "двовиростковий",
+        "проксимальний відділ гомілки",
+        "knee",
+        "proximal tibia",
+        "split",
+        "depression",
+        "bicondylar",
+        "metaphyseal diaphyseal dissociation"
+      ],
+      "reviewed": "2026-12-19",
+      "sources": [
+        {
+          "label": "Schatzker et al. · The Toronto experience (1979)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/445923/"
+        },
+        {
+          "label": "Markhardt et al. · Schatzker classification and CT (2009)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19325067/"
+        },
+        {
+          "label": "Clinical Orthopaedics and Related Research · Schatzker classification",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3549155/"
+        },
+        {
+          "label": "AO Surgery Reference · Medial plateau split",
+          "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-tibia/medial-plateau-split-fracture/definition"
+        },
+        {
+          "label": "BOASt · Compartment syndrome",
+          "url": "https://www.boa.ac.uk/resource/boast-10-pdf.html"
+        },
+        {
+          "label": "BOASt · Arterial injuries",
+          "url": "https://www.boa.ac.uk/resource/diagnosis-and-management-of-arterial-injuries-associated-with-musculoskeletal-trauma.html"
+        }
+      ],
+      "steps": [
+        {
+          "id": "start",
+          "question": {
+            "uk": "Чи повністю відокремлене плато від діяфіза?",
+            "en": "Is the entire plateau separated from the shaft?"
+          },
+          "hint": {
+            "uk": "Простежте обидва виростки до діяфіза. Шукайте повне роз’єднання на метадіяфізарному рівні.",
+            "en": "Trace both condyles to the shaft. Look for complete separation at the metaphyseal–diaphyseal junction."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Так, кісткового зв’язку немає",
+                "en": "Yes, no bony continuity"
+              },
+              "to": "vi"
+            },
+            {
+              "label": {
+                "uk": "Ні, частина плато сполучена з діяфізом",
+                "en": "No, part remains continuous with the shaft"
+              },
+              "to": "extent"
+            }
+          ]
+        },
+        {
+          "id": "extent",
+          "question": {
+            "uk": "Яка частина суглобової поверхні уражена?",
+            "en": "Which part of the articular surface is involved?"
+          },
+          "hint": {
+            "uk": "Визначте, чи є окремі фраґменти обох виростків. Перевірте задньомедіальний край на КТ.",
+            "en": "Look for separate fragments of both condyles. Check the posteromedial rim on CT."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Обидва виростки",
+                "en": "Both condyles"
+              },
+              "to": "v"
+            },
+            {
+              "label": {
+                "uk": "Лише медіальний виросток",
+                "en": "Medial condyle only"
+              },
+              "to": "iv"
+            },
+            {
+              "label": {
+                "uk": "Латеральне плато або центральне втиснення",
+                "en": "Lateral plateau or central depression"
+              },
+              "to": "lateral"
+            }
+          ]
+        },
+        {
+          "id": "lateral",
+          "question": {
+            "uk": "Чи є розкол латерального кортикального шару?",
+            "en": "Is the lateral cortex split?"
+          },
+          "hint": {
+            "uk": "Простежте лінію від суглобової поверхні до зовнішнього контуру виростка.",
+            "en": "Trace a fracture line from the joint surface to the outer cortex of the condyle."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Так, є розкол",
+                "en": "Yes, a split is present"
+              },
+              "to": "split"
+            },
+            {
+              "label": {
+                "uk": "Ні, лише втиснення",
+                "en": "No, isolated depression"
+              },
+              "to": "iii"
+            }
+          ]
+        },
+        {
+          "id": "split",
+          "question": {
+            "uk": "Чи супроводжується розкол втисненням суглобової поверхні?",
+            "en": "Does the split include articular depression?"
+          },
+          "hint": {
+            "uk": "Перевірте висоту субхондральної пластинки в корональній і сагітальній площинах.",
+            "en": "Inspect the height of the subchondral plate on coronal and sagittal images."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Розкол без втиснення",
+                "en": "Split without depression"
+              },
+              "to": "i"
+            },
+            {
+              "label": {
+                "uk": "Розкол із втисненням",
+                "en": "Split with depression"
+              },
+              "to": "ii"
+            }
+          ]
+        }
+      ],
+      "results": [
+        {
+          "id": "i",
+          "code": "I",
+          "title": {
+            "uk": "Латеральний розкол",
+            "en": "Lateral split"
+          },
+          "why": {
+            "uk": "Розкол латерального виростка без втиснення суглобової поверхні.",
+            "en": "The lateral condyle is split without articular depression."
+          },
+          "check": {
+            "uk": "Оцініть розширення плато та перевірте на КТ, чи немає прихованого втиснення.",
+            "en": "Assess plateau widening and review CT for occult depression."
+          }
+        },
+        {
+          "id": "ii",
+          "code": "II",
+          "title": {
+            "uk": "Латеральний розкол із втисненням",
+            "en": "Lateral split-depression"
+          },
+          "why": {
+            "uk": "Латеральний кортикальний шар розколотий, частина поверхні втиснена.",
+            "en": "The lateral cortex is split and part of the articular surface is depressed."
+          },
+          "check": {
+            "uk": "Виміряйте глибину втиснення й визначте розташування фраґмента щодо заднього краю.",
+            "en": "Measure depression and locate the fragment relative to the posterior rim."
+          }
+        },
+        {
+          "id": "iii",
+          "code": "III",
+          "title": {
+            "uk": "Ізольоване втиснення",
+            "en": "Pure depression"
+          },
+          "why": {
+            "uk": "Латеральна або центральна ділянка втиснена без крайового розколу.",
+            "en": "Lateral or central depression is present without a peripheral split."
+          },
+          "check": {
+            "uk": "На КТ підтвердьте цілість зовнішнього контуру й виміряйте площу та глибину дефекту.",
+            "en": "Confirm an intact rim on CT and measure the area and depth of depression."
+          }
+        },
+        {
+          "id": "iv",
+          "code": "IV",
+          "title": {
+            "uk": "Перелом медіального виростка",
+            "en": "Medial plateau fracture"
+          },
+          "why": {
+            "uk": "Уражене медіальне плато без окремого перелому латерального виростка.",
+            "en": "The medial plateau is fractured without a separate lateral condyle fracture."
+          },
+          "check": {
+            "uk": "Виключіть переломовивих. Повторно оцініть кровоплин у підколінній артерії й функцію загального малогомілкового нерва.",
+            "en": "Assess for fracture-dislocation. Recheck popliteal arterial perfusion and common fibular nerve function."
+          }
+        },
+        {
+          "id": "v",
+          "code": "V",
+          "title": {
+            "uk": "Двовиростковий перелом",
+            "en": "Bicondylar fracture"
+          },
+          "why": {
+            "uk": "Уражені обидва виростки зі збереженням часткового кісткового зв’язку з діяфізом.",
+            "en": "Both condyles are fractured with some bony continuity to the shaft."
+          },
+          "check": {
+            "uk": "Перевірте задні фраґменти на КТ та стан м’яких тканин перед вибором доступів.",
+            "en": "Review posterior fragments on CT and assess soft tissues before selecting approaches."
+          }
+        },
+        {
+          "id": "vi",
+          "code": "VI",
+          "title": {
+            "uk": "Метадіяфізарне роз’єднання",
+            "en": "Metaphyseal–diaphyseal dissociation"
+          },
+          "why": {
+            "uk": "Внутрішньосуглобовий перелом поєднаний із повним відокремленням плато від діяфіза.",
+            "en": "An articular fracture coexists with complete separation of the plateau from the shaft."
+          },
+          "check": {
+            "uk": "Повторно перевірте перфузію, м’язові футляри та шкіру. Оцініть потребу в тимчасовій стабілізації.",
+            "en": "Recheck perfusion, compartments and skin. Assess the need for provisional stabilisation."
+          }
+        }
+      ]
+    },
+    {
+      "id": "meyers-mckeever",
+      "population": "child",
+      "region": "knee",
+      "name": "Meyers–McKeever · Zaricznyj",
+      "title": {
+        "uk": "Відрив міжвиросткового підвищення великогомілкової кістки",
+        "en": "Tibial eminence avulsion"
+      },
+      "scope": {
+        "uk": "Кістковий відрив у місці прикріплення передньої хрестоподібної зв’язки в дитини. Тип IV додав Zaricznyj. Для ізольованого розриву зв’язки схема непридатна.",
+        "en": "Paediatric bony avulsion at the tibial ACL insertion. Zaricznyj added type IV. Exclude isolated ligament tears."
+      },
+      "imaging": {
+        "uk": "Виконайте прямий і бічний знімки коліна. На бічному простежте передній і задній краї відламка. МРТ допомагає виявити супутні ушкодження менісків.",
+        "en": "Obtain AP and lateral knee views. Trace the anterior and posterior fragment margins on the lateral. MRI helps identify associated meniscal tears."
+      },
+      "pitfall": {
+        "uk": "На прямому знімку відрив можна пропустити. Ротацію опишіть окремо. У цій версії для IV типу потрібні і зміщення, і багатоуламковість.",
+        "en": "An AP view can miss the avulsion. Describe rotation separately. In this version, type IV requires both displacement and comminution."
+      },
+      "safety": {
+        "uk": "Організуйте огляд дитячого ортопеда в стаціонарі в день звернення. За блоку розгинання терміново виключіть перешкоду з боку відламка чи защемленого меніска.",
+        "en": "Arrange same-day hospital assessment by paediatric orthopaedics. An extension block warrants urgent assessment for fragment impingement or meniscal entrapment."
+      },
+      "keywords": [
+        "Меєрс",
+        "Маєрс",
+        "Макківер",
+        "Зарічний",
+        "коліно",
+        "міжвиросткове підвищення",
+        "міжвиросткова еміненція",
+        "передня хрестоподібна зв’язка",
+        "ПХЗ",
+        "відривний перелом",
+        "меніск",
+        "діти",
+        "knee",
+        "tibial spine",
+        "intercondylar eminence",
+        "ACL avulsion",
+        "anterior cruciate ligament",
+        "meniscal entrapment",
+        "pediatric"
+      ],
+      "reviewed": "2026-12-19",
+      "sources": [
+        {
+          "label": "Meyers & McKeever · Intercondylar eminence fractures (1959)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/13630956/"
+        },
+        {
+          "label": "Zaricznyj · Tibial eminence avulsion (1977)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/591548/"
+        },
+        {
+          "label": "Paediatric tibial eminence fractures · Systematic review (2023)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10453829/"
+        },
+        {
+          "label": "Meniscal injury and entrapment · Systematic review (2023)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36961530/"
+        },
+        {
+          "label": "Royal Children’s Hospital Melbourne · Acute knee injuries",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Acute_Knee_Injuries_-_Emergency_Department/"
+        }
+      ],
+      "steps": [
+        {
+          "id": "start",
+          "question": {
+            "uk": "Чи є зміщення кількох уламків підвищення?",
+            "en": "Is the avulsion displaced and comminuted?"
+          },
+          "hint": {
+            "uk": "Відрізніть кілька кісткових уламків від одного ротованого відламка. За нечітких контурів уточніть морфологію.",
+            "en": "Distinguish multiple bony fragments from one rotated fragment. Clarify indistinct outlines before grading."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Так, зміщений багатоуламковий відрив",
+                "en": "Yes, displaced comminuted avulsion"
+              },
+              "to": "iv"
+            },
+            {
+              "label": {
+                "uk": "Ні, один основний відламок",
+                "en": "No, one main fragment"
+              },
+              "to": "lift"
+            }
+          ]
+        },
+        {
+          "id": "lift",
+          "question": {
+            "uk": "Як відламок розташований відносно свого ложа?",
+            "en": "How does the fragment sit in its bed?"
+          },
+          "hint": {
+            "uk": "На бічному знімку шукайте кутове підняття переднього краю або повне відокремлення.",
+            "en": "On the lateral, look for angulation with anterior elevation or complete separation."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "У ложі, без зміщення або з мінімальним зміщенням",
+                "en": "Seated, with no or minimal displacement"
+              },
+              "to": "i"
+            },
+            {
+              "label": {
+                "uk": "Явно піднятий або відокремлений",
+                "en": "Clearly elevated or detached"
+              },
+              "to": "hinge"
+            }
+          ]
+        },
+        {
+          "id": "hinge",
+          "question": {
+            "uk": "Чи збережений задній кортикальний місток?",
+            "en": "Is the posterior cortical hinge preserved?"
+          },
+          "hint": {
+            "uk": "Перевірте безперервність заднього краю. Саме накладання контурів не доводить зв’язку з ложем.",
+            "en": "Trace continuity at the posterior margin. Overlap alone cannot establish a hinge."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Так, піднятий лише передній край",
+                "en": "Yes, only the anterior margin is raised"
+              },
+              "to": "ii"
+            },
+            {
+              "label": {
+                "uk": "Ні, відламок повністю відокремлений",
+                "en": "No, the fragment is fully detached"
+              },
+              "to": "iii"
+            }
+          ]
+        }
+      ],
+      "results": [
+        {
+          "id": "i",
+          "code": "I",
+          "title": {
+            "uk": "Без зміщення або мінімальне зміщення",
+            "en": "Undisplaced or minimally displaced"
+          },
+          "why": {
+            "uk": "Відламок залишається в ложі без виразного кутового підняття.",
+            "en": "The fragment remains seated without distinct angulation."
+          },
+          "check": {
+            "uk": "Перевірте розгинання й наявність супутньої травми меніска. За блокування перегляньте знімки з ортопедом.",
+            "en": "Check extension and assess for meniscal injury. Review imaging with orthopaedics if the knee locks."
+          }
+        },
+        {
+          "id": "ii",
+          "code": "II",
+          "title": {
+            "uk": "Піднятий передній край",
+            "en": "Anterior elevation"
+          },
+          "why": {
+            "uk": "Передня частина відламка піднята, задній кортикальний місток збережений.",
+            "en": "The anterior fragment margin lifts around an intact posterior hinge."
+          },
+          "check": {
+            "uk": "Якщо відламок не повертається в ложе, запідозріть інтерпозицію меніска або поперечної зв’язки коліна.",
+            "en": "If reduction is blocked, suspect an interposed meniscus or transverse intermeniscal ligament."
+          }
+        },
+        {
+          "id": "iii",
+          "code": "III",
+          "title": {
+            "uk": "Повне відокремлення",
+            "en": "Complete displacement"
+          },
+          "why": {
+            "uk": "Один відламок повністю зміщений без заднього містка, з ротацією або без неї.",
+            "en": "A single fragment is completely displaced with loss of the posterior hinge, with or without rotation."
+          },
+          "check": {
+            "uk": "Уточніть ротацію та можливе защемлення меніска. Обговоріть із дитячим ортопедом відновлення положення відламка.",
+            "en": "Assess rotation and possible meniscal entrapment. Discuss reduction with paediatric orthopaedics."
+          }
+        },
+        {
+          "id": "iv",
+          "code": "IV",
+          "title": {
+            "uk": "Зміщений багатоуламковий відрив",
+            "en": "Displaced comminuted avulsion"
+          },
+          "why": {
+            "uk": "Зміщена кісткова ділянка прикріплення зв’язки складається з кількох уламків.",
+            "en": "The displaced bony ACL attachment is split into multiple fragments."
+          },
+          "check": {
+            "uk": "Уточніть розміри та розташування уламків. Для передопераційного планування за нечітких знімків розгляньте КТ.",
+            "en": "Map fragment size and position. Consider CT for operative planning if radiographs are unclear."
+          }
+        }
+      ]
+    },
+    {
+      "id": "weber",
+      "population": "adult",
+      "region": "ankle",
+      "name": "Danis–Weber",
+      "title": {
+        "uk": "Перелом малогомілкової кістки при травмі гомілковостопного суглоба",
+        "en": "Fibular fracture in ankle trauma"
+      },
+      "scope": {
+        "uk": "Перелом малогомілкової кістки як складова травми кісточок. За ізольованого ушкодження зв’язок або перелому пілона ця схема непридатна.",
+        "en": "Fibular fracture as part of a malleolar injury. Exclude isolated ligament injuries and tibial pilon fractures."
+      },
+      "imaging": {
+        "uk": "Оцініть пряму, бічну та проєкцію суглобової вилки. За підозри на перелом Мезонне виконайте знімки всієї гомілки.",
+        "en": "Review AP, true lateral and mortise views. Obtain full-length leg radiographs if a Maisonneuve injury is suspected."
+      },
+      "pitfall": {
+        "uk": "Рівень перелому сам по собі не визначає стабільности вилки. Окремо оцініть медіальну й задню кісточки, дельтоподібну зв’язку та синдесмоз.",
+        "en": "Fracture level alone does not determine mortise stability. Assess the medial and posterior malleoli, deltoid ligament and syndesmosis separately."
+      },
+      "safety": {
+        "uk": "За явної деформації терміново виконайте репозицію й шинування. За загрози шкірі або перфузії не чекайте знімків. Перевірте кровообіг і нерви до та після репозиції.",
+        "en": "Urgently reduce and splint a clinically deformed ankle. Do not wait for imaging if skin or perfusion is threatened. Check neurovascular status before and after reduction."
+      },
+      "keywords": [
+        "Вебер",
+        "Даніс",
+        "Вебера",
+        "Даніс–Вебер",
+        "кісточки",
+        "латеральна кісточка",
+        "зовнішня кісточка",
+        "малогомілкова кістка",
+        "синдесмоз",
+        "Мезонне",
+        "надп’яткова кістка",
+        "гомілковостопний суглоб",
+        "malleolus",
+        "malleolar",
+        "ankle",
+        "fibula",
+        "syndesmosis",
+        "Maisonneuve",
+        "mortise"
+      ],
+      "reviewed": "2026-12-19",
+      "sources": [
+        {
+          "label": "Lateral Malleolar Fracture · Danis–Weber classification",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9796999/"
+        },
+        {
+          "label": "AO Surgery Reference · Transsyndesmotic fracture",
+          "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/malleoli/transsyndesmotic-lateral-isolated-simple-fracture/definition"
+        },
+        {
+          "label": "Weber et al. · Weightbearing radiographs and ankle stability (2010)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20082083/"
+        },
+        {
+          "label": "BOASt · Management of ankle fractures",
+          "url": "https://www.boa.ac.uk/resource/boast-12-pdf.html"
+        }
+      ],
+      "steps": [
+        {
+          "id": "start",
+          "question": {
+            "uk": "Чи весь перелом малогомілкової кістки лежить нижче синдесмозу?",
+            "en": "Is the entire fibular fracture below the syndesmosis?"
+          },
+          "hint": {
+            "uk": "Орієнтиром є дистальний міжгомілковий синдесмоз. Простежте лінію на знімку вилки та в бічній проєкції.",
+            "en": "Use the distal tibiofibular syndesmosis as the landmark. Trace the line on mortise and lateral views."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Так, увесь нижче",
+                "en": "Yes, entirely below"
+              },
+              "to": "a"
+            },
+            {
+              "label": {
+                "uk": "Ні, на рівні або вище",
+                "en": "No, at or above its level"
+              },
+              "to": "level"
+            }
+          ]
+        },
+        {
+          "id": "level",
+          "question": {
+            "uk": "Чи перетинає лінія перелому рівень синдесмозу?",
+            "en": "Does the fracture cross the level of the syndesmosis?"
+          },
+          "hint": {
+            "uk": "Коса лінія типу B може прямувати догори й назад. За самою проксимальною верхівкою тип не визначайте.",
+            "en": "A type B line can extend proximally and posteriorly. Do not classify by the proximal spike alone."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Так, проходить на його рівні",
+                "en": "Yes, at its level"
+              },
+              "to": "b"
+            },
+            {
+              "label": {
+                "uk": "Ні, цілком вище",
+                "en": "No, entirely above"
+              },
+              "to": "c"
+            }
+          ]
+        }
+      ],
+      "results": [
+        {
+          "id": "a",
+          "code": "A",
+          "title": {
+            "uk": "Нижче синдесмозу",
+            "en": "Infrasyndesmotic"
+          },
+          "why": {
+            "uk": "Лінія перелому латеральної кісточки розташована дистальніше синдесмозу.",
+            "en": "The lateral malleolar fracture lies distal to the syndesmosis."
+          },
+          "check": {
+            "uk": "Перевірте медіальну кісточку й конґруентність вилки перед висновком про стабільність.",
+            "en": "Check the medial malleolus and mortise congruence before judging stability."
+          }
+        },
+        {
+          "id": "b",
+          "code": "B",
+          "title": {
+            "uk": "На рівні синдесмозу",
+            "en": "Transsyndesmotic"
+          },
+          "why": {
+            "uk": "Лінія проходить на рівні синдесмозу, часто косо знизу спереду догори назад.",
+            "en": "The fracture lies at syndesmotic level, often running from anteroinferior to posterosuperior."
+          },
+          "check": {
+            "uk": "Оцініть зміщення таранної кістки. За сумнівної стабільности повторіть огляд і знімки впродовж двох тижнів, із навантаженням за можливости.",
+            "en": "Assess talar shift. If stability remains uncertain, review with repeat radiographs within two weeks, weightbearing if feasible."
+          }
+        },
+        {
+          "id": "c",
+          "code": "C",
+          "title": {
+            "uk": "Вище синдесмозу",
+            "en": "Suprasyndesmotic"
+          },
+          "why": {
+            "uk": "Перелом розташований проксимальніше синдесмозу, іноді біля шийки малогомілкової кістки.",
+            "en": "The fracture lies proximal to the syndesmosis, sometimes near the fibular neck."
+          },
+          "check": {
+            "uk": "Перевірте всю малогомілкову кістку та медіальні структури. Оцініть нестабільність синдесмозу й положення таранної кістки.",
+            "en": "Examine the entire fibula and medial structures. Assess syndesmotic instability and talar alignment."
+          }
+        }
+      ]
+    },
+    {
+      "id": "transitional",
+      "population": "child",
+      "region": "ankle",
+      "name": "Tillaux / Triplane",
+      "title": {
+        "uk": "Перехідні переломи дистальної великогомілкової кістки",
+        "en": "Transitional fractures of the distal tibia"
+      },
+      "scope": {
+        "uk": "Підлітки в період часткового закриття дистальної зони росту великогомілкової кістки. Схема охоплює ювенільний перелом Тілло й триплощинні переломи.",
+        "en": "Adolescents with a partially closing distal tibial physis. This pathway covers juvenile Tillaux and triplane patterns."
+      },
+      "imaging": {
+        "uk": "Пряма, бічна та проєкція суглобової вилки. За підозри на перехідний перелом обговоріть з ортопедом КТ із багатоплощинними реконструкціями.",
+        "en": "Obtain AP, lateral and mortise views. Discuss multiplanar CT with orthopaedics when a transitional fracture is suspected."
+      },
+      "pitfall": {
+        "uk": "На прямому знімку триплощинний перелом може нагадувати Salter–Harris III, на бічному — II. Кількість площин не дорівнює кількості фрагментів.",
+        "en": "A triplane fracture can resemble Salter–Harris III on the AP view and II on the lateral. Plane count does not predict fragment count."
+      },
+      "safety": {
+        "uk": "До огляду ортопеда виключіть навантаження. За загрози шкірі, порушення перфузії чи наростання болю терміново оцініть кінцівку без очікування КТ.",
+        "en": "Keep the limb non-weight-bearing pending orthopaedic review. Threatened skin, poor perfusion or escalating pain requires immediate reassessment without waiting for CT."
+      },
+      "keywords": [
+        "Тілло",
+        "Тійо",
+        "Тілло-Шапу",
+        "гомілковостопний суглоб",
+        "триплощинний",
+        "кісточка",
+        "пілон",
+        "дистальна великогомілкова кістка",
+        "ankle",
+        "transitional",
+        "plafond",
+        "triplanar",
+        "Tillaux-Chaput",
+        "AITFL"
+      ],
+      "reviewed": "2026-12-19",
+      "sources": [
+        {
+          "label": "AO Surgery Reference · Tillaux",
+          "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/pediatric-trauma/distal-tibia-fibula/distal-tibia-epiphyseal-tillaux/definition"
+        },
+        {
+          "label": "AO Surgery Reference · Triplane",
+          "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/pediatric-trauma/distal-tibia-fibula/distal-tibia-epi-metaphyseal-triplane/definition"
+        },
+        {
+          "label": "RCH Melbourne · Distal tibia and fibula",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/ankle_emergency/"
+        },
+        {
+          "label": "Eismann et al. · JBJS 2015",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26085533/"
+        },
+        {
+          "label": "Paediatric Ankle Fractures · Indian J Orthop",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7851308/"
+        }
+      ],
+      "steps": [
+        {
+          "id": "start",
+          "question": {
+            "uk": "Як лінія перелому проходить від епіфіза через зону росту?",
+            "en": "How does the fracture extend from the epiphysis through the physis?"
+          },
+          "hint": {
+            "uk": "Перегляньте зрізи вище й нижче зони росту. Шукайте задній метафізарний фрагмент.",
+            "en": "Review images above and below the physis. Look for a posterior metaphyseal fragment."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Відрив передньолатерального кута епіфіза до суглоба без ушкодження метафіза",
+                "en": "Anterolateral epiphyseal avulsion into the joint with an intact metaphysis"
+              },
+              "to": "tillaux"
+            },
+            {
+              "label": {
+                "uk": "Лінія в зоні росту з’єднує епіфізарну й метафізарну лінії в різних площинах",
+                "en": "The physis links epiphyseal and metaphyseal lines in different planes"
+              },
+              "to": "joint"
+            }
+          ]
+        },
+        {
+          "id": "joint",
+          "question": {
+            "uk": "Чи виходить епіфізарна лінія на суглобову поверхню?",
+            "en": "Does the epiphyseal line reach an articular surface?"
+          },
+          "hint": {
+            "uk": "Простежте на КТ усю нижню суглобову поверхню великогомілкової кістки та суглобову грань медіальної кісточки.",
+            "en": "Trace the entire tibial plafond and the medial malleolar facet on CT."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Так, виходить у суглоб",
+                "en": "Yes, articular extension is present"
+              },
+              "to": "art"
+            },
+            {
+              "label": {
+                "uk": "Ні, вихід поза суглобовою поверхнею",
+                "en": "No, the line exits outside the articular surface"
+              },
+              "to": "extra"
+            }
+          ]
+        }
+      ],
+      "results": [
+        {
+          "id": "tillaux",
+          "code": "Tillaux",
+          "title": {
+            "uk": "Ювенільний перелом Тілло",
+            "en": "Juvenile Tillaux fracture"
+          },
+          "why": {
+            "uk": "Внутрішньосуглобовий відрив передньолатеральної частини епіфіза відповідає типу III за Salter–Harris.",
+            "en": "The anterolateral intra-articular epiphyseal avulsion has a Salter–Harris III pattern."
+          },
+          "check": {
+            "uk": "Виміряйте максимальний діастаз і сходинку. Виключіть прихований метафізарний компонент перед вибором тактики.",
+            "en": "Measure the maximum gap and step-off. Exclude an occult metaphyseal component before planning management."
+          }
+        },
+        {
+          "id": "art",
+          "code": "Triplane",
+          "title": {
+            "uk": "Внутрішньосуглобовий триплощинний перелом",
+            "en": "Intra-articular triplane fracture"
+          },
+          "why": {
+            "uk": "Три площини перелому охоплюють метафіз, зону росту й епіфіз із виходом у суглоб.",
+            "en": "Three fracture planes involve the metaphysis, physis and epiphysis with extension to the joint."
+          },
+          "check": {
+            "uk": "Визначте кількість фрагментів і максимальні діастаз та сходинку на КТ. Зміщення в суглобі понад 2 мм потребує термінового обговорення репозиції.",
+            "en": "Map fragments and measure maximum gap and step-off on CT. Articular displacement over 2 mm warrants prompt discussion of reduction."
+          }
+        },
+        {
+          "id": "extra",
+          "code": "Triplane",
+          "title": {
+            "uk": "Позасуглобовий триплощинний перелом",
+            "en": "Extra-articular triplane fracture"
+          },
+          "why": {
+            "uk": "Лінія переходить в епіфіз, але оминає суглобову поверхню.",
+            "en": "The line extends into the epiphysis while sparing the joint surface."
+          },
+          "check": {
+            "uk": "Підтвердьте цілісність суглобових поверхонь на КТ. Оцініть вісь і зміщення на рівні зони росту.",
+            "en": "Confirm intact joint surfaces on CT. Assess alignment and displacement at the physis."
+          }
+        }
+      ]
+    },
+    {
+      "id": "salter-harris",
+      "population": "child",
+      "region": "general",
+      "name": "Salter–Harris",
+      "title": {
+        "uk": "Ушкодження зони росту",
+        "en": "Physeal injuries"
+      },
+      "scope": {
+        "uk": "Ушкодження незакритої зони росту довгої кістки. Для складних перехідних переломів гомілковостопного суглоба використайте окрему схему.",
+        "en": "Trauma to an open long-bone physis. Use the separate ankle pathway for complex transitional fractures."
+      },
+      "imaging": {
+        "uk": "Дві взаємно перпендикулярні прицільні проєкції. Простежте лінію від метафіза до суглоба. За підозри на приховане ушкодження розгляньте МРТ.",
+        "en": "Obtain two orthogonal views centred on the physis. Trace the line from metaphysis to joint. Consider MRI for suspected occult injury."
+      },
+      "pitfall": {
+        "uk": "Нормальна рентгенограма не виключає типу I і не підтверджує типу V. Самої зупинки росту недостатньо для встановлення механізму травми.",
+        "en": "Normal films neither exclude type I nor establish type V. Growth arrest alone cannot identify the injury mechanism."
+      },
+      "safety": {
+        "uk": "За відкритої рани, порушення перфузії чи загрози шкірі негайно залучіть ортопеда. Уникайте повторних силових репозицій.",
+        "en": "An open wound, impaired perfusion or threatened skin requires immediate orthopaedic assessment. Avoid repeated forceful reductions."
+      },
+      "keywords": [
+        "Сальтер",
+        "Солтер",
+        "Гарріс",
+        "Харріс",
+        "епіфізеоліз",
+        "остеоепіфізеоліз",
+        "фізис",
+        "росткова пластинка",
+        "епіфіз",
+        "метафіз",
+        "SH",
+        "Salter Harris",
+        "growth plate",
+        "physis",
+        "physeal bar",
+        "Thurston Holland"
+      ],
+      "reviewed": "2026-12-19",
+      "sources": [
+        {
+          "label": "Salter & Harris · JBJS 1963",
+          "url": "https://download.lww.com/wolterskluwer_vitalstream_com/PermaLink/JBJS/A/JBJS_2017_02_08_SALTER_1753_SDC2.pdf#page=1"
+        },
+        {
+          "label": "RCH Melbourne · Physeal injuries",
+          "url": "https://www.rch.org.au/fracture-education/growth_plate_injuries/Physeal_growth_plate_injuries/"
+        },
+        {
+          "label": "Management of Physeal Fractures · Indian J Orthop",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8081798/"
+        }
+      ],
+      "steps": [
+        {
+          "id": "start",
+          "question": {
+            "uk": "Який характер ушкодження зони росту встановлено?",
+            "en": "Which physeal injury pattern is established?"
+          },
+          "hint": {
+            "uk": "Для компресії потрібні дані про механізм травми й об’єктивні ознаки ушкодження зони росту.",
+            "en": "A crush pattern requires a compatible mechanism and objective evidence of physeal injury."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Відокремлення або лінія перелому через зону росту",
+                "en": "Separation or fracture line involving the physis"
+              },
+              "to": "articular"
+            },
+            {
+              "label": {
+                "uk": "Підтверджене ізольоване розчавлення зони росту",
+                "en": "Confirmed isolated physeal crush injury"
+              },
+              "to": "v"
+            }
+          ]
+        },
+        {
+          "id": "articular",
+          "question": {
+            "uk": "Чи проходить лінія через епіфіз до суглобової поверхні?",
+            "en": "Does the fracture cross the epiphysis to the joint surface?"
+          },
+          "hint": {
+            "uk": "Шукайте переривання субхондральної пластинки. Неосифікований хрящ обмежує точність рентгенографії.",
+            "en": "Look for a subchondral break. Unossified cartilage limits assessment on radiographs."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Так, є внутрішньосуглобовий компонент",
+                "en": "Yes, there is articular extension"
+              },
+              "to": "joint"
+            },
+            {
+              "label": {
+                "uk": "Ні, епіфіз цілий",
+                "en": "No, the epiphysis is intact"
+              },
+              "to": "extra"
+            }
+          ]
+        },
+        {
+          "id": "joint",
+          "question": {
+            "uk": "Чи залучений також метафіз?",
+            "en": "Is the metaphysis also involved?"
+          },
+          "hint": {
+            "uk": "Простежте продовження лінії по інший бік зони росту.",
+            "en": "Trace the fracture on the opposite side of the physis."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Ні, лише епіфіз і зона росту",
+                "en": "No, epiphysis and physis only"
+              },
+              "to": "iii"
+            },
+            {
+              "label": {
+                "uk": "Так, лінія переходить у метафіз",
+                "en": "Yes, it extends into the metaphysis"
+              },
+              "to": "iv"
+            }
+          ]
+        },
+        {
+          "id": "extra",
+          "question": {
+            "uk": "Чи є метафізарний фрагмент?",
+            "en": "Is a metaphyseal fragment present?"
+          },
+          "hint": {
+            "uk": "Шукайте невеликий трикутний фрагмент, який залишається з епіфізом.",
+            "en": "Look for a small triangular fragment that stays with the epiphysis."
+          },
+          "options": [
+            {
+              "label": {
+                "uk": "Ні, відокремлення лише в межах зони росту",
+                "en": "No, separation confined to the physis"
+              },
+              "to": "i"
+            },
+            {
+              "label": {
+                "uk": "Так, є вихід у метафіз",
+                "en": "Yes, the line exits through the metaphysis"
+              },
+              "to": "ii"
+            }
+          ]
+        }
+      ],
+      "results": [
+        {
+          "id": "i",
+          "code": "I",
+          "title": {
+            "uk": "Епіфізеоліз",
+            "en": "Physeal separation"
+          },
+          "why": {
+            "uk": "Відокремлення обмежене зоною росту без кісткового фрагмента.",
+            "en": "Separation follows the physis without a bony fragment."
+          },
+          "check": {
+            "uk": "Оцініть розширення зони росту й зміщення епіфіза. За локальної болючості та непереконливих знімків організуйте повторний огляд.",
+            "en": "Assess physeal widening and epiphyseal displacement. Arrange reassessment if focal tenderness persists despite equivocal films."
+          }
+        },
+        {
+          "id": "ii",
+          "code": "II",
+          "title": {
+            "uk": "Остеоепіфізеоліз",
+            "en": "Physeal fracture with metaphyseal extension"
+          },
+          "why": {
+            "uk": "Метафізарний клин залишається з епіфізом. Суглобова поверхня ціла.",
+            "en": "A metaphyseal wedge remains with the epiphysis. The joint surface is intact."
+          },
+          "check": {
+            "uk": "Виміряйте зміщення й кут у двох площинах. Зіставте їх із локалізацією та залишковим ростом.",
+            "en": "Measure displacement and angulation in both planes. Interpret these by site and remaining growth."
+          }
+        },
+        {
+          "id": "iii",
+          "code": "III",
+          "title": {
+            "uk": "Внутрішньосуглобовий перелом епіфіза",
+            "en": "Intra-articular epiphyseal fracture"
+          },
+          "why": {
+            "uk": "Лінія з’єднує зону росту із суглобом, метафіз цілий.",
+            "en": "The line connects the physis to the joint and spares the metaphysis."
+          },
+          "check": {
+            "uk": "Виміряйте діастаз і сходинку. Узгодьте з ортопедом потребу в КТ для оцінки конгруентності.",
+            "en": "Measure the gap and step-off. Discuss CT with orthopaedics to assess congruity."
+          }
+        },
+        {
+          "id": "iv",
+          "code": "IV",
+          "title": {
+            "uk": "Перелом метафіза й епіфіза через зону росту",
+            "en": "Transphyseal fracture involving metaphysis and epiphysis"
+          },
+          "why": {
+            "uk": "Лінія перетинає зону росту від метафіза до суглоба.",
+            "en": "The fracture crosses the physis from metaphysis to joint."
+          },
+          "check": {
+            "uk": "Окремо оцініть суглобову сходинку та зміщення на рівні зони росту. Заплануйте контроль росту.",
+            "en": "Assess articular step-off and physeal displacement separately. Arrange growth surveillance."
+          }
+        },
+        {
+          "id": "v",
+          "code": "V",
+          "title": {
+            "uk": "Компресійне ушкодження зони росту",
+            "en": "Physeal crush injury"
+          },
+          "why": {
+            "uk": "Ушкодження спричинене осьовим стисненням. Його часто розпізнають лише при подальшому спостереженні.",
+            "en": "Axial compression injures the physis. Recognition is often retrospective."
+          },
+          "check": {
+            "uk": "Перевірте вісь і довжину кінцівки в динаміці. За підозри на кістковий місток обговоріть МРТ з дитячим ортопедом.",
+            "en": "Follow limb alignment and length over time. Discuss MRI with paediatric orthopaedics if a physeal bar is suspected."
+          }
+        }
+      ]
+    }
+  ]
+}

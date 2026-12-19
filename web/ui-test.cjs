@@ -59,6 +59,85 @@ async function exercise(browser,url,standalone){
     assert.equal(await page.evaluate(()=>globalThis.orthoClinical.catalog.flatMap(g=>g.items).length),21);
     assert.ok(await page.evaluate(()=>globalThis.orthoLibrary.articles.length>=16));
     await width();
+    const stored=()=>page.evaluate(()=>JSON.stringify([localStorage,sessionStorage]));
+    const atlas=await page.evaluate(()=>globalThis.orthoAtlas);
+    assert.equal(atlas.regions.length,7);
+    const sample=atlas.systems.find(s=>s.steps.length>1);
+    const pathToResult=(id='start')=>{
+      const step=sample.steps.find(s=>s.id===id);
+      if(!step){
+        const result=sample.results.find(r=>r.id===id);
+        return result.code==='?'?null:{result,choices:[]};
+      }
+      for(const [i,option] of step.options.entries()){
+        const target=pathToResult(option.to);
+        if(target)return {result:target.result,choices:[i,...target.choices]};
+      }
+    };
+    const swipe=async(selector,from,to)=>page.locator(selector).evaluate((area,[start,end])=>{
+      for(const [type,x] of [['pointerdown',start],['pointerup',end]]){
+        area.dispatchEvent(new PointerEvent(type,{clientX:x,clientY:250,pointerId:3,pointerType:'touch',isPrimary:true}));
+      }
+    },[from,to]);
+    const route='#atlas/'+sample.id;
+    const openSystem=()=>click('a[href="'+route+'"]');
+    await click('a[href="#atlas"]');
+    await page.waitForSelector('.atlas-list a');
+    await width();
+    for(const pop of ['adult','child']){
+      await click('[data-population="'+pop+'"]');
+      const ids=atlas.systems.filter(s=>s.population===pop).map(s=>s.id);
+      assert.ok(ids.length);
+      assert.deepEqual(await page.locator('.atlas-list a').evaluateAll(a=>a.map(n=>n.dataset.system)),ids);
+    }
+    await click('[data-population="all"]');
+    await click('[data-region="'+sample.region+'"]');
+    assert.equal(await page.locator('.atlas-list a').count(),atlas.systems.filter(s=>s.region===sample.region).length);
+    await search(sample.title[standalone?'uk':'en']);
+    await openSystem();
+    await page.waitForSelector('#atlas-question');
+    const beforeClassification=await stored();
+    assert.equal(await page.getAttribute('#atlas-question','data-step'),'start');
+    await click('#atlas-unsure');
+    assert.equal(await page.getAttribute('#atlas-result','data-code'),'?');
+    await swipe('.atlas-surface',8,180); // Browser edge gesture stays native.
+    assert.equal(await page.locator('#atlas-result').count(),1);
+    await swipe('.atlas-surface',55,210);
+    await page.waitForSelector('#atlas-question');
+    const {choices,result}=pathToResult();
+    for(const i of choices){
+      await page.waitForSelector('#atlas-unsure');
+      await click('button[data-choice="'+i+'"]');
+    }
+    assert.equal(await page.getAttribute('#atlas-result','data-code'),result.code);
+    assert.ok((await page.textContent('.atlas-surface')).includes(result.why[locale.slice(0,2)]));
+    assert.ok(page.url().endsWith(route));
+    assert.equal(await stored(),beforeClassification);
+    await width();
+    await click('#language');
+    assert.ok((await page.textContent('.atlas-surface')).includes(result.check[standalone?'uk':'en']));
+    await click('#language');
+    await click('#atlas-back');
+    await page.waitForSelector('#atlas-question');
+    await click('#atlas-unsure');
+    await click('[data-revise="0"]');
+    assert.equal(await page.getAttribute('#atlas-question','data-step'),'start');
+    await click('[data-choice="0"]');
+    await click('#atlas-reset');
+    assert.equal(await page.locator('.atlas-history button').count(),0);
+    await click('#atlas-unsure');
+    await click('.toolbar button[aria-pressed="false"]');
+    await nav('saved');
+    await openSystem();
+    await page.waitForSelector('#atlas-question');
+    assert.equal(await page.locator('#atlas-result').count(),0);
+    await click('.toolbar button[aria-pressed="true"]');
+    await click('a[href="#atlas"]');
+    await click('#atlas-clear');
+    assert.equal(await page.locator('.atlas-list a').count(),atlas.systems.length);
+    await nav('home');await search(sample.name);
+    await page.waitForSelector('a[href="'+route+'"]');
+    await search('');
     // Test the entire on-call path without a network connection.
     await click('a[href="#duty"]');
     await page.waitForSelector('.quick-tools');
@@ -84,7 +163,6 @@ async function exercise(browser,url,standalone){
       await width();
       await click('.toolbar a[href="#duty"]');
     }
-    const stored=()=>page.evaluate(()=>JSON.stringify([localStorage,sessionStorage]));
     const beforeExam=await stored();
     await click('a[href="#exam"]');
     const select=(key,value)=>page.selectOption('#nv-'+key,value);
@@ -115,6 +193,10 @@ async function exercise(browser,url,standalone){
     assert.equal(await page.locator('.nv-info').count(),2);
     assert.equal(await stored(),beforeExam);
     await width();
+    await swipe('#nv-history',50,205);
+    assert.equal(await page.locator('.nv-info').count(),1);
+    await swipe('#nv-history',205,50);
+    assert.equal(await page.locator('.nv-info').count(),2);
     const examTitle=await page.textContent('main h1');
     await click('#language');
     assert.notEqual(await page.textContent('main h1'),examTitle);
@@ -211,7 +293,7 @@ async function exercise(browser,url,standalone){
     assert.deepEqual(errors,[]);
     assert.deepEqual(externalRequests,[]);
     console.log('PASS',standalone?'standalone offline desktop':'offline PWA mobile',locale,
-      'on call, five acute tools, serial bilateral findings, privacy, search, saved items, articles, units, eGFR, RUST, themes and width');
+      'atlas, reversible classification, gestures, on call, five acute tools, serial bilateral findings, privacy, search, saved items, articles, units, eGFR, RUST, themes and width');
   } finally { await context.close(); }
 }
 
@@ -220,7 +302,8 @@ async function exercise(browser,url,standalone){
   try{
     await new Promise((resolve,reject)=>server.once('error',reject).listen(0,'127.0.0.1',resolve));
     await exercise(browser,'http://127.0.0.1:'+server.address().port+'/',false);
-    await exercise(browser,pathToFileURL(path.resolve(__dirname,'OrthoTrauma-1.2.0-offline.html')).href,true);
+    await exercise(browser,pathToFileURL(path.resolve(__dirname,'OrthoTrauma-1.3.0-offline.html')).href,true);
   } finally { server.close();await browser.close(); }
 })().catch(e=>{console.error(e);process.exitCode=1;});
+
 

@@ -9,7 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 
-internal const val PRIVACY_POLICY_URL = "https://github.com/famous37/orthotrauma-android/blob/test/1.2-internal/PRIVACY_POLICY.md"
+internal const val PRIVACY_POLICY_URL = "https://github.com/famous37/orthotrauma-android/blob/test/1.3-internal/PRIVACY_POLICY.md"
 
 @Composable
 internal fun PrivacyPolicyDialog(lang: String, onDismiss: () -> Unit, onOnline: () -> Unit) {

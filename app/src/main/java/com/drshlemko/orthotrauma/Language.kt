@@ -2,4 +2,4 @@ package com.drshlemko.orthotrauma
 
 import java.util.Locale
 
-internal fun systemLanguage(code:String)=if(code.lowercase(Locale.ROOT) in setOf("uk","en")) "uk" else "en"
+internal fun systemLanguage(code:String)=if(code.substringBefore("-").substringBefore("_").lowercase(Locale.ROOT) == "uk") "uk" else "en"

@@ -36,7 +36,12 @@ internal data class LibraryItem(
     val index: String,
     val guide: Guide? = null
 ) {
-    val icon get() = if (guide == null) clinicalToolIcon(key) else R.drawable.nav_clinical
+    val atlasId get() = key.takeIf { it.startsWith("atlas:") }?.substringAfter(':')
+    val icon get() = when {
+        atlasId != null -> R.drawable.ic_atlas
+        guide != null -> R.drawable.ic_library
+        else -> clinicalToolIcon(key)
+    }
 }
 
 internal fun JSONArray.strings() = List(length()) { getString(it) }
@@ -99,7 +104,23 @@ internal fun loadLibrary(context: Context): ClinicalLibrary {
             normalizeLibraryText("${title.both()} $keywords $body"),
             Guide(sections, sources, obj.getString("reviewed")))
     }
-    return ClinicalLibrary(tools + articles, parseDuty(root.getJSONObject("duty")))
+    val systems = context.assets.open("atlas.json").bufferedReader(Charsets.UTF_8).use { reader ->
+        val atlas = JSONObject(reader.readText())
+        val regions = atlas.getJSONArray("regions").mapObjects { region ->
+            region.getString("id") to (region.getString("uk")+" "+region.getString("en"))
+        }.toMap()
+        atlas.getJSONArray("systems").mapObjects { system ->
+            val id = system.getString("id")
+            val name = system.getString("name")
+            val title = system.localized("title")
+            val keywords = system.getJSONArray("keywords").strings().joinToString(" ")
+            val region = regions.getValue(system.getString("region"))
+            val age = if (system.getString("population") == "child") "child pediatric paediatric діти дитячий" else "adult дорослі"
+            LibraryItem("atlas:$id", LibraryText(name, name), title,
+                normalizeLibraryText("$id $name ${title.both()} $region $age $keywords"))
+        }
+    }
+    return ClinicalLibrary(tools + articles + systems, parseDuty(root.getJSONObject("duty")))
 }
 
 internal fun readFavoriteIds(raw: String?): List<String> =

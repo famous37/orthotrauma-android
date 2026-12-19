@@ -1,7 +1,7 @@
 name: OrthoTrauma internal
 on:
   push:
-    branches: ['test/1.2-internal']
+    branches: ['test/1.3-internal']
     paths: ['app/src/**', 'app/build.gradle.kts', 'web/**', 'tools/**', '.github/workflows/internal.yml']
   workflow_dispatch:
 permissions:
@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   check:
-    if: github.ref == 'refs/heads/test/1.2-internal'
+    if: github.ref == 'refs/heads/test/1.3-internal'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,6 +19,7 @@ jobs:
         run: |
           python3 tools/check_icons.py
           python3 tools/check_library.py
+          python3 tools/check_atlas.py
   web:
     needs: check
     runs-on: ubuntu-latest
@@ -52,6 +53,7 @@ jobs:
           node --check dist/app.js
           node --check dist/sw.js
           node test.cjs dist/clinical.js
+          node --eval 'require("./dist/library.js");require("node:assert/strict").deepEqual(globalThis.orthoAtlas,require("../app/src/main/assets/atlas.json"));'
           node --eval 'require("./dist/library.js");require("node:assert/strict").deepEqual(globalThis.orthoLibrary,require("../app/src/main/assets/library.json"));'
       - name: Check responsive, offline and standalone modes in Chromium
         run: |
@@ -59,10 +61,10 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/browser/node_modules" node ui-test.cjs
       - uses: actions/upload-artifact@v4
         with:
-          name: OrthoTrauma-1.2.0-internal-Web
+          name: OrthoTrauma-1.3.0-internal-Web
           path: |
             web/dist/
-            web/OrthoTrauma-1.2.0-offline.html
+            web/OrthoTrauma-1.3.0-offline.html
           if-no-files-found: error
   android:
     needs: check
@@ -92,7 +94,7 @@ jobs:
           suites=[ET.parse(p).getroot() for p in Path("app/build/test-results/testDebugUnitTest").glob("TEST-*.xml")]
           totals={k:sum(int(s.get(k,"0")) for s in suites) for k in ["tests","failures","errors","skipped"]}
           print("JUnit", totals)
-          assert totals["tests"]>=41 and not totals["skipped"] and not totals["failures"] and not totals["errors"]
+          assert totals["tests"]>41 and not totals["skipped"] and not totals["failures"] and not totals["errors"]
           PYTHON
       - name: Sign and verify the permanent identity
         env:
@@ -110,30 +112,32 @@ jobs:
           TOOLS="$ANDROID_HOME/build-tools/36.0.0"
           CERT=5de203fe3edd88344108d5889698418a588648f87bb8379c301f4c29619b4c6e
           mkdir -p dist/apk dist/play
-          APK=dist/apk/OrthoTrauma-1.2.0-internal.apk
-          AAB=dist/play/OrthoTrauma-1.2.0-Play-internal.aab
+          APK=dist/apk/OrthoTrauma-1.3.0-internal.apk
+          AAB=dist/play/OrthoTrauma-1.3.0-Play-internal.aab
           "$TOOLS/apksigner" sign --ks "$KEY" --ks-type PKCS12 --ks-key-alias orthotrauma --ks-pass env:ORTHO_KEYSTORE_PASSWORD --key-pass env:ORTHO_KEYSTORE_PASSWORD --v4-signing-enabled false --out "$APK" app/build/outputs/apk/release/app-release-unsigned.apk
           "$TOOLS/apksigner" verify --verbose --print-certs "$APK" | tee dist/apk/certificate.txt
           grep -iq "certificate SHA-256 digest: $CERT" dist/apk/certificate.txt
           "$TOOLS/aapt" dump badging "$APK" > "$RUNNER_TEMP/apk-info"
           head -n1 "$RUNNER_TEMP/apk-info" | tee dist/apk/package.txt
           grep -Fq "name='com.drshlemko.orthotrauma.internal'" dist/apk/package.txt
-          grep -Fq "versionCode='120' versionName='1.2.0-internal.1'" dist/apk/package.txt
+          grep -Fq "versionCode='130' versionName='1.3.0-internal.1'" dist/apk/package.txt
+          unzip -p "$APK" assets/atlas.json | cmp - app/src/main/assets/atlas.json
           unzip -p "$APK" assets/library.json | cmp - app/src/main/assets/library.json
           jarsigner -keystore "$KEY" -storetype PKCS12 -storepass:env ORTHO_KEYSTORE_PASSWORD -signedjar "$AAB" app/build/outputs/bundle/release/app-release.aab orthotrauma
           jarsigner -verify "$AAB"
+          unzip -p "$AAB" base/assets/atlas.json | cmp - app/src/main/assets/atlas.json
           unzip -p "$AAB" base/assets/library.json | cmp - app/src/main/assets/library.json
           keytool -printcert -jarfile "$AAB" | tr -d ':' | grep -i "SHA256 $CERT" | tee dist/play/certificate.txt
           (cd dist/apk && sha256sum *.apk | tee SHA256SUMS.txt)
           (cd dist/play && sha256sum *.aab | tee SHA256SUMS.txt)
       - uses: actions/upload-artifact@v4
         with:
-          name: OrthoTrauma-1.2.0-signed-APK
+          name: OrthoTrauma-1.3.0-signed-APK
           path: dist/apk/*
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
-          name: OrthoTrauma-1.2.0-Play-AAB
+          name: OrthoTrauma-1.3.0-Play-AAB
           path: dist/play/*
           if-no-files-found: error
       - uses: actions/upload-artifact@v4

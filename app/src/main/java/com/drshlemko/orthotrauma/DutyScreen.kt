@@ -135,7 +135,7 @@ internal fun DutyScreen(
         item {
             DutyHeader(lang, t("Чергування", "On call"), onBack)
             Spacer(Modifier.height(8.dp))
-            OrthoListRow(R.drawable.ic_leg, t("Нейроваскулярний огляд", "Neurovascular exam"),
+            OrthoListRow(R.drawable.ic_exam, t("Нейроваскулярний огляд", "Neurovascular exam"),
                 if (active) t("Продовжити поточний випадок", "Continue current case")
                 else t("Обидві кінцівки · повторні огляди", "Both limbs · serial examinations"), true, onExam)
         }

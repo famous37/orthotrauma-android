@@ -36,10 +36,12 @@ for p in (src/"drawable").glob("*.xml"):
         paths.append("<path "+" ".join(k+'="'+html.escape(v,quote=True)+'"' for k,v in attrs.items())+"/>")
     icons[p.stem]='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'">'+"".join(paths)+"</svg>"
 library=json.loads((root/"app/src/main/assets/library.json").read_text(encoding="utf-8"))
+atlas=json.loads((root/"app/src/main/assets/atlas.json").read_text(encoding="utf-8"))
 def compact(value):
     return json.dumps(value,ensure_ascii=False,separators=(",",":"))
 (out/"library.js").write_text(
     "globalThis.orthoLibrary="+compact(library)+";\n"+
+    "globalThis.orthoAtlas="+compact(atlas)+";\n"+
     "globalThis.orthoIcons="+compact(icons)+";\n", encoding="utf-8"
 )
 shutil.copyfile(root/"PRIVACY_POLICY.md",out/"privacy.txt")
@@ -65,4 +67,4 @@ for file in scripts:
     code=re.sub(r'</script',lambda m: '<'+chr(92)+'/script',code,flags=re.I)
     inline.append('<script>'+code+'</script>')
 page=page.replace('</body>', '\n'.join(inline)+'</body>')
-Path("OrthoTrauma-1.2.0-offline.html").write_text(page, encoding='utf-8')
+Path("OrthoTrauma-1.3.0-offline.html").write_text(page, encoding='utf-8')

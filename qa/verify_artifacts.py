@@ -5,6 +5,7 @@ from hashlib import sha256
 import json
 root=Path('.')
 lib=Path("app/src/main/assets/library.json").read_bytes()
+atlas=Path("app/src/main/assets/atlas.json").read_bytes()
 privacy=Path('PRIVACY_POLICY.md').read_bytes()
 for ext,prefix in [('apk',''),('aab','base/')]:
  p=next((root/('apk' if ext=='apk' else 'bundle')).glob('*.'+ext))
@@ -13,16 +14,18 @@ for ext,prefix in [('apk',''),('aab','base/')]:
  assert sha256(data).hexdigest() == (p.parent/'SHA256SUMS.txt').read_text().split()[0]
  with ZipFile(p) as z:
   assert z.testzip() is None
+  assert z.read(prefix+'assets/atlas.json')==atlas
   assert z.read(prefix+'assets/library.json')==lib
   assert z.read(prefix+'assets/privacy_policy.md')==privacy
   assert not any(path.endswith(('.pem','.jks','.p12','.keystore')) for path in z.namelist())
   if ext=='aab':
    manifest=z.read('base/manifest/AndroidManifest.xml')
    assert b'com.drshlemko.orthotrauma' in manifest and b'com.drshlemko.orthotrauma.internal' not in manifest
-   assert b'1.2.0-internal.1' in manifest
+   assert b'1.3.0-internal.1' in manifest
 with open(root/'browser/dist/library.js') as f:
  j=json.loads(f.readline().strip().partition('=')[2].rstrip(';'))
  assert j==json.loads(lib)
+ assert json.loads(f.readline().strip().partition("=")[2].rstrip(";"))==json.loads(atlas)
 web=(root/'browser')
 standalone=next(web.glob('*.html')).read_bytes()
 assert (web/'dist/library.js').read_bytes() in standalone

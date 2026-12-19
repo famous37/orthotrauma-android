@@ -4,7 +4,9 @@ import org.junit.Test
 class LanguageTest {
  @Test fun systemDefaults() {
   assertEquals("uk", systemLanguage("uk"))
-  assertEquals("uk", systemLanguage("en"))
+  assertEquals("en", systemLanguage("en"))
+  assertEquals("en", systemLanguage("en-GB"))
+  assertEquals("uk", systemLanguage("uk-UA"))
   assertEquals("en", systemLanguage("fr"))
  }
  @Test fun versionAsset() {
