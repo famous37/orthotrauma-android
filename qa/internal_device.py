@@ -27,21 +27,30 @@ def tree():
     (out / 'current.xml').write_text(data)
     return [node for node in ElementTree.fromstring(data).iter('node') if node.get('package') == PKG]
 
-def locate(value, attr=None):
+def locate(value, attr=None, scroll=False):
     last = []
-    for attempt in range(5):
+    for attempt in range(6):
         last = tree()
-        for node in last:
-            if attr and node.get(attr) == value:
-                return node
-            if not attr and any(value == node.get(key,'').strip() for key in ['text','content-desc']):
-                return node
-        time.sleep(.45)
+        match = next((n for n in last if any(value==n.get(k,'').strip()
+            for k in ([attr] if attr else ['text','content-desc']))), None)
+        if match is not None and not scroll:
+            return match
+        if scroll and last:
+            _,_,w,h = map(int,re.findall(r'-?\d+',last[0].get('bounds')))
+            if match is not None:
+                x1,y1,x2,y2=map(int,re.findall(r'-?\d+',match.get('bounds')))
+                if x2>x1 and y2>y1 and .13*h < (y1+y2)/2 < .85*h:
+                    return match
+            up = match is None or (y1+y2)/2 >= .85*h
+            a,b = (.68,.36) if up else (.36,.68)
+            shell('input','swipe',w//2,int(a*h),w//2,int(b*h),460)
+        time.sleep(.5)
     print('Visible:', [(x.get('text'), x.get('content-desc'), x.get('class')) for x in last if x.get('text') or x.get('content-desc')])
     raise AssertionError('Missing '+value)
 
-def tap(query,attr=None):
-    target = locate(query,attr)
+def tap(query,attr=None,scroll=False):
+    print("Tap",query,flush=True)
+    target = locate(query,attr,scroll)
     x1,y1,x2,y2 = [int(x) for x in re.findall(r'-?\d+',target.get('bounds'))]
     assert x2>x1 and y2>y1, target.attrib
     shell('input','tap',(x1+x2)//2,(y1+y2)//2)
@@ -54,7 +63,9 @@ def launch():
 def main():
     print(adb('devices'))
     apk,=Path('package').glob('*.apk')
-    print(adb('install','-r',str(apk)))
+    previous,=Path('previous').glob('*.apk')
+    assert 'Success' in adb('install',str(previous))
+    assert 'versionCode=110 ' in shell('dumpsys','package',PKG)
     print(shell('cmd','package','resolve-activity','--brief',PKG))
     shell('svc','wifi','disable')
     shell('svc','data','disable')
@@ -78,10 +89,15 @@ def main():
     locate('Вилучити з обраного · Відкритий перелом довгої кістки')
     snapshot('03-guide-uk')
     shell('am','force-stop',PKG)
+    assert 'Success' in adb('install','-r',str(apk))
+    details=shell('dumpsys','package',PKG)
+    assert 'versionCode=120 ' in details and 'versionName=1.2.0-internal.1' in details
+    print('PASS in-place upgrade from 110 to 120',flush=True)
     launch()
+    locate('Чергування')
     locate('Обране')
     locate('Відкритий перелом довгої кістки')
-    snapshot('04-restart-uk')
+    snapshot('04-upgrade-uk')
     tap('android.widget.EditText','class')
     shell('input','text','creatinine')
     time.sleep(.8)
@@ -96,8 +112,49 @@ def main():
     locate('eGFR / CrCl')
     locate('Відкритий перелом довгої кістки')
     snapshot('06-favorites-uk')
+    tap('Головна','content-desc')
+    tap('Головна','content-desc')
+    tap('Чергування')
+    locate('Нейроваскулярний огляд')
+    snapshot('07-duty-uk')
+    tap('Switch to English')
+    tap('Neurovascular exam')
+    tap('Upper limb',scroll=True)
+    tap('Left',scroll=True)
+    tap('Initial examination',scroll=True)
+    tap('Radial pulse · Not recorded',scroll=True)
+    tap('Clearly palpable')
+    locate('Radial pulse · Clearly palpable')
+    snapshot('08-exam-en')
+    tap('Record partial exam')
+    locate('Repeat exam',scroll=True)
+    locate('Exam 1 / 1',scroll=True)
+    snapshot('09-initial-en')
+    tap('Repeat exam',scroll=True)
+    tap('After reduction',scroll=True)
+    tap('Radial pulse · Not recorded',scroll=True)
+    tap('Diminished')
+    tap('Record partial exam')
+    locate('Exam 2 / 2',scroll=True)
+    locate('Changed · Radial pulse',scroll=True)
+    locate('Clearly palpable → Diminished',scroll=True)
+    snapshot('10-change-en')
+    tap('Перемкнути українською')
+    locate('Чітко пальпується → Ослаблений',scroll=True)
+    snapshot('11-change-uk')
+    for attempt in range(4):
+        if any(n.get('text')=='Новий випадок' and int(re.findall(r'\d+',n.get('bounds'))[1])>260 for n in tree()):
+            break
+        shell('input','swipe',520,600,520,1900,200)
+        time.sleep(1.1)
+    tap('Новий випадок')
+    tap('Очистити')
+    locate('Верхня кінцівка',scroll=True)
+    assert not any(node.get('text')=='Новий випадок' for node in tree())
+    snapshot('12-new-case-uk')
     assert shell('pidof',PKG)
-    print('PASS signed APK offline startup, bilingual article, restart, search, calculator, favorites',flush=True)
+    assert shell('settings','get','global','airplane_mode_on')=='1'
+    print('PASS signed APK offline upgrade, favorites, search, calculator, on call, two exams, translated change, clear',flush=True)
 
 try:
     main()

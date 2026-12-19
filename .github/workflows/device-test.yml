@@ -1,7 +1,7 @@
 name: Internal APK offline device check
 on:
   push:
-    branches: ['test/1.1-internal']
+    branches: ['test/1.2-internal']
     paths: ['qa/internal_device.py','qa/apk-run.txt','.github/workflows/device-test.yml']
   workflow_dispatch:
 permissions:
@@ -9,7 +9,7 @@ permissions:
   contents: read
 jobs:
   device:
-    if: github.ref == 'refs/heads/test/1.1-internal'
+    if: github.ref == 'refs/heads/test/1.2-internal'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -28,11 +28,13 @@ jobs:
           set -euo pipefail
           RUN=$(cat qa/apk-run.txt)
           [[ "$RUN" =~ ^[0-9]+$ ]]
-          SHA=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq 'select(.head_branch == "test/1.1-internal" and .path == ".github/workflows/internal.yml") | .head_sha')
+          SHA=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq 'select(.head_branch == "test/1.2-internal" and .path == ".github/workflows/internal.yml") | .head_sha')
           test -n "$SHA"
           git diff --exit-code "$SHA" HEAD -- app/ gradle.properties settings.gradle.kts build.gradle.kts
-          gh run download "$RUN" --name OrthoTrauma-1.1.0-signed-APK --dir package
+          gh run download "$RUN" --name OrthoTrauma-1.2.0-signed-APK --dir package
           (cd package && sha256sum -c SHA256SUMS.txt)
+          gh run download 50516049770 --name OrthoTrauma-1.1.0-signed-APK --dir previous || gh release download v1.1.0-internal.1 --pattern '*.apk' --dir previous
+          echo "3f5bc5cd07d7f4b7ec0a5c566ed01516a25f8a6eb20f37a84755ca5ab2283e84  previous/OrthoTrauma-1.1.0-internal.apk" | sha256sum -c -
           "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)/apksigner" verify --print-certs package/*.apk | grep -i 'certificate SHA-256 digest: 5de203fe3edd88344108d5889698418a588648f87bb8379c301f4c29619b4c6e'
       - name: Enable hardware acceleration
         run: |
