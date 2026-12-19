@@ -32,7 +32,9 @@ def locate(value, attr=None, scroll=False):
     last = []
     for attempt in range(6):
         last = tree()
-        match = next((n for n in last if any(value==n.get(k,'').strip()
+        # Search terms can be identical to list titles. A text query must not
+        # reopen the keyboard by tapping the contents of an EditText.
+        match = next((n for n in last if (attr or n.get('class')!='android.widget.EditText') and any(value==n.get(k,'').strip()
             for k in ([attr] if attr else ['text','content-desc']))), None)
         if match is not None and not scroll:
             return match
@@ -78,6 +80,7 @@ def check_atlas():
         shell('input','keyevent','KEYCODE_BACK')
     time.sleep(.6)
     tap('Garden')
+    locate('Крок 1')
     locate('Додати до обраного · Garden')
     tap('Додати до обраного · Garden')
     snapshot('15-garden-uk')
@@ -128,7 +131,19 @@ def check_browser():
     tap('Retry')
     locate('Retry')
     tap('Full screen','content-desc')
+    # A clean API 35 system displays a one-time immersive mode tutorial.
+    # Dismiss that exact system message, then test the app's own exit control.
+    time.sleep(1.5)
+    tree()
+    dialog=ElementTree.parse(out/'current.xml')
+    if dialog.find(".//node[@resource-id='android:id/immersive_cling_title']") is not None:
+        ok=dialog.find(".//node[@package='android'][@resource-id='android:id/ok']")
+        assert ok is not None
+        left,top,right,bottom=map(int,re.findall(r'\d+',ok.get('bounds')))
+        shell('input','tap',(left+right)//2,(top+bottom)//2)
+        time.sleep(.7)
     locate('Exit full screen')
+    snapshot('20-web-immersive')
     tap('Exit full screen')
     tap('Перемкнути українською')
     locate('Спробувати знову')
