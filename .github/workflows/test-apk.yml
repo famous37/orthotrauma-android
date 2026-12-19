@@ -2,7 +2,7 @@ name: OrthoTrauma Test APK
 on:
   push:
     branches: ['editorial/1.3-illustrated-guides']
-    paths: ['app/**', 'tools/**', '.github/workflows/test-apk.yml']
+    paths: ['app/**', 'settings.gradle.kts', 'tools/**', '.github/workflows/test-apk.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -44,7 +44,7 @@ jobs:
       - name: Test, lint and assemble the internal APK
         run: |
           set -euo pipefail
-          gradle --no-daemon -Pdistribution=internal :app:testDebugUnitTest :app:lintDebug :app:assembleRelease
+          gradle --no-daemon -PcentralMirror=true -Pdistribution=internal :app:testDebugUnitTest :app:lintDebug :app:assembleRelease
       - name: Confirm Android test count
         run: |
           python3 - <<'PYTHON'
