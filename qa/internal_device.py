@@ -4,6 +4,7 @@ from pathlib import Path
 import re
 from subprocess import check_output
 import time
+import sys
 from xml.etree import ElementTree
 
 PKG = 'com.drshlemko.orthotrauma.internal'
@@ -60,12 +61,135 @@ def launch():
     print(shell('am','start','-W','-n',COMPONENT))
     time.sleep(1.5)
 
+def check_atlas():
+    tap('Перемкнути українською')
+    tap('Атлас класифікацій',scroll=True)
+    locate('Діти')
+    snapshot('13-atlas-uk')
+    tap('Діти')
+    tap('Лікоть',scroll=True)
+    locate('Gartland · Wilkins / Leitch',scroll=True)
+    snapshot('14-child-elbow')
+    tap('Головна','content-desc')
+    tap('android.widget.EditText','class')
+    shell('input','text','Garden')
+    time.sleep(.6)
+    if 'mInputShown=true' in shell('dumpsys','input_method'):
+        shell('input','keyevent','KEYCODE_BACK')
+    time.sleep(.6)
+    tap('Garden')
+    locate('Додати до обраного · Garden')
+    tap('Додати до обраного · Garden')
+    snapshot('15-garden-uk')
+    tap('Варус або зміщення відламків',scroll=True)
+    tap('Частковий контакт',scroll=True)
+    locate('Garden · III')
+    snapshot('16-garden-iii')
+    tap('Switch to English')
+    locate('Garden · III')
+    shell('settings','put','system','accelerometer_rotation','0')
+    shell('settings','put','system','user_rotation','1')
+    time.sleep(1.5)
+    locate('Garden · III')
+    snapshot('16-garden-landscape')
+    shell('settings','put','system','user_rotation','0')
+    time.sleep(1.5)
+    locate('Garden · III')
+    shell('input','keyevent','KEYCODE_BACK')
+    time.sleep(.5)
+    tap('No contact',scroll=True)
+    locate('Garden · IV')
+    snapshot('17-garden-iv')
+    # Swipe only the native result surface, clear of the OS gesture insets.
+    _,top,_,bottom = map(int,re.findall(r'-?\d+',locate('Garden · IV').get('bounds')))
+    y=(top+bottom)//2
+    shell('input','swipe',320,y,790,y,220)
+    time.sleep(.5)
+    locate('No contact',scroll=True)
+    print('PASS result swipe revises one step',flush=True)
+    tap('Cannot determine',scroll=True)
+    locate('Unclassified')
+    snapshot('18-uncertain')
+    tap('Bookmarks','content-desc')
+    tap('Garden')
+    locate('Varus or translation',scroll=True)
+    assert not any(n.get('text')=='Garden · IV' for n in tree())
+    print('PASS child anatomy, Garden III and IV, language, back, uncertainty and clean bookmark',flush=True)
+
+def check_browser():
+    tap('Website','content-desc')
+    locate('Retry')
+    snapshot('19-browser-offline')
+    tap('Actions','content-desc')
+    tap('Browser gestures')
+    locate('Got it')
+    snapshot('20-gestures')
+    tap('Got it')
+    tap('Retry')
+    locate('Retry')
+    tap('Full screen','content-desc')
+    locate('Exit full screen')
+    tap('Exit full screen')
+    tap('Перемкнути українською')
+    locate('Спробувати знову')
+    tap('Офлайн-бібліотека')
+    locate('Відкритий перелом довгої кістки',scroll=True)
+    snapshot('21-offline-fallback')
+    print('PASS WebView failure UX, retry, full screen, gestures help, language, offline fallback',flush=True)
+
+    # Attempt a live request after restoring connectivity. The remote site may be
+    # unreachable in CI, so report the outcome separately from offline assertions.
+    shell('cmd','connectivity','airplane-mode','disable')
+    shell('svc','wifi','enable')
+    shell('svc','data','enable')
+    time.sleep(5)
+    tap('Вебсайт','content-desc')
+    time.sleep(6)
+    nodes=tree()
+    if any(n.get('text')=='Спробувати знову' for n in nodes):
+        tap('Спробувати знову')
+        time.sleep(5)
+    nodes=tree()
+    snapshot('22-web-after-reconnect')
+    visible=[n.get('text','') for n in nodes if n.get('text')]
+    online = any(n.get('class')=='android.webkit.WebView' for n in nodes) and 'Спробувати знову' not in visible
+    print('Live WebView visible after reconnect',online,'native text nodes',len(visible),flush=True)
+    if online:
+        tap('На весь екран','content-desc')
+        locate('Вийти з повноекранного режиму')
+        shell('input','swipe',540,1700,540,530,450)
+        time.sleep(.8)
+        snapshot('23-web-full')
+        tap('Вийти з повноекранного режиму')
+        tap('Головна','content-desc')
+        tap('Вебсайт','content-desc')
+        time.sleep(3)
+        snapshot('24-web-resume')
+        print('Live WebView visible on return',any(n.get('class')=='android.webkit.WebView' for n in tree()),flush=True)
+
 def main():
     print(adb('devices'))
     apk,=Path('package').glob('*.apk')
+    if sys.argv[1]!='offline':
+        assert 'Success' in adb('install',str(apk))
+        shell('svc','wifi','disable')
+        shell('svc','data','disable')
+        shell('cmd','connectivity','airplane-mode','enable')
+        assert shell('settings','get','global','airplane_mode_on')=='1'
+        adb('logcat','-c')
+        launch()
+        locate('Classification atlas')
+        if sys.argv[1]=='atlas':
+            check_atlas()
+        elif sys.argv[1]=='browser':
+            check_browser()
+        else:
+            raise AssertionError('Unknown test')
+        assert shell('pidof',PKG)
+        return
     previous,=Path('previous').glob('*.apk')
     assert 'Success' in adb('install',str(previous))
-    assert 'versionCode=110 ' in shell('dumpsys','package',PKG)
+    assert 'versionCode=120 ' in shell('dumpsys','package',PKG)
     print(shell('cmd','package','resolve-activity','--brief',PKG))
     shell('svc','wifi','disable')
     shell('svc','data','disable')
@@ -91,13 +215,14 @@ def main():
     shell('am','force-stop',PKG)
     assert 'Success' in adb('install','-r',str(apk))
     details=shell('dumpsys','package',PKG)
-    assert 'versionCode=120 ' in details and 'versionName=1.2.0-internal.1' in details
-    print('PASS in-place upgrade from 110 to 120',flush=True)
+    assert 'versionCode=130 ' in details and 'versionName=1.3.0-internal.1' in details
+    print('PASS in-place upgrade from 120 to 130',flush=True)
     launch()
     locate('Чергування')
-    locate('Обране')
-    locate('Відкритий перелом довгої кістки')
+    locate('Обране',scroll=True)
+    locate('Відкритий перелом довгої кістки',scroll=True)
     snapshot('04-upgrade-uk')
+    tap('Головна','content-desc')
     tap('android.widget.EditText','class')
     shell('input','text','creatinine')
     time.sleep(.8)
