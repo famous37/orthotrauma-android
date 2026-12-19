@@ -22,7 +22,7 @@ stages = [
 ids = [key for _,_,group in stages for key in group]
 assert sorted(ids) == sorted(articles)
 
-def render(uk_title,en_title,guides,groups=None):
+def render(uk_title,en_title,guides,groups=None,*,focused=False):
     out=['''<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OrthoTrauma · '''+escape(uk_title)+' / '+escape(en_title)+'''</title>
 <style>
@@ -67,6 +67,7 @@ aside h3,aside p{margin:0 0 8px}summary{padding:10px 0;font-weight:650;cursor:po
             out.append(f'<article id="{lang}-{i}"><div><a href="#{lang}">{tr("↑ Зміст","↑ Contents")}</a><a href="#{other}-{i}">{tr("English","Українська")}</a></div><h2>{l(a["title"])}</h2>')
             out.append(f'<div class="jumps"><a href="#{lang}-{i}-operative">{tr("Операційна тактика","Operative planning")}</a><a href="#{lang}-{i}-rehab">{tr("Реабілітація","Rehabilitation")}</a></div>')
             for s in a['sections']:
+                if focused and 'target' not in s: continue
                 anchor=f' id="{lang}-{i}-{s["target"]}"' if s.get('target') else ''
                 out.append('<h3'+anchor+'>'+l(s['title'])+'</h3>')
                 body=l(s['body'])
@@ -81,14 +82,15 @@ aside h3,aside p{margin:0 0 8px}summary{padding:10px 0;font-weight:650;cursor:po
                     out.append('<figure><b>'+l(f['title'])+'</b>'+art[f['id']].replace('<svg ','<svg aria-hidden="true" ')+'<figcaption><ol>')
                     out.extend('<li>'+l(v)+'</li>' for v in f['legend'])
                     out.append('</ol>'+l(f['alt'])+'</figcaption></figure>')
-            if (im:=a.get("imaging")):
+            if not focused and (im:=a.get("imaging")):
                 out.append('<section class="study"><h3>'+l(im["title"])+'</h3>')
                 out.append('<img alt="'+l(im["technique"])+'" src="'+studies[im["id"]]+'">')
                 for key,label in [('technique',tr('Техніка','Technique')),('findings',tr('Знахідки','Findings')),('impression',tr('Висновок','Impression'))]:
                     out.append('<p><b>'+label+'</b> '+l(im[key])+'</p>')
                 out.append(f'<small><a href="{escape(im["url"])}">{escape(im["author"])}</a> · <a href="{escape(im["licenseUrl"])}">{escape(im["license"])}</a> · {l(im["changes"])}</small></section>')
-            case=a['case']
-            out.append('<aside><h3>'+tr('Клінічний випадок','Clinical case')+'</h3><p>'+l(case['question'])+'</p><details><summary>'+tr('Розбір випадку','Case discussion')+'</summary><p>'+l(case['answer'])+'</p></details></aside>')
+            if not focused:
+                case=a['case']
+                out.append('<aside><h3>'+tr('Клінічний випадок','Clinical case')+'</h3><p>'+l(case['question'])+'</p><details><summary>'+tr('Розбір випадку','Case discussion')+'</summary><p>'+l(case['answer'])+'</p></details></aside>')
             out.append('<details><summary>'+tr('Першоджерела','References')+'</summary><ul>')
             for ref in a['sources']:
                 out.append(f'<li><a href="{escape(ref["url"])}">{escape(ref["label"])}</a></li>')
@@ -116,3 +118,8 @@ article>h2{margin-top:.5em}
 @media print{section+section{break-before:page}}
 </style>''')
 (root/'docs/OrthoTrauma-guides-all.html').write_text(collection,encoding='utf-8')
+
+# A compact review of the new operative and rehabilitation sections only.
+focus=render('Операційна тактика й реабілітація','Operative planning and rehabilitation',
+             [articles[key] for key in ids],groups,focused=True)
+(root/'docs/OrthoTrauma-guides-operative.html').write_text(focus,encoding='utf-8')

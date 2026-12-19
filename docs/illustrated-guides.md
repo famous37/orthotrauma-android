@@ -2,6 +2,8 @@
 
 **[Усі 16 статей в одному файлі / All 16 guides in one file](OrthoTrauma-guides-all.html)**
 
+**[Етап 6 · Операційна тактика й реабілітація / Operative planning and rehabilitation](OrthoTrauma-guides-operative.html)**
+
 **[Етап 5 · Клінічна редакція й 9 досліджень / Clinical review and nine imaging studies](clinical-review.md)**
 
 Завантажте HTML і відкрийте локально. Загальний зміст об’єднує чотири тематичні розділи. Біля кожного заголовка можна змінити мову, зберігши поточну статтю. Відповідь на клінічне питання й джерела розгортаються окремо. Для читання мережа не потрібна, для переходу на сайти джерел потрібне з’єднання.
@@ -70,7 +72,27 @@
 
 **Перед впровадженням.** Звірити з місцевими протоколами емпіричні схеми та критерії зміни лікування, дані про резистентність, корекцію доз за супутніх захворювань, доступність мікробіології, операційної та переведення. У RUST порядок полів обох платформ відповідає прикладам. Формула не змінилася. Перед випуском перевірити на пристрої показ рисунків, підписи й підрахунок 7 → 10 у порівнянні двох оглядів.
 
+## Етап 6 · Від вибору доступу до відновлення функції
+
+У 16 статтях є переходи до хірургічних рішень і відновлення. Для окремого перегляду додано скорочений HTML на 32 розділи. У ньому вісім нових векторних схем і джерела відповідних статей. Повний макет містить 121 розділ, 24 схеми з 88 орієнтирами, дев’ять променевих досліджень та 16 навчальних випадків. Схеми авторські, умовні й без масштабу. Позначки показують анатомічні співвідношення. Варіянти ходу судин і нервів, повноту експозиції й стабільність перевіряють під час втручання.
+
+| Схема | Ключове питання для рецензента | Матеріял для звірки |
+| --- | --- | --- |
+| Два вікна фасціотомії | Як відрізнити поверхневе заднє ложе від глибокого? | [AO](https://surgeryreference.aofoundation.org/cmf/reconstruction/further-reading/compartment-syndrome-in-the-leg) |
+| Надвиростковий перелом | Чи достатньо розведені спиці на рівні перелому? | [AO](https://surgeryreference.aofoundation.org/orthopedic-trauma/pediatric-trauma/distal-humerus/13-m-32-iii-and-iv/closed-reduction-k-wire-fixation) |
+| Променева кістка | Як змінюються орієнтири після відведення FCR? | [AO](https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/distal-forearm/approach/palmar-approach--modified-henry-approach) |
+| Задня кісточка | Де шукати литковий нерв і між якими м’язами виходити до кістки? | [AO](https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/distal-tibia/approach/posterolateral-limited-open-approach-to-the-distal-tibia) |
+| Плече | Як знайти дельтопекторальну борозну? | [AO](https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-humerus/approach/deltopectoral-approach-to-the-proximal-humerus) |
+| Шия | Які структури обмежують передній проміжок? | [AO](https://surgeryreference.aofoundation.org/spine/trauma/subaxial-cervical/approach/anterior-approach-to-the-cervical-spine) |
+| Коліно | Чи досягає робочий портал потрібної ділянки без ушкодження меніска? | [Arthroscopy Techniques](https://pmc.ncbi.nlm.nih.gov/articles/PMC4040009/) |
+| Стрижень великогомілкової кістки | Чи перевірено напрямок введення у двох проєкціях? | [AO](https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/tibial-shaft/approach/infrapatellar-approach-for-intramedullary-nailing-of-the-tibial-shaft) |
+
+Режим опори залежить від фіксації, стану м’яких тканин, супутніх ушкоджень і призначень операційної команди. [NICE NG211](https://www.nice.org.uk/guidance/ng211/chapter/Recommendations) дає загальні принципи реабілітації. [WAX](https://pubmed.ncbi.nlm.nih.gov/38848738/) стосується окремої групи дорослих після фіксації переломів кісточок. Описані етапи потребують адаптації до конкретного пацієнта. Перед клінічним упровадженням потрібна незалежна рецензія травматолога та фахівця з реабілітації.
+
 ## English
+
+The focused offline proof collects the 32 new sections across 16 guides with eight original schematic plates. The full edition includes all 121 sections, 24 diagrams, nine imaging studies and 16 teaching cases. The diagrams show selected relationships without scale. Surgical findings, fixation stability, soft tissue constraints and the treating team’s instructions determine progression. The WAX trial applies to selected patients after ankle fixation. Clinical and rehabilitation review and an Android device check are pending.
+
 
 This is a source-only editorial branch for professional review. The installed APK and the hosted website remain unchanged. Download the combined HTML or any of the four individual files and open locally. Each article links to its translation, a case discussion and online references. No patient information is included. The sixteen original diagrams are schematic and are not to scale. Independent clinical review, local protocol checks and native Android rendering remain pending.
 
@@ -80,5 +102,5 @@ The reader uses the same bilingual sections, key phrases and legends on Android 
 
 - `python3 tools/check_library.py` — усі 16 статей і двомовні поля.
 - `python3 tools/check_illustrations.py` — відповідність зображень, підписів, фраз і клінічних випадків.
-- `python3 tools/guide_proof.py` — оновлення чотирьох окремих файлів і спільного HTML для рецензії.
-- [Chromium](https://github.com/famous37/orthotrauma-android/actions/runs/50530033420) — п’ять документів і функція відображення статті окремо від застосунку. Перевірка не запускає Gradle, не створює APK, AAB чи PWA й не публікує сайт.
+- `python3 tools/guide_proof.py` — оновлення чотирьох тематичних файлів, повного й скороченого HTML для рецензії.
+- [Chromium · етап 4](https://github.com/famous37/orthotrauma-android/actions/runs/50530033420) — п’ять документів і функція відображення статті окремо від застосунку. Перевірка не запускає Gradle, не створює APK, AAB чи PWA й не публікує сайт.

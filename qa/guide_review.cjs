@@ -71,6 +71,22 @@ fs.mkdirSync('review',{recursive:true});
     }
     if(width===390)await page.locator('#uk-1').screenshot({path:'review/proof-'+stage+'.png'});
    }
+   await page.goto(pathToFileURL('docs/OrthoTrauma-guides-operative.html').href);
+   await page.evaluate(s=>document.documentElement.style.fontSize=s*100+'%',scale);
+   await page.evaluate(()=>document.querySelectorAll('details').forEach(n=>n.open=true));
+   await check('operative review');
+   assert.equal(await page.locator('article').count(),32);
+   assert.equal(await page.locator('article h3[id]').count(),64);
+   assert.equal(await page.locator('article figure svg').count(),16);
+   assert.equal(await page.locator('article img,article aside,script').count(),0);
+   assert.deepEqual(await page.evaluate(()=>Array.from(document.querySelectorAll('a[href^="#"]'))
+     .filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash)),[]);
+   for(const locale of ['uk','en']){
+    const names=await page.locator('#'+locale+' h3[id]').allTextContents();
+    assert.deepEqual(names.sort(),data.articles.flatMap(a=>a.sections.filter(s=>s.target).map(s=>s.title[locale])).sort());
+    await page.locator('#'+locale+'-5 .jumps a').last().click();
+    assert.ok(page.url().endsWith('#'+locale+'-5-rehab'));
+   }
    // Exercise only the checked-in reader source with local fixtures, no app build.
    await page.goto('about:blank');
    await page.setContent('<html><body><a class="skip" href="#main"></a><button id="language"></button><main id="main" tabindex="-1"></main><nav id="nav"></nav><footer id="footer"></footer></body></html>');

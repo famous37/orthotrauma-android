@@ -464,8 +464,8 @@
         },
         {
           "title": {
-            "uk": "Відкрита гомілка. Як розширити рану й зберегти покриття",
-            "en": "Open tibia. Plan the exposure and the cover together"
+            "uk": "Відкритий перелом гомілки. Розширення рани й планування покриття",
+            "en": "Open tibial fracture. Plan exposure and cover together"
           },
           "body": {
             "uk": "До обробки позначте край дефекту, зону забою та можливий шлях майбутнього клаптя. Узгодьте з пластичним хірургом розріз і місця стрижнів зовнішнього фіксатора. За можливости розширюйте рану вздовж ліній фасціотомії. Для присереднього доступу орієнтуйтеся на задньоприсередній край великогомілкової кістки й бережіть перфоранти задньої великогомілкової артерії.\n\nТипова помилка — обмежити ревізію видимим отвором. Простежте рановий канал до кістки, послідовно оцініть шкіру, підшкірну клітковину, фасцію, м’язи й кістку. Після висічення знову оцініть дефект. Якщо краї сходяться лише під натягом, перегляньте план покриття.",
@@ -1216,8 +1216,8 @@
             "en": "When to use an anterior approach and how to assess the pins"
           },
           "body": {
-            "uk": "За неможливости закритої репозиції запідозріть інтерпозицію м’яких тканин. Якщо потрібно ревізувати плечову артерію або серединний нерв, передній доступ дає змогу оглянути їх присередньо від двоголового м’яза. Збережіть його сухожилок. У дитини зі зміщенням нормальні співвідношення структур можуть бути порушені.\n\nПомилка на прямому знімку — рахувати спиці, ігноруючи відстань між ними в площині перелому. Розведіть бічні спиці із захопленням обох колон та протилежного кортикального шару. Перевірте бічну проєкцію і стабільність під динамічним контролем. За недостатньої стабільности змініть траєкторію або додайте спицю. При присередньому введенні захистіть ліктьовий нерв.",
-            "en": "Failure of closed reduction should raise suspicion of soft tissue interposition. When brachial artery or median nerve exploration is needed, an anterior exposure allows inspection medial to biceps. Preserve the biceps tendon. Displacement can distort the expected anatomy.\n\nAn AP pitfall is counting pins without checking spread at the fracture. Separate lateral pins to capture both columns and the opposite cortex. Check the lateral view and test stability dynamically. Redirect or add a pin if unstable. Protect the ulnar nerve if medial pinning is necessary."
+            "uk": "За неможливости закритої репозиції запідозріть інтерпозицію м’яких тканин. Якщо потрібно ревізувати плечову артерію або серединний нерв, передній доступ дає змогу оглянути їх присередньо від двоголового м’яза. Збережіть його сухожилок. У дитини зі зміщенням нормальні співвідношення структур можуть бути порушені.\n\nПомилка на прямому знімку — рахувати спиці, ігноруючи відстань між ними в площині перелому. Розведіть спиці, введені з бічного боку, так, щоб вони разом утримували обидві колони, а кожна мала надійну опору в кортикальному шарі проксимального фраґмента. Перевірте бічну проєкцію і стабільність під динамічним контролем. За недостатньої стабільности змініть траєкторію або додайте спицю. При присередньому введенні захистіть ліктьовий нерв.",
+            "en": "Failure of closed reduction should raise suspicion of soft tissue interposition. When brachial artery or median nerve exploration is needed, an anterior exposure allows inspection medial to biceps. Preserve the biceps tendon. Displacement can distort the expected anatomy.\n\nAn AP pitfall is counting pins without checking spread at the fracture. Spread the lateral pins to capture both columns, with each pin engaging the cortex of the proximal fragment. Check the lateral view and test stability dynamically. Redirect or add a pin if unstable. Protect the ulnar nerve if medial pinning is necessary."
           },
           "emphasis": [
             {
@@ -1237,8 +1237,8 @@
             },
             "legend": [
               {
-                "uk": "Зліва траєкторії зближуються на рівні перелому.",
-                "en": "On the left the trajectories converge at the fracture."
+                "uk": "Зліва спиці перетинаються на рівні перелому. Це послаблює контроль ротації.",
+                "en": "On the left the pins cross at the fracture, compromising rotational control."
               },
               {
                 "uk": "Справа одна спиця утримує бічну колону.",
@@ -1314,6 +1314,10 @@
         {
           "label": "AO · Supracondylar fracture, pin fixation and follow-up",
           "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/pediatric-trauma/distal-humerus/13-m-31-iii-and-iv/closed-reduction-k-wire-fixation"
+        },
+        {
+          "label": "AO · Pin spread and rotational stability in supracondylar fractures",
+          "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/pediatric-trauma/distal-humerus/13-m-32-iii-and-iv/closed-reduction-k-wire-fixation"
         }
       ],
       "reviewed": "2026-12-19",
@@ -1814,8 +1818,8 @@
             "en": "Rehabilitation after ankle fixation"
           },
           "body": {
-            "uk": "До виписки. Запишіть режим опори, потребу в ортезі та причину обмежень. Навчіть безпечної ходьби з опорою на милиці й рухів пальцями.\n\nКонтроль рани. Якщо опору спочатку обмежили, повторно оцініть шкіру, чутливість і фіксацію. У WAX початок опори через 2 тижні не поступався початку через 6 тижнів. Пацієнтів без захисної чутливости або зі стрижнем заднього відділу стопи не включали. За дозволеної ранньої опори чекати цього огляду не потрібно.\n\nПісля дозволу рухів. Відстежуйте тильне згинання та симетрію кроку. За дозволу повної опори поступово додавайте підйом на носки й вправи на рівновагу. Нову деформацію чи виділення з рани оцініть позапланово.",
-            "en": "Before discharge. Record loading status, brace needs and reasons for restrictions. Teach safe crutch walking and toe movement.\n\nWound review. If loading was restricted, reassess skin, sensation and fixation. In WAX, loading at 2 weeks was non-inferior to starting at 6 weeks. Patients lacking protective sensation or treated with a hindfoot nail were excluded. Those already cleared to load need not wait for this visit.\n\nOnce movement is allowed. Track dorsiflexion and step symmetry. With clearance for full loading add heel raises and balance work progressively. Arrange unscheduled review for new deformity or drainage."
+            "uk": "До виписки. Запишіть режим опори, потребу в ортезі та причину обмежень. Навчіть безпечної ходьби з опорою на милиці й рухів пальцями.\n\nКонтроль рани. Якщо опору спочатку обмежили, повторно оцініть шкіру, чутливість і фіксацію. У WAX початок опори через 2 тижні не поступався початку через 6 тижнів. Пацієнтів без захисної чутливости або зі стрижнем заднього відділу стопи не включали. За дозволеної ранньої опори чекати цього огляду не потрібно.\n\nПісля дозволу рухів. Вимірюйте тильне згинання й порівнюйте довжину кроків. За дозволу повної опори поступово додавайте підйом на носки й вправи на рівновагу. Нову деформацію чи виділення з рани оцініть позапланово.",
+            "en": "Before discharge. Record loading status, brace needs and reasons for restrictions. Teach safe crutch walking and toe movement.\n\nWound review. If loading was restricted, reassess skin, sensation and fixation. In WAX, loading at 2 weeks was non-inferior to starting at 6 weeks. Patients lacking protective sensation or treated with a hindfoot nail were excluded. Those already cleared to load need not wait for this visit.\n\nOnce movement is allowed. Measure dorsiflexion and compare step lengths. With clearance for full loading add heel raises and balance work progressively. Arrange unscheduled review for new deformity or drainage."
           },
           "emphasis": [
             {
@@ -2070,7 +2074,7 @@
             "en": "Modified Henry approach. Checks before closure"
           },
           "body": {
-            "uk": "Пальпуйте сухожилок променевого згинача зап’ястка (FCR). Робочий проміжок лежить між ним і променевою артерією. Відведіть FCR у ліктьовий бік, оберігаючи долонну шкірну гілку серединного нерва. Змістіть м’язове черевце довгого згинача великого пальця в той самий бік. Підніміть квадратний пронатор від променевого краю, зберігаючи тканину для відновлення.\n\nДві різні загрози. Перевірте, чи не входять ґвинти в суглоб, за допомогою прицільних похилих проєкцій. Для пошуку виступання кінчиків за тильний кортикальний шар додайте тильну танґенційну проєкцію. Якщо ґвинт загрожує сухожилкам розгиначів, замініть його й повторіть контроль.\n\nПісля фіксації перевірте повну ротацію передпліччя, виключіть механічний блок і порівняйте стабільність дистального променево-ліктьового суглоба з іншою рукою.",
+            "uk": "Пальпуйте сухожилок променевого згинача зап’ястка (FCR). Робочий проміжок лежить між ним і променевою артерією. Відведіть FCR у ліктьовий бік, оберігаючи долонну шкірну гілку серединного нерва. Змістіть черевце довгого згинача великого пальця в той самий бік. Підніміть квадратний пронатор від променевого краю, зберігаючи тканину для відновлення.\n\nДві різні загрози. Перевірте, чи не входять ґвинти в суглоб, за допомогою прицільних похилих проєкцій. Для пошуку виступання кінчиків за тильний кортикальний шар додайте тильну танґенційну проєкцію. Якщо ґвинт загрожує сухожилкам розгиначів, замініть його й повторіть контроль.\n\nПісля фіксації перевірте повну ротацію передпліччя, виключіть механічний блок і порівняйте стабільність дистального променево-ліктьового суглоба з іншою рукою.",
             "en": "Palpate the flexor carpi radialis (FCR) tendon. The working interval lies between it and the radial artery. Retract FCR ulnarly while protecting the palmar cutaneous branch of the median nerve. Sweep the flexor pollicis longus muscle belly in the same direction. Elevate pronator quadratus from its radial edge, preserving tissue for repair.\n\nTwo distinct hazards. Check for articular screw penetration with targeted tilted views. Add a dorsal tangential view to assess screw tips beyond the dorsal cortex. Exchange a screw that threatens extensor tendons and repeat imaging.\n\nAfter fixation check full forearm rotation, exclude a mechanical block and compare distal radioulnar joint stability with the opposite side."
           },
           "emphasis": [
@@ -2112,7 +2116,7 @@
         },
         {
           "title": {
-            "uk": "Після стабільної долонної пластини",
+            "uk": "Після стабільної фіксації долонною пластиною",
             "en": "After stable volar plating"
           },
           "body": {
@@ -2387,12 +2391,12 @@
             "en": "Before scoring RUST. Entry point and nail alignment"
           },
           "body": {
-            "uk": "Для інфрапателярного доступу визначте гребінь великогомілкової кістки та зв’язку надколінка. На прямій проєкції точка входу лежить біля присереднього схилу бічного міжвиросткового горбка, на осі кістковомозкового каналу. На справжній бічній — біля переднього краю плато, трохи дистальніше переходу до передньої поверхні метафіза.\n\nНадто присередній старт при проксимальному переломі сприяє вальґусній деформації. Перед розсвердлюванням перевірте і точку, і напрямок спиці у двох площинах. На подальших знімках описуйте зміну осі окремо, навіть якщо сума RUST зростає.",
+            "uk": "Для інфрапателярного доступу визначте гребінь великогомілкової кістки та зв’язку надколінка. На прямій проєкції точка входу лежить біля присереднього схилу бічного міжвиросткового горбка, на осі кістковомозкового каналу. На справжній бічній — біля переднього краю плато, трохи дистальніше переходу до передньої поверхні метафіза.\n\nНадто присередній вибір точки входу при проксимальному переломі сприяє вальґусній деформації. Перед розсвердлюванням перевірте і точку, і напрямок спиці у двох площинах. На подальших знімках описуйте зміну осі окремо, навіть якщо сума RUST зростає.",
             "en": "For an infrapatellar approach identify the tibial crest and patellar tendon. On AP the starting point is at the medial aspect of the lateral tibial spine in line with the medullary canal. On a true lateral it lies at the anterior plateau edge just distal to the transition to the anterior metaphysis.\n\nAn excessively medial start predisposes a proximal fracture to valgus. Check both starting point and wire direction in two planes before opening the canal. Report any subsequent loss of alignment separately even if RUST increases."
           },
           "emphasis": [
             {
-              "uk": "Надто присередній старт",
+              "uk": "Надто присередній вибір точки входу",
               "en": "An excessively medial start"
             }
           ],
@@ -2403,7 +2407,7 @@
               "en": "Entry point. One landmark in two projections"
             },
             "alt": {
-              "uk": "Зліва пряма проєкція, бічний бік визначає малогомілкова кістка. Справа бічна проєкція, передній край ліворуч.",
+              "uk": "Зліва пряма проєкція. Малогомілкова кістка вказує на бічний відділ. Справа бічна проєкція, передній край ліворуч.",
               "en": "AP on the left with the fibula marking the lateral side. Lateral projection on the right with anterior to the left."
             },
             "legend": [
@@ -3182,8 +3186,8 @@
             "en": "Digit replantation. Microsurgical handover"
           },
           "body": {
-            "uk": "На схемі позначте рівень ушкодження кістки, сухожилків, долонно-бічних пальцевих судинно-нервових пучків і тильних вен. Після відриву зона ушкодження судини може виходити далеко за край рани. Не вкорочуйте тканини для зручности транспортування. Підготовку судин і вибір довжини кістки залиште бригаді реплантації.\n\nПісля реплантації порівнюйте колір, температуру, турґор пучки й капілярне наповнення з попереднім оглядом. Блідий холодний палець зі сповільненим наповненням підказує порушення притоку. Синюшний напружений палець зі швидким наповненням — венозний застій. За будь-якої такої зміни негайно викличте мікрохірурга.",
-            "en": "Map the level of bone and tendon injury, volar lateral digital neurovascular bundles and dorsal veins. After avulsion, vessel damage may extend well beyond the wound. Preserve tissue during transfer. Leave vessel preparation and decisions about bone shortening to the replantation team.\n\nAfter replantation compare colour, temperature, pulp turgor and refill with the previous examination. A pale cold digit with slow refill suggests poor inflow. A tense blue digit with brisk refill suggests venous congestion. Call the microsurgeon immediately for either change."
+            "uk": "На схемі позначте рівень ушкодження кістки, сухожилків, обох пальцевих судинно-нервових пучків на долонній поверхні і тильних вен. Після відриву зона ушкодження судини може виходити далеко за край рани. Не вкорочуйте тканини задля зручности транспортування. Підготовку судин і вибір довжини кістки залиште бригаді реплантації.\n\nПісля реплантації порівнюйте колір, температуру, турґор пучки й капілярне наповнення з попереднім оглядом. Блідий холодний палець зі сповільненим наповненням підказує порушення притоку. Синюшний напружений палець зі швидким наповненням — венозний застій. За будь-якої такої зміни негайно викличте мікрохірурга.",
+            "en": "Map the level of bone and tendon injury, volar digital neurovascular bundles on either side and dorsal veins. After avulsion, vessel damage may extend well beyond the wound. Preserve tissue during transfer. Leave vessel preparation and decisions about bone shortening to the replantation team.\n\nAfter replantation compare colour, temperature, pulp turgor and refill with the previous examination. A pale cold digit with slow refill suggests poor inflow. A tense blue digit with brisk refill suggests venous congestion. Call the microsurgeon immediately for either change."
           },
           "emphasis": [
             {
@@ -3251,6 +3255,10 @@
         {
           "label": "NICE NG211 · Rehabilitation after traumatic injury",
           "url": "https://www.nice.org.uk/guidance/ng211/chapter/Recommendations"
+        },
+        {
+          "label": "Outcomes following replantation and revascularisation in the hand",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6446589/"
         }
       ],
       "reviewed": "2026-12-19",
@@ -3719,7 +3727,7 @@
               "en": "Right knee from the front. Portal landmarks"
             },
             "alt": {
-              "uk": "Бічний бік ліворуч. Кільця позначають зони пошуку. Остаточне положення визначають пальпацією та під візуальним контролем.",
+              "uk": "Ліворуч на рисунку — бічний відділ суглоба. Кільця позначають зони пошуку. Остаточне положення визначають пальпацією та під візуальним контролем.",
               "en": "Lateral is on the left. Rings indicate approximate zones. Palpation and direct vision determine actual placement."
             },
             "legend": [
@@ -4260,7 +4268,7 @@
             "en": "Locked posterior shoulder. Anterior exposure"
           },
           "body": {
-            "uk": "Якщо головка зачепилася за задній край западини, на КТ оцініть дефект, переломи шийки й горбків. За невдалої безпечної закритої репозиції або переломовивиху з ризиком зміщення потрібне планування відкритого вправлення. При реконструкції переднього дефекту одним із варіянтів є дельтопекторальний доступ.\n\nВід дзьобоподібного відростка простежте борозну між дельтоподібним і великим грудним м’язами. Збережіть головну вену. Під спільним сухожилком короткої головки двоголового й дзьобо-плечового м’язів уникайте надмірної тракції через ризик ушкодження м’язово-шкірного нерва. Контролюйте нижній ретрактор біля пахвового нерва.\n\nНе використовуйте плечову кістку як важіль при заблокованій головці. Після вправлення оцініть, у якому положенні дефект знову зачіпається за край западини. Це впливає на вибір реконструкції й межі рухів.",
+            "uk": "Якщо головка зачепилася за задній край западини, на КТ оцініть дефект, переломи шийки й горбків. За невдалої безпечної закритої репозиції або переломовивиху з ризиком зміщення потрібне планування відкритого вправлення. При реконструкції переднього дефекту одним із варіянтів є дельтопекторальний доступ.\n\nВід дзьобоподібного відростка простежте борозну між дельтоподібним і великим грудним м’язами. Збережіть головну вену (v. cephalica). Під спільним сухожилком короткої головки двоголового й дзьобо-плечового м’язів уникайте надмірної тракції через ризик ушкодження м’язово-шкірного нерва. Контролюйте нижній ретрактор біля пахвового нерва.\n\nНе використовуйте плечову кістку як важіль при заблокованій головці. Після вправлення оцініть, у якому положенні дефект знову зачіпається за край западини. Це впливає на вибір реконструкції й межі рухів.",
             "en": "When the head engages the posterior rim, review CT for the defect and associated neck or tuberosity fractures. Plan open management if safe closed reduction fails or a fracture-dislocation risks further displacement. A deltopectoral approach is one option for anterior defect reconstruction.\n\nFrom the coracoid trace the groove between deltoid and pectoralis major. Preserve the cephalic vein. Avoid vigorous retraction beneath the conjoined short head of biceps and coracobrachialis tendon to protect the musculocutaneous nerve. Monitor inferior retractor placement near the axillary nerve.\n\nDo not lever the humerus against a locked head. After reduction assess the position in which the defect re-engages the rim. This influences reconstruction and the permitted arc."
           },
           "emphasis": [
@@ -4293,7 +4301,7 @@
                 "en": "Pectoralis major medially."
               },
               {
-                "uk": "Головна вена проходить у проміжку між м’язами.",
+                "uk": "Головна вена (v. cephalica) проходить між м’язами.",
                 "en": "Cephalic vein in the interval between the muscles."
               }
             ]
