@@ -18,6 +18,16 @@ for a in data['articles']:
     if a['id'] not in index:
         assert not figures and 'case' not in a
         continue
+    for section in a['sections']:
+        marks=section.get('emphasis',[])
+        for mark in marks:check(mark)
+        for lang in ('uk','en'):
+            end=0
+            for mark in marks:
+                phrase=mark[lang]
+                raw=section['body'][lang]
+                assert raw.count(phrase)==1 and raw.index(phrase)>=end
+                end=raw.index(phrase)+len(phrase)
     f,=figures
     assert (f['id'],len(f['legend']))==index[a['id']]
     assert f['id'] in art and f['id'] not in ids

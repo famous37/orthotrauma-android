@@ -45,7 +45,11 @@ for lang,other in [('uk','en'),('en','uk')]:
         out.append(f'<article id="{lang}-{i}"><div><a href="#{lang}">{tr("↑ Зміст","↑ Contents")}</a><a href="#{other}-{i}">{tr("English","Українська")}</a></div><h2>{l(a["title"])}</h2>')
         for s in a['sections']:
             out.append('<h3>'+l(s['title'])+'</h3>')
-            for part in l(s['body']).split('\n\n'):
+            body=l(s['body'])
+            for mark in s.get('emphasis',[]):
+                term=l(mark)
+                body=body.replace(term,'<strong>'+term+'</strong>')
+            for part in body.split('\n\n'):
                 if '\n' in part:
                     out.append('<ul>'+''.join('<li>'+v+'</li>' for v in part.splitlines())+'</ul>')
                 else:out.append('<p>'+part+'</p>')

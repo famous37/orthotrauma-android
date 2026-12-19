@@ -316,6 +316,19 @@ function articleList(m){
   return found.length;
  });
 }
+function guideParagraph(section){
+ const raw=l(section.body),p=h('p',null,'prose');
+ const spans=(section.emphasis||[]).map(l).map(label=>({label,at:raw.indexOf(label)}))
+   .filter(span=>span.at>=0 && span.label).sort((a,b)=>a.at-b.at);
+ let cursor=0;
+ for(const {label,at} of spans){
+  if(at<cursor)continue;
+  p.append(raw.slice(cursor,at),h('strong',label));
+  cursor=at+label.length;
+ }
+ p.append(raw.slice(cursor));
+ return p;
+}
 function appendGuidePlate(root,plate){
  const svg=globalThis.orthoFigures?.[plate.id];
  if(!svg)return;
@@ -360,7 +373,7 @@ function article(m,id,fromDuty=false){
   }
  }
  for(const s of a.sections){
-  append(text,h('h2',l(s.title)),h('p',l(s.body),'prose'));
+  append(text,h('h2',l(s.title)),guideParagraph(s));
   if(s.figure)appendGuidePlate(text,s.figure);
  }
  if(a.case)appendGuideCase(text,a.case);

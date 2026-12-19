@@ -20,6 +20,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import org.json.JSONArray
 import org.json.JSONObject
 import java.time.LocalDate
@@ -33,7 +36,24 @@ internal data class LibraryText(val uk: String, val en: String) {
 }
 internal data class GuidePlate(val drawable: Int, val title: LibraryText, val alt: LibraryText, val legend: List<LibraryText>)
 internal data class GuideCase(val question: LibraryText, val answer: LibraryText)
-internal data class GuideSection(val title: LibraryText, val body: LibraryText, val figure: GuidePlate? = null)
+internal data class GuideSection(
+    val title: LibraryText,
+    val body: LibraryText,
+    val figure: GuidePlate? = null,
+    val emphasis: List<LibraryText> = emptyList()
+) {
+    fun annotatedBody(lang: String) = buildAnnotatedString {
+        val raw = body.get(lang)
+        append(raw)
+        emphasis.forEach { key ->
+            val phrase = key.get(lang)
+            val start = raw.indexOf(phrase)
+            if (start >= 0 && phrase.isNotEmpty()) {
+                addStyle(SpanStyle(fontWeight = FontWeight.Bold), start, start + phrase.length)
+            }
+        }
+    }
+}
 
 private fun JSONObject.plate(): GuidePlate? {
     val resource = when (optString("id")) {
@@ -116,7 +136,12 @@ internal fun loadLibrary(context: Context): ClinicalLibrary {
     val articles = root.getJSONArray("articles").mapObjects { obj ->
         val title = obj.localized("title")
         val sections = obj.getJSONArray("sections").mapObjects {
-            GuideSection(it.localized("title"), it.localized("body"), it.optJSONObject("figure")?.plate())
+            GuideSection(
+                it.localized("title"), it.localized("body"), it.optJSONObject("figure")?.plate(),
+                it.optJSONArray("emphasis")?.mapObjects { pair ->
+                    LibraryText(pair.getString("uk"), pair.getString("en"))
+                }.orEmpty()
+            )
         }
         val sources = obj.getJSONArray("sources").mapObjects {
             GuideSource(it.getString("label"), it.getString("url"))
@@ -228,14 +253,16 @@ internal fun OfflineReader(
         items(guide.sections) { section ->
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(section.title.get(lang), Modifier.semantics { heading() }, style = type.titleMedium, color = colors.primary)
-                SelectionContainer { Text(section.body.get(lang), style = type.bodyLarge) }
+                SelectionContainer { Text(section.annotatedBody(lang), style = type.bodyLarge) }
                 section.figure?.let { figure ->
                     Spacer(Modifier.height(2.dp))
                     Text(figure.title.get(lang), style = type.titleSmall)
-                    Image(painterResource(figure.drawable), null,
+                    val illustration = painterResource(figure.drawable)
+                    Image(illustration, null,
                         modifier = Modifier.align(Alignment.CenterHorizontally)
-                            .widthIn(max = 480.dp).fillMaxWidth().clip(MaterialTheme.shapes.medium),
-                        contentScale = androidx.compose.ui.layout.ContentScale.FillWidth)
+                            .widthIn(max = 480.dp).fillMaxWidth()
+                            .aspectRatio(illustration.intrinsicSize.width / illustration.intrinsicSize.height)
+                            .clip(MaterialTheme.shapes.medium))
                     figure.legend.forEachIndexed { i, label ->
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text((i + 1).toString(), color = colors.primary, style = type.titleSmall)

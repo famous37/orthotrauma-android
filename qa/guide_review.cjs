@@ -39,6 +39,8 @@ fs.mkdirSync('review',{recursive:true});
       assert.equal(await page.locator('article h1').textContent(),a.title[locale]);
       assert.deepEqual(await page.locator('article .prose').allTextContents(),a.sections.map(s=>s.body[locale]));
       assert.deepEqual(await page.locator('article a').evaluateAll(ns=>ns.map(n=>n.getAttribute('href'))),a.sources.map(s=>s.url));
+      assert.deepEqual(await page.locator('article .prose strong').allTextContents(),
+        a.sections.flatMap(s=>(s.emphasis||[]).map(item=>item[locale])));
       const f=a.sections.find(x=>x.figure)?.figure;
       assert.equal(await page.locator('article img').count(),f?1:0);
       if(f){
@@ -55,6 +57,12 @@ fs.mkdirSync('review',{recursive:true});
       await check(a.id+' '+width+' '+locale);
     }
    }
+   await page.evaluate(()=>{location.hash='article/open-fracture'});
+   await page.waitForSelector('.guide-case summary');
+   await page.click('.guide-case summary');
+   await page.click('#language');
+   assert.equal(await page.locator('.guide-case details p').textContent(),data.articles[0].case.answer.uk);
+   assert.ok(await page.locator('.guide-case details p').isVisible());
    assert.deepEqual(errors,[]);
    console.log('PASS',width,scale,theme,'both languages, all 16 source articles and editorial proof');
    await page.close();
