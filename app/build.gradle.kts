@@ -35,7 +35,6 @@ dependencies {
  implementation(platform("androidx.compose:compose-bom:2025.05.01"))
  implementation("androidx.activity:activity-compose:1.10.1")
  implementation("androidx.compose.material3:material3")
- implementation("androidx.compose.material:material-icons-extended")
  implementation("androidx.compose.ui:ui")
  implementation("androidx.webkit:webkit:1.13.0")
  implementation("org.jsoup:jsoup:1.19.1")

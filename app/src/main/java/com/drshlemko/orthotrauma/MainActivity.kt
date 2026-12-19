@@ -16,9 +16,6 @@ import androidx.activity.enableEdgeToEdge
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
-import androidx.compose.material.icons.automirrored.outlined.ArrowForward
-import androidx.compose.material.icons.automirrored.outlined.OpenInNew
-import androidx.compose.material.icons.automirrored.outlined.DirectionsWalk
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.Image
 import androidx.compose.ui.res.painterResource
@@ -47,9 +44,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -166,7 +160,7 @@ private val sections=listOf(
  var initialSystem by rememberSaveable { mutableStateOf<String?>(null) }
  var atlasOrigin by rememberSaveable { mutableStateOf("home") }
  fun openAtlas(id: String?) {
-  atlasOrigin = page
+  atlasOrigin = if (page == "web") "home" else page
   initialSystem = id
   page = "atlas"
  }
@@ -589,16 +583,21 @@ private val sections=listOf(
       "network"->t("Не вдалося завантажити сторінку. Перевірте з’єднання.","Could not load this page. Check your connection.")
       else->t("Сторінка недоступна","Page unavailable")+" · "+issue
      }
-     Surface(modifier=Modifier.align(Alignment.TopCenter).fillMaxWidth()
-      .padding(top=if(overlay)top else 0.dp),color=bg){
-      Column(Modifier.padding(horizontal=16.dp,vertical=12.dp)){
-       Text(message,color=colors.error)
+     Surface(modifier=Modifier.fillMaxSize(),color=bg) {
+      Column(Modifier.fillMaxSize().padding(top=if(overlay)top else 0.dp,
+        bottom=if(overlay)bottom else 0.dp).verticalScroll(rememberScrollState())
+        .padding(horizontal=20.dp,vertical=24.dp),verticalArrangement=Arrangement.spacedBy(14.dp)){
+       OrthoIcon(R.drawable.nav_web,null,tint=colors.primary,size=36.dp)
+       Text(message,style=MaterialTheme.typography.titleMedium)
+       Text(t("Класифікації, статті й калькулятори доступні без мережі.",
+         "Classifications, guides and calculators are available offline."),color=colors.onSurfaceVariant)
        FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
         TextButton(onClick=::retryPage) {
          OrthoIcon(R.drawable.ic_reload,null);Spacer(Modifier.width(6.dp))
          Text(t("Спробувати знову","Retry"))
         }
         TextButton(onClick={full=false;page="articles"}){Text(t("Офлайн-бібліотека","Offline library"))}
+        TextButton(onClick={full=false;openAtlas(null)}){Text(t("Атлас класифікацій","Classification atlas"))}
        }
       }
      }
