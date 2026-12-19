@@ -41,8 +41,8 @@ details{margin:16px 0;padding:12px 0;border-bottom:1px solid var(--line)}
 summary{cursor:pointer;font-weight:650;color:var(--accent)}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin:0 0 14px}
 .toolbar a{min-height:44px;display:flex;align-items:center}
-.skip{position:fixed;top:-100px;z-index:10;background:var(--bg)}
-.skip:focus{top:0}
+.skip{position:fixed;top:0;left:0;z-index:10;background:var(--bg);padding:10px 16px}
+.skip:not(:focus){clip-path:inset(50%);pointer-events:none}
 .links{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
 .unit{display:flex;gap:8px;align-items:center}
 .unit select{width:auto;max-width:45%}
@@ -268,7 +268,6 @@ article h2{margin-top:1.7em}
 .study-viewer[open]{display:flex;flex-direction:column}
 .study-controls{display:flex;justify-content:space-between;gap:8px;background:var(--bg);padding:calc(8px + env(safe-area-inset-top)) 14px 8px}
 .study-controls button{min-width:52px;min-height:44px}
-.study-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
-.study-scroll img{display:block;width:100%;height:100%;max-width:none;object-fit:contain}
-.study-scroll.enlarged img{width:200%;height:200%}
+.study-scroll{display:flex;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+.study-scroll img{display:block;flex:none;margin:auto;width:100%;height:100%;max-width:none;object-fit:contain}
 body:has(.study-viewer[open]){overflow:hidden}

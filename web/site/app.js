@@ -363,15 +363,29 @@ function appendStudy(root,study){
   const image=img.cloneNode();
   const pane=append(h('div',null,'study-scroll'),image);
   pane.tabIndex=0;
-  const resize=button('2×',()=>{
-   const enlarged=pane.classList.toggle('enlarged');
-   resize.textContent=enlarged?t('Умістити','Fit'):'2×';
+  let enlarged=false;
+  function fitImage(){
+   if(!enlarged || !image.naturalWidth){
+    image.style.width=image.style.height='100%';
+    return;
+   }
+   const scale=2*Math.min(pane.clientWidth/image.naturalWidth,pane.clientHeight/image.naturalHeight);
+   image.style.width=image.naturalWidth*scale+'px';
+   image.style.height=image.naturalHeight*scale+'px';
    pane.scrollLeft=(pane.scrollWidth-pane.clientWidth)/2;
    pane.scrollTop=(pane.scrollHeight-pane.clientHeight)/2;
+  }
+  image.addEventListener('load',fitImage,{once:true});
+  const resize=button('2×',()=>{
+   enlarged=!enlarged;
+   resize.textContent=enlarged?t('Умістити','Fit'):'2×';
+   fitImage();
   });
   const close=button(t('Закрити','Close'),()=>viewer.close());
   append(viewer,append(h('div',null,'study-controls'),resize,close),pane);
-  viewer.addEventListener('close',()=>viewer.remove(),{once:true});
+  const observer=new ResizeObserver(fitImage);
+  observer.observe(pane);
+  viewer.addEventListener('close',()=>{observer.disconnect();viewer.remove()},{once:true});
   box.append(viewer);
   viewer.showModal();
  });
@@ -793,6 +807,7 @@ function render(){
  const hash=location.hash.slice(1)||'home',m=$('main');
  const fromDuty=hash.startsWith('duty/');
  const route=fromDuty?hash.slice(5):hash;
+ m.querySelector('dialog[open]')?.close();
  m.replaceChildren();
  if(!route.startsWith('calc/'))resetCalculator();
  if(route!=='atlas/'+branch?.id)branch=null;

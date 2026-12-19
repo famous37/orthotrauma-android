@@ -2,6 +2,8 @@
 
 **[Усі 16 статей в одному файлі / All 16 guides in one file](OrthoTrauma-guides-all.html)**
 
+**[Етап 5 · Клінічна редакція й 9 досліджень / Clinical review and nine imaging studies](clinical-review.md)**
+
 Завантажте HTML і відкрийте локально. Загальний зміст об’єднує чотири тематичні розділи. Біля кожного заголовка можна змінити мову, зберігши поточну статтю. Відповідь на клінічне питання й джерела розгортаються окремо. Для читання мережа не потрібна, для переходу на сайти джерел потрібне з’єднання.
 
 [Перший етап / Stage 1 proof](OrthoTrauma-guides-01.html) · [Другий етап / Stage 2 proof](OrthoTrauma-guides-02.html) · [Третій етап / Stage 3 proof](OrthoTrauma-guides-03.html) · [Четвертий етап / Stage 4 proof](OrthoTrauma-guides-04.html) · [Дані / Source text](../app/src/main/assets/library.json)

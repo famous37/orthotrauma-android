@@ -67,11 +67,17 @@ fs.mkdirSync('review',{recursive:true});
    }
    // Exercise only the checked-in reader source with local fixtures, no app build.
    await page.goto('about:blank');
-   await page.setContent('<html><body><a class="skip"></a><button id="language"></button><main id="main"></main><nav id="nav"></nav><footer id="footer"></footer></body></html>');
+   await page.setContent('<html><body><a class="skip" href="#main"></a><button id="language"></button><main id="main" tabindex="-1"></main><nav id="nav"></nav><footer id="footer"></footer></body></html>');
    await page.addStyleTag({path:'web/site/style.css'});
    await page.evaluate(({data,art,studies})=>{globalThis.orthoLibrary=data;globalThis.orthoFigures=art;globalThis.orthoStudies=studies},{data,art,studies});
    await page.addScriptTag({path:'web/site/app.js'});
    assert.deepEqual(errors,[]);
+   const skip=page.locator('.skip');
+   await skip.focus();
+   assert.equal(await skip.evaluate(n=>getComputedStyle(n).clipPath),'none');
+   await skip.press('Enter');
+   assert.ok(await page.evaluate(()=>document.activeElement===document.getElementById('main')));
+   assert.notEqual(await skip.evaluate(n=>getComputedStyle(n).clipPath),'none');
    for(const locale of ['uk','en']){
     await page.evaluate(({scale,theme,locale})=>{lang=locale; font=scale*100; globalThis.setPalette=theme;},{scale,theme,locale});
     await page.evaluate(()=>{theme=globalThis.setPalette});
@@ -112,7 +118,13 @@ fs.mkdirSync('review',{recursive:true});
         const dialog=page.locator('dialog[open]');
         await dialog.locator('img').evaluate(img=>img.decode());
         await dialog.locator('button').first().click();
-        assert.ok(await dialog.locator('.study-scroll').evaluate(n=>n.scrollWidth>n.clientWidth && n.scrollHeight>n.clientHeight));
+        assert.ok(await dialog.locator('.study-scroll').evaluate(n=>{
+          const image=n.querySelector('img');
+          const scale=2*Math.min(n.clientWidth/image.naturalWidth,n.clientHeight/image.naturalHeight);
+          return (n.scrollWidth>n.clientWidth || n.scrollHeight>n.clientHeight)
+            && Math.abs(image.width-image.naturalWidth*scale)<2
+            && Math.abs(image.height-image.naturalHeight*scale)<2;
+        }));
         await dialog.locator('button').first().click();
         if(locale==='uk')await page.keyboard.press('Escape');
         else await dialog.locator('button').last().click();
