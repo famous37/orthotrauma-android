@@ -28,3 +28,21 @@ def study_art(directory):
     from base64 import b64encode
     return {p.stem: "data:image/webp;base64," + b64encode(p.read_bytes()).decode("ascii")
             for p in sorted(Path(directory).glob("study_*.webp"))}
+
+
+def ui_icons(directory):
+    """Convert the shared Android vectors into monochrome masks."""
+    ns="{http://schemas.android.com/apk/res/android}"
+    icons={}
+    for p in Path(directory).glob("*.xml"):
+        tree=ET.parse(p).getroot()
+        if tree.tag!="vector" or p.stem.startswith("guide_"): continue
+        import html
+        w=tree.attrib.get(ns+"viewportWidth","24");h=tree.attrib.get(ns+"viewportHeight","24")
+        paths=[]
+        for x in tree.findall("path"):
+            attrs={"d":x.get(ns+"pathData",""),"fill":"none","stroke":"#142b29","stroke-width":x.get(ns+"strokeWidth","1.8"),"stroke-linecap":x.get(ns+"strokeLineCap","round"),"stroke-linejoin":x.get(ns+"strokeLineJoin","round")}
+            if not x.get(ns+"strokeColor"): attrs["fill"]="#142b29";attrs["stroke"]="none"
+            paths.append("<path "+" ".join(k+'="'+html.escape(v,quote=True)+'"' for k,v in attrs.items())+"/>")
+        icons[p.stem]='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'">'+"".join(paths)+"</svg>"
+    return icons

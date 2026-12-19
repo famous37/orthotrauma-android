@@ -6,6 +6,9 @@ const data=JSON.parse(fs.readFileSync('app/src/main/assets/library.json','utf8')
 const {execFileSync}=require('node:child_process');
 const art=JSON.parse(execFileSync('python3',['-c',"from web.guide_art import guide_art; import json;print(json.dumps(guide_art('app/src/main/res/drawable')))"]));
 const studies=JSON.parse(execFileSync('python3',['-c',"from web.guide_art import study_art; import json;print(json.dumps(study_art('app/src/main/res/drawable-nodpi')))"],{maxBuffer:4*1024*1024}));
+const vectors=JSON.parse(execFileSync('python3',['-c',"from web.guide_art import ui_icons; import json;print(json.dumps(ui_icons('app/src/main/res/drawable')))"]));
+const logo=fs.readFileSync('app/src/main/res/drawable-nodpi/brand_tree.png').toString('base64');
+const shell=fs.readFileSync('web/site/index.html','utf8').replace(/<head>[^]*?<\/head>/,'').replace('brand.png','data:image/png;base64,'+logo);
 fs.mkdirSync('review',{recursive:true});
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/usr/bin/google-chrome'});
@@ -116,7 +119,8 @@ fs.mkdirSync('review',{recursive:true});
    }
    // Exercise only the checked-in reader source with local fixtures, no app build.
    await page.goto('about:blank');
-   await page.setContent('<html><body><a class="skip" href="#main"></a><header><button id="language"></button></header><main id="main" tabindex="-1"></main><nav id="nav"></nav><footer id="footer"></footer></body></html>');
+   await page.setContent(shell);
+   await page.evaluate(svg=>globalThis.orthoIcons=svg,vectors);
    await page.addStyleTag({path:'web/site/style.css'});
    await page.evaluate(({data,art,studies})=>{globalThis.orthoLibrary=data;globalThis.orthoFigures=art;globalThis.orthoStudies=studies},{data,art,studies});
    await page.addScriptTag({path:'web/site/app.js'});
@@ -130,6 +134,49 @@ fs.mkdirSync('review',{recursive:true});
    for(const locale of ['uk','en']){
     await page.evaluate(({scale,theme,locale})=>{lang=locale; font=scale*100; globalThis.setPalette=theme;},{scale,theme,locale});
     await page.evaluate(()=>{theme=globalThis.setPalette});
+    await page.evaluate(()=>{render();window.scrollTo(0,0)});
+    const go=async id=>{
+     await page.locator('#nav a[href="#'+id+'"]').click();
+     await page.waitForSelector('#nav a[aria-current][href="#'+id+'"]');
+    };
+    assert.equal(await page.locator('.launchers .row').count(),4);
+    assert.equal(await page.locator('main a[href^="http"]').count(),0);
+    assert.equal(await page.locator('#nav a').count(),4);
+    assert.ok(await page.evaluate(()=>{
+      const rect=q=>document.querySelector(q).getBoundingClientRect();
+      const n=rect('#nav');
+      return n.left>7 && innerWidth-n.right>7 && n.bottom<innerHeight-6 &&
+       rect('.actions').right<rect('.brand').left && rect('.brand').right<innerWidth &&
+       Array.from(document.querySelectorAll('#nav a')).every(a=>a.offsetWidth>=46 && a.scrollWidth<=a.offsetWidth+1 && a.offsetHeight>=48) &&
+       Array.from(document.querySelectorAll('.glyph')).every(g=>g.style.getPropertyValue('--icon'));
+    }),'floating navigation and visible labels at '+width+' '+locale);
+    await check('home');
+    await page.screenshot({path:'review/home-'+width+'-'+locale+'.png'});
+    await page.click('#actions');
+    await page.click('#options button');
+    assert.notEqual(await page.locator('html').getAttribute('data-theme'),theme);
+    await page.click('#actions');
+    await page.click('#options button');
+    await page.click('#actions');
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('#options').isVisible(),false);
+    await go('website');
+    assert.equal(await page.locator('.online-row').count(),6);
+    assert.equal(await page.locator('a[href$="blog-page_23.html"] strong').textContent(),locale==='uk'?'Бібліотека':'Library');
+    await page.locator('.pin').nth(1).click();
+    await page.fill('.web-search input','test');
+    await check('browser');
+    await page.screenshot({path:'review/browser-'+width+'-'+locale+'.png'});
+    await go('saved');
+    assert.equal(await page.locator('main a[href$="blog-page_23.html"]').count(),1);
+    await go('home');
+    assert.equal(await page.locator('main a[href^="http"]').count(),0);
+    assert.equal(await page.inputValue('main input'),'');
+    await go('website');
+    await page.locator('.pin').nth(1).click();
+    await page.fill('.web-search input','');
+    await go('home');
+    console.log('PASS floating navigation, local menu, browser and saved links',width,locale);
     for(const a of data.articles){
       await page.evaluate(id=>{const m=document.getElementById('main');m.replaceChildren();appearance();article(m,id,false)},a.id);
       assert.equal(await page.locator('article h1').textContent(),a.title[locale]);

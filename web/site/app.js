@@ -27,7 +27,7 @@ function appearance(){document.documentElement.dataset.theme=theme==='system'?(m
 media.addEventListener?.('change',appearance);
 const sections=[
  ['clinical','Клінічні теми','Clinical Topics','p/dr.html','nav_clinical'],
- ['ao','AO Surgery Reference','AO Surgery Reference','p/blog-page_23.html','nav_ao'],
+ ['ao','Бібліотека','Library','p/blog-page_23.html','nav_ao'],
  ['rehab','Реабілітація','Rehabilitation','search/label/'+encodeURIComponent('Реабілітація'),'nav_rehab'],
  ['anatomy','Анатомія людини','Human Anatomy','p/human-anatomy-atlas-muscles-vessels.html','nav_anatomy'],
  ['games','Ігри з ортопедії','Orthopaedic Games','search/label/Games','nav_games'],
@@ -40,7 +40,7 @@ function searchBox(placeholder,onInput){const i=h('input');i.type='search';i.pla
 
 const library=globalThis.orthoLibrary;
 const articles=library?.articles || [];
-const queries={home:'', library:'', calculators:'',duty:'',atlas:''};
+const queries={home:'',website:'', library:'', calculators:'',duty:'',atlas:''};
 const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/ґ/g,'г')
  .replace(/[’ʼ'‘]/g,'').replace(/x[‐‑–—\- ]?ray/g,'xray')
  .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
@@ -70,19 +70,19 @@ function resource(key){
  const article=articles.find(a=>'article:'+a.id===key);
  if(article)return articleRow(article);
  const s=sections.find(s=>'site:'+s[0]===key);
- if(s)return row(t(s[1],s[2]),t('Вебсайт','Website'),site+s[3],s[4]);
+ if(s)return row(t(s[1],s[2]),t('Браузер','Browser'),site+s[3],s[4]);
  return null;
 }
 function backLink(text,url){
  const a=link(text,url,'back-link');a.prepend(image('ic_back'));return a;
 }
-function star(key){
+function star(key,title=''){
  const b=button('',()=>{toggle(key);sync()});
  function sync(){
   const isSaved=saved.includes(key);
   b.replaceChildren(image(isSaved?'ic_bookmark_on':'ic_bookmark'),isSaved?t('Збережено','Saved'):t('Зберегти','Save'));
   b.setAttribute('aria-pressed',String(isSaved));
-  b.setAttribute('aria-label',t('У закладках','Bookmarked'));
+  b.setAttribute('aria-label',title?t('Закладка — ','Bookmark — ')+title:t('У закладках','Bookmarked'));
  }
  sync(); return b;
 }
@@ -282,23 +282,18 @@ function home(m){
    if(scores.length)append(body,h('h2',t('Калькулятори','Calculators')),...scores.map(scoreRow));
    if(found.length)append(body,h('h2',t('Офлайн-статті','Offline articles')),...found.map(articleRow));
    if(!systems.length&&!scores.length&&!found.length)body.append(h('p',t('На пристрої збігів немає.','No matches on this device.'),'muted'));
-   // Keep local searches out of URLs until the user deliberately opens the website.
-   const external=button(t('Шукати на drshlemko.com','Search drshlemko.com'),()=>{
-    window.open(site+'search?q='+encodeURIComponent(q),'_blank','noopener,noreferrer');
-   });
-   append(body,append(h('div',null,'links'),external));
    return systems.length+scores.length+found.length;
   }
-  body.append(append(h('div',null,'launchers'),primaryRow(t('Чергування','On call'), t('Невідкладні алгоритми, огляд і шкали','Emergency guides, exam and scores'),'#duty','ic_heart'),
-   primaryRow(atlasTitle(),t('За ділянкою, віком та ознаками','By region, age and findings'),'#atlas','ic_atlas')));
-  const shortcuts=saved.map(resource).filter(Boolean).slice(0,4);
+  body.append(append(h('div',null,'launchers'),
+   primaryRow(t('Чергування','On call'),session.exams.length?t('Продовжити огляд кінцівок','Continue limb assessment'):t('Невідкладні стани й огляд кінцівок','Emergencies and limb assessment'),'#duty','ic_heart'),
+   primaryRow(atlasTitle(),t('Переломи в дорослих і дітей','Adult and paediatric fractures'),'#atlas','ic_atlas'),
+   primaryRow(t('Клінічні калькулятори','Clinical calculators'),t('Шкали, індекси й розрахунки','Scores, indices and calculations'),'#calculators','nav_calc'),
+   primaryRow(t('Статті','Articles'),t('Техніка операцій і реабілітація','Surgical techniques and rehabilitation'),'#library','ic_library')));
+  for(const glyph of body.querySelectorAll('.launchers .row>.glyph:first-child')){
+   const well=h('span',null,'icon-well');glyph.replaceWith(well);well.append(glyph);
+  }
+  const shortcuts=saved.filter(key=>!key.startsWith('site:')).map(resource).filter(Boolean).slice(0,4);
   if(shortcuts.length)append(body,h('h2',t('Швидкий доступ','Quick access')),...shortcuts);
-  append(body,h('h2',t('На пристрої','On this device')),
-   row(t('Клінічні калькулятори','Clinical calculators'),t('Шкали та розрахунки','Scores and calculations'),'#calculators','nav_calc'),
-   row(t('Офлайн-статті','Offline articles'),t('Довідник українською й англійською','Bilingual clinical reference'),'#library','ic_library'),
-   h('h2',t('На сайті','On the website')));
-  for(const [,uk,en,path,icon] of sections)append(body,row(t(uk,en),'',site+path,icon));
-  append(body,append(h('div',null,'links'),link('Google Play',play,'button'),link('GitHub',repo,'button')));
   return 0;
  });
 }
@@ -397,7 +392,8 @@ function appendGuidePlate(root,plate){
  const open=button(null,()=>openIllustration(panel,img,l(plate.title),caption));
  open.className='plate-open';
  open.setAttribute('aria-label',t('Збільшити схему','Enlarge diagram')+' · '+l(plate.title));
- const badge=h('span',null,'plate-zoom');
+ const badge=image('ic_zoom_in');
+ badge.classList.add('plate-zoom');
  badge.setAttribute('aria-hidden','true');
  const heading=h('h3',l(plate.title));
  heading.append(badge);
@@ -434,7 +430,10 @@ function appendStudy(root,study){
 // One index drives the reader controls, contents sheet and language switch.
 function goToPart(heading){
  heading.focus({preventScroll:true});
- heading.scrollIntoView({block:'start'});
+ const bar=document.querySelector('.reader-tools');
+ const inset=parseFloat(getComputedStyle(bar).top)+bar.offsetHeight+12;
+ window.scrollBy(0,heading.getBoundingClientRect().top-inset);
+ updateReader();
 }
 function readingPart(headings){
  if(window.scrollY+innerHeight>=document.documentElement.scrollHeight-2)return headings.length-1;
@@ -462,7 +461,8 @@ function readerControls(toolbar,text){
     sheet.close();
     goToPart(heading);
    });
-   const num=h('span',index?String(index).padStart(2,'0'):'↑');
+   const num=h('span',index?String(index).padStart(2,'0'):null);
+   if(!index)num.append(image('ic_up'));
    num.setAttribute('aria-hidden','true');
    append(item,num,h('span',index?heading.textContent:t('На початок','Back to top')));
    if(index===current)item.setAttribute('aria-current','location');
@@ -481,10 +481,11 @@ function readerControls(toolbar,text){
  const count=h('span',null,'reader-count');
  append(chooser,h('span',title),count);
  const step=(offset,label)=>{
-  const b=button(offset<0?'‹':'›',()=>{
+  const b=button(null,()=>{
    const next=parts[readingPart(parts)+offset];
    if(next)goToPart(next);
   });
+  b.append(image('ic_chevron'));
   b.className='reader-move';
   b.setAttribute('aria-label',label);
   return b;
@@ -754,17 +755,99 @@ function neuroExam(m){
  append(m,form,history,references);rebuild();nvHistory(history);
 }
 
-function nav(page){const n=$('nav');n.replaceChildren();n.setAttribute('aria-label',t('Навігація','Navigation'));for(const [id,uk,en,icon] of [['home','Головна','Home','nav_bottom_home'],['website','Вебсайт','Website','nav_bottom_web'],['saved','Закладки','Bookmarks','nav_bottom_saved'],['calculators','Калькулятори','Calculators','nav_bottom_calc'],['settings','Налаштування','Settings','nav_bottom_settings']]){const a=link('','#'+id);append(a,image(icon),h('span',t(uk,en)));if(page===id)a.setAttribute('aria-current','page');n.append(a)}}
-function website(m){append(m,h('h1',t('Вебсайт','Website')),h('p',t('Оригінальні статті та інтерактивні матеріали відкриваються на сайті автора.','Original articles and interactive resources open on the author’s website.')),row('Dr. Vasyl Shlemko','drshlemko.com',site,'nav_web'));for(const [id,uk,en,path,icon] of sections){let r=append(h('div'),row(t(uk,en),'',site+path,icon),button(saved.includes('site:'+id)?t('Видалити закладку','Remove bookmark'):t('Додати закладку','Bookmark'),()=>{toggle('site:'+id);render()}));m.append(r)}}
+function closeActions(){
+ $('options').hidden=true;
+ $('actions').setAttribute('aria-expanded','false');
+}
+function actions(){
+ const trigger=$('actions'), options=$('options');
+ trigger.replaceChildren(image('ic_more'));
+ trigger.setAttribute('aria-label',t('Дії','Actions'));
+ const dark=document.documentElement.dataset.theme!=='light';
+ const change=button(null,()=>{
+  theme=dark?'light':'dark';
+  put('theme',theme);
+  appearance();
+  if(location.hash==='#settings')render();
+  else closeActions();
+  trigger.focus({preventScroll:true});
+ });
+ append(change,image(dark?'ic_sun':'ic_moon'),t(dark?'Світла тема':'Темна тема',dark?'Light theme':'Dark theme'));
+ const settingsLink=append(link('','#settings'),image('nav_bottom_settings'),t('Налаштування','Settings'));
+ settingsLink.onclick=closeActions;
+ options.replaceChildren(change,settingsLink);
+}
+$('actions').onclick=()=>{
+ if(!$('options').hidden)return closeActions();
+ actions();
+ $('options').hidden=false;
+ $('actions').setAttribute('aria-expanded','true');
+};
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!$('options').hidden){closeActions();$('actions').focus({preventScroll:true})}
+});
+for(const type of ['pointerdown','focusin'])document.addEventListener(type,e=>{
+ if(!e.target.closest('.actions'))closeActions();
+});
+function nav(page){
+ closeActions();
+ actions();
+ const n=$('nav');
+ n.replaceChildren();
+ n.setAttribute('aria-label',t('Навігація','Navigation'));
+ for(const [id,uk,en,icon] of [
+  ['home','Головна','Home','nav_bottom_home'],
+  ['website','Браузер','Browser','nav_bottom_web'],
+  ['saved','Обране','Saved','nav_bottom_saved'],
+  ['calculators','Шкали','Scores','nav_bottom_calc']
+ ]){
+  const a=link('','#'+id);
+  append(a,image(icon),h('span',t(uk,en)));
+  if(page===id)a.setAttribute('aria-current','page');
+  if(id==='calculators')a.setAttribute('aria-label',t('Шкали й калькулятори','Scores and calculators'));
+  a.onclick=()=>{
+   if(location.hash==='#'+id || (!location.hash&&id==='home')){
+    if(id==='home'&&queries.home){queries.home='';render()}
+    window.scrollTo(0,0);
+   }
+  };
+  n.append(a);
+ }
+}
+function website(m){
+ append(m,h('h1',t('Браузер','Browser')));
+ const search=searchBox(t('Пошук на drshlemko.com','Search drshlemko.com'),v=>{queries.website=v;submit.disabled=!v.trim()});
+ search.autocomplete='off';
+ search.value=queries.website;
+ const submit=h('button');
+ submit.append(image('ic_forward'));
+ submit.type='submit';
+ submit.setAttribute('aria-label',t('Шукати на сайті','Search website'));
+ submit.disabled=!search.value.trim();
+ const form=append(h('form',null,'web-search'),searchField(search),submit);
+ form.onsubmit=e=>{
+  e.preventDefault();
+  const q=search.value.trim();
+  if(q)window.open(site+'search?q='+encodeURIComponent(q),'_blank','noopener,noreferrer');
+ };
+ append(m,form,primaryRow(t('Усі публікації','All publications'),'drshlemko.com',site,'nav_web'));
+ for(const [id,uk,en,path,icon] of sections){
+  const key='site:'+id, title=t(uk,en), pin=star(key,title);
+  pin.classList.add('pin');
+  m.append(append(h('div',null,'saved-row online-row'),row(title,'',site+path,icon),pin));
+ }
+ append(m,row(t('Про автора','About the author'),'Dr. Vasyl Shlemko',site+'p/blog-page_20.html','ic_info'),
+  append(h('div',null,'links'),link('Google Play',play,'button'),link('GitHub',repo,'button')));
+}
 function toggle(key){saved=saved.includes(key)?saved.filter(x=>x!==key):[key,...saved];put('saved',saved)}
 
 function bookmarks(m){
- m.append(h('h1',t('Закладки','Bookmarks')));
+ m.append(h('h1',t('Обране','Saved')));
  let count=0;
  for(const key of saved){
   const a=resource(key);
   if(!a)continue;
-  const remove=button(t('Видалити','Remove'),()=>{toggle(key);render()});
+  const remove=append(button(null,()=>{toggle(key);render()}),image('ic_close'));
   remove.setAttribute('aria-label',t('Видалити закладку ','Remove bookmark ')+a.querySelector('strong').textContent);
   m.append(append(h('div',null,'saved-row'),a,remove));count++;
  }
@@ -953,7 +1036,7 @@ function render(){
  }
  document.title=m.querySelector('h1').textContent+' · OrthoTrauma';
  $('footer').replaceChildren(h('p',t('Для медичних фахівців. Не замінює клінічне рішення.',
-  'For healthcare professionals. Does not replace clinical judgment.')),link('Dr. Vasyl Shlemko',site));
+  'For healthcare professionals. Does not replace clinical judgment.')),h('span','Dr. Vasyl Shlemko'));
 }
 $('language').onclick=()=>{
  const answerOpen=document.querySelector('.guide-case details')?.open;
@@ -964,7 +1047,7 @@ $('language').onclick=()=>{
  if(answerOpen && example)example.open=true;
  if(part){
   const anchor=document.querySelectorAll('.reader-tools + article :is(h1,h2)')[part];
-  if(anchor)anchor.scrollIntoView({block:'start'});
+  if(anchor)goToPart(anchor);
  }
  updateReader();
 };
