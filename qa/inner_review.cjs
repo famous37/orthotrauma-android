@@ -83,6 +83,21 @@ async function review(page,width,locale,check){
  await snap('browser-list');
  await go('article/ankle-fracture','.reader-tools');
  await snap('reader');
+ if(width===390 && locale==='uk'){
+  const cdp=await page.context().newCDPSession(page);
+  try{
+   await cdp.send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-transparency',value:'reduce'}]});
+   await page.waitForFunction(()=>matchMedia('(prefers-reduced-transparency: reduce)').matches);
+   assert.ok(await page.evaluate(()=>['::before','::after'].every(edge=>getComputedStyle(document.body,edge).display==='none') &&
+    ['.brand','.actions','.reader-tools','#nav'].every(selector=>{
+     const style=getComputedStyle(document.querySelector(selector));
+     return style.backgroundImage==='none' && style.backdropFilter==='none' && style.backgroundColor.startsWith('rgb(');
+    })), 'reduced transparency applies to every reader control');
+  }finally{
+   await cdp.send('Emulation.setEmulatedMedia',{features:[]});
+   await cdp.detach();
+  }
+ }
  const dock=page.locator('#nav');
  const scrolled=async dy=>{
   await page.evaluate(dy=>scrollBy(0,dy),dy);

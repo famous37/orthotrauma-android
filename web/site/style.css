@@ -36,7 +36,6 @@ nav a:focus-visible{outline-offset:-2px}
 }
 @media(max-width:355px){.brand{gap:4px;padding-right:10px}.brand img{width:32px;height:32px}}
 @media(max-width:295px){.brand img{display:none}.brand{padding-inline:9px}}
-@media (prefers-reduced-transparency:reduce){.actions,.brand,nav{background:var(--surface)}}
 footer{max-width:820px;margin:auto;padding:0 18px calc(95px + env(safe-area-inset-bottom));font-size:.8rem;color:var(--muted)}
 h1{font-size:1.65rem;line-height:1.2;margin:0 0 8px}
 h2{font-size:1.1rem;color:var(--accent);margin:26px 0 8px}
@@ -382,10 +381,6 @@ body:has(.reader-sheet[open]){overflow:hidden}
  .dock-away #nav{transform:translateY(calc(100% + 28px + env(safe-area-inset-bottom))) scale(.95);opacity:0;pointer-events:none}
 }
 @media(prefers-reduced-motion:reduce){#nav,body::before,body::after{transition:none}}
-@media(prefers-reduced-transparency:reduce){
- body::before,body::after{display:none}
- .brand,.actions,nav,.reader-tools{background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}
-}
 
 /* A single column rhythm for directories, exam screens, bookmarks and settings. */
 .section-heading,.tool-intro{display:flex;align-items:center;gap:12px;margin-bottom:16px}
@@ -557,3 +552,7 @@ main[data-view=tool] .result{border-radius:18px;padding:16px 18px;scroll-margin-
 }
 @media(max-width:355px){.row .icon-well{width:34px;height:36px;border-radius:12px}.row .icon-well .glyph{width:23px;height:23px}}
 @media(prefers-reduced-motion:reduce){header,.reader-tools,.entry-row,.atlas-region button,.quick-tools a,.online-row,.launchers .row,.row .icon-well{transition:none}}
+@media(prefers-reduced-transparency:reduce){
+ body::before,body::after{display:none}
+ .brand,.actions,#options,nav,.reader-tools{background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}
+}
