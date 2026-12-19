@@ -943,8 +943,8 @@
               "en": "Anterior humeral line"
             },
             "alt": {
-              "uk": "Спереду — ліворуч на обох схемах. Показано дистальний відділ плечової кістки дитини шкільного віку.",
-              "en": "Anterior is to the left in both diagrams of a school-aged child’s distal humerus."
+              "uk": "Спереду — ліворуч на обох схемах. Смугою виділено середню третину головочки в дитини шкільного віку.",
+              "en": "Anterior is to the left in both panels. The shaded band marks the middle third of the capitellum in a school-aged child."
             },
             "legend": [
               {
@@ -1159,8 +1159,8 @@
             "en": "Deformity and threatened skin"
           },
           "body": {
-            "uk": "Цей алгоритм стосується закритих переломів кісточок у дорослих. Для переломів пілона та відкритих переломів застосуйте окремі протоколи.\n\nЗніміть взуття, огляньте шкіру з усіх боків, запишіть пульс на обох артеріях стопи, чутливість і рухи пальців. За явної деформації терміново репонуйте й накладіть шину. Знімки перед репозицією доречні, якщо не затримають її. Після шинування повторіть огляд і підтвердьте репозицію на знімках до переведення з приймального відділення.",
-            "en": "This pathway applies to closed malleolar fractures in adults. Use separate protocols for pilon and open fractures.\n\nRemove footwear, inspect the skin circumferentially and document both pedal pulses, sensation and toe movement. For a clinically deformed ankle, reduce and splint urgently. Obtain pre-reduction films if this will not cause a harmful delay. Re-examine after splinting and confirm reduction on radiographs before transfer from the emergency department."
+            "uk": "Цей алгоритм стосується закритих переломів кісточок у дорослих. Для переломів пілона та відкритих переломів застосуйте окремі протоколи.\n\nЗніміть взуття, огляньте шкіру з усіх боків, запишіть пульс на тильній артерії стопи й задній великогомілковій артерії, чутливість і рухи пальців. За явної деформації терміново репонуйте й накладіть шину. Знімки перед репозицією доречні, якщо не затримають її. Після шинування повторіть огляд і підтвердьте репозицію на знімках до переведення з приймального відділення.",
+            "en": "This pathway applies to closed malleolar fractures in adults. Use separate protocols for pilon and open fractures.\n\nRemove footwear, inspect the skin circumferentially and document dorsalis pedis and posterior tibial pulses, sensation and toe movement. For a clinically deformed ankle, reduce and splint urgently. Obtain pre-reduction films if this will not cause a harmful delay. Re-examine after splinting and confirm reduction on radiographs before transfer from the emergency department."
           },
           "emphasis": [
             {
@@ -1207,7 +1207,7 @@
               "en": "Talar centring in the mortise"
             },
             "alt": {
-              "uk": "Медіальний бік ліворуч на обох схемах. Різницю ширини щілини перебільшено для наочности.",
+              "uk": "Медіальний бік ліворуч. Різницю ширини щілини перебільшено.",
               "en": "Medial is to the left in both panels. The difference in joint spacing is exaggerated for clarity."
             },
             "legend": [
@@ -1220,7 +1220,7 @@
                 "en": "Left panel. The medial clear space is narrow and the dome centred."
               },
               {
-                "uk": "Праворуч збільшилася відстань від присередньої кісточки до таранної кістки.",
+                "uk": "Праворуч медіальна щілина розширена.",
                 "en": "Right panel. The gap between the medial malleolus and the talus has widened."
               },
               {
@@ -2234,7 +2234,7 @@
                 "en": "Glenoid articular surface."
               },
               {
-                "uk": "Ліворуч головка плечової кістки центрована відносно западини.",
+                "uk": "Ліворуч головка центрована відносно западини.",
                 "en": "Left panel. The humeral head is centred on the glenoid."
               },
               {

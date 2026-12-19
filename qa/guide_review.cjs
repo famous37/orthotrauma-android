@@ -64,7 +64,7 @@ fs.mkdirSync('review',{recursive:true});
         assert.equal(await answer.textContent(),a.case.answer[locale]);
         assert.ok(await answer.isVisible());
         assert.ok(await page.evaluate(q=>matches(articleIndex,q.id,q.word),{id:a.id,word:f.legend[1][locale]}));
-        if(width===390 || width===320 || width===768)await page.locator('figure').screenshot({path:'review/'+width+'-'+locale+'-'+f.id+'.png'});
+        if(width===390 || width===320 || width===768)await page.locator('figure').screenshot({style:"body > nav{visibility:hidden}",path:'review/'+width+'-'+locale+'-'+f.id+'.png'});
       }
       await check(a.id+' '+width+' '+locale);
     }
