@@ -1,0 +1,45 @@
+name: Review openly licensed radiology sources
+on:
+  push:
+    branches: ['editorial/1.3-illustrated-guides']
+    paths: ['.github/workflows/clinical-media.yml']
+permissions: {}
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Retrieve public teaching images for visual review
+        shell: bash
+        run: |
+          mkdir -p review
+          while read -r id url; do
+            if curl --fail --silent --show-error --max-time 35 --retry 1 --max-filesize 20000000 -A 'OrthoTraumaEducationalReview/1.0 (https://github.com/famous37/orthotrauma-android)' -o "$id.raw" "$url"; then
+              mv "$id.raw" "review/$id.${url##*.}"
+            else
+              echo "Source $id unavailable" >> review/report.txt
+            fi
+            sleep 1
+          done <<'SOURCES'
+          00 https://upload.wikimedia.org/wikipedia/commons/5/58/Supracondylar09.JPG
+          10 https://upload.wikimedia.org/wikipedia/commons/d/dc/Colles_fracture.JPG
+          13 https://upload.wikimedia.org/wikipedia/commons/4/4a/Displaced_distal_radius_fracture.jpg
+          22 https://upload.wikimedia.org/wikipedia/commons/2/2d/Weber-Fraktur.jpg
+          30 https://upload.wikimedia.org/wikipedia/commons/3/3d/Diastasis_symphysis_pubis_1300500.JPG
+          50 https://upload.wikimedia.org/wikipedia/commons/8/81/Apical_pneumothorax_shown_on_CT_and_chest_X-ray_with_left_first_rib_fracture.png
+          60 https://upload.wikimedia.org/wikipedia/commons/b/b4/Inverse_Hill-Sachs-Laesion_-_posterior_shoulder_dislocation_-_CT_axial_und_Roe_001.jpg
+          92 https://upload.wikimedia.org/wikipedia/commons/3/3e/Cervical_fracture_dislocation_C6-C7.jpeg
+          110 https://upload.wikimedia.org/wikipedia/commons/f/fb/Pnecrotisingfasc.png
+          112 https://upload.wikimedia.org/wikipedia/commons/c/cb/NFRTC_209_nevit.jpg
+          140 https://upload.wikimedia.org/wikipedia/commons/0/01/Tibial_and_fibular_shaft_fracture_%28open_fracture%29.jpg
+          153 https://upload.wikimedia.org/wikipedia/commons/6/6f/CTAngioOcclusionRtPop.jpg
+          120 https://upload.wikimedia.org/wikipedia/commons/b/b7/X-ray_of_septic_arthritis_of_the_hip.jpg
+          SOURCES
+          cd review
+          sha256sum * > ../SHA256SUMS
+          mv ../SHA256SUMS .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Teaching-images-review
+          path: review/
+          retention-days: 1
