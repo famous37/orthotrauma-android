@@ -31,7 +31,7 @@ internal object BrowserPolicy {
         }
     }
 
-    // Only the native title area participates. Positive dx (swipe right) means back.
+    // Only native non-interactive reading surfaces participate. Positive dx (swipe right) means back.
     fun historyStep(dxDp: Float, maxVerticalDp: Float, durationMs: Long): Int {
         if (!dxDp.isFinite() || !maxVerticalDp.isFinite() || durationMs !in 40L..700L ||
             abs(dxDp) < 48f || maxVerticalDp > 22f || abs(dxDp) < maxVerticalDp * 2.5f) return 0

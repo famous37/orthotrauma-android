@@ -303,6 +303,11 @@ private fun AtlasGuide(
     val unknown = t("Не можу визначити", "Cannot determine")
     val step = path.pending
     val result = path.result
+    // Limit the swipe to the text panel. Answers, references and vertical scrolling
+    // use their own gestures. key(current.id, path) recreates this callback on revision.
+    val panel = if (path.answers.isNotEmpty()) Modifier.historySwipe {
+        if (it < 0) onBack()
+    } else Modifier
     val scopeTitle = t("Коли застосовувати", "When to use")
     val imagingTitle = t("Візуалізація", "Imaging")
     LazyColumn(modifier, contentPadding = OrthoScrollPadding(insets, topGap = 4.dp),
@@ -334,7 +339,7 @@ private fun AtlasGuide(
                 Text(system.scope.get(lang), style = type.bodySmall)
             }
             item {
-                Surface(color = colors.primaryContainer, contentColor = colors.onPrimaryContainer,
+                Surface(modifier = panel, color = colors.primaryContainer, contentColor = colors.onPrimaryContainer,
                     shape = MaterialTheme.shapes.large) {
                     Column(Modifier.fillMaxWidth().padding(14.dp),
                         verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -362,7 +367,7 @@ private fun AtlasGuide(
         } else {
             val canClassify = result != null && result.code != "?"
             item {
-                Surface(color = if (canClassify) colors.primary else colors.surfaceVariant,
+                Surface(modifier = panel, color = if (canClassify) colors.primary else colors.surfaceVariant,
                     contentColor = if (canClassify) colors.onPrimary else colors.onSurface,
                     shape = MaterialTheme.shapes.large) {
                     Column(Modifier.fillMaxWidth().padding(16.dp),
@@ -396,6 +401,11 @@ private fun AtlasGuide(
                         Text(t("Спочатку", "Restart"))
                     }
                 }
+            }
+            item {
+                Text(t("Проведіть праворуч по запитанню або висновку, щоб повернутися на крок.",
+                    "Swipe right on the question or result to go back one step."),
+                    style = type.bodySmall, color = colors.onSurfaceVariant)
             }
             items(path.answers.size) { index ->
                 val answer = path.answers[index]

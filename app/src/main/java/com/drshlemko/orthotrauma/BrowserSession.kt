@@ -56,7 +56,7 @@ internal class BrowserFrame(context: Context) : FrameLayout(context) {
     }
 }
 
-internal fun Modifier.browserHistorySwipe(onStep: (Int) -> Unit): Modifier = pointerInput(Unit) {
+internal fun Modifier.historySwipe(onStep: (Int) -> Unit): Modifier = pointerInput(Unit) {
     awaitEachGesture {
         val down = awaitFirstDown()
         val start = down.position

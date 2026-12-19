@@ -239,7 +239,11 @@ private fun ExamHistory(
                 OrthoIcon(R.drawable.ic_back, t("Попередній огляд", "Previous exam"))
             }
             Text(t("Огляд", "Exam") + " " + (index + 1) + " / " + session.history.size,
-                Modifier.weight(1f), style = style.titleMedium)
+                Modifier.weight(1f).historySwipe { step ->
+                    val next = session.reviewIndex + step
+                    if (next in session.history.indices) session.reviewIndex = next
+                }.heightIn(min = 44.dp).wrapContentHeight(Alignment.CenterVertically),
+                style = style.titleMedium)
             IconButton(onClick = { session.reviewIndex++ }, enabled = index < session.history.lastIndex) {
                 OrthoIcon(R.drawable.ic_forward, t("Наступний огляд", "Next exam"))
             }

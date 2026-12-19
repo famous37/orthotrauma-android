@@ -353,7 +353,7 @@ private val sections=listOf(
      if(page!="web"){Image(painterResource(R.drawable.brand_tree),null,Modifier.padding(horizontal=4.dp).size(OrthoUi.BrandSize))}
      if(page=="web" && canForward && LocalConfiguration.current.screenWidthDp>=380)
       ChromeIcon(R.drawable.ic_forward,t("Вперед","Forward")){historyStep(1)}
-     val titleModifier=if(page=="web") Modifier.browserHistorySwipe(::historyStep) else Modifier
+     val titleModifier=if(page=="web") Modifier.height(48.dp).historySwipe(::historyStep).wrapContentHeight(Alignment.CenterVertically) else Modifier
      Text(if(page=="web")currentTitle else "OrthoTrauma",Modifier.weight(1f).then(titleModifier).padding(start=if(page=="web")0.dp else 3.dp),maxLines=1,overflow=TextOverflow.Ellipsis,style=MaterialTheme.typography.titleLarge,color=colors.onSurface)
      if(page=="web"){
       ChromeIcon(if(saved.any{it.url==currentUrl})R.drawable.ic_bookmark_on else R.drawable.ic_bookmark,t("Закладка","Bookmark"),tint=if(saved.any{it.url==currentUrl})accent else colors.onSurface){bookmark()}
@@ -569,12 +569,6 @@ private val sections=listOf(
      }
     })
     if(!immersive&&progress<100)LinearProgressIndicator(progress={progress/100f},modifier=Modifier.align(Alignment.TopCenter).padding(top=if(overlay)top else 0.dp).fillMaxWidth().height(2.dp))
-    if (full && customView==null) {
-     Surface(modifier=Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(8.dp),
-      color=chrome,shape=RoundedCornerShape(50)) {
-      ChromeIcon(R.drawable.ic_exit_fullscreen,t("Вийти з повноекранного режиму","Exit full screen")){full=false}
-     }
-    }
     browserError?.let { issue ->
      val message=when(issue){
       "provider"->t("Вбудований браузер недоступний. Перевірте Android System WebView.","The embedded browser is unavailable. Check Android System WebView.")
@@ -600,6 +594,12 @@ private val sections=listOf(
         TextButton(onClick={full=false;openAtlas(null)}){Text(t("Атлас класифікацій","Classification atlas"))}
        }
       }
+     }
+    }
+    if (full && customView==null) {
+     Surface(modifier=Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(8.dp),
+      color=chrome,shape=RoundedCornerShape(50)) {
+      ChromeIcon(R.drawable.ic_exit_fullscreen,t("Вийти з повноекранного режиму","Exit full screen")){full=false}
      }
     }
    }
