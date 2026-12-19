@@ -77,7 +77,7 @@ fs.mkdirSync('review',{recursive:true});
    await check('operative review');
    assert.equal(await page.locator('article').count(),32);
    assert.equal(await page.locator('article h3[id]').count(),64);
-   assert.equal(await page.locator('article figure svg').count(),16);
+   assert.equal(await page.locator('article figure svg').count(),48);
    assert.equal(await page.locator('article img,article aside,script').count(),0);
    assert.deepEqual(await page.evaluate(()=>Array.from(document.querySelectorAll('a[href^="#"]'))
      .filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash)),[]);
@@ -86,6 +86,26 @@ fs.mkdirSync('review',{recursive:true});
     assert.deepEqual(names.sort(),data.articles.flatMap(a=>a.sections.filter(s=>s.target).map(s=>s.title[locale])).sort());
     await page.locator('#'+locale+'-5 .jumps a').last().click();
     assert.ok(page.url().endsWith('#'+locale+'-5-rehab'));
+   }
+   await page.goto(pathToFileURL('docs/OrthoTrauma-techniques.html').href);
+   await page.evaluate(s=>document.documentElement.style.fontSize=s*100+'%',scale);
+   await check('techniques');
+   assert.equal(await page.locator('article figure svg').count(),40);
+   assert.equal(await page.locator('article img,script').count(),0);
+   assert.deepEqual(await page.evaluate(()=>Array.from(document.querySelectorAll('a[href^="#"]'))
+     .filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash)),[]);
+   for(const locale of ['uk','en']){
+     const other=locale==='uk'?'en':'uk';
+     assert.equal(await page.locator('#'+locale+' article').count(),4);
+     for(let i=1;i<=4;i++){
+       const article=page.locator('#'+locale+'-'+i);
+       assert.equal(await article.locator('nav a').count(),5);
+       assert.equal(await article.locator('figure').count(),5);
+       for(let j=1;j<=5;j++){
+         const key=j===1?'operative':'step-'+j;
+         assert.equal(await article.locator('.step').nth(j-1).locator('a').last().getAttribute('href'),'#'+other+'-'+i+'-'+key);
+       }
+     }
    }
    // Exercise only the checked-in reader source with local fixtures, no app build.
    await page.goto('about:blank');

@@ -570,7 +570,10 @@
         "камбалоподібний м’яз",
         "глибоке заднє ложе",
         "soleus",
-        "deep posterior compartment"
+        "deep posterior compartment",
+        "фасціотомія гомілки",
+        "four-compartment fasciotomy",
+        "soleal bridge"
       ],
       "sections": [
         {
@@ -716,17 +719,17 @@
         },
         {
           "title": {
-            "uk": "Два розрізи. Як не пропустити глибоке заднє ложе",
-            "en": "Two incisions. How to avoid missing the deep posterior compartment"
+            "uk": "1/5 · Фасціотомія гомілки через два розрізи",
+            "en": "1/5 · Two-incision fasciotomy of the leg"
           },
           "body": {
-            "uk": "Передньобічний доступ орієнтуйте вздовж гомілки приблизно на 2 см спереду від тіла малогомілкової кістки. Знайдіть передню міжм’язову перегородку. Розкрийте фасцію на всю довжину окремо по обидва боки перегородки. У дистальній третині простежте поверхневий малогомілковий нерв у місці виходу крізь фасцію.\n\nЗадньоприсередній розріз проходить приблизно на 2 см позаду пальпованого краю великогомілкової кістки. Захистіть велику підшкірну вену й підшкірний нерв. Визначте глибоке ложе біля кістки дистально, простежте його під камбалоподібним м’язом проксимально, оберігаючи задній великогомілковий судинно-нервовий пучок. Розкрийте окремо поверхневе ложе.\n\nКонтроль перед завершенням. Назвіть усі чотири ложа й перевірте проксимальний та дистальний кінці кожного розтину. Два шкірні розрізи самі по собі не підтверджують повної декомпресії.",
-            "en": "Centre the longitudinal anterolateral exposure about 2 cm anterior to the fibular shaft. Identify the anterior intermuscular septum. Make separate full-length fascial releases on either side. Trace the superficial peroneal nerve as it emerges through fascia in the distal third.\n\nPlace the posteromedial incision about 2 cm behind the palpable posteromedial tibial edge. Protect the great saphenous vein and saphenous nerve. Identify the deep compartment distally beside the tibia and follow it proximally beneath soleus, protecting the posterior tibial neurovascular bundle. Release the superficial compartment separately.\n\nBefore finishing. Name all four compartments and inspect both ends of each release. Two skin incisions alone cannot establish complete decompression."
+            "uk": "За встановленого гострого компартмент-синдрому негайно розпочніть декомпресію. Укладіть пацієнта горілиць, відкрийте всю гомілку від коліна до стопи. Позначте горбистість і гребінь великогомілкової кістки, її задньоприсередній край, головку малогомілкової кістки та обидві кісточки.\n\nПередньобічний розріз сплануйте приблизно на 2 см допереду від тіла малогомілкової кістки, задньоприсередній — на 2 см дозаду від пальпованого краю великогомілкової. За супутнього відкритого перелому врахуйте розташування рани й майбутнє покриття без затримки декомпресії.\n\nОбидва доступи мають відкривати ложа по всій довжині. Короткий шкірний розріз може зберігати стискання навіть після розтину фасції.",
+            "en": "Once acute compartment syndrome is established, decompress immediately. Position the patient supine and expose the limb from knee to foot. Mark the tibial tubercle, crest and posteromedial border, fibular head and both malleoli.\n\nPlan the anterolateral incision about 2 cm anterior to the fibular shaft and the posteromedial incision 2 cm behind the palpable tibial border. In an open fracture, account for the wound and future coverage without delaying release.\n\nBoth exposures must allow full-length decompression. A short skin incision may remain constrictive even after the fascia is opened."
           },
           "emphasis": [
             {
-              "uk": "Контроль перед завершенням.",
-              "en": "Before finishing."
+              "uk": "Обидва доступи мають відкривати ложа по всій довжині.",
+              "en": "Both exposures must allow full-length decompression."
             }
           ],
           "figure": {
@@ -758,7 +761,188 @@
               }
             ]
           },
+          "step": 1,
           "target": "operative"
+        },
+        {
+          "title": {
+            "uk": "2/5 · Розмежуйте переднє й бічне ложа",
+            "en": "2/5 · Separate the anterior and lateral compartments"
+          },
+          "body": {
+            "uk": "Розітніть шкіру й підшкірну клітковину до фасції. Проксимально бережіть загальний малогомілковий нерв біля шийки кістки. Знайдіть місце, де передня міжм’язова перегородка прикріплюється до фасції. Відкрийте переднє ложе посередині між перегородкою і гребенем великогомілкової кістки. Продовжте розтин проксимально й дистально.\n\nПозаду перегородки розітніть фасцію бічного ложа вздовж малогомілкової кістки в напрямку бічної кісточки. У дистальній третині виділіть і захистіть усі видимі гілки поверхневого малогомілкового нерва.\n\nПереконайтеся, що між розтинами є перегородка. Якщо обидва розтини відкривають ті самі м’язи, знову визначте межі лож.",
+            "en": "Expose the fascia through skin and subcutaneous tissue. Protect the common peroneal nerve near the fibular neck proximally. Find the fascial attachment of the anterior intermuscular septum. Open the anterior fascia halfway between the septum and tibial crest. Extend the release proximally and distally.\n\nBehind the septum, open the lateral fascia along the fibula towards the lateral malleolus. Distally identify and protect the visible branches of the superficial peroneal nerve as they emerge through fascia.\n\nConfirm that the septum lies between the openings. If both expose the same muscles, identify the compartment borders again."
+          },
+          "emphasis": [
+            {
+              "uk": "Переконайтеся, що між розтинами є перегородка.",
+              "en": "Confirm that the septum lies between the openings."
+            }
+          ],
+          "figure": {
+            "id": "guide_leg_lateral",
+            "title": {
+              "uk": "Передньобічний доступ",
+              "en": "Anterolateral exposure"
+            },
+            "alt": {
+              "uk": "Угорі — проксимальний кінець, ліворуч — передній край. Хід нерва варіює.",
+              "en": "Proximal is up and anterior is left. Nerve branching varies."
+            },
+            "legend": [
+              {
+                "uk": "Передня міжм’язова перегородка.",
+                "en": "Anterior intermuscular septum."
+              },
+              {
+                "uk": "Розтин фасції переднього ложа.",
+                "en": "Anterior fascial release."
+              },
+              {
+                "uk": "Розтин фасції бічного ложа.",
+                "en": "Lateral fascial release."
+              },
+              {
+                "uk": "Поверхневий малогомілковий нерв та його гілки.",
+                "en": "Superficial peroneal nerve and branches."
+              }
+            ]
+          },
+          "step": 2
+        },
+        {
+          "title": {
+            "uk": "3/5 · Відкрийте обидва задні ложа",
+            "en": "3/5 · Release both posterior compartments"
+          },
+          "body": {
+            "uk": "Через задньоприсередній розріз відшаруйте тканини до заднього краю великогомілкової кістки. Захистіть велику підшкірну вену й підшкірний нерв. Розітніть фасцію поверхневого заднього ложа поздовжньо над литковим і камбалоподібним м’язами.\n\nДистально біля кістки відкрийте окремий глибокий фасційний шар. Простежте його проксимально під камбалоподібним м’язом. За потреби вивільніть його прикріплення до великогомілкової кістки настільки, щоб усунути стискання. Тримайте інструмент біля кістки під контролем зору й захищайте задній великогомілковий судинно-нервовий пучок.\n\nЗнайдіть м’язи глибокого ложа. Якщо видно лише камбалоподібний м’яз, поверніться до дистального орієнтира й перевірте глибоку фасцію.",
+            "en": "Through the posteromedial incision develop the plane towards the posterior tibial border. Protect the great saphenous vein and saphenous nerve. Split the superficial posterior fascia longitudinally over gastrocnemius and soleus.\n\nDistally, next to the tibia, identify and open the separate deep fascial layer. Follow it proximally beneath soleus. Release its tibial attachment as needed to free any restriction. Stay near bone under direct vision and protect the posterior tibial neurovascular bundle.\n\nIdentify the deep compartment muscles. If only soleus is visible, return to the distal landmark and inspect the deep fascia again."
+          },
+          "emphasis": [
+            {
+              "uk": "Знайдіть м’язи глибокого ложа.",
+              "en": "Identify the deep compartment muscles."
+            }
+          ],
+          "figure": {
+            "id": "guide_leg_deep",
+            "title": {
+              "uk": "Глибокий шар під камбалоподібним м’язом",
+              "en": "Deep plane beneath soleus"
+            },
+            "alt": {
+              "uk": "Присередній доступ. Стрілка показує відведення м’яза, судини й нерв лежать глибше.",
+              "en": "Medial exposure. The arrow shows soleus retraction, with vessels and nerve deeper."
+            },
+            "legend": [
+              {
+                "uk": "Задньоприсередній край великогомілкової кістки.",
+                "en": "Posteromedial tibial border."
+              },
+              {
+                "uk": "М’язи глибокого заднього ложа.",
+                "en": "Deep posterior muscles."
+              },
+              {
+                "uk": "Відведений край камбалоподібного м’яза.",
+                "en": "Retracted edge of soleus."
+              },
+              {
+                "uk": "Задній великогомілковий судинно-нервовий пучок.",
+                "en": "Posterior tibial neurovascular bundle."
+              }
+            ]
+          },
+          "step": 3
+        },
+        {
+          "title": {
+            "uk": "4/5 · Перевірте повноту декомпресії",
+            "en": "4/5 · Verify complete decompression"
+          },
+          "body": {
+            "uk": "Послідовно огляньте кожне ложе від проксимального до дистального кінця. Перевірте, чи не залишилося поперечних фасційних перемичок, особливо під проксимальним краєм камбалоподібного м’яза. Усуньте залишкове стискання під контролем зору.\n\nОцініть колір, консистенцію, скоротливість і кровоточивість м’язів у сукупності. Висічіть явно нежиттєздатну тканину. Позначте сумнівні ділянки для ранньої повторної ревізії. Перевірте гемостаз і кровопостачання стопи.\n\nОпишіть усі чотири ложа окремо. Для кожного запишіть повноту розтину, стан м’язів і обсяг висічення. Збережений пульс не виключає залишкового стискання.",
+            "en": "Inspect each compartment from its proximal to its distal limit. Look for restrictive fascial bands, especially beneath proximal soleus. Divide residual constrictions under direct vision.\n\nConsider muscle colour, consistency, contractility and bleeding together. Excise clearly nonviable tissue and map doubtful areas for early reassessment. Check haemostasis and foot perfusion.\n\nRecord all four compartments separately. For each, document completeness of release, muscle viability and the extent of excision. A palpable pulse cannot exclude residual compression."
+          },
+          "emphasis": [
+            {
+              "uk": "Опишіть усі чотири ложа окремо.",
+              "en": "Record all four compartments separately."
+            }
+          ],
+          "figure": {
+            "id": "guide_leg_audit",
+            "title": {
+              "uk": "Поперечний зріз гомілки",
+              "en": "Axial section of the leg"
+            },
+            "alt": {
+              "uk": "Спереду — вгорі, присередньо — ліворуч. Бірюзові штрихи показують розтини фасції в межах двох доступів.",
+              "en": "Anterior is up and medial is left. Teal marks indicate fascial openings through two exposures."
+            },
+            "legend": [
+              {
+                "uk": "Переднє ложе між великогомілковою кісткою й перегородкою.",
+                "en": "Anterior compartment between tibia and septum."
+              },
+              {
+                "uk": "Бічне ложе біля малогомілкової кістки.",
+                "en": "Lateral compartment beside the fibula."
+              },
+              {
+                "uk": "Глибоке заднє ложе з судинами та нервом.",
+                "en": "Deep posterior compartment with vessels and nerve."
+              },
+              {
+                "uk": "Поверхневе заднє ложе позаду глибокої фасції.",
+                "en": "Superficial posterior compartment behind the deep fascia."
+              }
+            ]
+          },
+          "step": 4
+        },
+        {
+          "title": {
+            "uk": "5/5 · Тимчасово вкрийте рани й заплануйте ревізію",
+            "en": "5/5 · Protect the wounds and schedule re-exploration"
+          },
+          "body": {
+            "uk": "За значного набряку залиште рани відкритими. Накладіть вологу стерильну пов’язку з ізотонічним розчином або застосуйте відповідну систему від’ємного тиску після гемостазу й захисту вразливих структур. Уникайте стискання циркулярними турами. Повторіть судинно-неврологічний огляд.\n\nЗа BOAST обговоріть покриття з пластичним хірургом упродовж 24 годин. Повторно огляньте рани в операційній у межах 72 годин або раніше за показаннями. Посилення болю, новий парез чи погіршення перфузії потребують негайної оцінки.\n\nЗакривайте рану лише без натягу. Якщо після спадання набряку краї не зближуються вільно, оцініть придатність ложа для шкірного трансплантата або потребу в клапті.",
+            "en": "Leave swollen wounds open. Use sterile saline-moistened dressings or appropriate negative pressure therapy after securing haemostasis and protecting vulnerable structures. Avoid constrictive circumferential wraps. Repeat the neurovascular examination.\n\nUnder BOAST, discuss coverage with plastic surgery within 24 hours. Re-explore in theatre within 72 hours or sooner if indicated. Increasing pain, new weakness or deteriorating perfusion requires immediate assessment.\n\nClose only without tension. If the edges still cannot meet freely after swelling subsides, assess suitability for skin grafting or the need for flap coverage."
+          },
+          "emphasis": [
+            {
+              "uk": "Закривайте рану лише без натягу.",
+              "en": "Close only without tension."
+            }
+          ],
+          "figure": {
+            "id": "guide_leg_cover",
+            "title": {
+              "uk": "Покриття рани на різних етапах",
+              "en": "Coverage at different stages"
+            },
+            "alt": {
+              "uk": "Ліворуч збережено простір для набряку. Праворуч показано один із варіантів пізнішого покриття.",
+              "en": "The left panel allows room for swelling. The right shows one later coverage option."
+            },
+            "legend": [
+              {
+                "uk": "Вільно накладена волога пов’язка.",
+                "en": "Loose moist dressing."
+              },
+              {
+                "uk": "Набряклий м’яз між розведеними краями рани.",
+                "en": "Swollen muscle between separated wound margins."
+              },
+              {
+                "uk": "Шкірний трансплантат на придатному судинному ложі.",
+                "en": "Skin graft over a suitable vascular bed."
+              }
+            ]
+          },
+          "step": 5
         },
         {
           "title": {
@@ -1102,7 +1286,11 @@
         "capitellum",
         "anterior humeral line",
         "AHL",
-        "рожева кисть без пульсу"
+        "рожева кисть без пульсу",
+        "черезшкірна фіксація",
+        "кут Баумана",
+        "Baumann angle",
+        "lateral pinning"
       ],
       "sections": [
         {
@@ -1212,17 +1400,156 @@
         },
         {
           "title": {
-            "uk": "Коли потрібен передній доступ і як оцінити спиці",
-            "en": "When to use an anterior approach and how to assess the pins"
+            "uk": "1/5 · Надвиростковий перелом у дитини. Відновіть довжину",
+            "en": "1/5 · Paediatric supracondylar fracture. Restore length"
           },
           "body": {
-            "uk": "За неможливости закритої репозиції запідозріть інтерпозицію м’яких тканин. Якщо потрібно ревізувати плечову артерію або серединний нерв, передній доступ дає змогу оглянути їх присередньо від двоголового м’яза. Збережіть його сухожилок. У дитини зі зміщенням нормальні співвідношення структур можуть бути порушені.\n\nПомилка на прямому знімку — рахувати спиці, ігноруючи відстань між ними в площині перелому. Розведіть спиці, введені з бічного боку, так, щоб вони разом утримували обидві колони, а кожна мала надійну опору в кортикальному шарі проксимального фраґмента. Перевірте бічну проєкцію і стабільність під динамічним контролем. За недостатньої стабільности змініть траєкторію або додайте спицю. При присередньому введенні захистіть ліктьовий нерв.",
-            "en": "Failure of closed reduction should raise suspicion of soft tissue interposition. When brachial artery or median nerve exploration is needed, an anterior exposure allows inspection medial to biceps. Preserve the biceps tendon. Displacement can distort the expected anatomy.\n\nAn AP pitfall is counting pins without checking spread at the fracture. Spread the lateral pins to capture both columns, with each pin engaging the cortex of the proximal fragment. Check the lateral view and test stability dynamically. Redirect or add a pin if unstable. Protect the ulnar nerve if medial pinning is necessary."
+            "uk": "Наведена послідовність стосується зміщеного розгинального перелому з простим поперечним рисунком. Перед анестезією запишіть перфузію кисти та функцію нервів. Укладіть дитину горілиць і перевірте, чи можна отримати пряму й бічну проєкції без втрати репозиції.\n\nАсистент стабілізує проксимальний відділ плеча. Залиште лікоть ледь зігнутим і поступово прикладіть тривалу осьову тягу за зап’ясток. Стежте, чи зникає втягнення шкіри спереду. Перевірте кровопостачання кисти.\n\nПеред згинанням усуньте бокове зміщення й ротацію. На прямій проєкції зіставте надвиросткові гребені, обережно спрямовуючи дистальний фраґмент за надвиростки. За стійкого втягнення шкіри запідозріть защемлення м’яких тканин.",
+            "en": "This sequence addresses a displaced extension-type injury with a simple transverse pattern. Record hand perfusion and nerve function before anaesthesia. Position the child supine and ensure AP and lateral imaging is possible without losing reduction.\n\nHave an assistant stabilise the proximal arm. With the elbow just short of extension, apply gentle sustained axial traction at the wrist. Observe whether anterior skin puckering resolves. Recheck hand perfusion.\n\nCorrect translation and rotation before flexion. Align the supracondylar ridges on the AP view by gently guiding the distal fragment at the epicondyles. Persistent puckering suggests soft tissue entrapment."
           },
           "emphasis": [
             {
-              "uk": "Помилка на прямому знімку",
-              "en": "An AP pitfall"
+              "uk": "Перед згинанням усуньте бокове зміщення й ротацію.",
+              "en": "Correct translation and rotation before flexion."
+            }
+          ],
+          "figure": {
+            "id": "guide_elbow_pull",
+            "title": {
+              "uk": "Відновлення довжини й осі",
+              "en": "Restoring length and alignment"
+            },
+            "alt": {
+              "uk": "Пряма проєкція, бічна колона ліворуч. Стрілки позначають тягу та контроль надвиростків.",
+              "en": "AP view with the lateral column on the left. Arrows show traction and control at the epicondyles."
+            },
+            "legend": [
+              {
+                "uk": "Зміщений дистальний фраґмент.",
+                "en": "Translated distal fragment."
+              },
+              {
+                "uk": "Напрямок поздовжньої тяги за зап’ясток.",
+                "en": "Direction of axial traction at the wrist."
+              },
+              {
+                "uk": "Відновлений контур присередньої колони.",
+                "en": "Restored medial column contour."
+              },
+              {
+                "uk": "Ядро скостеніння головочки виростка.",
+                "en": "Capitellar ossification centre."
+              }
+            ]
+          },
+          "step": 1,
+          "target": "operative"
+        },
+        {
+          "title": {
+            "uk": "2/5 · Усуньте заднє зміщення",
+            "en": "2/5 · Correct posterior displacement"
+          },
+          "body": {
+            "uk": "Підтримуйте досягнуту довжину. Великим пальцем натискайте на ліктьовий відросток у дистальному напрямку й допереду, водночас плавно згинаючи лікоть. Не тисніть на ліктьову ямку спереду. Зупиніться при механічному опорі, перевірте бічну проєкцію та перфузію.\n\nЯкщо під час згинання кровопостачання погіршилося, зменште згинання й негайно переоцініть положення фраґментів і стан судин. Зміщення дистального фраґмента то допереду, то дозаду свідчить про багатоплощинну нестабільність.\n\nУникайте повторних силових маніпуляцій. За невправности переходьте до відкритої репозиції. Якщо потрібна ревізія плечової артерії чи серединного нерва, передній доступ дає змогу оглянути їх присередньо від сухожилка двоголового м’яза.",
+            "en": "Maintain length. Guide the olecranon distally and anteriorly with the thumb as the elbow flexes smoothly. Keep pressure off the antecubital fossa. If flexion meets a mechanical block, stop and check the lateral view and perfusion.\n\nIf flexion impairs perfusion, reduce flexion and immediately reassess alignment and circulation. A distal fragment that shifts both anteriorly and posteriorly suggests multidirectional instability.\n\nAvoid repeated forceful manoeuvres. Proceed to open reduction if the fracture is irreducible. When the brachial artery or median nerve requires exploration, an anterior approach permits inspection medial to the biceps tendon."
+          },
+          "emphasis": [
+            {
+              "uk": "Уникайте повторних силових маніпуляцій.",
+              "en": "Avoid repeated forceful manoeuvres."
+            }
+          ],
+          "figure": {
+            "id": "guide_elbow_flex",
+            "title": {
+              "uk": "Репозиція в сагітальній площині",
+              "en": "Sagittal reduction"
+            },
+            "alt": {
+              "uk": "Передня поверхня ліворуч. Для наочности показано плечову й ліктьову кістки.",
+              "en": "Anterior is left. Only the humerus and ulna are shown for clarity."
+            },
+            "legend": [
+              {
+                "uk": "Дистальний фраґмент позаду діяфіза.",
+                "en": "Distal fragment posterior to the shaft."
+              },
+              {
+                "uk": "Напрямок тиску на ліктьовий відросток.",
+                "en": "Direction of pressure on the olecranon."
+              },
+              {
+                "uk": "Зіставлений передній край.",
+                "en": "Restored anterior contour."
+              },
+              {
+                "uk": "Ліктьовий відросток під час згинання.",
+                "en": "Olecranon during flexion."
+              }
+            ]
+          },
+          "step": 2
+        },
+        {
+          "title": {
+            "uk": "3/5 · Перевірте обидві колони та ротацію",
+            "en": "3/5 · Check both columns and rotation"
+          },
+          "body": {
+            "uk": "Утримуючи репозицію, отримайте пряму проєкцію дистального відділу плечової кістки. Простежте безперервність обох колон. Виміряйте кут Баумана між віссю діяфіза й лінією наросткової зони головочки. Укорочення присередньої колони загрожує варусом.\n\nДля строго бічної проєкції змініть положення С-дуги або обережно поверніть усю кінцівку як одне ціле. Зіставте передню плечову лінію з ядром скостеніння головочки. У молодших дітей лінія може перетинати його передню третину.\n\nРізна ширина фраґментів на рівні перелому може означати залишкову ротацію. Перевірте якість проєкції та косі знімки обох колон. Виправте ротацію до проведення спиць.",
+            "en": "Hold the reduction and obtain an AP view of the distal humerus. Trace both columns. Measure Baumann’s angle between the shaft axis and the capitellar physis. Medial column shortening predisposes to varus.\n\nFor a true lateral, move the C-arm or carefully rotate the entire limb as a unit. Relate the anterior humeral line to the capitellar ossification centre. In younger children the line may pass through its anterior third.\n\nA mismatch in fragment widths at the fracture may indicate residual rotation. Check projection quality and the oblique column views. Correct rotation before pinning."
+          },
+          "emphasis": [
+            {
+              "uk": "Різна ширина фраґментів на рівні перелому може означати залишкову ротацію.",
+              "en": "A mismatch in fragment widths at the fracture may indicate residual rotation."
+            }
+          ],
+          "figure": {
+            "id": "guide_elbow_axis",
+            "title": {
+              "uk": "Два незалежні орієнтири",
+              "en": "Two independent alignment checks"
+            },
+            "alt": {
+              "uk": "Ліворуч показано побудову кута Баумана, праворуч — приклад бічної проєкції. Кут на схемі умовний.",
+              "en": "Left, construction of Baumann’s angle. Right, an example lateral view. The angle is illustrative."
+            },
+            "legend": [
+              {
+                "uk": "Поздовжня вісь плечової кістки.",
+                "en": "Long axis of the humerus."
+              },
+              {
+                "uk": "Лінія наросткової зони головочки.",
+                "en": "Line of the capitellar physis."
+              },
+              {
+                "uk": "Продовження переднього кортикального контуру.",
+                "en": "Extension of the anterior humeral cortex."
+              },
+              {
+                "uk": "Ядро скостеніння головочки на бічній проєкції.",
+                "en": "Capitellar ossification centre on the lateral view."
+              }
+            ]
+          },
+          "step": 3
+        },
+        {
+          "title": {
+            "uk": "4/5 · Проведіть розбіжні спиці та перевірте фіксацію",
+            "en": "4/5 · Insert divergent wires and test fixation"
+          },
+          "body": {
+            "uk": "Першу спицю введіть з бічного виростка через бічну колону до протилежного кортикального шару проксимального фраґмента. Перевірте обидві проєкції. Другу проведіть з окремої бічної точки до присередньої колони. Кожна спиця має утримувати обидва фраґменти.\n\nНа рівні поперечного перелому прагніть розведення понад третину ширини кістки. На бічному знімку виключіть проходження спиці повз проксимальний фраґмент. Перевірте косі проєкції й стабільність під час обережного згинання та розгинання під рентґеноскопією.\n\nЗа нестабільности виправте хід спиці або додайте третю з бічного боку. Якщо потрібна присередня спиця, зменште згинання приблизно до 45°, виконайте міні-доступ і захистіть ліктьовий нерв. Повторіть перевірку.",
+            "en": "Start the first wire at the lateral condyle and pass through the lateral column to the opposite cortex of the proximal fragment. Check both views. Direct a second wire from a separate lateral start towards the medial column. Each wire must hold both fragments.\n\nAim for separation exceeding one third of the bone width at this transverse fracture. Exclude a wire missing the proximal fragment on the lateral view. Check oblique views and test stability during gentle flexion and extension under fluoroscopy.\n\nIf unstable, redirect a poorly placed wire or add a third lateral wire. If a medial wire is necessary, reduce flexion to about 45°, use a mini-open approach and protect the ulnar nerve. Repeat the stability check."
+          },
+          "emphasis": [
+            {
+              "uk": "За нестабільности виправте хід спиці або додайте третю з бічного боку.",
+              "en": "If unstable, redirect a poorly placed wire or add a third lateral wire."
             }
           ],
           "figure": {
@@ -1254,7 +1581,49 @@
               }
             ]
           },
-          "target": "operative"
+          "step": 4
+        },
+        {
+          "title": {
+            "uk": "5/5 · Перевірте кисть до й після шинування",
+            "en": "5/5 · Reassess the hand before and after splinting"
+          },
+          "body": {
+            "uk": "Збережіть остаточні знімки й запишіть результат динамічної проби. Захистіть кінці спиць. Перевірте колір, температуру, капілярне наповнення й променевий пульс. За сумніву доповніть огляд доплерографією. За достатньої перфузії накладіть задню шину без надмірного згинання й повторіть огляд.\n\nТепла рожева кисть із нормальним капілярним наповненням без пальпованого пульсу потребує пильного стаціонарного нагляду. Після пробудження окремо перевірте променевий, серединний, передній міжкістковий і ліктьовий нерви.\n\nСтійка ішемія після репозиції вимагає негайної ревізії плечової артерії. Залучіть хірурга, який володіє технікою відновлення дрібних судин. За погіршення перфузії під час нагляду дійте невідкладно.",
+            "en": "Save final images and record dynamic stability. Protect the wire ends. Check colour, temperature, capillary refill and radial pulse. Add Doppler assessment if uncertain. If perfusion is adequate, apply a posterior splint without excessive flexion and reassess.\n\nA warm pink hand with normal refill but no palpable pulse requires close inpatient surveillance. On awakening, examine radial, median, anterior interosseous and ulnar nerve function individually.\n\nPersistent ischaemia after reduction requires immediate brachial artery exploration. Involve a surgeon competent in small-vessel repair. Any deterioration in perfusion during observation demands immediate action."
+          },
+          "emphasis": [
+            {
+              "uk": "Стійка ішемія після репозиції вимагає негайної ревізії плечової артерії.",
+              "en": "Persistent ischaemia after reduction requires immediate brachial artery exploration."
+            }
+          ],
+          "figure": {
+            "id": "guide_elbow_flow",
+            "title": {
+              "uk": "Оцінка кровопостачання кисти",
+              "en": "Hand perfusion assessment"
+            },
+            "alt": {
+              "uk": "Порівняйте обидві кисті. Доплерівський сигнал оцінюйте разом із клінічними ознаками.",
+              "en": "Compare both hands. Interpret Doppler findings alongside the clinical examination."
+            },
+            "legend": [
+              {
+                "uk": "Місце пальпації променевого пульсу.",
+                "en": "Radial pulse palpation site."
+              },
+              {
+                "uk": "Подушечка пальця для оцінки капілярного наповнення.",
+                "en": "Finger pulp for capillary refill assessment."
+              },
+              {
+                "uk": "Умовне зображення пульсової хвилі.",
+                "en": "Schematic pulse waveform."
+              }
+            ]
+          },
+          "step": 5
         },
         {
           "title": {
@@ -1318,6 +1687,10 @@
         {
           "label": "AO · Pin spread and rotational stability in supracondylar fractures",
           "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/pediatric-trauma/distal-humerus/13-m-32-iii-and-iv/closed-reduction-k-wire-fixation"
+        },
+        {
+          "label": "Herman et al. Anterior humeral line and age. JBJS Am, 2009",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19723996/"
         }
       ],
       "reviewed": "2026-12-19",
@@ -1952,7 +2325,13 @@
         "volar tilt",
         "median nerve",
         "acute carpal tunnel syndrome",
-        "step-off"
+        "step-off",
+        "долонна пластина",
+        "остеосинтез",
+        "DRUJ",
+        "volar locking plate",
+        "dorsal tangential view",
+        "FCR"
       ],
       "sections": [
         {
@@ -2070,17 +2449,17 @@
         },
         {
           "title": {
-            "uk": "Модифікований доступ Генрі. Що перевірити перед закриттям",
-            "en": "Modified Henry approach. Checks before closure"
+            "uk": "1/5 · Долонна пластина. Модифікований доступ Генрі",
+            "en": "1/5 · Volar plating. Modified Henry approach"
           },
           "body": {
-            "uk": "Пальпуйте сухожилок променевого згинача зап’ястка (FCR). Робочий проміжок лежить між ним і променевою артерією. Відведіть FCR у ліктьовий бік, оберігаючи долонну шкірну гілку серединного нерва. Змістіть черевце довгого згинача великого пальця в той самий бік. Підніміть квадратний пронатор від променевого краю, зберігаючи тканину для відновлення.\n\nДві різні загрози. Перевірте, чи не входять ґвинти в суглоб, за допомогою прицільних похилих проєкцій. Для пошуку виступання кінчиків за тильний кортикальний шар додайте тильну танґенційну проєкцію. Якщо ґвинт загрожує сухожилкам розгиначів, замініть його й повторіть контроль.\n\nПісля фіксації перевірте повну ротацію передпліччя, виключіть механічний блок і порівняйте стабільність дистального променево-ліктьового суглоба з іншою рукою.",
-            "en": "Palpate the flexor carpi radialis (FCR) tendon. The working interval lies between it and the radial artery. Retract FCR ulnarly while protecting the palmar cutaneous branch of the median nerve. Sweep the flexor pollicis longus muscle belly in the same direction. Elevate pronator quadratus from its radial edge, preserving tissue for repair.\n\nTwo distinct hazards. Check for articular screw penetration with targeted tilted views. Add a dorsal tangential view to assess screw tips beyond the dorsal cortex. Exchange a screw that threatens extensor tendons and repeat imaging.\n\nAfter fixation check full forearm rotation, exclude a mechanical block and compare distal radioulnar joint stability with the opposite side."
+            "uk": "Приклад для дорослого з нестабільним позасуглобовим переломом із тильним зміщенням, коли обрано відкриту репозицію. Перевірте серединний нерв, порівняйте стабільність обох дистальних променево-ліктьових суглобів. Укладіть пацієнта горілиць, передпліччя в супінації на прозорому для променів столику.\n\nПальпуйте сухожилок променевого згинача зап’ястка (FCR). Розітніть шкіру вздовж його променевого краю. Відкрийте піхву, відведіть сухожилок у ліктьовий бік. Бережіть долонну шкірну гілку серединного нерва. Поглибте доступ між довгим згиначем великого пальця та променевою артерією, відведіть черевце м’яза в ліктьовий бік.\n\nВизначте межі квадратного пронатора. Виконайте Г-подібний розтин уздовж променевого й дистального країв, підніміть м’яз з окістям, зберігаючи тканину для відновлення.",
+            "en": "This example concerns an adult with an unstable dorsally displaced extra-articular fracture selected for open reduction. Assess the median nerve and compare distal radioulnar joint stability on both sides. Position supine with the forearm supinated on a radiolucent hand table.\n\nPalpate flexor carpi radialis (FCR). Incise along its radial border. Open the sheath and retract the tendon ulnarly. Protect the palmar cutaneous branch of the median nerve. Deepen between flexor pollicis longus and the radial artery, sweeping the muscle belly ulnarly.\n\nIdentify the borders of pronator quadratus. Make an L-shaped incision along its radial and distal edges and elevate it with periosteum, preserving tissue for repair."
           },
           "emphasis": [
             {
-              "uk": "Дві різні загрози.",
-              "en": "Two distinct hazards."
+              "uk": "Визначте межі квадратного пронатора.",
+              "en": "Identify the borders of pronator quadratus."
             }
           ],
           "figure": {
@@ -2112,7 +2491,192 @@
               }
             ]
           },
+          "step": 1,
           "target": "operative"
+        },
+        {
+          "title": {
+            "uk": "2/5 · Відновіть довжину, нахил і долонний контур",
+            "en": "2/5 · Restore length, tilt and the volar contour"
+          },
+          "body": {
+            "uk": "За потреби позначте рівень променево-зап’ясткового суглоба тонкою голкою під рентґеноскопією. Усуньте інтерпозицію під контролем зору, не відшаровуючи зайвих тканин. Тягою за кисть відновіть довжину. Спрямуйте дистальний фраґмент із тилу в долонний бік, зіставте долонні кортикальні краї.\n\nУтримуйте репозицію тимчасовою спицею поза майбутньою пластиною та траєкторіями ґвинтів. У разі введення через шилоподібний відросток захистіть поверхневу гілку променевого нерва й сухожилки. На прямій проєкції оцініть довжину й променеву інклінацію, на строго бічній — долонний нахил і положення зап’ястка.\n\nПослабте тягу й повторіть контроль. Якщо довжина втрачається, відновіть її та скоригуйте тимчасову фіксацію до свердління.",
+            "en": "If needed, mark the radiocarpal joint with a fine needle under fluoroscopy. Clear interposed tissue under direct vision and limit stripping. Restore length with longitudinal traction through the hand. Translate the distal fragment volarly with dorsal pressure and match the volar cortical edges.\n\nHold reduction with a temporary wire clear of the planned plate and screw paths. For styloid entry, protect the superficial radial nerve and tendons. Assess length and radial inclination on the frontal image, then volar tilt and carpal alignment on a true lateral.\n\nRelax traction and repeat imaging. If length is lost, restore it and revise provisional fixation before drilling."
+          },
+          "emphasis": [
+            {
+              "uk": "Послабте тягу й повторіть контроль.",
+              "en": "Relax traction and repeat imaging."
+            }
+          ],
+          "figure": {
+            "id": "guide_radius_tilt",
+            "title": {
+              "uk": "Усунення тильного нахилу",
+              "en": "Correction of dorsal tilt"
+            },
+            "alt": {
+              "uk": "Бічна проєкція, долонна поверхня ліворуч. Справа наведено приклад тимчасового утримання.",
+              "en": "Lateral view with volar to the left. Right panel shows provisional fixation."
+            },
+            "legend": [
+              {
+                "uk": "Зміщення долонного кортикального краю.",
+                "en": "Offset of the volar cortex."
+              },
+              {
+                "uk": "Тильний нахил суглобової поверхні.",
+                "en": "Dorsally tilted joint surface."
+              },
+              {
+                "uk": "Тимчасова позасуглобова спиця.",
+                "en": "Temporary extra-articular wire."
+              },
+              {
+                "uk": "Відновлений долонний нахил.",
+                "en": "Restored volar tilt."
+              }
+            ]
+          },
+          "step": 2
+        },
+        {
+          "title": {
+            "uk": "3/5 · Відцентруйте пластину й підтримайте дистальний фраґмент",
+            "en": "3/5 · Centre the plate and support the distal fragment"
+          },
+          "body": {
+            "uk": "Після попередньої репозиції прикладіть пластину до долонної поверхні. Введіть неблокований ґвинт у довгастий отвір діяфізарної частини, залишивши можливість змістити пластину. Перевірте її вісь і відстань до долонного гребеня (watershed line). Для цього перелому не виносьте край пластини дистальніше гребеня.\n\nПеревірте заплановану траєкторію дистального ряду напрямною спицею. Почніть з ліктьового боку, доки сусідні ґвинти не перекрили огляд. Через напрямник просвердліть канал, виміряйте глибину, оберіть довжину з урахуванням тильного рельєфу. Розмістіть ґвинти під субхондральною пластинкою поза суглобами.\n\nПереконайтеся, що ліктьова частина фраґмента має опору. Завершіть фіксацію діяфіза відповідно до конструкції пластини, видаліть тимчасові спиці й повторно оцініть репозицію.",
+            "en": "After provisional reduction seat the plate on the volar surface. Insert a nonlocking shaft screw through the oblong hole, allowing adjustment. Check plate alignment and its relation to the volar watershed line. For this fracture keep the distal edge from projecting beyond the ridge.\n\nPreview the distal row with a guide wire. Start ulnarly while neighbouring screws do not obscure the view. Drill through the guide, measure depth and account for the dorsal contour when choosing length. Position screws to support subchondral bone while remaining outside both joints.\n\nConfirm support of the ulnar side of the fragment. Complete shaft fixation according to the plate design, remove provisional wires and reassess reduction."
+          },
+          "emphasis": [
+            {
+              "uk": "Переконайтеся, що ліктьова частина фраґмента має опору.",
+              "en": "Confirm support of the ulnar side of the fragment."
+            }
+          ],
+          "figure": {
+            "id": "guide_radius_plate",
+            "title": {
+              "uk": "Положення пластини в прямій проєкції",
+              "en": "Plate position on the frontal view"
+            },
+            "alt": {
+              "uk": "Променевий бік ліворуч. Кількість отворів і ґвинтів залежить від системи та перелому.",
+              "en": "Radial side is left. Hole and screw counts depend on the system and fracture."
+            },
+            "legend": [
+              {
+                "uk": "Ґвинт для регулювання положення в довгастому отворі.",
+                "en": "Adjustment screw in the oblong hole."
+              },
+              {
+                "uk": "Дистальний край пластини.",
+                "en": "Distal plate edge."
+              },
+              {
+                "uk": "Ліктьовий ґвинт дистального ряду.",
+                "en": "Ulnar screw in the distal row."
+              },
+              {
+                "uk": "Остаточна фіксація до діяфіза.",
+                "en": "Definitive shaft fixation."
+              }
+            ]
+          },
+          "step": 3
+        },
+        {
+          "title": {
+            "uk": "4/5 · Окремо перевірте суглоб і тильну поверхню",
+            "en": "4/5 · Check the joint and dorsal cortex separately"
+          },
+          "body": {
+            "uk": "Отримайте пряму, строго бічну й прицільні похилі проєкції вздовж суглобової поверхні. Простежте кожен дистальний ґвинт від головки до кінчика. Виключіть проникнення до променево-зап’ясткового суглоба та ліктьової вирізки.\n\nДодайте тильну тангенційну проєкцію. Зігніть зап’ясток у долонний бік у безпечних межах і змінюйте напрямок променя, доки видно тильний контур та борозни розгиначів обабіч горбка Лістера. За нашарування структур додайте косі проєкції.\n\nЯкщо кінчик виступає, замініть ґвинт коротшим. За внутрішньосуглобового напрямку змініть траєкторію в дозволених системою межах або перемістіть пластину. Після кожної корекції знову перевірте обидві поверхні.",
+            "en": "Obtain frontal, true lateral and targeted tilted views profiling the joint surface. Trace each distal screw from head to tip. Exclude penetration into the radiocarpal joint and sigmoid notch.\n\nAdd a dorsal tangential view. Flex the wrist within safe limits and adjust the beam until the dorsal contour and extensor grooves on either side of Lister’s tubercle are visible. Supplement with obliques if structures overlap.\n\nExchange a prominent screw for a shorter one. For an intra-articular trajectory, redirect within implant limits or reposition the plate. Repeat both checks after each correction."
+          },
+          "emphasis": [
+            {
+              "uk": "Якщо кінчик виступає, замініть ґвинт коротшим.",
+              "en": "Exchange a prominent screw for a shorter one."
+            }
+          ],
+          "figure": {
+            "id": "guide_radius_tangent",
+            "title": {
+              "uk": "Чому бічний знімок може приховати виступання ґвинта",
+              "en": "How a lateral image can conceal screw prominence"
+            },
+            "alt": {
+              "uk": "Поперечний зріз, тил угорі. Ліворуч кінчик загрожує сухожилку розгинача, праворуч його замінено коротшим. Пунктир проходить на рівні дна борозни.",
+              "en": "Axial schematic with dorsal up. The left tip threatens an extensor tendon. The shorter replacement is shown on the right. Dashes mark the level of the groove floor."
+            },
+            "legend": [
+              {
+                "uk": "Горбок Лістера.",
+                "en": "Lister’s tubercle."
+              },
+              {
+                "uk": "Кінчик у борозні розгинача.",
+                "en": "Tip entering an extensor groove."
+              },
+              {
+                "uk": "Кінчик коротшого ґвинта в кістці.",
+                "en": "Shorter tip contained in bone."
+              },
+              {
+                "uk": "Долонна пластина.",
+                "en": "Volar plate."
+              }
+            ]
+          },
+          "step": 4
+        },
+        {
+          "title": {
+            "uk": "5/5 · Перевірте дистальний променево-ліктьовий суглоб",
+            "en": "5/5 · Test the distal radioulnar joint"
+          },
+          "body": {
+            "uk": "Зігніть лікоть до 90°. Повільно проведіть передпліччя через повний доступний обсяг пронації й супінації. За механічного блоку повторно перевірте довжину променевої кістки, ліктьову вирізку й положення ґвинтів.\n\nСтабілізуйте променеву кістку разом із зап’ястком. Зміщуйте головку ліктьової кістки в долонному й тильному напрямках у нейтральному положенні, пронації та супінації. Порівняйте амплітуду й характер кінцевого опору зі здоровим боком.\n\nЗа вираженої нестабільности спершу виключіть помилку репозиції. Оцініть основу шилоподібного відростка ліктьової кістки й трикутний волокнисто-хрящовий комплекс. Визначте потребу в додатковій стабілізації. Після гемостазу вкрийте пластину квадратним пронатором і відновіть його, якщо це можливо.",
+            "en": "Flex the elbow to 90°. Slowly rotate through available pronation and supination. A mechanical block warrants renewed inspection of radial length, the sigmoid notch and screw position.\n\nStabilise the radius and carpus together. Translate the ulnar head dorsally and volarly in neutral rotation, pronation and supination. Compare excursion and endpoint with the uninjured side.\n\nIf grossly unstable, exclude malreduction first. Assess the ulnar styloid base and triangular fibrocartilage complex. Decide whether additional stabilisation is needed. Secure haemostasis, cover the implant with pronator quadratus and repair it when feasible."
+          },
+          "emphasis": [
+            {
+              "uk": "За вираженої нестабільности спершу виключіть помилку репозиції.",
+              "en": "If grossly unstable, exclude malreduction first."
+            }
+          ],
+          "figure": {
+            "id": "guide_radius_druj",
+            "title": {
+              "uk": "Проба на тильно-долонне зміщення",
+              "en": "Dorsovolar translation test"
+            },
+            "alt": {
+              "uk": "Поперечний зріз, тил угорі. Променеву кістку утримують нерухомо під час зміщення головки ліктьової кістки.",
+              "en": "Axial view with dorsal up. Hold the radius steady while translating the ulnar head."
+            },
+            "legend": [
+              {
+                "uk": "Фіксована променева кістка.",
+                "en": "Stabilised radius."
+              },
+              {
+                "uk": "Ліктьова вирізка променевої кістки.",
+                "en": "Sigmoid notch of the radius."
+              },
+              {
+                "uk": "Головка ліктьової кістки.",
+                "en": "Ulnar head."
+              },
+              {
+                "uk": "Напрямок долонного зміщення.",
+                "en": "Direction of volar translation."
+              }
+            ]
+          },
+          "step": 5
         },
         {
           "title": {
@@ -2172,6 +2736,14 @@
         {
           "label": "Skyline view and dorsal screw prominence",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4208954/"
+        },
+        {
+          "label": "Bergsma et al. Dorsal tangential views during volar plating. Injury, 2018",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30017179/"
+        },
+        {
+          "label": "AO Surgery Reference · DRUJ assessment after fixation",
+          "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/distal-forearm/complete-simple-articular-simple-metaphyseal-radial-fracture/orif-dorsoradial-double-plate"
         }
       ],
       "reviewed": "2026-12-19",
@@ -2261,7 +2833,12 @@
         "cortical bridging",
         "serial radiographs",
         "tibial shaft",
-        "weight bearing"
+        "weight bearing",
+        "інтрамедулярний остеосинтез",
+        "блокований стрижень",
+        "tibial nailing",
+        "backslap",
+        "freehand locking"
       ],
       "sections": [
         {
@@ -2387,17 +2964,17 @@
         },
         {
           "title": {
-            "uk": "Перед оцінкою RUST. Точка входу й вісь стрижня",
-            "en": "Before scoring RUST. Entry point and nail alignment"
+            "uk": "1/5 · Остеосинтез великогомілкової кістки. Точка входу",
+            "en": "1/5 · Tibial nailing. Establish the entry point"
           },
           "body": {
-            "uk": "Для інфрапателярного доступу визначте гребінь великогомілкової кістки та зв’язку надколінка. На прямій проєкції точка входу лежить біля присереднього схилу бічного міжвиросткового горбка, на осі кістковомозкового каналу. На справжній бічній — біля переднього краю плато, трохи дистальніше переходу до передньої поверхні метафіза.\n\nНадто присередній вибір точки входу при проксимальному переломі сприяє вальґусній деформації. Перед розсвердлюванням перевірте і точку, і напрямок спиці у двох площинах. На подальших знімках описуйте зміну осі окремо, навіть якщо сума RUST зростає.",
-            "en": "For an infrapatellar approach identify the tibial crest and patellar tendon. On AP the starting point is at the medial aspect of the lateral tibial spine in line with the medullary canal. On a true lateral it lies at the anterior plateau edge just distal to the transition to the anterior metaphysis.\n\nAn excessively medial start predisposes a proximal fracture to valgus. Check both starting point and wire direction in two planes before opening the canal. Report any subsequent loss of alignment separately even if RUST increases."
+            "uk": "Приклад для дорослого з простим поперечним переломом середньої третини діяфіза. Заплановано піднаколінковий доступ і блокований стрижень із розсвердлюванням каналу. Оцініть м’які тканини, ложа й судинно-неврологічний стан. Порівняйте ротацію зі здоровою кінцівкою. Зігніть коліно на м’якій опорі, уникаючи тиску на підколінну ямку. Перевірте доступ С-дуги до коліна, перелому й надп’ятково-гомілкового суглоба.\n\nВизначте краї зв’язки наколінка й гребінь кістки. Виберіть шлях поряд зі зв’язкою або поздовжньо крізь неї відповідно до осі каналу. На прямій проєкції орієнтуйтеся на присередній схил бічного міжвиросткового горбка, на бічній — на передній край плато біля переходу в метафіз.\n\nДо відкриття каналу перевірте положення й напрямок стартової спиці у двох площинах. Виправте відхилення та використайте захисну втулку під час формування входу.",
+            "en": "This example uses a reamed, locked infrapatellar nail for a simple transverse midshaft fracture in an adult. Assess soft tissues, compartments and neurovascular status. Compare rotation with the uninjured limb. Flex the knee over a padded support clear of the popliteal fossa. Check C-arm access to the knee, fracture and ankle.\n\nIdentify the patellar tendon borders and tibial crest. Choose a path beside or longitudinally through the tendon according to canal alignment. On the AP view aim at the medial slope of the lateral tibial spine. On the lateral view locate the anterior plateau edge near the metaphyseal transition.\n\nVerify both entry point and starting pin direction in two planes before opening the canal. Correct any deviation and use a protective sleeve for the opening instrument."
           },
           "emphasis": [
             {
-              "uk": "Надто присередній вибір точки входу",
-              "en": "An excessively medial start"
+              "uk": "До відкриття каналу перевірте положення й напрямок стартової спиці у двох площинах.",
+              "en": "Verify both entry point and starting pin direction in two planes before opening the canal."
             }
           ],
           "figure": {
@@ -2429,7 +3006,192 @@
               }
             ]
           },
+          "step": 1,
           "target": "operative"
+        },
+        {
+          "title": {
+            "uk": "2/5 · Зіставте фраґменти й проведіть провідник",
+            "en": "2/5 · Reduce the fracture and pass the guide wire"
+          },
+          "body": {
+            "uk": "Видаліть стартову спицю. Відновіть довжину осьовою тягою, усуньте кутове й поперечне зміщення. Пальпуйте гребінь і передньоприсередню поверхню обох фраґментів. Якщо ручної репозиції недостатньо, застосуйте черезшкірний штовхач або монокортикальний стрижень Шанца як важіль поза каналом.\n\nПідведіть провідник із кульковим кінцем до перелому. Підтримуйте репозицію, простежте перехід у дистальний канал на прямій і бічній проєкціях. За впирання в кортикальний шар відведіть провідник, виправте вісь і повторіть проведення під контролем зображення.\n\nКінчик має бути по центру над суглобовою поверхнею у двох проєкціях. Лише після відновлення довжини та перевірки глибини визначте довжину стрижня міркою системи.",
+            "en": "Remove the starting pin. Restore length with axial traction and correct angulation and translation. Palpate the crest and anteromedial surface of both fragments. If manual control fails, use a percutaneous pusher or a unicortical Schanz pin as a joystick clear of the canal.\n\nBring a ball-tipped guide wire to the fracture. Hold reduction and follow the wire into the distal canal on AP and lateral views. If the tip abuts cortex, withdraw, correct alignment and redirect under imaging.\n\nCentre the tip above the plafond in both views. Use the system depth gauge only after restoring length and verifying tip depth."
+          },
+          "emphasis": [
+            {
+              "uk": "Кінчик має бути по центру над суглобовою поверхнею у двох проєкціях.",
+              "en": "Centre the tip above the plafond in both views."
+            }
+          ],
+          "figure": {
+            "id": "guide_nail_wire",
+            "title": {
+              "uk": "Перехід через перелом",
+              "en": "Crossing the fracture"
+            },
+            "alt": {
+              "uk": "Ліворуч канали зміщені один відносно одного. Праворуч провідник проходить у дистальний метафіз.",
+              "en": "The canals are offset on the left. On the right the wire reaches the distal metaphysis."
+            },
+            "legend": [
+              {
+                "uk": "Провідник до перетину перелому.",
+                "en": "Guide wire before crossing."
+              },
+              {
+                "uk": "Зміщений кортикальний край дистального фраґмента.",
+                "en": "Offset distal cortical edge."
+              },
+              {
+                "uk": "Відновлена вісь каналу.",
+                "en": "Restored canal alignment."
+              },
+              {
+                "uk": "Кульковий кінець над центром плафона.",
+                "en": "Ball tip above the centre of the plafond."
+              }
+            ]
+          },
+          "step": 2
+        },
+        {
+          "title": {
+            "uk": "3/5 · Підготуйте канал і введіть стрижень",
+            "en": "3/5 · Ream the canal and insert the nail"
+          },
+          "body": {
+            "uk": "Зберігайте репозицію. Якщо турнікет надуто, перед розсвердлюванням спустіть його для відновлення кровоплину. Проводьте гнучкі розсвердлювачі по провіднику, збільшуючи діаметр поступово за інструкцією системи. Під час виведення кожного інструмента утримуйте провідник на місці.\n\nЗа різкого опору зупиніться, перевірте вісь, очистьте різальні канавки й оцініть розмір каналу. Підтвердьте сумісність провідника зі стрижнем і за потреби замініть його через обмінну трубку. Вводьте стрижень вручну або легкими ударами, спостерігаючи проходження перелому в обох площинах.\n\nНе долайте заклинювання сильними ударами. Відведіть стрижень, відновіть репозицію або додатково підготуйте канал. Перевірте глибину обох кінців і видаліть провідник до блокування.",
+            "en": "Maintain reduction. If a tourniquet is inflated, deflate it before reaming to restore perfusion. Pass flexible reamers over the wire, increasing diameter progressively according to system instructions. Hold the wire in place as each instrument is withdrawn.\n\nIf resistance rises abruptly, stop, check alignment, clear the cutting flutes and reassess canal size. Confirm guide wire compatibility with the nail and exchange through a tube if required. Advance the nail by hand or with gentle taps, monitoring fracture passage in both planes.\n\nAvoid forceful blows against resistance. Withdraw the nail, restore reduction or ream further as indicated. Check depth at both ends and remove the guide wire before locking."
+          },
+          "emphasis": [
+            {
+              "uk": "Не долайте заклинювання сильними ударами.",
+              "en": "Avoid forceful blows against resistance."
+            }
+          ],
+          "figure": {
+            "id": "guide_nail_ream",
+            "title": {
+              "uk": "Контроль під час проходження перелому",
+              "en": "Control during fracture passage"
+            },
+            "alt": {
+              "uk": "Ліворуч показано розсвердлювання, праворуч — наступний етап введення стрижня.",
+              "en": "Left, reaming. Right, subsequent nail insertion."
+            },
+            "legend": [
+              {
+                "uk": "Головка розсвердлювача на рівні перелому.",
+                "en": "Reamer head at the fracture."
+              },
+              {
+                "uk": "Провідник у дистальному каналі.",
+                "en": "Wire in the distal canal."
+              },
+              {
+                "uk": "Стрижень у проксимальному фраґменті.",
+                "en": "Nail within the proximal fragment."
+              },
+              {
+                "uk": "Кінець стрижня пройшов у дистальний фраґмент.",
+                "en": "Nail tip across the fracture in the distal fragment."
+              }
+            ]
+          },
+          "step": 3
+        },
+        {
+          "title": {
+            "uk": "4/5 · Перевірте ротацію й виконайте дистальне блокування",
+            "en": "4/5 · Check rotation and lock distally"
+          },
+          "body": {
+            "uk": "Зіставте напрямок наколінка й стопи зі здоровим боком, контури гребеня та ширину кортикальних шарів біля перелому. Звірте вісь на прямих і бічних знімках. Утримуйте кінцівку нерухомо, рухайте С-дугу. Для дистального блокування вільною рукою виведіть обраний отвір у центр поля у вигляді чіткого кола.\n\nПозначте точку входу, розітніть шкіру й тупо розведіть тканини до кістки, захищаючи структури на обраній траєкторії. Поставте кінчик свердла в центр кола, вирівняйте вздовж променя. Пройдіть ближній кортикальний шар, отвір і дальній шар, уникаючи виходу свердла в м’які тканини.\n\nПідтвердьте проходження крізь отвір в іншій проєкції. Виміряйте довжину, введіть ґвинт і перевірте обидва кінці. Кількість і напрямок ґвинтів доберіть за стабільністю перелому та конструкцією стрижня.",
+            "en": "Compare patella-to-foot orientation with the other side, crest alignment and cortical widths at the fracture. Check alignment on AP and lateral views. Keep the limb still and move the C-arm. For freehand distal locking, centre the selected hole as a sharp circle.\n\nMark the entry, incise skin and bluntly spread to bone, protecting structures along the chosen path. Centre the drill tip and align it with the beam. Drill through the near cortex, nail hole and far cortex, controlling plunge.\n\nConfirm passage through the hole on another view. Measure length, insert the screw and check both ends. Select screw number and direction according to fracture stability and nail design."
+          },
+          "emphasis": [
+            {
+              "uk": "Підтвердьте проходження крізь отвір в іншій проєкції.",
+              "en": "Confirm passage through the hole on another view."
+            }
+          ],
+          "figure": {
+            "id": "guide_nail_lock",
+            "title": {
+              "uk": "Блокування вільною рукою",
+              "en": "Freehand locking"
+            },
+            "alt": {
+              "uk": "Проєкція вздовж осі отвору. На правій схемі показано прицілювання й контроль уже встановленого ґвинта.",
+              "en": "View down the locking axis. The right panel shows targeting and a seated screw."
+            },
+            "legend": [
+              {
+                "uk": "Овал при косому напрямку променя.",
+                "en": "Oblique beam producing an ellipse."
+              },
+              {
+                "uk": "Круглий контур при співвісному напрямку.",
+                "en": "Circular outline with a coaxial beam."
+              },
+              {
+                "uk": "Точка центрування свердла.",
+                "en": "Drill centring point."
+              },
+              {
+                "uk": "Торець установленого ґвинта.",
+                "en": "End-on view of an inserted screw."
+              }
+            ]
+          },
+          "step": 4
+        },
+        {
+          "title": {
+            "uk": "5/5 · Усуньте діастаз і завершіть блокування",
+            "en": "5/5 · Correct distraction and complete locking"
+          },
+          "body": {
+            "uk": "Послабте тягу й перевірте контакт кортикальних країв. Якщо за простого поперечного перелому зберігається діастаз, після дистального блокування й до проксимального обережно підтягніть стрижень проксимально штатним інструментом під рентґеноскопією. Зупиніться після відновлення контакту та довжини. За дефекту кістки чи багатоуламкової зони таке зближення може вкоротити кінцівку.\n\nПеревірте, чи проксимальний кінець не виступає, повторно зіставте ротацію, довжину й вісь. Виконайте проксимальне блокування через напрямник. Після зняття напрямника збережіть знімки коліна, перелому та надп’ятково-гомілкового суглоба у двох проєкціях.\n\nЗадокументуйте вісь і контакт окремо від RUST. Відновіть розсічену зв’язку наколінка, якщо обрали цей шлях. Після закриття повторіть судинно-неврологічний огляд і продовжте нагляд за станом м’язових лож.",
+            "en": "Release traction and inspect cortical contact. For a persistent gap in a simple transverse fracture, after distal locking and before proximal locking, gently backslap the nail with the dedicated instrument under fluoroscopy. Stop once contact and length are restored. Bone loss or comminution can lead to shortening with this manoeuvre.\n\nExclude proximal nail prominence and recheck rotation, length and axis. Lock proximally through the targeting jig. After removing the jig save orthogonal views of the knee, fracture and ankle.\n\nDocument alignment and contact separately from RUST. Repair the patellar tendon if split. Reassess neurovascular status after closure and continue compartment surveillance."
+          },
+          "emphasis": [
+            {
+              "uk": "Задокументуйте вісь і контакт окремо від RUST.",
+              "en": "Document alignment and contact separately from RUST."
+            }
+          ],
+          "figure": {
+            "id": "guide_nail_gap",
+            "title": {
+              "uk": "Діастаз після введення стрижня",
+              "en": "Distraction after nail insertion"
+            },
+            "alt": {
+              "uk": "Умовна схема стрижня зі скороченим діяфізом. Стрілка показує переміщення дистального фраґмента разом зі стрижнем.",
+              "en": "Shaft length is compressed for illustration. The arrow shows the distal fragment moving with the nail."
+            },
+            "legend": [
+              {
+                "uk": "Щілина між кортикальними краями.",
+                "en": "Gap between cortical ends."
+              },
+              {
+                "uk": "Дистальне блокування перед підтягуванням.",
+                "en": "Distal locking before backslapping."
+              },
+              {
+                "uk": "Відновлений контакт фраґментів.",
+                "en": "Restored fragment contact."
+              },
+              {
+                "uk": "Проксимальне блокування після контролю довжини.",
+                "en": "Proximal locking after confirming length."
+              }
+            ]
+          },
+          "step": 5
         },
         {
           "title": {
@@ -2485,6 +3247,14 @@
         {
           "label": "NICE NG211 · Rehabilitation after traumatic injury",
           "url": "https://www.nice.org.uk/guidance/ng211/chapter/Recommendations"
+        },
+        {
+          "label": "AO Surgery Reference · Infrapatellar intramedullary nailing",
+          "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/tibial-shaft/basic-technique/infrapatellar-intramedullary-nailing"
+        },
+        {
+          "label": "Zelle & Boni. Safe surgical technique for tibial nailing. Patient Saf Surg, 2015",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4676866/"
         }
       ],
       "reviewed": "2026-12-19",

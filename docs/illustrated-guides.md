@@ -1,5 +1,7 @@
 # Ілюстровані статті OrthoTrauma · Illustrated guides
 
+**[Етап 7 · Техніка операцій / Operative techniques](OrthoTrauma-techniques.html)**
+
 **[Усі 16 статей в одному файлі / All 16 guides in one file](OrthoTrauma-guides-all.html)**
 
 **[Етап 6 · Операційна тактика й реабілітація / Operative planning and rehabilitation](OrthoTrauma-guides-operative.html)**
@@ -89,18 +91,28 @@
 
 Режим опори залежить від фіксації, стану м’яких тканин, супутніх ушкоджень і призначень операційної команди. [NICE NG211](https://www.nice.org.uk/guidance/ng211/chapter/Recommendations) дає загальні принципи реабілітації. [WAX](https://pubmed.ncbi.nlm.nih.gov/38848738/) стосується окремої групи дорослих після фіксації переломів кісточок. Описані етапи потребують адаптації до конкретного пацієнта. Перед клінічним упровадженням потрібна незалежна рецензія травматолога та фахівця з реабілітації.
 
+## Етап 7 · Техніка операцій
+
+[Окремий двомовний атлас](OrthoTrauma-techniques.html) містить 4 операції по 5 етапів. У кожному є контрольна дія та рисунок із нумерованими орієнтирами. Зі сторінки етапу можна перейти до того самого кроку іншою мовою. Для перегляду без мережі завантажте HTML. Посилання на першоджерела відкриваються онлайн.
+
+| Операція | Що перевірити під час рецензії |
+| --- | --- |
+| [Фасціотомія гомілки](OrthoTrauma-techniques.html#uk-1) | Окремі фасційні розтини, глибоке заднє ложе, стан м’язів, повторна ревізія за [BOAST](https://www.boa.ac.uk/resource/boast-10-pdf.html) |
+| [Закрита репозиція та фіксація спицями](OrthoTrauma-techniques.html#uk-2) | Поперечний розгинальний перелом у дитини, ротація, [вікові особливості](https://pubmed.ncbi.nlm.nih.gov/19723996/), перфузія за [BOAST](https://www.boa.ac.uk/resource/boast-11-pdf.html) |
+| [Долонна пластина](OrthoTrauma-techniques.html#uk-3) | Позасуглобовий перелом із тильним зміщенням, тимчасова фіксація, [тильна тангенційна проєкція](https://pubmed.ncbi.nlm.nih.gov/30017179/), перевірка дистального променево-ліктьового суглоба |
+| [Блокований стрижень](OrthoTrauma-techniques.html#uk-4) | Простий поперечний перелом середньої третини діяфіза у дорослого, [піднаколінковий доступ](https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/tibial-shaft/basic-technique/infrapatellar-intramedullary-nailing), ротація, умови корекції діастазу |
+
+У повному макеті 16 статей, 137 розділів, 40 схем із 150 позначками, 9 досліджень і 16 навчальних випадків. Для цього етапу додано 16 нових схем. Ще 4 рисунки з попередньої редакції прив’язано до відповідних кроків. Ілюстрації умовні, без масштабу. Конкретні траєкторії, інструменти й параметри фіксації залежать від морфології перелому, анатомії та інструкції виробника. Потрібна незалежна клінічна рецензія.
+
 ## English
 
-The focused offline proof collects the 32 new sections across 16 guides with eight original schematic plates. The full edition includes all 121 sections, 24 diagrams, nine imaging studies and 16 teaching cases. The diagrams show selected relationships without scale. Surgical findings, fixation stability, soft tissue constraints and the treating team’s instructions determine progression. The WAX trial applies to selected patients after ankle fixation. Clinical and rehabilitation review and an Android device check are pending.
+[Operative techniques](OrthoTrauma-techniques.html#en) covers four procedures in five illustrated steps each. Use the language link above each step to compare translations. The examples address four-compartment fasciotomy, paediatric extension-type supracondylar pinning, volar plating of an extra-articular distal radius fracture and infrapatellar nailing of a simple transverse tibial shaft fracture. Drawings are schematic and not to scale. Fracture pattern, anatomy and implant instructions govern technique.
 
-
-This is a source-only editorial branch for professional review. The installed APK and the hosted website remain unchanged. Download the combined HTML or any of the four individual files and open locally. Each article links to its translation, a case discussion and online references. No patient information is included. The sixteen original diagrams are schematic and are not to scale. Independent clinical review, local protocol checks and native Android rendering remain pending.
-
-The reader uses the same bilingual sections, key phrases and legends on Android and the web. Native vector drawables are the single source for illustration geometry. The proof uses inline SVG and needs no scripts or network connection. Use the guidance links above to review the clinical assumptions. Before release, verify antibiotic selection against local susceptibility data and check the updated RUST labels on both platforms. The calculation is unchanged.
+The full edition has 137 sections, 40 figures with 150 numbered landmarks, nine studies and 16 cases. The operative and rehabilitation review includes 48 sections and 24 figures per language. Android and web readers share the bilingual data and the same geometry. The standalone files embed their own illustrations. This editorial revision requires independent clinical review and native device testing. No app build or website publication is part of this revision.
 
 ## Перевірки без збірки / Source-only checks
 
 - `python3 tools/check_library.py` — усі 16 статей і двомовні поля.
 - `python3 tools/check_illustrations.py` — відповідність зображень, підписів, фраз і клінічних випадків.
-- `python3 tools/guide_proof.py` — оновлення чотирьох тематичних файлів, повного й скороченого HTML для рецензії.
+- `python3 tools/guide_proof.py` — оновлення чотирьох тематичних файлів, повного й скороченого HTML та окремого атласу технік.
 - [Chromium · етап 4](https://github.com/famous37/orthotrauma-android/actions/runs/50530033420) — п’ять документів і функція відображення статті окремо від застосунку. Перевірка не запускає Gradle, не створює APK, AAB чи PWA й не публікує сайт.

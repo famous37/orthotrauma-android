@@ -123,6 +123,22 @@ private fun JSONObject.plate(): GuidePlate? {
         "guide_portals" -> R.drawable.guide_portals
         "guide_pectoral" -> R.drawable.guide_pectoral
         "guide_neck" -> R.drawable.guide_neck
+        "guide_elbow_axis" -> R.drawable.guide_elbow_axis
+        "guide_elbow_flex" -> R.drawable.guide_elbow_flex
+        "guide_elbow_flow" -> R.drawable.guide_elbow_flow
+        "guide_elbow_pull" -> R.drawable.guide_elbow_pull
+        "guide_leg_audit" -> R.drawable.guide_leg_audit
+        "guide_leg_cover" -> R.drawable.guide_leg_cover
+        "guide_leg_deep" -> R.drawable.guide_leg_deep
+        "guide_leg_lateral" -> R.drawable.guide_leg_lateral
+        "guide_nail_gap" -> R.drawable.guide_nail_gap
+        "guide_nail_lock" -> R.drawable.guide_nail_lock
+        "guide_nail_ream" -> R.drawable.guide_nail_ream
+        "guide_nail_wire" -> R.drawable.guide_nail_wire
+        "guide_radius_druj" -> R.drawable.guide_radius_druj
+        "guide_radius_plate" -> R.drawable.guide_radius_plate
+        "guide_radius_tangent" -> R.drawable.guide_radius_tangent
+        "guide_radius_tilt" -> R.drawable.guide_radius_tilt
         "guide_shunt" -> R.drawable.guide_shunt
         else -> return null
     }

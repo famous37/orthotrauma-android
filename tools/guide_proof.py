@@ -22,7 +22,7 @@ stages = [
 ids = [key for _,_,group in stages for key in group]
 assert sorted(ids) == sorted(articles)
 
-def render(uk_title,en_title,guides,groups=None,*,focused=False):
+def render(uk_title,en_title,guides,groups=None,*,focused=False,technique=False):
     out=['''<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OrthoTrauma · '''+escape(uk_title)+' / '+escape(en_title)+'''</title>
 <style>
@@ -66,9 +66,21 @@ aside h3,aside p{margin:0 0 8px}summary{padding:10px 0;font-weight:650;cursor:po
         for i,a in enumerate(guides,1):
             out.append(f'<article id="{lang}-{i}"><div><a href="#{lang}">{tr("↑ Зміст","↑ Contents")}</a><a href="#{other}-{i}">{tr("English","Українська")}</a></div><h2>{l(a["title"])}</h2>')
             out.append(f'<div class="jumps"><a href="#{lang}-{i}-operative">{tr("Операційна тактика","Operative planning")}</a><a href="#{lang}-{i}-rehab">{tr("Реабілітація","Rehabilitation")}</a></div>')
+            if technique:
+                out.append('<nav>')
+                for item in a['sections']:
+                    if 'step' not in item: continue
+                    key='operative' if item['step']==1 else 'step-'+str(item['step'])
+                    out.append(f'<a href="#{lang}-{i}-{key}">{l(item["title"])}</a>')
+                out.append('</nav>')
             for s in a['sections']:
-                if focused and 'target' not in s: continue
+                if focused and 'target' not in s and 'step' not in s: continue
                 anchor=f' id="{lang}-{i}-{s["target"]}"' if s.get('target') else ''
+                if technique and 'step' in s:
+                    num=s['step']
+                    key='operative' if num==1 else f'step-{num}'
+                    if num>1: anchor=f' id="{lang}-{i}-{key}"'
+                    out.append(f'<div class="step"><a href="#{lang}-{i}">{tr("↑ До операції","↑ Procedure")}</a><a href="#{other}-{i}-{key}">{tr("English","Українська")}</a></div>')
                 out.append('<h3'+anchor+'>'+l(s['title'])+'</h3>')
                 body=l(s['body'])
                 for mark in s.get('emphasis',[]):
@@ -97,6 +109,8 @@ aside h3,aside p{margin:0 0 8px}summary{padding:10px 0;font-weight:650;cursor:po
             out.append('</ul></details></article>')
         out.append(f'<p><a href="#{lang}">{tr("↑ Зміст","↑ Contents")}</a></p></section>')
     out.append('</body></html>')
+    if technique:
+        out[0]=out[0].replace('</style>', 'article>.step{border-top:1px solid var(--rule);font-size:.92rem}.step a{padding:10px 0}.step+h3{margin-top:0} @media print{.step{display:none}}</style>')
     return '\n'.join(out)+'\n'
 
 for stage,(uk,en,group) in enumerate(stages,1):
@@ -123,3 +137,14 @@ article>h2{margin-top:.5em}
 focus=render('Операційна тактика й реабілітація','Operative planning and rehabilitation',
              [articles[key] for key in ids],groups,focused=True)
 (root/'docs/OrthoTrauma-guides-operative.html').write_text(focus,encoding='utf-8')
+
+# Standalone step-by-step review with paired language anchors.
+technical=[]
+for key,uk,en in [
+    ('acute-compartment-syndrome','Фасціотомія чотирьох лож гомілки','Four-compartment fasciotomy of the leg'),
+    ('child-supracondylar-fracture','Надвиростковий перелом у дитини. Закрита репозиція та фіксація спицями','Paediatric supracondylar fracture. Closed reduction and pinning'),
+    ('distal-radius','Дистальний відділ променевої кістки. Долонна пластина','Distal radius. Volar plating'),
+    ('tibial-rust','Перелом діяфіза великогомілкової кістки. Блокований стрижень','Tibial shaft fracture. Locked intramedullary nailing')]:
+    technical.append(dict(articles[key],title=dict(uk=uk,en=en)))
+(root/'docs/OrthoTrauma-techniques.html').write_text(
+    render('Техніка операцій','Operative techniques',technical,focused=True,technique=True),encoding='utf-8')
