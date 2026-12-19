@@ -1,6 +1,10 @@
 # Ілюстровані статті OrthoTrauma · Illustrated guides
 
-[Відкрити матеріали першого етапу / Stage 1 proof](OrthoTrauma-guides-01.html) · [Другий етап / Stage 2 proof](OrthoTrauma-guides-02.html) · [Третій етап / Stage 3 proof](OrthoTrauma-guides-03.html) · [Дані / Source text](../app/src/main/assets/library.json)
+**[Усі 16 статей в одному файлі / All 16 guides in one file](OrthoTrauma-guides-all.html)**
+
+Завантажте HTML і відкрийте локально. Загальний зміст об’єднує чотири тематичні розділи. Біля кожного заголовка можна змінити мову, зберігши поточну статтю. Відповідь на клінічне питання й джерела розгортаються окремо. Для читання мережа не потрібна, для переходу на сайти джерел потрібне з’єднання.
+
+[Перший етап / Stage 1 proof](OrthoTrauma-guides-01.html) · [Другий етап / Stage 2 proof](OrthoTrauma-guides-02.html) · [Третій етап / Stage 3 proof](OrthoTrauma-guides-03.html) · [Четвертий етап / Stage 4 proof](OrthoTrauma-guides-04.html) · [Дані / Source text](../app/src/main/assets/library.json)
 
 ## Етап 1 · Невідкладна травма кінцівки
 
@@ -51,21 +55,28 @@
 
 **Before clinical use.** Review available drug formulations, urgent laboratory access, transfusion, dialysis and referral pathways with the local team. The monitoring diagram shows adult inpatient sampling times. The accompanying initial drug doses exclude cardiac arrest and peri-arrest. Automated comparisons check bilingual numeric consistency only and cannot validate the clinical plan.
 
-## Наступний етап / Next stage
+## Етап 4 · Інфекції та зрощення переломів / Infection and fracture healing
 
-| Етап | Матеріали / Guides | Акцент / Focus |
+[Матеріали для рецензії / Review file](OrthoTrauma-guides-04.html) · 4 статті, 24 розділи, 4 випадки та 15 пояснень до схем.
+
+| Тема / Topic | Питання для рецензії / Review focus | Основні джерела / Key references |
 | --- | --- | --- |
-| 4 | FRI, септичний артрит, некротизувальна інфекція, RUST | Забір матеріалу, терміновість втручання, ознаки зрощення / Sampling, urgency and union assessment |
+| FRI | Коли нориця підтверджує інфекцію? Чи втримається перелом після санації? Як обсяг операції впливає на тривалість терапії? | [FRI Consensus](https://pmc.ncbi.nlm.nih.gov/articles/PMC7608516/), [BOAST](https://www.boa.ac.uk/resource/boast-fracture-related-infections.html), [системна терапія](https://pmc.ncbi.nlm.nih.gov/articles/PMC6903362/), [порівняльне дослідження](https://pubmed.ncbi.nlm.nih.gov/39249520/) |
+| Нативний суглоб / Native joint | Як змінити тактику за сепсису, малого об’єму рідини чи наявности кристалів? | [SANJO](https://jbji.copernicus.org/articles/8/29/2023/), [анатомія завороту](https://pmc.ncbi.nlm.nih.gov/articles/PMC5024930/), [SmPC](https://www.medicines.org.uk/emc/product/11108/smpc) |
+| Некротизувальна інфекція / NSTI | Які ознаки потребують негайної ревізії? Коли переглянути антибіотики й строки повторної операції? | [BOAST](https://www.boa.ac.uk/resource/management-of-musculoskeletal-soft-tissue-infections.html), [IDSA](https://academic.oup.com/cid/article/59/2/e10/2895845), [WSES](https://pmc.ncbi.nlm.nih.gov/articles/PMC8761341/), [LRINEC](https://pubmed.ncbi.nlm.nih.gov/29672405/) |
+| Зрощення / RUST | Чи безперервний місток у самому мозолі? Чи можна оцінити всі чотири кортикальні шари? | [Whelan et al.](https://pubmed.ncbi.nlm.nih.gov/19996801/), [уточнення критеріїв 2 і 3 балів](https://pmc.ncbi.nlm.nih.gov/articles/PMC5009237/), [AO Surgery Reference](https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/tibial-shaft/basic-technique/nailing-without-image-intensification) |
+
+**Перед впровадженням.** Звірити з місцевими протоколами емпіричні схеми та критерії зміни лікування, дані про резистентність, корекцію доз за супутніх захворювань, доступність мікробіології, операційної та переведення. У RUST порядок полів обох платформ відповідає прикладам. Формула не змінилася. Перед випуском перевірити на пристрої показ рисунків, підписи й підрахунок 7 → 10 у порівнянні двох оглядів.
 
 ## English
 
-This is a source-only editorial branch for professional review. The installed APK and the hosted website remain unchanged. Open the three local HTML files to read the twelve guides, follow the language links or reveal a case discussion. No patient information is included. The twelve original diagrams are schematic and are not to scale. Independent clinical review, local protocol checks and native Android rendering remain pending.
+This is a source-only editorial branch for professional review. The installed APK and the hosted website remain unchanged. Download the combined HTML or any of the four individual files and open locally. Each article links to its translation, a case discussion and online references. No patient information is included. The sixteen original diagrams are schematic and are not to scale. Independent clinical review, local protocol checks and native Android rendering remain pending.
 
-The reader uses the same bilingual sections, key phrases and legends on Android and the web. Native vector drawables are the single source for illustration geometry. The proof uses inline SVG and needs no scripts or network connection. Use the guidance links above to review the clinical assumptions. The four remaining guides retain their original wording.
+The reader uses the same bilingual sections, key phrases and legends on Android and the web. Native vector drawables are the single source for illustration geometry. The proof uses inline SVG and needs no scripts or network connection. Use the guidance links above to review the clinical assumptions. Before release, verify antibiotic selection against local susceptibility data and check the updated RUST labels on both platforms. The calculation is unchanged.
 
 ## Перевірки без збірки / Source-only checks
 
 - `python3 tools/check_library.py` — усі 16 статей і двомовні поля.
 - `python3 tools/check_illustrations.py` — відповідність зображень, підписів, фраз і клінічних випадків.
-- `python3 tools/guide_proof.py` — оновлення трьох HTML-файлів для рецензії.
-- [Chromium](https://github.com/famous37/orthotrauma-android/actions/runs/50528709843) — три документи й функція відображення статті окремо від застосунку. Перевірка не запускає Gradle, не створює APK, AAB чи PWA й не публікує сайт.
+- `python3 tools/guide_proof.py` — оновлення чотирьох окремих файлів і спільного HTML для рецензії.
+- [Chromium](https://github.com/famous37/orthotrauma-android/actions/runs/50530033420) — п’ять документів і функція відображення статті окремо від застосунку. Перевірка не запускає Gradle, не створює APK, AAB чи PWA й не публікує сайт.
