@@ -2,6 +2,7 @@ package com.drshlemko.orthotrauma
 
 import org.junit.Assert.*
 import org.junit.Test
+import androidx.compose.ui.unit.dp
 
 class ReadingBarsTest {
     @Test fun directoriesStayPinned() {
@@ -50,5 +51,27 @@ class ReadingBarsTest {
     @Test fun immersiveVideoTakesPriorityOverReadingControls() {
         assertEquals(BarMode.FULLSCREEN, barMode(true, true, false, false))
         assertEquals(BarMode.FULLSCREEN, barMode(true, false, true, false))
+    }
+
+    @Test fun flatDisplayDoesNotKeepAStatusRow() {
+        assertEquals(ReaderEdge(), readerEdge(400.dp, 0.dp, null, null))
+    }
+
+    @Test fun cameraFitsBetweenTwoAccessibleGroups() {
+        val edge = readerEdge(400.dp, 58.dp, 184.dp, 216.dp)
+        assertEquals(2.dp, edge.top)
+        assertEquals(44.dp, edge.gap)
+        assertTrue((400.dp - edge.gap) / 2f >= 156.dp)
+    }
+
+    @Test fun leftOrRightPunchHoleMovesControlsSideways() {
+        assertEquals(ReaderEdge(start = 62.dp), readerEdge(390.dp, 40.dp, 24.dp, 56.dp))
+        assertEquals(ReaderEdge(end = 62.dp), readerEdge(390.dp, 40.dp, 334.dp, 366.dp))
+    }
+
+    @Test fun avoidPlacingControlsUnderWideOrUnknownNotches() {
+        assertEquals(44.dp, readerEdge(360.dp, 44.dp, 90.dp, 270.dp).top)
+        assertEquals(36.dp, readerEdge(360.dp, 36.dp, null, null).top)
+        assertEquals(40.dp, readerEdge(320.dp, 40.dp, 140.dp, 180.dp).top)
     }
 }

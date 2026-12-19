@@ -9,6 +9,9 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.core.view.ViewCompat
 import kotlinx.coroutines.flow.collect
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -36,6 +39,47 @@ internal fun barMode(fullscreen: Boolean, article: Boolean, visible: Boolean, me
         article && !visible && !menu -> BarMode.READING
         else -> BarMode.NORMAL
     }
+
+/** Only an actual obstruction may displace the compact controls. A centered
+ * camera fits between the two groups, a corner camera beside the full row.
+ * Dimensions are in dp in the current window, independent of status visibility.
+ */
+internal data class ReaderEdge(
+    val top: Dp = 0.dp, val gap: Dp = 0.dp,
+    val start: Dp = 0.dp, val end: Dp = 0.dp
+)
+
+internal fun readerEdge(width: Dp, safeTop: Dp, left: Dp?, right: Dp?): ReaderEdge {
+    if (safeTop <= 0.dp) return ReaderEdge()
+    if (left == null || right == null || left >= right)
+        return ReaderEdge(top = safeTop)
+    val offset = (safeTop - 56.dp).coerceAtLeast(0.dp)
+    val guard = 6.dp
+    val half = width / 2f
+    // Leave a full 48 dp hit target for each arrow and the bookmark.
+    val gap = (maxOf(half - left, right - half) + guard) * 2f
+    if (width - gap >= 312.dp) return ReaderEdge(gap = gap, top = offset)
+    if (width - right - guard >= 284.dp) return ReaderEdge(start = right + guard, top = offset)
+    if (left - guard >= 284.dp) return ReaderEdge(end = width - left + guard, top = offset)
+    // No room beside a wide notch. Keep all five actions accessible below it.
+    return ReaderEdge(top = safeTop)
+}
+
+@Composable
+internal fun currentReaderEdge(): ReaderEdge {
+    val density = LocalDensity.current
+    val view = LocalView.current
+    val config = LocalConfiguration.current
+    val safe = WindowInsets.displayCutout.getTop(density)
+    if (safe == 0) return ReaderEdge()
+    val bounds = ViewCompat.getRootWindowInsets(view)?.displayCutout?.boundingRects.orEmpty()
+        .filter { it.top < safe && it.bottom > 0 && !it.isEmpty }
+    val width = view.rootView.width
+    return with(density) {
+        readerEdge(if (width > 0) width.toDp() else config.screenWidthDp.dp, safe.toDp(),
+            bounds.minOfOrNull { it.left }?.toDp(), bounds.maxOfOrNull { it.right }?.toDp())
+    }
+}
 
 // Menus, site search and archive pages are destinations, not reading surfaces.
 internal fun isReadingPath(path: String): Boolean {
@@ -129,7 +173,7 @@ internal fun Modifier.panelShade(
     onDrawBehind {
         // The mask covers previous lines only above the toolbar, never a whole line below it.
         if (reader) drawRect(base, origin, Size(size.width, size.height + extra))
-        val alpha = if (atTop) 1f else progress?.value ?: 1f
+        val alpha = progress?.value ?: 1f
         if (alpha > 0f) drawRect(tint, origin, extent, alpha = alpha)
     }
 }

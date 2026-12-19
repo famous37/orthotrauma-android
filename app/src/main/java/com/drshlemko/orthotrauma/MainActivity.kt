@@ -52,6 +52,7 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.draw.clip
 import kotlinx.coroutines.CancellationException
@@ -230,8 +231,10 @@ private val sections=listOf(
  // The WebView and reader must not reflow in response to transient insets.
  val topInsets=WindowInsets.statusBarsIgnoringVisibility.union(WindowInsets.displayCutout)
      .only(WindowInsetsSides.Top+WindowInsetsSides.Horizontal)
- val cutoutTop=WindowInsets.displayCutout.asPaddingValues().calculateTopPadding()
- val statusTravel=(topInsets.asPaddingValues().calculateTopPadding()-cutoutTop).coerceAtLeast(0.dp)
+ val edge=if(canCollapse) currentReaderEdge() else ReaderEdge()
+ val statusHeight=topInsets.asPaddingValues().calculateTopPadding()
+ val webGap=4.dp
+ val webRowHeight=edge.top + OrthoUi.TouchTarget + webGap * 2
  DisposableEffect(lifecycle){
   val observer=LifecycleEventObserver{_,event->
    foreground=lifecycle?.currentState?.isAtLeast(Lifecycle.State.RESUMED)==true
@@ -385,25 +388,26 @@ private val sections=listOf(
   contentWindowInsets=WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal),
   topBar={
    if(!immersive) {
-    BoxWithConstraints(Modifier.fillMaxWidth()
-      .then(if(page=="reading") Modifier else Modifier.panelShade(bg, atTop=true))
-      .windowInsetsPadding(topInsets)
-      .padding(horizontal=OrthoUi.ScreenPadding,vertical=OrthoUi.HeaderGap),contentAlignment=Alignment.Center) {
-     val room=maxWidth
+    Box(Modifier.fillMaxWidth()
+      .then(if(page=="reading") Modifier else Modifier.panelShade(bg,atTop=true,progress=bars))) {
      val webPage=page=="web"
-     val titleBudget=(68 + 112 * LocalDensity.current.fontScale.coerceAtLeast(1f)).dp
-     val showBack=webPage && room>=titleBudget + 144.dp
-     val showPin=webPage && room>=titleBudget + 192.dp
      val favoritePage=saved.any{it.url==currentUrl}
      val bookmarkIcon=if(favoritePage) R.drawable.ic_bookmark_on else R.drawable.ic_bookmark
      val bookmarkLabel=if(favoritePage)t("Видалити закладку","Remove bookmark") else t("Додати закладку","Add bookmark")
-     // Keep the measured top inset constant for the reader and WebView.
+     // Reserve a stable expanded height. Compact navigation is a sibling,
+     // so neither its position nor its hit testing inherits status bar padding.
+     BoxWithConstraints(Modifier.fillMaxWidth().windowInsetsPadding(topInsets)
+       .padding(horizontal=OrthoUi.ScreenPadding,vertical=OrthoUi.HeaderGap),contentAlignment=Alignment.Center) {
+     val room=maxWidth
+     val titleBudget=(68 + 112 * LocalDensity.current.fontScale.coerceAtLeast(1f)).dp
+     val showBack=webPage && room>=titleBudget + 144.dp
+     val showPin=webPage && room>=titleBudget + 192.dp
      Box(Modifier.widthIn(max=900.dp - OrthoUi.ScreenPadding * 2).fillMaxWidth()
        .height(OrthoUi.TouchTarget),contentAlignment=Alignment.CenterEnd) {
      if(brandVisible) {
      Row(Modifier.fillMaxWidth().graphicsLayer {
        alpha=bars.value
-       translationY=(bars.value-1f)*(size.height+16.dp.toPx()+statusTravel.toPx())
+       translationY=(bars.value-1f)*(size.height+16.dp.toPx()+statusHeight.toPx())
      },verticalAlignment=Alignment.CenterVertically) {
       Box(Modifier.weight(1f),contentAlignment=Alignment.CenterStart) {
        FloatingPanel(chrome) {
@@ -458,20 +462,32 @@ private val sections=listOf(
       }
      }
      }
+     }
+     }
      if(webPage && webControls && !moreMenu) {
-      FloatingPanel(chrome, Modifier.graphicsLayer {
-       translationY=(bars.value-1f)*statusTravel.toPx()
-       alpha=(1f-bars.value*1.6f).coerceAtLeast(0f)
-      }) {
-       Row(verticalAlignment=Alignment.CenterVertically) {
-        ChromeIcon(R.drawable.ic_back,t("Назад","Back")){back()}
-        IconButton(onClick={historyStep(1)},enabled=canForward) {
-         OrthoIcon(R.drawable.ic_forward,t("Вперед","Forward"))
-        }
-        ChromeIcon(bookmarkIcon,bookmarkLabel,tint=if(favoritePage)accent else colors.onSurface){bookmark()}
+      val historyButtons: @Composable () -> Unit = {
+       ChromeIcon(R.drawable.ic_back,t("Назад","Back")){back()}
+       IconButton(onClick={historyStep(1)},enabled=canForward) {
+        OrthoIcon(R.drawable.ic_forward,t("Вперед","Forward"))
        }
       }
-     }
+      val savePage: @Composable () -> Unit = {
+       ChromeIcon(bookmarkIcon,bookmarkLabel,tint=if(favoritePage)accent else colors.onSurface){bookmark()}
+      }
+      Row(Modifier.align(Alignment.TopCenter)
+        .windowInsetsPadding(topInsets.only(WindowInsetsSides.Horizontal))
+        .padding(start=edge.start+12.dp,end=edge.end+12.dp,top=edge.top+webGap)
+        .widthIn(max=560.dp).fillMaxWidth()
+        .offset { IntOffset(0, ((statusHeight-edge.top+OrthoUi.HeaderGap-webGap).toPx()*bars.value).toInt()) }
+        .graphicsLayer { alpha=(1f-bars.value*1.6f).coerceIn(0f,1f) },
+        horizontalArrangement=if(edge.gap>0.dp) Arrangement.SpaceBetween else Arrangement.Center) {
+       if(edge.gap>0.dp) {
+        FloatingPanel(chrome) { Row { historyButtons() } }
+        FloatingPanel(chrome) { savePage() }
+       } else {
+        FloatingPanel(chrome) { Row { historyButtons();savePage() } }
+       }
+      }
      }
     }
    }
@@ -490,10 +506,23 @@ private val sections=listOf(
    val overlay=ownSite&&earlyWebInsets
    // Fixed geometry from the first frame. Do not wait for onPageFinished or CSS callbacks.
    val top=if(immersive)0.dp else padding.calculateTopPadding()
-   val bottom=if(immersive)0.dp else WindowInsets.navigationBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Bottom).asPaddingValues().calculateBottomPadding()+OrthoUi.DockClearance
-   val clearance=BrowserClearance(top.value,bottom.value)
+   val systemBottom=WindowInsets.navigationBars.union(WindowInsets.displayCutout)
+       .only(WindowInsetsSides.Bottom).asPaddingValues().calculateBottomPadding()
+   // The page always starts below the compact controls. Only the *additional*
+   // space for the expanded brand scrolls away. Never inject CSS on a gesture.
+   val shelf=if(immersive || !webArticle) 0.dp else webRowHeight.coerceAtMost(top)
+   val extra=top-shelf
+   val bottom=if(immersive)0.dp else OrthoUi.DockClearance
+   val clearance=BrowserClearance(extra.value,bottom.value)
    val latestLang by rememberUpdatedState(lang)
-   Box(Modifier.fillMaxSize().then(if(immersive||overlay)Modifier else Modifier.padding(top=top,bottom=padding.calculateBottomPadding()))){
+   val viewport=when {
+    immersive -> Modifier
+    overlay -> Modifier.padding(top=shelf,bottom=systemBottom)
+    !webArticle -> Modifier.padding(top=top,bottom=padding.calculateBottomPadding())
+    else -> Modifier.padding(top=shelf,bottom=systemBottom+(bottom-extra).coerceAtLeast(0.dp))
+       .offset { IntOffset(0,(extra.toPx()*bars.value).toInt()) }
+   }
+   Box(Modifier.fillMaxSize().then(viewport)){
     if (!rendererLost) AndroidView(modifier=Modifier.fillMaxSize(),factory={ctx->
      val frame = BrowserFrame(ctx)
      val browserView=runCatching { WebView(ctx) }.getOrNull()
@@ -653,7 +682,7 @@ private val sections=listOf(
       frame.release(v,rendererLost=false)
      }
     })
-    if(!immersive&&progress<100)LinearProgressIndicator(progress={progress/100f},modifier=Modifier.align(Alignment.TopCenter).padding(top=if(overlay)top else 0.dp).fillMaxWidth().height(2.dp))
+    if(!immersive&&progress<100)LinearProgressIndicator(progress={progress/100f},modifier=Modifier.align(Alignment.TopCenter).padding(top=if(overlay)extra else 0.dp).fillMaxWidth().height(2.dp))
     browserError?.let { issue ->
      val message=when(issue){
       "provider"->t("Вбудований браузер недоступний. Перевірте Android System WebView.","The embedded browser is unavailable. Check Android System WebView.")
@@ -663,7 +692,7 @@ private val sections=listOf(
       else->t("Сторінка недоступна","Page unavailable")+" · "+issue
      }
      Surface(modifier=Modifier.fillMaxSize(),color=bg) {
-      Column(Modifier.fillMaxSize().padding(top=if(overlay)top else 0.dp,
+      Column(Modifier.fillMaxSize().padding(top=if(overlay)extra else 0.dp,
         bottom=if(overlay)bottom else 0.dp).verticalScroll(rememberScrollState())
         .padding(horizontal=20.dp,vertical=24.dp),verticalArrangement=Arrangement.spacedBy(14.dp)){
        OrthoIcon(R.drawable.nav_web,null,tint=colors.primary,size=36.dp)
@@ -711,7 +740,7 @@ private val sections=listOf(
    }
   } else if (page == "reading" && article != null) {
    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-    OfflineReader(article, lang, padding, article.key in favorites, bars,
+    OfflineReader(article, lang, padding, article.key in favorites, bars, edge,
      onBack = ::back, onToggle = { toggleFavorite(article.key) }, onDock = { dockVisible=it },
      onSource = { context.openExternal(it) })
    }

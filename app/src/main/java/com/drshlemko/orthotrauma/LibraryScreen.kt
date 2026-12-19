@@ -343,6 +343,7 @@ internal fun LazyListScope.libraryRows(
 @Composable
 internal fun OfflineReader(
     entry: LibraryItem, lang: String, insets: PaddingValues, favorite: Boolean, bars: State<Float>,
+    edge: ReaderEdge,
     onBack: () -> Unit, onToggle: () -> Unit, onDock: (Boolean) -> Unit, onSource: (String) -> Unit
 ) {
     val guide = entry.guide ?: return
@@ -389,7 +390,7 @@ internal fun OfflineReader(
     }
     // Only the toolbar moves. The initial brand space belongs to the title item,
     // so hiding the bars never moves a paragraph or resizes the scroll viewport.
-    val cutout = WindowInsets.displayCutout.asPaddingValues().calculateTopPadding()
+    val cutout = edge.top
     val travel = (insets.calculateTopPadding() - cutout).coerceAtLeast(OrthoUi.HeaderHeight)
     val left = insets.calculateLeftPadding(androidx.compose.ui.unit.LayoutDirection.Ltr)
     val right = insets.calculateRightPadding(androidx.compose.ui.unit.LayoutDirection.Ltr)
@@ -401,41 +402,78 @@ internal fun OfflineReader(
             IntOffset(0, (travel.toPx() * bars.value).toInt())
         }.panelShade(colors.background, atTop = true, progress = bars,
             readerTravel = travel, cutout = cutout)
-            .padding(start = left + 12.dp, end = right + 12.dp, top = 5.dp, bottom = 5.dp),
-            contentAlignment = Alignment.Center) {
-        FloatingPanel(colors.surface.copy(alpha = .94f), Modifier.widthIn(max = 560.dp).fillMaxWidth()) {
-        Box(Modifier.fillMaxWidth()) {
-        Row(Modifier.fillMaxWidth().padding(3.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onBack) { OrthoIcon(R.drawable.ic_back, if (uk) "Назад" else "Back") }
-            IconButton(onClick = { jump(current - 1) }, enabled = current > 0) {
-                OrthoIcon(R.drawable.ic_chevron, if (uk) "Попередній розділ" else "Previous section",
-                    modifier = Modifier.rotate(180f))
-            }
-            FilledTonalButton(onClick = { showIndex = true },
-                modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                shape = RoundedCornerShape(24.dp),
-                colors = ButtonDefaults.filledTonalButtonColors(containerColor = colors.primaryContainer,
-                    contentColor = colors.onPrimaryContainer),
-                contentPadding = PaddingValues(horizontal = 3.dp, vertical = 2.dp)) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(if (uk) "Зміст" else "Contents", style = type.labelLarge,
-                        maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    if (current > 0) Text("$current / ${labels.lastIndex}", style = type.labelSmall.copy(
-                        fontSize = 12.sp, lineHeight = 15.sp), maxLines = 1, color = colors.onPrimaryContainer)
+            .padding(start = left + edge.start + 8.dp, end = right + edge.end + 8.dp,
+                top = 4.dp, bottom = 5.dp), contentAlignment = Alignment.Center) {
+            val glass = colors.surface.copy(alpha = .95f)
+            val backButton: @Composable () -> Unit = {
+                IconButton(onClick = onBack) {
+                    OrthoIcon(R.drawable.ic_back, if (uk) "Назад" else "Back")
                 }
             }
-            IconButton(onClick = { jump(current + 1) }, enabled = current < labels.lastIndex) {
-                OrthoIcon(R.drawable.ic_chevron, if (uk) "Наступний розділ" else "Next section")
+            val previous: @Composable () -> Unit = {
+                IconButton(onClick = { jump(current - 1) }, enabled = current > 0) {
+                    OrthoIcon(R.drawable.ic_chevron, if (uk) "Попередній розділ" else "Previous section",
+                        modifier = Modifier.rotate(180f))
+                }
             }
-            FavoriteButton(title, favorite, lang, onToggle)
-        }
-        if (current > 0) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = 28.dp)
-            .height(2.dp).clip(RoundedCornerShape(50)).background(colors.primary.copy(alpha = .10f))) {
-            Box(Modifier.fillMaxHeight().fillMaxWidth(current.toFloat() / labels.lastIndex)
-                .clip(RoundedCornerShape(50)).background(colors.primary))
-        }
-        }
-        }
+            val nextAndSave: @Composable () -> Unit = {
+                IconButton(onClick = { jump(current + 1) }, enabled = current < labels.lastIndex) {
+                    OrthoIcon(R.drawable.ic_chevron, if (uk) "Наступний розділ" else "Next section")
+                }
+                FavoriteButton(title, favorite, lang, onToggle)
+            }
+            val contents: @Composable RowScope.() -> Unit = {
+                Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                    FilledTonalButton(onClick = { showIndex = true },
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                        shape = RoundedCornerShape(24.dp),
+                        colors = ButtonDefaults.filledTonalButtonColors(containerColor = colors.primaryContainer,
+                            contentColor = colors.onPrimaryContainer),
+                        contentPadding = PaddingValues(horizontal = 3.dp, vertical = 2.dp)) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(if (uk) "Зміст" else "Contents", style = type.labelLarge,
+                                maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            if (current > 0) Text("$current / ${labels.lastIndex}", style = type.labelSmall.copy(
+                                fontSize = 12.sp, lineHeight = 15.sp), maxLines = 1, color = colors.onPrimaryContainer)
+                        }
+                    }
+                    if (current > 0) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth()
+                        .padding(horizontal = 14.dp).height(2.dp).clip(RoundedCornerShape(50))
+                        .background(colors.primary.copy(alpha = .12f))) {
+                        Box(Modifier.fillMaxHeight().fillMaxWidth(current.toFloat() / labels.lastIndex)
+                            .clip(RoundedCornerShape(50)).background(colors.primary))
+                    }
+                }
+            }
+            val panel = Modifier.widthIn(max = 560.dp).fillMaxWidth()
+            if (edge.gap > 0.dp) {
+                // Both groups retain their order and touch targets throughout the slide.
+                Row(panel, verticalAlignment = Alignment.CenterVertically) {
+                    FloatingPanel(glass, Modifier.weight(1f)) {
+                        Row(Modifier.fillMaxWidth().padding(2.dp), verticalAlignment = Alignment.CenterVertically) {
+                            backButton()
+                            contents()
+                        }
+                    }
+                    Spacer(Modifier.width(edge.gap))
+                    FloatingPanel(glass, Modifier.weight(1f)) {
+                        Row(Modifier.fillMaxWidth().padding(2.dp), horizontalArrangement = Arrangement.SpaceEvenly,
+                            verticalAlignment = Alignment.CenterVertically) {
+                            previous()
+                            nextAndSave()
+                        }
+                    }
+                }
+            } else {
+                FloatingPanel(glass, panel) {
+                    Row(Modifier.fillMaxWidth().padding(2.dp), verticalAlignment = Alignment.CenterVertically) {
+                        backButton()
+                        previous()
+                        contents()
+                        nextAndSave()
+                    }
+                }
+            }
         }
         LazyColumn(Modifier.weight(1f).padding(start = left, end = right).widthIn(max = 760.dp).fillMaxWidth(),
             state = scroll,
