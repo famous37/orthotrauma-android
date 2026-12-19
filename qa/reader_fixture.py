@@ -37,5 +37,6 @@ anchor="override fun shouldInterceptRequest(view:WebView,r:WebResourceRequest):W
 assert text.count(anchor)==1
 source.write_text(text.replace(anchor,anchor+'''
        if (BuildConfig.DEBUG && r.isForMainFrame && r.url.toString() == SITE + "p/blog-page_20.html") {
+        android.util.Log.i("ReaderFixture","serving offline reader HTML")
         return WebResourceResponse("text/html","UTF-8",ctx.assets.open("reader-test.html"))
        }'''))

@@ -167,7 +167,10 @@ def browser_article(theme):
     tap(n,"Про автора","About the author")
     time.sleep(3)
     n=snap(theme+"-web-start")
-    assert any("Тестова сторінка" in node["text"] for node in n), "fixture missing"
+    # WebView can expose a single accessibility node without its DOM children.
+    # Confirm that our resource was served, then locate the actual native view.
+    assert b"serving offline reader HTML" in adb("logcat","-d","-s","ReaderFixture:I")
+    assert any(node["class"]=="android.webkit.WebView" for node in n), "WebView missing"
     swipe(n)
     n=snap(theme+"-web-reading")
     assert not pick(n,*brand) and not pick(n,*home)
