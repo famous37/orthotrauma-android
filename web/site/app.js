@@ -422,8 +422,11 @@ function appendGuidePlate(root,plate){
  const badge=image('ic_zoom_in');
  badge.classList.add('plate-zoom');
  badge.setAttribute('aria-hidden','true');
- const heading=h('h3',l(plate.title));
- heading.append(badge);
+ const zoom=button(l(plate.title),()=>openIllustration(panel,img,l(plate.title),caption));
+ zoom.className='plate-title';
+ zoom.setAttribute('aria-label',open.getAttribute('aria-label'));
+ zoom.append(append(h('span',null,'zoom-well'),badge));
+ const heading=append(h('h3'),zoom);
  open.append(img);
  root.append(append(panel,heading,open,caption));
 }

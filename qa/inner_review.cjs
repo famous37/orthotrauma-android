@@ -100,6 +100,7 @@ async function review(page,width,locale,check){
  await page.waitForFunction(()=>getComputedStyle(document.getElementById('nav')).opacity==='1');
  await page.waitForFunction(()=>getComputedStyle(document.querySelector('header')).opacity==='1' &&
     document.querySelector('.reader-tools').getBoundingClientRect().top>=65);
+ await page.waitForFunction(()=>document.querySelector("header").getBoundingClientRect().top===0 && document.getElementById("nav").getBoundingClientRect().bottom<=innerHeight);
  assert.ok((await header.boundingBox()).y>=0 && resting>=65);
  assert.ok(await dock.evaluate(n=>n.getBoundingClientRect().bottom<=innerHeight));
  await scrolled(100);
