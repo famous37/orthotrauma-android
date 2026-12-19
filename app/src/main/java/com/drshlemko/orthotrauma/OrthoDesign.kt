@@ -24,8 +24,8 @@ import androidx.compose.ui.unit.sp
 internal object OrthoUi {
     val ActionIcon = 24.dp
     val NavigationIcon = 26.dp
-    val MedicalIcon = 28.dp
-    val ListIconSlot = 40.dp
+    val MedicalIcon = 26.dp
+    val ListIconSlot = 42.dp
     val SmallIcon = 20.dp
     val Chevron = SmallIcon
     val Radio = ActionIcon
@@ -35,14 +35,16 @@ internal object OrthoUi {
     val ListHorizontalPadding = 8.dp
     val ListVerticalPadding = 9.dp
     val ListDividerInset = ListHorizontalPadding + ListIconSlot + ListIconGap
+    val HeaderGap = 8.dp
+    val HeaderHeight = TouchTarget + HeaderGap * 2
     val DockHeight = 58.dp
     val DockGap = 12.dp
     val DockClearance = DockHeight + DockGap * 2
     val BrandSize = 38.dp
     val ScreenPadding = 16.dp
     val FieldRadius = 16.dp
-    const val LightChromeAlpha = .81f
-    const val DarkChromeAlpha = .83f
+    const val LightChromeAlpha = .91f
+    const val DarkChromeAlpha = .92f
 
     fun typography(fontPercent: Int): Typography {
         val factor = fontPercent.coerceIn(85, 130) / 100f
@@ -107,7 +109,7 @@ internal fun OrthoCard(
     Surface(modifier = modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp),
         color = colors.surface, contentColor = colors.onSurface,
         border = BorderStroke(1.dp, colors.outline.copy(alpha = .25f))) {
-        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp),
+        Column(Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(8.dp),
             content = content)
     }
 }
@@ -144,10 +146,10 @@ internal fun OrthoListRow(
     val colors = MaterialTheme.colorScheme
     Surface(shape = RoundedCornerShape(18.dp),
         color = if (highlighted) colors.primaryContainer else colors.surface,
-        border = BorderStroke(1.dp, colors.outline.copy(alpha = .25f)), contentColor = colors.onSurface) {
+        border = BorderStroke(1.dp, if (highlighted) colors.primary.copy(alpha = .24f) else colors.outline.copy(alpha = .21f)), contentColor = colors.onSurface) {
         Row(Modifier.fillMaxWidth().padding(end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             Row(Modifier.weight(1f).clickable(onClick = onClick).heightIn(min = 68.dp)
-                .padding(start = 10.dp, end = 4.dp, top = 10.dp, bottom = 10.dp),
+                .padding(start = 10.dp, end = 7.dp, top = 11.dp, bottom = 11.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Surface(shape = RoundedCornerShape(13.dp),
@@ -160,7 +162,7 @@ internal fun OrthoListRow(
                         color = colors.onSurfaceVariant)
                 }
                 if (accessory == null) OrthoIcon(R.drawable.ic_chevron, null,
-                    tint = colors.onSurfaceVariant, size = OrthoUi.Chevron)
+                    tint = colors.primary.copy(alpha = .8f), size = OrthoUi.Chevron)
             }
             accessory?.invoke()
         }

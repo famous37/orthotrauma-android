@@ -23,6 +23,20 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 
+// Menus, site search and archive pages are destinations, not reading surfaces.
+internal fun isReadingPath(path: String): Boolean {
+    val page = path.trim('/').lowercase()
+    return page.isNotEmpty() && page !in setOf("index.html", "search", "p/dr.html",
+        "p/blog-page_23.html", "p/human-anatomy-atlas-muscles-vessels.html", "p/blog-page_19.html") &&
+        !page.startsWith("search/") && !page.startsWith("label/") &&
+        !page.endsWith("_archive.html") && !page.matches(Regex("""\d{4}(/\d{1,2})?"""))
+}
+
+@Composable
+internal fun rememberBarPosition(visible: Boolean): State<Float> =
+    animateFloatAsState(if (visible) 1f else 0f,
+        animationSpec = tween(if (visible) 210 else 260), label = "reading controls")
+
 /** Changing the dock must not resize a WebView or change the scroll position. */
 internal class DockMotion(density: Float) {
     private val hide = 32f * density
@@ -62,7 +76,13 @@ internal fun ObserveDockScroll(state: LazyListState, setVisible: (Boolean) -> Un
                 -1 -> y - size - offset
                 else -> if (i > index) Int.MAX_VALUE else Int.MIN_VALUE
             }
-            motion.change(delta.toFloat(), i == 0 && y <= motion.top)?.let { send(it) }
+            // A direct contents or arrow jump already selected the appropriate bar state.
+            if (!state.isScrollInProgress && i != index && y == 0) {
+                motion.reset()
+                send(i == 0)
+            } else {
+                motion.change(delta.toFloat(), i == 0 && y <= motion.top)?.let { send(it) }
+            }
             index = i
             offset = y
             extent = size
@@ -71,8 +91,9 @@ internal fun ObserveDockScroll(state: LazyListState, setVisible: (Boolean) -> Un
 }
 
 internal fun edgeShade(base: Color, atTop: Boolean): Brush {
-    val dim = if (base.luminance() < .5f) .23f else .065f
-    val stops = listOf(Color.Black.copy(alpha = dim), base.copy(alpha = .28f), Color.Transparent)
+    val dark = base.luminance() < .5f
+    val outer = androidx.compose.ui.graphics.lerp(base, Color.Black, if (dark) .29f else .065f)
+    val stops = listOf(outer, base.copy(alpha = .87f), base.copy(alpha = .46f), base.copy(alpha = 0f))
     return Brush.verticalGradient(if (atTop) stops else stops.reversed())
 }
 
@@ -82,19 +103,18 @@ internal fun FloatingPanel(
 ) {
     val colors = MaterialTheme.colorScheme
     Surface(modifier = modifier, shape = RoundedCornerShape(50), color = glass,
-        contentColor = colors.onSurface, border = BorderStroke(1.dp, colors.onSurface.copy(alpha = .13f)),
-        shadowElevation = 3.dp, content = content)
+        contentColor = colors.onSurface, border = BorderStroke(1.dp, colors.onSurface.copy(alpha = .10f)),
+        shadowElevation = 2.dp, content = content)
 }
 
 @Composable
 internal fun FloatingDock(
-    page: String, lang: String, glass: Color, visible: Boolean,
+    page: String, lang: String, glass: Color, progress: State<Float>,
     home: () -> Unit, browser: () -> Unit, saved: () -> Unit, tools: () -> Unit
 ) {
     val colors = MaterialTheme.colorScheme
     val uk = lang == "uk"
-    val position by animateFloatAsState(if (visible) 1f else 0f,
-        animationSpec = tween(if (visible) 210 else 260), label = "dock visibility")
+    val gone by remember(progress) { derivedStateOf { progress.value == 0f } }
     BoxWithConstraints(
         Modifier.fillMaxWidth()
             .background(edgeShade(colors.background, atTop = false))
@@ -104,11 +124,12 @@ internal fun FloatingDock(
         contentAlignment = Alignment.Center
     ) {
         val width = ((maxWidth + 24.dp) * .72f).coerceIn(240.dp, 336.dp).coerceAtMost(maxWidth)
-        if (position == 0f) {
+        if (gone) {
             Spacer(Modifier.height(OrthoUi.DockHeight))
             return@BoxWithConstraints
         }
         FloatingPanel(glass, Modifier.width(width).height(OrthoUi.DockHeight).graphicsLayer {
+            val position = progress.value
             alpha = position
             translationY = (1f - position) * (size.height + 28.dp.toPx())
             scaleX = .95f + .05f * position

@@ -22,6 +22,11 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.foundation.layout.*
+import androidx.compose.runtime.State
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.zIndex
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.sp
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
@@ -338,7 +343,7 @@ internal fun LazyListScope.libraryRows(
 
 @Composable
 internal fun OfflineReader(
-    entry: LibraryItem, lang: String, insets: PaddingValues, favorite: Boolean,
+    entry: LibraryItem, lang: String, insets: PaddingValues, favorite: Boolean, bars: State<Float>,
     onBack: () -> Unit, onToggle: () -> Unit, onDock: (Boolean) -> Unit, onSource: (String) -> Unit
 ) {
     val guide = entry.guide ?: return
@@ -372,7 +377,10 @@ internal fun OfflineReader(
     }
     var showIndex by rememberSaveable(entry.key) { mutableStateOf(false) }
     fun jump(index: Int) {
-        if (index in labels.indices) scope.launch { scroll.scrollToItem(index) }
+        if (index in labels.indices) scope.launch {
+            scroll.scrollToItem(index)
+            onDock(index == 0)
+        }
     }
     if (showIndex) {
         ReaderIndex(labels, current, uk, { showIndex = false }) { index ->
@@ -380,10 +388,21 @@ internal fun OfflineReader(
             jump(index)
         }
     }
+    // Only the toolbar moves. The initial brand space belongs to the title item,
+    // so hiding the bars never moves a paragraph or resizes the scroll viewport.
+    val safeTop = (insets.calculateTopPadding() - OrthoUi.HeaderHeight).coerceAtLeast(0.dp)
     Column(Modifier.fillMaxHeight().widthIn(max = 760.dp).fillMaxWidth()
-        .padding(top = insets.calculateTopPadding())) {
-        FloatingPanel(colors.surfaceVariant.copy(alpha = .86f), Modifier.align(Alignment.CenterHorizontally)
-            .padding(horizontal = 10.dp, vertical = 4.dp).widthIn(max = 560.dp).fillMaxWidth()) {
+        .padding(top = safeTop, start = insets.calculateLeftPadding(androidx.compose.ui.unit.LayoutDirection.Ltr),
+            end = insets.calculateRightPadding(androidx.compose.ui.unit.LayoutDirection.Ltr))) {
+        Box(Modifier.fillMaxWidth().zIndex(1f).offset {
+            IntOffset(0, (OrthoUi.HeaderHeight.toPx() * bars.value).toInt())
+        }.drawBehind {
+            val cover = OrthoUi.HeaderHeight.toPx() * bars.value
+            drawRect(colors.background, topLeft = Offset(0f, -cover),
+                size = androidx.compose.ui.geometry.Size(size.width, size.height + cover))
+        }.padding(horizontal = 12.dp, vertical = 5.dp), contentAlignment = Alignment.Center) {
+        FloatingPanel(colors.surface, Modifier.widthIn(max = 560.dp).fillMaxWidth()) {
+        Box(Modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth().padding(3.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) { OrthoIcon(R.drawable.ic_back, if (uk) "Назад" else "Back") }
             IconButton(onClick = { jump(current - 1) }, enabled = current > 0) {
@@ -392,12 +411,15 @@ internal fun OfflineReader(
             }
             FilledTonalButton(onClick = { showIndex = true },
                 modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                shape = RoundedCornerShape(22.dp),
+                shape = RoundedCornerShape(24.dp),
+                colors = ButtonDefaults.filledTonalButtonColors(containerColor = colors.primaryContainer,
+                    contentColor = colors.onPrimaryContainer),
                 contentPadding = PaddingValues(horizontal = 3.dp, vertical = 2.dp)) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(if (uk) "Зміст" else "Contents", style = type.labelLarge,
                         maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    if (current > 0) Text("$current / ${labels.lastIndex}", style = type.labelSmall)
+                    if (current > 0) Text("$current / ${labels.lastIndex}", style = type.labelSmall.copy(
+                        fontSize = 12.sp, lineHeight = 15.sp), maxLines = 1, color = colors.onPrimaryContainer)
                 }
             }
             IconButton(onClick = { jump(current + 1) }, enabled = current < labels.lastIndex) {
@@ -405,14 +427,20 @@ internal fun OfflineReader(
             }
             FavoriteButton(title, favorite, lang, onToggle)
         }
+        if (current > 0) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = 28.dp)
+            .height(2.dp).clip(RoundedCornerShape(50)).background(colors.primary.copy(alpha = .10f))) {
+            Box(Modifier.fillMaxHeight().fillMaxWidth(current.toFloat() / labels.lastIndex)
+                .clip(RoundedCornerShape(50)).background(colors.primary))
         }
-        LinearProgressIndicator(progress = { current.toFloat() / labels.lastIndex },
-            modifier = Modifier.align(Alignment.CenterHorizontally).widthIn(max = 500.dp).fillMaxWidth().padding(horizontal = 26.dp).height(2.dp))
+        }
+        }
+        }
         LazyColumn(Modifier.weight(1f).fillMaxWidth(),
             state = scroll,
             contentPadding = OrthoScrollPadding(PaddingValues(bottom = insets.calculateBottomPadding())),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item {
+                Spacer(Modifier.height(OrthoUi.HeaderHeight))
                 Text(title, style = type.headlineSmall)
                 Spacer(Modifier.height(6.dp))
                 Text((if (uk) "Офлайн · Переглянуто " else "Offline · Reviewed ") + date,
@@ -424,25 +452,37 @@ internal fun OfflineReader(
                         else -> null
                     }
                     if (caption != null) {
-                        TextButton(onClick = { jump(index + 1) }) {
+                        FilledTonalButton(onClick = { jump(index + 1) },
+                            modifier = Modifier.padding(end = 6.dp),
+                            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)) {
                             Text(caption)
+                            Spacer(Modifier.width(6.dp))
+                            OrthoIcon(R.drawable.ic_chevron, null, size = 17.dp)
                         }
                     }
                 }
             }
             items(guide.sections) { section ->
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(section.title.get(lang), Modifier.semantics { heading() }, style = type.titleMedium, color = colors.primary)
+                    Text(section.title.get(lang), Modifier.semantics { heading() },
+                        style = type.titleMedium.copy(fontWeight = FontWeight.SemiBold,
+                            fontSize = type.bodyLarge.fontSize * 1.15f, lineHeight = type.bodyLarge.fontSize * 1.5f),
+                        color = colors.primary)
                     SelectionContainer { Text(section.annotatedBody(lang), style = type.bodyLarge.copy(lineHeight = type.bodyLarge.fontSize * 1.63f)) }
                     section.figure?.let { figure ->
                         OrthoCard {
                         val illustration = painterResource(figure.drawable)
                         var open by rememberSaveable(figure.drawable) { mutableStateOf(false) }
                         val enlarge = if (uk) "Збільшити схему" else "Enlarge diagram"
-                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp))
+                            .clickable(onClickLabel = enlarge) { open = true },
+                            verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             Text(figure.title.get(lang), Modifier.weight(1f), style = type.titleSmall)
-                            OrthoIcon(R.drawable.ic_zoom_in, null, tint = colors.primary, size = 20.dp)
+                            Box(Modifier.size(38.dp).clip(RoundedCornerShape(50)).background(colors.surfaceVariant),
+                                contentAlignment = Alignment.Center) {
+                                OrthoIcon(R.drawable.ic_zoom_in, null, tint = colors.primary, size = 21.dp)
+                            }
                         }
                         Image(illustration, figure.title.get(lang),
                             Modifier.align(Alignment.CenterHorizontally)

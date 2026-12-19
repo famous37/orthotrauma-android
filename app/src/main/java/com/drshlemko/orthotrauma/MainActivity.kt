@@ -40,6 +40,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalDensity
@@ -192,12 +193,17 @@ private val sections=listOf(
  var moreMenu by remember{mutableStateOf(false)}
  var canForward by remember{mutableStateOf(false)}
  val chrome=when {
-  theme=="amoled" -> Color(0xFF111D1F).copy(alpha=.85f)
+  theme=="amoled" -> Color(0xFF111D1F).copy(alpha=.93f)
   dark -> Color(0xFF1F343A).copy(alpha=OrthoUi.DarkChromeAlpha)
   else -> Color.White.copy(alpha=OrthoUi.LightChromeAlpha)
  }
  val earlyWebInsets=remember { runCatching { WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT) }.getOrDefault(false) }
  var dockVisible by remember{mutableStateOf(true)}
+ val webArticle = remember(currentUrl) { isReadingPath(Uri.parse(currentUrl).path.orEmpty()) }
+ val canCollapse = page=="reading" || (page=="web" && webArticle && browserError==null)
+ val bars = key(page,immersive) { rememberBarPosition(!canCollapse || dockVisible || moreMenu || immersive) }
+ val brandVisible by remember(bars){derivedStateOf{bars.value > 0f}}
+ val webControls by remember(bars){derivedStateOf{bars.value < .625f}}
  LaunchedEffect(page,immersive){dockVisible=true}
  var saved by remember{mutableStateOf(decodeSaved(prefs.getString("web_bookmarks",null)))}
  var history by remember{mutableStateOf(decodeSaved(prefs.getString("web_history",null)))}
@@ -314,7 +320,7 @@ private val sections=listOf(
  fun bookmark(){if(!trusted(Uri.parse(currentUrl)))return;saved=if(saved.any{it.url==currentUrl})saved.filterNot{it.url==currentUrl}else listOf(SavedPage(currentTitle,currentUrl))+saved;prefs.edit().putString("web_bookmarks",encodeSaved(saved)).apply()}
  fun search(){if(webQuery.isNotBlank())open(SITE+"search?q="+Uri.encode(webQuery.trim()))}
  fun share(){context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,currentTitle+"\n"+currentUrl),null))}
- val colors=if(dark)darkColorScheme(primary=accent,onPrimary=Color(0xFF103733),primaryContainer=Color(0xFF244B47),onPrimaryContainer=Color(0xFFC6F1E9),secondary=accent,secondaryContainer=Color(0xFF28413E),onSecondaryContainer=Color(0xFFD1E8E3),surface=bg,background=bg,onSurface=Color(0xFFE5F0EE),onBackground=Color(0xFFE5F0EE),surfaceVariant=panel,onSurfaceVariant=Color(0xFFD1E2DF),outline=Color(0xFF708984))else lightColorScheme(primary=accent,onPrimary=Color.White,primaryContainer=Color(0xFFD6EBE5),onPrimaryContainer=Color(0xFF144B45),secondary=accent,secondaryContainer=Color(0xFFDCECE7),onSecondaryContainer=Color(0xFF184842),surface=bg,background=bg,onSurface=Color(0xFF142B29),onBackground=Color(0xFF142B29),surfaceVariant=panel,onSurfaceVariant=Color(0xFF344D49),outline=Color(0xFF819994))
+ val colors=if(dark)darkColorScheme(primary=accent,onPrimary=Color(0xFF103733),primaryContainer=Color(0xFF244B47),onPrimaryContainer=Color(0xFFC6F1E9),secondary=accent,secondaryContainer=Color(0xFF28413E),onSecondaryContainer=Color(0xFFD1E8E3),surface=if(theme=="amoled")Color(0xFF0B1315) else Color(0xFF15262B),background=bg,onSurface=Color(0xFFE5F0EE),onBackground=Color(0xFFE5F0EE),surfaceVariant=panel,onSurfaceVariant=Color(0xFFD1E2DF),outline=Color(0xFF708984))else lightColorScheme(primary=accent,onPrimary=Color.White,primaryContainer=Color(0xFFD6EBE5),onPrimaryContainer=Color(0xFF144B45),secondary=accent,secondaryContainer=Color(0xFFDCECE7),onSecondaryContainer=Color(0xFF184842),surface=Color.White,background=bg,onSurface=Color(0xFF142B29),onBackground=Color(0xFF142B29),surfaceVariant=panel,onSurfaceVariant=Color(0xFF344D49),outline=Color(0xFF819994))
  val typography=remember(fontPercent){OrthoUi.typography(fontPercent)}
  MaterialTheme(colorScheme=colors,typography=typography){
  if (page == "web" && showGestures) {
@@ -360,10 +366,10 @@ private val sections=listOf(
   topBar={
    if(!immersive) {
     BoxWithConstraints(Modifier.fillMaxWidth()
-      .background(edgeShade(bg,atTop=true))
+      .then(if(page=="reading") Modifier else Modifier.background(edgeShade(bg,atTop=true)))
       .windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.displayCutout)
         .only(WindowInsetsSides.Top+WindowInsetsSides.Horizontal))
-      .padding(horizontal=OrthoUi.ScreenPadding,vertical=8.dp),contentAlignment=Alignment.Center) {
+      .padding(horizontal=OrthoUi.ScreenPadding,vertical=OrthoUi.HeaderGap),contentAlignment=Alignment.Center) {
      val room=maxWidth
      val webPage=page=="web"
      val titleBudget=(68 + 112 * LocalDensity.current.fontScale.coerceAtLeast(1f)).dp
@@ -372,7 +378,14 @@ private val sections=listOf(
      val favoritePage=saved.any{it.url==currentUrl}
      val bookmarkIcon=if(favoritePage) R.drawable.ic_bookmark_on else R.drawable.ic_bookmark
      val bookmarkLabel=if(favoritePage)t("Видалити закладку","Remove bookmark") else t("Додати закладку","Add bookmark")
-     Row(Modifier.widthIn(max=900.dp - OrthoUi.ScreenPadding * 2).fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
+     // Keep the measured top inset constant for the reader and WebView.
+     Box(Modifier.widthIn(max=900.dp - OrthoUi.ScreenPadding * 2).fillMaxWidth()
+       .height(OrthoUi.TouchTarget),contentAlignment=Alignment.CenterEnd) {
+     if(brandVisible) {
+     Row(Modifier.fillMaxWidth().graphicsLayer {
+       alpha=bars.value
+       translationY=(bars.value-1f)*(size.height+16.dp.toPx())
+     },verticalAlignment=Alignment.CenterVertically) {
       Box(Modifier.weight(1f),contentAlignment=Alignment.CenterStart) {
        FloatingPanel(chrome) {
         val gesture=if(webPage)Modifier.historySwipe(::historyStep) else Modifier.clickable { goHome() }
@@ -425,12 +438,25 @@ private val sections=listOf(
        }
       }
      }
+     }
+     if(webPage && webControls && !moreMenu) {
+      FloatingPanel(chrome, Modifier.graphicsLayer { alpha=(1f-bars.value*1.6f).coerceAtLeast(0f) }) {
+       Row(verticalAlignment=Alignment.CenterVertically) {
+        ChromeIcon(R.drawable.ic_back,t("Назад","Back")){back()}
+        IconButton(onClick={historyStep(1)},enabled=canForward) {
+         OrthoIcon(R.drawable.ic_forward,t("Вперед","Forward"))
+        }
+        ChromeIcon(bookmarkIcon,bookmarkLabel,tint=if(favoritePage)accent else colors.onSurface){bookmark()}
+       }
+      }
+     }
+     }
     }
    }
   },
   bottomBar={
    if(!immersive) {
-    FloatingDock(page,lang,chrome,visible=dockVisible,home=::goHome,
+    FloatingDock(page,lang,chrome,progress=bars,home=::goHome,
        browser={keyboard?.hide();if(page=="browser")scope.launch{browserState.animateScrollToItem(0)};page="browser"},
        saved={keyboard?.hide();page="saved"},
        tools={if(page!="calculators")calculatorList()})
@@ -466,6 +492,7 @@ private val sections=listOf(
      settings.builtInZoomControls=true;settings.displayZoomControls=false;settings.textZoom=fontPercent;settings.standardFontFamily="sans-serif";settings.sansSerifFontFamily="sans-serif"
      settings.cacheMode=WebSettings.LOAD_DEFAULT
      val motion=DockMotion(resources.displayMetrics.density)
+     var articlePage=isReadingPath(Uri.parse(currentUrl).path.orEmpty())
      var lastTouch=0L
      var pinching=false
      setOnTouchListener{_,event->
@@ -476,7 +503,7 @@ private val sections=listOf(
       false
      }
      setOnScrollChangeListener{_,_,y,_,oldY->
-      if(pinching || web !== this)return@setOnScrollChangeListener
+      if(!articlePage || pinching || web !== this || full || moreMenu)return@setOnScrollChangeListener
       val nearStart=y<=motion.top
       if(nearStart || SystemClock.uptimeMillis()-lastTouch<900) {
        motion.change((y-oldY).toFloat(),nearStart)?.let { dockVisible=it }
@@ -522,6 +549,7 @@ private val sections=listOf(
        if(!BrowserPolicy.embedded(url)) {
         view.stopLoading();browserError="blocked";progress=100;dockVisible=true;return
        }
+       articlePage=isReadingPath(Uri.parse(url).path.orEmpty())
        currentUrl=url;request=url;browserError=null;progress=0;dockVisible=true;motion.reset();lastTouch=0L
       }
       override fun onPageFinished(view:WebView,url:String){
@@ -536,7 +564,13 @@ private val sections=listOf(
       override fun doUpdateVisitedHistory(view:WebView,url:String,isReload:Boolean){
        if(web!==view)return
        canForward=view.canGoForward()
-       if(BrowserPolicy.embedded(url)){currentUrl=url;request=url}
+       if(BrowserPolicy.embedded(url)){
+        if(Uri.parse(currentUrl).path!=Uri.parse(url).path){
+         articlePage=isReadingPath(Uri.parse(url).path.orEmpty())
+         motion.reset();lastTouch=0L;dockVisible=true
+        }
+        currentUrl=url;request=url
+       }
       }
       private fun failure(view:WebView,r:WebResourceRequest,kind:String) {
        if(web!==view || !r.isForMainFrame)return
@@ -655,12 +689,11 @@ private val sections=listOf(
    }
   } else if (page == "reading" && article != null) {
    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-    OfflineReader(article, lang, padding, article.key in favorites,
+    OfflineReader(article, lang, padding, article.key in favorites, bars,
      onBack = ::back, onToggle = { toggleFavorite(article.key) }, onDock = { dockVisible=it },
      onSource = { context.openExternal(it) })
    }
   } else {
-   if(page=="browser")ObserveDockScroll(browserState){dockVisible=it}
    val otherState = key(page) { rememberLazyListState() }
    val state = when(page) {
     "home" -> homeState
@@ -718,7 +751,7 @@ private val sections=listOf(
     }
     }
    } else if (page=="browser") {
-    item { Text(t("Браузер","Browser"),style=typography.headlineSmall) }
+    item { DirectoryHeading(t("Браузер","Browser"),lang,::back) }
     item {
      OutlinedTextField(webQuery,{webQuery=it},Modifier.fillMaxWidth(),singleLine=true,
       shape=RoundedCornerShape(OrthoUi.FieldRadius),
