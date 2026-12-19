@@ -4,7 +4,9 @@ import xml.etree.ElementTree as ET
 root = pathlib.Path("app/src/main/res/drawable")
 ns = "{http://schemas.android.com/apk/res/android}"
 files = sorted(p for p in root.glob("*.xml") if p.name.startswith(("ic_", "nav_")) and p.name != "ic_launcher.xml")
-assert len(files) == 68, f"Expected 68 functional icons, found {len(files)}"
+selected = {f"nav_selected_{name}" for name in ("home","web","saved","calc")}
+assert {p.stem for p in files if p.stem.startswith("nav_selected_")} == selected
+assert len(files) == 68 + len(selected), f"Expected 68 outlines and four selected icons, found {len(files)}"
 assert {"ic_sun", "ic_moon"} <= {p.stem for p in files}
 assert len([p for p in files if p.name.startswith("nav_bottom_")]) == 5
 for file in files:
@@ -15,9 +17,14 @@ for file in files:
     assert len(tree) > 0, file
     for path in tree:
         assert path.tag == "path", file
-        for key, value in {"fillColor":"#00000000","strokeColor":"#FFFFFFFF","strokeWidth":"1.8","strokeLineCap":"round","strokeLineJoin":"round"}.items():
+        if file.stem in selected:
+            assert path.get(ns+"strokeColor") is None, file
+            paint = {"fillColor":"#FFFFFFFF"}
+        else:
+            paint = {"fillColor":"#00000000","strokeColor":"#FFFFFFFF","strokeWidth":"1.8","strokeLineCap":"round","strokeLineJoin":"round"}
+        for key, value in paint.items():
             assert path.get(ns + key) == value, (file, key)
         assert path.get(ns + "pathData"), file
 for key in ["home","web","saved","settings","calc"]:
     assert (root/f"nav_bottom_{key}.xml").read_bytes() == (root/f"nav_{key}.xml").read_bytes()
-print(f"Verified {len(files)} uniform outline icons.")
+print(f"Verified {len(files)} shared icons including four solid tab states.")

@@ -369,15 +369,30 @@ private val sections=listOf(
       .background(Brush.verticalGradient(listOf(bg,Color.Transparent)))
       .windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.displayCutout)
         .only(WindowInsetsSides.Top+WindowInsetsSides.Horizontal))
-      .padding(horizontal=12.dp,vertical=8.dp),contentAlignment=Alignment.Center) {
+      .padding(horizontal=OrthoUi.ScreenPadding,vertical=8.dp),contentAlignment=Alignment.Center) {
      val room=maxWidth
      val webPage=page=="web"
-     val showBack=webPage && room>=314.dp
-     val showPin=webPage && room>=374.dp
+     val titleBudget=(68 + 112 * LocalDensity.current.fontScale.coerceAtLeast(1f)).dp
+     val showBack=webPage && room>=titleBudget + 144.dp
+     val showPin=webPage && room>=titleBudget + 192.dp
      val favoritePage=saved.any{it.url==currentUrl}
      val bookmarkIcon=if(favoritePage) R.drawable.ic_bookmark_on else R.drawable.ic_bookmark
      val bookmarkLabel=if(favoritePage)t("Видалити закладку","Remove bookmark") else t("Додати закладку","Add bookmark")
-     Row(Modifier.widthIn(max=900.dp).fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
+     Row(Modifier.widthIn(max=900.dp - OrthoUi.ScreenPadding * 2).fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
+      Box(Modifier.weight(1f),contentAlignment=Alignment.CenterStart) {
+       FloatingPanel(chrome) {
+        val gesture=if(webPage)Modifier.historySwipe(::historyStep) else Modifier.clickable { goHome() }
+        Row(gesture.height(48.dp).padding(start=5.dp,end=14.dp),verticalAlignment=Alignment.CenterVertically,
+          horizontalArrangement=Arrangement.spacedBy(6.dp)) {
+         Image(painterResource(R.drawable.brand_tree),null,Modifier.size(if(room<332.dp)32.dp else OrthoUi.BrandSize)
+          .clip(RoundedCornerShape(50)).background(Color(0xFFF3F9F7)))
+         Text("OrthoTrauma",maxLines=1,overflow=TextOverflow.Ellipsis,
+          style=typography.titleMedium,fontSize=if(room<350.dp)15.sp else 17.sp,
+          fontWeight=FontWeight.SemiBold,letterSpacing=(-.3).sp)
+        }
+       }
+      }
+      Spacer(Modifier.width(8.dp))
       FloatingPanel(chrome) {
        Row(verticalAlignment=Alignment.CenterVertically) {
         TextButton(onClick={mode=if(lang=="uk")"en" else "uk";prefs.edit().putString("language",mode).apply()},
@@ -412,20 +427,6 @@ private val sections=listOf(
            leadingIcon={OrthoIcon(R.drawable.nav_bottom_settings,null)},
            onClick={moreMenu=false;keyboard?.hide();if(page!="settings"){settingsOrigin=page;page="settings"}})
          }
-        }
-       }
-      }
-      Spacer(Modifier.width(8.dp))
-      Box(Modifier.weight(1f),contentAlignment=Alignment.CenterEnd) {
-       FloatingPanel(chrome) {
-        val gesture=if(webPage)Modifier.historySwipe(::historyStep) else Modifier.clickable { goHome() }
-        Row(gesture.height(48.dp).padding(start=7.dp,end=13.dp),verticalAlignment=Alignment.CenterVertically,
-          horizontalArrangement=Arrangement.spacedBy(6.dp)) {
-         Image(painterResource(R.drawable.brand_tree),null,Modifier.size(34.dp)
-          .clip(RoundedCornerShape(50)).background(Color(0xFFF3F9F7)).padding(2.dp))
-         Text("OrthoTrauma",maxLines=1,overflow=TextOverflow.Ellipsis,
-          style=typography.titleMedium,fontSize=if(room<350.dp)15.sp else 17.sp,
-          fontWeight=FontWeight.SemiBold,letterSpacing=(-.3).sp)
         }
        }
       }

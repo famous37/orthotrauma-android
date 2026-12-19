@@ -796,15 +796,16 @@ function nav(page){
  n.replaceChildren();
  n.setAttribute('aria-label',t('Навігація','Navigation'));
  for(const [id,uk,en,icon] of [
-  ['home','Головна','Home','nav_bottom_home'],
-  ['website','Браузер','Browser','nav_bottom_web'],
-  ['saved','Обране','Saved','nav_bottom_saved'],
-  ['calculators','Шкали','Scores','nav_bottom_calc']
+  ['home','Головна','Home','home'],
+  ['website','Браузер','Browser','web'],
+  ['saved','Обране','Saved','saved'],
+  ['calculators','Шкали й калькулятори','Scores and calculators','calc']
  ]){
   const a=link('','#'+id);
-  append(a,image(icon),h('span',t(uk,en)));
-  if(page===id)a.setAttribute('aria-current','page');
-  if(id==='calculators')a.setAttribute('aria-label',t('Шкали й калькулятори','Scores and calculators'));
+  const active=page===id;
+  a.setAttribute('aria-label',t(uk,en));
+  a.append(image((active?'nav_selected_':'nav_bottom_')+icon));
+  if(active)a.setAttribute('aria-current','page');
   a.onclick=()=>{
    if(location.hash==='#'+id || (!location.hash&&id==='home')){
     if(id==='home'&&queries.home){queries.home='';render()}

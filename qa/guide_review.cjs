@@ -135,21 +135,35 @@ fs.mkdirSync('review',{recursive:true});
     await page.evaluate(({scale,theme,locale})=>{lang=locale; font=scale*100; globalThis.setPalette=theme;},{scale,theme,locale});
     await page.evaluate(()=>{theme=globalThis.setPalette});
     await page.evaluate(()=>{render();window.scrollTo(0,0)});
+    const verifyDock=async id=>{
+     const tabs=page.locator('#nav a');
+     assert.deepEqual(await tabs.allTextContents(),['','','','']);
+     assert.deepEqual(await tabs.evaluateAll(as=>as.map(a=>a.getAttribute('aria-label'))),locale==='uk'?
+      ['Головна','Браузер','Обране','Шкали й калькулятори']:['Home','Browser','Saved','Scores and calculators']);
+     assert.ok(await tabs.evaluateAll((as,id)=>as.every(a=>{
+      const selected=a.hash==='#'+id, glyph=a.querySelector('.glyph');
+      return (a.getAttribute('aria-current')==='page')===selected && a.children.length===1 &&
+        glyph.getBoundingClientRect().width>=24 && glyph.getAttribute('aria-hidden')==='true' &&
+        decodeURIComponent(glyph.style.getPropertyValue('--icon')).includes(selected?'stroke="none"':'fill="none"');
+     }),id),'icon-only navigation with matching selected glyph for '+id);
+    };
     const go=async id=>{
      await page.locator('#nav a[href="#'+id+'"]').click();
      await page.waitForSelector('#nav a[aria-current][href="#'+id+'"]');
+     await verifyDock(id);
     };
     assert.equal(await page.locator('.launchers .row').count(),4);
     assert.equal(await page.locator('main a[href^="http"]').count(),0);
     assert.equal(await page.locator('#nav a').count(),4);
+    await verifyDock('home');
     assert.ok(await page.evaluate(()=>{
       const rect=q=>document.querySelector(q).getBoundingClientRect();
       const n=rect('#nav');
       return n.left>7 && innerWidth-n.right>7 && n.bottom<innerHeight-6 &&
-       rect('.actions').right<rect('.brand').left && rect('.brand').right<innerWidth &&
-       Array.from(document.querySelectorAll('#nav a')).every(a=>a.offsetWidth>=46 && a.scrollWidth<=a.offsetWidth+1 && a.offsetHeight>=48) &&
+       rect('.brand').left>0 && rect('.brand').right<rect('.actions').left && rect('.actions').right<innerWidth &&
+       Array.from(document.querySelectorAll('#nav a')).every(a=>a.offsetWidth>=48 && a.scrollWidth<=a.offsetWidth+1 && a.offsetHeight>=48) &&
        Array.from(document.querySelectorAll('.glyph')).every(g=>g.style.getPropertyValue('--icon'));
-    }),'floating navigation and visible labels at '+width+' '+locale);
+    }),'brand on the left and icon-only dock at '+width+' '+locale);
     const contrast=async()=>assert.ok(await page.evaluate(()=>{
       function luminance(color){
        const rgb=color.match(/[\d.]+/g).slice(0,3).map(c=>Number(c)/255)
@@ -175,12 +189,18 @@ fs.mkdirSync('review',{recursive:true});
     await page.click('#actions');
     await page.click('#options button');
     await page.click('#actions');
+    assert.ok(await page.locator('#options').evaluate(el=>{
+     const box=el.getBoundingClientRect(),actions=el.parentElement.getBoundingClientRect();
+     return box.left>=0 && box.right<=innerWidth && Math.abs(box.right-actions.right)<2 && box.bottom<=innerHeight;
+    }),'actions menu aligned at right, inside viewport');
+    if(width===390)await page.screenshot({path:'review/actions-'+locale+'.png'});
     await page.keyboard.press('Escape');
     assert.equal(await page.locator('#options').isVisible(),false);
     await page.click('#actions');
     await page.click('#options a');
     await page.waitForSelector('main input[type=range]');
     await check('settings');
+    await go('calculators');
     await go('website');
     assert.equal(await page.locator('.online-row').count(),6);
     assert.equal(await page.locator('a[href$="blog-page_23.html"] strong').textContent(),locale==='uk'?'Бібліотека':'Library');
@@ -207,7 +227,7 @@ fs.mkdirSync('review',{recursive:true});
     await page.locator('.pin').nth(1).click();
     await page.fill('.web-search input','');
     await go('home');
-    console.log('PASS floating navigation, local menu, browser and saved links',width,locale);
+    console.log('PASS brand left, actions right, four icon-only tabs, local menu and saved links',width,locale);
     for(const a of data.articles){
       await page.evaluate(id=>{const m=document.getElementById('main');m.replaceChildren();appearance();article(m,id,false)},a.id);
       assert.equal(await page.locator('article h1').textContent(),a.title[locale]);

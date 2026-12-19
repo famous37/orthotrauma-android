@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.sp
 /** Shared visual tokens for native screens. System font scaling remains enabled. */
 internal object OrthoUi {
     val ActionIcon = 24.dp
-    val NavigationIcon = 24.dp
+    val NavigationIcon = 26.dp
     val MedicalIcon = 28.dp
     val ListIconSlot = 40.dp
     val SmallIcon = 20.dp
@@ -32,12 +32,12 @@ internal object OrthoUi {
     val ListHorizontalPadding = 8.dp
     val ListVerticalPadding = 9.dp
     val ListDividerInset = ListHorizontalPadding + ListIconSlot + ListIconGap
-    val DockHeight = 64.dp
-    val DockGap = 10.dp
+    val DockHeight = 58.dp
+    val DockGap = 12.dp
     val DockClearance = DockHeight + DockGap * 2
-    val BrandSize = 40.dp
+    val BrandSize = 38.dp
     val ScreenPadding = 16.dp
-    val FieldRadius = 14.dp
+    val FieldRadius = 16.dp
     const val LightChromeAlpha = .81f
     const val DarkChromeAlpha = .83f
 
@@ -192,30 +192,30 @@ internal fun StartModules(
         val action = when(i) { 0 -> onDuty; 1 -> onAtlas; 2 -> onTools; else -> onLibrary }
         Surface(
             modifier = modifier,
-            shape = RoundedCornerShape(16.dp),
-            color = if (i == 0) colors.primaryContainer.copy(alpha=.72f) else colors.surface,
-            border = BorderStroke(1.dp, if (i == 0) colors.primary.copy(alpha=.35f) else colors.outline.copy(alpha=.33f)),
+            shape = RoundedCornerShape(18.dp),
+            color = if (i == 0) colors.primaryContainer else colors.surface,
+            border = BorderStroke(1.dp, if (i == 0) colors.primaryContainer else colors.outline.copy(alpha=.26f)),
             onClick = action
         ) {
-            Row(Modifier.fillMaxWidth().heightIn(min=74.dp).padding(horizontal=12.dp,vertical=10.dp),
+            Row(Modifier.fillMaxWidth().heightIn(min=80.dp).padding(12.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-                Surface(shape=RoundedCornerShape(12.dp),color=if(i==0) colors.primary else colors.surfaceVariant) {
-                    Box(Modifier.size(42.dp),contentAlignment=Alignment.Center) {
-                        OrthoIcon(icon, null, tint=if(i==0) colors.onPrimary else colors.primary, size=26.dp)
+                Surface(shape=RoundedCornerShape(14.dp),color=if(i==0) colors.primary else colors.surfaceVariant) {
+                    Box(Modifier.size(44.dp),contentAlignment=Alignment.Center) {
+                        OrthoIcon(icon, null, tint=if(i==0) colors.onPrimary else colors.primary, size=27.dp)
                     }
                 }
                 Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(2.dp)) {
-                    Text(title,style=type.titleMedium,color=colors.onSurface)
+                    Text(title,style=type.titleMedium,fontWeight=FontWeight.SemiBold,color=colors.onSurface)
                     Text(detail,style=type.bodySmall,color=colors.onSurfaceVariant)
                 }
-                OrthoIcon(R.drawable.ic_chevron,null,tint=colors.primary,size=OrthoUi.Chevron)
+                OrthoIcon(R.drawable.ic_chevron,null,tint=colors.onSurfaceVariant.copy(alpha=.78f),size=17.dp)
             }
         }
     }
     val scale=androidx.compose.ui.platform.LocalDensity.current.fontScale
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val twoColumns=maxWidth >= (690*scale.coerceAtLeast(1f)).dp
-        Column(verticalArrangement=Arrangement.spacedBy(9.dp)) {
+        Column(verticalArrangement=Arrangement.spacedBy(10.dp)) {
             if(twoColumns) {
                 for (start in listOf(0,2)) {
                     Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min),horizontalArrangement=Arrangement.spacedBy(12.dp)) {

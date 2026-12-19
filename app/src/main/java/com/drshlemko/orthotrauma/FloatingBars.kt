@@ -15,11 +15,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 
 @Composable
 internal fun FloatingPanel(
@@ -38,7 +35,6 @@ internal fun FloatingDock(
 ) {
     val colors = MaterialTheme.colorScheme
     val uk = lang == "uk"
-    val scale = LocalDensity.current.fontScale
     BoxWithConstraints(
         Modifier.fillMaxWidth()
             .background(Brush.verticalGradient(listOf(Color.Transparent, colors.background.copy(alpha = .85f))))
@@ -47,34 +43,34 @@ internal fun FloatingDock(
             .padding(horizontal = 12.dp, vertical = OrthoUi.DockGap),
         contentAlignment = Alignment.Center
     ) {
-        val width = (maxWidth * .87f).coerceAtLeast(312.dp).coerceAtMost(maxWidth).coerceAtMost(420.dp)
-        val labels = width >= (276 * scale.coerceAtLeast(1f)).dp
+        val width = ((maxWidth + 24.dp) * .72f).coerceIn(240.dp, 336.dp).coerceAtMost(maxWidth)
         FloatingPanel(glass, Modifier.width(width).height(OrthoUi.DockHeight)) {
             Row(Modifier.fillMaxSize().padding(4.dp).selectableGroup(),
                 horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                 @Composable
-                fun RowScope.tab(icon: Int, title: String, active: Boolean, action: () -> Unit) {
+                fun RowScope.tab(icon: Int, selectedIcon: Int, title: String, active: Boolean, action: () -> Unit) {
                     val tint = if (active) colors.primary else colors.onSurfaceVariant
                     val highlight by animateFloatAsState(if (active) 1f else 0f,
                         tween(150), label = "tab selection")
                     val fill = colors.primaryContainer.copy(alpha = highlight)
-                    Column(Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(50))
+                    Box(Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(50))
                         .background(fill).selectable(active, role = Role.Tab, onClick = action),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically)) {
-                        OrthoIcon(icon, if (labels) null else title, size = OrthoUi.NavigationIcon, tint = tint)
-                        if (labels) Text(title, maxLines = 1, color = tint,
-                            fontSize = if (width >= (330 * scale).dp) 12.sp else 11.sp,
-                            fontWeight = if (active) FontWeight.Bold else FontWeight.SemiBold,
-                            lineHeight = 14.sp, letterSpacing = 0.sp)
+                        contentAlignment = Alignment.Center) {
+                        OrthoIcon(if (active) selectedIcon else icon, title,
+                            size = OrthoUi.NavigationIcon, tint = tint)
                     }
                 }
-                tab(R.drawable.nav_bottom_home, if (uk) "Головна" else "Home",
+                tab(R.drawable.nav_bottom_home, R.drawable.nav_selected_home,
+                    if (uk) "Головна" else "Home",
                     page in setOf("home", "articles", "reading", "duty", "exam", "atlas"), home)
-                tab(R.drawable.nav_bottom_web, if (uk) "Браузер" else "Browser",
+                tab(R.drawable.nav_bottom_web, R.drawable.nav_selected_web,
+                    if (uk) "Браузер" else "Browser",
                     page in setOf("browser", "web", "history"), browser)
-                tab(R.drawable.nav_bottom_saved, if (uk) "Обране" else "Saved", page == "saved", saved)
-                tab(R.drawable.nav_bottom_calc, if (uk) "Шкали" else "Scores", page == "calculators", tools)
+                tab(R.drawable.nav_bottom_saved, R.drawable.nav_selected_saved,
+                    if (uk) "Обране" else "Saved", page == "saved", saved)
+                tab(R.drawable.nav_bottom_calc, R.drawable.nav_selected_calc,
+                    if (uk) "Шкали й калькулятори" else "Scores and calculators",
+                    page == "calculators", tools)
             }
         }
     }
