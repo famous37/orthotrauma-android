@@ -2,8 +2,8 @@
 
 | Версія | Обсяг | English |
 | --- | --- | --- |
-| 1.1 | Спільний двомовний пошук, обране, автономні статті, виправлення калькуляторів, порівняння RUST | Unified bilingual search, favorites, offline guides, calculator corrections, serial RUST |
-| 1.2 | Режим чергування, структурований нейроваскулярний огляд, нові шкали | Emergency workflows, serial neurovascular assessment and new scores |
+| [1.1](internal-1.1.md) | Спільний двомовний пошук, обране, автономні статті, виправлення калькуляторів, порівняння RUST | Unified bilingual search, favorites, offline guides, calculator corrections, serial RUST |
+| [1.2](internal-1.2.md) | Режим чергування, структурований нейроваскулярний огляд, нові шкали | Emergency workflows, serial neurovascular assessment and new scores |
 | 1.3 | Інтерактивні класифікації переломів, анатомічна навігація для дорослих і дітей | Interactive fracture classification and adult and pediatric navigation |
 | 1.4 | Вимірювання на знімках, калібрування, незалежна перевірка точности | Image measurements, calibration and independent accuracy validation |
 | 1.5 | Передопераційне планування, системи імплантатів, контрольні списки | Operative planning, implant systems and checklists |

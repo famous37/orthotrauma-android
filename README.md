@@ -1,8 +1,12 @@
 # OrthoTrauma — Clinical Reference
 
-**1.1.0-internal.1 · Тестова гілка / Internal branch**
+**1.2.0-internal.1 · Тестова гілка / Internal branch**
 
-[Збірки й перевірки / Builds and checks](https://github.com/famous37/orthotrauma-android/actions/workflows/internal.yml?query=branch%3Atest%2F1.1-internal) · [Інструкція / Test guide](docs/internal-1.1.md) · [План / Roadmap](docs/roadmap-1.1-2.0.md)
+[Збірки й перевірки / Builds and checks](https://github.com/famous37/orthotrauma-android/actions/workflows/internal.yml?query=branch%3Atest%2F1.2-internal) · [Інструкція / Test guide](docs/internal-1.2.md) · [Перевірки / Verification](docs/verification-1.2.md) · [План / Roadmap](docs/roadmap-1.1-2.0.md)
+
+[Підписаний APK 1.2 / Signed APK](https://github.com/famous37/orthotrauma-android/actions/runs/50518326055/artifacts/17321359918) · [Вебверсія 1.2 / Web build](https://github.com/famous37/orthotrauma-android/actions/runs/50519160216) · [Оновлення з 1.1 / Upgrade test](https://github.com/famous37/orthotrauma-android/actions/runs/50518812993)
+
+Тестові файли зберігаються в чернетці GitHub Releases. Для завантаження тимчасових архівів GitHub Actions увійдіть до GitHub. The internal files are archived in a GitHub release draft. Temporary Actions downloads require a GitHub account.
 
 Google Play і посилання на стабільний APK нижче ведуть до публічного випуску. The links below point to the public release.
 
@@ -22,7 +26,7 @@ OrthoTrauma is a free bilingual clinical and educational reference for orthopaed
 - English and Ukrainian navigation, search, bookmarks and comfortable reading modes.
 - Light, dark and AMOLED themes. No account required.
 
-The 16 calculators and 8 bundled guides work offline. The full website and external references require internet access. Use unified local search, favorite tools and guides, and compare two RUST examinations in one session.
+All 21 calculators and 16 bundled guides work offline. **On call** provides 12 emergency pathways, six quick tools and a bilateral neurovascular exam. Compare assessments before and after intervention. Exam data stay in memory for the current session. The full website and external references require internet access. Use unified local search, favorite tools and guides, and compare two RUST examinations in one session.
 
 ## Українська
 
@@ -34,7 +38,7 @@ OrthoTrauma — безкоштовний двомовний клінічний �
 - Українська й англійська навігація, пошук, закладки та зручний режим читання.
 - Світла, темна й AMOLED теми. Без обов'язкової реєстрації.
 
-Без мережі доступні 16 калькуляторів і 8 двомовних статей. Працюють спільний пошук, обране й порівняння двох обстежень RUST у межах сеансу. Для перегляду повного сайту та першоджерел потрібен інтернет.
+Без мережі доступні 21 калькулятор і 16 двомовних статей. **Чергування** містить 12 невідкладних алгоритмів, шість кнопок швидкого доступу до шкал і форму для порівняння нейроваскулярних оглядів обох кінцівок. Дані огляду залишаються в пам’яті лише протягом поточного сеансу. Працюють спільний пошук, обране й порівняння двох обстежень RUST у межах сеансу. Для перегляду повного сайту та першоджерел потрібен інтернет.
 
 ---
 
