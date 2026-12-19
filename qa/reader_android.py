@@ -1,6 +1,6 @@
 """Run against an installed internal APK on an isolated Android test emulator."""
 from pathlib import Path
-from subprocess import check_output
+from subprocess import check_output, TimeoutExpired, CalledProcessError
 from xml.etree import ElementTree as ET
 import re
 import time
@@ -10,7 +10,14 @@ out = Path("screen-check")
 out.mkdir(exist_ok=True)
 
 def adb(*args):
-    return check_output(["adb", *map(str, args)], timeout=30)
+    command = ["adb", *map(str, args)]
+    try:
+        return check_output(command, timeout=30)
+    except (TimeoutExpired, CalledProcessError):
+        if args[0] != "exec-out":
+            raise
+        time.sleep(1)
+        return check_output(command, timeout=35)
 
 errors = []
 
@@ -30,8 +37,8 @@ def check_status(name, expected):
 
 def snap(name):
     time.sleep(.7)
-    (out / (name + ".png")).write_bytes(adb("exec-out", "screencap", "-p"))
     data = adb("exec-out", "uiautomator", "dump", "/dev/tty")
+    (out / (name + ".png")).write_bytes(adb("exec-out", "screencap", "-p"))
     xml = data[data.index(b"<?xml"):data.index(b"</hierarchy>")+len(b"</hierarchy>")]
     (out / (name + ".xml")).write_bytes(xml)
     nodes = [n.attrib for n in ET.fromstring(xml).iter("node") if n.get("package")==package]
