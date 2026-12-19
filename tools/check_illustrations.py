@@ -24,12 +24,15 @@ index.update({
     'nsti': ('guide_fascia',4),
     'tibial-rust': ('guide_rust',3),
 })
-extra={'acute-compartment-syndrome': ('guide_release', 4), 'child-supracondylar-fracture': ('guide_pins', 4), 'ankle-fracture': ('guide_posterior', 4), 'distal-radius': ('guide_henry', 4), 'tibial-rust': ('guide_entry', 4), 'septic-joint': ('guide_portals', 4), 'dislocations': ('guide_pectoral', 4), 'spine': ('guide_neck', 4)}
 procedures={
     'acute-compartment-syndrome': [('release',4),('leg_lateral',4),('leg_deep',4),('leg_audit',4),('leg_cover',3)],
     'child-supracondylar-fracture': [('elbow_pull',4),('elbow_flex',4),('elbow_axis',4),('pins',4),('elbow_flow',3)],
     'distal-radius': [('henry',4),('radius_tilt',4),('radius_plate',4),('radius_tangent',4),('radius_druj',4)],
-    'tibial-rust': [('entry',4),('nail_wire',4),('nail_ream',4),('nail_lock',4),('nail_gap',4)]
+    'tibial-rust': [('entry',4),('nail_wire',4),('nail_ream',4),('nail_lock',4),('nail_gap',4)],
+    'ankle-fracture': [('pm_map',4),('posterior',4),('pm_joint',4),('pm_plate',4),('pm_fibula',4),('pm_test',4)],
+    'septic-joint': [('knee_sample',4),('portals',4),('knee_gutters',4),('knee_notch',4),('knee_shaver',4),('knee_back',4)],
+    'dislocations': [('rh_lock',4),('pectoral',4),('rh_tubercle',4),('rh_free',4),('rh_transfer',4),('rh_fix',4)],
+    'spine': [('ac_gap',4),('neck',4),('ac_level',4),('ac_disc',4),('ac_cage',4),('ac_plate',4)]
 }
 def check(pair):
     assert set(pair)=={'uk','en'} and all(v.strip() for v in pair.values())
@@ -52,16 +55,16 @@ for a in data['articles']:
     steps=[s for s in a['sections'] if 'step' in s]
     if a['id'] in procedures:
         expected.extend(('guide_'+base,n) for base,n in procedures[a['id']])
-        assert [s['step'] for s in steps]==list(range(1,6))
+        count=len(procedures[a['id']])
+        assert [s['step'] for s in steps]==list(range(1,count+1))
         start=a['sections'].index(steps[0])
-        assert steps==a['sections'][start:start+5] and a['sections'][start+5]['target']=='rehab'
+        assert steps==a['sections'][start:start+count] and a['sections'][start+count]['target']=='rehab'
         assert steps[0]['target']=='operative'
         for i,s in enumerate(steps,1):
             assert s['figure']['id']==expected[i][0] and s['emphasis']
-            assert all(t.startswith(f'{i}/5 · ') for t in s['title'].values())
+            assert all(t.startswith(f'{i}/{count} · ') for t in s['title'].values())
     else:
         assert not steps
-        if a['id'] in extra:expected.append(extra[a['id']])
     assert [(f['id'],len(f['legend'])) for f in figures]==expected
     assert [s['target'] for s in a['sections'] if 'target' in s]==['operative','rehab']
     assert len(next(s for s in a['sections'] if s.get('target')=='rehab')['emphasis'])==3
@@ -75,7 +78,7 @@ for a in data['articles']:
         ids.add(f['id'])
     for label in a['case'].values():check(label)
     assert all(q.endswith('?') for q in a['case']['question'].values())
-assert ids==set(art) and len(ids)==len(index)+len(extra)+4*len(procedures)
+assert ids==set(art) and len(ids)==len(index)+sum(map(len,procedures.values()))
 print('PASS',len(index),'guides,',len(ids),'figures,',sum(len(s['figure']['legend']) for a in data['articles'] for s in a['sections'] if 'figure' in s),'landmarks')
 
 # Check translated numeric tokens, not clinical validity. Keep dose and time

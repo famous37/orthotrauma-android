@@ -1,6 +1,6 @@
 # Ілюстровані статті OrthoTrauma · Illustrated guides
 
-**[Етап 7 · Техніка операцій / Operative techniques](OrthoTrauma-techniques.html)**
+**[Етап 8 · Техніка операцій / Operative techniques](OrthoTrauma-techniques.html)**
 
 **[Усі 16 статей в одному файлі / All 16 guides in one file](OrthoTrauma-guides-all.html)**
 
@@ -93,7 +93,7 @@
 
 ## Етап 7 · Техніка операцій
 
-[Окремий двомовний атлас](OrthoTrauma-techniques.html) містить 4 операції по 5 етапів. У кожному є контрольна дія та рисунок із нумерованими орієнтирами. Зі сторінки етапу можна перейти до того самого кроку іншою мовою. Для перегляду без мережі завантажте HTML. Посилання на першоджерела відкриваються онлайн.
+[Окремий двомовний атлас](OrthoTrauma-techniques.html) на етапі 7 містив 4 операції по 5 кроків. У кожному є контрольна дія та рисунок із нумерованими орієнтирами. Зі сторінки етапу можна перейти до того самого кроку іншою мовою. Для перегляду без мережі завантажте HTML. Посилання на першоджерела відкриваються онлайн.
 
 | Операція | Що перевірити під час рецензії |
 | --- | --- |
@@ -104,11 +104,24 @@
 
 У повному макеті 16 статей, 137 розділів, 40 схем із 150 позначками, 9 досліджень і 16 навчальних випадків. Для цього етапу додано 16 нових схем. Ще 4 рисунки з попередньої редакції прив’язано до відповідних кроків. Ілюстрації умовні, без масштабу. Конкретні траєкторії, інструменти й параметри фіксації залежать від морфології перелому, анатомії та інструкції виробника. Потрібна незалежна клінічна рецензія.
 
+## Етап 8 · Від планування операції до перевірки результату
+
+[Атлас українською](OrthoTrauma-techniques.html#uk) і [англійською](OrthoTrauma-techniques.html#en) тепер охоплює 8 операцій і 44 ілюстровані кроки. У кожному з чотирьох нових розділів є 6 кроків. На кожен припадає одна схема з чотирма пронумерованими орієнтирами. Для доступів збережено 4 попередні схеми, для решти етапів намальовано 20 нових.
+
+| Операція / Procedure | Межі застосування й питання для рецензента | Джерела |
+| --- | --- | --- |
+| [Задня кісточка](OrthoTrauma-techniques.html#uk-5) · [Posterior malleolus](OrthoTrauma-techniques.html#en-5) | Задньобічний фраґмент і простий косий перелом малогомілкової кістки. Чи відновлено плафон та вирізку до перевірки синдесмозу? | [BOFAS](https://www.bofas.org.uk/hyperbook/trauma/ankle-fractures/posterior-malleolus) · [JBJS](https://pmc.ncbi.nlm.nih.gov/articles/PMC6132997/) |
+| [Септичний артрит коліна](OrthoTrauma-techniques.html#uk-6) · [Native septic knee](OrthoTrauma-techniques.html#en-6) | Нативний суглоб дорослого. Чи вдалося оглянути й санувати кожну кишеню? Коли потрібна артротомія? | [SANJO](https://jbji.copernicus.org/articles/8/29/2023/) · [Артроскопічні орієнтири](https://pmc.ncbi.nlm.nih.gov/articles/PMC4040015/) |
+| [Задній вивих плеча](OrthoTrauma-techniques.html#uk-7) · [Locked posterior shoulder](OrthoTrauma-techniques.html#en-7) | Застарілий вивих із зачепленням зворотного дефекту Гілла–Сакса. Чи можна зберегти головку й запобігти повторному зачепленню? | [Систематичний огляд](https://pubmed.ncbi.nlm.nih.gov/38323196/) · [Варіант остеотомії](https://doi.org/10.1186/s12891-023-06221-3) |
+| [Шийний спондилодез](OrthoTrauma-techniques.html#uk-8) · [Cervical fusion](OrthoTrauma-techniques.html#en-8) | Однорівневе ушкодження B3 без анкілозу. Чи достатньо передньої реконструкції? Як команда діятиме за загрози обструкції дихальних шляхів? | [AO Spine](https://surgeryreference.aofoundation.org/spine/trauma/subaxial-cervical/b3/anterior-plating) · [DGOU](https://pmc.ncbi.nlm.nih.gov/articles/PMC6130109/) · [Дихальні шляхи](https://pmc.ncbi.nlm.nih.gov/articles/PMC11467286/) |
+
+[Повна бібліотека](OrthoTrauma-guides-all.html) містить 16 статей, 157 розділів, 60 векторних схем із 230 позначками, 9 досліджень і 16 навчальних випадків. У рисунках вказано орієнтацію, частину структур умовно прибрано. Відстані, кути, кількість ґвинтів і напрямки рухів не можна переносити зі схеми як готові параметри втручання. Незалежна фахова рецензія та перевірка на пристрої Android залишаються окремими етапами.
+
 ## English
 
-[Operative techniques](OrthoTrauma-techniques.html#en) covers four procedures in five illustrated steps each. Use the language link above each step to compare translations. The examples address four-compartment fasciotomy, paediatric extension-type supracondylar pinning, volar plating of an extra-articular distal radius fracture and infrapatellar nailing of a simple transverse tibial shaft fracture. Drawings are schematic and not to scale. Fracture pattern, anatomy and implant instructions govern technique.
+The [offline operative atlas](OrthoTrauma-techniques.html#en) now covers eight operations in 44 illustrated steps. Four additional procedures have six steps each. Each step includes a numbered diagram, an orientation note and a link to its translation. The examples are specific to the injury patterns and patient groups described in their opening sections. The evidence for lesser tuberosity transfer is largely from uncontrolled series. Drawings are schematic. Dimensions, trajectories and implant selection require patient-specific planning.
 
-The full edition has 137 sections, 40 figures with 150 numbered landmarks, nine studies and 16 cases. The operative and rehabilitation review includes 48 sections and 24 figures per language. Android and web readers share the bilingual data and the same geometry. The standalone files embed their own illustrations. This editorial revision requires independent clinical review and native device testing. No app build or website publication is part of this revision.
+The full bilingual library contains 157 sections, 60 figures with 230 landmarks, nine imaging studies and 16 cases. The focused operative and rehabilitation review contains 68 sections and 44 figures per language. Android and web readers share the same bilingual data and vector paths. Independent specialty review and native device testing are pending. This revision does not build the application or publish the site.
 
 ## Перевірки без збірки / Source-only checks
 

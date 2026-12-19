@@ -139,6 +139,26 @@ private fun JSONObject.plate(): GuidePlate? {
         "guide_radius_plate" -> R.drawable.guide_radius_plate
         "guide_radius_tangent" -> R.drawable.guide_radius_tangent
         "guide_radius_tilt" -> R.drawable.guide_radius_tilt
+        "guide_ac_cage" -> R.drawable.guide_ac_cage
+        "guide_ac_disc" -> R.drawable.guide_ac_disc
+        "guide_ac_gap" -> R.drawable.guide_ac_gap
+        "guide_ac_level" -> R.drawable.guide_ac_level
+        "guide_ac_plate" -> R.drawable.guide_ac_plate
+        "guide_knee_back" -> R.drawable.guide_knee_back
+        "guide_knee_gutters" -> R.drawable.guide_knee_gutters
+        "guide_knee_notch" -> R.drawable.guide_knee_notch
+        "guide_knee_sample" -> R.drawable.guide_knee_sample
+        "guide_knee_shaver" -> R.drawable.guide_knee_shaver
+        "guide_pm_fibula" -> R.drawable.guide_pm_fibula
+        "guide_pm_joint" -> R.drawable.guide_pm_joint
+        "guide_pm_map" -> R.drawable.guide_pm_map
+        "guide_pm_plate" -> R.drawable.guide_pm_plate
+        "guide_pm_test" -> R.drawable.guide_pm_test
+        "guide_rh_fix" -> R.drawable.guide_rh_fix
+        "guide_rh_free" -> R.drawable.guide_rh_free
+        "guide_rh_lock" -> R.drawable.guide_rh_lock
+        "guide_rh_transfer" -> R.drawable.guide_rh_transfer
+        "guide_rh_tubercle" -> R.drawable.guide_rh_tubercle
         "guide_shunt" -> R.drawable.guide_shunt
         else -> return null
     }

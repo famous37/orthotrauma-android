@@ -80,7 +80,7 @@ aside h3,aside p{margin:0 0 8px}summary{padding:10px 0;font-weight:650;cursor:po
                     num=s['step']
                     key='operative' if num==1 else f'step-{num}'
                     if num>1: anchor=f' id="{lang}-{i}-{key}"'
-                    out.append(f'<div class="step"><a href="#{lang}-{i}">{tr("↑ До операції","↑ Procedure")}</a><a href="#{other}-{i}-{key}">{tr("English","Українська")}</a></div>')
+                    out.append(f'<div class="step"><a href="#{lang}-{i}">{tr("↑ До переліку етапів","↑ Steps")}</a><a href="#{other}-{i}-{key}">{tr("English","Українська")}</a></div>')
                 out.append('<h3'+anchor+'>'+l(s['title'])+'</h3>')
                 body=l(s['body'])
                 for mark in s.get('emphasis',[]):
@@ -144,7 +144,12 @@ for key,uk,en in [
     ('acute-compartment-syndrome','Фасціотомія чотирьох лож гомілки','Four-compartment fasciotomy of the leg'),
     ('child-supracondylar-fracture','Надвиростковий перелом у дитини. Закрита репозиція та фіксація спицями','Paediatric supracondylar fracture. Closed reduction and pinning'),
     ('distal-radius','Дистальний відділ променевої кістки. Долонна пластина','Distal radius. Volar plating'),
-    ('tibial-rust','Перелом діяфіза великогомілкової кістки. Блокований стрижень','Tibial shaft fracture. Locked intramedullary nailing')]:
+    ('tibial-rust','Перелом діяфіза великогомілкової кістки. Блокований стрижень','Tibial shaft fracture. Locked intramedullary nailing'),
+    ('ankle-fracture','Задня кісточка. Репозиція та фіксація через задньобічний доступ','Posterior malleolus. Posterolateral reduction and fixation'),
+    ('septic-joint','Септичний артрит нативного коліна. Артроскопічна санація','Native septic knee. Arthroscopic debridement'),
+    ('dislocations','Заблокований задній вивих плеча. Модифікована операція Мак-Лафліна','Locked posterior shoulder dislocation. Modified McLaughlin procedure'),
+    ('spine','Травма C5–C6 типу B3. Передня шийна дискектомія та спондилодез','C5–C6 B3 injury. Anterior cervical discectomy and fusion')]:
     technical.append(dict(articles[key],title=dict(uk=uk,en=en)))
+assert {a['id'] for a in technical} == {k for k,a in articles.items() if any('step' in s for s in a['sections'])}
 (root/'docs/OrthoTrauma-techniques.html').write_text(
     render('Техніка операцій','Operative techniques',technical,focused=True,technique=True),encoding='utf-8')

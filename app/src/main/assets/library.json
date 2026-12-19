@@ -2023,7 +2023,15 @@
         "MCS",
         "talar shift",
         "weight bearing",
-        "deltoid ligament"
+        "deltoid ligament",
+        "задня кісточка",
+        "фраґмент Фолькмана",
+        "PITFL",
+        "posterior malleolus",
+        "posterolateral approach",
+        "підпірна пластина",
+        "incisura",
+        "Cotton test"
       ],
       "sections": [
         {
@@ -2141,17 +2149,64 @@
         },
         {
           "title": {
-            "uk": "Бічний чи задньобічний доступ?",
-            "en": "Lateral or posterolateral exposure?"
+            "uk": "1/6 · Задня кісточка. Зіставте КТ із запланованим доступом",
+            "en": "1/6 · Posterior malleolus. Match the exposure to CT morphology"
           },
           "body": {
-            "uk": "Для ізольованої фіксації малогомілкової кістки плануйте бічний розріз так, щоб край рани не лежав безпосередньо над пластиною. Спереду, особливо проксимально, бережіть поверхневий малогомілковий нерв. Позаду — литковий нерв і малу підшкірну вену.\n\nЯкщо на КТ видно задньобічний фраґмент великогомілкової кістки, що потребує прямої репозиції, розгляньте доступ між ахілловим сухожилком та малогомілковою кісткою. Простежте литковий нерв. Для виходу на задню поверхню великогомілкової кістки відведіть малогомілкові м’язи назовні, довгий згинач великого пальця стопи — досередини. Його можна впізнати за рухом пальця.\n\nПастка. Задньоприсередній компонент може залишитися поза оглядом. Зіставте доступ із картою перелому на КТ. Після відновлення довжини та ротації малогомілкової кістки перевірте конґруентність вилки й стабільність синдесмозу.",
-            "en": "For isolated fibular fixation plan a lateral incision offset from the plate. Protect the superficial peroneal nerve anteriorly, particularly proximally. Posteriorly protect the sural nerve and small saphenous vein.\n\nFor a posterolateral tibial fragment requiring direct reduction on CT, consider exposure between Achilles and fibula. Identify the sural nerve. To reach the posterior tibia retract the peroneals laterally and flexor hallucis longus medially. Moving the great toe helps identify this muscle.\n\nPitfall. A posteromedial component may remain out of view. Match the exposure to the CT fracture map. After restoring fibular length and rotation check mortise congruity and syndesmotic stability."
+            "uk": "Приклад для дорослого з нестабільною вилкою суглоба, зміщеним задньобічним фраґментом великогомілкової кістки та простим косим переломом малогомілкової. Спершу усуньте підвивих надп’яткової кістки, зніміть натяг шкіри, повторно перевірте перфузію й чутливість. Якщо шкіра не витримає остаточного втручання, підтримуйте вправлення шиною або тимчасовою зовнішньою фіксацією за показаннями.\n\nНа аксіальних зрізах після вправлення простежте лінію перелому до малогомілкової вирізки. На сагітальних оцініть сходинку, втиснення плафона, вільні тіла й заднє зміщення надп’яткової кістки. На корональних перевірте присереднє продовження та окремий задньоприсередній фраґмент.\n\nОбирайте доступ за розташуванням поверхні, яку треба бачити. Окремий задньоприсередній компонент може вимагати іншого або додаткового доступу. Відсоток суглобової поверхні на бічному знімку сам по собі не визначає показань.",
+            "en": "This example concerns an adult with an unstable mortise, a displaced posterolateral tibial fragment and a simple oblique fibular fracture. First reduce talar subluxation, relieve skin tension and reassess perfusion and sensation. If the skin cannot tolerate definitive surgery, maintain reduction in a splint or use temporary external fixation as indicated.\n\nOn post-reduction axial CT follow the fracture into the fibular incisura. On sagittal images assess step-off, plafond impaction, loose bodies and posterior talar translation. Use coronal images to look for medial extension and a separate posteromedial fragment.\n\nChoose the approach according to the surface that needs direct inspection. A separate posteromedial component may require a different or additional exposure. The percentage of the surface seen on a lateral radiograph alone cannot determine the indication."
           },
           "emphasis": [
             {
-              "uk": "Пастка.",
-              "en": "Pitfall."
+              "uk": "Обирайте доступ за розташуванням поверхні, яку треба бачити.",
+              "en": "Choose the approach according to the surface that needs direct inspection."
+            }
+          ],
+          "figure": {
+            "id": "guide_pm_map",
+            "title": {
+              "uk": "Задньобічний фраґмент і вирізка",
+              "en": "Posterolateral fragment and incisura"
+            },
+            "alt": {
+              "uk": "Аксіальна схема. Спереду вгорі, малогомілкова кістка праворуч. Зв’язку показано для орієнтації, її цілість оцінюють окремо.",
+              "en": "Axial schematic. Anterior is up and the fibula is on the right. The ligament is shown for orientation. Assess its integrity separately."
+            },
+            "legend": [
+              {
+                "uk": "Основний фраґмент дистального відділу великогомілкової кістки.",
+                "en": "Main distal tibial fragment."
+              },
+              {
+                "uk": "Малогомілкова вирізка великогомілкової кістки.",
+                "en": "Fibular incisura of the tibia."
+              },
+              {
+                "uk": "Задньобічний фраґмент із частиною задньої стінки вирізки.",
+                "en": "Posterolateral fragment carrying part of the posterior incisural wall."
+              },
+              {
+                "uk": "Задня нижня велико-малогомілкова зв’язка (PITFL).",
+                "en": "Posterior inferior tibiofibular ligament (PITFL)."
+              }
+            ]
+          },
+          "step": 1,
+          "target": "operative"
+        },
+        {
+          "title": {
+            "uk": "2/6 · Створіть два робочі проміжки",
+            "en": "2/6 · Develop two working intervals"
+          },
+          "body": {
+            "uk": "Укладіть пацієнта на живіт, захистіть місця тиску, залиште стопу вільною для рухів. Перевірте доступність прямої, бічної та проєкції вилки до обкладання операційного поля. Позначте ахіллове сухожилля, задній край малогомілкової кістки й верхівку бічної кісточки.\n\nВиконайте поздовжній розріз між бічним краєм ахіллового сухожилка й задньоприсереднім краєм малогомілкової кістки. Розводьте підшкірну клітковину під контролем зору. Знайдіть литковий нерв та малу підшкірну вену до встановлення гачків. Збережіть повношарові краї рани.\n\nДо малогомілкової кістки виходьте ззовні від малогомілкових м’язів. Для огляду задньої поверхні великогомілкової відведіть ці м’язи латерально, а довгий згинач великого пальця — присередньо. Пасивний рух пальця допомагає розпізнати згинач. Бережіть гілки малогомілкової артерії й утримуйте глибокі гачки на кістці.\n\nЗбережіть прикріплення PITFL до фраґмента. Не розсікайте без потреби верхній утримувач сухожилків малогомілкових м’язів.",
+            "en": "Position prone, pad pressure points and leave the foot free to move. Confirm access for AP, lateral and mortise imaging before draping. Mark the Achilles tendon, posterior fibular border and lateral malleolar tip.\n\nMake a longitudinal incision between the lateral Achilles border and the posteromedial fibular edge. Spread subcutaneous tissue under vision. Find the sural nerve and small saphenous vein before placing retractors. Maintain full-thickness wound edges.\n\nReach the fibula lateral to the peroneal muscles. For the posterior tibia retract the peroneals laterally and flexor hallucis longus medially. Passive hallux movement helps identify the flexor. Protect branches of the peroneal artery and keep deep retractors on bone.\n\nPreserve the PITFL attachment to the fragment. Avoid unnecessary division of the superior peroneal retinaculum."
+          },
+          "emphasis": [
+            {
+              "uk": "Збережіть прикріплення PITFL до фраґмента.",
+              "en": "Preserve the PITFL attachment to the fragment."
             }
           ],
           "figure": {
@@ -2183,7 +2238,191 @@
               }
             ]
           },
-          "target": "operative"
+          "step": 2
+        },
+        {
+          "title": {
+            "uk": "3/6 · Відновіть втиснену суглобову ділянку",
+            "en": "3/6 · Restore the impacted joint surface"
+          },
+          "body": {
+            "uk": "Визначте проксимальну верхівку перелому. Відкрийте окістя лише настільки, щоб бачити кортикальні орієнтири. Якщо фіксована малогомілкова кістка обмежить рух заднього фраґмента, залиште її тимчасово мобільною. В іншій конфігурації відновлення її довжини першим може полегшити репозицію через натяг PITFL.\n\nОбережно відхиліть задній фраґмент, зберігаючи м’якотканинні прикріплення. Видаліть інтерпоновані згустки та дрібні вільні тіла, які неможливо відновити. Знайдіть у рані втиснену ділянку, помічену на КТ. Підведіть під неї інструмент з боку губчастої кістки, відновіть рівень хряща за суміжною збереженою поверхнею. Оцініть потребу в підпорі кісткового дефекту.\n\nЗіставте задній фраґмент і тимчасово утримуйте спицею поза майбутніми ґвинтами. Огляньте суглобову лінію й задню стінку вирізки. Якщо кора зіставлена, а сходинка зберігається, знову відкрийте зону втиснення.",
+            "en": "Identify the proximal fracture apex. Open only enough periosteum to see cortical landmarks. Leave the fibula mobile for now if fixing it would tether the posterior fragment. In another pattern, restoring fibular length first may aid reduction through PITFL tension.\n\nGently mobilise the posterior fragment while preserving its soft tissue attachments. Clear interposed clot and small unreconstructable loose bodies. Locate the impacted segment identified on CT. Support it from its cancellous side and restore the cartilage level using adjacent intact surface as a reference. Assess whether the resulting osseous void needs support.\n\nReduce the posterior fragment and hold it with a wire clear of definitive screw paths. Inspect the joint line and posterior incisural wall. If the cortex matches but a step remains, re-expose the impacted zone."
+          },
+          "emphasis": [
+            {
+              "uk": "Зіставте задній фраґмент і тимчасово утримуйте спицею поза майбутніми ґвинтами.",
+              "en": "Reduce the posterior fragment and hold it with a wire clear of definitive screw paths."
+            }
+          ],
+          "figure": {
+            "id": "guide_pm_joint",
+            "title": {
+              "uk": "Втиснення між основними фраґментами",
+              "en": "Impaction between the main fragments"
+            },
+            "alt": {
+              "uk": "Сагітальні зрізи, задній край праворуч. Стрілка показує напрямок відновлення поверхні. Надп’яткова кістка внизу.",
+              "en": "Sagittal sections with posterior to the right. The arrow indicates correction of the depressed surface. The talus is below."
+            },
+            "legend": [
+              {
+                "uk": "Втиснена остеохондральна ділянка.",
+                "en": "Impacted osteochondral segment."
+              },
+              {
+                "uk": "Мобілізований задній фраґмент.",
+                "en": "Mobilised posterior fragment."
+              },
+              {
+                "uk": "Відновлений контур плафона.",
+                "en": "Restored plafond contour."
+              },
+              {
+                "uk": "Тимчасова спиця проксимальніше суглоба.",
+                "en": "Provisional wire proximal to the joint."
+              }
+            ]
+          },
+          "step": 3
+        },
+        {
+          "title": {
+            "uk": "4/6 · Підтримайте задній край плафона",
+            "en": "4/6 · Buttress the posterior plafond"
+          },
+          "body": {
+            "uk": "За зсувного компонента підберіть підпірну пластину, що прилягає до задньої поверхні й перекриває верхівку перелому. Для достатньо великого простого фраґмента з надійною кістковою опорою можливі окремі стягувальні ґвинти. Тонкий крайовий фраґмент легко розколоти під головкою ґвинта.\n\nУтримуючи репозицію, прикладіть відмодельовану пластину. Через отвір проксимальніше верхівки перелому поступово притисніть її до кістки. Стежте, чи не зміщується фраґмент дистально. За потреби додайте міжфраґментарну компресію, лише якщо вона не спричинить колапсу зони втиснення. Контролюйте напрямок і глибину свердління у взаємно перпендикулярних проєкціях.\n\nПісля видалення спиць перевірте суглобову поверхню повторно. Виключіть проникнення ґвинтів у суглоб і вирізку. Переконайтеся, що дистальний край пластини не відстоїть від кістки, а довгий згинач великого пальця ковзає вільно.",
+            "en": "For a shear component select a buttress plate that conforms to the posterior surface and spans the fracture apex. Independent lag screws may suffice for a large simple fragment with sound purchase. A thin rim can split under a screw head.\n\nHold the reduction and seat the contoured plate. Draw it progressively to bone through a hole proximal to the fracture apex. Watch for distal displacement. Add interfragmentary compression only when needed and when it will not collapse the impacted zone. Check drilling direction and depth on orthogonal views.\n\nRecheck the articular surface after wire removal. Exclude screw entry into the joint or incisura. Ensure the distal plate edge is flush and flexor hallucis longus glides freely."
+          },
+          "emphasis": [
+            {
+              "uk": "Після видалення спиць перевірте суглобову поверхню повторно.",
+              "en": "Recheck the articular surface after wire removal."
+            }
+          ],
+          "figure": {
+            "id": "guide_pm_plate",
+            "title": {
+              "uk": "Задня підпірна пластина",
+              "en": "Posterior buttress plate"
+            },
+            "alt": {
+              "uk": "Бічна схема. Пластина праворуч. Отвори й траєкторії умовні, їх визначають за формою фраґмента та системою фіксації.",
+              "en": "Lateral schematic. The plate is on the right. Hole selection and trajectories depend on fragment shape and implant design."
+            },
+            "legend": [
+              {
+                "uk": "Пластина перекриває верхівку перелому.",
+                "en": "Plate spanning the fracture apex."
+              },
+              {
+                "uk": "Проксимальне закріплення до основного фраґмента.",
+                "en": "Proximal fixation to the main fragment."
+              },
+              {
+                "uk": "Дистальний ґвинт поза суглобом.",
+                "en": "Extra-articular distal screw."
+              },
+              {
+                "uk": "Суглобова поверхня над блоком надп’яткової кістки.",
+                "en": "Joint surface above the talar dome."
+              }
+            ]
+          },
+          "step": 4
+        },
+        {
+          "title": {
+            "uk": "5/6 · Відновіть довжину й ротацію малогомілкової кістки",
+            "en": "5/6 · Restore fibular length and rotation"
+          },
+          "body": {
+            "uk": "Через другий проміжок огляньте косий перелом. Зіставте передній і задній кортикальні контури, відновіть довжину дистального фраґмента й утримуйте загостреним затискачем. У проєкції вилки перевірте співвідношення бічної кісточки з надп’ятковою кісткою. На бічній перевірте передньозаднє положення у вирізці.\n\nЯкщо довжина косої лінії достатня, спрямуйте стягувальний ґвинт перпендикулярно до площини перелому. Для повнорізьбового ґвинта за технікою стягування сформуйте ковзний отвір у ближньому фраґменті й забезпечте захоплення різьбою дальнього. Після компресії додайте нейтралізаційну пластину. За багатоуламкового перелому змініть принцип фіксації, уникаючи вкорочення.\n\nПеревірте, чи не контактують сухожилки з металоконструкцією. Огляньте їх під час рухів стопи. Якщо утримувач розсікали, відновіть його. Окремо репонуйте й зафіксуйте нестабільний перелом присередньої кісточки, якщо він є.",
+            "en": "Expose the oblique fracture through the second interval. Match anterior and posterior cortical contours, restore distal fragment length and hold with pointed forceps. Check the lateral malleolus relative to the talus on the mortise view and its anteroposterior position in the incisura on the lateral view.\n\nIf the oblique plane is long enough, direct a lag screw perpendicular to it. When using a fully threaded screw in lag mode, create a glide hole in the near fragment and obtain thread purchase in the far fragment. Add a neutralisation plate after compression. Switch fixation principles for comminution to avoid shortening.\n\nCheck for tendon contact with the implants. Observe tendon excursion during ankle movement. Repair the retinaculum if divided. Reduce and stabilise any unstable medial malleolar fracture separately."
+          },
+          "emphasis": [
+            {
+              "uk": "Перевірте, чи не контактують сухожилки з металоконструкцією.",
+              "en": "Check for tendon contact with the implants."
+            }
+          ],
+          "figure": {
+            "id": "guide_pm_fibula",
+            "title": {
+              "uk": "Простий косий перелом малогомілкової кістки",
+              "en": "Simple oblique fibular fracture"
+            },
+            "alt": {
+              "uk": "Зліва показано принцип компресії, справа — взаємне положення пластини й сухожилків. Для ясности окремий ґвинт справа не показано.",
+              "en": "Left, compression principle. Right, plate and tendon relationship. The independent screw is omitted on the right for clarity."
+            },
+            "legend": [
+              {
+                "uk": "Стягувальний ґвинт.",
+                "en": "Lag screw."
+              },
+              {
+                "uk": "Площина перелому.",
+                "en": "Fracture plane."
+              },
+              {
+                "uk": "Нейтралізаційна пластина.",
+                "en": "Neutralisation plate."
+              },
+              {
+                "uk": "Сухожилки малогомілкових м’язів позаду бічної кісточки.",
+                "en": "Peroneal tendons behind the lateral malleolus."
+              }
+            ]
+          },
+          "step": 5
+        },
+        {
+          "title": {
+            "uk": "6/6 · Перевірте вилку й синдесмоз під навантаженням",
+            "en": "6/6 · Stress the mortise and syndesmosis"
+          },
+          "body": {
+            "uk": "Після кісткової фіксації отримайте пряму, бічну та проєкцію вилки. Оцініть центрування надп’яткової кістки, симетрію щілини та присередній просвіт. Якщо присередня щілина розширена, перевірте довжину й ротацію малогомілкової кістки, репозицію присередньої кісточки та інтерпозицію тканин.\n\nСтабілізуйте гомілку. Під рентґеноскопією обережно потягніть малогомілкову кістку гачком латерально, окремо оцініть передньозадню рухливість. За патологічного зміщення огляньте вирізку, усуньте інтерпозицію, анатомічно репонуйте малогомілкову кістку. Перевірте положення затискача, щоб не спричинити ротаційного зміщення. Стабілізуйте нестійкий синдесмоз і повторіть пробу.\n\nЗбережіть остаточні знімки після зняття затискачів. Запишіть результат проби, стан литкового нерва після пробудження, режим опори й термін огляду рани. Закрийте рану без натягу.",
+            "en": "After bony fixation obtain AP, lateral and mortise views. Assess talar centring, joint space symmetry and medial clear space. Persistent medial widening calls for a check of fibular length and rotation, medial malleolar reduction and tissue interposition.\n\nStabilise the leg. Under fluoroscopy apply gentle lateral traction to the fibula with a hook and separately assess anteroposterior translation. If abnormal motion persists, inspect the incisura, clear interposed tissue and reduce the fibula anatomically. Check clamp orientation to avoid rotational displacement. Stabilise an unstable syndesmosis and repeat testing.\n\nSave final images after removing clamps. Record stress findings, sural nerve function on waking, permitted loading and wound review timing. Close without tension."
+          },
+          "emphasis": [
+            {
+              "uk": "Збережіть остаточні знімки після зняття затискачів.",
+              "en": "Save final images after removing clamps."
+            }
+          ],
+          "figure": {
+            "id": "guide_pm_test",
+            "title": {
+              "uk": "Динамічна перевірка синдесмозу",
+              "en": "Dynamic syndesmotic assessment"
+            },
+            "alt": {
+              "uk": "Проєкція вилки, бічна кісточка праворуч. Металоконструкції умовно прибрано. Стрілка показує напрямок тяги, а не шлях введення гачка.",
+              "en": "Mortise view with the lateral malleolus on the right. Implants omitted. The arrow denotes traction, not the hook insertion path."
+            },
+            "legend": [
+              {
+                "uk": "Присередній суглобовий просвіт.",
+                "en": "Medial clear space."
+              },
+              {
+                "uk": "Верхня суглобова щілина.",
+                "en": "Superior joint space."
+              },
+              {
+                "uk": "Дистальний міжгомілковий проміжок.",
+                "en": "Distal tibiofibular clear space."
+              },
+              {
+                "uk": "Латеральна тяга за малогомілкову кістку.",
+                "en": "Lateral traction on the fibula."
+              }
+            ]
+          },
+          "step": 6
         },
         {
           "title": {
@@ -2243,6 +2482,18 @@
         {
           "label": "NICE NG211 · Rehabilitation after traumatic injury",
           "url": "https://www.nice.org.uk/guidance/ng211/chapter/Recommendations"
+        },
+        {
+          "label": "JBJS Essential Surgical Techniques · Posterolateral fixation of the posterior malleolus",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6132997/"
+        },
+        {
+          "label": "BOFAS Hyperbook · Posterior malleolus. CT morphology and approach selection",
+          "url": "https://www.bofas.org.uk/hyperbook/trauma/ankle-fractures/posterior-malleolus"
+        },
+        {
+          "label": "AO Surgery Reference · Syndesmotic assessment and reduction",
+          "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/malleoli/basic-technique/syndesmosis-injury-fibulo-tibial-positioning-screw"
         }
       ],
       "reviewed": "2026-12-19",
@@ -4347,7 +4598,14 @@
         "gout",
         "washout",
         "native joint infection",
-        "synovial WBC"
+        "synovial WBC",
+        "артроскопічна санація",
+        "синовектомія",
+        "задній заворот",
+        "Gächter",
+        "arthroscopic lavage",
+        "synovectomy",
+        "posterior recess"
       ],
       "sections": [
         {
@@ -4477,17 +4735,64 @@
         },
         {
           "title": {
-            "uk": "Артроскопія коліна. Як перевірити робочий портал",
-            "en": "Knee arthroscopy. Checking the working portal"
+            "uk": "1/6 · Септичний артрит коліна. Отримайте матеріал і визначте обсяг санації",
+            "en": "1/6 · Septic knee. Obtain samples and define the extent of surgery"
           },
           "body": {
-            "uk": "Позначте нижній полюс надколінка, краї його зв’язки, горбистість великогомілкової кістки й обидві суглобові щілини. Для передньобічного порталу знайдіть м’яке заглиблення збоку від зв’язки надколінка над лінією суглоба. Уникайте інфікованої шкіри.\n\nПередньоприсередній портал перевірте голкою під контролем артроскопа. Вона має пройти над присереднім меніском і досягати потрібної ділянки без контакту з хрящем. Надто високий напрямок обмежує доступ до заднього рогу. Скоригуйте траєкторію до введення інструмента.\n\nЗаберіть матеріал до промивання. Перевірте наднадколінковий заворот, обидва бічні завороти та відділи суглоба. Якщо спайки перешкоджають повній санації, перегляньте потребу у відкритому доступі.",
-            "en": "Mark the inferior patellar pole, patellar tendon borders, tibial tubercle and both joint lines. Locate the anterolateral soft spot beside the patellar tendon above the joint line. Avoid infected skin.\n\nLocalise the anteromedial portal with a needle under arthroscopic vision. It should pass above the medial meniscus and reach the target without contacting cartilage. A high trajectory limits posterior horn access. Adjust before introducing the instrument.\n\nSample before lavage. Inspect the suprapatellar pouch, both gutters and joint compartments. If adhesions prevent adequate clearance reconsider open exposure."
+            "uk": "Приклад стосується гострого бактеріального артриту нативного коліна дорослого. За сепсису чи шоку негайно розпочніть лікування за протоколом сепсису та організуйте невідкладну санацію. Не затримуйте антибіотики заради пункції. У стабільного пацієнта спочатку отримайте синовіальну рідину. За гарячки або підозри на бактеріємію візьміть щонайменше два комплекти гемокультур.\n\nВиберіть шлях через неуражену шкіру, оминайте абсцес. За малого випоту чи невдалої пункції скористайтеся ультразвуком. Не розводьте зразок фізіологічним розчином. Якщо рідини мало, пріоритет має визначення збудника, далі — кількість лейкоцитів із часткою нейтрофілів і кристали. Після забору розпочніть емпіричну терапію з урахуванням місцевої резистентности.\n\nВизначте, чи можна санувати всі уражені відділи артроскопічно. За щільних зрощень, деструкції хряща чи кістки підготуйте можливість артротомії. Якщо артроскопії немає, забезпечте своєчасну відкриту санацію компетентною командою або термінове переведення.",
+            "en": "This example concerns acute bacterial arthritis of an adult native knee. In sepsis or shock start protocol-based treatment immediately and organise urgent source control. Do not delay antibiotics for aspiration. In a stable patient obtain synovial fluid first. With fever or suspected bacteraemia obtain at least two sets of blood cultures.\n\nChoose an approach through unaffected skin and avoid abscesses. Use ultrasound for a small effusion or unsuccessful tap. Do not dilute the sample with saline. With limited fluid prioritise pathogen identification, then white cell count with differential and crystal analysis. After sampling start empirical treatment guided by local resistance patterns.\n\nDetermine whether all involved spaces can be cleared arthroscopically. Prepare for arthrotomy with dense adhesions, cartilage destruction or bone involvement. If arthroscopy is unavailable arrange timely open drainage by a competent team or urgent transfer."
           },
           "emphasis": [
             {
-              "uk": "Передньоприсередній портал перевірте голкою",
-              "en": "Localise the anteromedial portal with a needle"
+              "uk": "Визначте, чи можна санувати всі уражені відділи артроскопічно.",
+              "en": "Determine whether all involved spaces can be cleared arthroscopically."
+            }
+          ],
+          "figure": {
+            "id": "guide_knee_sample",
+            "title": {
+              "uk": "Випіт над надколінком",
+              "en": "Suprapatellar effusion"
+            },
+            "alt": {
+              "uk": "Вигляд спереду, бічний бік ліворуч. Блакитним показано розтягнуту порожнину. Це схема цілі пункції, глибину визначають за анатомією пацієнта.",
+              "en": "Anterior view with lateral on the left. Blue outlines the distended space. The target is schematic and depth is patient-specific."
+            },
+            "legend": [
+              {
+                "uk": "Голка в верхньому завороті над надколінком.",
+                "en": "Needle in the suprapatellar pouch."
+              },
+              {
+                "uk": "Рідина в завороті.",
+                "en": "Fluid distending the pouch."
+              },
+              {
+                "uk": "Надколінок.",
+                "en": "Patella."
+              },
+              {
+                "uk": "Присередній виросток стегнової кістки.",
+                "en": "Medial femoral condyle."
+              }
+            ]
+          },
+          "step": 1,
+          "target": "operative"
+        },
+        {
+          "title": {
+            "uk": "2/6 · Розмітьте портали й перевірте шлях інструмента",
+            "en": "2/6 · Mark the portals and verify instrument access"
+          },
+          "body": {
+            "uk": "Укладіть пацієнта горілиць. Забезпечте вільне згинання, розгинання та можливість дозованого вальґусного навантаження. До наповнення суглоба позначте обидва краї зв’язки надколінка, його нижній полюс, горбистість великогомілкової кістки та суглобові щілини. Перевірте систему припливу, відтоку й аспірації.\n\nУ зігнутому коліні пальпуйте м’яке заглиблення латерально від зв’язки над суглобовою щілиною. Через передньобічний портал обережно проведіть канюлю з тупим обтуратором до міжвиросткової вирізки, контролюючи глибину пальцем. За опору відступіть і переоцініть напрямок. До ввімкнення промивання аспіруйте наявну нерозведену рідину.\n\nПередньоприсередній портал локалізуйте голкою під контролем камери. Голка має проходити над присереднім меніском, не дряпаючи виросток, і досягати запланованої ділянки. До розрізу змініть точку входу, якщо траєкторія надто висока або впирається в меніск.",
+            "en": "Position supine. Allow free flexion, extension and controlled valgus stress. Before distension mark the patellar tendon borders, inferior patellar pole, tibial tubercle and both joint lines. Check inflow, outflow and suction.\n\nWith the knee flexed palpate the soft spot lateral to the tendon above the joint line. Guide a cannula with a blunt obturator towards the notch through the anterolateral portal, guarding depth with a finger. If resistance is encountered back out and reassess direction. Aspirate any undiluted fluid before starting irrigation.\n\nLocalise the anteromedial portal with a needle under camera control. The needle should clear the medial meniscus, avoid scraping the condyle and reach the intended target. Change the entry point before incision if the trajectory is too high or impinges on the meniscus."
+          },
+          "emphasis": [
+            {
+              "uk": "Передньоприсередній портал локалізуйте голкою під контролем камери.",
+              "en": "Localise the anteromedial portal with a needle under camera control."
             }
           ],
           "figure": {
@@ -4519,7 +4824,191 @@
               }
             ]
           },
-          "target": "operative"
+          "step": 2
+        },
+        {
+          "title": {
+            "uk": "3/6 · Огляньте верхній заворот і обидва канали",
+            "en": "3/6 · Survey the suprapatellar pouch and both gutters"
+          },
+          "body": {
+            "uk": "Проведіть оптику в верхній заворот, поступово розгинаючи коліно. Зафіксуйте початковий вигляд синовії та вмісту. До рясного промивання візьміть зразки патологічно зміненої синовії для мікробіологічного й гістологічного дослідження в окремі належно марковані контейнери. Узгодьте обробку з лабораторією.\n\nНалагодьте відтік. Почніть промивання стерильним ізотонічним розчином за найменшого тиску, що забезпечує огляд. Поворотом оптики огляньте глибину верхнього завороту, суглобову поверхню надколінка й блок стегнової кістки. Простежте присередній канал до краю меніска, поверніться вгору й так само огляньте бічний.\n\nЗнайдіть кишені за фібриновими перетинками. Відкривайте їх під контролем зору й переконайтеся, що вміст виходить вільно. За наростання набряку стегна чи гомілки припиніть подачу рідини й перевірте екстравазацію.",
+            "en": "Advance the scope into the suprapatellar pouch while gradually extending the knee. Record the initial appearance of the synovium and contents. Before extensive lavage obtain abnormal synovial tissue for microbiology and histology in separate, appropriately labelled containers. Confirm handling with the laboratory.\n\nEstablish outflow. Irrigate with sterile isotonic saline at the lowest pressure providing a view. Rotate the optics to inspect the proximal limit of the pouch, patellar undersurface and trochlea. Follow the medial gutter to the meniscus, return proximally and repeat laterally.\n\nLook for pockets behind fibrin partitions. Open them under vision and verify free egress. If the thigh or calf swells, stop inflow and assess for extravasation."
+          },
+          "emphasis": [
+            {
+              "uk": "Знайдіть кишені за фібриновими перетинками.",
+              "en": "Look for pockets behind fibrin partitions."
+            }
+          ],
+          "figure": {
+            "id": "guide_knee_gutters",
+            "title": {
+              "uk": "Маршрут огляду передніх заворотів",
+              "en": "Survey of the anterior recesses"
+            },
+            "alt": {
+              "uk": "Надколінок умовно прибрано. Стрілки показують послідовність огляду, а не потік рідини.",
+              "en": "Patella omitted. Arrows show the inspection route, not fluid flow."
+            },
+            "legend": [
+              {
+                "uk": "Верхня межа верхнього завороту.",
+                "en": "Proximal limit of the suprapatellar pouch."
+              },
+              {
+                "uk": "Бічний канал.",
+                "en": "Lateral gutter."
+              },
+              {
+                "uk": "Присередній канал.",
+                "en": "Medial gutter."
+              },
+              {
+                "uk": "Блок стегнової кістки.",
+                "en": "Femoral trochlea."
+              }
+            ]
+          },
+          "step": 3
+        },
+        {
+          "title": {
+            "uk": "4/6 · Перевірте обидва відділи та міжвиросткову вирізку",
+            "en": "4/6 · Inspect both compartments and the notch"
+          },
+          "body": {
+            "uk": "Поступово прикладіть вальґусне навантаження в невеликому згинанні, щоб відкрити присередній відділ. Змінюйте кут згинання для огляду навантажуваної поверхні виростка. Простежте меніск від переднього рогу до тіла й заднього рогу. Зондом під контролем зору перевірте простір під його краєм. Не використовуйте інструмент як важіль на хрящі.\n\nЗігніть коліно приблизно до 90°. У вирізці розпізнайте передню й задню схрещені зв’язки, перевірте простір біля їхніх прикріплень. Для бічного відділу покладіть кісточку оперованої ноги на протилежне стегно, якщо це дозволяють супутні ушкодження. Огляньте бічний меніск, підколінний розтвір і прилеглу синовію.\n\nЗмінюйте портал огляду, якщо інструмент перекриває ціль. Запишіть, які ділянки залишилися невидимими. Передні портали не завжди дають змогу виключити ізольоване скупчення позаду виростка.",
+            "en": "Apply gradual valgus stress in slight flexion to open the medial compartment. Vary flexion to inspect the weight-bearing condylar surface. Follow the meniscus from anterior horn to body and posterior horn. Probe beneath its margin under vision. Avoid levering on cartilage.\n\nFlex to about 90°. Identify both cruciate ligaments in the notch and inspect around their attachments. For the lateral compartment use a figure-of-four position if associated injuries allow. Inspect the lateral meniscus, popliteal hiatus and adjacent synovium.\n\nSwitch viewing portals if the instrument obscures the target. Record any areas that remain unseen. Anterior portals alone may miss a loculated collection behind a condyle."
+          },
+          "emphasis": [
+            {
+              "uk": "Змінюйте портал огляду, якщо інструмент перекриває ціль.",
+              "en": "Switch viewing portals if the instrument obscures the target."
+            }
+          ],
+          "figure": {
+            "id": "guide_knee_notch",
+            "title": {
+              "uk": "Вирізка й суглобові відділи",
+              "en": "Notch and compartments"
+            },
+            "alt": {
+              "uk": "Фронтальна анатомічна схема, бічний бік ліворуч. Зв’язки показано в проєкції одна на одну, а не в одному зрізі.",
+              "en": "Frontal anatomical diagram with lateral on the left. Ligaments are projected together rather than cut in a single plane."
+            },
+            "legend": [
+              {
+                "uk": "Хрящ бічного виростка.",
+                "en": "Lateral condylar cartilage."
+              },
+              {
+                "uk": "Передня схрещена зв’язка від бічного виростка.",
+                "en": "Anterior cruciate ligament from the lateral condyle."
+              },
+              {
+                "uk": "Задня схрещена зв’язка від присереднього виростка.",
+                "en": "Posterior cruciate ligament from the medial condyle."
+              },
+              {
+                "uk": "Присередній меніск.",
+                "en": "Medial meniscus."
+              }
+            ]
+          },
+          "step": 4
+        },
+        {
+          "title": {
+            "uk": "5/6 · Видаліть фібрин і нежиттєздатну синовію",
+            "en": "5/6 · Remove fibrin and nonviable synovium"
+          },
+          "body": {
+            "uk": "Спочатку аспіруйте вільний гній, видаліть щипцями великі згустки фібрину. Визначте межі зміненої синовії. При ранньому запаленні з вільним випотом обсяг висічення відрізняється від випадку з густими нашаруваннями й численними ізольованими кишенями. Оцініть хрящ та оголення субхондральної кістки.\n\nВведіть шейвер із вимкненим приводом. Поверніть робоче вікно до тканини, яку потрібно видалити, захищеним боком до хряща. Короткими проходами з дозованою аспірацією знімайте патологічні нашарування. Зберігайте меніски, зв’язки та життєздатну синовію. Не наближайте активний інструмент до задньої капсули без огляду.\n\nЗупиніть шейвер, якщо вікно зникає з поля зору. Відновіть огляд, відрегулюйте відтік або змініть портал. Якщо спайки перешкоджають повноцінній санації, переходьте до відкритої ревізії.",
+            "en": "First aspirate free pus and remove large fibrin clumps with graspers. Define the limits of abnormal synovium. Early inflammation with free fluid requires a different extent of resection from dense deposits and multiple isolated pockets. Assess cartilage and any exposed subchondral bone.\n\nInsert the shaver with the motor off. Face its window towards the target with the shielded side towards cartilage. Use short passes and controlled suction to clear deposits. Preserve menisci, ligaments and viable synovium. Keep an active instrument away from an unseen posterior capsule.\n\nStop the shaver if the window disappears from view. Restore vision, adjust outflow or change portals. Convert to open exploration if adhesions prevent adequate clearance."
+          },
+          "emphasis": [
+            {
+              "uk": "Зупиніть шейвер, якщо вікно зникає з поля зору.",
+              "en": "Stop the shaver if the window disappears from view."
+            }
+          ],
+          "figure": {
+            "id": "guide_knee_shaver",
+            "title": {
+              "uk": "Положення робочого вікна шейвера",
+              "en": "Shaver window orientation"
+            },
+            "alt": {
+              "uk": "Збільшена схема поля зору. Вікно повернуте догори до нашарувань, захищений бік — до хряща.",
+              "en": "Magnified schematic field. The window faces the deposits above and the shield faces cartilage below."
+            },
+            "legend": [
+              {
+                "uk": "Змінені синовіальні ворсинки.",
+                "en": "Inflamed synovial villi."
+              },
+              {
+                "uk": "Фібринові нашарування.",
+                "en": "Fibrin deposits."
+              },
+              {
+                "uk": "Робоче вікно під контролем зору.",
+                "en": "Visible cutting window."
+              },
+              {
+                "uk": "Суглобовий хрящ.",
+                "en": "Articular cartilage."
+              }
+            ]
+          },
+          "step": 5
+        },
+        {
+          "title": {
+            "uk": "6/6 · Виключіть залишкові кишені й визначте показання до повторної санації",
+            "en": "6/6 · Exclude residual pockets and define triggers for repeat surgery"
+          },
+          "body": {
+            "uk": "Повторно огляньте всі доступні завороти. За стійкого заднього випоту, відповідних даних візуалізації або неповної санації оцініть задні відділи. Огляд через вирізку й додаткові задні портали потребують досвіду задньої артроскопії. За відсутности безпечного огляду змініть доступ. Не проводьте шейвер наосліп за виросток.\n\nПереконайтеся, що всі відкриті кишені спорожнюються. Припиніть приплив, евакуюйте рідину, перевірте гемостаз і напруження тканин. Вирішіть питання дренування за операційними знахідками. Запишіть стан хряща, локалізацію зрощень, отримані зразки й залишкові обмеження рухів.\n\nПрозорий відтік сам по собі не підтверджує санації. За нового випоту, гнійних виділень, наростання болю, гарячки або відсутности зниження С-реактивного білка переоцініть контроль інфекції. За показаннями повторіть пункцію, шукайте навколосуглобовий абсцес чи остеомієліт і вирішуйте питання повторної операції.",
+            "en": "Reinspect all accessible recesses. Assess the posterior compartments when there is persistent posterior fluid, concerning imaging or incomplete clearance. Trans-notch inspection and accessory posterior portals require posterior arthroscopy expertise. Change approach if safe visualisation is impossible. Never advance a shaver blindly behind a condyle.\n\nConfirm drainage of every opened pocket. Stop inflow, evacuate residual fluid and check haemostasis and soft tissue tension. Decide on drainage according to operative findings. Document cartilage condition, adhesions, samples and residual motion limits.\n\nClear effluent alone cannot establish adequate source control. Reassess for recurrent effusion, purulent drainage, increasing pain, fever or failure of C-reactive protein to fall. Consider repeat aspiration, investigate periarticular abscess or osteomyelitis and determine whether repeat surgery is required."
+          },
+          "emphasis": [
+            {
+              "uk": "Прозорий відтік сам по собі не підтверджує санації.",
+              "en": "Clear effluent alone cannot establish adequate source control."
+            }
+          ],
+          "figure": {
+            "id": "guide_knee_back",
+            "title": {
+              "uk": "Задня кишеня й підколінний пучок",
+              "en": "Posterior pocket and popliteal bundle"
+            },
+            "alt": {
+              "uk": "Сагітальна проєкція, передній відділ ліворуч. Судини та нерв показано разом для орієнтації. Відстань до капсули змінюється зі згинанням.",
+              "en": "Sagittal projection with anterior to the left. Vessels and nerve are projected together for orientation. Their distance from the capsule varies with flexion."
+            },
+            "legend": [
+              {
+                "uk": "Надколінок як передній орієнтир.",
+                "en": "Patella as an anterior landmark."
+              },
+              {
+                "uk": "Задній ріг меніска.",
+                "en": "Posterior meniscal horn."
+              },
+              {
+                "uk": "Ізольоване скупчення рідини біля задньої капсули.",
+                "en": "Loculated fluid adjacent to the posterior capsule."
+              },
+              {
+                "uk": "Підколінні судини й великогомілковий нерв позаду капсули.",
+                "en": "Popliteal vessels and tibial nerve behind the capsule."
+              }
+            ]
+          },
+          "step": 6
         },
         {
           "title": {
@@ -4571,6 +5060,14 @@
         {
           "label": "NICE NG211 · Rehabilitation after traumatic injury",
           "url": "https://www.nice.org.uk/guidance/ng211/chapter/Recommendations"
+        },
+        {
+          "label": "Arthroscopy Techniques · Basic Knee Arthroscopy, Part 3. Diagnostic Arthroscopy",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4040015/"
+        },
+        {
+          "label": "Arthroscopy Techniques · Complete Arthroscopic Synovectomy in Recalcitrant Septic Arthritis of the Knee",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5443638/"
         }
       ],
       "reviewed": "2026-12-19",
@@ -4920,7 +5417,14 @@
         "posterior shoulder dislocation",
         "axillary view",
         "spontaneous reduction",
-        "ankle-brachial index"
+        "ankle-brachial index",
+        "зворотний дефект Гілла–Сакса",
+        "Мак-Лафлін",
+        "McLaughlin",
+        "reverse Hill-Sachs",
+        "перенесення малого горбка",
+        "lesser tuberosity transfer",
+        "підлопатковий м’яз"
       ],
       "sections": [
         {
@@ -5034,17 +5538,64 @@
         },
         {
           "title": {
-            "uk": "Заблокований задній вивих плеча. Передній доступ",
-            "en": "Locked posterior shoulder. Anterior exposure"
+            "uk": "1/6 · Заблокований задній вивих плеча. Оцініть зачеплення",
+            "en": "1/6 · Locked posterior shoulder dislocation. Define engagement"
           },
           "body": {
-            "uk": "Якщо головка зачепилася за задній край западини, на КТ оцініть дефект, переломи шийки й горбків. За невдалої безпечної закритої репозиції або переломовивиху з ризиком зміщення потрібне планування відкритого вправлення. При реконструкції переднього дефекту одним із варіянтів є дельтопекторальний доступ.\n\nВід дзьобоподібного відростка простежте борозну між дельтоподібним і великим грудним м’язами. Збережіть головну вену (v. cephalica). Під спільним сухожилком короткої головки двоголового й дзьобо-плечового м’язів уникайте надмірної тракції через ризик ушкодження м’язово-шкірного нерва. Контролюйте нижній ретрактор біля пахвового нерва.\n\nНе використовуйте плечову кістку як важіль при заблокованій головці. Після вправлення оцініть, у якому положенні дефект знову зачіпається за край западини. Це впливає на вибір реконструкції й межі рухів.",
-            "en": "When the head engages the posterior rim, review CT for the defect and associated neck or tuberosity fractures. Plan open management if safe closed reduction fails or a fracture-dislocation risks further displacement. A deltopectoral approach is one option for anterior defect reconstruction.\n\nFrom the coracoid trace the groove between deltoid and pectoralis major. Preserve the cephalic vein. Avoid vigorous retraction beneath the conjoined short head of biceps and coracobrachialis tendon to protect the musculocutaneous nerve. Monitor inferior retractor placement near the axillary nerve.\n\nDo not lever the humerus against a locked head. After reduction assess the position in which the defect re-engages the rim. This influences reconstruction and the permitted arc."
+            "uk": "Приклад для дорослого із застарілим невправленим заднім вивихом, збереженою головкою та передньоприсереднім імпресійним дефектом, що зачіпається за задній край западини. Описано один варіант суглобозберігального втручання — модифіковану операцію Мак-Лафліна з перенесенням малого горбка разом із сухожилком підлопаткового м’яза.\n\nПерегляньте аксилярний знімок або модифіковану проєкцію без примусового відведення. На КТ оцініть ширину, глибину й положення дефекту, стан заднього краю западини, шийки та горбків. Окремо шукайте перелом анатомічної шийки. За показаннями оцініть ротаторну манжету та хрящ на МРТ. Перевірте функцію пахвового нерва й кровопостачання до маніпуляцій.\n\nНе повторюйте силове закрите вправлення заблокованої головки. Значна втрата кістки западини, колапс головки чи поширений артроз вимагають іншого плану реконструкції або ендопротезування. Дані про перенесення горбка походять переважно із серій випадків.",
+            "en": "This adult example is a chronic unreduced posterior dislocation with a salvageable head and an anteromedial impaction defect engaging the posterior glenoid rim. The joint-preserving option illustrated is a modified McLaughlin procedure transferring the lesser tuberosity with the attached subscapularis tendon.\n\nReview an axillary view or a modified view without forced abduction. On CT assess defect width, depth and location, posterior glenoid bone loss, the neck and tuberosities. Specifically exclude an anatomical neck fracture. Use MRI for cuff and cartilage assessment when indicated. Record axillary nerve function and perfusion before manipulation.\n\nAvoid repeated forceful closed attempts against a locked head. Substantial glenoid loss, head collapse or advanced arthrosis requires a different reconstruction or arthroplasty plan. Evidence for tuberosity transfer comes mainly from case series."
           },
           "emphasis": [
             {
-              "uk": "Не використовуйте плечову кістку як важіль",
-              "en": "Do not lever the humerus"
+              "uk": "Не повторюйте силове закрите вправлення заблокованої головки.",
+              "en": "Avoid repeated forceful closed attempts against a locked head."
+            }
+          ],
+          "figure": {
+            "id": "guide_rh_lock",
+            "title": {
+              "uk": "Механізм блокування головки",
+              "en": "Mechanism of head engagement"
+            },
+            "alt": {
+              "uk": "Аксіальна схема правого плеча, спереду вгорі. Пунктир відтворює втрачений контур. Червона стрілка показує зміщення дозаду.",
+              "en": "Axial schematic of a right shoulder with anterior up. Dashes outline the lost contour. The red arrow indicates posterior displacement."
+            },
+            "legend": [
+              {
+                "uk": "Передньоприсередній дефект головки, або зворотний дефект Гілла–Сакса.",
+                "en": "Anteromedial head defect, or reverse Hill-Sachs lesion."
+              },
+              {
+                "uk": "Суглобова поверхня западини лопатки.",
+                "en": "Glenoid articular surface."
+              },
+              {
+                "uk": "Задній край западини в зоні зачеплення.",
+                "en": "Posterior glenoid rim at engagement."
+              },
+              {
+                "uk": "Головка плечової кістки, зміщена дозаду.",
+                "en": "Posteriorly displaced humeral head."
+              }
+            ]
+          },
+          "step": 1,
+          "target": "operative"
+        },
+        {
+          "title": {
+            "uk": "2/6 · Відкрийте дельтопекторальний проміжок",
+            "en": "2/6 · Develop the deltopectoral interval"
+          },
+          "body": {
+            "uk": "Укладіть пацієнта напівсидячи, стабілізуйте голову, залиште лопатку підтриманою і плече вільним для контрольованих рухів. До розрізу перевірте, чи можна підтвердити вправлення у двох проєкціях. Позначте дзьобоподібний відросток і дельтопекторальну борозну.\n\nПочніть біля дзьобоподібного відростка й прямуйте дистально вздовж борозни. Знайдіть головну вену (v. cephalica) в жировій смужці, мобілізуйте її зі збереженням приток за можливости. Розведіть дельтоподібний м’яз латерально, великий грудний — присередньо. Розкрийте ключично-грудну фасцію латерально від спільного сухожилка короткої головки двоголового й дзьобо-плечового м’язів.\n\nНе створюйте сильного натягу під спільним сухожилком. Глибоке присереднє відведення загрожує м’язово-шкірному нерву. Контролюйте нижні гачки поблизу пахвового нерва. За рубцевої деформації відновіть орієнтири до поглиблення доступу.",
+            "en": "Use a beach-chair position with the head secure, scapula supported and arm free for controlled movement. Confirm that reduction can be assessed in two projections before incision. Mark the coracoid and deltopectoral groove.\n\nBegin near the coracoid and follow the groove distally. Find the cephalic vein in the fat stripe and mobilise it, preserving tributaries where feasible. Retract deltoid laterally and pectoralis major medially. Open the clavipectoral fascia lateral to the conjoined tendon of the short head of biceps and coracobrachialis.\n\nAvoid strong traction beneath the conjoined tendon. Deep medial retraction threatens the musculocutaneous nerve. Monitor inferior retractors near the axillary nerve. Re-establish landmarks before deepening a scarred exposure."
+          },
+          "emphasis": [
+            {
+              "uk": "Не створюйте сильного натягу під спільним сухожилком.",
+              "en": "Avoid strong traction beneath the conjoined tendon."
             }
           ],
           "figure": {
@@ -5076,7 +5627,191 @@
               }
             ]
           },
-          "target": "operative"
+          "step": 2
+        },
+        {
+          "title": {
+            "uk": "3/6 · Мобілізуйте малий горбок із підлопатковим м’язом",
+            "en": "3/6 · Mobilise the lesser tuberosity with subscapularis"
+          },
+          "body": {
+            "uk": "Простежте сухожилок довгої головки двоголового м’яза від ділянки з упізнаваною анатомією до міжгорбкової борозни. Перевірте, чи він у борозні. Розпізнайте верхній і нижній краї підлопаткового м’яза, його прикріплення та ротаторний інтервал. Через внутрішню ротацію головки малий горбок може лежати значно присередніше, ніж очікуєте.\n\nНакладіть утримувальні шви на міцну частину сухожилка. Розмітьте остеотомію за розміром потрібного блока та запасом кістки. У варіанті часткової остеотомії збережіть кісткову стінку міжгорбкової борозни. Під контролем зору відокремте блок достатньої товщини для обраної фіксації, зберігаючи зв’язок із сухожилком.\n\nНе поширюйте остеотомію на шийку плечової кістки. Перевірте цілість блока та рухливість сухожилка. Якщо кістка крихка або блок розщепився, перегляньте спосіб фіксації до подальшого натягу.",
+            "en": "Follow the long head of biceps from recognisable anatomy into the bicipital groove. Check whether the tendon is seated. Identify the superior and inferior subscapularis borders, insertion and rotator interval. Internal rotation may bring the lesser tuberosity much farther medially than expected.\n\nPlace stay sutures in sound tendon. Plan the osteotomy according to the required block and available bone. In the partial osteotomy variant preserve the bony wall of the groove. Under direct vision raise a block thick enough for the intended fixation while maintaining its tendon attachment.\n\nKeep the osteotomy clear of the humeral neck. Check block integrity and tendon excursion. If bone is friable or the fragment splits, reconsider fixation before applying further tension."
+          },
+          "emphasis": [
+            {
+              "uk": "Не поширюйте остеотомію на шийку плечової кістки.",
+              "en": "Keep the osteotomy clear of the humeral neck."
+            }
+          ],
+          "figure": {
+            "id": "guide_rh_tubercle",
+            "title": {
+              "uk": "Орієнтири остеотомії",
+              "en": "Osteotomy landmarks"
+            },
+            "alt": {
+              "uk": "Праве плече спереду. Пунктир показує орієнтовну межу кісткового блока. Фактичне положення горбків залежить від ротації.",
+              "en": "Anterior view of a right shoulder. Dashes outline the intended block. Actual tuberosity position depends on rotation."
+            },
+            "legend": [
+              {
+                "uk": "Великий горбок латерально від борозни.",
+                "en": "Greater tuberosity lateral to the groove."
+              },
+              {
+                "uk": "Довга головка двоголового м’яза в борозні.",
+                "en": "Long head of biceps in the groove."
+              },
+              {
+                "uk": "Край остеотомії малого горбка.",
+                "en": "Lesser tuberosity osteotomy margin."
+              },
+              {
+                "uk": "Підлопатковий м’яз із сухожилком та утримувальним швом.",
+                "en": "Subscapularis and tendon with a stay suture."
+              }
+            ]
+          },
+          "step": 3
+        },
+        {
+          "title": {
+            "uk": "4/6 · Вивільніть зачеплення перед ротацією",
+            "en": "4/6 · Disengage the head before rotation"
+          },
+          "body": {
+            "uk": "Підтримуйте кістково-сухожилковий блок швами. Відкрийте передню капсулу в межах необхідної експозиції. Визначте межі головки та заднього краю западини. Послідовно вивільняйте рубцеві тяжі, що перешкоджають рухові. Працюйте під прямим оглядом, захищайте нижню капсулу й пахвовий нерв.\n\nАсистент стабілізує лопатку. Дозованою латеральною тракцією створіть простір для виходу краю западини з імпресійного дефекту. Підтвердьте їх роз’єднання. Лише тоді обережно спрямовуйте головку допереду й повертайте плече до концентричного вправлення. Уникайте опори важеля на суглобовий хрящ.\n\nЗа стійкого блоку припиніть ротацію. Шукайте залишкові зрощення, інтерпозицію сухожилка чи кісткову перешкоду. Після вправлення перевірте концентричність у двох проєкціях і перегляньте фактичний стан хряща.",
+            "en": "Control the osteotendinous block with the sutures. Open the anterior capsule only as needed for exposure. Identify the margins of the head and posterior glenoid. Release restrictive scar bands sequentially under direct vision while protecting the inferior capsule and axillary nerve.\n\nHave the assistant stabilise the scapula. Use controlled lateral distraction to allow the rim to clear the impaction crater. Confirm separation. Only then guide the head anteriorly and gently rotate towards a concentric reduction. Avoid levering against articular cartilage.\n\nStop rotation if a block persists. Look for residual adhesions, tendon interposition or a bony obstacle. After reduction confirm concentricity in two projections and reassess cartilage quality."
+          },
+          "emphasis": [
+            {
+              "uk": "За стійкого блоку припиніть ротацію.",
+              "en": "Stop rotation if a block persists."
+            }
+          ],
+          "figure": {
+            "id": "guide_rh_free",
+            "title": {
+              "uk": "Роз’єднання головки та заднього краю",
+              "en": "Disengagement from the posterior rim"
+            },
+            "alt": {
+              "uk": "Аксіальна схема проміжного положення. Стрілки показують послідовність переміщення. Суглоб ще не вправлено остаточно.",
+              "en": "Axial schematic of an intermediate position. Arrows indicate translation sequence. Reduction is not yet complete."
+            },
+            "legend": [
+              {
+                "uk": "Вільний край імпресійного дефекту.",
+                "en": "Free margin of the impaction defect."
+              },
+              {
+                "uk": "Поверхня западини лопатки.",
+                "en": "Glenoid surface."
+              },
+              {
+                "uk": "Звільнений задній край западини.",
+                "en": "Disengaged posterior rim."
+              },
+              {
+                "uk": "Латеральне відведення головки перед переміщенням допереду.",
+                "en": "Lateral distraction before anterior translation."
+              }
+            ]
+          },
+          "step": 4
+        },
+        {
+          "title": {
+            "uk": "5/6 · Зіставте кістковий блок із дефектом",
+            "en": "5/6 · Match the bone block to the defect"
+          },
+          "body": {
+            "uk": "У вправленому суглобі під прямим оглядом оцініть, у якій частині дозволеної дуги дефект наближається до заднього краю. Припиніть пробу до повторного блокування. Зіставте знахідку з розміром збереженої поверхні, станом заднього краю та якістю кістки. За стабільного суглоба без зачеплення повторно оцініть потребу в перенесенні.\n\nВидаліть фіброзну тканину з ложа до життєздатної кістки, зберігаючи опорну поверхню. Підведіть малий горбок із сухожилком до дефекту. Перевірте площу контакту, відсутність перекручення підлопаткового м’яза й положення сухожилка двоголового м’яза. За глибокої порожнини оцініть потребу в додатковому кістковому заповненні.\n\nНе притягуйте невідповідний блок ґвинтом. Якщо він виступає, провалюється або не перекриває зону зачеплення, змініть форму чи спосіб реконструкції. Мета перенесення — запобігти повторному зачепленню. Перенесена ділянка не відтворює гіалінового хряща.",
+            "en": "With the head reduced, observe where the defect approaches the posterior rim within the permitted arc. Stop before relocking. Relate this to the remaining articular surface, posterior rim integrity and bone quality. If the joint is stable without engagement, reconsider the indication for transfer.\n\nClear fibrous tissue to viable bone while preserving support. Bring the lesser tuberosity and tendon to the crater. Check contact area, subscapularis orientation and biceps tendon position. Assess whether a deep residual void requires additional bone support.\n\nDo not pull a mismatched block into place with a screw. If it is proud, sinks or leaves the engagement zone uncovered, revise the fit or reconstruction. Transfer prevents recurrent engagement. The transferred surface does not recreate hyaline cartilage."
+          },
+          "emphasis": [
+            {
+              "uk": "Не притягуйте невідповідний блок ґвинтом.",
+              "en": "Do not pull a mismatched block into place with a screw."
+            }
+          ],
+          "figure": {
+            "id": "guide_rh_transfer",
+            "title": {
+              "uk": "Перенесення малого горбка",
+              "en": "Lesser tuberosity transfer"
+            },
+            "alt": {
+              "uk": "Аксіальна схема після вправлення. Стрілка показує переміщення кісткового блока зі збереженим прикріпленням сухожилка.",
+              "en": "Axial schematic after reduction. The arrow indicates transfer with the tendon attachment preserved."
+            },
+            "legend": [
+              {
+                "uk": "Сухожилок довгої головки двоголового м’яза в поперечному перерізі.",
+                "en": "Long head of biceps in cross-section."
+              },
+              {
+                "uk": "Мобілізований кістковий блок.",
+                "en": "Mobilised bone block."
+              },
+              {
+                "uk": "Сухожилок підлопаткового м’яза.",
+                "en": "Subscapularis tendon."
+              },
+              {
+                "uk": "Підготовлене ложе дефекту.",
+                "en": "Prepared defect bed."
+              }
+            ]
+          },
+          "step": 5
+        },
+        {
+          "title": {
+            "uk": "6/6 · Перевірте фіксацію, центрування та безпечну дугу",
+            "en": "6/6 · Check fixation, centring and the protected arc"
+          },
+          "body": {
+            "uk": "Утримуйте блок у підготовленому ложі. Тимчасово стабілізуйте його під контролем зору. Виберіть ґвинтову або шовну фіксацію відповідно до товщини блока та якости кістки. Для ґвинтів сплануйте напрямок у межах головки, виміряйте глибину, поступово створіть компресію без розколювання. За потреби підсильте черезкістковими швами.\n\nПісля видалення тимчасової фіксації огляньте переходи між блоком і головкою. У кількох проєкціях виключіть проникнення металу в суглоб. Під прямим оглядом виконайте обережну ротацію. Перевірте, чи блок нерухомий, чи головка залишається центрованою, чи не натягується надмірно підлопатковий м’яз. Оцініть залишкову задню нестабільність.\n\nЗапишіть стабільне положення ортеза та межі ротації. Після закриття перевірте перфузію, а після завершення дії реґіонарної анестезії — функцію пахвового нерва. До підтвердження загоєння захищайте реконструкцію від форсованої зовнішньої ротації й активної внутрішньої ротації з опором.",
+            "en": "Seat and provisionally secure the block under vision. Select screw or suture fixation according to block thickness and bone quality. For screws plan an intraosseous path within the head, measure depth and compress progressively without splitting the fragment. Add transosseous sutures if required.\n\nRemove provisional fixation and inspect the block margins. Use multiple projections to exclude articular hardware penetration. Rotate gently under direct vision. Verify block stability, head centring and acceptable subscapularis tension. Assess residual posterior instability.\n\nRecord the stable brace position and rotational limits. Recheck perfusion after closure and axillary nerve function once regional anaesthesia has resolved. Protect the repair from forced external rotation and resisted internal rotation until healing is confirmed."
+          },
+          "emphasis": [
+            {
+              "uk": "Запишіть стабільне положення ортеза та межі ротації.",
+              "en": "Record the stable brace position and rotational limits."
+            }
+          ],
+          "figure": {
+            "id": "guide_rh_fix",
+            "title": {
+              "uk": "Фіксація блока в межах головки",
+              "en": "Fixation within the humeral head"
+            },
+            "alt": {
+              "uk": "Аксіальна схема однієї траєкторії. Кількість точок фіксації залежить від фраґмента. Головка центрована відносно западини.",
+              "en": "Axial schematic showing one trajectory. Fixation points depend on the fragment. The head is centred on the glenoid."
+            },
+            "legend": [
+              {
+                "uk": "Сухожилок двоголового м’яза поза зоною фіксації.",
+                "en": "Biceps tendon clear of fixation."
+              },
+              {
+                "uk": "Кістковий блок у дефекті.",
+                "en": "Bone block seated in the defect."
+              },
+              {
+                "uk": "Внутрішньокістковий кінчик ґвинта.",
+                "en": "Screw tip contained in bone."
+              },
+              {
+                "uk": "Суглобова поверхня западини.",
+                "en": "Glenoid articular surface."
+              }
+            ]
+          },
+          "step": 6
         },
         {
           "title": {
@@ -5148,6 +5883,14 @@
         {
           "label": "Chronic locked posterior dislocations · Operative series",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9887796/"
+        },
+        {
+          "label": "JSES Reviews, Reports, and Techniques · Modified McLaughlin procedure, systematic review",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38323196/"
+        },
+        {
+          "label": "BMC Musculoskeletal Disorders · Partial lesser tuberosity transfer for chronic locked posterior dislocation",
+          "url": "https://doi.org/10.1186/s12891-023-06221-3"
         }
       ],
       "reviewed": "2026-12-19",
@@ -5223,7 +5966,15 @@
         "deep anal pressure",
         "cord compression",
         "MAP augmentation",
-        "AIS"
+        "AIS",
+        "ACDF",
+        "B3",
+        "передня шийна дискектомія",
+        "передній спондилодез",
+        "гачкуваті відростки",
+        "longus colli",
+        "anterior cervical discectomy and fusion",
+        "післяопераційна гематома"
       ],
       "sections": [
         {
@@ -5337,17 +6088,64 @@
         },
         {
           "title": {
-            "uk": "Передній доступ до шийного відділу нижче C2",
-            "en": "Anterior exposure of the subaxial cervical spine"
+            "uk": "1/6 · Передня шийна дискектомія та спондилодез. Виберіть рівень і спосіб стабілізації",
+            "en": "1/6 · Anterior cervical discectomy and fusion. Select the level and construct"
           },
           "body": {
-            "uk": "За передньої компресії диском або фраґментом тіла хребця спінальний хірург оцінює можливість прямої передньої декомпресії. Окремо оцініть задні структури, блокування суглобових відростків і потребу в додатковій стабілізації.\n\nОрієнтир — передньоприсередній край груднинно-ключично-соскоподібного м’яза. До передхребтової фасції проходять між сонною піхвою збоку та трахеєю і стравоходом досередини. Бережіть поворотний гортанний нерв і стравохід. Підтвердьте рівень під флюороскопією до роботи на диску. Якщо плечі закривають перехід, отримайте придатне зображення.\n\nНаростання набряку шиї, задишка або стридор після операції можуть свідчити про компресію дихальних шляхів гематомою. Негайно викличте анестезіолога й операційну команду. За загрози обструкції не чекайте на КТ.",
-            "en": "For ventral compression by disc or vertebral body fragments the spine surgeon assesses direct anterior decompression. Evaluate posterior disruption, locked facets and the need for supplementary stabilisation separately.\n\nUse the anteromedial sternocleidomastoid border as a landmark. Reach the prevertebral fascia between the carotid sheath laterally and trachea and oesophagus medially. Protect the recurrent laryngeal nerve and oesophagus. Confirm the level fluoroscopically before disc work. Obtain adequate imaging if the shoulders obscure the junction.\n\nIncreasing neck swelling, dyspnoea or stridor after surgery may signal airway compression by haematoma. Call anaesthesia and the operating team immediately. Do not wait for CT with impending obstruction."
+            "uk": "Приклад для дорослого з однорівневим розгинальним ушкодженням C5–C6 типу B3 за AO Spine, розривом передньої поздовжньої зв’язки й диска та вентральною компресією дисковим фраґментом. Передбачено збережену задню опору, придатні замикальні пластинки й відсутність анкілозу. Задокументуйте неврологічний рівень, рухову та чутливу функцію за ISNCSCI, дихання й гемодинаміку.\n\nНа КТ простежте суглобові відростки, задню стінку тіл хребців, замикальні пластинки й поперечні отвори. Перегляньте МРТ щодо локалізації секвестру, стану спинного мозку та заднього зв’язкового комплексу. Оцініть хід хребтових артерій, за показаннями виконайте КТ-ангіографію. Узгодьте з анестезіологом безпечне забезпечення дихальних шляхів і підтримання перфузії.\n\nПерегляньте план за трансляції, анкілозу, зруйнованих замикальних пластинок чи недостатньої задньої опори. Може знадобитися довша або додаткова задня фіксація. За компресії уламком позаду тіла хребця визначте, чи достатньо дискектомії.",
+            "en": "This adult example is a single-level C5–C6 AO Spine B3 extension injury with disruption of the anterior longitudinal ligament and disc and ventral compression by a disc fragment. It assumes preserved posterior support, usable endplates and no ankylosis. Record neurological level, ISNCSCI motor and sensory findings, breathing and haemodynamics.\n\nReview CT for facet alignment, posterior vertebral walls, endplates and transverse foramina. Examine MRI for fragment location, cord changes and posterior ligament integrity. Assess vertebral artery anatomy and obtain CT angiography when indicated. Agree a safe airway and perfusion strategy with anaesthesia.\n\nReconsider the construct with translation, ankylosis, destroyed endplates or deficient posterior support. Longer or supplemental posterior fixation may be needed. With a compressive fragment behind a vertebral body, determine whether discectomy provides sufficient access."
           },
           "emphasis": [
             {
-              "uk": "Підтвердьте рівень під флюороскопією",
-              "en": "Confirm the level fluoroscopically"
+              "uk": "Перегляньте план за трансляції, анкілозу, зруйнованих замикальних пластинок чи недостатньої задньої опори.",
+              "en": "Reconsider the construct with translation, ankylosis, destroyed endplates or deficient posterior support."
+            }
+          ],
+          "figure": {
+            "id": "guide_ac_gap",
+            "title": {
+              "uk": "Розрив передніх структур і компресія спинного мозку",
+              "en": "Anterior disruption and cord compression"
+            },
+            "alt": {
+              "uk": "Сагітальна схема, спереду ліворуч. Стрілки показують патологічне розкриття дискового простору. Задні елементи не зображено.",
+              "en": "Sagittal schematic with anterior on the left. Arrows indicate pathological anterior opening. Posterior elements are omitted."
+            },
+            "legend": [
+              {
+                "uk": "Переривання передньої поздовжньої зв’язки.",
+                "en": "Disrupted anterior longitudinal ligament."
+              },
+              {
+                "uk": "Розширена передня частина міжхребцевого проміжку.",
+                "en": "Widened anterior disc space."
+              },
+              {
+                "uk": "Травматично зміщений дисковий матеріал.",
+                "en": "Traumatically displaced disc material."
+              },
+              {
+                "uk": "Спинний мозок позаду диска.",
+                "en": "Spinal cord posterior to the disc."
+              }
+            ]
+          },
+          "step": 1,
+          "target": "operative"
+        },
+        {
+          "title": {
+            "uk": "2/6 · Збережіть вісь шиї та вийдіть до передхребтової фасції",
+            "en": "2/6 · Maintain alignment and reach the prevertebral fascia"
+          },
+          "body": {
+            "uk": "Перекладайте пацієнта зі збереженням осі хребта. У положенні горілиць підтримайте потилицю до усунення надмірного розгинання під бічним променевим контролем. Для цього типу B3 уникайте осьової тракції й розгинання, які розкривають передній дефект. Перевірте доступність потрібного рівня для С-дуги до підготовки поля.\n\nВрахуйте попередні операції на шиї та зміни голосу при виборі боку. Після поперечного розрізу шкіри розітніть підшкірний м’яз шиї. Знайдіть передній край груднинно-ключично-соскоподібного м’яза й пальпуйте сонну артерію. Тупо розвиньте проміжок між сонною піхвою латерально та трахеєю і стравоходом присередньо.\n\nЗберігайте тканинний шар навколо трахеї та стравоходу. Уникайте сильного тривалого відведення й сліпої коагуляції біля поворотного гортанного нерва. Якщо проміжок втрачено через гематому або рубці, відновіть орієнтири до подальшого розведення.",
+            "en": "Transfer with spinal alignment protected. Supine, support the occiput to correct excessive extension under lateral imaging. For this B3 pattern avoid axial traction and extension that would open the anterior defect. Ensure the C-arm can visualise the intended level before preparation.\n\nConsider previous neck surgery and voice changes when selecting the side. Through a transverse skin incision divide platysma. Identify the anterior sternocleidomastoid border and palpate the carotid artery. Develop the plane bluntly between the carotid sheath laterally and trachea and oesophagus medially.\n\nMaintain the tissue envelope around the trachea and oesophagus. Avoid sustained forceful retraction and blind coagulation near the recurrent laryngeal nerve. If haematoma or scar obscures the plane, re-establish landmarks before proceeding."
+          },
+          "emphasis": [
+            {
+              "uk": "Зберігайте тканинний шар навколо трахеї та стравоходу.",
+              "en": "Maintain the tissue envelope around the trachea and oesophagus."
             }
           ],
           "figure": {
@@ -5379,7 +6177,191 @@
               }
             ]
           },
-          "target": "operative"
+          "step": 2
+        },
+        {
+          "title": {
+            "uk": "3/6 · Підтвердьте сегмент і середню лінію",
+            "en": "3/6 · Verify the segment and midline"
+          },
+          "body": {
+            "uk": "Поздовжньо відкрийте передхребтову фасцію. Розпізнайте обидва довгі м’язи шиї й передню поверхню тіл. Покладіть рентґеноконтрастну мітку на передню поверхню запланованого рівня, не проколюючи суміжного диска. Отримайте бічний знімок із надійним орієнтиром для підрахунку хребців. Звірте рівень з передопераційними зображеннями вголос із командою.\n\nЯкщо плечовий пояс перекриває зону, змініть напрямок променя або метод візуалізації, зберігаючи вісь шиї. Після підтвердження рівня підокісно мобілізуйте лише присередні краї довгих м’язів шиї. Підведіть лопатки раноутримувача під м’язи й переконайтеся, що стравохід не захоплено.\n\nНе починайте дискектомії без однозначної ідентифікації рівня. Зіставте середину проміжку між м’язами з кістковими орієнтирами й прямою проєкцією. Надмірна бічна дисекція загрожує симпатичному стовбуру.",
+            "en": "Open the prevertebral fascia longitudinally. Identify both longus colli muscles and the anterior vertebral surfaces. Place a radiopaque marker against the intended anterior level without puncturing an adjacent disc. Obtain a lateral image including a reliable vertebral counting landmark. Confirm the level aloud with the team against preoperative imaging.\n\nIf shoulders obscure the segment, change beam direction or imaging modality while maintaining alignment. Once confirmed, elevate only the medial longus colli margins subperiosteally. Seat retractor blades beneath the muscles and ensure that the oesophagus is free.\n\nDo not start discectomy until the level is unequivocal. Cross-check the midpoint between muscles with osseous landmarks and AP imaging. Excessive lateral dissection endangers the sympathetic trunk."
+          },
+          "emphasis": [
+            {
+              "uk": "Не починайте дискектомії без однозначної ідентифікації рівня.",
+              "en": "Do not start discectomy until the level is unequivocal."
+            }
+          ],
+          "figure": {
+            "id": "guide_ac_level",
+            "title": {
+              "uk": "Передня поверхня рухового сегмента",
+              "en": "Anterior surface of the motion segment"
+            },
+            "alt": {
+              "uk": "Вигляд спереду після відведення органів шиї. Мітка показує рівень, а пунктир — середню лінію. Судинні піхви винесено на краї схеми.",
+              "en": "Anterior view after visceral retraction. The marker indicates the level and dashes indicate midline. Carotid sheaths are shown at the margins."
+            },
+            "legend": [
+              {
+                "uk": "Довгий м’яз шиї.",
+                "en": "Longus colli."
+              },
+              {
+                "uk": "Лопатка під мобілізованим краєм м’яза.",
+                "en": "Blade beneath the elevated muscle margin."
+              },
+              {
+                "uk": "Поверхнева мітка оперованого диска.",
+                "en": "Surface marker at the operative disc."
+              },
+              {
+                "uk": "Середня лінія тіл хребців.",
+                "en": "Vertebral body midline."
+              }
+            ]
+          },
+          "step": 3
+        },
+        {
+          "title": {
+            "uk": "4/6 · Видаліть диск і звільніть передню поверхню дурального мішка",
+            "en": "4/6 · Remove the disc and decompress the ventral thecal sac"
+          },
+          "body": {
+            "uk": "Під збільшенням визначте обидва гачкуваті відростки. Зіставте передньозадню глибину диска з КТ. Контрольовано відкрийте рештки переднього фіброзного кільця. Послідовно видаляйте вільні фраґменти щипцями, а залишки диска біля замикальних пластинок — кюретками. Дотримуйтеся середньої лінії, не поглиблюйте гострий інструмент наосліп.\n\nПрацюйте від видимих ділянок до заднього краю диска. Підтримуйте фізіологічну висоту без перерозтягнення травмованого сегмента. Визначте задню поздовжню зв’язку й місце виходу секвестру. За залишкової компресії контрольовано відкрийте зв’язку лише в межах необхідної експозиції, відділивши її від твердої оболони. Видаліть фраґмент під прямим оглядом без відведення спинного мозку.\n\nПеревірте зону компресії за передопераційною МРТ. Огляньте задні краї тіл і відповідні отвори. За недоступного фраґмента позаду тіла змініть обсяг декомпресії. За підозри на лікворею чи судинне ушкодження зупиніть подальшу резекцію та усуньте ускладнення.",
+            "en": "Under magnification identify both uncinate processes. Correlate disc depth with preoperative CT. Open the remaining anterior annulus with controlled depth. Remove loose fragments sequentially with rongeurs and clear residual disc near the endplates with curettes. Stay oriented to midline and avoid blind advancement of sharp instruments.\n\nWork from visible tissue towards the posterior disc margin. Maintain physiological height without overdistraction. Identify the posterior longitudinal ligament and the path of fragment extrusion. For residual compression open the ligament only as needed after developing a plane from dura. Remove the fragment under direct vision without retracting the cord.\n\nRecheck the compression site against preoperative MRI. Inspect the posterior body margins and relevant foramina. Revise the decompression strategy for an inaccessible retrovertebral fragment. If a CSF leak or vascular injury is suspected, stop further resection and address the complication."
+          },
+          "emphasis": [
+            {
+              "uk": "Перевірте зону компресії за передопераційною МРТ.",
+              "en": "Recheck the compression site against preoperative MRI."
+            }
+          ],
+          "figure": {
+            "id": "guide_ac_disc",
+            "title": {
+              "uk": "Бічні межі декомпресії",
+              "en": "Lateral limits of decompression"
+            },
+            "alt": {
+              "uk": "Аксіальна схема, спереду вгорі. Інструмент показано перед фраґментом. Відстань до хребтової артерії залежить від її ходу.",
+              "en": "Axial schematic with anterior up. The instrument is anterior to the fragment. Vertebral artery clearance varies with its course."
+            },
+            "legend": [
+              {
+                "uk": "Гачкуватий відросток як бічний орієнтир.",
+                "en": "Uncinate process as a lateral landmark."
+              },
+              {
+                "uk": "Хребтова артерія в поперечному отворі.",
+                "en": "Vertebral artery in the transverse foramen."
+              },
+              {
+                "uk": "Залишковий фраґмент диска біля задньої поздовжньої зв’язки.",
+                "en": "Residual disc fragment by the posterior longitudinal ligament."
+              },
+              {
+                "uk": "Спинний мозок у дуральному мішку.",
+                "en": "Spinal cord within the thecal sac."
+              }
+            ]
+          },
+          "step": 4
+        },
+        {
+          "title": {
+            "uk": "5/6 · Підготуйте опорні поверхні та відновіть висоту",
+            "en": "5/6 · Prepare the bearing surfaces and restore height"
+          },
+          "body": {
+            "uk": "Зніміть залишки хряща з обох замикальних пластинок до рівномірної кісткової поверхні. Збережіть міцну субхондральну опору, особливо по периферії. Повторно огляньте пластинки на предмет прихованого перелому. Видаліть крихти й переконайтеся в гемостазі перед встановленням імплантата.\n\nПробним імплантатом оцініть площу опори, висоту й сегментарний кут за сусідніми збереженими рівнями. Перевірте середню лінію та відстань до задньої стінки тіл на прямій і бічній проєкціях. Підготуйте міжтіловий кейдж із трансплантатом згідно з інструкцією системи або структурний трансплантат. Встановлюйте під контролем глибини, не проштовхуючи за задній контур.\n\nПеревірте опору після зняття тимчасового розведення. Перекіс, провалювання або нестабільність вимагають повторної оцінки замикальних пластинок і способу реконструкції. Надмірна висота може повторно розкрити передній відділ ушкодженого сегмента.",
+            "en": "Remove residual cartilage from both endplates to an even bony surface. Preserve firm subchondral support, especially peripherally. Inspect again for occult endplate fracture. Clear debris and achieve haemostasis before implant placement.\n\nUse a trial to assess footprint, height and segmental angle against intact neighbouring levels. Check midline and clearance from the posterior vertebral wall on AP and lateral views. Prepare a graft-filled interbody cage according to its system instructions or use a structural graft. Maintain depth control and stay anterior to the posterior vertebral line.\n\nVerify support after releasing any temporary distraction. Tilt, subsidence or instability requires reassessment of the endplates and reconstruction. Excessive height may reopen the injured anterior segment."
+          },
+          "emphasis": [
+            {
+              "uk": "Перевірте опору після зняття тимчасового розведення.",
+              "en": "Verify support after releasing any temporary distraction."
+            }
+          ],
+          "figure": {
+            "id": "guide_ac_cage",
+            "title": {
+              "uk": "Міжтілова опора",
+              "en": "Interbody support"
+            },
+            "alt": {
+              "uk": "Бічна проєкція, передній край ліворуч. Стрілки показують передавання навантаження. Пунктир позначає задній контур тіл.",
+              "en": "Lateral view with anterior to the left. Arrows indicate load transfer. Dashes mark the posterior vertebral line."
+            },
+            "legend": [
+              {
+                "uk": "Кісткова замикальна пластинка.",
+                "en": "Bony endplate."
+              },
+              {
+                "uk": "Кейдж із кістковим матеріалом.",
+                "en": "Cage containing bone graft."
+              },
+              {
+                "uk": "Задня межа тіл хребців.",
+                "en": "Posterior vertebral body margin."
+              },
+              {
+                "uk": "Спинний мозок позаду зони декомпресії.",
+                "en": "Cord posterior to the decompression site."
+              }
+            ]
+          },
+          "step": 5
+        },
+        {
+          "title": {
+            "uk": "6/6 · Завершіть передню фіксацію та забезпечте нагляд за дихальними шляхами",
+            "en": "6/6 · Complete anterior fixation and plan airway surveillance"
+          },
+          "body": {
+            "uk": "Підберіть пластину, що відповідає сегментарному профілю та не перекриває сусідніх дисків. Тимчасово відцентруйте її на тілах. У прямій проєкції виключіть ротацію пластини, у бічній оцініть довжину, прилягання й положення кейджа. Плануйте глибину каналів за КТ та обмежувачем системи.\n\nЧерез напрямник під бічним променевим контролем підготуйте отвори в обох тілах. Встановіть ґвинти, перевірте їхні кінчики відносно заднього контуру та суміжних дисків. Завершіть затягування й блокування за інструкцією. Після зняття тимчасової фіксації збережіть обидві проєкції та повторно оцініть потребу в задній стабілізації.\n\nПослабте раноутримувач, перевірте гемостаз і стан прилеглих тканин. Пошарово закрийте рану. З анестезіологом визначте умови екстубації й місце нагляду. Після пробудження порівняйте неврологічний стан із вихідним, перевірте голос, ковтання та дихання.\n\nНаростання набряку шиї, задишка або стридор потребують негайного виклику операційної й анестезіологічної команд. За загрози обструкції одночасно забезпечуйте дихальні шляхи й невідкладну декомпресію гематоми за локальним протоколом, не чекаючи КТ.",
+            "en": "Select a plate matching segmental contour and clear of adjacent discs. Centre it temporarily on the bodies. Exclude plate rotation on AP imaging. On the lateral check length, seating and cage position. Plan hole depth using CT measurements and the system stop.\n\nPrepare holes in both bodies through the guide under lateral fluoroscopy. Insert screws and verify tip position relative to the posterior wall and adjacent discs. Complete tightening and locking according to the implant instructions. After temporary fixation is removed save both views and reassess the need for posterior support.\n\nRelease retractors, check haemostasis and inspect adjacent structures. Close in layers. Agree extubation criteria and monitoring location with anaesthesia. On waking compare neurological function with baseline and assess voice, swallowing and breathing.\n\nIncreasing neck swelling, dyspnoea or stridor requires immediate surgical and anaesthetic attendance. With impending obstruction coordinate airway rescue and emergency haematoma decompression under local protocol without waiting for CT."
+          },
+          "emphasis": [
+            {
+              "uk": "Наростання набряку шиї, задишка або стридор потребують негайного виклику операційної й анестезіологічної команд.",
+              "en": "Increasing neck swelling, dyspnoea or stridor requires immediate surgical and anaesthetic attendance."
+            }
+          ],
+          "figure": {
+            "id": "guide_ac_plate",
+            "title": {
+              "uk": "Пластина та прилеглі структури",
+              "en": "Plate and neighbouring structures"
+            },
+            "alt": {
+              "uk": "Сагітальна схема одного рівня. Видно по одній траєкторії на тіло. Кількість і кут ґвинтів залежать від конструкції.",
+              "en": "Single-level sagittal diagram. One trajectory per body is visible. Screw count and angles depend on the construct."
+            },
+            "legend": [
+              {
+                "uk": "Передня шийна пластина.",
+                "en": "Anterior cervical plate."
+              },
+              {
+                "uk": "Кінчик ґвинта в тілі хребця.",
+                "en": "Screw tip within the vertebral body."
+              },
+              {
+                "uk": "Сусідній диск поза межами пластини.",
+                "en": "Adjacent disc clear of the plate."
+              },
+              {
+                "uk": "Стравохід перед пластиною.",
+                "en": "Oesophagus anterior to the plate."
+              }
+            ]
+          },
+          "step": 6
         },
         {
           "title": {
@@ -5447,6 +6429,22 @@
         {
           "label": "NICE NG211 · Rehabilitation after traumatic injury",
           "url": "https://www.nice.org.uk/guidance/ng211/chapter/Recommendations"
+        },
+        {
+          "label": "AO Surgery Reference · B3 anterior tension band injury. Anterior plating",
+          "url": "https://surgeryreference.aofoundation.org/spine/trauma/subaxial-cervical/b3/anterior-plating"
+        },
+        {
+          "label": "DGOU recommendations · Injuries to the subaxial cervical spine",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6130109/"
+        },
+        {
+          "label": "JBJS Essential Surgical Techniques · Anterior Cervical Discectomy and Fusion",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6132613/"
+        },
+        {
+          "label": "Systematic review · Airway complications after anterior cervical spine surgery",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11467286/"
         }
       ],
       "reviewed": "2026-12-19",
