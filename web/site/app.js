@@ -424,8 +424,20 @@ function article(m,id,fromDuty=false){
    text.append(links);
   }
  }
+ const jumps=h('div',null,'links guide-jumps');
+ text.append(jumps);
  for(const s of a.sections){
-  append(text,h('h2',l(s.title)),guideParagraph(s));
+  const heading=h('h2',l(s.title));
+  if(s.target==='operative'||s.target==='rehab'){
+   heading.tabIndex=-1;
+   heading.dataset.target=s.target;
+   const label=s.target==='operative'?t('Операційна тактика','Operative planning'):t('Реабілітація','Rehabilitation');
+   jumps.append(button(label,()=>{
+    heading.focus({preventScroll:true});
+    heading.scrollIntoView({block:'start'});
+   }));
+  }
+  append(text,heading,guideParagraph(s));
   if(s.figure)appendGuidePlate(text,s.figure);
  }
  if(a.imaging)appendStudy(text,a.imaging);

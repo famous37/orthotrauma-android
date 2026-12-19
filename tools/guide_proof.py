@@ -37,6 +37,8 @@ p{margin:.6em 0 1em}small,.muted,figcaption{font-size:.91rem;color:var(--sub)}
 nav a{display:flex;align-items:center;gap:12px;min-height:48px;text-decoration:none;border-top:1px solid var(--rule);padding:10px 2px;font-weight:600}
 nav span{flex:0 0 2.4ch;white-space:nowrap;overflow-wrap:normal;font-variant-numeric:tabular-nums;color:var(--sub);font-size:.86rem}
 article{border-top:2px solid var(--pine);margin-top:25px;padding-top:14px}
+article>.jumps{justify-content:flex-start;gap:0 18px}
+.jumps a{display:inline-flex;min-height:44px;align-items:center}
 article>div{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center}
 .study{margin:1.6em 0;overflow-wrap:anywhere}
 .study img{display:block;width:100%;height:auto;max-height:75vh;object-fit:contain;background:#090b0f}
@@ -63,8 +65,10 @@ aside h3,aside p{margin:0 0 8px}summary{padding:10px 0;font-weight:650;cursor:po
         out.append('</nav>')
         for i,a in enumerate(guides,1):
             out.append(f'<article id="{lang}-{i}"><div><a href="#{lang}">{tr("↑ Зміст","↑ Contents")}</a><a href="#{other}-{i}">{tr("English","Українська")}</a></div><h2>{l(a["title"])}</h2>')
+            out.append(f'<div class="jumps"><a href="#{lang}-{i}-operative">{tr("Операційна тактика","Operative planning")}</a><a href="#{lang}-{i}-rehab">{tr("Реабілітація","Rehabilitation")}</a></div>')
             for s in a['sections']:
-                out.append('<h3>'+l(s['title'])+'</h3>')
+                anchor=f' id="{lang}-{i}-{s["target"]}"' if s.get('target') else ''
+                out.append('<h3'+anchor+'>'+l(s['title'])+'</h3>')
                 body=l(s['body'])
                 for mark in s.get('emphasis',[]):
                     term=l(mark)

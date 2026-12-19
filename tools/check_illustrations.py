@@ -24,6 +24,7 @@ index.update({
     'nsti': ('guide_fascia',4),
     'tibial-rust': ('guide_rust',3),
 })
+extra={'acute-compartment-syndrome': ('guide_release', 4), 'child-supracondylar-fracture': ('guide_pins', 4), 'ankle-fracture': ('guide_posterior', 4), 'distal-radius': ('guide_henry', 4), 'tibial-rust': ('guide_entry', 4), 'septic-joint': ('guide_portals', 4), 'dislocations': ('guide_pectoral', 4), 'spine': ('guide_neck', 4)}
 def check(pair):
     assert set(pair)=={'uk','en'} and all(v.strip() for v in pair.values())
     assert re.search('[а-яіїєґ]',pair['uk'],re.I) and not re.search('[а-яіїєґ]',pair['en'],re.I),pair
@@ -41,17 +42,23 @@ for a in data['articles']:
                 raw=section['body'][lang]
                 assert raw.count(phrase)==1 and raw.index(phrase)>=end
                 end=raw.index(phrase)+len(phrase)
-    f,=figures
-    assert (f['id'],len(f['legend']))==index[a['id']]
-    assert f['id'] in art and f['id'] not in ids
-    assert '"'+f['id']+'" -> R.drawable.'+f['id'] in reader
-    for label in [f['title'],f['alt'],*f['legend'],a['case']['question'],a['case']['answer']]:check(label)
-    for lang in ('uk','en'):
-        assert len({i[lang] for i in f['legend']})==len(f['legend'])
-        assert a['case']['question'][lang].endswith('?')
-    ids.add(f['id'])
-assert ids==set(art) and len(ids)==len(index)
-print('PASS',len(ids),'illustrated bilingual guides with cases,',sum(n for _,n in index.values()),'landmarks')
+    expected=[index[a['id']]]
+    if a['id'] in extra:expected.append(extra[a['id']])
+    assert [(f['id'],len(f['legend'])) for f in figures]==expected
+    assert [s['target'] for s in a['sections'] if 'target' in s]==['operative','rehab']
+    assert len(next(s for s in a['sections'] if s.get('target')=='rehab')['emphasis'])==3
+    assert len({s['url'].lower() for s in a['sources']})==len(a['sources'])
+    for f in figures:
+        assert f['id'] in art and f['id'] not in ids
+        assert '"'+f['id']+'" -> R.drawable.'+f['id'] in reader
+        for label in [f['title'],f['alt'],*f['legend']]:check(label)
+        for lang in ('uk','en'):
+            assert len({i[lang] for i in f['legend']})==len(f['legend'])
+        ids.add(f['id'])
+    for label in a['case'].values():check(label)
+    assert all(q.endswith('?') for q in a['case']['question'].values())
+assert ids==set(art) and len(ids)==len(index)+len(extra)
+print('PASS',len(index),'guides,',len(ids),'figures,',sum(n for _,n in [*index.values(),*extra.values()]),'landmarks')
 
 # Check translated numeric tokens, not clinical validity. Keep dose and time
 # order in stages 3 and 4 so swapped values cannot silently pass a set comparison.

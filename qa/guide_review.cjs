@@ -21,7 +21,8 @@ fs.mkdirSync('review',{recursive:true});
     await page.goto(pathToFileURL('docs/OrthoTrauma-guides-'+stage+'.html').href);
     await page.evaluate(s=>document.documentElement.style.fontSize=s*100+'%',scale);
     await page.evaluate(()=>document.querySelectorAll('details').forEach(n=>n.open=true));
-    assert.equal(await page.locator('figure svg').count(),count*2);
+    assert.equal(await page.locator('.jumps a').count(),count*4);
+    if(stage==='all')assert.equal(await page.locator('figure svg').count(),Object.keys(art).length*2);
     await check('editorial document '+stage);
     assert.equal(await page.locator('nav a').count(),2*count);
     const brokenNumbers = await page.locator('nav a span').evaluateAll(numbers => numbers.filter(n=>{
@@ -60,7 +61,12 @@ fs.mkdirSync('review',{recursive:true});
       assert.deepEqual(await article.locator('strong').allTextContents(),src.sections.flatMap(s=>(s.emphasis||[]).map(p=>p[lang])));
       assert.equal(await article.locator('aside > p').textContent(),src.case.question[lang]);
       assert.deepEqual(await article.locator('figcaption li').allTextContents(),
-        src.sections.find(s=>s.figure).figure.legend.map(key=>key[lang]));
+        src.sections.flatMap(s=>s.figure?.legend.map(key=>key[lang])||[]));
+      const figures=src.sections.filter(s=>s.figure);
+      assert.equal(await article.locator('figure svg').count(),figures.length);
+      for(const s of src.sections.filter(s=>s.target)){
+        assert.equal(await article.locator('#'+lang+'-'+i+'-'+s.target).textContent(),s.title[lang]);
+      }
      }
     }
     if(width===390)await page.locator('#uk-1').screenshot({path:'review/proof-'+stage+'.png'});
@@ -88,18 +94,28 @@ fs.mkdirSync('review',{recursive:true});
       assert.deepEqual(await page.locator('article > p a').evaluateAll(ns=>ns.map(n=>n.getAttribute('href'))),a.sources.map(s=>s.url));
       assert.deepEqual(await page.locator('article .prose strong').allTextContents(),
         a.sections.flatMap(s=>(s.emphasis||[]).map(item=>item[locale])));
-      const f=a.sections.find(x=>x.figure)?.figure;
-      assert.equal(await page.locator('article figure img').count(),f?1:0);
-      if(f){
-        await page.locator('figure img').evaluate(img=>img.decode());
-        assert.deepEqual(await page.locator('figure li').allTextContents(),f.legend.map(x=>x[locale]));
+      const figures=a.sections.filter(x=>x.figure).map(x=>x.figure);
+      assert.equal(await page.locator('article figure img').count(),figures.length);
+      for(const [i,f] of figures.entries()){
+        const panel=page.locator('article figure').nth(i);
+        await panel.locator('img').evaluate(img=>img.decode());
+        assert.equal(await panel.locator('h3').textContent(),f.title[locale]);
+        assert.deepEqual(await panel.locator('li').allTextContents(),f.legend.map(x=>x[locale]));
+        assert.ok(await page.evaluate(q=>matches(articleIndex,q.id,q.word),{id:a.id,word:f.legend[1][locale]}));
+        if(width===390 || width===320 || width===768)await panel.screenshot({style:"body > nav{visibility:hidden}",path:'review/'+width+'-'+locale+'-'+f.id+'.png'});
+      }
+      for(const [i,section] of a.sections.filter(s=>s.target).entries()){
+        await page.locator('.guide-jumps button').nth(i).click();
+        const target=page.locator('h2[data-target="'+section.target+'"]');
+        assert.equal(await target.textContent(),section.title[locale]);
+        assert.ok(await target.evaluate(n=>n===document.activeElement && n.getBoundingClientRect().top>=60 && n.getBoundingClientRect().top<innerHeight));
+      }
+      {
         const answer=page.locator('.guide-case details p');
         assert.equal(await answer.isVisible(),false);
         await page.locator('summary').click();
         assert.equal(await answer.textContent(),a.case.answer[locale]);
         assert.ok(await answer.isVisible());
-        assert.ok(await page.evaluate(q=>matches(articleIndex,q.id,q.word),{id:a.id,word:f.legend[1][locale]}));
-        if(width===390 || width===320 || width===768)await page.locator('figure').screenshot({style:"body > nav{visibility:hidden}",path:'review/'+width+'-'+locale+'-'+f.id+'.png'});
       }
       const im=a.imaging;
       assert.equal(await page.locator('article .study').count(),im?1:0);

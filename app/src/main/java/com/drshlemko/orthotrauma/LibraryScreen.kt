@@ -24,6 +24,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.selection.SelectionContainer
@@ -79,7 +82,8 @@ internal data class GuideSection(
     val title: LibraryText,
     val body: LibraryText,
     val figure: GuidePlate? = null,
-    val emphasis: List<LibraryText> = emptyList()
+    val emphasis: List<LibraryText> = emptyList(),
+    val target: String = ""
 ) {
     fun annotatedBody(lang: String) = buildAnnotatedString {
         val raw = body.get(lang)
@@ -111,6 +115,14 @@ private fun JSONObject.plate(): GuidePlate? {
         "guide_recess" -> R.drawable.guide_recess
         "guide_fascia" -> R.drawable.guide_fascia
         "guide_rust" -> R.drawable.guide_rust
+        "guide_release" -> R.drawable.guide_release
+        "guide_pins" -> R.drawable.guide_pins
+        "guide_posterior" -> R.drawable.guide_posterior
+        "guide_henry" -> R.drawable.guide_henry
+        "guide_entry" -> R.drawable.guide_entry
+        "guide_portals" -> R.drawable.guide_portals
+        "guide_pectoral" -> R.drawable.guide_pectoral
+        "guide_neck" -> R.drawable.guide_neck
         "guide_shunt" -> R.drawable.guide_shunt
         else -> return null
     }
@@ -193,7 +205,8 @@ internal fun loadLibrary(context: Context): ClinicalLibrary {
                 it.localized("title"), it.localized("body"), it.optJSONObject("figure")?.plate(),
                 it.optJSONArray("emphasis")?.mapObjects { pair ->
                     LibraryText(pair.getString("uk"), pair.getString("en"))
-                }.orEmpty()
+                }.orEmpty(),
+                it.optString("target")
             )
         }
         val sources = obj.getJSONArray("sources").mapObjects {
@@ -291,7 +304,10 @@ internal fun OfflineReader(
     }.getOrDefault(guide.reviewed)
     val colors = MaterialTheme.colorScheme
     val type = MaterialTheme.typography
+    val scroll = rememberLazyListState()
+    val scope = rememberCoroutineScope()
     LazyColumn(Modifier.fillMaxHeight().widthIn(max = 760.dp).fillMaxWidth(),
+        state = scroll,
         contentPadding = OrthoScrollPadding(insets),
         verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item {
@@ -307,6 +323,19 @@ internal fun OfflineReader(
             Spacer(Modifier.height(6.dp))
             Text((if (uk) "Офлайн · Переглянуто " else "Offline · Reviewed ") + date,
                 style = type.bodySmall, color = colors.onSurfaceVariant)
+            guide.sections.forEachIndexed { index, section ->
+                val caption = when (section.target) {
+                    "operative" -> if (uk) "Операційна тактика" else "Operative planning"
+                    "rehab" -> if (uk) "Реабілітація" else "Rehabilitation"
+                    else -> null
+                }
+                if (caption != null) {
+                    // The title and both shortcuts occupy a single header item.
+                    TextButton(onClick = { scope.launch { scroll.scrollToItem(index + 1) } }) {
+                        Text(caption)
+                    }
+                }
+            }
         }
         items(guide.sections) { section ->
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
