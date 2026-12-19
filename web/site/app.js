@@ -260,6 +260,8 @@ function nvHistory(panel){
    const th=h('th',l(f));th.scope='row';
    const cell=h('td',label(b));
    const tr=append(h('tr'),th,prev?h('td',label(a)):null,cell);
+   // Keep column labels visible beside each result in the narrow layout.
+   for (let i=1;i<tr.cells.length;i++)tr.cells[i].dataset.exam=header.cells[i].textContent;
    if(a&&b&&a!==b){
     tr.classList.add('changed');
     cell.append(h('small',t('Зміна','Changed')));

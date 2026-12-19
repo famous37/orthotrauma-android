@@ -34,7 +34,7 @@ article a{display:inline-block;padding-block:8px}
 .primary-row{background:var(--highlight);color:var(--accent);border:1px solid var(--accent);border-radius:15px;margin:8px 0 14px;padding:14px}
 .primary-row strong{font-size:1.15rem}
 .urgent{border-inline-start:3px solid var(--danger);padding:3px 12px;color:var(--danger);font-weight:550}
-.quick-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:8px;margin-bottom:18px}
+.quick-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:18px}
 .quick-tools a{display:block;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--accent);text-decoration:none;min-height:48px}
 .quick-tools a:hover,.primary-row:hover{border-color:var(--accent);background:var(--highlight)}
 .quick-tools small,.nv-table small{display:block}
@@ -66,5 +66,15 @@ button:disabled,select:disabled{opacity:.67;cursor:default}
  .nv-sides{font-size:.92rem}
  .quick-tools{grid-template-columns:repeat(2,minmax(0,1fr))}
  .quick-tools a{padding:9px}
+}
+@media screen and (max-width:600px){
+ .nv-table,.nv-table caption,.nv-table tbody{display:block}
+ .nv-table thead{position:absolute;inline-size:1px;block-size:1px;clip-path:inset(50%);overflow:hidden}
+ .nv-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid var(--line);padding-block:9px}
+ .nv-table tbody tr th{grid-column:1/-1;width:auto;font-weight:650;padding:2px 5px 6px}
+ .nv-table tbody td,.nv-table tbody th{border:0}
+ .nv-table tbody td{padding:5px 6px;border-radius:6px}
+ .nv-table tbody td:nth-child(2):last-child{grid-column:1/-1}
+ .nv-table td::before{content:attr(data-exam);display:block;font-size:.82em;font-weight:600;color:var(--accent)}
 }
 @media print{.nv-form,#nv-review{display:none}}
