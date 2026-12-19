@@ -1,6 +1,6 @@
 package com.drshlemko.orthotrauma
 
-import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -54,10 +54,10 @@ internal fun FloatingDock(
                 horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                 @Composable
                 fun RowScope.tab(icon: Int, title: String, active: Boolean, action: () -> Unit) {
-                    val tint by animateColorAsState(if (active) colors.primary else colors.onSurfaceVariant,
-                        tween(150), label = "tab icon")
-                    val fill by animateColorAsState(if (active) colors.primaryContainer else Color.Transparent,
-                        tween(150), label = "tab surface")
+                    val tint = if (active) colors.primary else colors.onSurfaceVariant
+                    val highlight by animateFloatAsState(if (active) 1f else 0f,
+                        tween(150), label = "tab selection")
+                    val fill = colors.primaryContainer.copy(alpha = highlight)
                     Column(Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(50))
                         .background(fill).selectable(active, role = Role.Tab, onClick = action),
                         horizontalAlignment = Alignment.CenterHorizontally,

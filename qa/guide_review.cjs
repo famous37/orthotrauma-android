@@ -150,11 +150,27 @@ fs.mkdirSync('review',{recursive:true});
        Array.from(document.querySelectorAll('#nav a')).every(a=>a.offsetWidth>=46 && a.scrollWidth<=a.offsetWidth+1 && a.offsetHeight>=48) &&
        Array.from(document.querySelectorAll('.glyph')).every(g=>g.style.getPropertyValue('--icon'));
     }),'floating navigation and visible labels at '+width+' '+locale);
+    const contrast=async()=>assert.ok(await page.evaluate(()=>{
+      function luminance(color){
+       const rgb=color.match(/[\d.]+/g).slice(0,3).map(c=>Number(c)/255)
+        .map(c=>c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4));
+       return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];
+      }
+      return [...document.querySelectorAll('.launchers strong,.launchers small')].every(el=>{
+       const fg=luminance(getComputedStyle(el).color);
+       const bg=luminance(getComputedStyle(el.closest('.row')).backgroundColor);
+       return (Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05)>=4.5;
+      });
+    }),'menu contrast immediately after a palette change');
     await check('home');
+    await contrast();
+    await page.mouse.move(0,0);
     await page.screenshot({path:'review/home-'+width+'-'+locale+'.png'});
     await page.click('#actions');
     await page.click('#options button');
     assert.notEqual(await page.locator('html').getAttribute('data-theme'),theme);
+    await contrast();
+    await page.mouse.move(0,0);
     if(width===390)await page.screenshot({path:'review/home-390-'+locale+'-dark.png'});
     await page.click('#actions');
     await page.click('#options button');
@@ -169,9 +185,19 @@ fs.mkdirSync('review',{recursive:true});
     assert.equal(await page.locator('.online-row').count(),6);
     assert.equal(await page.locator('a[href$="blog-page_23.html"] strong').textContent(),locale==='uk'?'Бібліотека':'Library');
     await page.locator('.pin').nth(1).click();
-    await page.fill('.web-search input','test');
     await check('browser');
+    await page.mouse.move(0,0);
     await page.screenshot({path:'review/browser-'+width+'-'+locale+'.png'});
+    if(width===390){
+     await page.click('#actions');
+     await page.click('#options button');
+     await page.mouse.move(0,0);
+     await page.screenshot({path:'review/browser-390-'+locale+'-dark.png'});
+     await page.click('#actions');
+     await page.click('#options button');
+    }
+    await page.fill('.web-search input','test');
+    assert.equal(await page.locator('.web-search button').isEnabled(),true);
     await go('saved');
     assert.equal(await page.locator('main a[href$="blog-page_23.html"]').count(),1);
     await go('home');
