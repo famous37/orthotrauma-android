@@ -15,11 +15,13 @@ stages = [
      ['child-supracondylar-fracture','distal-radius','ankle-fracture','dislocations']),
     ('Тяжка травма', 'Major trauma',
      ['polytrauma','pelvis','spine','crush','amputation']),
+    ('Інфекції та зрощення переломів', 'Infection and fracture healing',
+     ['fri','septic-joint','nsti','tibial-rust']),
 ]
 ids = [key for _,_,group in stages for key in group]
 assert sorted(ids) == sorted(articles)
 
-def render(uk_title,en_title,guides):
+def render(uk_title,en_title,guides,groups=None):
     out=['''<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OrthoTrauma · '''+escape(uk_title)+' / '+escape(en_title)+'''</title>
 <style>
@@ -51,7 +53,9 @@ aside h3,aside p{margin:0 0 8px}summary{padding:10px 0;font-weight:650;cursor:po
     <h1>{tr(uk_title,en_title)}</h1>
     <p class="muted">{tr('Матеріали для фахової рецензії','For professional review')} · 19.12.2026</p><nav>""")
         for i,a in enumerate(guides,1):
-            out.append(f'<a href="#{lang}-{i}"><span>0{i}</span>{l(a["title"])}</a>')
+            if groups and a['id'] in groups:
+                out.append('<h2>'+escape(tr(*groups[a['id']]))+'</h2>')
+            out.append(f'<a href="#{lang}-{i}"><span>{i:02d}</span>{l(a["title"])}</a>')
         out.append('</nav>')
         for i,a in enumerate(guides,1):
             out.append(f'<article id="{lang}-{i}"><div><a href="#{lang}">{tr("↑ Зміст","↑ Contents")}</a><a href="#{other}-{i}">{tr("English","Українська")}</a></div><h2>{l(a["title"])}</h2>')
@@ -82,3 +86,20 @@ aside h3,aside p{margin:0 0 8px}summary{padding:10px 0;font-weight:650;cursor:po
 for stage,(uk,en,group) in enumerate(stages,1):
     (root/f'docs/OrthoTrauma-guides-{stage:02}.html').write_text(
         render(uk,en,[articles[key] for key in group]),encoding='utf-8')
+
+# A single offline reference with grouped contents and same-topic language links.
+groups={group[0]:(uk,en) for uk,en,group in stages}
+collection=render('Ортопедія і травматологія','Orthopaedics and trauma',
+                  [articles[key] for key in ids],groups)
+collection=collection.replace('</style>', '''
+nav h2{font-size:1.08rem;margin:1.5em 0 .6em;letter-spacing:-.01em}
+nav a{min-height:44px;padding:9px 0;line-height:1.35}
+header,article>div{gap:12px;flex-wrap:wrap}
+article>div a,header a{display:inline-flex;align-items:center;min-height:44px}
+header{padding-bottom:6px}
+article{padding-top:6px}
+section+section{margin-top:2.5rem}
+article>h2{margin-top:.5em}
+@media print{section+section{break-before:page}}
+</style>''')
+(root/'docs/OrthoTrauma-guides-all.html').write_text(collection,encoding='utf-8')

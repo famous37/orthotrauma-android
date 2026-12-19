@@ -68,6 +68,10 @@ private fun JSONObject.plate(): GuidePlate? {
         "guide_cord" -> R.drawable.guide_cord
         "guide_crush" -> R.drawable.guide_crush
         "guide_pack" -> R.drawable.guide_pack
+        "guide_fri" -> R.drawable.guide_fri
+        "guide_recess" -> R.drawable.guide_recess
+        "guide_fascia" -> R.drawable.guide_fascia
+        "guide_rust" -> R.drawable.guide_rust
         "guide_shunt" -> R.drawable.guide_shunt
         else -> return null
     }

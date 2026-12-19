@@ -19,6 +19,10 @@ index.update({
     'spine': ('guide_cord',4),
     'crush': ('guide_crush',2),
     'amputation': ('guide_pack',4),
+    'fri': ('guide_fri',4),
+    'septic-joint': ('guide_recess',4),
+    'nsti': ('guide_fascia',4),
+    'tibial-rust': ('guide_rust',3),
 })
 def check(pair):
     assert set(pair)=={'uk','en'} and all(v.strip() for v in pair.values())
@@ -26,9 +30,7 @@ def check(pair):
 ids=set()
 for a in data['articles']:
     figures=[s['figure'] for s in a['sections'] if 'figure' in s]
-    if a['id'] not in index:
-        assert not figures and 'case' not in a
-        continue
+    assert a["id"] in index and "case" in a
     for section in a['sections']:
         marks=section.get('emphasis',[])
         for mark in marks:check(mark)
@@ -52,16 +54,26 @@ assert ids==set(art) and len(ids)==len(index)
 print('PASS',len(ids),'illustrated bilingual guides with cases,',sum(n for _,n in index.values()),'landmarks')
 
 # Check translated numeric tokens, not clinical validity. Keep dose and time
-# order in stage 3 so swapped values cannot silently pass a set comparison.
+# order in stages 3 and 4 so swapped values cannot silently pass a set comparison.
 def numeric_tokens(raw):
     return re.findall(r'(?:[<>≤≥] *)?[0-9]+(?:\.[0-9]+)?%?',raw.replace(',','.'))
 
-trauma_ids={'polytrauma','pelvis','spine','crush','amputation'}
+strict_ids={'polytrauma','pelvis','spine','crush','amputation','fri','septic-joint','nsti','tibial-rust'}
 for a in data['articles']:
-    if a['id'] not in trauma_ids:
-        continue
-    assert len(set(a['keywords'])) == len(a['keywords'])
+    if a['id'] in strict_ids:
+        assert len(set(a['keywords'])) == len(a['keywords'])
     for pair in [*[s['body'] for s in a['sections']],*a['case'].values()]:
-        assert numeric_tokens(pair['uk']) == numeric_tokens(pair['en']), (a['id'],pair)
+        uk, en = pair['uk'], pair['en']
+        if a['id']=='open-fracture' and pair is a['case']['question']:
+            uk = uk.replace('чекати добу','чекати 24 години')
+        left, right = numeric_tokens(uk), numeric_tokens(en)
+        if a['id']=='distal-radius' and pair is a['case']['question']:
+            # The English wording gives the final tilt before the initial tilt.
+            assert left == ['48','24','8','2','3'] and right == ['48','8','24','2','3']
+        else:
+            assert left == right, (a['id'],pair)
     assert a['sections'][0]['emphasis']
-print('PASS stage 3 numeric tokens, including decimals and thresholds')
+print('PASS bilingual numeric tokens, including decimals and thresholds')
+calc=(root/'app/src/main/java/com/drshlemko/orthotrauma/ClinicalCalculators.kt').read_text()
+assert 'ch(2,"Мозоль із видимою щілиною","Callus with a visible gap")' in calc
+assert 'ch(3,"Суцільний кістковий місток","Continuous bridging callus")' in calc

@@ -16,12 +16,21 @@ fs.mkdirSync('review',{recursive:true});
    page.on('pageerror',e=>errors.push(e.message));
    page.on('request',r=>{if(/^https?:/.test(r.url()))errors.push(r.url())});
    const check=async label=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),label);
-   for(const [stage,count] of [['01',3],['02',4],['03',5]]){
+   for(const [stage,count] of [['01',3],['02',4],['03',5],['04',4],['all',16]]){
     await page.goto(pathToFileURL('docs/OrthoTrauma-guides-'+stage+'.html').href);
     await page.evaluate(s=>document.documentElement.style.fontSize=s*100+'%',scale);
     await page.evaluate(()=>document.querySelectorAll('details').forEach(n=>n.open=true));
     assert.equal(await page.locator('figure svg').count(),count*2);
     await check('editorial document '+stage);
+    assert.equal(await page.locator('nav a').count(),2*count);
+    if(stage==='all'){
+     assert.equal(await page.locator('nav h2').count(),8);
+     const titles=await page.locator('#uk article h2').allTextContents();
+     assert.deepEqual(titles.sort(),data.articles.map(a=>a.title.uk).sort());
+     if(width===390)await page.locator('#uk nav').screenshot({path:'review/contents.png'});
+    }
+    assert.deepEqual(await page.evaluate(()=>Array.from(document.querySelectorAll('a[href^="#"]'))
+        .filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash)),[]);
     for(let i=1;i<=count;i++){
      await page.click('#uk-'+i+' a[href="#en-'+i+'"]');
      assert.ok(page.url().endsWith('#en-'+i));
@@ -30,6 +39,9 @@ fs.mkdirSync('review',{recursive:true});
       const title=await article.locator('h2').textContent();
       const src=data.articles.find(a=>a.title[lang]===title);
       assert.equal(await article.locator('aside details p').textContent(),src.case.answer[lang]);
+      assert.deepEqual(await article.locator('details a').evaluateAll(ns=>ns.map(n=>n.getAttribute('href'))),src.sources.map(s=>s.url));
+      assert.deepEqual(await article.locator('strong').allTextContents(),src.sections.flatMap(s=>(s.emphasis||[]).map(p=>p[lang])));
+      assert.equal(await article.locator('aside > p').textContent(),src.case.question[lang]);
       assert.deepEqual(await article.locator('figcaption li').allTextContents(),
         src.sections.find(s=>s.figure).figure.legend.map(key=>key[lang]));
      }
