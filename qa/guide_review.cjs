@@ -15,7 +15,7 @@ fs.mkdirSync('review',{recursive:true});
  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/usr/bin/google-chrome'});
  try {
   for(const [width,scale,theme] of [[320,1.3,'light'],[390,1,'light'],[768,1.3,'dark'],[1280,1,'dark']]){
-   const page=await browser.newPage({viewport:{width,height:820},offline:true,colorScheme:theme});
+   const page=await browser.newPage({viewport:{width,height:820},deviceScaleFactor:width===390?2:1,offline:true,colorScheme:theme});
    page.setDefaultTimeout(3500);
    const errors=[];
    page.on('pageerror',e=>errors.push(e.message));
@@ -40,7 +40,7 @@ fs.mkdirSync('review',{recursive:true});
      const titles=await page.locator('#uk article h2').allTextContents();
      assert.deepEqual(titles.sort(),data.articles.map(a=>a.title.uk).sort());
      if(width<=390)for(const lang of ['uk','en']){
-      await page.locator('#'+lang+' nav').screenshot({path:'review/contents-'+lang+'-'+width+'.png'});
+      await page.locator('#'+lang+' nav').screenshot({scale:'css',path:'review/contents-'+lang+'-'+width+'.png'});
      }
     }
     assert.deepEqual(await page.evaluate(()=>Array.from(document.querySelectorAll('a[href^="#"]'))
@@ -73,7 +73,7 @@ fs.mkdirSync('review',{recursive:true});
       }
      }
     }
-    if(width===390)await page.locator('#uk-1').screenshot({path:'review/proof-'+stage+'.png'});
+    if(width===390)await page.locator('#uk-1').screenshot({scale:'css',path:'review/proof-'+stage+'.png'});
    }
    await page.goto(pathToFileURL('docs/OrthoTrauma-guides-operative.html').href);
    await page.evaluate(s=>document.documentElement.style.fontSize=s*100+'%',scale);
@@ -181,13 +181,13 @@ fs.mkdirSync('review',{recursive:true});
     await check('home');
     await contrast();
     await page.mouse.move(0,0);
-    await page.screenshot({path:'review/home-'+width+'-'+locale+'.png'});
+    await page.screenshot({scale:'css',path:'review/home-'+width+'-'+locale+'.png'});
     await page.click('#actions');
     await page.click('#options button');
     assert.notEqual(await page.locator('html').getAttribute('data-theme'),theme);
     await contrast();
     await page.mouse.move(0,0);
-    if(width===390)await page.screenshot({path:'review/home-390-'+locale+'-dark.png'});
+    if(width===390)await page.screenshot({scale:'css',path:'review/home-390-'+locale+'-dark.png'});
     await page.click('#actions');
     await page.click('#options button');
     await page.click('#actions');
@@ -195,7 +195,7 @@ fs.mkdirSync('review',{recursive:true});
      const box=el.getBoundingClientRect(),actions=el.parentElement.getBoundingClientRect();
      return box.left>=0 && box.right<=innerWidth && Math.abs(box.right-actions.right)<2 && box.bottom<=innerHeight;
     }),'actions menu aligned at right, inside viewport');
-    if(width===390)await page.screenshot({path:'review/actions-'+locale+'.png'});
+    if(width===390)await page.screenshot({scale:'css',path:'review/actions-'+locale+'.png'});
     await page.keyboard.press('Escape');
     assert.equal(await page.locator('#options').isVisible(),false);
     await page.click('#actions');
@@ -209,12 +209,12 @@ fs.mkdirSync('review',{recursive:true});
     await page.locator('.pin').nth(1).click();
     await check('browser');
     await page.mouse.move(0,0);
-    await page.screenshot({path:'review/browser-'+width+'-'+locale+'.png'});
+    await page.screenshot({scale:'css',path:'review/browser-'+width+'-'+locale+'.png'});
     if(width===390){
      await page.click('#actions');
      await page.click('#options button');
      await page.mouse.move(0,0);
-     await page.screenshot({path:'review/browser-390-'+locale+'-dark.png'});
+     await page.screenshot({scale:'css',path:'review/browser-390-'+locale+'-dark.png'});
      await page.click('#actions');
      await page.click('#options button');
     }
@@ -246,7 +246,7 @@ fs.mkdirSync('review',{recursive:true});
         assert.equal(await panel.locator('h3').textContent(),f.title[locale]);
         assert.deepEqual(await panel.locator('li').allTextContents(),f.legend.map(x=>x[locale]));
         assert.ok(await page.evaluate(q=>matches(articleIndex,q.id,q.word),{id:a.id,word:f.legend[1][locale]}));
-        if(width===390 || width===320 || width===768)await panel.screenshot({style:"body > nav{visibility:hidden}",path:'review/'+width+'-'+locale+'-'+f.id+'.png'});
+        if(width===390 || width===320 || width===768)await panel.screenshot({scale:'css',style:"body > nav{visibility:hidden}",path:'review/'+width+'-'+locale+'-'+f.id+'.png'});
       }
       for(const [i,section] of a.sections.filter(s=>s.target).entries()){
         await page.locator('.guide-jumps button').nth(i).click();
@@ -273,7 +273,7 @@ fs.mkdirSync('review',{recursive:true});
         }
         assert.ok(await page.evaluate(q=>matches(articleIndex,q.id,q.word),{id:a.id,word:im.findings[locale]}));
         if((width===320 && locale==='uk')||(width===768 && locale==='en'))
-          await panel.screenshot({style:'body > nav{visibility:hidden}',path:'review/'+width+'-'+locale+'-'+im.id+'.png'});
+          await panel.screenshot({scale:'css',style:'body > nav{visibility:hidden}',path:'review/'+width+'-'+locale+'-'+im.id+'.png'});
         await panel.locator('.study-open').click();
         const dialog=page.locator('dialog[open]');
         await dialog.locator('img').evaluate(img=>img.decode());
@@ -327,7 +327,7 @@ fs.mkdirSync('review',{recursive:true});
         assert.deepEqual(await modal.locator('.viewer-key li').allTextContents(),a.sections[target].figure.legend.map(k=>k[locale]));
         assert.ok(await modal.locator('.viewer-key').isVisible());
         assert.ok(await modal.evaluate(d=>d.scrollWidth<=d.clientWidth+1),'viewer fits');
-        if(width===390 || width===320)await page.screenshot({path:'review/reader-key-'+width+'-'+locale+'.png'});
+        if(width===390 || width===320)await page.screenshot({scale:'css',path:'review/reader-key-'+width+'-'+locale+'.png'});
         await action.nth(1).click();
         await action.last().click();
         await page.waitForSelector('dialog',{state:'detached'});

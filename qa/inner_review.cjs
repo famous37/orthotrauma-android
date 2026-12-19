@@ -26,7 +26,7 @@ async function review(page,width,locale,check){
   const original=await page.locator('html').getAttribute('data-theme');
   for(const tone of ['light','dark']){
    await page.evaluate(tone=>{theme=tone;appearance()},tone);
-   await page.screenshot({path:'review/ui/'+locale+'-'+name+'-'+tone+'.png',animations:'disabled'});
+   await page.screenshot({path:'review/ui-'+locale+'-'+name+'-'+tone+'.png',animations:'disabled'});
   }
   await page.evaluate(tone=>{theme=tone;appearance()},original);
  };
