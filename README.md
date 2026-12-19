@@ -1,6 +1,12 @@
 # OrthoTrauma — Clinical Reference
 
-**1.3.0-internal.1 · Тестова гілка / Internal branch**
+**Етап 1 · Ілюстровані статті / Stage 1 · Illustrated guides**
+
+[Матеріали для рецензії / Editorial proof](docs/OrthoTrauma-guides-01.html) · [Джерела й етапи / Sources and stages](docs/illustrated-guides.md)
+
+Зміни статей у цій гілці ще не входять до збірок нижче. The builds below predate these editorial changes.
+
+## 1.3.0-internal.1 · Тестова версія / Internal version
 
 [Збірки й перевірки / Builds and checks](https://github.com/famous37/orthotrauma-android/actions/workflows/internal.yml?query=branch%3Atest%2F1.3-internal) · [Інструкція / Test guide](docs/internal-1.3.md) · [Перевірки / Verification](docs/verification-1.3.md) · [План / Roadmap](docs/roadmap-1.1-2.0.md)
 
