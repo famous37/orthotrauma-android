@@ -112,9 +112,9 @@ async function review(page,width,locale,check){
  await page.waitForFunction(()=>document.querySelector('header').getBoundingClientRect().bottom<=0 &&
      document.querySelector('.reader-tools').getBoundingClientRect().top<10);
  await page.waitForFunction(()=>getComputedStyle(document.body,'::after').opacity==='0' &&
-     getComputedStyle(document.body,'::before').opacity==='1');
+     getComputedStyle(document.body,'::before').opacity==='0');
  assert.ok(await tools.isVisible());
- assert.ok((await tools.boundingBox()).y>=0);
+ await page.waitForFunction(()=>Math.abs(document.querySelector('.reader-tools').getBoundingClientRect().top-4)<1);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollHeight),initial);
  await page.evaluate(()=>scrollBy(0,-4));
  await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
@@ -124,7 +124,7 @@ async function review(page,width,locale,check){
  await page.waitForFunction(()=>getComputedStyle(document.querySelector('header')).opacity==='1' &&
     document.querySelector('.reader-tools').getBoundingClientRect().top>=65);
  await page.waitForFunction(()=>document.querySelector("header").getBoundingClientRect().top===0 && document.getElementById("nav").getBoundingClientRect().bottom<=innerHeight);
- await page.waitForFunction(()=>getComputedStyle(document.body,'::after').opacity==='1');
+ await page.waitForFunction(()=>['::before','::after'].every(side=>getComputedStyle(document.body,side).opacity==='1'));
  assert.ok((await header.boundingBox()).y>=0 && resting>=65);
  assert.ok(await dock.evaluate(n=>n.getBoundingClientRect().bottom<=innerHeight));
  await scrolled(100);

@@ -366,7 +366,7 @@ body:has(.reader-sheet[open]){overflow:hidden}
   top:auto;bottom:0;height:calc(94px + env(safe-area-inset-bottom));
  }
  body:has(main[data-view=reader]):not(.dock-away)::before{height:calc(139px + env(safe-area-inset-top))}
- body.dock-away::after{opacity:0}
+ body.dock-away::before,body.dock-away::after{opacity:0}
  header{background:none}
  @supports (mask-image:linear-gradient(black,transparent)) or (-webkit-mask-image:linear-gradient(black,transparent)){
   body::before,body::after{
@@ -518,7 +518,7 @@ main[data-view=tool] .result{border-radius:18px;padding:16px 18px;scroll-margin-
  .dock-away header>*{pointer-events:none}
  .reader-tools{z-index:4;transition:top .25s cubic-bezier(.22,.75,.25,1);border-radius:30px;
   background:linear-gradient(150deg,var(--gleam),transparent 42%,var(--glint)),color-mix(in srgb,var(--surface) 91%,transparent);box-shadow:0 3px 14px #09292c17,inset 0 1px #ffffff0a}
- .dock-away .reader-tools{top:calc(7px + env(safe-area-inset-top))}
+ .dock-away .reader-tools{top:calc(4px + env(safe-area-inset-top))}
  .reader-tools.reader-jump{transition:none}
  .reader-tools .reader-contents{background:var(--highlight);color:var(--accent);border-radius:24px}
  .reader-tools .reader-count{line-height:1.14;letter-spacing:.015em}
