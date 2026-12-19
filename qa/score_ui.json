@@ -1,0 +1,576 @@
+[
+  {
+    "name": {
+      "uk": "Невідкладна оцінка",
+      "en": "Emergency assessment"
+    },
+    "items": [
+      {
+        "id": "shock",
+        "title": "SI",
+        "subtitle": {
+          "uk": "Шоковий індекс у дорослих",
+          "en": "Adult shock index"
+        },
+        "purpose": {
+          "uk": "Порівняйте одночасно виміряні ЧСС і систолічний АТ у дорослого з травмою.",
+          "en": "Use simultaneous heart rate and systolic BP in an adult with trauma."
+        },
+        "example": {
+          "uk": "ЧСС 108/хв, систолічний АТ 90 мм рт. ст. SI = 108 / 90 = 1,20.",
+          "en": "HR 108/min, systolic BP 90 mmHg. SI = 108 / 90 = 1.20."
+        },
+        "note": {
+          "uk": "Оцініть динаміку, перфузію, механізм травми й відповідь на реанімаційні заходи. У літніх людей та на тлі β-блокаторів тахікардія може бути менш вираженою.",
+          "en": "Review trends, perfusion, injury mechanism and response to resuscitation. Older age and beta blockers may blunt tachycardia."
+        },
+        "formula": "SI = HR / SBP",
+        "fields": [
+          {
+            "label": {
+              "uk": "Частота серцевих скорочень, уд/хв",
+              "en": "Heart rate, beats/min"
+            },
+            "min": 1,
+            "max": 350,
+            "whole": true,
+            "date": false,
+            "optional": false,
+            "help": null,
+            "choices": []
+          },
+          {
+            "label": {
+              "uk": "Систолічний АТ, мм рт. ст.",
+              "en": "Systolic BP, mmHg"
+            },
+            "min": 1,
+            "max": 400,
+            "whole": true,
+            "date": false,
+            "optional": false,
+            "help": {
+              "uk": "Якщо тиск не вдається виміряти, не підставляйте число.",
+              "en": "Do not impute an unmeasurable pressure."
+            },
+            "choices": []
+          }
+        ],
+        "sources": [
+          {
+            "label": "European trauma bleeding guideline · 2023",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977110/"
+          },
+          {
+            "label": "National Guideline for Field Triage · 2021",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9323557/"
+          },
+          {
+            "label": "Shock index · limitations",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6698590/"
+          }
+        ],
+        "samples": {
+          "[\"\",\"\"]": {
+            "uk": {
+              "valid": [
+                false,
+                false
+              ],
+              "complete": false
+            },
+            "en": {
+              "valid": [
+                false,
+                false
+              ],
+              "complete": false
+            }
+          },
+          "[\"108\",\"\"]": {
+            "uk": {
+              "valid": [
+                true,
+                false
+              ],
+              "complete": false
+            },
+            "en": {
+              "valid": [
+                true,
+                false
+              ],
+              "complete": false
+            }
+          },
+          "[\"108\",\"90\"]": {
+            "uk": {
+              "valid": [
+                true,
+                true
+              ],
+              "complete": true,
+              "result": "SI = 1,20",
+              "meaning": "ЧСС перевищує систолічний АТ за числовим значенням. Це ознака високого ризику при травмі. Негайно оцініть перфузію та можливу кровотечу.",
+              "safety": "Навіть низький SI не виключає кровотечі чи шоку. Рішення про трансфузію потребує комплексної оцінки."
+            },
+            "en": {
+              "valid": [
+                true,
+                true
+              ],
+              "complete": true,
+              "result": "SI = 1.20",
+              "meaning": "Heart rate exceeds systolic BP numerically, a high-risk field triage finding in adult trauma. Reassess perfusion and possible haemorrhage immediately.",
+              "safety": "Low SI cannot exclude bleeding or shock. Base transfusion decisions on the full clinical picture."
+            }
+          }
+        }
+      },
+      {
+        "id": "abi",
+        "title": "ABI",
+        "subtitle": {
+          "uk": "Кісточково-плечовий індекс у спокої",
+          "en": "Resting ankle–brachial index"
+        }
+      },
+      {
+        "id": "api",
+        "title": "API",
+        "subtitle": {
+          "uk": "Індекс артеріального тиску при травмі",
+          "en": "Trauma arterial pressure index"
+        }
+      },
+      {
+        "id": "delta",
+        "title": "ΔP",
+        "subtitle": {
+          "uk": "Перфузійний градієнт у фасціальному ложі",
+          "en": "Compartment pressure differential"
+        }
+      },
+      {
+        "id": "rts",
+        "title": "RTS",
+        "subtitle": {
+          "uk": "Переглянута шкала травми",
+          "en": "Revised Trauma Score"
+        }
+      }
+    ]
+  },
+  {
+    "name": {
+      "uk": "Травма та зрощення",
+      "en": "Trauma & healing"
+    },
+    "items": [
+      {
+        "id": "gcs",
+        "title": "GCS",
+        "subtitle": {
+          "uk": "Шкала коми Глазго",
+          "en": "Glasgow Coma Scale"
+        },
+        "purpose": {
+          "uk": "Оцінка рівня свідомості за трьома незалежними реакціями. 3–15 балів; NT не є нулем.",
+          "en": "Level of consciousness using three independent responses. 3–15 points; NT is not zero."
+        },
+        "example": {
+          "uk": "Очі на звук (3), сплутана мова (4), виконує команди (6): E3 V4 M6 = 13/15. Якщо вербальна відповідь не оцінюється через інтубацію, оберіть NT; загальну суму не визначають.",
+          "en": "Eyes to sound (3), confused speech (4), obeys commands (6): E3 V4 M6 = 13/15. If intubation prevents verbal assessment, select NT; no total."
+        },
+        "note": {
+          "uk": "За ЧМТ: 13–15 легка, 9–12 середня, 3–8 тяжка; оцінюйте після стабілізації. При NT сума невалідна. Інтубація, седація, параліч та інші перешкоди впливають на оцінку.",
+          "en": "In TBI: 13–15 mild, 9–12 moderate, 3–8 severe; assess after stabilization. No total with NT. Intubation, sedation, paralysis and other confounders affect assessment."
+        },
+        "formula": "E + V + M (3–15)",
+        "fields": [
+          {
+            "label": {
+              "uk": "Відкривання очей",
+              "en": "Eye opening"
+            },
+            "min": 0,
+            "max": 10000,
+            "whole": false,
+            "date": false,
+            "optional": false,
+            "help": {
+              "uk": "Перевірте спонтанне відкривання очей, відповідь на звук і за потреби на тиск.",
+              "en": "Assess spontaneous eye opening, response to sound and, if needed, pressure."
+            },
+            "choices": [
+              {
+                "value": "4",
+                "name": {
+                  "uk": "4 · Спонтанне",
+                  "en": "4 · Spontaneous"
+                }
+              },
+              {
+                "value": "3",
+                "name": {
+                  "uk": "3 · На звук",
+                  "en": "3 · To sound"
+                }
+              },
+              {
+                "value": "2",
+                "name": {
+                  "uk": "2 · На тиск",
+                  "en": "2 · To pressure"
+                }
+              },
+              {
+                "value": "1",
+                "name": {
+                  "uk": "1 · Відсутнє",
+                  "en": "1 · None"
+                }
+              },
+              {
+                "value": "0",
+                "name": {
+                  "uk": "NT · Не оцінюється",
+                  "en": "NT · Not testable"
+                }
+              }
+            ]
+          },
+          {
+            "label": {
+              "uk": "Вербальна відповідь",
+              "en": "Verbal response"
+            },
+            "min": 0,
+            "max": 10000,
+            "whole": false,
+            "date": false,
+            "optional": false,
+            "help": {
+              "uk": "Оцініть орієнтацію та характер мовлення; при неможливості тестування — NT.",
+              "en": "Assess orientation and speech; select NT if testing is impossible."
+            },
+            "choices": [
+              {
+                "value": "5",
+                "name": {
+                  "uk": "5 · Орієнтована",
+                  "en": "5 · Oriented"
+                }
+              },
+              {
+                "value": "4",
+                "name": {
+                  "uk": "4 · Сплутана",
+                  "en": "4 · Confused"
+                }
+              },
+              {
+                "value": "3",
+                "name": {
+                  "uk": "3 · Окремі слова",
+                  "en": "3 · Words"
+                }
+              },
+              {
+                "value": "2",
+                "name": {
+                  "uk": "2 · Звуки",
+                  "en": "2 · Sounds"
+                }
+              },
+              {
+                "value": "1",
+                "name": {
+                  "uk": "1 · Відсутня",
+                  "en": "1 · None"
+                }
+              },
+              {
+                "value": "0",
+                "name": {
+                  "uk": "NT · Не оцінюється",
+                  "en": "NT · Not testable"
+                }
+              }
+            ]
+          },
+          {
+            "label": {
+              "uk": "Моторна відповідь",
+              "en": "Motor response"
+            },
+            "min": 0,
+            "max": 10000,
+            "whole": false,
+            "date": false,
+            "optional": false,
+            "help": {
+              "uk": "Оцініть найкращу рухову відповідь на команду або стандартизований стимул.",
+              "en": "Assess the best motor response to command or standardized stimulus."
+            },
+            "choices": [
+              {
+                "value": "6",
+                "name": {
+                  "uk": "6 · Виконує команди",
+                  "en": "6 · Obeys commands"
+                }
+              },
+              {
+                "value": "5",
+                "name": {
+                  "uk": "5 · Локалізує подразник",
+                  "en": "5 · Localises"
+                }
+              },
+              {
+                "value": "4",
+                "name": {
+                  "uk": "4 · Нормальне згинання",
+                  "en": "4 · Normal flexion"
+                }
+              },
+              {
+                "value": "3",
+                "name": {
+                  "uk": "3 · Патологічне згинання",
+                  "en": "3 · Abnormal flexion"
+                }
+              },
+              {
+                "value": "2",
+                "name": {
+                  "uk": "2 · Розгинання",
+                  "en": "2 · Extension"
+                }
+              },
+              {
+                "value": "1",
+                "name": {
+                  "uk": "1 · Відсутня",
+                  "en": "1 · None"
+                }
+              },
+              {
+                "value": "0",
+                "name": {
+                  "uk": "NT · Не оцінюється",
+                  "en": "NT · Not testable"
+                }
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "label": "Official GCS assessment",
+            "url": "https://www.glasgowcomascale.org/"
+          }
+        ],
+        "samples": {
+          "[\"\",\"\",\"\"]": {
+            "uk": {
+              "valid": [
+                false,
+                false,
+                false
+              ],
+              "complete": false
+            },
+            "en": {
+              "valid": [
+                false,
+                false,
+                false
+              ],
+              "complete": false
+            }
+          },
+          "[\"3\",\"\",\"\"]": {
+            "uk": {
+              "valid": [
+                true,
+                false,
+                false
+              ],
+              "complete": false
+            },
+            "en": {
+              "valid": [
+                true,
+                false,
+                false
+              ],
+              "complete": false
+            }
+          }
+        }
+      },
+      {
+        "id": "iss",
+        "title": "ISS",
+        "subtitle": {
+          "uk": "Тяжкість травми за ділянками",
+          "en": "Injury Severity Score"
+        }
+      },
+      {
+        "id": "niss",
+        "title": "NISS",
+        "subtitle": {
+          "uk": "Три найтяжчі травми",
+          "en": "New Injury Severity Score"
+        }
+      },
+      {
+        "id": "mess",
+        "title": "MESS",
+        "subtitle": {
+          "uk": "Тяжке ушкодження кінцівки",
+          "en": "Mangled Extremity Severity Score"
+        }
+      },
+      {
+        "id": "rust",
+        "title": "RUST",
+        "subtitle": {
+          "uk": "Рентгенологічне зрощення довгих кісток",
+          "en": "Radiographic union of long bones"
+        }
+      },
+      {
+        "id": "traction",
+        "title": "Traction",
+        "subtitle": {
+          "uk": "Витяжіння кінцівки",
+          "en": "Limb traction"
+        }
+      }
+    ]
+  },
+  {
+    "name": {
+      "uk": "Загальні розрахунки",
+      "en": "General calculations"
+    },
+    "items": [
+      {
+        "id": "infant",
+        "title": "WHO · 0–2",
+        "subtitle": {
+          "uk": "Маса тіла немовлят",
+          "en": "Infant growth"
+        }
+      },
+      {
+        "id": "bmi_child",
+        "title": "BMI · 2–19",
+        "subtitle": {
+          "uk": "ІМТ дітей та підлітків",
+          "en": "Child and adolescent BMI"
+        }
+      },
+      {
+        "id": "bmi",
+        "title": "BMI · 20+",
+        "subtitle": {
+          "uk": "ІМТ дорослих",
+          "en": "Adult body mass index"
+        }
+      }
+    ]
+  },
+  {
+    "name": {
+      "uk": "Інфекція",
+      "en": "Infection"
+    },
+    "items": [
+      {
+        "id": "lrinec",
+        "title": "LRINEC",
+        "subtitle": {
+          "uk": "Некротизуюча інфекція м'яких тканин",
+          "en": "Necrotizing soft tissue infection"
+        }
+      }
+    ]
+  },
+  {
+    "name": {
+      "uk": "Ниркова функція",
+      "en": "Renal function"
+    },
+    "items": [
+      {
+        "id": "renal",
+        "title": "eGFR / CrCl",
+        "subtitle": {
+          "uk": "CKD-EPI 2021 · Cockcroft–Gault",
+          "en": "CKD-EPI 2021 · Cockcroft–Gault"
+        }
+      }
+    ]
+  },
+  {
+    "name": {
+      "uk": "Функціональні шкали",
+      "en": "Functional scores"
+    },
+    "items": [
+      {
+        "id": "DASH",
+        "title": "DASH",
+        "subtitle": {
+          "uk": "Функція плеча, руки та кисті",
+          "en": "Shoulder, arm and hand function"
+        }
+      },
+      {
+        "id": "QuickDASH",
+        "title": "QuickDASH",
+        "subtitle": {
+          "uk": "Функція плеча, руки та кисті",
+          "en": "Shoulder, arm and hand function"
+        }
+      },
+      {
+        "id": "lefs",
+        "title": "LEFS",
+        "subtitle": {
+          "uk": "Функція нижньої кінцівки",
+          "en": "Lower limb function"
+        }
+      }
+    ]
+  },
+  {
+    "name": {
+      "uk": "Ризик та спостереження",
+      "en": "Risk & follow-up"
+    },
+    "items": [
+      {
+        "id": "caprini",
+        "title": "Caprini 2013",
+        "subtitle": {
+          "uk": "Ризик ВТЕ · підрахунок балів",
+          "en": "VTE risk · worksheet scoring"
+        }
+      },
+      {
+        "id": "follow",
+        "title": "Follow-up planner",
+        "subtitle": {
+          "uk": "Дата контрольного огляду",
+          "en": "Follow-up date"
+        }
+      }
+    ]
+  }
+]

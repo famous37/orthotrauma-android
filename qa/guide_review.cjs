@@ -1,4 +1,5 @@
 'use strict';
+const internal=require('./inner_review.cjs');
 const {chromium}=require('playwright-core');
 const fs=require('node:fs'), assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url');
@@ -123,6 +124,7 @@ fs.mkdirSync('review',{recursive:true});
    await page.evaluate(svg=>globalThis.orthoIcons=svg,vectors);
    await page.addStyleTag({path:'web/site/style.css'});
    await page.evaluate(({data,art,studies})=>{globalThis.orthoLibrary=data;globalThis.orthoFigures=art;globalThis.orthoStudies=studies},{data,art,studies});
+   await internal.mount(page);
    await page.addScriptTag({path:'web/site/app.js'});
    assert.deepEqual(errors,[]);
    const skip=page.locator('.skip');
@@ -228,6 +230,7 @@ fs.mkdirSync('review',{recursive:true});
     await page.fill('.web-search input','');
     await go('home');
     console.log('PASS brand left, actions right, four icon-only tabs, local menu and saved links',width,locale);
+    await internal.review(page,width,locale,check);
     for(const a of data.articles){
       await page.evaluate(id=>{const m=document.getElementById('main');m.replaceChildren();appearance();article(m,id,false)},a.id);
       assert.equal(await page.locator('article h1').textContent(),a.title[locale]);
