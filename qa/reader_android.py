@@ -1,0 +1,101 @@
+"""Run against an installed internal APK on an isolated Android test emulator."""
+from pathlib import Path
+from subprocess import check_output
+from xml.etree import ElementTree as ET
+import re
+import time
+
+package = "com.drshlemko.orthotrauma.internal"
+out = Path("screen-check")
+out.mkdir(exist_ok=True)
+
+def adb(*args):
+    return check_output(["adb", *map(str, args)], timeout=30)
+
+def snap(name):
+    time.sleep(.7)
+    data = adb("exec-out", "uiautomator", "dump", "/dev/tty")
+    (out / (name + ".png")).write_bytes(adb("exec-out", "screencap", "-p"))
+    xml = data[data.index(b"<?xml"):data.index(b"</hierarchy>")+len(b"</hierarchy>")]
+    (out / (name + ".xml")).write_bytes(xml)
+    nodes = [n.attrib for n in ET.fromstring(xml).iter("node") if n.get("package")==package]
+    print(name, [n["text"][:30] or n["content-desc"][:30] for n in nodes if n["text"] or n["content-desc"]][:18],flush=True)
+    assert nodes, "app not visible"
+    return nodes
+
+def pick(nodes,*labels):
+    for n in nodes:
+        if n["text"] in labels or n["content-desc"] in labels:
+            return n
+    return None
+
+def bounds(n):
+    return list(map(int, re.findall(r"\d+", n["bounds"])))
+
+def tap(nodes,*labels):
+    n = pick(nodes, *labels)
+    if not n:
+        swipe(nodes)
+        n = pick(snap("search-"+labels[0]),*labels)
+    assert n,labels
+    x,y,r,b=bounds(n)
+    adb("shell","input","tap",(x+r)//2,(y+b)//2)
+
+def swipe(nodes,reverse=False):
+    def area(n):
+        x,y,r,b=bounds(n)
+        return (r-x)*(b-y)
+    panel=max([n for n in nodes if n.get("scrollable")=="true"] or nodes,key=area)
+    x,y,r,b=bounds(panel)
+    middle=(x+r)//2
+    start=y+int(.72*(b-y))
+    stop=y+int(.30*(b-y))
+    if reverse:
+        start,stop=stop,stop+int(.16*(b-y))
+    adb("shell","input","swipe",middle,start,middle,stop,550)
+
+def launch():
+    adb("shell","am","force-stop",package)
+    component=adb("shell","cmd","package","resolve-activity","--brief",package).decode().strip().splitlines()[-1]
+    assert component.startswith(package+"/"),component
+    adb("shell","am","start","-W","-n",component)
+    time.sleep(2)
+
+brand=("OrthoTrauma",)
+browser=("Browser","Браузер")
+home=("Home","Головна")
+contents=("Contents","Зміст")
+def check(theme):
+    adb("shell","cmd","uimode","night","yes" if theme=="dark" else "no")
+    launch()
+    n=snap(theme+"-home")
+    if pick(n,"EN","Перемкнути українською"):
+        tap(n,"EN","Перемкнути українською")
+        n=snap(theme+"-uk")
+    tap(n,*browser)
+    n=snap(theme+"-topics")
+    swipe(n)
+    n=snap(theme+"-topics-scrolled")
+    assert pick(n,*home) and pick(n,*brand), "topic controls missing"
+    tap(n,*home)
+    n=snap(theme+"-menu")
+    tap(n,"Articles","Статті")
+    n=snap(theme+"-list")
+    tap(n,"Open long bone fracture","Відкритий перелом довгої кістки")
+    n=snap(theme+"-start")
+    assert pick(n,*home) and pick(n,*brand)
+    top=bounds(pick(n,*contents))[1]
+    swipe(n)
+    n=snap(theme+"-reading")
+    assert not pick(n,*home) and not pick(n,*brand)
+    assert bounds(pick(n,*contents))[1]<top
+    tap(n,"Next section","Наступний розділ")
+    n=snap(theme+"-next")
+    assert pick(n,*contents) and not pick(n,*brand)
+    swipe(n,True)
+    n=snap(theme+"-return")
+    assert pick(n,*brand) and pick(n,*home) and pick(n,*contents)
+    print("PASS",theme,"browser, brand and dock, navigation, reveal",flush=True)
+
+for theme in ["light","dark"]:
+    check(theme)

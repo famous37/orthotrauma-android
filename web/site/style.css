@@ -527,7 +527,7 @@ main[data-view=tool] .result{border-radius:18px;padding:16px 18px;scroll-margin-
  main[data-view=website] .primary-row{background:var(--highlight);border-color:var(--line)}
  main[data-view=website] .primary-row .icon-well{background:var(--accent);color:var(--surface)}
  .entry-row,.atlas-region button,.quick-tools a,.online-row,.launchers .row,.row .icon-well{
-  transition:background-color .17s,border-color .17s,box-shadow .17s}
+  transition:box-shadow .17s}
  :is(.entry-row,.online-row,.quick-tools a,.launchers .row,.atlas-region button):focus-within{
   border-color:var(--accent)}
  :is(.entry-row,.online-row,.quick-tools a,.launchers .row,.atlas-region button):active{background:var(--highlight)}

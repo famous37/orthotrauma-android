@@ -1,0 +1,51 @@
+name: Android reading controls
+on:
+  push:
+    branches: ['editorial/1.3-illustrated-guides']
+    paths: ['qa/reader_android.py', '.github/workflows/reader-qa.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  gestures:
+    if: contains(github.event.head_commit.message, '[reader-qa]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      # Test the signed candidate, without a second build or access to signing keys.
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50547087555
+          name: OrthoTrauma-1.3.0-internal.3-signed-APK
+          path: candidate
+      - name: Verify APK, start clean emulator and exercise both themes
+        run: |
+          set -euo pipefail
+          APK=candidate/OrthoTrauma-1.3.0-internal.3.apk
+          echo "880defcba65b447b225c79f9bedd9aef182c73d616b20f7b44cb5449bf9e2cb9  $APK" | sha256sum -c -
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          IMAGE='system-images;android-35;google_apis;x86_64'
+          if ! test -w /dev/kvm; then sudo chgrp "$(id -gn)" /dev/kvm && sudo chmod g+rw /dev/kvm; fi
+          sdkmanager --install 'emulator' 'platform-tools' "$IMAGE" >/dev/null
+          echo no | avdmanager create avd -n reader -k "$IMAGE" --device pixel_6 --force
+          mkdir -p screen-check
+          emulator -avd reader -no-window -no-snapshot -no-audio -no-boot-anim -gpu swiftshader_indirect -camera-back none -camera-front none >screen-check/boot.log 2>&1 &
+          trap 'adb emu kill || true' EXIT
+          timeout 120 adb wait-for-device
+          timeout 180 bash -c 'until adb shell getprop sys.boot_completed | grep -q 1; do sleep 2; done'
+          adb shell input keyevent KEYCODE_WAKEUP
+          adb shell wm dismiss-keyguard
+          adb shell wm size 1080x2404
+          adb shell wm density 432
+          adb install -r "$APK"
+          python3 qa/reader_android.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Reader-Android-132
+          path: screen-check/
+          if-no-files-found: ignore
