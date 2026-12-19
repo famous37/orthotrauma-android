@@ -1708,21 +1708,21 @@
               "en": "Three appearances of one cortex"
             },
             "alt": {
-              "uk": "Збільшені поздовжні фраґменти. На кожній схемі кістковомозкова порожнина ліворуч, зовнішня поверхня праворуч. Цифра під рисунком відповідає балу.",
-              "en": "Magnified longitudinal sections. In each panel the medullary cavity is on the left and the outer surface on the right. Each number is the score."
+              "uk": "На кожній схемі кістковомозкова порожнина ліворуч, зовнішня поверхня праворуч. Цифра під рисунком відповідає балу.",
+              "en": "The medullary cavity is on the left and the outer surface on the right in each panel. The number below each panel is the score."
             },
             "legend": [
               {
-                "uk": "1 бал. Лінію перелому видно, мозоля немає.",
-                "en": "1 point. The fracture line is visible without callus."
+                "uk": "Лінію перелому видно, мозоля немає.",
+                "en": "The fracture line is visible without callus."
               },
               {
-                "uk": "2 бали. Мозоль є, але в ньому зберігається щілина.",
-                "en": "2 points. Callus is present with a persistent gap."
+                "uk": "Мозоль є, але в ньому зберігається щілина.",
+                "en": "Callus is present with a persistent gap."
               },
               {
-                "uk": "3 бали. Кістковий місток безперервний, хоча під ним ще видно первинну лінію перелому.",
-                "en": "3 points. Callus bridges continuously despite the residual line in the original cortex."
+                "uk": "Кістковий місток безперервний, хоча під ним ще видно первинну лінію перелому.",
+                "en": "Callus bridges continuously despite the residual line in the original cortex."
               }
             ]
           }
@@ -2651,11 +2651,11 @@
           "figure": {
             "id": "guide_recess",
             "title": {
-              "uk": "Випіт у наднадколінковому завороті",
+              "uk": "Випіт у верхньому завороті коліна",
               "en": "Effusion in the suprapatellar recess"
             },
             "alt": {
-              "uk": "Поздовжня схема коліна. Проксимально — ліворуч, поверхневі тканини — вгорі. Випіт сам собою не визначає причини запалення.",
+              "uk": "Поздовжній зріз над надколінком. Ліворуч — проксимальний відділ, угорі — поверхневі тканини. За самим випотом не можна встановити причину запалення.",
               "en": "Longitudinal knee diagram. Proximal is left and superficial is up. Fluid alone cannot determine the cause of inflammation."
             },
             "legend": [

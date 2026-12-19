@@ -23,11 +23,19 @@ fs.mkdirSync('review',{recursive:true});
     assert.equal(await page.locator('figure svg').count(),count*2);
     await check('editorial document '+stage);
     assert.equal(await page.locator('nav a').count(),2*count);
+    const brokenNumbers = await page.locator('nav a span').evaluateAll(numbers => numbers.filter(n=>{
+     const range=document.createRange();
+     range.selectNodeContents(n);
+     return range.getClientRects().length!==1 || n.scrollWidth>n.clientWidth+1;
+    }).map(n=>n.textContent));
+    assert.deepEqual(brokenNumbers,[],'Contents numbers must fit on a single line');
     if(stage==='all'){
      assert.equal(await page.locator('nav h2').count(),8);
      const titles=await page.locator('#uk article h2').allTextContents();
      assert.deepEqual(titles.sort(),data.articles.map(a=>a.title.uk).sort());
-     if(width===390)await page.locator('#uk nav').screenshot({path:'review/contents.png'});
+     if(width<=390)for(const lang of ['uk','en']){
+      await page.locator('#'+lang+' nav').screenshot({path:'review/contents-'+lang+'-'+width+'.png'});
+     }
     }
     assert.deepEqual(await page.evaluate(()=>Array.from(document.querySelectorAll('a[href^="#"]'))
         .filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash)),[]);
