@@ -88,6 +88,7 @@ function searchView(m,id,label,filter){
  const body=h('div'), status=h('span',null,'sr-only');
  status.setAttribute('role','status');
  const input=searchBox(label,refresh);
+ if(id==='home')input.placeholder=t('Пошук на пристрої','Search on device');
  input.autocomplete='off';
  input.value=queries[id];
  function refresh(q){
@@ -152,7 +153,10 @@ function atlasList(m){
    const b=button('',()=>{filters[key]=item.id;refresh()});
    b.dataset[key]=item.id;
    if(item.icon)b.append(image(item.icon));
-   b.append(h('span',l(item)));
+   const label=l(item);
+   // Keep search, accessible names and the shared JSON free of discretionary hyphens.
+   b.setAttribute('aria-label',label);
+   b.append(h('span',label.replace('Гомілковостопний','Гомілково\u00adстопний').replace('Кульшовий','Кульшо\u00adвий')));
    controls.push({key,b});
    parent.append(b);
   }
