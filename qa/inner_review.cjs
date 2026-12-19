@@ -74,6 +74,12 @@ async function review(page,width,locale,check){
  await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
  assert.ok(await page.evaluate(()=>!document.body.classList.contains('dock-away') &&
     getComputedStyle(document.getElementById('nav')).opacity==='1' && scrollY>0),'browser list stays pinned');
+ await page.waitForFunction(()=>getComputedStyle(document.body,'::after').opacity==='1');
+ assert.ok(await page.evaluate(()=>['::before','::after'].every(edge=>{
+    const style=getComputedStyle(document.body,edge);
+    return style.backgroundImage.includes('linear-gradient')&&style.pointerEvents==='none'&&
+      style.position==='fixed'&&parseFloat(style.width)>=document.documentElement.clientWidth;
+ })), 'edge gradients span the visible width without blocking taps');
  await snap('browser-list');
  await go('article/ankle-fracture','.reader-tools');
  await snap('reader');
@@ -90,6 +96,8 @@ async function review(page,width,locale,check){
  await page.waitForFunction(()=>getComputedStyle(document.getElementById('nav')).opacity==='0');
  await page.waitForFunction(()=>document.querySelector('header').getBoundingClientRect().bottom<=0 &&
      document.querySelector('.reader-tools').getBoundingClientRect().top<10);
+ await page.waitForFunction(()=>getComputedStyle(document.body,'::after').opacity==='0' &&
+     getComputedStyle(document.body,'::before').opacity==='1');
  assert.ok(await tools.isVisible());
  assert.ok((await tools.boundingBox()).y>=0);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollHeight),initial);
@@ -101,6 +109,7 @@ async function review(page,width,locale,check){
  await page.waitForFunction(()=>getComputedStyle(document.querySelector('header')).opacity==='1' &&
     document.querySelector('.reader-tools').getBoundingClientRect().top>=65);
  await page.waitForFunction(()=>document.querySelector("header").getBoundingClientRect().top===0 && document.getElementById("nav").getBoundingClientRect().bottom<=innerHeight);
+ await page.waitForFunction(()=>getComputedStyle(document.body,'::after').opacity==='1');
  assert.ok((await header.boundingBox()).y>=0 && resting>=65);
  assert.ok(await dock.evaluate(n=>n.getBoundingClientRect().bottom<=innerHeight));
  await scrolled(100);

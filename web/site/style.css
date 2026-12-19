@@ -350,23 +350,42 @@ body:has(.reader-sheet[open]){overflow:hidden}
 }
 @media print{.reader-tools,.plate-zoom,.guide-jumps{display:none}}
 
-/* The edge scrims remain fixed. Move the controls independently of document flow. */
+/* The frost sits behind controls and never receives clicks. */
 @media screen{
- html{--edge:rgba(15,46,48,.075);--veil:rgba(245,249,248,.53)}
- html[data-theme=dark]{--edge:rgba(0,7,10,.29);--veil:rgba(16,28,32,.54)}
- html[data-theme=amoled]{--edge:rgba(0,0,0,.44);--veil:rgba(0,0,0,.6)}
- body::before,body::after{content:"";position:fixed;inset-inline:0;z-index:3;pointer-events:none;height:calc(76px + env(safe-area-inset-top));top:0;background:linear-gradient(to bottom,var(--edge),transparent),linear-gradient(to bottom,var(--veil),transparent)}
- body::after{top:auto;bottom:0;height:calc(88px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--edge),transparent),linear-gradient(to top,var(--veil),transparent)}
- header{background:none}
- @supports (mask-image:linear-gradient(black,transparent)){
-  body::before,body::after{backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);mask-image:linear-gradient(black,transparent);-webkit-mask-image:linear-gradient(black,transparent)}
-  body::after{mask-image:linear-gradient(to top,black,transparent);-webkit-mask-image:linear-gradient(to top,black,transparent)}
+ html{--edge:#cfdcdb;--mist:#e4eeec;--gleam:#ffffff78;--glint:#0e645810}
+ html[data-theme=dark]{--edge:#080f12;--mist:#0e1b20;--gleam:#ffffff18;--glint:#9de9db0d}
+ html[data-theme=amoled]{--edge:#000;--mist:#050c0e;--gleam:#ffffff14;--glint:#9de9db09}
+ body::before,body::after{
+  --inward:to bottom;
+  content:"";position:fixed;inset-inline:0;z-index:3;pointer-events:none;
+  top:0;height:calc(82px + env(safe-area-inset-top));
+  background:linear-gradient(var(--inward),var(--edge),var(--mist) 35%,var(--bg) 56%,transparent);
+  transition:height .25s cubic-bezier(.22,.75,.25,1),opacity .21s ease;
  }
+ body::after{
+  --inward:to top;
+  top:auto;bottom:0;height:calc(94px + env(safe-area-inset-bottom));
+ }
+ body:has(main[data-view=reader]):not(.dock-away)::before{height:calc(139px + env(safe-area-inset-top))}
+ body.dock-away::after{opacity:0}
+ header{background:none}
+ @supports (mask-image:linear-gradient(black,transparent)) or (-webkit-mask-image:linear-gradient(black,transparent)){
+  body::before,body::after{
+   --fade:linear-gradient(var(--inward),#000 0%,#000000ef 23%,#000000cf 47%,#00000087 68%,#00000029 87%,transparent);
+   background:linear-gradient(var(--inward),var(--edge),var(--mist) 38%,var(--bg) 74%);
+   backdrop-filter:blur(8px) saturate(1.15);-webkit-backdrop-filter:blur(8px) saturate(1.15);
+   mask-image:var(--fade);-webkit-mask-image:var(--fade)
+  }
+ }
+ .brand,.actions,nav{background-image:linear-gradient(150deg,var(--gleam),transparent 42%,var(--glint))}
  #nav{transition:transform .26s cubic-bezier(.22,.75,.25,1),opacity .2s ease}
  .dock-away #nav{transform:translateY(calc(100% + 28px + env(safe-area-inset-bottom))) scale(.95);opacity:0;pointer-events:none}
 }
-@media(prefers-reduced-motion:reduce){#nav{transition:none}}
-@media(prefers-reduced-transparency:reduce){body::before,body::after{display:none}.reader-tools{background:var(--surface)}}
+@media(prefers-reduced-motion:reduce){#nav,body::before,body::after{transition:none}}
+@media(prefers-reduced-transparency:reduce){
+ body::before,body::after{display:none}
+ .brand,.actions,nav,.reader-tools{background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}
+}
 
 /* A single column rhythm for directories, exam screens, bookmarks and settings. */
 .section-heading,.tool-intro{display:flex;align-items:center;gap:12px;margin-bottom:16px}
@@ -494,7 +513,7 @@ main[data-view=tool] .result{border-radius:18px;padding:16px 18px;scroll-margin-
 .reader-sheet{border-radius:24px;box-shadow:var(--lift)}
 .reader-index button{border-radius:15px}
 @media(max-width:355px){.guide-plate,.study{padding:10px}.reader-tools .reader-contents{font-size:.8rem}}
-@media(prefers-reduced-transparency:reduce){.reader-tools{background:var(--surface)}}
+
 @media print{.entry-row,.guide-plate,.study{border:none;box-shadow:none}.section-heading .back-link,.icon-action,.pin{display:none}}
 
 /* Reading mode keeps navigation accessible under the safe area. */
@@ -503,7 +522,7 @@ main[data-view=tool] .result{border-radius:18px;padding:16px 18px;scroll-margin-
  .dock-away header{transform:translateY(-110%);opacity:0}
  .dock-away header>*{pointer-events:none}
  .reader-tools{z-index:4;transition:top .25s cubic-bezier(.22,.75,.25,1);border-radius:30px;
-  background:color-mix(in srgb,var(--surface) 94%,transparent);box-shadow:0 3px 14px #09292c17,inset 0 1px #ffffff0a}
+  background:linear-gradient(150deg,var(--gleam),transparent 42%,var(--glint)),color-mix(in srgb,var(--surface) 91%,transparent);box-shadow:0 3px 14px #09292c17,inset 0 1px #ffffff0a}
  .dock-away .reader-tools{top:calc(7px + env(safe-area-inset-top))}
  .reader-tools.reader-jump{transition:none}
  .reader-tools .reader-contents{background:var(--highlight);color:var(--accent);border-radius:24px}
@@ -538,4 +557,3 @@ main[data-view=tool] .result{border-radius:18px;padding:16px 18px;scroll-margin-
 }
 @media(max-width:355px){.row .icon-well{width:34px;height:36px;border-radius:12px}.row .icon-well .glyph{width:23px;height:23px}}
 @media(prefers-reduced-motion:reduce){header,.reader-tools,.entry-row,.atlas-region button,.quick-tools a,.online-row,.launchers .row,.row .icon-well{transition:none}}
-@media(prefers-reduced-transparency:reduce){.reader-tools{background:var(--surface)}}
