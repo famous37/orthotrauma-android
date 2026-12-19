@@ -1,0 +1,44 @@
+name: Check the portable HTML across languages and screen sizes
+on:
+  push:
+    branches: ['test/1.2-internal']
+    paths: ['qa/web_device.cjs','qa/web-run.txt','.github/workflows/internal-web-review.yml']
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  review:
+    if: github.ref == 'refs/heads/test/1.2-internal'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Download tested portable HTML
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          RUN=$(cat qa/web-run.txt)
+          [[ "$RUN" =~ ^[0-9]+$ ]]
+          SHA=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq 'select(.head_branch == "test/1.2-internal" and .path == ".github/workflows/internal.yml") | .head_sha')
+          test -n "$SHA"
+          git diff --exit-code "$SHA" HEAD -- web/ app/ PRIVACY_POLICY.md
+          gh run download "$RUN" --name OrthoTrauma-1.2.0-internal-Web --dir browser
+          sha256sum browser/*.html
+      - name: Exercise both limbs and compare every localized article
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" --no-save playwright-core@1.56.1
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node qa/web_device.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Internal-web-screens
+          path: screens/
+          if-no-files-found: ignore
