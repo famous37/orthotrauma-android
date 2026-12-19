@@ -4,7 +4,8 @@ import xml.etree.ElementTree as ET
 root = pathlib.Path("app/src/main/res/drawable")
 ns = "{http://schemas.android.com/apk/res/android}"
 files = sorted(p for p in root.glob("*.xml") if p.name.startswith(("ic_", "nav_")) and p.name != "ic_launcher.xml")
-assert len(files) == 66, f"Expected 66 functional icons, found {len(files)}"
+assert len(files) == 68, f"Expected 68 functional icons, found {len(files)}"
+assert {"ic_sun", "ic_moon"} <= {p.stem for p in files}
 assert len([p for p in files if p.name.startswith("nav_bottom_")]) == 5
 for file in files:
     tree = ET.parse(file).getroot()
