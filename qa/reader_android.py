@@ -36,7 +36,7 @@ def check_status(name, expected):
         errors.append((name,actual,expected))
 
 def snap(name):
-    time.sleep(.7)
+    time.sleep(1.2)
     data = adb("exec-out", "uiautomator", "dump", "/dev/tty")
     (out / (name + ".png")).write_bytes(adb("exec-out", "screencap", "-p"))
     xml = data[data.index(b"<?xml"):data.index(b"</hierarchy>")+len(b"</hierarchy>")]
@@ -89,6 +89,13 @@ brand=("OrthoTrauma",)
 browser=("Browser","Браузер")
 home=("Home","Головна")
 contents=("Contents","Зміст")
+
+def toolbar_top(nodes):
+    # The contents label moves within its button as a second line with the
+    # section count appears. Track a fixed icon in the same toolbar instead.
+    assert pick(nodes,*contents)
+    return bounds(pick(nodes,"Назад","Back"))[1]
+
 def check(theme):
     adb("shell","cmd","uimode","night","yes" if theme=="dark" else "no")
     launch()
@@ -108,20 +115,20 @@ def check(theme):
     tap(n,"Open long bone fracture","Відкритий перелом довгої кістки")
     n=snap(theme+"-start")
     assert pick(n,*home) and pick(n,*brand)
-    top=bounds(pick(n,*contents))[1]
+    top=toolbar_top(n)
     swipe(n)
     n=snap(theme+"-reading")
     assert not pick(n,*home) and not pick(n,*brand)
-    compact = bounds(pick(n,*contents))[1]
+    compact = toolbar_top(n)
     assert 0 <= compact < top
-    print(theme,"contents moved from",top,"to",compact,flush=True)
+    print(theme,"toolbar moved from",top,"to",compact,flush=True)
     tap(n,"Next section","Наступний розділ")
     n=snap(theme+"-next")
     assert pick(n,*contents) and not pick(n,*brand)
     swipe(n,True)
     n=snap(theme+"-return")
     assert pick(n,*brand) and pick(n,*home) and pick(n,*contents)
-    assert abs(bounds(pick(n,*contents))[1] - top) <= 2
+    assert abs(toolbar_top(n) - top) <= 2
     swipe(n)
     n=snap(theme+"-second-collapse")
     assert pick(n,*contents) and not pick(n,*brand)
