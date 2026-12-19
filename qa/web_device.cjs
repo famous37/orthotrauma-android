@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {pathToFileURL} = require('node:url');
-const file = pathToFileURL(path.resolve('browser/OrthoTrauma-1.2.0-offline.html')).href;
+const file = pathToFileURL(path.resolve('browser/OrthoTrauma-1.3.0-offline.html')).href;
 const output = 'screens';
 fs.mkdirSync(output,{recursive:true});
 
@@ -29,6 +29,74 @@ async function verify(browser,locale,width,height,scheme){
     assert.equal(await page.getAttribute('html','lang'),lang);
     await noOverflow('on call');
     await shot('duty');
+    const db=await page.evaluate(()=>globalThis.orthoAtlas);
+    assert.equal(db.systems.length,17);
+    const storageBefore=await page.evaluate(()=>JSON.stringify([localStorage,sessionStorage]));
+    await page.evaluate(()=>location.hash='atlas');
+    await page.waitForSelector('.atlas-list');
+    await shot('atlas');
+    await noOverflow('Atlas index');
+    let total=0,unknown=0;
+    for (const s of db.systems) {
+      await page.evaluate(id=>location.hash='atlas/'+id,s.id);
+      await page.waitForFunction(name=>document.querySelector('.atlas-heading h1')?.textContent===name,s.name);
+      assert.deepEqual(await page.locator('main details a').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href'))),s.sources.map(x=>x.url));
+      await noOverflow(s.name);
+      const checked=await page.evaluate(({s,lang})=>{
+        const query=q=>document.querySelector(q);
+        const click=q=>query(q).click();
+        let terminal=0,unsure=0;
+        const verify=(ok,why)=>{if(!ok)throw Error(s.id+' '+why)};
+        function walk(id,depth){
+          const step=s.steps.find(x=>x.id===id);
+          verify(document.documentElement.scrollWidth<=innerWidth+1,'overflow '+id);
+          verify(document.querySelectorAll('.atlas-history button').length===depth,'path length '+id);
+          if(!step){
+            const r=s.results.find(x=>x.id===id);
+            verify(query('#atlas-result').dataset.code===r.code,'result code '+id);
+            const output=query('.atlas-surface').textContent;
+            for(const key of ['title','why','check'])verify(output.includes(r[key][lang]),'missing '+key);
+            verify(output.includes(s.safety[lang]),'missing safety');
+            terminal++;return;
+          }
+          verify(query('#atlas-question').dataset.step===id,'wrong step');
+          verify(query('#atlas-question').textContent===step.question[lang],'wrong language');
+          click('#atlas-unsure');
+          verify(query('#atlas-result').dataset.code==='?','unwarranted grade');
+          verify(query('.atlas-surface').textContent.includes(step.hint[lang]),'uncertainty needs a next step');
+          click('#atlas-back');unsure++;
+          for (const [i,o] of step.options.entries()){
+            const q='[data-choice="'+i+'"]';
+            verify(query(q).textContent.includes(o.label[lang]),'wrong choice label');
+            click(q);
+            walk(o.to,depth+1);
+            click('#atlas-back');
+            verify(query('#atlas-question').dataset.step===id,'back');
+          }
+        }
+        walk('start',0);
+        return {terminal,unsure};
+      },{s,lang});
+      total+=checked.terminal;
+      unknown+=checked.unsure;
+      if(s.id==='garden'||s.id==='gartland'){
+        await page.evaluate(()=>{document.querySelector('.atlas-surface').scrollIntoView();window.scrollBy(0,-80)});
+        await shot(s.id+'-question');
+        if(s.id==='garden'){
+          await page.click('[data-choice="1"]');
+          await page.click('[data-choice="0"]');
+          await page.waitForSelector('#atlas-result[data-code="III"]');
+          await shot('garden-result');
+          await page.click('[data-revise="0"]');
+          assert.equal(await page.locator('.atlas-history button').count(),0);
+        }
+      }
+    }
+    assert.equal(total,75);assert.equal(unknown,51);
+    assert.equal(await page.evaluate(()=>JSON.stringify([localStorage,sessionStorage])),storageBefore);
+    console.log('PASS',lang,width,total,'outcome paths and',unknown,'uncertainty paths with revision, references, width, privacy');
+    await page.evaluate(()=>location.hash='duty');
+    await page.waitForSelector('.quick-tools');
     for(const a of lib.articles){
       await page.evaluate(id=>location.hash='article/'+id,a.id);
       await page.waitForFunction(title=>document.querySelector('article h1')?.textContent===title,a.title[lang]);
