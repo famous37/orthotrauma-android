@@ -18,10 +18,24 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+
+internal enum class BarMode { NORMAL, READING, FULLSCREEN }
+
+internal fun barMode(fullscreen: Boolean, article: Boolean, visible: Boolean, menu: Boolean): BarMode =
+    when {
+        fullscreen -> BarMode.FULLSCREEN
+        article && !visible && !menu -> BarMode.READING
+        else -> BarMode.NORMAL
+    }
 
 // Menus, site search and archive pages are destinations, not reading surfaces.
 internal fun isReadingPath(path: String): Boolean {
@@ -90,11 +104,36 @@ internal fun ObserveDockScroll(state: LazyListState, setVisible: (Boolean) -> Un
     }
 }
 
-internal fun edgeShade(base: Color, atTop: Boolean): Brush {
+/** Full-width shading, strongest at the glass edge and feathered toward the page.
+ * The reader draws this behind its moving toolbar, the dock fades it with the tabs.
+ */
+internal fun Modifier.panelShade(
+    base: Color, atTop: Boolean, progress: State<Float>? = null,
+    readerTravel: Dp = 0.dp, cutout: Dp = 0.dp
+): Modifier = drawWithCache {
     val dark = base.luminance() < .5f
-    val outer = androidx.compose.ui.graphics.lerp(base, Color.Black, if (dark) .29f else .065f)
-    val stops = listOf(outer, base.copy(alpha = .87f), base.copy(alpha = .46f), base.copy(alpha = 0f))
-    return Brush.verticalGradient(if (atTop) stops else stops.reversed())
+    val outer = lerp(base, Color.Black, if (dark) .53f else .145f)
+    val cool = lerp(base, if (dark) Color.Black else Color(0xFF345C63), if (dark) .24f else .085f)
+    val reader = readerTravel > 0.dp
+    val extra = if (reader) readerTravel.toPx() * (progress?.value ?: 1f) + cutout.toPx() else 0f
+    val tail = if (reader) 10.dp.toPx() else 15.dp.toPx()
+    val from = if (atTop) -extra else size.height
+    val to = if (atTop) size.height + tail else -tail
+    val tint = Brush.verticalGradient(
+        0f to outer, .13f to lerp(outer, cool, .48f).copy(alpha = .99f),
+        .33f to cool.copy(alpha = .95f), .53f to base.copy(alpha = .86f),
+        .69f to base.copy(alpha = .62f), .82f to base.copy(alpha = .32f),
+        .93f to base.copy(alpha = .07f), 1f to base.copy(alpha = 0f),
+        startY = from, endY = to
+    )
+    val origin = Offset(0f, minOf(from, to))
+    val extent = Size(size.width, size.height + extra + tail)
+    onDrawBehind {
+        // The mask covers previous lines only above the toolbar, never a whole line below it.
+        if (reader) drawRect(base, origin, Size(size.width, size.height + extra))
+        val alpha = if (atTop) 1f else progress?.value ?: 1f
+        if (alpha > 0f) drawRect(tint, origin, extent, alpha = alpha)
+    }
 }
 
 @Composable
@@ -102,9 +141,20 @@ internal fun FloatingPanel(
     glass: Color, modifier: Modifier = Modifier, content: @Composable () -> Unit
 ) {
     val colors = MaterialTheme.colorScheme
+    val dark = glass.luminance() < .5f
+    val highlight = Color.White.copy(alpha = if (dark) .095f else .38f)
+    val film = Brush.linearGradient(
+        0f to highlight, .36f to Color.White.copy(alpha = .012f),
+        .76f to Color.Transparent, 1f to colors.primary.copy(alpha = if (dark) .045f else .055f)
+    )
+    val rim = Brush.verticalGradient(listOf(
+        Color.White.copy(alpha = if (dark) .22f else .84f),
+        colors.onSurface.copy(alpha = .085f), colors.onSurface.copy(alpha = .15f)
+    ))
     Surface(modifier = modifier, shape = RoundedCornerShape(50), color = glass,
-        contentColor = colors.onSurface, border = BorderStroke(1.dp, colors.onSurface.copy(alpha = .10f)),
-        shadowElevation = 2.dp, content = content)
+        contentColor = colors.onSurface, border = BorderStroke(1.dp, rim), shadowElevation = 2.dp) {
+        Box(Modifier.background(film), propagateMinConstraints = true) { content() }
+    }
 }
 
 @Composable
@@ -117,7 +167,7 @@ internal fun FloatingDock(
     val gone by remember(progress) { derivedStateOf { progress.value == 0f } }
     BoxWithConstraints(
         Modifier.fillMaxWidth()
-            .background(edgeShade(colors.background, atTop = false))
+            .panelShade(colors.background, atTop = false, progress = progress)
             .windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.displayCutout)
                 .only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal))
             .padding(horizontal = 12.dp, vertical = OrthoUi.DockGap),

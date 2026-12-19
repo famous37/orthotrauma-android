@@ -87,7 +87,7 @@ private fun decodeSaved(raw:String?):List<SavedPage> = runCatching {
 private fun encodeSaved(items:List<SavedPage>)=JSONArray().apply{items.forEach{put(JSONObject().put("title",it.title).put("url",it.url))}}.toString()
 class MainActivity:ComponentActivity(){
  override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);enableEdgeToEdge();val session=ViewModelProvider(this)[DutySession::class.java];val browser=ViewModelProvider(this)[BrowserSession::class.java];setContent{OrthoApp(session,browser)}}
- fun bars(dark:Boolean, immersive:Boolean){
+ fun styleBars(dark:Boolean){
   enableEdgeToEdge(
    statusBarStyle=if(dark)SystemBarStyle.dark(android.graphics.Color.TRANSPARENT) else SystemBarStyle.light(android.graphics.Color.TRANSPARENT,android.graphics.Color.TRANSPARENT),
    navigationBarStyle=if(dark)SystemBarStyle.dark(android.graphics.Color.TRANSPARENT) else SystemBarStyle.light(android.graphics.Color.TRANSPARENT,android.graphics.Color.TRANSPARENT)
@@ -100,7 +100,17 @@ class MainActivity:ComponentActivity(){
   controller.systemBarsBehavior=WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
   controller.isAppearanceLightStatusBars=!dark
   controller.isAppearanceLightNavigationBars=!dark
-  if(immersive)controller.hide(WindowInsetsCompat.Type.systemBars()) else controller.show(WindowInsetsCompat.Type.systemBars())
+ }
+ internal fun showBars(mode: BarMode) {
+  val controller=WindowCompat.getInsetsController(window,window.decorView)
+  when(mode) {
+   BarMode.NORMAL -> controller.show(WindowInsetsCompat.Type.systemBars())
+   BarMode.READING -> {
+    controller.show(WindowInsetsCompat.Type.navigationBars())
+    controller.hide(WindowInsetsCompat.Type.statusBars())
+   }
+   BarMode.FULLSCREEN -> controller.hide(WindowInsetsCompat.Type.systemBars())
+  }
  }
 }
 private data class Section(val uk:String,val en:String,val path:String,val icon:Int)
@@ -189,7 +199,7 @@ private val sections=listOf(
  var customCallback by remember{mutableStateOf<WebChromeClient.CustomViewCallback?>(null)}
  var full by rememberSaveable{mutableStateOf(false)}
  val immersive=(page=="web"&&full)||customView!=null
- LaunchedEffect(dark,immersive){(context as? MainActivity)?.bars(dark,immersive)}
+ LaunchedEffect(dark){(context as? MainActivity)?.styleBars(dark)}
  var moreMenu by remember{mutableStateOf(false)}
  var canForward by remember{mutableStateOf(false)}
  val chrome=when {
@@ -201,7 +211,8 @@ private val sections=listOf(
  var dockVisible by remember{mutableStateOf(true)}
  val webArticle = remember(currentUrl) { isReadingPath(Uri.parse(currentUrl).path.orEmpty()) }
  val canCollapse = page=="reading" || (page=="web" && webArticle && browserError==null)
- val bars = key(page,immersive) { rememberBarPosition(!canCollapse || dockVisible || moreMenu || immersive) }
+ val barMode = barMode(immersive, canCollapse, dockVisible, moreMenu)
+ val bars = key(page,immersive) { rememberBarPosition(barMode != BarMode.READING) }
  val brandVisible by remember(bars){derivedStateOf{bars.value > 0f}}
  val webControls by remember(bars){derivedStateOf{bars.value < .625f}}
  LaunchedEffect(page,immersive){dockVisible=true}
@@ -212,6 +223,15 @@ private val sections=listOf(
  var autoJob by remember{mutableStateOf<Job?>(null)}
  val lifecycle=(context as? ComponentActivity)?.lifecycle
  var foreground by remember(lifecycle){mutableStateOf(lifecycle?.currentState?.isAtLeast(Lifecycle.State.RESUMED)==true)}
+ LaunchedEffect(barMode,foreground,dark) {
+  if (foreground) (context as? MainActivity)?.showBars(barMode)
+ }
+ // Reserve the expanded height even while Android animates its status icons.
+ // The WebView and reader must not reflow in response to transient insets.
+ val topInsets=WindowInsets.statusBarsIgnoringVisibility.union(WindowInsets.displayCutout)
+     .only(WindowInsetsSides.Top+WindowInsetsSides.Horizontal)
+ val cutoutTop=WindowInsets.displayCutout.asPaddingValues().calculateTopPadding()
+ val statusTravel=(topInsets.asPaddingValues().calculateTopPadding()-cutoutTop).coerceAtLeast(0.dp)
  DisposableEffect(lifecycle){
   val observer=LifecycleEventObserver{_,event->
    foreground=lifecycle?.currentState?.isAtLeast(Lifecycle.State.RESUMED)==true
@@ -366,9 +386,8 @@ private val sections=listOf(
   topBar={
    if(!immersive) {
     BoxWithConstraints(Modifier.fillMaxWidth()
-      .then(if(page=="reading") Modifier else Modifier.background(edgeShade(bg,atTop=true)))
-      .windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.displayCutout)
-        .only(WindowInsetsSides.Top+WindowInsetsSides.Horizontal))
+      .then(if(page=="reading") Modifier else Modifier.panelShade(bg, atTop=true))
+      .windowInsetsPadding(topInsets)
       .padding(horizontal=OrthoUi.ScreenPadding,vertical=OrthoUi.HeaderGap),contentAlignment=Alignment.Center) {
      val room=maxWidth
      val webPage=page=="web"
@@ -384,7 +403,7 @@ private val sections=listOf(
      if(brandVisible) {
      Row(Modifier.fillMaxWidth().graphicsLayer {
        alpha=bars.value
-       translationY=(bars.value-1f)*(size.height+16.dp.toPx())
+       translationY=(bars.value-1f)*(size.height+16.dp.toPx()+statusTravel.toPx())
      },verticalAlignment=Alignment.CenterVertically) {
       Box(Modifier.weight(1f),contentAlignment=Alignment.CenterStart) {
        FloatingPanel(chrome) {
@@ -440,7 +459,10 @@ private val sections=listOf(
      }
      }
      if(webPage && webControls && !moreMenu) {
-      FloatingPanel(chrome, Modifier.graphicsLayer { alpha=(1f-bars.value*1.6f).coerceAtLeast(0f) }) {
+      FloatingPanel(chrome, Modifier.graphicsLayer {
+       translationY=(bars.value-1f)*statusTravel.toPx()
+       alpha=(1f-bars.value*1.6f).coerceAtLeast(0f)
+      }) {
        Row(verticalAlignment=Alignment.CenterVertically) {
         ChromeIcon(R.drawable.ic_back,t("Назад","Back")){back()}
         IconButton(onClick={historyStep(1)},enabled=canForward) {

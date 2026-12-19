@@ -23,7 +23,6 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.State
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.zIndex
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.sp
@@ -390,18 +389,21 @@ internal fun OfflineReader(
     }
     // Only the toolbar moves. The initial brand space belongs to the title item,
     // so hiding the bars never moves a paragraph or resizes the scroll viewport.
-    val safeTop = (insets.calculateTopPadding() - OrthoUi.HeaderHeight).coerceAtLeast(0.dp)
-    Column(Modifier.fillMaxHeight().widthIn(max = 760.dp).fillMaxWidth()
-        .padding(top = safeTop, start = insets.calculateLeftPadding(androidx.compose.ui.unit.LayoutDirection.Ltr),
-            end = insets.calculateRightPadding(androidx.compose.ui.unit.LayoutDirection.Ltr))) {
+    val cutout = WindowInsets.displayCutout.asPaddingValues().calculateTopPadding()
+    val travel = (insets.calculateTopPadding() - cutout).coerceAtLeast(OrthoUi.HeaderHeight)
+    val left = insets.calculateLeftPadding(androidx.compose.ui.unit.LayoutDirection.Ltr)
+    val right = insets.calculateRightPadding(androidx.compose.ui.unit.LayoutDirection.Ltr)
+    val bottom = WindowInsets.navigationBars.union(WindowInsets.displayCutout)
+        .asPaddingValues().calculateBottomPadding()
+    Column(Modifier.fillMaxSize().padding(top = cutout, bottom = bottom),
+        horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.fillMaxWidth().zIndex(1f).offset {
-            IntOffset(0, (OrthoUi.HeaderHeight.toPx() * bars.value).toInt())
-        }.drawBehind {
-            val cover = OrthoUi.HeaderHeight.toPx() * bars.value
-            drawRect(colors.background, topLeft = Offset(0f, -cover),
-                size = androidx.compose.ui.geometry.Size(size.width, size.height + cover))
-        }.padding(horizontal = 12.dp, vertical = 5.dp), contentAlignment = Alignment.Center) {
-        FloatingPanel(colors.surface, Modifier.widthIn(max = 560.dp).fillMaxWidth()) {
+            IntOffset(0, (travel.toPx() * bars.value).toInt())
+        }.panelShade(colors.background, atTop = true, progress = bars,
+            readerTravel = travel, cutout = cutout)
+            .padding(start = left + 12.dp, end = right + 12.dp, top = 5.dp, bottom = 5.dp),
+            contentAlignment = Alignment.Center) {
+        FloatingPanel(colors.surface.copy(alpha = .94f), Modifier.widthIn(max = 560.dp).fillMaxWidth()) {
         Box(Modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth().padding(3.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) { OrthoIcon(R.drawable.ic_back, if (uk) "Назад" else "Back") }
@@ -435,12 +437,13 @@ internal fun OfflineReader(
         }
         }
         }
-        LazyColumn(Modifier.weight(1f).fillMaxWidth(),
+        LazyColumn(Modifier.weight(1f).padding(start = left, end = right).widthIn(max = 760.dp).fillMaxWidth(),
             state = scroll,
-            contentPadding = OrthoScrollPadding(PaddingValues(bottom = insets.calculateBottomPadding())),
+            contentPadding = OrthoScrollPadding(PaddingValues(
+                bottom = (insets.calculateBottomPadding() - bottom).coerceAtLeast(0.dp))),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item {
-                Spacer(Modifier.height(OrthoUi.HeaderHeight))
+                Spacer(Modifier.height(travel))
                 Text(title, style = type.headlineSmall)
                 Spacer(Modifier.height(6.dp))
                 Text((if (uk) "Офлайн · Переглянуто " else "Offline · Reviewed ") + date,

@@ -36,4 +36,19 @@ class ReadingBarsTest {
         assertEquals(false, motion.change(92f, false))
         assertEquals(true, motion.change(-1f, true))
     }
+
+    @Test fun articleHidesStatusBarAndRevealsOnReverse() {
+        assertEquals(BarMode.READING, barMode(false, true, false, false))
+        assertEquals(BarMode.NORMAL, barMode(false, true, true, false))
+    }
+
+    @Test fun topicListsAndMenusRestoreTheSystemBar() {
+        assertEquals(BarMode.NORMAL, barMode(false, false, false, false))
+        assertEquals(BarMode.NORMAL, barMode(false, true, false, true))
+    }
+
+    @Test fun immersiveVideoTakesPriorityOverReadingControls() {
+        assertEquals(BarMode.FULLSCREEN, barMode(true, true, false, false))
+        assertEquals(BarMode.FULLSCREEN, barMode(true, false, true, false))
+    }
 }
