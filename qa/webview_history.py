@@ -24,6 +24,12 @@ def wait_node(predicate, description):
             sleep(.6)
             continue
         root=ElementTree.fromstring(adb('exec-out','cat','/sdcard/history.xml'))
+        title=root.find(".//node[@package='android'][@resource-id='android:id/alertTitle']")
+        wait=root.find(".//node[@package='android'][@resource-id='android:id/aerr_wait']")
+        if title is not None and title.get('text')=="Quickstep isn't responding" and wait is not None:
+            print('Waiting for the API 35 launcher',flush=True)
+            tap(wait)
+            continue
         for n in root.iter('node'):
             if n.get('package') != package or not predicate(n):
                 continue
@@ -31,6 +37,7 @@ def wait_node(predicate, description):
             if x<r and y<b:
                 return n
         sleep(.8)
+    print([(n.get('class'),n.get('text')[:50],n.get('content-desc')[:50],n.get('bounds')) for n in root.iter('node') if n.get('text') or n.get('content-desc')][:32],flush=True)
     raise AssertionError('Expected '+description)
 
 def tap(n):
@@ -59,11 +66,13 @@ def run():
     apk,=Path('package').glob('*.apk')
     assert b'Success' in adb('install',apk)
     shell('am','start','-W','-n',package+'/com.drshlemko.orthotrauma.MainActivity')
+    sleep(2)
     tap(wait_node(lambda n:n.get('content-desc')=='Website','Website'))
     home=title(lambda t:'Clinical Opinions' in t)
     original=home.get('text')
     # Match a visible article on the live site. Ignore offscreen links.
-    link=wait_node(lambda n: n.get('content-desc','').startswith('Open article: ')
+    link=wait_node(lambda n: (n.get('content-desc','').startswith('Open article: ') or
+            n.get('content-desc')=='Read more »')
             and 370<sum(bounds(n)[1::2])//2<2070,'visible article link')
     screenshot('28-home')
     tap(link)
