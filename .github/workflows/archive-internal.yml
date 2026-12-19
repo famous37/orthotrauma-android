@@ -1,0 +1,59 @@
+name: Archive verified internal builds as a draft
+on:
+  push:
+    branches: ['test/1.1-internal']
+    paths: ['qa/archive.json', '.github/workflows/archive-internal.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  archive:
+    if: github.ref == 'refs/heads/test/1.1-internal'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify provenance and create unpublished internal draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK_RUN=$(cat qa/apk-run.txt)
+          WEB_RUN=$(jq -r '.web' qa/archive.json)
+          DEVICE_RUN=$(jq -r '.device' qa/archive.json)
+          TAG=v1.1.0-internal.1
+          for RUN in "$APK_RUN" "$WEB_RUN" "$DEVICE_RUN"; do
+            [[ "$RUN" =~ ^[0-9]+$ ]]
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" > "$RUN.json"
+            jq -e '.head_branch=="test/1.1-internal" and .status=="completed"' "$RUN.json"
+          done
+          for RUN in "$APK_RUN" "$WEB_RUN"; do
+            jq -e '.path==".github/workflows/internal.yml"' "$RUN.json"
+          done
+          jq -e '.path==".github/workflows/device-test.yml" and .conclusion=="success"' "$DEVICE_RUN.json"
+          git diff --exit-code "$(jq -r .head_sha "$DEVICE_RUN.json")" HEAD -- qa/apk-run.txt qa/internal_device.py app/
+          git diff --exit-code "$(jq -r .head_sha "$APK_RUN.json")" HEAD -- app/ build.gradle.kts settings.gradle.kts gradle.properties
+          git diff --exit-code "$(jq -r .head_sha "$WEB_RUN.json")" HEAD -- web/ app/ PRIVACY_POLICY.md
+          gh run download "$APK_RUN" --name OrthoTrauma-1.1.0-signed-APK --dir apk
+          gh run download "$APK_RUN" --name OrthoTrauma-1.1.0-Play-AAB --dir bundle
+          gh run download "$WEB_RUN" --name OrthoTrauma-1.1.0-internal-Web --dir browser
+          (cd apk && sha256sum -c SHA256SUMS.txt)
+          (cd bundle && sha256sum -c SHA256SUMS.txt)
+          mkdir -p archive
+          cp apk/*.apk bundle/*.aab browser/*.html archive/
+          (cd browser/dist && zip -q -r ../../archive/OrthoTrauma-1.1.0-PWA.zip .)
+          (cd archive && sha256sum *.apk *.aab *.html *.zip > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          test "$(sha256sum archive/*.html | cut -d' ' -f1)" = "$(jq -r .html_sha256 qa/archive.json)"
+          test "$(sha256sum archive/*.apk | cut -d' ' -f1)" = "$(jq -r .apk_sha256 qa/archive.json)"
+          test "$(sha256sum archive/*.aab | cut -d' ' -f1)" = "$(jq -r .aab_sha256 qa/archive.json)"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "An archive already exists. Existing assets are preserved."
+            exit 1
+          fi
+          gh release create "$TAG" archive/* --draft --prerelease --target "$GITHUB_SHA" --title "OrthoTrauma 1.1.0 · Internal 1 · UA/EN" --notes-file docs/internal-1.1.md
