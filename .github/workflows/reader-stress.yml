@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         suite: [fracture-uk]
-        profile: [standard, recent]
+        profile: ${{ fromJSON(contains(github.event.head_commit.message, '[recent-only]') && '["recent"]' || '["standard","recent"]') }}
     env:
       BASELINE: ${{ contains(github.event.head_commit.message, '[baseline-157]') }}
       PROFILE: ${{ matrix.profile }}
@@ -55,7 +55,7 @@ jobs:
           IMAGE='system-images;android-35;default;x86_64'
           if [[ "$PROFILE" == recent ]]; then
             sdkmanager --list > "$RUNNER_TEMP/packages"
-            IMAGE=$(awk -F' *\| *' '{gsub(/^ +/,"",$1); print $1}' "$RUNNER_TEMP/packages" | grep -E '^system-images;android-(36|37);(default|google_apis);x86_64$' | sort -ru | head -1)
+            IMAGE=$(grep -oE 'system-images;android-(36|37);(default|google_apis);x86_64' "$RUNNER_TEMP/packages" | sort -ru | head -1)
             test -n "$IMAGE"
           fi
           echo "Testing $IMAGE"
