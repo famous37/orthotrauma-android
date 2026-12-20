@@ -1,5 +1,6 @@
 package com.drshlemko.orthotrauma
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -52,9 +53,9 @@ internal object OrthoUi {
     val CardRadius = 16.dp
     val CardGap = 10.dp
     val ContentWidth = 820.dp
-    val FieldRadius = 16.dp
-    const val LightChromeAlpha = .91f
-    const val DarkChromeAlpha = .92f
+    val FieldRadius = 14.dp
+    const val LightChromeAlpha = .88f
+    const val DarkChromeAlpha = .90f
 
     // Keep these tokens paired with the medication WebView and offline browser.
     val DayBackground = Color(0xFFF4F7FA)
@@ -208,6 +209,17 @@ internal fun OrthoSearchField(
         keyboard?.hide()
         if (query.isNotBlank()) submit?.invoke()
     }
+    val trailing: (@Composable () -> Unit)? = if (submit == null && query.isEmpty()) null else {
+        {
+            if (submit != null) {
+                IconButton(onClick = ::runSearch, enabled = query.isNotBlank()) {
+                    OrthoIcon(R.drawable.ic_forward, search)
+                }
+            } else {
+                IconButton(onClick = { onQuery("") }) { OrthoIcon(R.drawable.ic_close, clear) }
+            }
+        }
+    }
     OutlinedTextField(
         value = query, onValueChange = onQuery, singleLine = true,
         modifier = Modifier.fillMaxWidth().semantics { contentDescription = hint },
@@ -221,17 +233,7 @@ internal fun OrthoSearchField(
         ),
         placeholder = { Text(hint, maxLines = 1, overflow = TextOverflow.Ellipsis) },
         leadingIcon = { OrthoIcon(R.drawable.ic_search, null) },
-        trailingIcon = when {
-            submit != null -> { {
-                IconButton(onClick = ::runSearch, enabled = query.isNotBlank()) {
-                    OrthoIcon(R.drawable.ic_forward, search)
-                }
-            } }
-            query.isNotEmpty() -> { {
-                IconButton(onClick = { onQuery("") }) { OrthoIcon(R.drawable.ic_close, clear) }
-            } }
-            else -> null
-        },
+        trailingIcon = trailing,
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
         keyboardActions = KeyboardActions(onSearch = { runSearch() })
     )
@@ -265,7 +267,8 @@ internal fun OrthoListRow(
     onClick: () -> Unit
 ) {
     val colors = MaterialTheme.colorScheme
-    val labelSize = with(LocalDensity.current) { MaterialTheme.typography.titleMedium.fontSize.toDp() }
+    val titleSize = MaterialTheme.typography.titleMedium.fontSize
+    val labelSize = with(LocalDensity.current) { titleSize.toDp() }
     Surface(shape = RoundedCornerShape(OrthoUi.CardRadius),
         color = if (highlighted) colors.primaryContainer else colors.surface,
         border = BorderStroke(1.dp, if (highlighted) colors.primary.copy(alpha = .24f) else colors.outlineVariant),
@@ -295,6 +298,11 @@ internal fun OrthoListRow(
 @Composable
 internal fun OrthoChoiceChip(selected: Boolean, onClick: () -> Unit, label: @Composable () -> Unit) {
     FilterChip(selected = selected, onClick = onClick, shape = RoundedCornerShape(OrthoUi.CardRadius),
+        colors = FilterChipDefaults.filterChipColors(
+            containerColor = MaterialTheme.colorScheme.surface,
+            labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+            selectedLabelColor = MaterialTheme.colorScheme.primary),
         label = { ProvideTextStyle(MaterialTheme.typography.labelLarge) { label() } })
 }
 

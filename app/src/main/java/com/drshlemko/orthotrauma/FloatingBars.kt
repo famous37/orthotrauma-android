@@ -228,8 +228,8 @@ internal fun Modifier.panelShade(
     readerTravel: Dp = 0.dp, cutout: Dp = 0.dp
 ): Modifier = drawWithCache {
     val dark = base.luminance() < .5f
-    val outer = lerp(base, Color.Black, if (dark) .53f else .145f)
-    val cool = lerp(base, if (dark) Color.Black else Color(0xFF345C63), if (dark) .24f else .085f)
+    val outer = lerp(base, Color.Black, if (dark) .32f else .065f)
+    val cool = lerp(base, if (dark) Color.Black else Color(0xFF25516D), if (dark) .16f else .048f)
     val reader = readerTravel > 0.dp
     val travel = readerTravel.toPx()
     val inset = if (reader) cutout.toPx() else 0f
@@ -262,10 +262,10 @@ internal fun FloatingPanel(
 ) {
     val colors = MaterialTheme.colorScheme
     val dark = glass.luminance() < .5f
-    val highlight = Color.White.copy(alpha = if (dark) .095f else .38f)
+    val highlight = Color.White.copy(alpha = if (dark) .065f else .31f)
     val film = remember(highlight, colors.primary) {
         Brush.linearGradient(listOf(highlight, Color.Transparent,
-            colors.primary.copy(alpha = if (dark) .045f else .055f)))
+            colors.primary.copy(alpha = if (dark) .04f else .03f)))
     }
     val rim = remember(dark, colors.onSurface) {
         Brush.verticalGradient(listOf(
@@ -319,7 +319,8 @@ internal fun ReadingPanels(
     edge: ReaderEdge, leading: @Composable RowScope.() -> Unit,
     trailing: @Composable RowScope.() -> Unit
 ) {
-    val glass = MaterialTheme.colorScheme.surface.copy(alpha = .91f)
+    val surface = MaterialTheme.colorScheme.surface
+    val glass = surface.copy(alpha = if (surface.luminance() < .5f) OrthoUi.DarkChromeAlpha else OrthoUi.LightChromeAlpha)
     val panel = Modifier.widthIn(max = 560.dp).fillMaxWidth()
     val row = Modifier.fillMaxWidth().padding(2.dp)
     if (edge.gap > 0.dp) {

@@ -4,7 +4,7 @@ html {
   font:100%/1.5 system-ui,sans-serif;
   --bg:#f4f7fa;--surface:#fff;--panel:#e7eff4;--tint:#edf5f5;
   --text:#12283b;--muted:#476174;--accent:#006c67;--highlight:#dcf3ee;
-  --danger:#a42c35;--line:#8298a5;--card-edge:#d9e4eb;--radius:16px;
+  --danger:#a42c35;--line:#8298a5;--card-edge:#d9e4eb;--radius:16px;--field-radius:14px;--target:48px;
   background:var(--bg)
 }
 html[data-theme=dark],html[data-theme=amoled] {

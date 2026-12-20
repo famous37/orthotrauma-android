@@ -156,7 +156,7 @@ internal fun AccessSettings(uk: Boolean) {
         }
     }
     OrthoCard {
-        Text(t("Керування", "Controls"), style = MaterialTheme.typography.titleMedium)
+        Text(t("Керування", "Controls"), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
         option(t("Режим лівої руки", "Left-handed mode"), access.left, access::changeLeft)
         option(t("Тактильний відгук", "Haptic feedback"), access.feedback) {
             access.changeFeedback(it)
@@ -166,7 +166,7 @@ internal fun AccessSettings(uk: Boolean) {
         option(t("Недавні матеріали й позиція читання", "Recent items and reading position"), access.track, access::changeTrack)
         Text(t("Лише на цьому пристрої. Вимкнення очистить історію матеріалів і позиції читання. Закладки та закріплені шкали залишаться.",
             "Only on this device. Turning this off clears recent items and reading positions. Bookmarks and pinned tools stay."),
-            style = MaterialTheme.typography.bodySmall)
+            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         TextButton(onClick = { confirm = true }, enabled = access.recent.isNotEmpty() || access.last != null) {
             Text(t("Очистити недавні матеріали", "Clear recent items"))
         }

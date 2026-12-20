@@ -963,7 +963,7 @@ private val sections=listOf(
     if(pinned.isNotEmpty()) {
      item {
       Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
-       Text(t("Обране","Saved"),style=MaterialTheme.typography.labelLarge,color=colors.primary,modifier=Modifier.weight(1f))
+       OrthoSectionHeading(t("Обране","Saved"),Modifier.weight(1f))
        if (pinned.size > 4) TextButton(onClick={page="saved"}) { Text(t("Усі","View all")) }
       }
      }
