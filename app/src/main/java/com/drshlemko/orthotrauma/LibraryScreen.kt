@@ -12,6 +12,8 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
@@ -158,7 +160,8 @@ internal data class GuideSection(
     val figure: GuidePlate? = null,
     val emphasis: List<LibraryText> = emptyList(),
     val target: String = "",
-    val step: Int = 0
+    val step: Int = 0,
+    val evidence: List<Int> = emptyList()
 ) : GuidePart {
     fun annotatedBody(lang: String) = buildAnnotatedString {
         val raw = body.get(lang)
@@ -258,13 +261,18 @@ private fun JSONObject.plate(): GuidePlate? {
         }.orEmpty())
 }
 internal data class GuideSource(val label: String, val url: String)
+internal data class GuidePivot(
+    val trigger: LibraryText, val action: LibraryText, val section: Int, val evidence: List<Int>
+)
+
 internal data class Guide(
     val sections: List<GuideSection>,
     val sources: List<GuideSource>,
     val reviewed: String,
     val example: GuideCase? = null,
     val studies: List<GuideStudy> = emptyList(),
-    val decision: List<LibraryText> = emptyList()
+    val decision: List<LibraryText> = emptyList(),
+    val pivots: List<GuidePivot> = emptyList()
 ) {
     // The contents, jump buttons and list must use the same item positions.
     val parts: List<GuidePart> = buildList {
@@ -273,6 +281,13 @@ internal data class Guide(
             if (section.step > 0) addAll(studies.filter { it.afterStep == section.step })
         }
         addAll(studies.filter { it.afterStep == 0 })
+    }
+
+    // A plain section number differs from a list position when images sit between steps.
+    fun headingIndex(section: Int): Int? {
+        val destination = sections.getOrNull(section) ?: return null
+        val index = parts.indexOfFirst { it === destination }
+        return if (index < 0) null else index + 1
     }
 }
 internal data class LibraryItem(
@@ -304,6 +319,9 @@ internal data class LibraryItem(
     }
 }
 
+private fun JSONObject.evidenceIndices(): List<Int> =
+    optJSONArray("evidence")?.let { indices -> List(indices.length()) { indices.getInt(it) } }.orEmpty()
+
 internal fun JSONArray.strings() = List(length()) { getString(it) }
 internal fun <T> JSONArray.mapObjects(transform: (JSONObject) -> T) =
     List(length()) { transform(getJSONObject(it)) }
@@ -334,7 +352,7 @@ internal fun loadLibrary(context: Context): ClinicalLibrary {
                 it.optJSONArray("emphasis")?.mapObjects { pair ->
                     LibraryText(pair.getString("uk"), pair.getString("en"))
                 }.orEmpty(),
-                it.optString("target"), it.optInt("step", 0)
+                it.optString("target"), it.optInt("step", 0), it.evidenceIndices()
             )
         }
         val sources = obj.getJSONArray("sources").mapObjects {
@@ -346,9 +364,13 @@ internal fun loadLibrary(context: Context): ClinicalLibrary {
         val decision = obj.getJSONArray("decision").mapObjects {
             LibraryText(it.getString("uk"), it.getString("en"))
         }
+        val pivots = obj.optJSONArray("pivot")?.mapObjects {
+            GuidePivot(it.localized("trigger"), it.localized("action"), it.getInt("section"), it.evidenceIndices())
+        }.orEmpty()
         val example = obj.optJSONObject("case")?.let { GuideCase(it.localized("question"), it.localized("answer")) }
         val body = buildString {
             decision.forEach { append(" ").append(it.both()) }
+            pivots.forEach { append(" ").append(it.trigger.both()).append(" ").append(it.action.both()) }
             for (section in sections) {
                 append(" ").append(section.title.both()).append(" ").append(section.body.both())
                 section.figure?.let { fig ->
@@ -364,7 +386,7 @@ internal fun loadLibrary(context: Context): ClinicalLibrary {
         }
         LibraryItem("article:" + obj.getString("id"), title, null,
             normalizeLibraryText("${obj.getString("id")} ${title.both()} $keywords $body"),
-            Guide(sections, sources, obj.getString("reviewed"), example, studies, decision))
+            Guide(sections, sources, obj.getString("reviewed"), example, studies, decision, pivots))
     }
     val systems = context.assets.open("atlas.json").bufferedReader(Charsets.UTF_8).use { reader ->
         val atlas = JSONObject(reader.readText())
@@ -461,11 +483,92 @@ private fun DecisionSummary(rows: List<LibraryText>, lang: String) {
                 labels.zip(rows).forEachIndexed { index, (label, detail) ->
                     if (index > 0) HorizontalDivider(color = colors.outlineVariant)
                     Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                        Text(label, style = type.labelLarge, color = colors.primary,
-                            fontWeight = FontWeight.SemiBold)
+                        Row(verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Box(Modifier.sizeIn(minWidth = 26.dp, minHeight = 26.dp)
+                                .clip(RoundedCornerShape(8.dp)).background(colors.primaryContainer),
+                                contentAlignment = Alignment.Center) {
+                                Text((index + 1).toString(), style = type.labelMedium,
+                                    color = colors.onPrimaryContainer, fontWeight = FontWeight.SemiBold)
+                            }
+                            Text(label, style = type.labelLarge, color = colors.primary,
+                                fontWeight = FontWeight.SemiBold)
+                        }
                         Text(detail.get(lang), style = type.bodyLarge)
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun EvidenceLinks(indices: List<Int>, guide: Guide, uk: Boolean, onSource: (String) -> Unit) {
+    val valid = indices.filter { it in guide.sources.indices }
+    if (valid.isEmpty()) return
+    var open by rememberSaveable(guide.reviewed, indices.joinToString()) { mutableStateOf(false) }
+    val colors = MaterialTheme.colorScheme
+    val type = MaterialTheme.typography
+    Column(Modifier.fillMaxWidth()) {
+        TextButton(onClick = { open = !open }, contentPadding = PaddingValues(horizontal = 4.dp),
+            modifier = Modifier.heightIn(min = OrthoUi.TouchTarget)) {
+            OrthoIcon(R.drawable.ic_library, null, size = 17.dp)
+            Spacer(Modifier.width(7.dp))
+            val label = if (open) (if (uk) "Згорнути джерела" else "Hide sources")
+                else (if (uk) "Джерела" else "Sources")
+            Text("$label · ${valid.size}", style = type.labelLarge, modifier = Modifier.weight(1f, false))
+            OrthoIcon(R.drawable.ic_chevron, null, modifier = Modifier.rotate(if (open) 270f else 90f), size = 18.dp)
+        }
+        if (open) valid.forEach { idx ->
+            val source = guide.sources[idx]
+            TextButton(onClick = { onSource(source.url) }, modifier = Modifier.fillMaxWidth()) {
+                Text("${idx + 1}", style = type.labelLarge, color = colors.onSurfaceVariant)
+                Spacer(Modifier.width(10.dp))
+                Text(source.label, Modifier.weight(1f), style = type.bodyMedium)
+                OrthoIcon(R.drawable.ic_external, null, size = 17.dp)
+            }
+        }
+    }
+}
+
+@Composable
+private fun ClinicalPivots(entryKey: String, guide: Guide, lang: String,
+                           jump: (Int) -> Unit, onSource: (String) -> Unit) {
+    if (guide.pivots.isEmpty()) return
+    val uk = lang == "uk"
+    val colors = MaterialTheme.colorScheme
+    val type = MaterialTheme.typography
+    Spacer(Modifier.height(8.dp))
+    OrthoSectionHeading(if (uk) "Що змінює тактику" else "What changes management")
+    Spacer(Modifier.height(6.dp))
+    OrthoCard {
+        guide.pivots.forEachIndexed { i, pivot ->
+            val destination = guide.headingIndex(pivot.section) ?: return@forEachIndexed
+            val target = guide.sections[pivot.section]
+            var open by rememberSaveable(entryKey, i) { mutableStateOf(false) }
+            if (i > 0) HorizontalDivider(color = colors.outlineVariant)
+            Row(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.small)
+                .semantics {
+                    stateDescription = if (open) (if (uk) "Розгорнуто" else "Expanded")
+                        else (if (uk) "Згорнуто" else "Collapsed")
+                }.clickable(role = Role.Button) { open = !open }
+                .heightIn(min = OrthoUi.TouchTarget).padding(vertical = 5.dp),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(pivot.trigger.get(lang), Modifier.weight(1f), style = type.titleSmall)
+                OrthoIcon(R.drawable.ic_chevron, null, tint = colors.primary, size = 20.dp,
+                    modifier = Modifier.rotate(if (open) 270f else 90f))
+            }
+            if (open) {
+                SelectionContainer { Text(pivot.action.get(lang), style = type.bodyLarge) }
+                Surface(onClick = { jump(destination) }, shape = MaterialTheme.shapes.medium,
+                    color = colors.primaryContainer, contentColor = colors.onPrimaryContainer) {
+                    Row(Modifier.fillMaxWidth().heightIn(min = OrthoUi.TouchTarget).padding(12.dp),
+                        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(target.title.get(lang), Modifier.weight(1f), style = type.labelLarge)
+                        OrthoIcon(R.drawable.ic_chevron, null, size = 18.dp)
+                    }
+                }
+                EvidenceLinks(pivot.evidence, guide, uk, onSource)
             }
         }
     }
@@ -590,7 +693,29 @@ internal fun OfflineReader(
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item {
                 Spacer(Modifier.height(travel))
-                Text(title, style = type.headlineSmall)
+                Text(title, Modifier.semantics { heading() }, style = type.headlineSmall)
+                if (guide.decision.isNotEmpty()) {
+                    Spacer(Modifier.height(12.dp))
+                    DecisionSummary(guide.decision, lang)
+                }
+                ClinicalPivots(entry.key, guide, lang, { jump(it) }, onSource)
+                Spacer(Modifier.height(12.dp))
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    guide.parts.forEachIndexed { index, section ->
+                        if (section !is GuideSection) return@forEachIndexed
+                        val caption = when (section.target) {
+                            "operative" -> if (uk) "Операційна тактика" else "Operative planning"
+                            "rehab" -> if (uk) "Реабілітація" else "Rehabilitation"
+                            else -> return@forEachIndexed
+                        }
+                        FilledTonalButton(onClick = { jump(index + 1) },
+                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)) {
+                            Text(caption, Modifier.weight(1f, fill = false))
+                            Spacer(Modifier.width(6.dp))
+                            OrthoIcon(R.drawable.ic_chevron, null, size = 17.dp)
+                        }
+                    }
+                }
                 if (shortcuts.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     shortcuts.forEach { id ->
                         val label = if (id == "exam") (if (uk) "Нейроваскулярний огляд" else "Neurovascular exam")
@@ -616,27 +741,6 @@ internal fun OfflineReader(
                         Text((if (uk) "Клінічні знімки" else "Clinical images") + " · " + guide.studies.size)
                     }
                 }
-                guide.parts.forEachIndexed { index, section ->
-                    if (section !is GuideSection) return@forEachIndexed
-                    val caption = when (section.target) {
-                        "operative" -> if (uk) "Операційна тактика" else "Operative planning"
-                        "rehab" -> if (uk) "Реабілітація" else "Rehabilitation"
-                        else -> null
-                    }
-                    if (caption != null) {
-                        FilledTonalButton(onClick = { jump(index + 1) },
-                            modifier = Modifier.padding(end = 6.dp),
-                            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)) {
-                            Text(caption)
-                            Spacer(Modifier.width(6.dp))
-                            OrthoIcon(R.drawable.ic_chevron, null, size = 17.dp)
-                        }
-                    }
-                }
-                if (guide.decision.isNotEmpty()) {
-                    Spacer(Modifier.height(12.dp))
-                    DecisionSummary(guide.decision, lang)
-                }
             }
             items(guide.parts) { section ->
                 if (section is GuideStudy) {
@@ -650,6 +754,9 @@ internal fun OfflineReader(
                             fontSize = type.bodyLarge.fontSize * 1.15f, lineHeight = type.bodyLarge.fontSize * 1.5f),
                         color = colors.primary)
                     SelectionContainer { Text(section.annotatedBody(lang), style = type.bodyLarge.copy(lineHeight = type.bodyLarge.fontSize * 1.63f)) }
+                    if (section.evidence.isNotEmpty()) {
+                        EvidenceLinks(section.evidence, guide, uk, onSource)
+                    }
                     section.figure?.let { figure ->
                         OrthoCard {
                         val illustration = painterResource(figure.drawable)
@@ -708,7 +815,7 @@ internal fun OfflineReader(
                 TextButton(onClick = { onSource(source.url) }) {
                     OrthoIcon(R.drawable.ic_external, null, size = OrthoUi.SmallIcon)
                     Spacer(Modifier.width(8.dp))
-                    Text(source.label, modifier = Modifier.weight(1f))
+                    Text("${guide.sources.indexOf(source) + 1} · ${source.label}", modifier = Modifier.weight(1f))
                 }
             }
         }

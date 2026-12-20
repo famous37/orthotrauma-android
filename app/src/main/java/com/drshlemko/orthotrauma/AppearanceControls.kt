@@ -37,11 +37,11 @@ internal fun textScaleStep(value: Int, increase: Boolean) =
 
 @Composable
 private fun ThemeSample(value: String) {
-    val light = Color(0xFFF5F9F8)
-    val dark = Color(0xFF101C20)
+    val light = OrthoUi.DayBackground
+    val dark = OrthoUi.NightBackground
     val (left, right) = when (value) {
-        "light" -> light to Color(0xFFD6EBE5)
-        "dark" -> dark to Color(0xFF325754)
+        "light" -> light to OrthoUi.DayHighlight
+        "dark" -> dark to OrthoUi.NightHighlight
         "amoled" -> Color.Black to Color.Black
         else -> light to dark
     }
@@ -77,7 +77,7 @@ internal fun ThemeChoices(uk: Boolean, current: String, dark: Boolean, onChange:
                     Row(Modifier.fillMaxWidth(), horizontalArrangement=Arrangement.spacedBy(8.dp)) {
                         for ((id, title) in options) {
                             val active = current == id
-                            val shape = RoundedCornerShape(16.dp)
+                            val shape = RoundedCornerShape(OrthoUi.CardRadius)
                             Row(Modifier.weight(1f).heightIn(min=OrthoUi.TouchTarget)
                                 .clip(shape)
                                 .background(if (active) colors.primaryContainer else colors.background)

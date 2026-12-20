@@ -22,6 +22,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.contentDescription
 import android.view.MotionEvent
@@ -32,8 +33,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -49,7 +48,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.IntOffset
@@ -152,9 +150,9 @@ private val sections=listOf(
  var theme by remember{mutableStateOf(prefs.getString("theme","system")?:"system")}
  var fontPercent by remember{mutableIntStateOf(prefs.getInt("font_percent",100).coerceIn(85,130))}
  val dark=theme=="dark"||theme=="amoled"||theme=="system"&&isSystemInDarkTheme()
- val bg=if(theme=="amoled")Color.Black else if(dark)Color(0xFF101C20) else Color(0xFFF5F9F8)
- val panel=if(dark)Color(0xFF192B30) else Color(0xFFE8F1EF)
- val accent=if(dark)Color(0xFF9EE4D4) else Color(0xFF0D645C)
+ val colors=remember(dark, theme){OrthoUi.colors(dark, theme=="amoled")}
+ val bg=colors.background
+ val accent=colors.primary
  var page by rememberSaveable{mutableStateOf("home")}
  var settingsOrigin by rememberSaveable { mutableStateOf("home") }
  var webQuery by rememberSaveable { mutableStateOf("") }
@@ -243,11 +241,7 @@ private val sections=listOf(
  LaunchedEffect(dark){(context as? MainActivity)?.styleBars(dark)}
  var moreMenu by remember{mutableStateOf(false)}
  var canForward by remember{mutableStateOf(false)}
- val chrome=when {
-  theme=="amoled" -> Color(0xFF111D1F).copy(alpha=.93f)
-  dark -> Color(0xFF1F343A).copy(alpha=OrthoUi.DarkChromeAlpha)
-  else -> Color.White.copy(alpha=OrthoUi.LightChromeAlpha)
- }
+ val chrome=colors.surface.copy(alpha=if(dark)OrthoUi.DarkChromeAlpha else OrthoUi.LightChromeAlpha)
  val earlyWebInsets=remember { runCatching { WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT) }.getOrDefault(false) }
  val activeTool = directTool.takeIf { page == "calculators" }
  LaunchedEffect(page, article?.key, activeTool) {
@@ -420,7 +414,6 @@ private val sections=listOf(
  fun bookmark()=togglePage(currentUrl,currentTitle)
  fun search(){if(webQuery.isNotBlank())open(SITE+"search?q="+Uri.encode(webQuery.trim()))}
  fun share(){context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,currentTitle+"\n"+currentUrl),null))}
- val colors=if(dark)darkColorScheme(primary=accent,onPrimary=Color(0xFF103733),primaryContainer=Color(0xFF244B47),onPrimaryContainer=Color(0xFFC6F1E9),secondary=accent,secondaryContainer=Color(0xFF28413E),onSecondaryContainer=Color(0xFFD1E8E3),surface=if(theme=="amoled")Color(0xFF0B1315) else Color(0xFF15262B),background=bg,onSurface=Color(0xFFE5F0EE),onBackground=Color(0xFFE5F0EE),surfaceVariant=panel,onSurfaceVariant=Color(0xFFD1E2DF),outline=Color(0xFF708984))else lightColorScheme(primary=accent,onPrimary=Color.White,primaryContainer=Color(0xFFD6EBE5),onPrimaryContainer=Color(0xFF144B45),secondary=accent,secondaryContainer=Color(0xFFDCECE7),onSecondaryContainer=Color(0xFF184842),surface=Color.White,background=bg,onSurface=Color(0xFF142B29),onBackground=Color(0xFF142B29),surfaceVariant=panel,onSurfaceVariant=Color(0xFF344D49),outline=Color(0xFF819994))
  val typography=remember(fontPercent){OrthoUi.typography(fontPercent)}
  MaterialTheme(colorScheme=colors,typography=typography){
  if (page == "web" && showGestures) {
@@ -496,7 +489,7 @@ private val sections=listOf(
         Row(gesture.height(48.dp).padding(start=5.dp,end=if(iconOnly)5.dp else 14.dp),verticalAlignment=Alignment.CenterVertically,
           horizontalArrangement=Arrangement.spacedBy(6.dp)) {
          Image(painterResource(R.drawable.brand_tree),if(iconOnly)"OrthoTrauma" else null,Modifier.size(if(!iconOnly && room<332.dp)32.dp else OrthoUi.BrandSize)
-          .clip(RoundedCornerShape(50)).background(Color(0xFFF3F9F7)))
+          .clip(RoundedCornerShape(50)).background(OrthoUi.DayBackground))
          if(!iconOnly)Text("OrthoTrauma",maxLines=1,overflow=TextOverflow.Ellipsis,
           style=typography.titleMedium,fontSize=if(room<350.dp)15.sp else 17.sp,
           fontWeight=FontWeight.SemiBold,letterSpacing=(-.3).sp)
@@ -517,7 +510,7 @@ private val sections=listOf(
          ChromeIcon(R.drawable.ic_more,t("Дії","Actions")){moreMenu=true}
          DropdownMenu(expanded=moreMenu,onDismissRequest={moreMenu=false},
            shape=RoundedCornerShape(20.dp),containerColor=colors.surface,
-           border=BorderStroke(1.dp,colors.outline.copy(alpha=.24f)),shadowElevation=5.dp) {
+           border=BorderStroke(1.dp,colors.outlineVariant),shadowElevation=5.dp) {
           if(webPage) {
            Text(currentTitle,Modifier.widthIn(max=264.dp).padding(horizontal=16.dp,vertical=8.dp),
              style=typography.labelLarge,color=colors.primary,maxLines=2,overflow=TextOverflow.Ellipsis)
@@ -903,23 +896,19 @@ private val sections=listOf(
     Text(t("Не вдалося відкрити офлайн-бібліотеку.","Could not open the offline library."),color=colors.error)
    }
    if(page=="home"){
-    item{Text(t("Клінічний довідник","Clinical reference"),style=MaterialTheme.typography.headlineSmall);Text(t("Ортопедія та травматологія","Orthopaedic & trauma surgery"),style=typography.bodyMedium,color=colors.onSurfaceVariant)}
     item {
-     OutlinedTextField(query,{ query = it;homeState.requestScrollToItem(0) },Modifier.fillMaxWidth(),
-      shape=RoundedCornerShape(OrthoUi.FieldRadius),singleLine=true,
-      textStyle=MaterialTheme.typography.bodyLarge,
-      placeholder={Text(t("Шкала, стаття, препарат чи протокол","Score, guide, drug or protocol"),
-       style=MaterialTheme.typography.bodyMedium, maxLines=1, overflow=TextOverflow.Ellipsis)},
-      leadingIcon={OrthoIcon(R.drawable.ic_search,null)},
-      trailingIcon={if(query.isNotEmpty()) IconButton(onClick={query="";homeState.requestScrollToItem(0)}){
-       OrthoIcon(R.drawable.ic_close,t("Очистити пошук","Clear search"))
-      }},
-      keyboardOptions=KeyboardOptions(imeAction=ImeAction.Search),
-      keyboardActions=KeyboardActions(onSearch={keyboard?.hide()}))
+     Column(verticalArrangement=Arrangement.spacedBy(4.dp)) {
+      Text(t("Клінічний довідник","Clinical reference"),Modifier.semantics{heading()},style=typography.headlineSmall)
+      Text(t("Ортопедія та травматологія","Orthopaedic & trauma surgery"),style=typography.bodySmall,color=colors.onSurfaceVariant)
+     }
+    }
+    item {
+     OrthoSearchField(query,{ query=it; homeState.requestScrollToItem(0) },
+      t("Пошук на пристрої","Search on device"),lang)
     }
     if (query.isNotBlank()) {
      item {
-      Text(t("На пристрої","On device") + " · " + results.size,style=MaterialTheme.typography.labelLarge,color=colors.primary)
+      OrthoSectionHeading(t("На пристрої","On device") + " · " + results.size)
      }
      if ((library == null && !libraryFailed) || medicationIndex == null) item {
       LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -941,15 +930,9 @@ private val sections=listOf(
       onLibrary = { keyboard?.hide(); page="articles" })
     }
     item {
-     OrthoListRow(R.drawable.nav_bottom_meds,t("Медикаменти","Medications"),
-       t("Дози, протоколи й розрахунки","Doses, protocols and calculations")) {
+     StartProtocols(lang,onMedications={
       keyboard?.hide(); linkedFromArticle=false; medsStart="meds"; page="meds"
-     }
-    }
-    items(medicationSections, key={it.key}) { section ->
-     OrthoListRow(section.icon, section.title.get(lang), section.rowSubtitle(lang)) {
-      openEntry(section)
-     }
+     },onSection=::openEntry)
     }
     val resume=if(access.track) access.last?.let(entriesByKey::get)?.takeIf { it.guide!=null } else null
     if(resume!=null) item(key="continue") {
@@ -958,7 +941,7 @@ private val sections=listOf(
     }
     val quickTools=access.tools.mapNotNull(entriesByKey::get).filter{it in calculatorItems}
     if(quickTools.isNotEmpty()) item(key="pinned") {
-     Text(t("Закріплені інструменти","Pinned tools"),style=typography.labelLarge,color=colors.primary)
+     OrthoSectionHeading(t("Закріплені інструменти","Pinned tools"))
      FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
       quickTools.forEach { tool -> FilledTonalButton(onClick={ openEntry(tool) }) { Text(tool.title.get(lang)) } }
      }
@@ -967,7 +950,7 @@ private val sections=listOf(
     if(recent.isNotEmpty()){
      item {
       Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
-       Text(t("Нещодавно відкриті","Recently opened"),Modifier.weight(1f),style=typography.labelLarge,color=colors.primary)
+       OrthoSectionHeading(t("Нещодавно відкриті","Recently opened"),Modifier.weight(1f))
        if(recent.size>3) TextButton(onClick={ expandRecent=!expandRecent }) {
         Text(if(expandRecent)t("Згорнути","Show less") else t("Усі","View all"))
        }
@@ -990,15 +973,7 @@ private val sections=listOf(
    } else if (page=="browser") {
     item { DirectoryHeading(t("Браузер","Browser"),lang,::back) }
     item {
-     OutlinedTextField(webQuery,{webQuery=it},Modifier.fillMaxWidth(),singleLine=true,
-      shape=RoundedCornerShape(OrthoUi.FieldRadius),
-      placeholder={Text(t("Пошук на сайті","Search website"))},
-      leadingIcon={OrthoIcon(R.drawable.ic_search,null)},
-      trailingIcon={IconButton(onClick=::search,enabled=webQuery.isNotBlank()){
-       OrthoIcon(R.drawable.ic_forward,t("Шукати на сайті","Search website"))
-      }},
-      keyboardOptions=KeyboardOptions(imeAction=ImeAction.Search),
-      keyboardActions=KeyboardActions(onSearch={search()}))
+     OrthoSearchField(webQuery,{ webQuery=it },t("Пошук на сайті","Search website"),lang,submit=::search)
     }
     if(serial>0 && browserError==null && (currentUrl!=SITE || currentTitle!="OrthoTrauma")) item {
      OrthoListRow(R.drawable.ic_history,t("Продовжити перегляд","Continue browsing"),currentTitle) {
@@ -1020,18 +995,13 @@ private val sections=listOf(
    } else if (page == "articles" || page == "reading") {
     item { DirectoryHeading(t("Статті","Articles"),lang,::back) }
     item {
-     OutlinedTextField(guideQuery,{ guideQuery=it;articlesState.requestScrollToItem(0) },
-      modifier=Modifier.fillMaxWidth(),singleLine=true,shape=RoundedCornerShape(OrthoUi.FieldRadius),
-      leadingIcon={OrthoIcon(R.drawable.ic_search,null)},
-      trailingIcon={if(guideQuery.isNotEmpty())ChromeIcon(R.drawable.ic_close,t("Очистити","Clear")){guideQuery=""}},
-      placeholder={Text(t("Знайти статтю","Find an article"))},
-      keyboardOptions=KeyboardOptions(imeAction=ImeAction.Search),
-      keyboardActions=KeyboardActions(onSearch={keyboard?.hide()}))
+     OrthoSearchField(guideQuery,{ guideQuery=it; articlesState.requestScrollToItem(0) },
+      t("Знайти статтю","Find an article"),lang)
     }
     if (library == null && !libraryFailed) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
     if (library != null) item {
-     Text(if(filteredGuides.isEmpty())t("Нічого не знайдено","No matches") else
-       t("На пристрої","On device")+" · "+filteredGuides.size,style=typography.labelLarge,color=colors.primary)
+     OrthoSectionHeading(if(filteredGuides.isEmpty())t("Нічого не знайдено","No matches") else
+       t("На пристрої","On device")+" · "+filteredGuides.size)
     }
     libraryRows(filteredGuides,favorites,lang,::openEntry,::toggleFavorite)
    }else if(page=="history"){
@@ -1079,7 +1049,7 @@ private val sections=listOf(
     item { AccessSettings(lang=="uk") }
     item {
      var showVersion by rememberSaveable { mutableStateOf(false) }
-     HorizontalDivider(color=colors.outline.copy(alpha=.18f))
+     HorizontalDivider(color=colors.outlineVariant)
      TextButton(onClick={ showVersion = !showVersion }) {
       OrthoIcon(R.drawable.ic_info, null, size=OrthoUi.SmallIcon)
       Spacer(Modifier.width(8.dp))

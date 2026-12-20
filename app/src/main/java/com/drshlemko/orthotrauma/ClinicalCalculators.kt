@@ -271,14 +271,17 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
   Box(Modifier.fillMaxSize(), contentAlignment=Alignment.TopCenter) {
   LazyColumn(Modifier.widthIn(max=OrthoUi.ContentWidth).fillMaxSize().imePadding(),state=directoryState,contentPadding=OrthoScrollPadding(insets),verticalArrangement=Arrangement.spacedBy(OrthoUi.CardGap)){
    item{DirectoryHeading(t("Клінічні калькулятори","Clinical calculators"),lang,onDirectBack)}
-   item{OutlinedTextField(query,{onQuery(it);directoryState.requestScrollToItem(0)},Modifier.fillMaxWidth(),singleLine=true,textStyle=MaterialTheme.typography.bodyLarge,shape=RoundedCornerShape(OrthoUi.FieldRadius),leadingIcon={OrthoIcon(R.drawable.ic_search,null)},placeholder={Text(t("Знайти шкалу","Find a score"))},trailingIcon={if(query.isNotEmpty())IconButton(onClick={onQuery("");directoryState.requestScrollToItem(0)}){OrthoIcon(R.drawable.ic_close,t("Очистити","Clear"))}})}
+   item {
+    OrthoSearchField(query, { onQuery(it); directoryState.requestScrollToItem(0) },
+        t("Знайти шкалу","Find a score"), lang)
+   }
    val visibleGroups=if(query.isBlank() && access.tools.isNotEmpty())
     listOf(Group(l("Закріплені інструменти","Pinned tools"),access.tools)) +
      groups.map{it.copy(ids=it.ids-access.tools.toSet())} else groups
    visibleGroups.forEach{group->
     val matches=group.ids.filter { it in matchingIds }.mapNotNull{id->catalog.firstOrNull{it.id==id}}
     if(matches.isNotEmpty()){
-     item{Spacer(Modifier.height(15.dp));Text(group.name.get(lang),style=MaterialTheme.typography.labelLarge,color=colors.primary)}
+     item{OrthoSectionHeading(group.name.get(lang))}
      items(matches,key={it.id}){c->
       OrthoListRow(groupIcon(c.id),c.title,c.subtitle.get(lang),accessory={
        Row {
@@ -286,7 +289,7 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
         val label = if(pin)t("Відкріпити","Unpin") else t("Закріпити","Pin")
         IconToggleButton(checked=pin,onCheckedChange={
          pulse();access.pin(c.id)
-        },colors=IconButtonDefaults.iconToggleButtonColors(checkedContainerColor=colors.primaryContainer)){
+        },colors=IconButtonDefaults.iconToggleButtonColors(contentColor=colors.primary,checkedContentColor=colors.primary,checkedContainerColor=colors.primaryContainer)){
          OrthoIcon(R.drawable.ic_pin,"$label · "+c.title)
         }
         FavoriteButton(c.title,c.id in favoriteIds,lang){onFavorite(c.id)}
@@ -399,7 +402,7 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
      if(!showTitle) Text(calc.title, style=MaterialTheme.typography.titleLarge)
      if(!showCount) Text(count, style=countStyle, color=colors.primary)
      Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(10.dp)){
-      Surface(shape=RoundedCornerShape(15.dp),color=colors.primaryContainer){
+      Surface(shape=RoundedCornerShape(OrthoUi.CardRadius),color=colors.primaryContainer){
        Box(Modifier.size(48.dp),contentAlignment=Alignment.Center){OrthoIcon(groupIcon(calc.id),null,size=28.dp,tint=colors.primary)}
       }
       Text(calc.subtitle.get(lang),Modifier.weight(1f),style=MaterialTheme.typography.titleMedium)
@@ -457,7 +460,7 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
      }
     }
     if(functional)item{Text(t("Враховано відповідей: ","Responses counted: ")+values.count{it.isNotBlank()&&it!="skip"}+" / "+calc.fields.size,style=MaterialTheme.typography.bodyMedium,color=colors.primary)}
-    item{Surface(color=if(result!=null)colors.primaryContainer else colors.surfaceVariant,shape=RoundedCornerShape(18.dp),contentColor=colors.onSurface){Column(Modifier.fillMaxWidth().padding(16.dp),verticalArrangement=Arrangement.spacedBy(7.dp)){
+    item{Surface(color=if(result!=null)colors.primaryContainer else colors.surfaceVariant,shape=RoundedCornerShape(OrthoUi.CardRadius),contentColor=colors.onSurface){Column(Modifier.fillMaxWidth().padding(16.dp),verticalArrangement=Arrangement.spacedBy(7.dp)){
      Text(t("Результат","Result"),style=MaterialTheme.typography.titleMedium)
      if(result!=null){Text(result.substringBefore("\n"),style=MaterialTheme.typography.headlineSmall,color=colors.primary);val extra=result.substringAfter("\n","");if(extra.isNotBlank())Text(extra,style=MaterialTheme.typography.bodyMedium);if(interpretation.isNotBlank())Text(interpretation,style=MaterialTheme.typography.bodyMedium,color=if(calc.id=="traction"&&values[2].replace(',' , '.').toDoubleOrNull()?.let{ClinicalMath.tractionReference(d(values,1))>it}==true)colors.error else colors.onSurface)}
      else Text(when{complete->t("Перевірте введені значення","Check entered values");valid->t("Недостатньо відповідей","Not enough responses");else->t("Введіть дані","Enter data")},style=MaterialTheme.typography.bodyMedium)

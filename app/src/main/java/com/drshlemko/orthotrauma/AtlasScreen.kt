@@ -8,8 +8,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -19,7 +17,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -165,7 +162,7 @@ internal fun AtlasScreen(
                 systems, lang, frame, insets, directoryState, population, region, query, ::back, favoriteIds, onFavorite,
                 onPopulation = { population = it; region = ""; directoryState.requestScrollToItem(0) },
                 onRegion = { keyboard?.hide(); directoryState.requestScrollToItem(0); region = it },
-                onQuery = { query = it; if (it.isNotEmpty()) region = "" },
+                onQuery = { query = it; if (it.isNotEmpty()) region = ""; directoryState.requestScrollToItem(0) },
                 onOpen = { keyboard?.hide(); currentId = it }
             )
         }
@@ -182,7 +179,6 @@ private fun AtlasDirectory(
     onQuery: (String) -> Unit, onOpen: (String) -> Unit
 ) {
     fun t(uk: String, en: String) = lang.atlasText(uk, en)
-    val keyboard = LocalSoftwareKeyboardController.current
     val type = MaterialTheme.typography
     val colors = MaterialTheme.colorScheme
     val groups = remember(systems, population, region, query) {
@@ -199,22 +195,12 @@ private fun AtlasDirectory(
         val columns = ((usable.value - 22) / (146 * scale.coerceAtLeast(1f))).toInt().coerceIn(1, 4)
         TrackList(state)
         LazyColumn(Modifier.fillMaxSize(), state = state, contentPadding = OrthoScrollPadding(insets),
-            verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            verticalArrangement = Arrangement.spacedBy(OrthoUi.CardGap)) {
             item {
                 DirectoryHeading(t("Атлас класифікацій", "Classification atlas"), lang, onBack)
             }
             item {
-                OutlinedTextField(value = query, onValueChange = onQuery, modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(OrthoUi.FieldRadius), singleLine = true,
-                    placeholder = { Text(t("Назва або ділянка", "Name or region")) },
-                    leadingIcon = { OrthoIcon(R.drawable.ic_search, null) },
-                    trailingIcon = {
-                        if (query.isNotEmpty()) IconButton(onClick = { onQuery("") }) {
-                            OrthoIcon(R.drawable.ic_close, t("Очистити пошук", "Clear search"))
-                        }
-                    },
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                    keyboardActions = KeyboardActions(onSearch = { keyboard?.hide() }))
+                OrthoSearchField(query, onQuery, t("Назва або ділянка", "Name or region"), lang)
                 FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf("all", "adult", "child").forEach { age ->
                         OrthoChoiceChip(age == population, { onPopulation(age) }) {
@@ -225,8 +211,7 @@ private fun AtlasDirectory(
             }
             if (query.isBlank() && region.isEmpty()) {
                 item {
-                    Text(t("Класифікації", "Systems") + " · " + groups.values.sumOf { it.size },
-                        style = type.titleSmall, color = colors.onSurfaceVariant)
+                    OrthoSectionHeading(t("Класифікації", "Systems") + " · " + groups.values.sumOf { it.size })
                 }
                 items(groups.entries.chunked(columns)) { row ->
                     Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min),
@@ -234,13 +219,13 @@ private fun AtlasDirectory(
                         row.forEach { (area, entries) ->
                             Surface(onClick = { onRegion(area.id) }, modifier = Modifier.weight(1f).fillMaxHeight(),
                                 shape = RoundedCornerShape(OrthoUi.CardRadius), color = colors.surface,
-                                border = BorderStroke(1.dp, colors.outline.copy(alpha = .25f)),
+                                border = BorderStroke(1.dp, colors.outlineVariant),
                                 contentColor = colors.onSurface) {
                                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                                         OrthoIcon(area.icon, null, size = 30.dp, tint = colors.primary)
                                         Spacer(Modifier.weight(1f))
-                                        Surface(shape = RoundedCornerShape(16.dp), color = colors.primaryContainer) {
+                                        Surface(shape = RoundedCornerShape(OrthoUi.CardRadius), color = colors.primaryContainer) {
                                             Text(entries.size.toString(), Modifier.padding(horizontal = 9.dp, vertical = 3.dp),
                                                 color = colors.primary, style = type.titleSmall)
                                         }
@@ -259,8 +244,7 @@ private fun AtlasDirectory(
                 }
                 groups.forEach { (area, entries) ->
                     item {
-                        Text(area.title.get(lang) + " · " + entries.size,
-                            Modifier.semantics { heading() }, style = type.titleMedium, color = colors.primary)
+                        OrthoSectionHeading(area.title.get(lang) + " · " + entries.size)
                     }
                     items(entries, key = { it.id }) { item ->
                         val id = "atlas:${item.id}"
@@ -356,8 +340,8 @@ private fun AtlasGuide(
             items(step.options.size) { index ->
                 OutlinedButton(
                     onClick = { onChoose(index) }, modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp),
-                    shape = RoundedCornerShape(16.dp),
-                    border = BorderStroke(1.dp, colors.outline.copy(alpha = .28f)),
+                    shape = RoundedCornerShape(OrthoUi.CardRadius),
+                    border = BorderStroke(1.dp, colors.outlineVariant),
                     contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp)
                 ) {
                     Surface(shape = RoundedCornerShape(50), color = colors.primaryContainer) {

@@ -55,4 +55,14 @@ class OperativeStudyTest {
         assertEquals("3 розд.  /  Ілюстрації · 2", entry.rowSubtitle("uk"))
         assertEquals("3 sections  /  Figures · 2", entry.rowSubtitle("en"))
     }
+
+    @Test fun branchesUseTheRenderedHeadingIndexIncludingInterleavedStudies() {
+        val parts = listOf(section("intro"), section("reduction", 1), section("rehab"))
+        val guide = Guide(parts, emptyList(), "", studies = listOf(photo(1, 1), photo(2, 1)))
+        assertEquals(1, guide.headingIndex(0))
+        assertEquals(2, guide.headingIndex(1))
+        assertEquals(5, guide.headingIndex(2))
+        assertEquals(null, guide.headingIndex(-1))
+        assertEquals(null, guide.headingIndex(3))
+    }
 }

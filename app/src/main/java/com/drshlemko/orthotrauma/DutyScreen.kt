@@ -5,16 +5,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.launch
@@ -109,7 +105,7 @@ private fun DutyHeader(lang: String, title: String, onBack: () -> Unit, reset: (
 @Composable
 private fun SafetyNote(message: String) {
     Surface(color = MaterialTheme.colorScheme.errorContainer,
-        contentColor = MaterialTheme.colorScheme.onErrorContainer, shape = MaterialTheme.shapes.medium) {
+        contentColor = MaterialTheme.colorScheme.onErrorContainer, shape = RoundedCornerShape(OrthoUi.CardRadius)) {
         Text(message, Modifier.fillMaxWidth().padding(12.dp), style = MaterialTheme.typography.bodyMedium)
     }
 }
@@ -122,7 +118,6 @@ internal fun DutyScreen(
     onExam: () -> Unit, onOpen: (LibraryItem) -> Unit, active: Boolean
 ) {
     fun t(uk: String, en: String) = lang.local(uk, en)
-    val keyboard = LocalSoftwareKeyboardController.current
     val type = MaterialTheme.typography
     val byKey = remember(library, query) {
         (if (query.isBlank()) library else library.matching(query)).associateBy { it.key }
@@ -132,7 +127,7 @@ internal fun DutyScreen(
     TrackList(state)
     LazyColumn(Modifier.fillMaxHeight().widthIn(max = OrthoUi.ContentWidth).fillMaxWidth().imePadding(),
         state = state, contentPadding = OrthoScrollPadding(insets),
-        verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        verticalArrangement = Arrangement.spacedBy(OrthoUi.CardGap)) {
         item {
             DutyHeader(lang, t("Чергування", "On call"), onBack)
             Spacer(Modifier.height(8.dp))
@@ -142,21 +137,13 @@ internal fun DutyScreen(
         }
         item { SafetyNote(config.caution.get(lang)) }
         item {
-            OutlinedTextField(query, onQuery, Modifier.fillMaxWidth(), singleLine = true,
-                shape = RoundedCornerShape(OrthoUi.FieldRadius),
-                placeholder = { Text(t("Алгоритми та шкали", "Pathways and scores")) },
-                leadingIcon = { OrthoIcon(R.drawable.ic_search, null) },
-                trailingIcon = { if (query.isNotEmpty()) IconButton(onClick = { onQuery("") }) {
-                    OrthoIcon(R.drawable.ic_close, t("Очистити пошук", "Clear search"))
-                } },
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                keyboardActions = KeyboardActions(onSearch = { keyboard?.hide() }))
+            OrthoSearchField(query, onQuery, t("Алгоритми та шкали", "Pathways and scores"), lang)
         }
         if (tools.isNotEmpty()) item {
-            Text(t("Швидкі розрахунки", "Quick calculations"), style = type.titleMedium)
+            OrthoSectionHeading(t("Швидкі розрахунки", "Quick calculations"))
             FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 tools.forEach { entry ->
-                    OutlinedButton(onClick = { onOpen(entry) }, shape = RoundedCornerShape(16.dp)) {
+                    OutlinedButton(onClick = { onOpen(entry) }, shape = RoundedCornerShape(OrthoUi.CardRadius)) {
                         OrthoIcon(entry.icon, null, size = OrthoUi.SmallIcon)
                         Spacer(Modifier.width(8.dp))
                         Text(entry.title.get(lang))
@@ -165,7 +152,7 @@ internal fun DutyScreen(
             }
         }
         if (articles.isNotEmpty()) item {
-            Text(t("Невідкладні стани", "Emergency pathways") + " · " + articles.size, style = type.titleMedium)
+            OrthoSectionHeading(t("Невідкладні стани", "Emergency pathways") + " · " + articles.size)
         }
         items(articles, key = { it.key }) { entry ->
             OrthoListRow(entry.icon, entry.title.get(lang)) { onOpen(entry) }
@@ -199,7 +186,7 @@ private fun FieldMenu(field: ExamField, side: DutyChoice, session: DutySession, 
     val none = lang.local("Не заповнено", "Not recorded")
     val value = selected?.text?.get(lang) ?: none
     Box {
-        OutlinedButton(onClick = { expanded = true }, shape = RoundedCornerShape(16.dp),
+        OutlinedButton(onClick = { expanded = true }, shape = RoundedCornerShape(OrthoUi.CardRadius),
             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
             modifier = Modifier.fillMaxWidth().semantics { contentDescription = "$label · $value" }) {
             Column(Modifier.weight(1f)) {

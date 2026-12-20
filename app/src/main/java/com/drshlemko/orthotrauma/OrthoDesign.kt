@@ -1,6 +1,13 @@
 package com.drshlemko.orthotrauma
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.ui.semantics.heading
@@ -32,8 +39,8 @@ internal object OrthoUi {
     val TouchTarget = 48.dp
     val ListMinHeight = 68.dp
     val ListIconGap = 12.dp
-    val ListHorizontalPadding = 10.dp
-    val ListVerticalPadding = 11.dp
+    val ListHorizontalPadding = 12.dp
+    val ListVerticalPadding = 12.dp
     val ListDividerInset = ListHorizontalPadding + ListIconSlot + ListIconGap
     val HeaderGap = 8.dp
     val HeaderHeight = TouchTarget + HeaderGap * 2
@@ -42,12 +49,56 @@ internal object OrthoUi {
     val DockClearance = DockHeight + DockGap * 2
     val BrandSize = 38.dp
     val ScreenPadding = 16.dp
-    val CardRadius = 18.dp
+    val CardRadius = 16.dp
     val CardGap = 10.dp
     val ContentWidth = 820.dp
     val FieldRadius = 16.dp
     const val LightChromeAlpha = .91f
     const val DarkChromeAlpha = .92f
+
+    // Keep these tokens paired with the medication WebView and offline browser.
+    val DayBackground = Color(0xFFF4F7FA)
+    val NightBackground = Color(0xFF0C1721)
+    val DayHighlight = Color(0xFFDCF3EE)
+    val NightHighlight = Color(0xFF16443F)
+
+    fun colors(dark: Boolean, amoled: Boolean): ColorScheme {
+        if (!dark) return lightColorScheme(
+            primary = Color(0xFF006C67), onPrimary = Color.White,
+            primaryContainer = DayHighlight, onPrimaryContainer = Color(0xFF074944),
+            secondary = Color(0xFF006C67), onSecondary = Color.White,
+            secondaryContainer = DayHighlight, onSecondaryContainer = Color(0xFF074944),
+            background = DayBackground, onBackground = Color(0xFF12283B),
+            surface = Color.White, onSurface = Color(0xFF12283B),
+            surfaceVariant = Color(0xFFE7EFF4), onSurfaceVariant = Color(0xFF476174),
+            surfaceContainerLowest = Color.White, surfaceContainerLow = Color.White,
+            surfaceContainer = DayBackground, surfaceContainerHigh = Color(0xFFEDF5F5),
+            surfaceContainerHighest = Color(0xFFE7EFF4), surfaceTint = Color(0xFF006C67),
+            outline = Color(0xFF728D9C), outlineVariant = Color(0xFFD9E4EB),
+            error = Color(0xFFA42C35), onError = Color.White,
+            errorContainer = Color(0xFFFFEDEF), onErrorContainer = Color(0xFF89212B)
+        )
+        val base = if (amoled) Color.Black else NightBackground
+        val surface = if (amoled) Color(0xFF0A1219) else Color(0xFF142531)
+        val panel = if (amoled) Color(0xFF13242E) else Color(0xFF1D3342)
+        val highlight = if (amoled) Color(0xFF103731) else NightHighlight
+        return darkColorScheme(
+            primary = Color(0xFF72DCCE), onPrimary = Color(0xFF002F30),
+            primaryContainer = highlight, onPrimaryContainer = Color(0xFFC4F4EC),
+            secondary = Color(0xFF72DCCE), onSecondary = Color(0xFF002F30),
+            secondaryContainer = highlight, onSecondaryContainer = Color(0xFFC4F4EC),
+            background = base, onBackground = Color(0xFFEEF5FA),
+            surface = surface, onSurface = Color(0xFFEEF5FA),
+            surfaceVariant = panel, onSurfaceVariant = Color(0xFFB3C8D7),
+            surfaceContainerLowest = base, surfaceContainerLow = surface,
+            surfaceContainer = surface, surfaceContainerHigh = panel,
+            surfaceContainerHighest = panel, surfaceTint = Color(0xFF72DCCE),
+            outline = Color(0xFF64889A),
+            outlineVariant = if (amoled) Color(0xFF263942) else Color(0xFF2E4655),
+            error = Color(0xFFFFB4AF), onError = Color(0xFF5A1015),
+            errorContainer = Color(0xFF412127), onErrorContainer = Color(0xFFFFC8C2)
+        )
+    }
 
     fun typography(fontPercent: Int): Typography {
         val factor = fontPercent.coerceIn(85, 130) / 100f
@@ -71,8 +122,8 @@ internal object OrthoUi {
             headlineMedium = type(base.headlineMedium, 25, 32, semibold),
             headlineSmall = type(base.headlineSmall, 23, 30, semibold),
             titleLarge = type(base.titleLarge, 21, 28, semibold),
-            titleMedium = type(base.titleMedium, 17, 24, medium),
-            titleSmall = type(base.titleSmall, 15, 21, medium),
+            titleMedium = type(base.titleMedium, 17, 24, semibold),
+            titleSmall = type(base.titleSmall, 16, 22, semibold),
             bodyLarge = type(base.bodyLarge, 16, 24, normal),
             bodyMedium = type(base.bodyMedium, 16, 24, normal),
             bodySmall = type(base.bodySmall, 14, 20, normal),
@@ -111,8 +162,8 @@ internal fun OrthoCard(
     val colors = MaterialTheme.colorScheme
     Surface(modifier = modifier.fillMaxWidth(), shape = RoundedCornerShape(OrthoUi.CardRadius),
         color = colors.surface, contentColor = colors.onSurface,
-        border = BorderStroke(1.dp, colors.outline.copy(alpha = .25f))) {
-        Column(Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(8.dp),
+        border = BorderStroke(1.dp, colors.outlineVariant)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp),
             content = content)
     }
 }
@@ -126,7 +177,7 @@ internal fun DirectoryHeading(
         horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         Surface(onClick = back, shape = RoundedCornerShape(50),
             modifier = Modifier.size(OrthoUi.TouchTarget), color = colors.surface,
-            border = BorderStroke(1.dp, colors.outline.copy(alpha = .25f))) {
+            border = BorderStroke(1.dp, colors.outlineVariant)) {
             Box(contentAlignment = Alignment.Center) {
                 OrthoIcon(R.drawable.ic_back, if (lang == "uk") "Назад" else "Back", tint = colors.primary)
             }
@@ -134,6 +185,73 @@ internal fun DirectoryHeading(
         Text(title, Modifier.weight(1f).semantics { heading() },
             style = MaterialTheme.typography.headlineSmall)
         action?.invoke()
+    }
+}
+
+@Composable
+internal fun OrthoSectionHeading(title: String, modifier: Modifier = Modifier) {
+    Text(title, modifier.padding(top = 6.dp).semantics { heading() },
+        style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+}
+
+/** All local directories filter as the user types. Only the browser submits a query. */
+@Composable
+internal fun OrthoSearchField(
+    query: String, onQuery: (String) -> Unit, hint: String, lang: String,
+    submit: (() -> Unit)? = null
+) {
+    val colors = MaterialTheme.colorScheme
+    val keyboard = LocalSoftwareKeyboardController.current
+    val clear = if (lang == "uk") "Очистити пошук" else "Clear search"
+    val search = if (lang == "uk") "Шукати на сайті" else "Search website"
+    fun runSearch() {
+        keyboard?.hide()
+        if (query.isNotBlank()) submit?.invoke()
+    }
+    OutlinedTextField(
+        value = query, onValueChange = onQuery, singleLine = true,
+        modifier = Modifier.fillMaxWidth().semantics { contentDescription = hint },
+        shape = RoundedCornerShape(OrthoUi.FieldRadius),
+        textStyle = MaterialTheme.typography.bodyLarge,
+        colors = OutlinedTextFieldDefaults.colors(
+            focusedContainerColor = colors.surface, unfocusedContainerColor = colors.surface,
+            focusedBorderColor = colors.primary, unfocusedBorderColor = colors.outline,
+            focusedLeadingIconColor = colors.primary, unfocusedLeadingIconColor = colors.onSurfaceVariant,
+            focusedTrailingIconColor = colors.primary, unfocusedTrailingIconColor = colors.onSurfaceVariant
+        ),
+        placeholder = { Text(hint, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+        leadingIcon = { OrthoIcon(R.drawable.ic_search, null) },
+        trailingIcon = when {
+            submit != null -> { {
+                IconButton(onClick = ::runSearch, enabled = query.isNotBlank()) {
+                    OrthoIcon(R.drawable.ic_forward, search)
+                }
+            } }
+            query.isNotEmpty() -> { {
+                IconButton(onClick = { onQuery("") }) { OrthoIcon(R.drawable.ic_close, clear) }
+            } }
+            else -> null
+        },
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+        keyboardActions = KeyboardActions(onSearch = { runSearch() })
+    )
+}
+
+@Composable
+private fun ModuleIcon(icon: Int, highlighted: Boolean) {
+    val colors = MaterialTheme.colorScheme
+    Surface(shape = RoundedCornerShape(12.dp),
+        color = if (highlighted) colors.primary else colors.surfaceVariant) {
+        OrthoListIcon(icon, if (highlighted) colors.onPrimary else colors.primary)
+    }
+}
+
+@Composable
+private fun RowScope.ModuleLabel(title: String, subtitle: String?) {
+    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Text(title, style = MaterialTheme.typography.titleMedium)
+        if (!subtitle.isNullOrBlank()) Text(subtitle, style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -147,28 +265,29 @@ internal fun OrthoListRow(
     onClick: () -> Unit
 ) {
     val colors = MaterialTheme.colorScheme
+    val labelSize = with(LocalDensity.current) { MaterialTheme.typography.titleMedium.fontSize.toDp() }
     Surface(shape = RoundedCornerShape(OrthoUi.CardRadius),
         color = if (highlighted) colors.primaryContainer else colors.surface,
-        border = BorderStroke(1.dp, if (highlighted) colors.primary.copy(alpha = .24f) else colors.outline.copy(alpha = .21f)), contentColor = colors.onSurface) {
-        Row(Modifier.fillMaxWidth().padding(end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            Row(Modifier.weight(1f).clickable(onClick = onClick).heightIn(min = OrthoUi.ListMinHeight)
-                .padding(start = OrthoUi.ListHorizontalPadding, end = 7.dp,
-                    top = OrthoUi.ListVerticalPadding, bottom = OrthoUi.ListVerticalPadding),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Surface(shape = RoundedCornerShape(14.dp),
-                    color = if (highlighted) colors.primary else colors.surfaceVariant) {
-                    OrthoListIcon(icon, if (highlighted) colors.onPrimary else colors.primary)
+        border = BorderStroke(1.dp, if (highlighted) colors.primary.copy(alpha = .24f) else colors.outlineVariant),
+        contentColor = colors.onSurface) {
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            // Keep both controls reachable on compact screens. Sacrifice only the
+            // decorative icon when enlarged type would leave a few letters per line.
+            val controls = if (accessory != null) 96.dp else OrthoUi.Chevron
+            val showIcon = maxWidth >= OrthoUi.ListDividerInset + 16.dp + controls + labelSize * 8f
+            Row(Modifier.fillMaxWidth().padding(end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.weight(1f).clickable(onClick = onClick).heightIn(min = OrthoUi.ListMinHeight)
+                    .padding(start = OrthoUi.ListHorizontalPadding, end = 8.dp,
+                        top = OrthoUi.ListVerticalPadding, bottom = OrthoUi.ListVerticalPadding),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(OrthoUi.ListIconGap)) {
+                    if (showIcon) ModuleIcon(icon, highlighted)
+                    ModuleLabel(title, subtitle)
+                    if (accessory == null) OrthoIcon(R.drawable.ic_chevron, null,
+                        tint = colors.onSurfaceVariant, size = OrthoUi.Chevron)
                 }
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                    if (!subtitle.isNullOrBlank()) Text(subtitle, style = MaterialTheme.typography.bodySmall,
-                        color = colors.onSurfaceVariant)
-                }
-                if (accessory == null) OrthoIcon(R.drawable.ic_chevron, null,
-                    tint = colors.primary.copy(alpha = .8f), size = OrthoUi.Chevron)
+                accessory?.invoke()
             }
-            accessory?.invoke()
         }
     }
 }
@@ -198,71 +317,97 @@ internal fun OrthoScrollPadding(
 }
 
 
-/** Preserve reading order and generous touch targets even with enlarged system text. */
+private data class StartDestination(
+    val icon: Int, val title: String, val detail: String?, val action: () -> Unit,
+    val highlighted: Boolean = false
+)
+
+/** Plain ordered rows on phones. Wider layouts keep the same traversal order. */
+@Composable
+private fun StartGroup(title: String, destinations: List<StartDestination>) {
+    val colors = MaterialTheme.colorScheme
+    val scale = LocalDensity.current.fontScale * MaterialTheme.typography.bodyLarge.fontSize.value / 16f
+    val shape = RoundedCornerShape(OrthoUi.CardRadius)
+    val stroke = BorderStroke(1.dp, colors.outlineVariant)
+
+    @Composable
+    fun entry(item: StartDestination, modifier: Modifier = Modifier) {
+        Row(modifier.fillMaxWidth()
+            .background(if (item.highlighted) colors.primaryContainer else colors.surface)
+            .clickable(onClick = item.action)
+            .heightIn(min = OrthoUi.ListMinHeight)
+            .padding(horizontal = OrthoUi.ListHorizontalPadding, vertical = OrthoUi.ListVerticalPadding),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(OrthoUi.ListIconGap)) {
+            ModuleIcon(item.icon, item.highlighted)
+            ModuleLabel(item.title, item.detail)
+            OrthoIcon(R.drawable.ic_chevron, null, tint = colors.onSurfaceVariant, size = OrthoUi.Chevron)
+        }
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(OrthoUi.CardGap)) {
+        OrthoSectionHeading(title)
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            if (maxWidth >= (648 * scale.coerceAtLeast(1f)).dp) {
+                Column(verticalArrangement = Arrangement.spacedBy(OrthoUi.CardGap)) {
+                    val lead = destinations.size % 2
+                    if (lead == 1) Surface(shape = shape, border = stroke) { entry(destinations.first()) }
+                    for (pair in destinations.drop(lead).chunked(2)) {
+                        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+                            horizontalArrangement = Arrangement.spacedBy(OrthoUi.CardGap)) {
+                            for (item in pair) {
+                                Surface(Modifier.weight(1f).fillMaxHeight(), shape = shape, border = stroke) {
+                                    entry(item, Modifier.fillMaxHeight())
+                                }
+                            }
+                        }
+                    }
+                }
+            } else {
+                Surface(shape = shape, border = stroke) {
+                    Column {
+                        destinations.forEachIndexed { index, item ->
+                            if (index > 0 && !destinations[index-1].highlighted) {
+                                HorizontalDivider(Modifier.padding(start = OrthoUi.ListDividerInset),
+                                    color = colors.outlineVariant)
+                            }
+                            entry(item)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 @Composable
 internal fun StartModules(
     lang: String, activeExam: Boolean, onDuty: () -> Unit, onAtlas: () -> Unit,
     onTools: () -> Unit, onLibrary: () -> Unit
 ) {
     fun t(uk: String, en: String) = if (lang == "uk") uk else en
-    val colors = MaterialTheme.colorScheme
-    val type = MaterialTheme.typography
-    @Composable
-    fun module(i: Int, modifier: Modifier = Modifier) {
-        val icon = when(i) {
-            0 -> R.drawable.ic_heart
-            1 -> R.drawable.ic_atlas
-            2 -> R.drawable.nav_calc
-            else -> R.drawable.ic_library
-        }
-        val title = when(i) {
-            0 -> t("Чергування","On call")
-            1 -> t("Атлас класифікацій","Classification atlas")
-            2 -> t("Клінічні калькулятори","Clinical calculators")
-            else -> t("Статті","Articles")
-        }
-        val detail = when(i) {
-            0 -> if (activeExam) t("Продовжити огляд кінцівок","Continue limb assessment")
-                 else t("Невідкладні стани й огляд кінцівок","Emergencies and limb assessment")
-            1 -> t("Переломи в дорослих і дітей","Adult and paediatric fractures")
-            2 -> t("Шкали, індекси й розрахунки","Scores, indices and calculations")
-            else -> t("Техніка операцій і реабілітація","Surgical techniques and rehabilitation")
-        }
-        val action = when(i) { 0 -> onDuty; 1 -> onAtlas; 2 -> onTools; else -> onLibrary }
-        Surface(
-            modifier = modifier,
-            shape = RoundedCornerShape(OrthoUi.CardRadius),
-            color = if (i == 0) colors.primaryContainer else colors.surface,
-            border = BorderStroke(1.dp, if (i == 0) colors.primaryContainer else colors.outline.copy(alpha=.26f)),
-            onClick = action
-        ) {
-            Row(Modifier.fillMaxWidth().heightIn(min=80.dp).padding(12.dp),
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-                Surface(shape=RoundedCornerShape(14.dp),color=if(i==0) colors.primary else colors.surfaceVariant) {
-                    Box(Modifier.size(44.dp),contentAlignment=Alignment.Center) {
-                        OrthoIcon(icon, null, tint=if(i==0) colors.onPrimary else colors.primary, size=27.dp)
-                    }
-                }
-                Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(2.dp)) {
-                    Text(title,style=type.titleMedium,fontWeight=FontWeight.SemiBold,color=colors.onSurface)
-                    Text(detail,style=type.bodySmall,color=colors.onSurfaceVariant)
-                }
-                OrthoIcon(R.drawable.ic_chevron,null,tint=colors.onSurfaceVariant.copy(alpha=.78f),size=17.dp)
+    StartGroup(t("Клінічна практика", "Clinical practice"), listOf(
+        StartDestination(R.drawable.ic_heart, t("Чергування", "On call"),
+            if (activeExam) t("Продовжити огляд кінцівок", "Continue limb assessment")
+            else t("Невідкладні стани й огляд кінцівок", "Emergencies and limb assessment"),
+            onDuty, highlighted = true),
+        StartDestination(R.drawable.ic_atlas, t("Атлас класифікацій", "Classification atlas"),
+            t("Переломи в дорослих і дітей", "Adult and paediatric fractures"), onAtlas),
+        StartDestination(R.drawable.nav_calc, t("Клінічні калькулятори", "Clinical calculators"),
+            t("Шкали, індекси й розрахунки", "Scores, indices and calculations"), onTools),
+        StartDestination(R.drawable.ic_library, t("Статті", "Articles"),
+            t("Техніка операцій і реабілітація", "Surgical techniques and rehabilitation"), onLibrary)
+    ))
+}
+
+@Composable
+internal fun StartProtocols(lang: String, onMedications: () -> Unit, onSection: (LibraryItem) -> Unit) {
+    fun t(uk: String, en: String) = if (lang == "uk") uk else en
+    StartGroup(t("Протоколи й дози", "Protocols and doses"),
+        listOf(StartDestination(R.drawable.nav_bottom_meds, t("Медикаменти", "Medications"),
+            t("Дози, протоколи й розрахунки", "Doses, protocols and calculations"), onMedications)) +
+            medicationSections.map { section ->
+                StartDestination(section.icon, section.title.get(lang), section.rowSubtitle(lang),
+                    { onSection(section) })
             }
-        }
-    }
-    val scale=androidx.compose.ui.platform.LocalDensity.current.fontScale * type.bodyLarge.fontSize.value / 16f
-    BoxWithConstraints(Modifier.fillMaxWidth()) {
-        val twoColumns=maxWidth >= (648*scale.coerceAtLeast(1f)).dp
-        Column(verticalArrangement=Arrangement.spacedBy(10.dp)) {
-            if(twoColumns) {
-                for (start in listOf(0,2)) {
-                    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min),horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-                        module(start, Modifier.weight(1f).fillMaxHeight())
-                        module(start+1, Modifier.weight(1f).fillMaxHeight())
-                    }
-                }
-            } else for (i in 0..3) module(i)
-        }
-    }
+    )
 }

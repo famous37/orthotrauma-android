@@ -4,9 +4,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -15,7 +12,6 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 
 internal data class SavedPage(val title: String, val url: String)
@@ -119,17 +115,7 @@ internal fun SavedDirectory(
                 return@LazyColumn
             }
             item {
-                OutlinedTextField(filters.query, ::changeQuery, modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(OrthoUi.FieldRadius), singleLine = true,
-                    placeholder = { Text(t("Пошук в обраному", "Search saved items")) },
-                    leadingIcon = { OrthoIcon(R.drawable.ic_search, null) },
-                    trailingIcon = {
-                        if (filters.query.isNotEmpty()) IconButton(onClick = { changeQuery("") }) {
-                            OrthoIcon(R.drawable.ic_close, t("Очистити пошук", "Clear search"))
-                        }
-                    },
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                    keyboardActions = KeyboardActions(onSearch = { keyboard?.hide() }))
+                OrthoSearchField(filters.query, ::changeQuery, t("Пошук в обраному", "Search saved items"), lang)
             }
             if (kinds.size > 1) item {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
