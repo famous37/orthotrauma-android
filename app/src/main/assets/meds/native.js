@@ -4,14 +4,24 @@ const prefs=new URLSearchParams(location.search);
 document.documentElement.dataset.theme=prefs.get('theme');
 document.documentElement.lang=prefs.get('lang');
 const entry=prefs.get('entry');
-window.rxInsets=(top,bottom,toolbar=top)=>{
- const style=document.documentElement.style;
- style.setProperty('--header',Math.max(0,Number(top)||0)+'px');
- style.setProperty('--rx-top',Math.max(0,Number(toolbar)||0)+'px');
- style.setProperty('--dock',Math.max(0,Number(bottom)||0)+'px');
+// Reserve only the actual cutout. The page's expanded padding never animates.
+let lastGeometry='';
+window.rxInsets=(top,bottom,toolbar=top,gap=0,left=0,right=0)=>{
+ const html=document.documentElement,style=html.style;
+ const values=[top,bottom,toolbar,gap,left,right].map(n=>Math.max(0,Number(n)||0));
+ const geometry=values.join('/');
+ if(lastGeometry===geometry)return;
+ lastGeometry=geometry;
+ ['--header','--dock','--rx-top','--rx-gap','--rx-left','--rx-right'].forEach((key,i)=>{
+  const value=values[i]+'px';
+  if(style.getPropertyValue(key)!==value)style.setProperty(key,value);
+ });
+ html.classList.toggle('rx-cutout',values[3]>0);
+ html.classList.toggle('rx-reading',values[2]<values[0]);
  window.dispatchEvent(new Event('rxinsets'));
 };
 window.rxInsets(prefs.get('top'),prefs.get('bottom'));
+document.documentElement.classList.toggle('rx-still',prefs.get('motion')==='0');
 const allowMotion=()=>prefs.get('motion')!=='0' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
 window.rxTop=()=>scrollTo({top:0,behavior:allowMotion()?'smooth':'instant'});
 history.scrollRestoration='manual';
@@ -78,10 +88,10 @@ function paintMeds(change){
  const row=anchor && [...host.querySelectorAll('.native-results > .rx-row')].find(a=>a.hash===anchor.row);
  window.scrollTo(0,row?scrollY+row.getBoundingClientRect().top-anchor.top:offset);
  if(change && !scrollY && allowMotion()){
-  // Keep document tiles opaque. Translating the viewport avoids an alpha
-  // surface for the full result list, even when a deep item is restored.
-  host.animate([{transform:'translateY(9px)'},{transform:'none'}],
-   {duration:160,easing:'cubic-bezier(0,0,.2,1)'});
+  // Animate only the incoming header. A transformed WebView root would
+  // make a fixed toolbar move with the document during a quick gesture.
+  const slot=host.querySelector('.rx-heading-slot');
+  slot?.animate([{opacity:.65},{opacity:1}],{duration:140,easing:'ease-out'});
  }
 }
 window.addEventListener('hashchange',paintMeds);

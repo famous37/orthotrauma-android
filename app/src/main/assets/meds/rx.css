@@ -209,20 +209,48 @@
 .rx [aria-pressed=true]>.native-icon{fill:currentColor}
 .rx .rx-heading :is(.rx-back,.rx-pin):active{background:var(--highlight)}
 .rx .rx-actions:empty{display:none}
+/* One fixed surface. Animate only the layer, not its layout or the document.
+   The native shell supplies measured camera bounds. Browsers use safe-area. */
 @media screen{
  .rx .rx-compact{
-  position:fixed;top:calc(var(--rx-top,var(--bar-top,0px)) + 4px);z-index:4;
-  left:calc(var(--safe-left,0px) + 8px);right:calc(var(--safe-right,0px) + 8px);
-  margin:auto;max-width:560px;gap:6px;padding:2px;border-radius:32px;
-  background:var(--surface);background:color-mix(in srgb,var(--surface) 82%,transparent);
-  border:1px solid var(--rim,var(--card-edge));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)
+  --rx-y:var(--rx-top,var(--bar-top,0px));
+  position:fixed;top:4px;z-index:4;transform:translate3d(0,var(--rx-y),0);
+  left:calc(var(--safe-left,0px) + var(--rx-left,0px) + 8px);
+  right:calc(var(--safe-right,0px) + var(--rx-right,0px) + 8px);
+  margin:auto;max-width:560px;gap:4px;padding:2px;border-radius:27px;
+  background:var(--surface);background:color-mix(in srgb,var(--surface) 90%,transparent);
+  background-image:linear-gradient(155deg,#ffffff0d,transparent 48%,#6ebfaf0a);
+  border:1px solid var(--rim,var(--card-edge));
+  box-shadow:0 2px 9px #112c4512,inset 0 1px 0 #ffffff0a;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)
  }
- .rx .rx-compact h1{font-size:1rem;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+ .dock-away .rx .rx-compact{--rx-y:var(--safe-top,0px)}
+ .rx .rx-compact h1{
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+  font-size:1rem;line-height:1.18;letter-spacing:-.012em;max-height:48px;
+  text-overflow:ellipsis;overflow:hidden;text-wrap:balance
+ }
  .rx .rx-compact :is(.rx-back,.rx-pin){border:0;background:transparent}
- .dock-away .rx .rx-compact{top:calc(var(--safe-top,0px) + 4px)}
+ .rx .rx-compact .rx-pin[aria-pressed=true]{background:var(--highlight)}
+ .rx .rx-heading :is(.rx-back,.rx-pin):focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+ .rx .rx-heading :is(.rx-back,.rx-pin):active{background:var(--highlight)}
+ /* Keep text out of the centre, including the route and second half of
+    protocol titles. The two actions retain their 48px touch targets. */
+ .rx-cutout .rx .rx-compact h1{
+  display:grid;grid-template-columns:minmax(0,1fr) var(--rx-gap) minmax(0,1fr);
+  align-items:center;font-size:.9rem;line-height:1.2;text-wrap:wrap
+ }
+ .rx-cutout .rx .rx-compact .rx-sep{display:none}
+ .rx-cutout .rx .rx-compact :is(.rx-lead,.rx-tail){
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden
+ }
+ .rx-cutout .rx .rx-compact .rx-tail{grid-column:3;text-align:end}
+ .rx-cutout .rx .rx-compact h1:last-child{margin-right:52px}
 }
 @media(prefers-reduced-motion:no-preference){
- .rx .rx-compact{transition:top .22s cubic-bezier(.22,.75,.25,1);animation:rxShow .16s ease-out}
- @keyframes rxShow{from{opacity:0;transform:translateY(-6px)}}
+ .rx .rx-compact{transition:transform .21s cubic-bezier(.22,.75,.25,1);animation:rxShow .12s ease-out}
+ @keyframes rxShow{from{opacity:.72}}
 }
-@media(prefers-reduced-transparency:reduce){.rx .rx-compact{background:var(--surface);backdrop-filter:none}}
+@media(prefers-reduced-transparency:reduce){
+ .rx .rx-compact{background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}
+}

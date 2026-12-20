@@ -176,30 +176,40 @@ def medication(theme,n):
     tap(n,*home)
     n=snap(theme+"-search")
     tap(n,"Пошук на пристрої","Search on device")
-    adb("shell","input","text","enoxaparin")
+    # Exercise the short drug name with a route and a longer single word.
+    short = theme=="light"
+    titles=("Амісульприд в/в","Amisulpride IV") if short else ("Еноксапарин","Enoxaparin")
+    adb("shell","input","text","amisulpride" if short else "enoxaparin")
     n=snap(theme+"-medicine-result")
-    tap(n,"Еноксапарин","Enoxaparin")
+    tap(n,*titles)
     n=snap(theme+"-medicine-open")
     assert any(item["class"]=="android.webkit.WebView" for item in n)
     assert pick(n,*brand) and pick(n,*home)
+    adb("shell","dumpsys","gfxinfo",package,"reset")
     swipe(n)
     n=snap(theme+"-medicine-reading")
+    (out/(theme+"-medication-frames.txt")).write_bytes(adb("shell","dumpsys","gfxinfo",package,"framestats"))
     assert not pick(n,*brand) and not pick(n,*home)
-    # The medication WebView reserves the full top inset. Both buttons
-    # must clear the camera and retain their entire touch area.
+    # Read both the physical cutout and the actual accessibility targets.
     back=pick(n,"Назад","Back")
-    pin=pick(n,"Saved · Enoxaparin","Обране · Еноксапарин")
+    pin=pick(n,"Saved · "+titles[1],"Обране · "+titles[0])
     assert back and pin, "Missing medication controls"
     for node in (back,pin):
         x,y,r,b=bounds(node)
-        assert camera[3]<=y<=camera[3]+16*density and min(r-x,b-y)>=48*density-1, node
-    print("Medication Back and Bookmark bounds",bounds(back),bounds(pin),flush=True)
+        assert min(r-x,b-y)>=48*density-1, node
+        left,_,right,bottom=camera
+        assert r<=left or x>=right or y>=bottom, node
+        if os.getenv("FIXTURE")=="true":
+            assert y<=max(0,bottom-56*density)+12*density, (camera,node)
+        else:  # The archived 153 baseline predates the split toolbar.
+            assert bottom<=y<=bottom+16*density, node
+    print("PASS",theme,"medication at top",camera,bounds(back),bounds(pin),flush=True)
     swipe(n,True)
     n=snap(theme+"-medicine-return")
     assert pick(n,*brand) and pick(n,*home)
     adb("shell","input","keyevent","KEYCODE_BACK")
     n=snap(theme+"-medicine-exit")
-    assert pick(n,"Еноксапарин","Enoxaparin") and pick(n,*brand)
+    assert pick(n,*titles) and pick(n,*brand)
     print("PASS",theme,"search to medication, collapse, reverse and return to results",flush=True)
 
 def browser_article(theme):

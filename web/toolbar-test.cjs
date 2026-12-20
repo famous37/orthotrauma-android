@@ -19,7 +19,7 @@ module.exports=async function checkBars(browser,url){
     await Promise.allSettled(document.getAnimations().map(a=>a.finished));
     await frame();
    });
-   for(const [path,bar] of [['meds/d/cefazolin','.rx-heading'],['meds/p/open-fracture','.rx-heading'],
+   for(const [path,bar] of [['meds/d/amisulpride-iv','.rx-heading'],['meds/p/dfu','.rx-heading'],['meds/d/cefazolin','.rx-heading'],['meds/p/open-fracture','.rx-heading'],
        ['article/distal-radius','.reader-tools'],['calc/gcs','.score-tools']]){
     await page.goto(url+'#'+path);
     await page.waitForSelector(bar);
@@ -73,6 +73,14 @@ module.exports=async function checkBars(browser,url){
      await check(true);
     }
     await page.evaluate(()=>scrollBy(0,320));await check(true);
+    if(path==='meds/d/amisulpride-iv'||path==='meds/p/dfu'){
+     const output='review/compact-'+path.split('/').pop()+'-'+lang+'-'+theme;
+     require('node:fs').mkdirSync('review',{recursive:true});
+     await page.screenshot({path:output+'.png'});
+     assert.equal(await page.locator('.rx-compact .rx-back').count(),1);
+     assert.equal(await page.locator('.rx-compact .rx-pin').count(),1);
+     assert.ok(await page.locator('.rx-compact').evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+    }
     await page.evaluate(()=>scrollBy(0,-6));await check(true);
     await page.evaluate(()=>scrollBy(0,-40));await check(false);
     await page.evaluate(()=>scrollTo(0,0));await check(false);

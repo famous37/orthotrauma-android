@@ -56,7 +56,7 @@ def audit(path, density):
     labels = tuple(tab[2] for tab in tabs)
     assert labels in TABS or labels[::-1] in TABS, (path, labels)
     assert all(a[1] <= b[0] for a,b in zip(tabs,tabs[1:])), (path, tabs)
-    settings = any(n.get("text") in ("Плавність інтерфейсу","Interface smoothness",
+    settings = any(n.get("text") in ("Розмір тексту","Text size",
                                       "Налаштування","Settings") for n in nodes)
     selected = sum(tab[3] for tab in tabs)
     assert selected == 1 or (settings and selected == 0), (path, tabs)

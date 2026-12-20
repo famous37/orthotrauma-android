@@ -7,6 +7,9 @@ globalThis.MedicationReader=(()=>{
  const btn=(text,fn,cls)=>{const b=E('button',text,cls);b.type='button';b.onclick=fn;return b};
  const go=(label,path,cls)=>{const a=E('a',label,cls);a.href='#meds'+(path?'/'+path:'');return a};
  const norm=s=>s.normalize('NFKC').toLowerCase().replaceAll('ґ','г').replace(/[’'ʼ‘`]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+ // Medication names and indications are static. Do not renormalise the
+ // entire bilingual catalogue or sort every row again on each keystroke.
+ const directoryText=new WeakMap();
  const match=(query,...texts)=>{
   if(!query.trim())return true;
   const q=norm(query),index=norm(texts.flat(2).join(' '));
@@ -930,33 +933,49 @@ globalThis.MedicationReader=(()=>{
   group.firstChild.textContent=t('Усі групи','All groups');group.value=state[groupKey]||'';
   group.setAttribute('aria-label',t('Група','Group'));
   const fav=btn('★ '+t('Обране','Saved'),()=>{state[savedKey]=!state[savedKey];update()});
+  const namesById=new Map(drugs.map(d=>[d.id,d.name]));
+  const entries=protocolList?protocols:[...drugs].sort((a,b)=>L(a.name).localeCompare(L(b.name),uk?'uk':'en'));
+  function indexed(entry){
+   let result=directoryText.get(entry);
+   if(!result){
+    const fields=protocolList?
+     [entry.id,entry.title,entry.scope,entry.keywords||'',entry.drugs,entry.drugs.map(k=>namesById.get(k)||[])]:
+     [entry.name,entry.id,entry.use,entry.keywords||'',entry.doses.map(d=>d.for)];
+    result={names:[...(entry.title||entry.name),entry.id].map(norm),text:norm(fields.flat(2).join(' '))};
+    directoryText.set(entry,result);
+   }
+   return result;
+  }
   function update(){
    const onlySaved=!!state[savedKey];
    fav.setAttribute('aria-pressed',String(onlySaved));
    launch.hidden=!!(onlySaved||group.value||query.value.trim());
-   const found=protocolList?protocols.filter(p=>(!onlySaved||pins.has('p/'+p.id))&&(!group.value||categories[group.value].includes(p.id))&&
-     match(query.value,p.id,p.title,p.scope,p.keywords||'',p.drugs,p.drugs.map(key=>drugs.find(d=>d.id===key)?.name||[]))):
-    drugs.filter(d=>(!onlySaved||pins.has('d/'+d.id))&&(!group.value||group.value===d.group)&&
-     match(query.value,d.name,d.id,d.use,d.keywords||'',d.doses.map(q=>q.for))).sort((a,b)=>L(a.name).localeCompare(L(b.name),uk?'uk':'en'));
-   const token=norm(query.value);
-   if(token){
-    const rank=entry=>{
-     const names=[...(entry.title||entry.name),entry.id].map(norm);
-     return names.includes(token)?0:names.some(k=>k.startsWith(token))?1:2;
-    };
-    found.sort((a,b)=>rank(a)-rank(b));
+   const token=norm(query.value),words=token.split(' ').filter(Boolean);
+   const exact=[],prefix=[],rest=[];
+   for(const item of entries){
+    if(onlySaved&&!pins.has((protocolList?'p/':'d/')+item.id))continue;
+    if(group.value&&!(protocolList?categories[group.value].includes(item.id):group.value===item.group))continue;
+    if(!token){rest.push(item);continue}
+    const {names,text}=indexed(item);
+    if(!words.every(w=>text.includes(w)))continue;
+    if(names.includes(token))exact.push(item);
+    else if(names.some(k=>k.startsWith(token)))prefix.push(item);
+    else rest.push(item);
    }
+   const found=exact.concat(prefix,rest);
    const total=muted((protocolList?protoTab:drugTab)+' · '+found.length);
    total.setAttribute('role','status');
    const clear=btn(t('Скинути фільтри','Reset filters'),()=>{
     state[prop]=query.value='';state[groupKey]=group.value='';state[savedKey]=false;update();query.focus();
    },'rx-reset');
-   list.replaceChildren(add(E('div',null,'rx-line rx-total'),total,launch.hidden&&clear));
+   const fragment=document.createDocumentFragment();
+   fragment.append(add(E('div',null,'rx-line rx-total'),total,launch.hidden&&clear));
    for(const item of found){
     const path=(protocolList?'p/':'d/')+item.id;
-    list.append(row(L(item.name||item.title),path,protocolList?(cards.get(item.id)||pathways.get(item.id))?.[2]:item.name[uk?1:0],pins.has(path)?'★':'›'));
+    fragment.append(row(L(item.name||item.title),path,protocolList?(cards.get(item.id)||pathways.get(item.id))?.[2]:item.name[uk?1:0],pins.has(path)?'★':'›'));
    }
-   if(!found.length)list.append(p(t('Немає збігів за цими умовами.','No matches for these filters.')));
+   if(!found.length)fragment.append(p(t('Немає збігів за цими умовами.','No matches for these filters.')));
+   list.replaceChildren(fragment);
   }
   query.oninput=()=>{state[prop]=query.value;update()};
   group.onchange=()=>{state[groupKey]=group.value;update()};
@@ -996,34 +1015,52 @@ function glyph(name){
   }
   if(!/^#meds\/(d|p|t)\//.test(location.hash))return;
   root.classList.add('rx-detail');
+  // Preserve one h1 and the original control nodes. On a centred cutout
+  // keep semantic title fragments on either side of the physical camera.
+  if(globalThis.rxNative){
+   const name=title.textContent;
+   const sep=name.includes(' · ')?' · ':' ';
+   const index=name.indexOf(sep);
+   if(index>0){
+    title.replaceChildren(E('span',name.slice(0,index),'rx-lead'),E('span',sep,'rx-sep'),
+      E('span',name.slice(index+sep.length),'rx-tail'));
+   }else title.replaceChildren(E('span',name,'rx-lead'));
+  }
   const webBar=document.querySelector('body > header');
-  let frame=0,compact=false;
+  let frame=0,compact=false,threshold=Infinity,inlineHeight=0;
   function update(){
    frame=0;
-   const box=slot.getBoundingClientRect();
-   // Use the final header position, independent of its animated transform.
-   // The safe area remains even when the browser controls slide off screen.
-   const inset=webBar?(document.body.classList.contains('dock-away')?
-     parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--safe-top'))||0:
-     webBar.offsetHeight):parseFloat(document.documentElement.style.getPropertyValue('--rx-top'))||0;
-   // Keep the full 48px Back and Bookmark targets clear on short drags.
-   const next=box.top+box.height/2<=inset+24;
+   // Only compare offsets when scrolling. Re-measure on changes to
+   // the viewport or the title, never on every frame of a fling.
+   const next=scrollY>0 && scrollY>=threshold;
    if(next===compact)return;
    compact=next;
-   slot.style.height=next?slot.offsetHeight+'px':'';
+   slot.style.height=next?inlineHeight+'px':'';
    heading.classList.toggle('rx-compact',next);
   }
+  function measure(){
+   if(!slot.isConnected)return;
+   const box=slot.getBoundingClientRect();
+   const header=webBar?webBar.offsetHeight:parseFloat(document.documentElement.style.getPropertyValue('--header'))||0;
+   inlineHeight=box.height;
+   // The inline row scrolls under the expanded brand. Its threshold
+   // must not bounce when that brand animates out of view.
+   threshold=Math.max(1,Math.round(box.top+scrollY+box.height/2-header-24));
+   schedule();
+  }
   function schedule(){if(!frame)frame=requestAnimationFrame(update)}
+  const observer=window.ResizeObserver?new ResizeObserver(measure):null;
+  observer?.observe(slot);
+  if(webBar)observer?.observe(webBar);
   window.addEventListener('scroll',schedule,{passive:true});
-  window.addEventListener('resize',schedule);
-  window.addEventListener('rxinsets',schedule);
-  webBar?.addEventListener('transitionend',schedule);
-  schedule();
+  window.addEventListener('resize',measure);
+  window.addEventListener('rxinsets',measure);
+  measure();
   disposeHeading=()=>{
+   observer?.disconnect();
    window.removeEventListener('scroll',schedule);
-   window.removeEventListener('resize',schedule);
-   window.removeEventListener('rxinsets',schedule);
-   webBar?.removeEventListener('transitionend',schedule);
+   window.removeEventListener('resize',measure);
+   window.removeEventListener('rxinsets',measure);
    cancelAnimationFrame(frame);
    disposeHeading=()=>{};
   };

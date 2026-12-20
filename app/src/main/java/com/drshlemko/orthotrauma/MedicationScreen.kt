@@ -85,10 +85,18 @@ internal class MedicationNavigation {
     }
 }
 
+// The document keeps the expanded inset. Only the fixed controls move.
+// A camera's horizontal bounds can leave room at the very top of the screen.
+internal fun medicationToolbar(header: Int, edge: ReaderEdge?): List<Int> {
+    fun pixels(dp: androidx.compose.ui.unit.Dp) = kotlin.math.ceil(dp.value).toInt()
+    if (edge == null) return listOf(header, 0, 0, 0)
+    return listOf(pixels(edge.top), pixels(edge.gap), pixels(edge.start), pixels(edge.end))
+}
+
 // An isolated, local-only reader. No JavaScript bridge, file access or remote scripts.
 @Composable
 internal fun MedicationScreen(navigation: MedicationNavigation, lang: String, palette: String, font: Int, insets: PaddingValues,
-                              start: String, fromArticle: Boolean, collapsed: Boolean,
+                              start: String, fromArticle: Boolean, compactEdge: ReaderEdge?,
                               onDock: (Boolean) -> Unit, exit: () -> Unit, source: (String) -> Unit) {
     val dock by rememberUpdatedState(onDock)
     val leave by rememberUpdatedState(exit)
@@ -100,7 +108,7 @@ internal fun MedicationScreen(navigation: MedicationNavigation, lang: String, pa
     var reader by remember { mutableStateOf<WebView?>(null) }
     val top = insets.calculateTopPadding().value.toInt()
     val bottom = insets.calculateBottomPadding().value.toInt()
-    val toolbar = if (collapsed) WindowInsets.displayCutout.asPaddingValues().calculateTopPadding().value.toInt() else top
+    val toolbar = remember(top, compactEdge) { medicationToolbar(top, compactEdge).joinToString(",") }
     val applyInsets by rememberUpdatedState("window.rxInsets && window.rxInsets($top,$bottom,$toolbar)")
     val direction = androidx.compose.ui.platform.LocalLayoutDirection.current
     BackHandler {

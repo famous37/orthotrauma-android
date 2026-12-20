@@ -86,14 +86,9 @@ private fun decodeSaved(raw:String?):List<SavedPage> = runCatching {
 }.getOrDefault(emptyList())
 private fun encodeSaved(items:List<SavedPage>)=JSONArray().apply{items.forEach{put(JSONObject().put("title",it.title).put("url",it.url))}}.toString()
 class MainActivity:ComponentActivity(){
- internal val frameSample by lazy { FrameSample(window) }
  override fun onWindowFocusChanged(hasFocus: Boolean) {
   super.onWindowFocusChanged(hasFocus)
   if (hasFocus) window.updateRefreshPreference()
- }
- override fun onStop() {
-  frameSample.stop()
-  super.onStop()
  }
  override fun onCreate(savedInstanceState: Bundle?) {
   super.onCreate(savedInstanceState)
@@ -886,7 +881,7 @@ private val sections=listOf(
    }
   } else if(page=="meds") {
    MedicationScreen(medsNavigation, lang, if(theme=="amoled") theme else if(dark) "dark" else "light",
-       fontPercent, padding, medsStart, linkedFromArticle, barMode == BarMode.READING,
+       fontPercent, padding, medsStart, linkedFromArticle, if (barMode == BarMode.READING) edge else null,
        onDock = { dockVisible=it }, exit = ::back) { context.openExternal(it) }
   } else if(page=="atlas") {
    AtlasScreen(references, lang, padding, ::back, atlasSearch, initialSystem, favoriteIds, ::toggleFavorite) {
@@ -1153,7 +1148,6 @@ private val sections=listOf(
       }
      }
     }
-    if(context is MainActivity && android.os.Build.VERSION.SDK_INT>=31) item { MotionSettings(lang=="uk",context.frameSample) }
     item { AccessSettings(lang=="uk") }
     item {
      var showVersion by rememberSaveable { mutableStateOf(false) }

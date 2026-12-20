@@ -2,6 +2,7 @@ package com.drshlemko.orthotrauma
 
 import org.junit.Assert.*
 import org.junit.Test
+import androidx.compose.ui.unit.dp
 
 class MotionAndBlockTest {
     @Test fun keepWebDockStableDuringFling() {
@@ -64,17 +65,20 @@ class MotionAndBlockTest {
             assertEquals(9,ketamineCards(3).first())
         }
     }
-    @Test fun frameHistogram() {
-        assertEquals(0,frameBin(-1))
-        assertEquals(9,frameBin(8_333_333))
-        assertEquals(500,frameBin(Long.MAX_VALUE))
-        val bins=IntArray(501)
-        assertEquals("—",percentile95(bins,0))
-        bins[3]=19
-        bins[500]=1
-        assertEquals("3",percentile95(bins,20))
-        bins[500]++
-        assertEquals(">499",percentile95(bins,21))
+    @Test fun medicationControlsUseOnlyTheRequiredCutoutSpace() {
+        assertEquals(listOf(112,0,0,0),medicationToolbar(112,null))
+        assertEquals(listOf(0,0,0,0),medicationToolbar(112,ReaderEdge()))
+        val camera = readerEdge(412.dp,48.dp,188.dp,224.dp)
+        assertEquals(listOf(0,48,0,0),medicationToolbar(112,camera))
+        val wide = readerEdge(360.dp,43.2.dp,90.dp,270.dp)
+        assertEquals(listOf(44,0,0,0),medicationToolbar(112,wide))
+    }
+
+    @Test fun medicationControlsAvoidBothCornerCameraPositions() {
+        val left=readerEdge(390.dp,40.dp,24.dp,56.dp)
+        val right=readerEdge(390.dp,40.dp,334.dp,366.dp)
+        assertEquals(listOf(0,0,62,0),medicationToolbar(104,left))
+        assertEquals(listOf(0,0,0,62),medicationToolbar(104,right))
     }
     @Test fun blockTerms() {
         listOf("блокада","вивих","Діти","LAST","lidocaine","fracture reduction","кетамін діти","ketamine sedation").forEach { assertTrue(blockMatch(it)) }

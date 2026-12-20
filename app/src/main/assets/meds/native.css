@@ -39,3 +39,19 @@ html:has(.rx-detail){scroll-padding-top:calc(var(--rx-top,0px) + 68px)}
 /* Measure every medication row before hit testing. Estimated heights can
    shift wrapped drug names under a tap at large text sizes on narrow screens. */
 @media (prefers-reduced-motion:reduce){#rx *{transition:none;animation:none}}
+
+/* Keep the top edge free of text, even on displays with a wide sensor bar. */
+html.rx-reading .rx-heading-slot:has(.rx-compact)::before{
+ content:"";position:fixed;inset:0 0 auto;z-index:3;pointer-events:none;
+ height:calc(var(--rx-top,0px) + 70px);
+ background:linear-gradient(var(--bg) calc(100% - 42px),transparent);
+}
+html.rx-still #rx .rx-compact{transition:none;animation:none}
+/* Android already composites the WebView over its own hardware surface.
+   Keep the frosted tint without sampling a new blur of every scrolling tile. */
+#rx .rx-compact{
+ background-color:var(--surface);
+ background-color:color-mix(in srgb,var(--surface) 94%,transparent);
+ backdrop-filter:none;-webkit-backdrop-filter:none
+}
+@media(prefers-reduced-transparency:reduce){#rx .rx-compact{background-color:var(--surface)}}
