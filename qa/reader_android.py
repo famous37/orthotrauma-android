@@ -61,6 +61,10 @@ def snap(name):
 
 def pick(nodes,*labels):
     for n in nodes:
+        # Chromium reports the document title "OrthoTrauma" on a full-screen
+        # WebView node. The native app brand is a Compose text element.
+        if labels == brand and n["class"] != "android.widget.TextView":
+            continue
         if (n["text"] in labels or n["content-desc"] in labels or
             (labels == contents and any(n["content-desc"].startswith(a+" · ") for a in labels))):
             return n
