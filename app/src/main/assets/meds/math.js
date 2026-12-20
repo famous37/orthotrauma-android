@@ -3,7 +3,7 @@
 globalThis.RxMath=(()=>{
  const num=(text,lo=0,hi=1e6,places=6)=>{
   const s=String(text??'').trim().replace(',','.');
-  if(!/^\d+(?:\.\d+)?$/.test(s)||(s.split('.')[1]||'').length>places)return null;
+  if(s.length>15||!/^\d+(?:\.\d+)?$/.test(s)||(s.split('.')[1]||'').length>places)return null;
   const n=Number(s);
   return Number.isFinite(n)&&n>=lo&&n<=hi?n:null;
  };
@@ -67,12 +67,17 @@ globalThis.RxMath=(()=>{
  }
  const opioids={morphine:1,oxycodone:1.5,hydromorphone:5};
  const steroids={hydrocortisone:20,prednisolone:5,methylprednisolone:4,dexamethasone:.75};
- function compute(id,v){
+ // Keep validation in one place. The reader can highlight the first rejected
+ // field without duplicating numeric bounds or changing the arithmetic API.
+ function compute(id,v,onInvalid){
+  const reject=(key,kind='choice',bounds={})=>{
+   throw Object.assign(new RangeError(key),{field:{key,kind,...bounds}});
+  };
   const val=(key,min=.000001,max=1e6,dec=6)=>{
-   const x=num(v[key],min,max,dec);if(x===null)throw RangeError(key);return x;
+   const x=num(v[key],min,max,dec);if(x===null)reject(key,'number',{min,max,dec});return x;
   };
   const pick=(key,dict)=>{
-   if(!Object.prototype.hasOwnProperty.call(dict,v[key]))throw RangeError(key);
+   if(!Object.prototype.hasOwnProperty.call(dict,v[key]))reject(key);
    return dict[v[key]];
   };
   const kg=()=>val('kg',.2,400,3);
@@ -143,39 +148,47 @@ globalThis.RxMath=(()=>{
     case 'single':case 'daily':{
      const n=id==='daily'?val('parts',1,24,0):1,raw=kg()*val('rate')/n;
      const max=val('max');
-     if(raw>max+1e-10)return {excess:true};
+     // Compare on the scale of the dose. A fixed absolute tolerance can
+     // turn a genuine excess into a permitted dose at very small magnitudes.
+     const exceeds=(actual,limit)=>actual-limit>4*Number.EPSILON*limit;
+     if(exceeds(raw,max))return {excess:true,limit:'single'};
      const result={amount:raw};
      if(id==='daily'){
       result.daily=raw*n;
-      if(result.daily>val('dayMax')+1e-10)return {excess:true};
+      if(exceeds(result.daily,val('dayMax')))return {excess:true,limit:'daily'};
      }
      if(String(v.conc??'').trim())result.volume=raw/val('conc');
      return result;
     }
     case 'renal':{
-     const cr=val('cr',.05,3000)*pick('unit',{mg:1,umol:1/88.4});
-     if(cr<.1||cr>35)throw RangeError('cr');
-     const raw=(140-val('age',18,120,0))*val('kg',25,250,3)*pick('sex',{m:1,f:.85})/(72*cr);
+     const age=val('age',18,120,0),sex=pick('sex',{m:1,f:.85}),weight=val('kg',25,250,3);
+     const mg=pick('unit',{mg:true,umol:false});
+     const cr=mg?val('cr',.1,35):val('cr',8.84,3000)/88.4;
+     const raw=(140-age)*weight*sex/(72*cr);
      const clearance=Number(raw.toFixed(10));
      return {clearance,band:clearance<15?'specialist':clearance<30?'severe':'standard'};
     }
     case 'local':{
      const max=Math.min(4.5*val('kg',30,200,3),300);
-     const given=val('used',0,5000);
      const pct=pick('pct',{'0.5':.5,'1':1,'2':2});
-     return given>=max?{excess:true}:{limit:max,remaining:max-given,volume:(max-given)/(10*pct)};
+     const given=val('used',0,5000);
+     // Never display a residual volume from a floating-point subtraction
+     // when the entered quantity exactly equals the decimal limit.
+     const remaining=(Math.round(max*1e6)-Math.round(given*1e6))/1e6;
+     return remaining<=0?{excess:true}:{limit:max,remaining,volume:remaining/(10*pct)};
     }
     case 'infusion':return {speed:kg()*val('rate')*60*val('final')/(1000*val('stock'))};
     case 'dilute':{
      const initial=val('stock'),target=val('target'),final=val('final');
-     if(target>=initial)throw RangeError('target');
+     if(target>=initial)reject('target','dilution');
      return {draw:target*final/initial,diluent:final*(1-target/initial)};
     }
     case 'mme':return {mme:val('amount')*pick('drug',opioids)};
     case 'redose':{
      const interval=pick('drug',{cefazolin:4,clindamycin:6});
      const result=time(v.start,interval);
-     return result?{...result,interval}:null;
+     if(!result)reject('start','clock');
+     return {...result,interval};
     }
     case 'xa':{
      const min=pick('risk',{low:30,high:60});
@@ -185,7 +198,11 @@ globalThis.RxMath=(()=>{
     case 'steroid':return {amount:val('amount')*pick('to',steroids)/pick('from',steroids)};
     default:return null;
    }
-  }catch(e){if(e instanceof RangeError)return null;throw e}
+  }catch(e){
+   if(!e.field)throw e;
+   onInvalid?.(e.field);
+   return null;
+  }
  }
  return {num,patient,eligible,fits,dose,time,compute};
 })();

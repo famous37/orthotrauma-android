@@ -27,16 +27,16 @@ for(const [a,rows] of groups)for(const [s,j] of rows){
 }
 assert.equal(articles.length,27);
 assert.equal(articles.reduce((n,a)=>n+a.sections.length,0),254);
-assert.equal(groups.length,26);
-assert.equal(seen.uk.size,152);
-assert.equal(seen.en.size,152);
+assert.equal(groups.length,articles.length);
+assert.equal(seen.uk.size,153);
+assert.equal(seen.en.size,seen.uk.size);
 const lines=['# OrthoTrauma · Клінічні рішення за розділами / Section review','',
  '[Українська](#uk) · [English](#en) · [Статті / Guides](OrthoTrauma-guides-all.html) · [Протоколи й дози / Protocols and doses](medications/sources.md)',''];
 for(const lang of ['uk','en']){
  const uk=lang==='uk',other=uk?'en':'uk';
  lines.push('<a id="'+lang+'"></a>','',uk?'## Українська':'## English','',
-  uk?'152 клінічні уточнення до 26 статей. Номер відповідає порядку розділу у повній статті. Під кожним уточненням наведено посилання на відповідні джерела.':
-  '152 clinical additions across 26 guides. Section numbers follow the full guide. References appear directly below each addition.','');
+  uk?`${seen.uk.size} клінічні уточнення до ${groups.length} статей. Номери розділів відповідають повному тексту статті. Під кожним уточненням є посилання на джерела.`:
+  `${seen.en.size} clinical additions across ${groups.length} guides. Section numbers follow the full guide. References appear directly below each addition.`,'');
  for(const [a,rows] of groups)lines.push('- ['+escape(a.title[lang])+'](#'+lang+'-'+a.id+') · '+rows.length);
  lines.push('');
  for(const [a,rows] of groups){

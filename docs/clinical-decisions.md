@@ -790,7 +790,7 @@
 
 § 2 · Вивих гомілки після самовправлення або з блоком вправлення
 
-[EFORT Open Reviews · Irreducible knee dislocation and soft-tissue entrapment (2026)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13150330/>) · [BOASt · Arterial injuries (2026)](<https://www.boa.ac.uk/resource/diagnosis-and-management-of-arterial-injuries-associated-with-musculoskeletal-trauma.html>)
+[EFORT Open Reviews · Multiligament-injured knee (2026)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13150330/>) · [BOASt · Arterial injuries (2026)](<https://www.boa.ac.uk/resource/diagnosis-and-management-of-arterial-injuries-associated-with-musculoskeletal-trauma.html>)
 
 **Після вправлення стегна суглобова щілина ширша, ніж з іншого боку**
 
@@ -818,8 +818,9 @@
 - [JSES Reviews, Reports, and Techniques · Modified McLaughlin procedure, systematic review](<https://pubmed.ncbi.nlm.nih.gov/38323196/>)
 - [BMC Musculoskeletal Disorders · Partial lesser tuberosity transfer for chronic locked posterior dislocation](<https://doi.org/10.1186/s12891-023-06221-3>)
 - [Buda et al. · Reverse Hill–Sachs lesions, systematic review · 2024](<https://pubmed.ncbi.nlm.nih.gov/38464507/>)
-- [EFORT Open Reviews · Irreducible knee dislocation and soft-tissue entrapment (2026)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13150330/>)
+- [EFORT Open Reviews · Multiligament-injured knee (2026)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13150330/>)
 - [Indian Journal of Orthopaedics · Incongruent hip reduction, prospective series of 117 dislocations](<https://pmc.ncbi.nlm.nih.gov/articles/PMC3004076/>)
+- [Bilateral anterior shoulder dislocation · Systematic review, post-seizure assessment (2024)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC11134261/>)
 
 </details>
 
@@ -1177,6 +1178,7 @@
 - [Humerus shaft fractures, approaches and management](<https://pmc.ncbi.nlm.nih.gov/articles/PMC10425411/>)
 - [Li et al. · Radial nerve localisation, Figs. 1–3](<https://link.springer.com/article/10.1186/s12891-021-04954-7>)
 - [AO · Distal third humeral shaft plating, aftercare and radial nerve considerations](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/humeral-shaft/multifragmentary-fracture-fragmentary-segment/orif-plate-fixation-distal-1-3>)
+- [AO Surgery Reference · Neurovascular injuries of the humeral shaft](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/humeral-shaft/further-reading/neurovascular-injuries>)
 
 </details>
 
@@ -1224,6 +1226,8 @@
 - [AO Surgery Reference · Plate fixation, surgical neck and tuberosity](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-humerus/extraarticular-3-part-surgical-neck-and-tuberosity-no-impaction/orif-plate-fixation>)
 - [AO Surgery Reference · Deltopectoral approach](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-humerus/approach/deltopectoral-approach-to-the-proximal-humerus>)
 - [Zhang et al. · Anteromedial support in selected fractures, Figs. 1–3](<https://link.springer.com/article/10.1186/s12893-021-01388-9>)
+- [AO · Clinical and radiographic assessment of proximal humeral fractures](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-humerus/further-reading/clinical-and-radiographic-assessment-of-patients-with-suspected-proximal-humeral-fractures>)
+- [Plate fixation of proximal humerus fractures · Secondary screw penetration (2023)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC10497484/>)
 
 </details>
 
@@ -2219,7 +2223,7 @@ Suspect capsular entrapment around the medial femoral condyle. Arrange emergency
 
 § 2 · Spontaneously reduced or irreducible tibiofemoral dislocation
 
-[EFORT Open Reviews · Irreducible knee dislocation and soft-tissue entrapment (2026)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13150330/>) · [BOASt · Arterial injuries (2026)](<https://www.boa.ac.uk/resource/diagnosis-and-management-of-arterial-injuries-associated-with-musculoskeletal-trauma.html>)
+[EFORT Open Reviews · Multiligament-injured knee (2026)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13150330/>) · [BOASt · Arterial injuries (2026)](<https://www.boa.ac.uk/resource/diagnosis-and-management-of-arterial-injuries-associated-with-musculoskeletal-trauma.html>)
 
 **Hip joint space wider than the opposite side after reduction**
 
@@ -2247,8 +2251,9 @@ Related protocol — Multimodal postoperative analgesia
 - [JSES Reviews, Reports, and Techniques · Modified McLaughlin procedure, systematic review](<https://pubmed.ncbi.nlm.nih.gov/38323196/>)
 - [BMC Musculoskeletal Disorders · Partial lesser tuberosity transfer for chronic locked posterior dislocation](<https://doi.org/10.1186/s12891-023-06221-3>)
 - [Buda et al. · Reverse Hill–Sachs lesions, systematic review · 2024](<https://pubmed.ncbi.nlm.nih.gov/38464507/>)
-- [EFORT Open Reviews · Irreducible knee dislocation and soft-tissue entrapment (2026)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13150330/>)
+- [EFORT Open Reviews · Multiligament-injured knee (2026)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13150330/>)
 - [Indian Journal of Orthopaedics · Incongruent hip reduction, prospective series of 117 dislocations](<https://pmc.ncbi.nlm.nih.gov/articles/PMC3004076/>)
+- [Bilateral anterior shoulder dislocation · Systematic review, post-seizure assessment (2024)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC11134261/>)
 
 </details>
 
@@ -2606,6 +2611,7 @@ Related protocol — Multimodal postoperative analgesia
 - [Humerus shaft fractures, approaches and management](<https://pmc.ncbi.nlm.nih.gov/articles/PMC10425411/>)
 - [Li et al. · Radial nerve localisation, Figs. 1–3](<https://link.springer.com/article/10.1186/s12891-021-04954-7>)
 - [AO · Distal third humeral shaft plating, aftercare and radial nerve considerations](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/humeral-shaft/multifragmentary-fracture-fragmentary-segment/orif-plate-fixation-distal-1-3>)
+- [AO Surgery Reference · Neurovascular injuries of the humeral shaft](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/humeral-shaft/further-reading/neurovascular-injuries>)
 
 </details>
 
@@ -2653,6 +2659,8 @@ Related protocol — Multimodal postoperative analgesia
 - [AO Surgery Reference · Plate fixation, surgical neck and tuberosity](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-humerus/extraarticular-3-part-surgical-neck-and-tuberosity-no-impaction/orif-plate-fixation>)
 - [AO Surgery Reference · Deltopectoral approach](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-humerus/approach/deltopectoral-approach-to-the-proximal-humerus>)
 - [Zhang et al. · Anteromedial support in selected fractures, Figs. 1–3](<https://link.springer.com/article/10.1186/s12893-021-01388-9>)
+- [AO · Clinical and radiographic assessment of proximal humeral fractures](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-humerus/further-reading/clinical-and-radiographic-assessment-of-patients-with-suspected-proximal-humeral-fractures>)
+- [Plate fixation of proximal humerus fractures · Secondary screw penetration (2023)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC10497484/>)
 
 </details>
 

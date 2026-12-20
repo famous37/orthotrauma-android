@@ -328,7 +328,11 @@
         "відкрита рана",
         "пункційна рана",
         "TIG",
-        "профілактика правця"
+        "профілактика правця",
+        "стічні води",
+        "забруднена рана",
+        "sewage contamination",
+        "contaminated wound"
       ],
       "sections": [
         {
@@ -357,8 +361,8 @@
             "en": "Contamination and extent of soft tissue injury"
           },
           "body": {
-            "uk": "Визначте механізм травми та вид контамінації. Огляньте кінцівку циркулярно. Задокументуйте локалізацію й розміри дефекту, відшарування шкіри, забій країв, експозицію кістки та видимі сторонні тіла. Сфотографуйте рану під час першого огляду й долучіть знімок до захищеної медичної документації. Розмір шкірного дефекту може суттєво недооцінювати глибину девіталізації.\n\nПовторіть фотодокументацію перед висіченням і після нього. На етапі реконструкції орієнтуйтеся на межі дефекту після видалення нежиттєздатних тканин.",
-            "en": "Establish injury mechanism and type of contamination. Inspect the limb circumferentially. Document wound site and dimensions, degloving, contused margins, bone exposure and visible foreign material. Photograph the wound at first exposure and store the image in the secure clinical record. The skin defect can substantially underestimate deep tissue devitalisation.\n\nRepeat clinical photographs before and after excision. Plan reconstruction around the defect remaining after non-viable tissue has been removed."
+            "uk": "Визначте механізм травми та вид контамінації. Огляньте кінцівку циркулярно. Задокументуйте локалізацію й розміри дефекту, відшарування шкіри, забій країв, експозицію кістки та видимі сторонні тіла. Сфотографуйте рану під час першого огляду й долучіть знімок до захищеної медичної документації. Розмір шкірного дефекту може суттєво недооцінювати глибину девіталізації.\n\nПовторіть фотодокументацію перед висіченням і після нього. На етапі реконструкції орієнтуйтеся на межі дефекту після видалення нежиттєздатних тканин.\n\nОдразу повідомте ортопластичну команду про забруднення стічними водами, сільськогосподарськими відходами чи водою з довкілля. За значної контамінації потрібна негайна хірургічна обробка.",
+            "en": "Establish injury mechanism and type of contamination. Inspect the limb circumferentially. Document wound site and dimensions, degloving, contused margins, bone exposure and visible foreign material. Photograph the wound at first exposure and store the image in the secure clinical record. The skin defect can substantially underestimate deep tissue devitalisation.\n\nRepeat clinical photographs before and after excision. Plan reconstruction around the defect remaining after non-viable tissue has been removed.\n\nAlert the orthoplastic team to sewage, agricultural or aquatic exposure at first contact. Heavy contamination requires immediate debridement."
           },
           "figure": {
             "id": "guide_open",
@@ -578,8 +582,8 @@
           "en": "Low-energy tibial fracture with a puncture wound heavily contaminated by sewage. How urgent is debridement?"
         },
         "answer": {
-          "uk": "Негайний дебридмент. Ступінь контамінації визначає терміновість незалежно від енергії травми та площі шкірного дефекту.",
-          "en": "Immediate debridement. The degree of contamination determines urgency regardless of injury energy or wound size."
+          "uk": "Негайно організуйте хірургічну обробку. Забруднення стічними водами визначає терміновість навіть за точкової рани. Поки готують операційну, введіть першу дозу антибіотика в/в, якщо її ще не введено, перевірте потребу в профілактиці правця й накрийте рану стерильною марлею, змоченою фізрозчином, і герметичною плівкою. У приймальному відділенні рану не промивайте.",
+          "en": "Arrange immediate debridement. Heavy sewage contamination determines urgency even with a puncture wound. While theatre is being prepared, give the first IV antibiotic dose if still due, check tetanus prophylaxis and apply sterile saline-moistened gauze under an occlusive film. Avoid irrigation in the emergency department."
         }
       },
       "decision": [
@@ -652,6 +656,10 @@
           "section": 4,
           "source": 0
         }
+      ],
+      "caseEvidence": [
+        0,
+        2
       ]
     },
     {
@@ -680,7 +688,11 @@
         "deep posterior compartment",
         "фасціотомія гомілки",
         "four-compartment fasciotomy",
-        "soleal bridge"
+        "soleal bridge",
+        "біль при пасивному розтягненні",
+        "перфузійний градієнт",
+        "pain on passive stretch",
+        "delta pressure"
       ],
       "sections": [
         {
@@ -754,8 +766,8 @@
             "en": "Perfusion gradient ΔP and absolute compartment pressure"
           },
           "body": {
-            "uk": "Від діастолічного артеріального тиску відніміть тиск у конкретному ложі. Записуйте обидва значення, назву ложа й час.\n\nЗа BOAST різниця менш як 30 мм рт. ст. свідчить про підвищений ризик. Якщо тиск у самому ложі перевищує 40 мм рт. ст., терміново розгляньте декомпресію. Зіставте серійні значення з динамікою симптомів і гемодинамікою. Одне вимірювання не виключає наростання ішемії. За сумнівних даних відповідальний ортопед документує показання до декомпресії або підстави для продовження моніторингу.",
-            "en": "Subtract the pressure in the compartment being assessed from the diastolic blood pressure. Record both readings, the compartment and the time.\n\nBOAST associates a difference below 30 mmHg with increased risk. Consider urgent decompression if absolute compartment pressure exceeds 40 mmHg. Correlate serial values with clinical progression and haemodynamics. A single measurement cannot exclude evolving ischaemia. When findings are equivocal, the consultant orthopaedic surgeon documents the indication for release or the rationale for continued monitoring."
+            "uk": "Від діастолічного артеріального тиску відніміть тиск у конкретному ложі. Записуйте обидва значення, назву ложа й час.\n\nЗа BOAST різниця менш як 30 мм рт. ст. свідчить про підвищений ризик. Якщо тиск у самому ложі перевищує 40 мм рт. ст., терміново розгляньте декомпресію. Зіставте серійні значення з динамікою симптомів і гемодинамікою. Одне вимірювання не виключає наростання ішемії. За сумнівних даних відповідальний ортопед документує показання до декомпресії або підстави для продовження моніторингу.\n\nДля кожного ложа обчислюйте ΔP за одночасно виміряним діастолічним тиском. Після падіння системного тиску попереднє значення ΔP може створити хибне враження достатньої перфузії.",
+            "en": "Subtract the pressure in the compartment being assessed from the diastolic blood pressure. Record both readings, the compartment and the time.\n\nBOAST associates a difference below 30 mmHg with increased risk. Consider urgent decompression if absolute compartment pressure exceeds 40 mmHg. Correlate serial values with clinical progression and haemodynamics. A single measurement cannot exclude evolving ischaemia. When findings are equivocal, the consultant orthopaedic surgeon documents the indication for release or the rationale for continued monitoring.\n\nCalculate ΔP for each compartment with a contemporaneous diastolic pressure. After a fall in systemic pressure, an earlier gradient may falsely suggest adequate perfusion."
           },
           "emphasis": [
             {
@@ -1257,8 +1269,8 @@
           "en": "Compartment pressure remains 35 mmHg. Diastolic pressure falls from 80 to 60 mmHg. What has changed?"
         },
         "answer": {
-          "uk": "ΔP зменшилася з 45 до 25 мм рт. ст. Ризик зріс, хоча тиск у ложі не змінився. Негайно повторіть клінічну оцінку зі старшим ортопедом. Якщо діягноз очевидний, не відкладайте декомпресію.",
-          "en": "ΔP fell from 45 to 25 mmHg. Risk increased despite an unchanged compartment pressure. Reassess immediately with a senior orthopaedic surgeon. Do not delay decompression when the diagnosis is clear."
+          "uk": "ΔP зменшилася з 45 до 25 мм рт. ст. через падіння діастолічного тиску. Негайно залучіть старшого ортопеда й коригуйте гіпотензію. Якщо картина неясна, виміряйте тиск у всіх підозрілих ложах одночасно з артеріяльним тиском. За переконливих клінічних ознак негайно виконайте фасціотомію.",
+          "en": "ΔP fell from 45 to 25 mmHg as diastolic pressure dropped. Involve the senior orthopaedic surgeon and address hypotension immediately. If findings are equivocal, measure all suspect compartments with concurrent blood pressure readings. Clear clinical signs require immediate fasciotomy."
         }
       },
       "decision": [
@@ -1332,6 +1344,9 @@
           "section": 5,
           "source": 0
         }
+      ],
+      "caseEvidence": [
+        0
       ]
     },
     {
@@ -1361,7 +1376,11 @@
         "доплер",
         "вивих коліна",
         "Doppler",
-        "knee dislocation"
+        "knee dislocation",
+        "підколінна артерія",
+        "ослаблений пульс",
+        "popliteal artery injury",
+        "diminished pulse"
       ],
       "sections": [
         {
@@ -1370,7 +1389,7 @@
             "en": "Temporary haemostasis and vascular team activation"
           },
           "body": {
-            "uk": "Притисніть рану, за потреби застосуйте тампонаду або турнікет. Не затискайте судини наосліп. При неконтрольованій кровотечі й гемодинамічній нестабільності проводьте реанімаційні заходи одночасно з невідкладною операцією.\n\nЗалучіть ортопеда й судинного хірурга відразу при підозрі на артеріальне ушкодження. Якщо на місці відновити кровоплин неможливо, негайно узгодьте екстрене переведення.\n\nПри передачі зафіксуйте місце й час накладання кожного турнікета, повторну кровотечу та відповідь на трансфузію. Перед послабленням забезпечте готовність до негайного проксимального контролю та відновлення гемостазу.",
+            "uk": "Притисніть рану, за потреби застосуйте тампонаду або турнікет. Не затискайте судини наосліп. При неконтрольованій кровотечі й гемодинамічній нестабільности проводьте реанімаційні заходи одночасно з невідкладною операцією.\n\nЗалучіть ортопеда й судинного хірурга відразу при підозрі на артеріальне ушкодження. Якщо на місці відновити кровоплин неможливо, негайно узгодьте екстрене переведення.\n\nПри передачі зафіксуйте місце й час накладання кожного турнікета, повторну кровотечу та відповідь на трансфузію. Перед послабленням забезпечте готовність до негайного проксимального контролю та відновлення гемостазу.",
             "en": "Apply direct pressure, wound packing or a tourniquet as indicated. Avoid blind clamping. When haemorrhage is uncontrolled and the patient is haemodynamically unstable, resuscitate and operate simultaneously.\n\nInvolve senior orthopaedic and vascular surgeons as soon as arterial injury is suspected. Activate emergency transfer immediately if local revascularisation is unavailable.\n\nHand over the site and application time of each tourniquet, any rebleeding and the response to transfusion. Before release ensure immediate access to proximal control and the means to restore haemostasis."
           },
           "emphasis": [
@@ -1455,8 +1474,8 @@
             "en": "Temporary shunting, skeletal fixation and arterial reconstruction"
           },
           "body": {
-            "uk": "Якщо при переломі довгої кістки припинилося артеріальне кровопостачання кінцівки, першим оперативним етапом відновіть кровоплин тимчасовим внутрішньосудинним шунтом. Після відновлення кровоплину швидко стабілізуйте перелом, потім виконайте остаточну реконструкцію артерії.\n\nДля остаточного відновлення розгляньте прямий шов артерії або інтерпозиційну пластику. За BOASt обхідне шунтування розглядають при вибуховій чи балістичній травмі або неможливості анатомічної реконструкції. Після реваскуляризації оцініть потребу у фасціотомії. Якщо від неї відмовилися, задокументуйте обґрунтування та прізвище відповідального хірурга. Організуйте нагляд за пацієнтом у відділенні, де команда вміє розпізнати погіршення перфузії кінцівки.",
-            "en": "For a devascularised limb following a long bone fracture, use a temporary intravascular shunt as the first operative step to restore flow. Once perfusion returns, stabilise the fracture promptly and then perform definitive arterial reconstruction.\n\nFor definitive repair consider direct arterial suture or an interposition graft. BOASt reserves bypass for blast or ballistic injuries or when anatomical reconstruction is unfeasible. Assess the need for fasciotomy after revascularisation. If it is deferred, document the reason and name the senior decision maker. Arrange ongoing observation by staff trained to detect changes in limb perfusion."
+            "uk": "Якщо при переломі довгої кістки припинилося артеріальне кровопостачання кінцівки, першим оперативним етапом відновіть кровоплин тимчасовим внутрішньосудинним шунтом. Після відновлення кровоплину швидко стабілізуйте перелом, потім виконайте остаточну реконструкцію артерії.\n\nДля остаточного відновлення розгляньте прямий шов артерії або інтерпозиційну пластику. За BOASt обхідне шунтування розглядають при вибуховій чи балістичній травмі або неможливості анатомічної реконструкції. Після реваскуляризації оцініть потребу у фасціотомії. Якщо від неї відмовилися, задокументуйте обґрунтування та прізвище відповідального хірурга. Організуйте нагляд за пацієнтом у відділенні, де команда вміє розпізнати погіршення перфузії кінцівки.\n\nЗіставте дистальну перфузію після встановлення шунта, після стабілізації скелета та після остаточної реконструкції. Зникнення раніше наявного артеріяльного сигналу вимагає негайної перевірки кровоплину.",
+            "en": "For a devascularised limb following a long bone fracture, use a temporary intravascular shunt as the first operative step to restore flow. Once perfusion returns, stabilise the fracture promptly and then perform definitive arterial reconstruction.\n\nFor definitive repair consider direct arterial suture or an interposition graft. BOASt reserves bypass for blast or ballistic injuries or when anatomical reconstruction is unfeasible. Assess the need for fasciotomy after revascularisation. If it is deferred, document the reason and name the senior decision maker. Arrange ongoing observation by staff trained to detect changes in limb perfusion.\n\nCompare distal perfusion after shunting, skeletal stabilisation and definitive repair. Loss of a previously documented arterial signal requires immediate reassessment of flow."
           },
           "figure": {
             "id": "guide_shunt",
@@ -1580,8 +1599,8 @@
           "en": "Following knee reduction the foot is warm with a weaker palpable pulse than on the contralateral side. Haemodynamics are stable. Which investigation is indicated?"
         },
         "answer": {
-          "uk": "Термінова КТ-ангіографія з одночасним залученням судинної команди. За втрати пульсу, активної кровотечі чи збільшення гематоми перейдіть до негайної ревізії без затримки на візуалізацію.",
-          "en": "Obtain urgent CT angiography with concurrent vascular team activation. Loss of pulse, ongoing haemorrhage or an expanding haematoma warrants immediate exploration without delay for imaging."
+          "uk": "Термінова КТ-ангіографія з одночасним залученням судинного хірурга. Порівняйте пульсацію на обох стопах і зафіксуйте час огляду. Сигнал на доплері не виключає ушкодження підколінної артерії. Якщо пульс зникне, кровотеча триватиме або гематома збільшуватиметься, потрібна негайна ревізія без затримки на візуалізацію.",
+          "en": "Obtain urgent CT angiography and activate vascular surgery in parallel. Compare pedal pulses bilaterally and time-stamp the examination. A Doppler signal cannot exclude popliteal injury. Loss of pulse, ongoing bleeding or an expanding haematoma after realignment warrants immediate exploration without waiting for imaging."
         }
       },
       "imaging": {
@@ -1683,6 +1702,10 @@
           "section": 3,
           "source": 0
         }
+      ],
+      "caseEvidence": [
+        0,
+        1
       ]
     },
     {
@@ -1718,7 +1741,11 @@
         "черезшкірна фіксація",
         "кут Баумана",
         "Baumann angle",
-        "lateral pinning"
+        "lateral pinning",
+        "холодна кисть",
+        "ішемія кисти",
+        "cold pulseless hand",
+        "poorly perfused hand"
       ],
       "sections": [
         {
@@ -1747,8 +1774,8 @@
             "en": "Preoperative skin and peripheral nerve assessment"
           },
           "body": {
-            "uk": "Огляньте шкіру над переднім краєм проксимального фраґмента. Відкритий перелом або загроза некрозу шкіри також вимагають невідкладного втручання. В інших випадках BOAST радить оперувати в день травми.\n\nОцініть кожен нерв окремо. Перевірте чутливість у першому тильному міжпальцевому проміжку, на пучках вказівного пальця та мізинця. Окремо запишіть результати моторних проб.\n\nПроменевий — розгинання великого пальця.\nСерединний — опозиція великого пальця до мізинця.\nПередній міжкістковий — з’єднати кінчики великого й вказівного пальців кільцем. Перевірте згинання їхніх кінцевих фаланг.\nЛіктьовий — відведення пальців.\n\nПозначте неперевірені функції. Повторіть огляд безпосередньо перед операцією.",
-            "en": "Inspect the skin over the anterior edge of the proximal fragment. An open fracture or threatened skin also requires urgent intervention. Otherwise BOAST recommends operating on the day of injury.\n\nAssess each nerve separately. Test sensation in the first dorsal web space and the index and little finger pulps. Record each motor test separately.\n\nRadial — thumb extension.\nMedian — thumb opposition to the little finger.\nAnterior interosseous — make a circle by touching the tips of the thumb and index finger. Check flexion at both terminal joints.\nUlnar — finger abduction.\n\nRecord any functions that could not be tested. Repeat the examination immediately before surgery."
+            "uk": "Огляньте шкіру над переднім краєм проксимального фраґмента. Відкритий перелом або загроза некрозу шкіри також вимагають невідкладного втручання. В інших випадках BOAST радить оперувати в день травми.\n\nОцініть кожен нерв окремо. Перевірте чутливість у першому тильному міжпальцевому проміжку, на пучках вказівного пальця та мізинця. Окремо запишіть результати моторних проб.\n\nПроменевий — розгинання великого пальця.\nСерединний — опозиція великого пальця до мізинця.\nПередній міжкістковий — з’єднати кінчики великого й вказівного пальців кільцем. Перевірте згинання їхніх кінцевих фаланг.\nЛіктьовий — відведення пальців.\n\nПовторіть огляд безпосередньо перед операцією.\n\nЯкщо через біль або вік дитини окрему пробу виконати не вдалося, зазначте причину й повторіть її після знеболення. Не записуйте неперевірену функцію як збережену.",
+            "en": "Inspect the skin over the anterior edge of the proximal fragment. An open fracture or threatened skin also requires urgent intervention. Otherwise BOAST recommends operating on the day of injury.\n\nAssess each nerve separately. Test sensation in the first dorsal web space and the index and little finger pulps. Record each motor test separately.\n\nRadial — thumb extension.\nMedian — thumb opposition to the little finger.\nAnterior interosseous — make a circle by touching the tips of the thumb and index finger. Check flexion at both terminal joints.\nUlnar — finger abduction.\n\nRepeat the examination immediately before surgery.\n\nIf pain or the child’s age prevents a specific test, record the limitation and retry after analgesia. Never document an untested function as normal."
           },
           "emphasis": [
             {
@@ -2068,7 +2095,7 @@
             "en": "4/5 · Divergent lateral pins and dynamic stability testing"
           },
           "body": {
-            "uk": "Першу спицю введіть з бічного виростка через бічну колону до протилежного кортикального шару проксимального фраґмента. Перевірте обидві проєкції. Другу проведіть з окремої бічної точки до присередньої колони. Кожна спиця має утримувати обидва фраґменти.\n\nНа рівні поперечного перелому прагніть розведення понад третину ширини кістки. На бічному знімку виключіть проходження спиці повз проксимальний фраґмент. Перевірте косі проєкції й стабільність під час обережного згинання та розгинання під рентґеноскопією.\n\nЗа нестабільности виправте хід спиці або додайте третю з бічного боку. Якщо потрібна присередня спиця, зменште згинання приблизно до 45°, виконайте міні-доступ і захистіть ліктьовий нерв. Повторіть перевірку.\n\nПри нестабільності на пробі визначте, де саме зміщується фраґмент відносно спиці. Додаткова спиця має захопити кістку в незахищеній колоні. Дублювання невдалої траєкторії не усуває ротаційної нестабільности.",
+            "uk": "Першу спицю введіть з бічного виростка через бічну колону до протилежного кортикального шару проксимального фраґмента. Перевірте обидві проєкції. Другу проведіть з окремої бічної точки до присередньої колони. Кожна спиця має утримувати обидва фраґменти.\n\nНа рівні поперечного перелому прагніть розведення понад третину ширини кістки. На бічному знімку виключіть проходження спиці повз проксимальний фраґмент. Перевірте косі проєкції й стабільність під час обережного згинання та розгинання під флюороскопічним контролем.\n\nЗа нестабільности виправте хід спиці або додайте третю з бічного боку. Якщо потрібна присередня спиця, зменште згинання приблизно до 45°, виконайте міні-доступ і захистіть ліктьовий нерв. Повторіть перевірку.\n\nПри нестабільности на пробі визначте, де саме зміщується фраґмент відносно спиці. Додаткова спиця має захопити кістку в незахищеній колоні. Дублювання невдалої траєкторії не усуває ротаційної нестабільности.",
             "en": "Start the first wire at the lateral condyle and pass through the lateral column to the opposite cortex of the proximal fragment. Check both views. Direct a second wire from a separate lateral start towards the medial column. Each wire must hold both fragments.\n\nAim for separation exceeding one third of the bone width at this transverse fracture. Exclude a wire missing the proximal fragment on the lateral view. Check oblique views and test stability during gentle flexion and extension under fluoroscopy.\n\nIf unstable, redirect a poorly placed wire or add a third lateral wire. If a medial wire is necessary, reduce flexion to about 45°, use a mini-open approach and protect the ulnar nerve. Repeat the stability check.\n\nDuring stress testing identify where the fragment moves relative to the wire. An additional pin should engage bone in the unsupported column. Duplicating a deficient trajectory leaves rotation uncontrolled."
           },
           "emphasis": [
@@ -2265,8 +2292,8 @@
           "en": "After fixation in a child aged 7 years the hand is warm but pulseless. At 30 minutes the fingers are cool and refill is delayed. How does this alter management?"
         },
         "answer": {
-          "uk": "Припиніть спостереження як єдину тактику. Негайно перевірте шину, перфузію й стан м’язових лож, мобілізуйте операційну команду. Стійка ішемія після репозиції вимагає ревізії плечової артерії.",
-          "en": "Observation alone is no longer appropriate. Immediately assess the splint, perfusion and compartments while mobilising the operating team. Persistent ischaemia after reduction requires brachial artery exploration."
+          "uk": "Охолодження пальців і сповільнене капілярне наповнення означають погіршення перфузії. Негайно викличте хірурга з досвідом відновлення дрібних судин і готуйте операційну. Усуньте зовнішнє стиснення та оцініть м’язові ложа. Стійка ішемія після репозиції вимагає негайної ревізії плечової артерії.",
+          "en": "Cool digits and delayed refill indicate deteriorating perfusion. Immediately mobilise theatre and a surgeon skilled in small-vessel repair. Relieve external compression and assess the compartments in parallel. Persistent ischaemia after reduction requires immediate brachial artery exploration."
         }
       },
       "imaging": {
@@ -2370,6 +2397,10 @@
           "section": 9,
           "source": 0
         }
+      ],
+      "caseEvidence": [
+        0,
+        4
       ]
     },
     {
@@ -2405,7 +2436,11 @@
         "draining sinus",
         "deep samples",
         "infected non-union",
-        "implant exchange"
+        "implant exchange",
+        "розхитані ґвинти",
+        "нестабільний фіксатор",
+        "implant loosening",
+        "unstable fixation"
       ],
       "sections": [
         {
@@ -2653,8 +2688,8 @@
           "en": "At 5 months after tibial fixation a sinus communicates with the plate. CRP is normal, the fracture is ununited and two screws are loose. What determines whether DAIR is feasible?"
         },
         "answer": {
-          "uk": "Сполучення нориці з пластиною підтверджує FRI незалежно від СРБ. Потрібні глибокі проби й дебридмент. Розхитані ґвинти вимагають перевірки стабільности. Нестабільну конструкцію замініть із відновленням довжини, осі та ротації. Збереження нестабільного фіксатора при DAIR неприйнятне.",
-          "en": "The sinus communicating with the plate confirms FRI regardless of CRP. Obtain deep samples and debride. Loose screws require assessment of mechanical stability. Exchange an unstable construct and restore length, alignment and rotation. DAIR requires stable fixation."
+          "uk": "Нориця, сполучена з пластиною, підтверджує FRI навіть за нормального СРБ. Для DAIR потрібні стабільна фіксація, прийнятна репозиція, доступ для повного дебридменту й можливість закрити дефект. За нестабільности замініть конструкцію й відновіть вісь, довжину та ротацію. Окремими інструментами візьміть 5 глибоких проб для посіву, а за хронічної інфекції ще 2 для гістології.",
+          "en": "A sinus communicating with the plate confirms FRI even with normal CRP. DAIR requires stable fixation, acceptable reduction, access for thorough debridement and feasible cover. Exchange an unstable construct and restore alignment, length and rotation. Use separate instruments for 5 deep tissue specimens for culture and, in chronic infection, take 2 additional specimens for histology."
         }
       },
       "decision": [
@@ -2727,6 +2762,11 @@
           "section": 4,
           "source": 3
         }
+      ],
+      "caseEvidence": [
+        0,
+        1,
+        3
       ]
     },
     {
@@ -2776,7 +2816,11 @@
         "posterolateral approach",
         "підпірна пластина",
         "incisura",
-        "Cotton test"
+        "Cotton test",
+        "нестабільна вилка",
+        "зсув таранної кістки",
+        "unstable mortise",
+        "standing ankle films"
       ],
       "sections": [
         {
@@ -3260,7 +3304,7 @@
             "en": "6/6 · Syndesmotic stress testing after fixation"
           },
           "body": {
-            "uk": "Після кісткової фіксації отримайте пряму, бічну та проєкцію вилки. Оцініть центрування надп’яткової кістки, симетрію щілини та присередній просвіт. Якщо присередня щілина розширена, перевірте довжину й ротацію малогомілкової кістки, репозицію присередньої кісточки та інтерпозицію тканин.\n\nСтабілізуйте гомілку. Під рентґеноскопією обережно потягніть малогомілкову кістку гачком латерально, окремо оцініть передньозадню рухливість. За патологічного зміщення огляньте вирізку, усуньте інтерпозицію, анатомічно репонуйте малогомілкову кістку. Перевірте положення затискача, щоб не спричинити ротаційного зміщення. Стабілізуйте нестійкий синдесмоз і повторіть пробу.\n\nПри фіксації позиційним ґвинтом утримуйте стопу нейтрально. В описаній AO техніці напрямок свердління паралельний плафону, приблизно на 30° ззаду допереду. Різьба має захопити обидві кістки. Не створюйте ковзного отвору для міжкісткової компресії.\n\nЗбережіть остаточні знімки після зняття затискачів. Запишіть результат проби, стан литкового нерва після пробудження, режим опори й термін огляду рани. Закрийте рану без натягу.\n\nПісля затискання перевірте положення малогомілкової кістки в сагітальній площині. Косий вектор затискача може спричинити її переднє або заднє зміщення попри нормальну ширину вилки. Виправте це до проведення позиційного ґвинта.",
+            "uk": "Після кісткової фіксації отримайте пряму, бічну та проєкцію вилки. Оцініть центрування надп’яткової кістки, симетрію щілини та присередній просвіт. Якщо присередня щілина розширена, перевірте довжину й ротацію малогомілкової кістки, репозицію присередньої кісточки та інтерпозицію тканин.\n\nСтабілізуйте гомілку. Під флюороскопічним контролем обережно потягніть малогомілкову кістку гачком латерально, окремо оцініть передньозадню рухливість. За патологічного зміщення огляньте вирізку, усуньте інтерпозицію, анатомічно репонуйте малогомілкову кістку. Перевірте положення затискача, щоб не спричинити ротаційного зміщення. Стабілізуйте нестійкий синдесмоз і повторіть пробу.\n\nПри фіксації позиційним ґвинтом утримуйте стопу нейтрально. В описаній AO техніці напрямок свердління паралельний плафону, приблизно на 30° ззаду допереду. Різьба має захопити обидві кістки. Не створюйте ковзного отвору для міжкісткової компресії.\n\nЗбережіть остаточні знімки після зняття затискачів. Запишіть результат проби, стан литкового нерва після пробудження, режим опори й термін огляду рани. Закрийте рану без натягу.\n\nПісля затискання перевірте положення малогомілкової кістки в сагітальній площині. Косий вектор затискача може спричинити її переднє або заднє зміщення попри нормальну ширину вилки. Виправте це до проведення позиційного ґвинта.",
             "en": "After bony fixation obtain AP, lateral and mortise views. Assess talar centring, joint space symmetry and medial clear space. Persistent medial widening calls for a check of fibular length and rotation, medial malleolar reduction and tissue interposition.\n\nStabilise the leg. Under fluoroscopy apply gentle lateral traction to the fibula with a hook and separately assess anteroposterior translation. If abnormal motion persists, inspect the incisura, clear interposed tissue and reduce the fibula anatomically. Check clamp orientation to avoid rotational displacement. Stabilise an unstable syndesmosis and repeat testing.\n\nFor a positioning screw keep the ankle neutral. In the AO technique the drill runs parallel to the plafond, about 30° from posterior to anterior. Engage the threads in both bones and avoid a glide hole for lag compression.\n\nSave final images after removing clamps. Record stress findings, sural nerve function on waking, permitted loading and wound review timing. Close without tension.\n\nAfter clamping, verify sagittal fibular position. An oblique clamp vector may translate the fibula anteriorly or posteriorly despite a normal mortise width. Correct this before placing a positioning screw."
           },
           "emphasis": [
@@ -3405,8 +3449,8 @@
           "en": "Initial non-weight-bearing films show an isolated Weber B fracture. On day six, standing films show medial widening with lateral talar shift. Should the same walking plan continue?"
         },
         "answer": {
-          "uk": "Ні. Спершу перевірте якість проєкції. Підтверджене зміщення означає втрату конгруентности під навантаженням. Припиніть навантаження, відновіть і захистіть положення в шині, повторіть нейроваскулярний огляд та терміново перегляньте план фіксації.",
-          "en": "No. Check projection quality first. Confirmed shift represents loss of congruity under load. Stop weight bearing, restore and protect alignment in a splint, repeat the neurovascular examination and urgently review the fixation plan."
+          "uk": "Ні. Припиніть навантаження й перевірте проєкцію гомілковостопної вилки. Підтверджений латеральний зсув таранної кістки під навантаженням свідчить про нестабільність. Відновіть конгруентність і накладіть шину. Повторіть нейроваскулярний огляд, підтвердьте репозицію на знімках до переведення й терміново перегляньте показання до фіксації.",
+          "en": "No. Stop loading and verify the mortise projection. Confirmed lateral talar shift on standing indicates instability. Restore congruity and apply a splint. Repeat the neurovascular examination, verify reduction on radiographs before transfer and urgently reassess the indication for fixation."
         }
       },
       "imaging": {
@@ -3509,6 +3553,10 @@
           "section": 3,
           "source": 0
         }
+      ],
+      "caseEvidence": [
+        0,
+        1
       ]
     },
     {
@@ -3556,7 +3604,11 @@
         "DRUJ",
         "volar locking plate",
         "dorsal tangential view",
-        "FCR"
+        "FCR",
+        "внутрішньосуглобова сходинка",
+        "суглобова сходинка",
+        "articular step",
+        "intraarticular step off"
       ],
       "sections": [
         {
@@ -3767,7 +3819,7 @@
             "en": "2/5 · Restoration of length, tilt and volar contour"
           },
           "body": {
-            "uk": "За потреби позначте рівень променево-зап’ясткового суглоба тонкою голкою під рентґеноскопією. Усуньте інтерпозицію під контролем зору, не відшаровуючи зайвих тканин. Тягою за кисть відновіть довжину. Спрямуйте дистальний фраґмент із тилу в долонний бік, зіставте долонні кортикальні краї.\n\nУтримуйте репозицію тимчасовою спицею поза майбутньою пластиною та траєкторіями ґвинтів. У разі введення через шилоподібний відросток захистіть поверхневу гілку променевого нерва й сухожилки. На прямій проєкції оцініть довжину й променеву інклінацію, на строго бічній — долонний нахил і положення зап’ястка.\n\nПослабте тягу й повторіть контроль. Якщо довжина втрачається, відновіть її та скоригуйте тимчасову фіксацію до свердління.\n\nПеред фіксацією пластини до діяфіза зіставте долонні кортикальні краї. Якщо край зруйнований, перевірте відновлення довжини за ліктьовою варіянтністю та конгруентністю сигмоподібної вирізки, уникаючи надмірної дистракції зап’ястка.",
+            "uk": "За потреби позначте рівень променево-зап’ясткового суглоба тонкою голкою під флюороскопічним контролем. Усуньте інтерпозицію під контролем зору, не відшаровуючи зайвих тканин. Тягою за кисть відновіть довжину. Спрямуйте дистальний фраґмент із тилу в долонний бік, зіставте долонні кортикальні краї.\n\nУтримуйте репозицію тимчасовою спицею поза майбутньою пластиною та траєкторіями ґвинтів. У разі введення через шилоподібний відросток захистіть поверхневу гілку променевого нерва й сухожилки. На прямій проєкції оцініть довжину й променеву інклінацію, на строго бічній — долонний нахил і положення зап’ястка.\n\nПослабте тягу й повторіть контроль. Якщо довжина втрачається, відновіть її та скоригуйте тимчасову фіксацію до свердління.\n\nПеред фіксацією пластини до діяфіза зіставте долонні кортикальні краї. Якщо край зруйнований, перевірте відновлення довжини за ліктьовою варіянтністю та конгруентністю сигмоподібної вирізки, уникаючи надмірної дистракції зап’ястка.",
             "en": "If needed, mark the radiocarpal joint with a fine needle under fluoroscopy. Clear interposed tissue under direct vision and limit stripping. Restore length with longitudinal traction through the hand. Translate the distal fragment volarly with dorsal pressure and match the volar cortical edges.\n\nHold reduction with a temporary wire clear of the planned plate and screw paths. For styloid entry, protect the superficial radial nerve and tendons. Assess length and radial inclination on the frontal image, then volar tilt and carpal alignment on a true lateral.\n\nRelax traction and repeat imaging. If length is lost, restore it and revise provisional fixation before drilling.\n\nMatch the volar cortices before securing the plate to the shaft. If the cortex is deficient, cross-check length against ulnar variance and sigmoid notch congruity while avoiding excessive carpal distraction."
           },
           "emphasis": [
@@ -4112,8 +4164,8 @@
           "en": "A 48-year-old carpenter has 8° of dorsal tilt after reduction, down from 24°. Shortening measures 2 mm but a 3 mm articular step remains. Is correction of the tilt sufficient?"
         },
         "answer": {
-          "uk": "Сходинка 3 мм перевищує поріг AAOS/ASSH. Відновлений нахил не компенсує неконгруентности суглоба. З огляду на навантаження кисти під час роботи розгляньте оперативне відновлення суглобової поверхні. Цільовий термін BOASt — до 72 годин від травми.",
-          "en": "The 3 mm step exceeds the AAOS/ASSH threshold. Correction of tilt leaves articular incongruity. Given the occupational load on the wrist, consider operative restoration of the joint surface. BOASt targets surgery within 72 hours of injury."
+          "uk": "Ні. Сходинка 3 мм перевищує рекомендований AAOS/ASSH поріг у 2 мм для цієї вікової групи. Врахуйте робоче навантаження на кисть і обговоріть оперативне відновлення суглобової поверхні. Якщо закрито відновити конгруентність не вдається, розгляньте відкриту репозицію та внутрішню фіксацію. Для первинної операції при внутрішньосуглобовому переломі BOASt рекомендує термін до 72 год від травми.",
+          "en": "No. The 3 mm step exceeds the AAOS/ASSH threshold of 2 mm for this age group. Discuss operative restoration of the joint surface in light of occupational demands. If closed reduction cannot restore congruity, consider open reduction and internal fixation. When surgery is indicated at presentation for an intra-articular fracture, BOASt advises operating within 72 hours of injury."
         }
       },
       "imaging": {
@@ -4216,6 +4268,10 @@
           "section": 4,
           "source": 1
         }
+      ],
+      "caseEvidence": [
+        0,
+        1
       ]
     },
     {
@@ -4272,7 +4328,11 @@
         "freehand locking",
         "кортикальний місток",
         "сповільнене зрощення",
-        "delayed union"
+        "delayed union",
+        "перекритий кортикальний шар",
+        "оцінка консолідації",
+        "obscured cortex",
+        "tibial consolidation"
       ],
       "sections": [
         {
@@ -4708,7 +4768,7 @@
             "en": "5/5 · Correction of distraction and proximal locking"
           },
           "body": {
-            "uk": "Послабте тягу й перевірте контакт кортикальних країв. Якщо за простого поперечного перелому зберігається діастаз, після дистального блокування й до проксимального обережно підтягніть стрижень проксимально штатним інструментом під рентґеноскопією. Зупиніться після відновлення контакту та довжини. За дефекту кістки чи багатоуламкової зони таке зближення може вкоротити кінцівку.\n\nПеревірте, чи проксимальний кінець не виступає, повторно зіставте ротацію, довжину й вісь. Виконайте проксимальне блокування через напрямник. Після зняття напрямника збережіть знімки коліна, перелому та надп’ятково-гомілкового суглоба у двох проєкціях.\n\nЗадокументуйте вісь і контакт окремо від RUST. Відновіть розсічену зв’язку наколінка, якщо обрали цей шлях. Після закриття повторіть судинно-неврологічний огляд і продовжте нагляд за станом м’язових лож.\n\nПісля компресії порівняйте рівень проксимального кінця стрижня відносно кортикального контуру входу з початковим кадром. Якщо метал виступає, скоригуйте глибину до остаточного блокування та повторіть контроль контакту в переломі.",
+            "uk": "Послабте тягу й перевірте контакт кортикальних країв. Якщо за простого поперечного перелому зберігається діастаз, після дистального блокування й до проксимального обережно підтягніть стрижень проксимально штатним інструментом під флюороскопічним контролем. Зупиніться після відновлення контакту та довжини. За дефекту кістки чи багатоуламкової зони таке зближення може вкоротити кінцівку.\n\nПеревірте, чи проксимальний кінець не виступає, повторно зіставте ротацію, довжину й вісь. Виконайте проксимальне блокування через напрямник. Після зняття напрямника збережіть знімки коліна, перелому та надп’ятково-гомілкового суглоба у двох проєкціях.\n\nЗадокументуйте вісь і контакт окремо від RUST. Відновіть розсічену зв’язку наколінка, якщо обрали цей шлях. Після закриття повторіть судинно-неврологічний огляд і продовжте нагляд за станом м’язових лож.\n\nПісля компресії порівняйте рівень проксимального кінця стрижня відносно кортикального контуру входу з початковим кадром. Якщо метал виступає, скоригуйте глибину до остаточного блокування та повторіть контроль контакту в переломі.",
             "en": "Release traction and inspect cortical contact. For a persistent gap in a simple transverse fracture, after distal locking and before proximal locking, gently backslap the nail with the dedicated instrument under fluoroscopy. Stop once contact and length are restored. Bone loss or comminution can lead to shortening with this manoeuvre.\n\nExclude proximal nail prominence and recheck rotation, length and axis. Lock proximally through the targeting jig. After removing the jig save orthogonal views of the knee, fracture and ankle.\n\nDocument alignment and contact separately from RUST. Repair the patellar tendon if split. Reassess neurovascular status after closure and continue compartment surveillance.\n\nAfter compression compare proximal nail depth relative to the entry cortex with the initial image. If prominent, correct depth before final locking and reassess fracture contact."
           },
           "emphasis": [
@@ -4849,8 +4909,8 @@
           "en": "Medial and posterior callus bridge continuously despite a residual line in the original cortex. Lateral callus is interrupted and anterior callus is absent. What is the RUST total, and what if the posterior cortex is obscured?"
         },
         "answer": {
-          "uk": "Медіально 3, латерально 2, спереду 1, ззаду 3. Сума 9 із 12. Якщо задній шар оцінити неможливо, запишіть лише доступні значення, зазначте обмеження проєкції й не обчислюйте суму.",
-          "en": "Medial 3, lateral 2, anterior 1, posterior 3. Total 9 of 12. If the posterior cortex cannot be assessed, document only the available scores and the projection limitation. Leave the total blank."
+          "uk": "Медіально 3, латерально 2, спереду 1, ззаду 3. Сума 9 із 12. Оцінюйте неперервність кісткового мозоля, навіть якщо в первинному кортикальному шарі ще видно лінію перелому. Якщо задній контур перекритий, запишіть доступні оцінки й причину обмеження. Не обчислюйте суму й не визначайте режим навантаження лише за RUST.",
+          "en": "Medial 3, lateral 2, anterior 1, posterior 3. Total 9 of 12. Judge continuity of the bridging callus even if a line remains in the original cortex. If the posterior cortex is obscured, report the visible cortices and the limitation. Omit the total and avoid using RUST alone to prescribe loading."
         }
       },
       "decision": [
@@ -4924,6 +4984,11 @@
           "section": 5,
           "source": 9
         }
+      ],
+      "caseEvidence": [
+        0,
+        1,
+        2
       ]
     },
     {
@@ -4966,7 +5031,11 @@
         "нейротравма",
         "damage control orthopaedics",
         "TBI",
-        "fibrinogen"
+        "fibrinogen",
+        "транзиторна відповідь",
+        "негативний FAST",
+        "transient responder",
+        "negative FAST"
       ],
       "sections": [
         {
@@ -5109,8 +5178,8 @@
             "en": "Structured trauma team handover"
           },
           "body": {
-            "uk": "Структуруйте передачу за ATMIST. Зазначте вік, час і механізм травми, загрози життю та підозрювані ушкодження. Повідомте показники до і після втручань, оцінку за шкалою Ґлазґо, кількість перелитих компонентів крові, дози й час введення препаратів. Завершіть повідомлення очікуваним часом прибуття й конкретною потребою в операційній, крові або інтервенційному радіологові.",
-            "en": "Use ATMIST. Include age, injury time, mechanism, life threats and suspected injuries. Report observations before and after interventions, GCS, blood components transfused, drug doses and times. Finish with the estimated arrival time and the specific need for theatre, blood or interventional radiology."
+            "uk": "Структуруйте передачу за ATMIST. Зазначте вік, час і механізм травми, загрози життю та підозрювані ушкодження. Повідомте показники до і після втручань, оцінку за шкалою Ґлазґо, кількість перелитих компонентів крові, дози й час введення препаратів. Завершіть повідомлення очікуваним часом прибуття й конкретною потребою в операційній, крові або інтервенційному радіологові.\n\nЗа короткочасної відповіді на трансфузію назвіть тиск до її початку, найвище значення після введення компонентів крові й поточний тиск із часом кожного вимірювання. Передайте ці дані керівнику травматологічної команди.",
+            "en": "Use ATMIST. Include age, injury time, mechanism, life threats and suspected injuries. Report observations before and after interventions, GCS, blood components transfused, drug doses and times. Finish with the estimated arrival time and the specific need for theatre, blood or interventional radiology.\n\nFor a transient responder, give the trauma team leader the pre-transfusion pressure, peak response and current pressure with the time of each measurement."
           },
           "emphasis": [
             {
@@ -5211,8 +5280,8 @@
           "en": "After a collision systolic pressure rises from 74 to 101 mmHg as transfusion starts, then falls to 78 within minutes. FAST is negative. Is transfer to a remote CT suite safe?"
         },
         "answer": {
-          "uk": "Стійкої відповіді немає. Повторіть первинний огляд, перевірте грудну клітку, таз, живіт і стегна. Продовжуйте трансфузію та готуйте невідкладний гемостаз. Зараз потрібні лише дослідження, які визначають найближче втручання.",
-          "en": "The response was transient. Repeat the primary survey and check the chest, pelvis, abdomen and thighs. Continue transfusion and prepare for urgent haemorrhage control. Limit imaging now to tests that determine the immediate intervention."
+          "uk": "Ні. Повторне падіння тиску означає лише тимчасову відповідь на трансфузію. Негативний FAST не виключає внутрішньочеревної чи заочеревинної кровотечі. Продовжуйте трансфузію й готуйте невідкладний гемостаз. Повторно огляньте грудну клітку, живіт, таз і стегна. Обмежте візуалізацію дослідженнями, від яких залежить негайне втручання.",
+          "en": "No. Recurrent hypotension indicates a transient response to transfusion. Negative FAST cannot exclude intraperitoneal or retroperitoneal haemorrhage. Continue transfusion and prepare for urgent haemorrhage control. Reassess the chest, abdomen, pelvis and thighs. Limit imaging to what will direct the immediate intervention."
         }
       },
       "imaging": {
@@ -5314,6 +5383,10 @@
           "section": 5,
           "source": 3
         }
+      ],
+      "caseEvidence": [
+        0,
+        1
       ]
     },
     {
@@ -5352,7 +5425,11 @@
         "цистографія",
         "haematuria",
         "retrograde cystography",
-        "preperitoneal packing"
+        "preperitoneal packing",
+        "зняття бандажа",
+        "прихований діастаз",
+        "binder removal",
+        "masked diastasis"
       ],
       "sections": [
         {
@@ -5515,7 +5592,7 @@
             "en": "Weight-bearing progression and maintenance of reduction"
           },
           "body": {
-            "uk": "Рання мобілізація. Задайте режим опори окремо для кожної кінцівки за типом ушкодження заднього кільця та стабільністю фіксації. Відпрацьовуйте пересаджування без скручування таза.\n\nОднобічна нестабільність. Початковий контакт стопи з опорою обмежте вагою самої кінцівки. За двобічної нестабільности почніть із пересаджування в крісло колісне без навантаження на тазове кільце через нижні кінцівки.\n\nКонтроль кожні 4–6 тижнів. Зіставте положення кільця та імплантатів на серійних знімках із болем і функцією. Кісткові ушкодження зазвичай консолідуються за 6–8 тижнів. При переважно зв’язковій нестабільності захист може знадобитися протягом 3–4 місяців. Втрата репозиції або посилення механічного болю потребують оцінки фіксації до збільшення опори.",
+            "uk": "Рання мобілізація. Задайте режим опори окремо для кожної кінцівки за типом ушкодження заднього кільця та стабільністю фіксації. Відпрацьовуйте пересаджування без скручування таза.\n\nОднобічна нестабільність. Початковий контакт стопи з опорою обмежте вагою самої кінцівки. За двобічної нестабільности почніть із пересаджування в крісло колісне без навантаження на тазове кільце через нижні кінцівки.\n\nКонтроль кожні 4–6 тижнів. Зіставте положення кільця та імплантатів на серійних знімках із болем і функцією. Кісткові ушкодження зазвичай консолідуються за 6–8 тижнів. При переважно зв’язковій нестабільности захист може знадобитися протягом 3–4 місяців. Втрата репозиції або посилення механічного болю потребують оцінки фіксації до збільшення опори.",
             "en": "Early mobilisation. Specify loading for each limb according to posterior ring injury and fixation stability. Practise transfers without pelvic torsion.\n\nUnilateral instability. Limit initial foot contact to the weight of the limb. With bilateral instability begin with wheelchair transfers without loading the ring through the legs.\n\nReview every 4–6 weeks. Compare ring and implant alignment on serial radiographs with pain and function. Bony injuries typically heal in 6–8 weeks. Predominantly ligamentous instability may require protection for 3–4 months. Investigate loss of reduction or increasing mechanical pain before advancing loading."
           },
           "emphasis": [
@@ -5584,8 +5661,8 @@
           "en": "The binder was applied at 06:40 and the patient arrived at 09:10. Circulation stabilised after transfusion. CT in the binder shows no diastasis. When does the 24-hour interval start and is another film needed?"
         },
         "answer": {
-          "uk": "За NICE відлік починається о 06:40. Це граничний інтервал. Після узгодження стабілізації зніміть бандаж щойно це безпечно. За політравми BOAST рекомендує знімок після зняття, бо бандаж міг тимчасово усунути діастаз.",
-          "en": "NICE starts the clock at 06:40. This is an upper limit. Agree on stabilisation and remove the binder as soon as safe. In polytrauma BOAST recommends a post-removal radiograph because the binder may have temporarily reduced the diastasis."
+          "uk": "Відлік за NICE починається о 06:40. Граничний час зняття за цим правилом — 06:40 наступного дня. Узгодьте з хірургом, який лікує переломи таза спосіб стабілізації та зніміть бандаж, щойно це безпечно. Після стабілізації гемодинаміки й зняття бандажа при політравмі BOASt рекомендує знімок таза навіть за негативної КТ. Бандаж міг усунути діастаз.",
+          "en": "The NICE interval starts at 06:40. Its outer limit is 06:40 the following day. Agree a stabilisation plan with the pelvic surgeon and remove the binder as soon as safe. In polytrauma, once haemodynamics are stable and the binder is off, BOASt advises a pelvic radiograph even after negative CT. The binder may have reduced a diastasis."
         }
       },
       "imaging": {
@@ -5688,6 +5765,10 @@
           "section": 4,
           "source": 1
         }
+      ],
+      "caseEvidence": [
+        0,
+        1
       ]
     },
     {
@@ -5731,7 +5812,11 @@
         "композитний трансплантат",
         "composite graft",
         "fingertip amputation",
-        "thumb replantation"
+        "thumb replantation",
+        "субтотальна ампутація",
+        "реваскуляризація пальця",
+        "subtotal amputation",
+        "thumb revascularisation"
       ],
       "sections": [
         {
@@ -5848,8 +5933,8 @@
             "en": "Warm ischaemia and replantation candidacy"
           },
           "body": {
-            "uk": "Час ішемії рахуйте від припинення кровоплину. Окремо вкажіть час до початку охолодження. Для ампутацій кисти й пальців BSSH наводить цілі для виконання реплантації — до 4 годин для сегмента з м’язами і до 24 годин для пальця. Це цільові строки організації операції. Перевищення цих строків саме собою не визначає нежиттєздатности сегмента. Одразу передайте реплантаційному центру окремо тривалість теплої та холодової ішемії.\n\nПріоритетна мікрохірургічна оцінка потрібна при ампутації великого пальця, кількох пальців, кисти на рівні зап’ястка та будь-якого пальця в дитини. Масивне розчавлення, багаторівневе ушкодження одного пальця й грубе забруднення погіршують прогноз. Для ізольованої ампутації пальця в зоні II згиначів зважте, як очікувана рухливість вплине на захват і професійні завдання.\n\nРазом з мікрохірургом і пацієнтом зіставте очікувану функцію після реплантації та після формування кукси. Задокументуйте цілі, обсяг реабілітації й підстави для обраного втручання.",
-            "en": "Count ischaemia from interruption of blood flow. Record the time before cooling separately. For hand and digit injuries BSSH gives reattachment targets of within 4 hours for a part containing muscle and within 24 hours for a digit. These are operative targets. Exceeding them alone cannot establish nonviability. Immediately transmit separate warm and cold ischaemia intervals to the replantation centre.\n\nPrioritise microsurgical assessment of thumb, multiple-digit and wrist-level amputations and any digital amputation in a child. Severe crush, multilevel injury to a single digit and heavy contamination worsen prognosis. In isolated amputation through flexor zone II, consider how the expected arc of motion would affect grip and occupational tasks.\n\nCompare expected function after replantation and revision amputation with the microsurgeon and patient. Document goals, rehabilitation requirements and reasons for the chosen operation."
+            "uk": "Час ішемії рахуйте від припинення кровоплину. Окремо вкажіть час до початку охолодження. Для ампутацій кисти й пальців BSSH наводить цілі для виконання реплантації — до 4 годин для сегмента з м’язами і до 24 годин для пальця. Це цільові строки організації операції. Перевищення цих строків саме собою не визначає нежиттєздатности сегмента. Одразу передайте реплантаційному центру окремо тривалість теплої та холодової ішемії.\n\nПріоритетна мікрохірургічна оцінка потрібна при ампутації великого пальця, кількох пальців, кисти на рівні зап’ястка та будь-якого пальця в дитини. Масивне розчавлення, багаторівневе ушкодження одного пальця й грубе забруднення погіршують прогноз. Для ізольованої ампутації пальця в зоні II згиначів зважте, як очікувана рухливість вплине на захват і професійні завдання.\n\nРазом з мікрохірургом і пацієнтом зіставте очікувану функцію після реплантації та після формування кукси. Задокументуйте цілі, обсяг реабілітації й підстави для обраного втручання.\n\nЯкщо точний час втрати перфузії невідомий, передайте останній підтверджений час збереженого кровоплину й час першого виявлення ішемії. Зазначте, що тривалість ішемії орієнтовна.",
+            "en": "Count ischaemia from interruption of blood flow. Record the time before cooling separately. For hand and digit injuries BSSH gives reattachment targets of within 4 hours for a part containing muscle and within 24 hours for a digit. These are operative targets. Exceeding them alone cannot establish nonviability. Immediately transmit separate warm and cold ischaemia intervals to the replantation centre.\n\nPrioritise microsurgical assessment of thumb, multiple-digit and wrist-level amputations and any digital amputation in a child. Severe crush, multilevel injury to a single digit and heavy contamination worsen prognosis. In isolated amputation through flexor zone II, consider how the expected arc of motion would affect grip and occupational tasks.\n\nCompare expected function after replantation and revision amputation with the microsurgeon and patient. Document goals, rehabilitation requirements and reasons for the chosen operation.\n\nIf onset is uncertain, report when perfusion was last documented and when ischaemia was first identified. Mark the duration as an estimate."
           },
           "emphasis": [
             {
@@ -5967,8 +6052,8 @@
           "en": "A pale thumb remains attached by a narrow tissue bridge after a saw injury. Transfer time is 2 hours. How should the segment be preserved?"
         },
         "answer": {
-          "uk": "Зберегти місток і стабілізувати палець без тракції та ротації. Повторно оцінити перфузію після шинування. Негайно перевести до мікрохірургічного центру для реваскуляризації. Пакування й охолодження показані лише при повній ампутації.",
-          "en": "Preserve the bridge and stabilise the thumb without traction or rotation. Reassess perfusion after splinting. Transfer immediately for microsurgical revascularisation. Reserve bagging and cooling for complete amputation."
+          "uk": "Збережіть тканинний місток, зніміть кільця й зафіксуйте палець без тракції та ротації. Повторно оцініть перфузію після шинування. Негайно узгодьте переведення для мікрохірургічної реваскуляризації. Передайте час травми й очікуваний час прибуття. Пакуйте й охолоджуйте лише повністю відокремлений сегмент.",
+          "en": "Preserve the tissue bridge, remove rings and splint without traction or rotation. Reassess perfusion after splinting. Immediately arrange transfer for microsurgical revascularisation and communicate the injury time and estimated arrival. Reserve bagging and cooling for a completely detached part."
         }
       },
       "decision": [
@@ -6042,6 +6127,11 @@
           "section": 4,
           "source": 2
         }
+      ],
+      "caseEvidence": [
+        2,
+        5,
+        6
       ]
     },
     {
@@ -6087,7 +6177,11 @@
         "тривале стиснення",
         "anuria",
         "rebound hyperkalaemia",
-        "compartment pressure"
+        "compartment pressure",
+        "рецидив гіперкаліємії",
+        "відтермінована гіпоглікемія",
+        "rebound hyperkalemia",
+        "delayed hypoglycaemia"
       ],
       "sections": [
         {
@@ -6338,8 +6432,8 @@
           "en": "After limb release K⁺ is 6.8 mmol/L without typical ECG changes. One hour after treatment K⁺ is 5.4 mmol/L and there is no urine output. Can monitoring stop?"
         },
         "answer": {
-          "uk": "Ні. Переміщення калію в клітини тимчасове. Продовжуйте моніторинг ритму, калію та глікемії, перевірте катетер і баланс рідини. Терміново узгодьте з нефрологом потребу в діялізі та переведення. Не намагайтеся відновити діурез безперервним збільшенням інфузії.",
-          "en": "No. The intracellular shift is temporary. Continue rhythm, potassium and glucose monitoring and check the catheter and fluid balance. Urgently discuss dialysis needs and transfer with nephrology. Avoid escalating fluid indefinitely to force urine output."
+          "uk": "Ні. Калій може знову зрости. Продовжуйте моніторинг ритму. Наступна перевірка K⁺ потрібна через 2 год від початку лікування або негайно за погіршення. Якщо ввели інсулін із глюкозою, наступний контроль глікемії після першої години — на 90-й хвилині. Перевірте катетер і водний баланс, негайно узгодьте з нефрологом потребу в діялізі та переведенні. Не форсуйте діурез нарощуванням інфузії.",
+          "en": "No. Potassium may rebound. Maintain rhythm monitoring. Recheck K⁺ at 2 hours from treatment, immediately if deteriorating. If insulin–glucose was given, the next glucose check after the first hour is at 90 minutes. Check catheter patency and fluid balance. Urgently discuss dialysis and transfer with nephrology. Avoid escalating fluids to force urine output."
         }
       },
       "decision": [
@@ -6411,6 +6505,11 @@
           "section": 4,
           "source": 3
         }
+      ],
+      "caseEvidence": [
+        3,
+        1,
+        2
       ]
     },
     {
@@ -6461,7 +6560,12 @@
         "суха пункція",
         "Гехтер",
         "кристалічний артрит",
-        "crystal arthritis"
+        "crystal arthritis",
+        "фарбування за Грамом",
+        "гемокультури",
+        "Gram stain",
+        "blood cultures",
+        "фарбування за Ґрамом"
       ],
       "sections": [
         {
@@ -6553,8 +6657,8 @@
             "en": "Synovial microbiology and interpretation of the cell count"
           },
           "body": {
-            "uk": "За малого об’єму аспірату першочергове завдання — ідентифікація збудника, зокрема посів. Далі визначте кількість лейкоцитів і частку нейтрофілів, потім дослідіть кристали у поляризованому світлі.\n\nПонад 50 000 лейкоцитів/мкл підвищує ймовірність інфекції, але не підтверджує її самостійно. Менше ніж 25 000/мкл знижує ймовірність, однак не виключає інфекції. За імуносупресії ці пороги менш надійні. Негативне забарвлення за Ґрамом і виявлення кристалів не дають підстав припинити обстеження за високої клінічної підозри.\n\nВисока частка нейтрофілів підвищує ймовірність інфекції. Надійного граничного відсотка для її підтвердження або виключення немає. Після попереднього курсу антибіотиків окремо зазначте час останньої дози.",
-            "en": "With limited aspirate volume prioritise pathogen identification including culture, followed by white cell count and neutrophil percentage, then polarised light microscopy for crystals.\n\nMore than 50 000 white cells/µL increases the likelihood of infection but cannot establish it alone. Fewer than 25 000/µL lowers the likelihood without excluding infection. These thresholds are less reliable during immunosuppression. A negative Gram stain or the presence of crystals cannot close the investigation when clinical suspicion remains high.\n\nA high neutrophil fraction increases the likelihood of infection. No validated percentage reliably confirms or excludes the diagnosis. Record the last dose time if antibiotics preceded aspiration."
+            "uk": "За малого об’єму аспірату першочергове завдання — ідентифікація збудника, зокрема посів. Далі визначте кількість лейкоцитів і частку нейтрофілів, потім дослідіть кристали у поляризованому світлі.\n\nПонад 50 000 лейкоцитів/мкл підвищує ймовірність інфекції, але не підтверджує її самостійно. Менше ніж 25 000/мкл знижує ймовірність, однак не виключає інфекції. За імуносупресії ці пороги менш надійні. Негативне забарвлення за Ґрамом і виявлення кристалів не дають підстав припинити обстеження за високої клінічної підозри.\n\nВисока частка нейтрофілів підвищує ймовірність інфекції. Надійного граничного відсотка для її підтвердження або виключення немає. Після попереднього курсу антибіотиків окремо зазначте час останньої дози.\n\nСкеруйте щонайменше 1 мл синовіяльної рідини на посів у стерильній пробірці, якщо об’єм дозволяє. Після відбору на посів, цитоз і кристали внесіть залишок у флакони для гемокультур. За високої підозри й негативного посіву на 7-му добу обговоріть із лабораторією подовження інкубації до 10–14 діб.",
+            "en": "With limited aspirate volume prioritise pathogen identification including culture, followed by white cell count and neutrophil percentage, then polarised light microscopy for crystals.\n\nMore than 50 000 white cells/µL increases the likelihood of infection but cannot establish it alone. Fewer than 25 000/µL lowers the likelihood without excluding infection. These thresholds are less reliable during immunosuppression. A negative Gram stain or the presence of crystals cannot close the investigation when clinical suspicion remains high.\n\nA high neutrophil fraction increases the likelihood of infection. No validated percentage reliably confirms or excludes the diagnosis. Record the last dose time if antibiotics preceded aspiration.\n\nIf volume allows, send at least 1 mL of synovial fluid for culture in a sterile tube. After reserving samples for culture, cell count and crystals, inoculate remaining fluid into blood culture bottles. With strong suspicion and negative cultures at 7 days, discuss extending incubation to 10–14 days with microbiology."
           },
           "emphasis": [
             {
@@ -7094,8 +7198,8 @@
           "en": "An immunosuppressed patient presents with an acutely swollen knee. Aspirate shows 21 000 white cells/µL, urate crystals and a negative Gram stain. Is treating gout alone sufficient?"
         },
         "answer": {
-          "uk": "Кристали уратів не виключають супутньої бактеріальної інфекції. При імуносупресії синовіяльний цитоз менш надійний. Перевірте посів аспірату та ознаки сепсису. За стійкої підозри після забору проб розпочніть емпіричну терапію й організуйте санацію без очікування остаточної відповіді лабораторії.",
-          "en": "Urate crystals can coexist with bacterial arthritis. Synovial cell counts are less reliable in immunosuppression. Verify aspirate culture submission and assess for sepsis. With persistent suspicion after sampling, start empirical therapy and arrange source control without awaiting final results."
+          "uk": "Ні. Кристали уратів і негативне фарбування за Ґрамом не виключають інфекції. При імуносупресії пороги синовіяльного цитозу ненадійні. Переконайтеся, що аспірат скеровано на посів. За гарячки чи підозри на бактеріємію або сепсис візьміть щонайменше 2 комплекти гемокультур, якщо це не затримає лікування. За стійкої підозри розпочніть емпіричну терапію й організуйте санацію. При сепсисі антибіотик введіть негайно.",
+          "en": "No. Urate crystals and a negative Gram stain cannot exclude infection. Synovial cell count thresholds are unreliable in immunosuppression. Confirm aspirate culture submission. With fever or suspected bacteraemia or sepsis, obtain at least 2 sets of blood cultures if this does not delay treatment. If suspicion persists, start empirical therapy and arrange source control. In sepsis give antibiotics immediately."
         }
       },
       "decision": [
@@ -7167,6 +7271,9 @@
           "section": 5,
           "source": 0
         }
+      ],
+      "caseEvidence": [
+        0
       ]
     },
     {
@@ -7205,7 +7312,11 @@
         "second look",
         "GAS",
         "міонекроз",
-        "myonecrosis"
+        "myonecrosis",
+        "проксимальне поширення",
+        "повторний дебридмент",
+        "spreading induration",
+        "repeat debridement"
       ],
       "sections": [
         {
@@ -7484,8 +7595,8 @@
           "en": "At 4 hours after debridement noradrenaline requirements are rising and induration is spreading proximally. How should this affect the second look scheduled for tomorrow?"
         },
         "answer": {
-          "uk": "Негайна повторна ревізія з оцінкою проксимального поширення вздовж фасцій і висіченням залишкових некрозів. Одночасно перевірте адекватність антибіотикотерапії й виключіть інші причини шоку.",
-          "en": "Re-explore immediately for proximal fascial extension and excise residual necrotic tissue. Assess antimicrobial adequacy and other causes of shock in parallel."
+          "uk": "Негайно поверніть пацієнта до операційної. Зростання потреби у вазопресорі разом із поширенням індурації вказує на можливе прогресування інфекції. Простежте поширення вздовж фасцій проксимально, візьміть глибокі проби й висічіть залишкові некрози. Паралельно продовжуйте протишокову терапію, перевірте адекватність антибіотиків та інші причини шоку.",
+          "en": "Return to theatre immediately. Escalating vasopressor requirements together with spreading induration suggest progression. Explore proximally along the fascia, obtain deep specimens and excise residual necrosis. Continue resuscitation, review antimicrobial coverage and assess other causes of shock in parallel."
         }
       },
       "imaging": {
@@ -7588,6 +7699,11 @@
           "section": 4,
           "source": 0
         }
+      ],
+      "caseEvidence": [
+        12,
+        0,
+        1
       ]
     },
     {
@@ -7640,7 +7756,11 @@
         "лінія Шентона",
         "Шентон",
         "передній вивих плеча",
-        "anterior shoulder dislocation"
+        "anterior shoulder dislocation",
+        "судоми",
+        "блок зовнішньої ротації",
+        "seizure",
+        "locked posterior dislocation"
       ],
       "sections": [
         {
@@ -7734,8 +7854,8 @@
             "en": "Shoulder dislocation, direction of displacement and associated injuries"
           },
           "body": {
-            "uk": "Передній вивих. Після відведення та зовнішньої ротації перевірте положення головки на справжній прямій та аксилярній проєкціях. Виключіть перелом великого горбка й шийки. При неускладненому вивиху виконайте обережне закрите вправлення зі знеболенням. Уникайте важільного зусилля та опори п’ятою в пахву. При збереженій слабкості відведення після вправлення оцініть функцію пахвового нерва й цілісність ротаторної манжети.\n\nЗадній вивих. Оцініть чутливість над латеральною поверхнею дельтоподібного м’яза й за можливости його скорочення. Коли рука приведена, ротована досередини і зовнішня ротація заблокована, запідозріть задній вивих, особливо після судом. На прямому знімку округла тінь головки без чіткого профілю горбків відображає внутрішню ротацію. Для визначення напрямку вивиху потрібна додаткова проєкція.\n\nПеревірте положення головки відносно суглобової западини в аксилярній або лопатковій Y-проєкції. За супутнього перелому хірургічної шийки утримайтеся від силових маніпуляцій і визначте показання до відкритої репозиції та фіксації. Після вправлення іммобілізуйте плече, повторіть огляд нервів і судин та підтвердьте положення на знімках.",
-            "en": "Anterior dislocation. After an abduction and external rotation injury locate the head on true AP and axillary views. Exclude greater tuberosity and neck fractures. Use gentle closed reduction with analgesia for an uncomplicated dislocation. Avoid forceful leverage or heel pressure in the axilla. If abduction remains weak after reduction, assess axillary nerve function and rotator cuff integrity.\n\nPosterior dislocation. Check sensation over the lateral deltoid and, if possible, deltoid contraction. With an adducted, internally rotated arm and blocked external rotation, suspect posterior dislocation, particularly after a seizure. On the AP view a rounded head silhouette with loss of the tuberosity profiles reflects internal rotation. Confirm the direction of displacement on an additional projection.\n\nCheck the position of the humeral head relative to the glenoid on an axillary or scapular Y view. With a surgical neck fracture avoid forceful manipulation and evaluate the need for open reduction and fixation. After reduction immobilise the shoulder, repeat neurovascular checks and confirm alignment on radiographs."
+            "uk": "Передній вивих. Після відведення та зовнішньої ротації перевірте положення головки на справжній прямій та аксилярній проєкціях. Виключіть перелом великого горбка й шийки. При неускладненому вивиху виконайте обережне закрите вправлення зі знеболенням. Уникайте важільного зусилля та опори п’ятою в пахву. При збереженій слабкості відведення після вправлення оцініть функцію пахвового нерва й цілісність ротаторної манжети.\n\nЗадній вивих. Оцініть чутливість над латеральною поверхнею дельтоподібного м’яза й за можливости його скорочення. Коли рука приведена, ротована досередини і зовнішня ротація заблокована, запідозріть задній вивих, особливо після судом. На прямому знімку округла тінь головки без чіткого профілю горбків відображає внутрішню ротацію. Для визначення напрямку вивиху потрібна додаткова проєкція.\n\nПеревірте положення головки відносно суглобової западини в аксилярній або лопатковій Y-проєкції. За супутнього перелому хірургічної шийки утримайтеся від силових маніпуляцій і визначте показання до відкритої репозиції та фіксації. Після вправлення іммобілізуйте плече, повторіть огляд нервів і судин та підтвердьте положення на знімках.\n\nПісля судом огляньте обидва плеча, навіть за скарг лише з одного боку. За двобічного вивиху порівняння з протилежним плечем може ввести в оману.",
+            "en": "Anterior dislocation. After an abduction and external rotation injury locate the head on true AP and axillary views. Exclude greater tuberosity and neck fractures. Use gentle closed reduction with analgesia for an uncomplicated dislocation. Avoid forceful leverage or heel pressure in the axilla. If abduction remains weak after reduction, assess axillary nerve function and rotator cuff integrity.\n\nPosterior dislocation. Check sensation over the lateral deltoid and, if possible, deltoid contraction. With an adducted, internally rotated arm and blocked external rotation, suspect posterior dislocation, particularly after a seizure. On the AP view a rounded head silhouette with loss of the tuberosity profiles reflects internal rotation. Confirm the direction of displacement on an additional projection.\n\nCheck the position of the humeral head relative to the glenoid on an axillary or scapular Y view. With a surgical neck fracture avoid forceful manipulation and evaluate the need for open reduction and fixation. After reduction immobilise the shoulder, repeat neurovascular checks and confirm alignment on radiographs.\n\nAfter a seizure, examine both shoulders even with unilateral symptoms. Bilateral dislocation can make comparison with the opposite shoulder misleading."
           },
           "emphasis": [
             {
@@ -8280,6 +8400,10 @@
         {
           "label": "Indian Journal of Orthopaedics · Incongruent hip reduction, prospective series of 117 dislocations",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3004076/"
+        },
+        {
+          "label": "Bilateral anterior shoulder dislocation · Systematic review, post-seizure assessment (2024)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11134261/"
         }
       ],
       "reviewed": "2026-12-20",
@@ -8289,8 +8413,8 @@
           "en": "After a seizure a patient holds the arm against the trunk. The AP film shows no obvious dislocation, but passive external rotation is blocked. Is a sling and outpatient review enough?"
         },
         "answer": {
-          "uk": "Підозра на заблокований задній вивих плеча. Виконайте аксилярну або лопаткову Y-проєкцію, перевірте функцію пахвового нерва. За механічного блоку виключіть супутній перелом і зачеплення імпресійного дефекту на КТ до повторної спроби вправлення.",
-          "en": "Suspect a locked posterior shoulder dislocation. Obtain an axillary or scapular Y view and assess axillary nerve function. With a mechanical block use CT to evaluate associated fracture and engagement of an impaction defect before further reduction attempts."
+          "uk": "Ні. Підозрюйте заблокований задній вивих плеча. Оцініть скорочення дельтоподібного м’яза, чутливість над його бічною поверхнею й дистальний пульс. Отримайте аксилярну або лопаткову Y-проєкцію. За механічного блоку не форсуйте зовнішню ротацію. Терміново виконайте КТ, щоб оцінити супутній перелом і зачеплення імпресійного дефекту за край гленоїда до подальших маніпуляцій.",
+          "en": "No. Suspect a locked posterior shoulder dislocation. Check deltoid contraction, sensation over the lateral deltoid and distal pulses. Obtain an axillary or scapular Y view. Avoid forcing external rotation against a mechanical block. Before further manipulation, obtain urgent CT to assess associated fractures and engagement of an impaction defect on the glenoid rim."
         }
       },
       "imaging": {
@@ -8393,6 +8517,11 @@
           "section": 3,
           "source": 3
         }
+      ],
+      "caseEvidence": [
+        4,
+        5,
+        9
       ]
     },
     {
@@ -8443,7 +8572,11 @@
         "BCVI",
         "хребтова артерія",
         "transverse foramen",
-        "vertebral artery injury"
+        "vertebral artery injury",
+        "наростання слабкости",
+        "неврологічний дефіцит",
+        "progressive weakness",
+        "neurological deterioration"
       ],
       "sections": [
         {
@@ -9106,8 +9239,8 @@
           "en": "Following cervical hyperextension wrist extension falls from grade 4 to grade 2 in one hour. CT shows no fracture. Local MRI is unavailable until tomorrow. What warrants immediate transfer?"
         },
         "answer": {
-          "uk": "Прогресування моторного дефіциту при ймовірній компресії спинного мозку. Повторіть огляд із фіксацією часу, перевірте вентиляцію й перфузію. Збережіть обмеження рухів, передайте КТ і динаміку оглядів до спінального центру та організуйте невідкладне переведення для МРТ і декомпресії за показаннями.",
-          "en": "Progressive motor loss with possible cord compression warrants immediate transfer. Repeat and time the examination, check ventilation and perfusion and maintain motion restriction. Send CT and serial findings to the spine centre and arrange emergency transfer for MRI and decompression if indicated."
+          "uk": "Наростання слабкости вимагає невідкладного переведення для МРТ та оцінки показань до декомпресії навіть за відсутности перелому на КТ. Негайно зв’яжіться зі спінальним центром. До виїзду передайте знімки, час і результати кожного неврологічного огляду. Обмежте рухи хребта й забезпечте безперервний контроль дихання та гемодинаміки під час транспортування.",
+          "en": "Progressive weakness warrants emergency transfer for MRI and assessment for decompression even without a fracture on CT. Contact the spine centre immediately. Send images and timed serial neurological findings before departure. Maintain spinal motion restriction and continuous respiratory and haemodynamic monitoring during transport."
         }
       },
       "imaging": {
@@ -9209,6 +9342,11 @@
           "section": 1,
           "source": 1
         }
+      ],
+      "caseEvidence": [
+        0,
+        1,
+        2
       ]
     },
     {
@@ -9240,7 +9378,11 @@
         "цементування",
         "канюльовані ґвинти",
         "цементована ніжка",
-        "bone cement implantation syndrome"
+        "bone cement implantation syndrome",
+        "прихований перелом шийки стегна",
+        "пахвинний біль",
+        "occult femoral neck fracture",
+        "groin pain"
       ],
       "sections": [
         {
@@ -9328,8 +9470,8 @@
             "en": "Persistent suspicion of fracture after negative radiographs"
           },
           "body": {
-            "uk": "Якщо на якісних знімках перелому не видно, а підозра зберігається, призначте МРТ. Якщо вона протипоказана або недоступна протягом 24 годин, розгляньте КТ. За стійкої підозри після негативної КТ організуйте МРТ за відсутности протипоказань.\n\nЗа відсутности обох методів забезпечте захищене переміщення без опори на уражену кінцівку, знеболення та переведення для уточнення діягнозу. Пробна ходьба не замінює візуалізації.",
-            "en": "If adequate radiographs are negative but suspicion persists, request MRI. Consider CT if MRI is contraindicated or unavailable within 24 hours. If clinical concern persists after negative CT, arrange MRI if feasible.\n\nIf neither is available, protect the limb from loading during transfers, provide analgesia and arrange transfer for imaging. A walking trial cannot clear a suspected fracture."
+            "uk": "Якщо на якісних знімках перелому не видно, а підозра зберігається, призначте МРТ. Якщо вона протипоказана або недоступна протягом 24 годин, розгляньте КТ. За стійкої підозри після негативної КТ організуйте МРТ за відсутности протипоказань.\n\nЗа відсутности обох методів забезпечте захищене переміщення без опори на уражену кінцівку, знеболення та переведення для уточнення діягнозу. Пробна ходьба не замінює візуалізації.\n\nДо уточнення діягнозу передайте сестринській команді режим розвантаження та спосіб безпечного переміщення пацієнта. При плануванні виписки перевірте, чи з’ясовано причину стійкої неможливости опори.",
+            "en": "If adequate radiographs are negative but suspicion persists, request MRI. Consider CT if MRI is contraindicated or unavailable within 24 hours. If clinical concern persists after negative CT, arrange MRI if feasible.\n\nIf neither is available, protect the limb from loading during transfers, provide analgesia and arrange transfer for imaging. A walking trial cannot clear a suspected fracture.\n\nUntil the diagnosis is established, hand over weight-bearing restrictions and assisted transfer arrangements to nursing staff. Before discharge, account for any persistent inability to bear weight."
           },
           "emphasis": [
             {
@@ -9515,8 +9657,8 @@
           "en": "An 81-year-old woman initially mobilised after a fall. Groin pain now prevents standing. Initial radiographs are negative and MRI is available in 3 days. Which imaging pathway is indicated?"
         },
         "answer": {
-          "uk": "Розвантаження, аналгезія та невідкладна КТ. За негативної КТ й стійкої клінічної підозри зберігати режим без опори до МРТ та повторного огляду.",
-          "en": "Institute non-weight-bearing precautions and analgesia. Obtain CT now. If CT is negative but suspicion persists, maintain protection pending MRI and reassessment."
+          "uk": "Забезпечте знеболення та розвантаження кінцівки. МРТ недоступна в межах 24 год, тому виконайте КТ зараз. Якщо КТ негативна, а пахвинний біль і неможливість опори зберігаються, продовжуйте розвантаження й організуйте МРТ. Здатність ходити одразу після падіння не виключає вколоченого перелому.",
+          "en": "Give analgesia and keep weight off the limb. MRI is unavailable within 24 hours, so obtain CT now. If CT is negative but groin pain and inability to bear weight persist, maintain protection and arrange MRI. Walking immediately after the fall does not exclude an impacted fracture."
         }
       },
       "decision": [
@@ -9589,6 +9731,10 @@
           "section": 4,
           "source": 2
         }
+      ],
+      "caseEvidence": [
+        0,
+        4
       ]
     },
     {
@@ -9619,7 +9765,11 @@
         "варус",
         "31A2",
         "31A3",
-        "цефаломедулярний стрижень"
+        "цефаломедулярний стрижень",
+        "шкірна складка",
+        "артефакт проєкції",
+        "skin fold",
+        "projection artefact"
       ],
       "sections": [
         {
@@ -9890,8 +10040,8 @@
           "en": "Following a fall, weight bearing is impossible. An AP lucency extends beyond the femoral cortex. How should an underlying fracture be excluded?"
         },
         "answer": {
-          "uk": "Оцінити обидва кортикальні контури й трабекули в прицільних проєкціях. За негативної рентгенографії та стійкої підозри зберігати розвантаження до МРТ. Якщо МРТ протипоказана або недоступна в межах 24 год, розглянути КТ.",
-          "en": "Examine both cortices and trabecular continuity on dedicated views. Maintain non-weight-bearing precautions and obtain MRI if suspicion persists despite negative radiographs. Consider CT if MRI is contraindicated or unavailable within 24 h."
+          "uk": "Продовження лінії поза кісткою може відповідати шкірній складці. На прямій і бічній проєкціях окремо простежте обидва кортикальні контури, трабекули й бічну стінку. Якщо знімки належної якости негативні, а підозра зберігається, виключіть навантаження й організуйте МРТ. Якщо МРТ протипоказана чи недоступна в межах 24 год, розгляньте КТ.",
+          "en": "A line extending beyond bone may reflect a skin fold. On AP and lateral views, independently trace both cortices, the trabeculae and the lateral wall. If adequate radiographs are negative but suspicion persists, keep weight off the limb and arrange MRI. Consider CT if MRI is contraindicated or unavailable within 24 hours."
         }
       },
       "decision": [
@@ -9964,6 +10114,11 @@
           "section": 4,
           "source": 4
         }
+      ],
+      "caseEvidence": [
+        0,
+        3,
+        4
       ]
     },
     {
@@ -9990,7 +10145,11 @@
         "bridging plate",
         "мостоподібна пластина",
         "незрощення ключиці",
-        "clavicle nonunion"
+        "clavicle nonunion",
+        "загроза перфорації",
+        "натяг шкіри",
+        "skin tenting",
+        "threatened skin"
       ],
       "sections": [
         {
@@ -10261,8 +10420,8 @@
           "en": "Closed displaced fracture with fixed blanched skin over the medial fragment and a palpable radial pulse. How urgent is intervention?"
         },
         "answer": {
-          "uk": "Негайно розвантажити шкіру, підтримати кінцівку та визначити спосіб термінової репозиції й стабілізації. Дистальна пульсація не виключає локальної ішемії шкіри.",
-          "en": "Offload the skin, support the limb and plan urgent reduction and stabilisation. Distal pulsation does not exclude focal skin ischaemia."
+          "uk": "Шкірі загрожує некроз і перфорація. Негайно підтримайте лікоть, зменште натяг шкіри та організуйте термінову репозицію й стабілізацію. Повторно оцініть колір і рухомість шкіри, функцію плечового сплетення та кровообіг кисти. Збережений пульс на променевій артерії не виключає локальної ішемії шкіри.",
+          "en": "The skin is at risk of necrosis and perforation. Support the elbow, relieve skin tension and arrange urgent reduction and stabilisation. Reassess skin colour and mobility, brachial plexus function and hand perfusion. A palpable radial pulse cannot exclude local skin ischaemia."
         }
       },
       "decision": [
@@ -10336,6 +10495,10 @@
           "section": 4,
           "source": 4
         }
+      ],
+      "caseEvidence": [
+        2,
+        3
       ]
     },
     {
@@ -10364,7 +10527,11 @@
         "scapholunate ligament",
         "DISI",
         "незрощення човноподібної кістки",
-        "scaphoid nonunion"
+        "scaphoid nonunion",
+        "прихований перелом зап’ястка",
+        "вісь човноподібної кістки",
+        "occult scaphoid",
+        "scaphoid axis"
       ],
       "sections": [
         {
@@ -10457,7 +10624,7 @@
             "en": "MRI and CT for occult and radiographically visible fractures"
           },
           "body": {
-            "uk": "За BSSH виконайте щонайменше 4 проєкції — задньопередню, бічну, косу в напівпронації та спеціальну з виведенням човноподібної кістки на повну довжину.\n\nЗнімки негативні, підозра зберігається. Іммобілізуйте зап’ясток шиною. Організуйте ранню МРТ або фаховий огляд протягом 1 тижня. Без чіткого альтернативного діягнозу узгодьте остаточний план із МРТ або КТ протягом 2 тижнів від звернення. Якщо обидва методи недоступні, зберігайте іммобілізацію до візуалізації в закладі з відповідним оснащенням.\n\nМРТ без ознак перелому. Виключіть ушкодження човноподібно-півмісяцевої зв’язки, особливо за тильно-променевого болю при навантаженні. За клінічної нестабільности організуйте невідкладний огляд хірургом кисти. Якщо іншої травми, що потребує захисту, немає, розпочніть рухи в зап’ястку. За збереження симптомів повторіть огляд через 3–4 тижні від травми.\n\nПідтверджений перелом. Накладіть лонгету нижче ліктя. Для оцінки зміщення виконайте КТ із реконструкціями вздовж довгої осі човноподібної кістки у двох взаємно перпендикулярних площинах. Для стабільного перелому організуйте профільний огляд через 7–14 днів від звернення. При нестабільності чи значному зміщенні прискорте огляд.",
+            "uk": "За BSSH виконайте щонайменше 4 проєкції — задньопередню, бічну, косу в напівпронації та спеціальну з виведенням човноподібної кістки на повну довжину.\n\nЗнімки негативні, підозра зберігається. Іммобілізуйте зап’ясток шиною. Організуйте ранню МРТ або фаховий огляд протягом 1 тижня. Без чіткого альтернативного діягнозу узгодьте остаточний план із МРТ або КТ протягом 2 тижнів від звернення. Якщо обидва методи недоступні, зберігайте іммобілізацію до візуалізації в закладі з відповідним оснащенням.\n\nМРТ без ознак перелому. Виключіть ушкодження човноподібно-півмісяцевої зв’язки, особливо за тильно-променевого болю при навантаженні. За клінічної нестабільности організуйте невідкладний огляд хірургом кисти. Якщо іншої травми, що потребує захисту, немає, розпочніть рухи в зап’ястку. За збереження симптомів повторіть огляд через 3–4 тижні від травми.\n\nПідтверджений перелом. Накладіть лонгету нижче ліктя. Для оцінки зміщення виконайте КТ із реконструкціями вздовж довгої осі човноподібної кістки у двох взаємно перпендикулярних площинах. Для стабільного перелому організуйте профільний огляд через 7–14 днів від звернення. При нестабільности чи значному зміщенні прискорте огляд.",
             "en": "BSSH advises at least 4 views — PA, lateral, semipronated oblique and an elongated scaphoid view.\n\nNegative films with persistent suspicion. Splint the wrist. Arrange early MRI or specialist assessment within 1 week. Without a clear alternative diagnosis, establish a definitive plan including MRI or CT within 2 weeks of presentation. If neither is available locally, maintain immobilisation and arrange imaging at an equipped centre.\n\nMRI negative for fracture. Assess the scapholunate ligament, especially with load-related dorsoradial pain. Clinical instability warrants urgent hand surgery assessment. If no other injury requires protection, start wrist motion. For persisting symptoms repeat the examination at 3–4 weeks from injury.\n\nRadiographically confirmed fracture. Apply a below-elbow backslab. Assess displacement on CT with orthogonal sagittal and coronal reconstructions aligned to the scaphoid long axis. Arrange specialist review at 7–14 days from presentation for a stable fracture. Expedite review for instability or substantial displacement."
           },
           "emphasis": [
@@ -10652,8 +10819,8 @@
           "en": "Snuffbox tenderness after a fall accompanies an equivocal lucency adjacent to the capitate. How should an occult fracture be managed?"
         },
         "answer": {
-          "uk": "Іммобілізація зап’ястка й рання МРТ. За відсутности альтернативного діягнозу визначити остаточну тактику з МРТ або КТ у межах 2 тижнів. На ілюстрації через 12 днів видно раніше непомітну лінію перелому.",
-          "en": "Immobilise the wrist and obtain early MRI. In the absence of another diagnosis establish a definitive plan with MRI or CT within 2 weeks. In this series, the initially occult fracture is conspicuous at 12 days."
+          "uk": "Іммобілізуйте зап’ясток і організуйте ранню МРТ. За відсутности іншого діягнозу визначте тактику з МРТ або КТ у межах 2 тижнів від звернення. Якщо перелом уже видно, виміряйте зміщення на КТ у площинах уздовж довгої осі човноподібної кістки. Видима на 12-й день лінія в цьому прикладі не є підставою відкладати обстеження.",
+          "en": "Splint the wrist and arrange early MRI. Without another diagnosis, establish a plan including MRI or CT within 2 weeks of presentation. If a fracture is already visible, assess displacement on CT reformatted along the long axis of the scaphoid. Visibility on day 12 in this example is no reason to defer imaging."
         }
       },
       "decision": [
@@ -10726,6 +10893,11 @@
           "section": 4,
           "source": 0
         }
+      ],
+      "caseEvidence": [
+        0,
+        2,
+        4
       ]
     },
     {
@@ -10743,7 +10915,15 @@
         "extensor mechanism",
         "tension band",
         "Kirschner",
-        "розгинальний апарат"
+        "розгинальний апарат",
+        "суглобова сходинка",
+        "спиці Кіршнера",
+        "стягувальна петля",
+        "перелом надколінка",
+        "articular step",
+        "K-wire",
+        "figure of eight",
+        "patellar fracture"
       ],
       "sections": [
         {
@@ -10997,7 +11177,7 @@
             "en": "Bracing, flexion and extensor lag surveillance"
           },
           "body": {
-            "uk": "Перша доба. За стабільної фіксації почніть ізометричні скорочення чотириголового м’яза й ходьбу з опорою на милиці, ортез заблокований у розгинанні. Повне навантаження допустиме лише за надійної конструкції та відсутності інших обмежень.\n\nПерший тиждень. Захистіть передню рану. Після її стабілізації фізіотерапевт поступово збільшує згинання в перевіреній дузі без наростання випоту чи дефіциту активного розгинання.\n\nКонтроль через 2, 6 і 12 тижнів. Оцініть шкіру, розгинання, знімки й зрощення. Нарощуйте опір після зрощення та відновлення контролю розгинання. Новий дефіцит активного розгинання або натяг шкіри над спицею потребують термінового виключення втрати фіксації, міґрації спиці чи неспроможности шва. За ізольованого подразнення шкіри без загрози її цілості планове видалення металу розглядайте після підтвердженого зрощення, за технікою AO щонайраніше через 12 місяців.",
+            "uk": "Перша доба. За стабільної фіксації почніть ізометричні скорочення чотириголового м’яза й ходьбу з опорою на милиці, ортез заблокований у розгинанні. Повне навантаження допустиме лише за надійної конструкції та відсутности інших обмежень.\n\nПерший тиждень. Захистіть передню рану. Після її стабілізації фізіотерапевт поступово збільшує згинання в перевіреній дузі без наростання випоту чи дефіциту активного розгинання.\n\nКонтроль через 2, 6 і 12 тижнів. Оцініть шкіру, розгинання, знімки й зрощення. Нарощуйте опір після зрощення та відновлення контролю розгинання. Новий дефіцит активного розгинання або натяг шкіри над спицею потребують термінового виключення втрати фіксації, міґрації спиці чи неспроможности шва. За ізольованого подразнення шкіри без загрози її цілости планове видалення металу розглядайте після підтвердженого зрощення, за технікою AO щонайраніше через 12 місяців.",
             "en": "Day one. With stable fixation start quadriceps sets and walking with crutches in a brace locked in extension. Allow full weight bearing only if fixation is secure and other injuries permit.\n\nFirst week. Protect the anterior wound. Once stable, progress supervised flexion within the tested arc without increasing effusion or extensor lag.\n\nReview at 2, 6 and 12 weeks. Assess skin, extension, alignment and union on radiographs. Increase resistance once united with good extension control. New extensor lag or skin tenting warrants urgent assessment for fixation failure, wire migration or repair disruption. For irritation alone with intact, unthreatened skin, reserve elective implant removal for confirmed union and, for this AO construct, at least 12 months after fixation."
           },
           "emphasis": [
@@ -11206,8 +11386,8 @@
           "en": "The anterior cortex is reduced but a step remains on the lateral view. What correction is required before loop tensioning?"
         },
         "answer": {
-          "uk": "Підтвердити справжню бічну проєкцію. Через дефект утримувача або малу артротомію перевірити суглобову поверхню, скоригувати нахил уламка й повторно оцінити конгруентність після тимчасової фіксації.",
-          "en": "Confirm a true lateral view. Palpate the articular surface through the retinacular defect or limited arthrotomy, correct fragment tilt and recheck congruity after provisional fixation."
+          "uk": "Не затягуйте петлю. Перевірте справжню бічну проєкцію та пропальпуйте суглобову поверхню через дефект утримувача або малу артротомію. Змініть положення затискача й усуньте нахил уламка. Після проведення тимчасових спиць знову перевірте гладкість суглобової поверхні й виключіть проникнення спиць у суглоб.",
+          "en": "Defer loop tensioning. Confirm a true lateral view and palpate the retropatellar surface through the retinacular defect or a small arthrotomy. Reposition the clamp and correct fragment tilt. After provisional pinning, palpate the surface again and exclude intra-articular wire penetration."
         }
       },
       "decision": [
@@ -11279,6 +11459,10 @@
           "section": 10,
           "source": 0
         }
+      ],
+      "caseEvidence": [
+        0,
+        2
       ]
     },
     {
@@ -11296,7 +11480,13 @@
         "Holstein Lewis",
         "triceps",
         "humerus",
-        "ORIF"
+        "ORIF",
+        "звисання кисти",
+        "парез променевого нерва",
+        "параліч променевого нерва",
+        "wrist drop",
+        "radial nerve palsy",
+        "nerve entrapment"
       ],
       "sections": [
         {
@@ -11325,8 +11515,8 @@
             "en": "Bracing, fixation and indications for nerve exploration"
           },
           "body": {
-            "uk": "Закритий перелом із прийнятним і стійким положенням часто можна вести у функціональному ортезі з серійними знімками. Розгляньте остеосинтез при втраті репозиції, неможливості утримати вісь в ортезі, відкритій травмі чи нестабільному поєднаному пошкодженні передпліччя. Ішемія потребує негайної координації із судинним хірургом. У разі лікування ортезом через 6 тижнів зіставте ширину щілини, вісь і формування кісткового мозоля з попередніми знімками. Наростання діастазу чи відсутність мозоля підвищують ризик незрощення й потребують перегляду тактики.\n\nПервинний парез при закритій травмі сам по собі не диктує операцію. Відкрита рана з дефіцитом, підозра на переривання чи защемлення нерва вимагають ранньої ревізії. Якщо ревізія на місці недоступна, забезпечте іммобілізацію плеча, ортезування зап’ястка та раннє переведення до центру хірургії периферичних нервів.",
-            "en": "A closed fracture with acceptable maintained alignment can often be treated in a functional brace with serial films. Consider fixation for loss of reduction, inadequate control in a brace, open injury or an unstable associated forearm fracture. Ischaemia requires immediate vascular coordination. With functional bracing compare gap, alignment and callus with previous films at 6 weeks. A widening gap or absent callus raises concern for nonunion and warrants reassessment of the treatment plan.\n\nPrimary palsy in a closed injury alone does not mandate fixation. An open wound with deficit, suspected nerve discontinuity or entrapment calls for early exploration. If exploration is unavailable locally, immobilise the arm, splint the wrist and arrange early transfer to a peripheral nerve unit."
+            "uk": "Закритий перелом із прийнятним і стійким положенням часто можна вести у функціональному ортезі з серійними знімками. Розгляньте остеосинтез при втраті репозиції, неможливості утримати вісь в ортезі, відкритій травмі чи нестабільному поєднаному пошкодженні передпліччя. Ішемія потребує негайної координації із судинним хірургом. У разі лікування ортезом через 6 тижнів зіставте ширину щілини, вісь і формування кісткового мозоля з попередніми знімками. Наростання діастазу чи відсутність мозоля підвищують ризик незрощення й потребують перегляду тактики.\n\nПервинний парез при закритій травмі сам по собі не диктує операцію. Відкрита рана з дефіцитом, підозра на переривання чи защемлення нерва вимагають ранньої ревізії. Якщо ревізія на місці недоступна, забезпечте іммобілізацію плеча, ортезування зап’ястка та раннє переведення до центру хірургії периферичних нервів.\n\nНовий парез після остеосинтезу потребує окремого рішення щодо ревізії нерва. Зіставте огляд до блокади та після відновлення чутливости й рухів в інших нервових зонах із положенням пластини, серкляжів і ґвинтів.",
+            "en": "A closed fracture with acceptable maintained alignment can often be treated in a functional brace with serial films. Consider fixation for loss of reduction, inadequate control in a brace, open injury or an unstable associated forearm fracture. Ischaemia requires immediate vascular coordination. With functional bracing compare gap, alignment and callus with previous films at 6 weeks. A widening gap or absent callus raises concern for nonunion and warrants reassessment of the treatment plan.\n\nPrimary palsy in a closed injury alone does not mandate fixation. An open wound with deficit, suspected nerve discontinuity or entrapment calls for early exploration. If exploration is unavailable locally, immobilise the arm, splint the wrist and arrange early transfer to a peripheral nerve unit.\n\nNew palsy after fixation requires a fresh decision on nerve exploration. Compare the pre-block findings with the examination as the block resolves in other nerve territories. Check plate, cerclage and screw positions."
           },
           "emphasis": [
             {
@@ -11553,7 +11743,7 @@
             "en": "Early mobilisation and neurological surveillance"
           },
           "body": {
-            "uk": "Після пробудження. Порівняйте неврологічну функцію з вихідною. Новий дефіцит потребує негайної оцінки пов’язки, кровоплину, дії блоку, знімків і протоколу. За підозри на защемлення терміново визначте показання до повторної ревізії.\n\nПерші 2 тижні. Перевірте рану. Рано почніть контрольовані рухи плеча й ліктя в межах міцності шва. Уникайте розгинання з опором і опори на руку. При парезі застосуйте ортез для кисті й підтримуйте пасивний обсяг рухів пальців.\n\nЧерез 6 і 12 тижнів, далі через 6 місяців. Контролюйте зрощення, біль і силу окремих м’язів. Додавайте опір після клінічного та рентгенологічного зрощення. За стійкого парезу завчасно заплануйте серійне оцінювання реіннервації та електродіягностику спільно з хірургом периферичних нервів.",
+            "uk": "Після пробудження. Порівняйте неврологічну функцію з вихідною. Новий дефіцит потребує негайної оцінки пов’язки, кровоплину, дії блоку, знімків і протоколу. За підозри на защемлення терміново визначте показання до повторної ревізії.\n\nПерші 2 тижні. Перевірте рану. Рано почніть контрольовані рухи плеча й ліктя в межах міцності шва. Уникайте розгинання з опором і опори на руку. При парезі застосуйте ортез для кисті й підтримуйте пасивний обсяг рухів пальців.\n\nЧерез 6 і 12 тижнів, далі через 6 місяців. Контролюйте зрощення, біль і силу окремих м’язів. Додавайте опір після підтвердження зрощення клінічно й на пулюївських знімках. За стійкого парезу завчасно заплануйте серійне оцінювання реіннервації та електродіягностику спільно з хірургом периферичних нервів.",
             "en": "On emergence. Compare neurology with baseline. A new deficit warrants immediate assessment of dressings, perfusion, block effect, films and operative record. Suspected mechanical entrapment requires an immediate decision on re-exploration.\n\nFirst 2 weeks. Review the wound. Begin early controlled shoulder and elbow motion within repair limits. Avoid resisted extension and pushing through the arm. For palsy use a wrist splint and maintain passive finger motion.\n\nAt 6 and 12 weeks, then 6 months. Review healing, pain and individual muscle grades. Add resistance after clinical and radiographic union. For persistent palsy, establish early peripheral nerve follow-up with serial assessments of reinnervation and electrodiagnostic testing."
           },
           "emphasis": [
@@ -11593,6 +11783,10 @@
         {
           "label": "AO · Distal third humeral shaft plating, aftercare and radial nerve considerations",
           "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/humeral-shaft/multifragmentary-fracture-fragmentary-segment/orif-plate-fixation-distal-1-3"
+        },
+        {
+          "label": "AO Surgery Reference · Neurovascular injuries of the humeral shaft",
+          "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/humeral-shaft/further-reading/neurovascular-injuries"
         }
       ],
       "reviewed": "2026-12-20",
@@ -11725,8 +11919,8 @@
           "en": "Wrist extension was intact preoperatively and is absent after regional blockade has resolved. How does management differ from that of primary palsy?"
         },
         "answer": {
-          "uk": "Повторити повний судинно-неврологічний огляд, оцінити зовнішню компресію та зіставити рівень дефіциту з ходом нерва, положенням пластини й довжиною ґвинтів. За підозри на защемлення показана термінова оцінка для ревізії.",
-          "en": "Repeat the full neurovascular examination, exclude external compression and correlate the deficit with the recorded nerve course, plate position and screw lengths. Suspected entrapment warrants an urgent decision on exploration."
+          "uk": "Це новий післяопераційний дефіцит. Усуньте зовнішнє стиснення. Перевірте розгинання кисти, пальців у п’ястково-фалангових суглобах та окремо великого пальця, чутливість у першому тильному міжпальцевому проміжку та пульс. Зіставте знімки з описом ходу нерва відносно пластини. Терміново оцініть показання до ревізії, особливо за підозри на защемлення нерва.",
+          "en": "This is a new postoperative deficit. Relieve external compression. Test wrist, finger MCP and thumb extension, first dorsal web space sensation and pulses. Compare radiographs with the operative record of where the radial nerve crosses the plate. Urgently assess the need for exploration, particularly if entrapment is suspected."
         }
       },
       "decision": [
@@ -11798,6 +11992,11 @@
           "section": 1,
           "source": 2
         }
+      ],
+      "caseEvidence": [
+        5,
+        4,
+        2
       ]
     },
     {
@@ -11815,7 +12014,13 @@
         "Neer",
         "calcar",
         "avascular necrosis",
-        "deltopectoral"
+        "deltopectoral",
+        "остеонекроз головки плечової кістки",
+        "проникнення ґвинта",
+        "колапс головки",
+        "head collapse",
+        "screw penetration",
+        "osteonecrosis"
       ],
       "sections": [
         {
@@ -11978,7 +12183,7 @@
             "en": "7/8 · Subchondral screws and dynamic fluoroscopy"
           },
           "body": {
-            "uk": "Через напрямні окремо визначте глибину кожного каналу, не перфоруючи субхондральну пластинку. За остеопорозу можна просвердлити лише ближній кортекс, а далі обережно провести тупий глибиномір до субхондрального опору. Виберіть ґвинт дещо коротший за виміряну глибину. Розподіліть ґвинти в головці, забезпечте нижньоприсередню підтримку ґвинтами при варусній нестабільності. Залишайте кінчики поза суглобом із запасом на осідання. Завершіть фіксацію діяфіза, видаліть тимчасові спиці та зав’яжіть шви горбків через пластину.\n\nОгляньте головку на послідовних проєкціях під час обережної ротації та в аксіальній проєкції. Замініть сумнівний довгий ґвинт до закриття.\n\nЗбережіть проєкцію, де кінчик кожного сумнівного ґвинта найближчий до суглобового контуру. На контрольних знімках зіставляйте нахил головки й відстань до кінчика. Вторинний варус може спричинити пізнє внутрішньосуглобове проникнення.",
+            "uk": "Через напрямні окремо визначте глибину кожного каналу, не перфоруючи субхондральну пластинку. За остеопорозу можна просвердлити лише ближній кортекс, а далі обережно провести тупий глибиномір до субхондрального опору. Виберіть ґвинт дещо коротший за виміряну глибину. Розподіліть ґвинти в головці, забезпечте нижньоприсередню підтримку ґвинтами при варусній нестабільности. Залишайте кінчики поза суглобом із запасом на осідання. Завершіть фіксацію діяфіза, видаліть тимчасові спиці та зав’яжіть шви горбків через пластину.\n\nОгляньте головку на послідовних проєкціях під час обережної ротації та в аксіальній проєкції. Замініть сумнівний довгий ґвинт до закриття.\n\nЗбережіть проєкцію, де кінчик кожного сумнівного ґвинта найближчий до суглобового контуру. На контрольних знімках зіставляйте нахил головки й відстань до кінчика. Вторинний варус може спричинити пізнє внутрішньосуглобове проникнення.",
             "en": "Use guides to gauge each tract separately without breaching the subchondral plate. In osteoporotic bone consider drilling only the near cortex and gently advancing a blunt depth gauge to subchondral resistance. Select a screw slightly shorter than the measured depth. Distribute screws across the head, adding inferomedial screw support for varus instability. Keep tips clear of the joint with allowance for settling. Complete shaft fixation, remove provisional wires and tie tuberosity sutures through the plate.\n\nInspect the head in sequential views during gentle rotation and in an axial view. Exchange a suspect long screw before closure.\n\nSave the view showing each doubtful screw tip closest to the articular outline. On follow-up compare head tilt and tip clearance. Secondary varus can cause delayed joint penetration."
           },
           "emphasis": [
@@ -12046,8 +12251,8 @@
             "en": "8/8 · Tuberosity stability and secondary penetration risk"
           },
           "body": {
-            "uk": "Перевірте стійкість горбків і ковзання біцепса, виконайте гемостаз, захистіть латеральну підшкірну вену руки (v. cephalica) під час закриття. Задокументуйте дугу ротації без натягу швів і обмеження активних рухів відповідно до фіксації горбків. Новий біль після періоду поліпшення вимагає оцінки втрати опори, остеонекрозу та вторинного проникнення ґвинта, навіть якщо перелом уже зрісся.",
-            "en": "Check tuberosity stability and biceps excursion, secure haemostasis and preserve the cephalic vein at closure. Record the arc of rotation without suture tension and active movement restrictions dictated by tuberosity fixation. New pain after initial improvement warrants assessment for support loss, osteonecrosis and secondary screw penetration even after union."
+            "uk": "Перевірте стійкість горбків і ковзання біцепса, виконайте гемостаз, захистіть латеральну підшкірну вену руки (v. cephalica) під час закриття. Задокументуйте дугу ротації без натягу швів і обмеження активних рухів відповідно до фіксації горбків. Новий біль після періоду поліпшення вимагає оцінки втрати опори, остеонекрозу та вторинного проникнення ґвинта, навіть якщо перелом уже зрісся.\n\nЗіставте нові знімки з першими післяопераційними. Навіть початково позасуглобовий ґвинт може проникнути в суглоб у разі осідання головки.",
+            "en": "Check tuberosity stability and biceps excursion, secure haemostasis and preserve the cephalic vein at closure. Record the arc of rotation without suture tension and active movement restrictions dictated by tuberosity fixation. New pain after initial improvement warrants assessment for support loss, osteonecrosis and secondary screw penetration even after union.\n\nCompare new views with the first postoperative films. A screw initially clear of the joint may penetrate it as the head settles."
           },
           "emphasis": [
             {
@@ -12103,6 +12308,10 @@
         {
           "label": "AO · Clinical and radiographic assessment of proximal humeral fractures",
           "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-humerus/further-reading/clinical-and-radiographic-assessment-of-patients-with-suspected-proximal-humeral-fractures"
+        },
+        {
+          "label": "Plate fixation of proximal humerus fractures · Secondary screw penetration (2023)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10497484/"
         }
       ],
       "reviewed": "2026-12-20",
@@ -12297,8 +12506,8 @@
           "en": "Pain and crepitus on rotation recur after fracture union and initial functional improvement. Which mechanical complications require exclusion first?"
         },
         "answer": {
-          "uk": "Призупинити навантаження, зіставити серійні знімки щодо колапсу головки, остеонекрозу й вторинного внутрішньосуглобового проникнення ґвинтів. За неоднозначної картини виконати КТ для планування ревізії.",
-          "en": "Suspend loading and compare serial views for head collapse, osteonecrosis and secondary intra-articular screw penetration. Obtain CT for revision planning if findings are equivocal."
+          "uk": "Припиніть навантаження. Порівняйте поточні знімки в кількох проєкціях із першими післяопераційними. Простежте контур головки й положення кінчиків ґвинтів відносно суглобової поверхні. Колапс головки, зокрема при остеонекрозі, може призвести до вторинного проникнення ґвинта в суглоб. За сумнівної картини виконайте КТ для планування ревізії.",
+          "en": "Stop loading. Compare current views in multiple planes with the initial postoperative films. Trace the head contour and each screw tip relative to the articular surface. Head collapse, including collapse from osteonecrosis, can cause secondary intra-articular screw penetration. If findings remain uncertain, obtain CT for revision planning."
         }
       },
       "decision": [
@@ -12370,6 +12579,11 @@
           "section": 10,
           "source": 1
         }
+      ],
+      "caseEvidence": [
+        5,
+        1,
+        4
       ]
     },
     {
@@ -12388,7 +12602,13 @@
         "buttress",
         "raft",
         "депресія",
-        "Gerdy"
+        "Gerdy",
+        "плато великогомілкової кістки",
+        "защемлення меніска",
+        "підменіскова артротомія",
+        "meniscal entrapment",
+        "split depression",
+        "tibial plateau"
       ],
       "sections": [
         {
@@ -12452,7 +12672,7 @@
             "en": "2/8 · Positioning, projections and lateral distraction"
           },
           "body": {
-            "uk": "Укладіть пацієнта горілиць на рентгенопрозорий стіл. Підтримайте коліно з можливістю змінювати згинання. Перевірте пряму проєкцію з урахуванням нахилу плато і справжню бічну. Сплануйте стрижні бічного дистрактора поза шляхом пластини та ґвинтів. Поступова дистракція відкриває щілину, але сама не піднімає втисненої поверхні.\n\nДо дистракції збережіть контрольний знімок проксимального великогомілково-малогомілкового суглоба. За асиметричного розкриття щілини перевірте напрямок тяги й положення стрижнів. Зменште дистракцію до мінімуму, достатнього для огляду під меніском.",
+            "uk": "Укладіть пацієнта горілиць на рентґенопрозорий стіл. Підтримайте коліно з можливістю змінювати згинання. Перевірте пряму проєкцію з урахуванням нахилу плато і справжню бічну. Сплануйте стрижні бічного дистрактора поза шляхом пластини та ґвинтів. Поступова дистракція відкриває щілину, але сама не піднімає втисненої поверхні.\n\nДо дистракції збережіть контрольний знімок проксимального великогомілково-малогомілкового суглоба. За асиметричного розкриття щілини перевірте напрямок тяги й положення стрижнів. Зменште дистракцію до мінімуму, достатнього для огляду під меніском.",
             "en": "Position supine on a radiolucent table. Support the knee while allowing changes in flexion. Check an AP view adjusted for plateau slope and a true lateral. Plan lateral distractor pins clear of plate and screw paths. Gradual distraction opens the joint but does not elevate the depressed surface by itself.\n\nSave a baseline image of the proximal tibiofibular joint before distraction. With asymmetric opening reassess the traction vector and pin positions. Limit distraction to that needed for submeniscal visualisation."
           },
           "emphasis": [
@@ -12515,8 +12735,8 @@
             "en": "5/8 · Elevation through a metaphyseal window"
           },
           "body": {
-            "uk": "Сформуйте метафізарне вікно у відновленій бічній стінці відповідно до КТ. Під флюороскопією підведіть широкий імпактор до губчастої кістки під фраґментом. Піднімайте малими кроками до рівня неушкодженого краю, контролюючи нахил безпосередньо через артротомію та в обох проєкціях.\n\nЗа наявности одного великого різко нахиленого фраґмента розгляньте іншу послідовність. Залиште бічну стінку відкритою вздовж лінії розколу, підніміть і зафіксуйте втиснений сегмент спицями до інтактного плато. Лише тоді зіставте стінку й повторно огляньте суглоб. За недостатнього огляду змініть доступ до остаточної фіксації.",
-            "en": "Create a metaphyseal window in the reduced lateral wall according to CT. Under fluoroscopy guide a broad tamp to the cancellous bone beneath the fragment. Elevate incrementally to the intact rim, checking slope directly through the arthrotomy and on both views.\n\nFor a single large, markedly tilted fragment consider the open-book sequence. Leave the split open, elevate the depressed segment and pin it to intact plateau. Then reduce the lateral wall and reassess the joint. If vision is inadequate revise exposure before definitive fixation."
+            "uk": "Сформуйте метафізарне вікно у відновленій бічній стінці відповідно до КТ. Під флюороскопією підведіть широкий імпактор до губчастої кістки під фраґментом. Піднімайте малими кроками до рівня неушкодженого краю, контролюючи нахил безпосередньо через артротомію та в обох проєкціях.\n\nЗа наявности одного великого різко нахиленого фраґмента розгляньте іншу послідовність. Залиште бічну стінку відкритою вздовж лінії розколу, підніміть і зафіксуйте втиснений сегмент спицями до інтактного плато. Лише тоді зіставте стінку й повторно огляньте суглоб. За недостатнього огляду змініть доступ до остаточної фіксації.\n\nЯкщо після артротомії бічного меніска не видно, перевірте лінію розколу та поверхню втисненого фраґмента. До підняття кістки звільніть защемлений меніск.",
+            "en": "Create a metaphyseal window in the reduced lateral wall according to CT. Under fluoroscopy guide a broad tamp to the cancellous bone beneath the fragment. Elevate incrementally to the intact rim, checking slope directly through the arthrotomy and on both views.\n\nFor a single large, markedly tilted fragment consider the open-book sequence. Leave the split open, elevate the depressed segment and pin it to intact plateau. Then reduce the lateral wall and reassess the joint. If vision is inadequate revise exposure before definitive fixation.\n\nIf the lateral meniscus is not visible after arthrotomy, inspect the split and the depressed fragment. Free any entrapped meniscus before elevating bone."
           },
           "emphasis": [
             {
@@ -12838,8 +13058,8 @@
           "en": "Plateau width has been restored but the central segment is obscured. An oblique projection shows a residual step. What must change before definitive fixation?"
         },
         "answer": {
-          "uk": "Зіставити положення дефекту з КТ, виключити інтерпозицію меніска й розширити візуалізацію втисненої ділянки. Перед остаточною компресією розколу відновити висоту й нахил суглобової поверхні.",
-          "en": "Correlate the defect with CT, exclude meniscal interposition and improve exposure of the depressed segment. Restore articular height and slope before definitive compression of the split."
+          "uk": "Відкладіть остаточну компресію. Локалізуйте втиснення за КТ і розширте огляд через підменіскову артротомію. Якщо бічного меніска не видно, шукайте його між уламками або разом із втисненою ділянкою. Звільніть меніск, підніміть фраґмент і тимчасово зафіксуйте його спицями. Перевірте висоту, нахил і конгруентність плато перед компресією.",
+          "en": "Defer definitive compression. Map the depression on CT and improve exposure through a submeniscal arthrotomy. If the lateral meniscus is missing from view, look for entrapment in the split or displacement with the depressed segment. Free the meniscus, elevate and provisionally pin the fragment. Recheck height, slope and congruity before compression."
         }
       },
       "decision": [
@@ -12912,6 +13132,11 @@
           "section": 10,
           "source": 0
         }
+      ],
+      "caseEvidence": [
+        1,
+        0,
+        3
       ]
     },
     {
@@ -12934,7 +13159,12 @@
         "proximal ulna",
         "tension band wiring",
         "TBW",
-        "triceps"
+        "triceps",
+        "блок супінації",
+        "проксимальний променево-ліктьовий суглоб",
+        "supination block",
+        "proximal radioulnar joint",
+        "PRUJ"
       ],
       "sections": [
         {
@@ -13197,7 +13427,7 @@
             "en": "Extension recovery and pin migration surveillance"
           },
           "body": {
-            "uk": "Перші дні. За стабільної фіксації й задовільного стану рани почніть згинання та розгинання з допомогою, пронацію й супінацію в перевіреній дузі. Підтримуйте передпліччя, уникайте тиску на рану та розгинання з опором.\n\nЧерез 10–14 днів. Перевірте рану, положення спиць на знімках, чутливість мізинця й дефіцит розгинання. До зрощення повторюйте огляд кожні 2–3 тижні. Нове оніміння, раптова втрата рухів, виділення з рани чи натяг шкіри над спицею вимагають термінового огляду.\n\nДо 6–8 тижнів. Виключіть осьове навантаження на лікоть і відштовхування рукою під час пересаджування. Призначайте вправи з прогресивним опором після клінічного й рентгенологічного зрощення, за безболісного контрольованого розгинання та стабільного положення спиць.",
+            "uk": "Перші дні. За стабільної фіксації й задовільного стану рани почніть згинання та розгинання з допомогою, пронацію й супінацію в перевіреній дузі. Підтримуйте передпліччя, уникайте тиску на рану та розгинання з опором.\n\nЧерез 10–14 днів. Перевірте рану, положення спиць на знімках, чутливість мізинця й дефіцит розгинання. До зрощення повторюйте огляд кожні 2–3 тижні. Нове оніміння, раптова втрата рухів, виділення з рани чи натяг шкіри над спицею вимагають термінового огляду.\n\nДо 6–8 тижнів. Виключіть осьове навантаження на лікоть і відштовхування рукою під час пересаджування. Призначайте вправи з прогресивним опором після підтвердження зрощення клінічно й на пулюївських знімках, за безболісного контрольованого розгинання та стабільного положення спиць.",
             "en": "First few days. With stable fixation and a healthy wound begin assisted flexion and extension, pronation and supination in the tested arc. Support the forearm, avoiding wound pressure and resisted extension.\n\nAt 10–14 days. Review the wound, radiographic pin position, little finger sensation and extension lag. Reassess every 2–3 weeks until union. New numbness, sudden loss of motion, drainage or skin tenting over a pin warrants urgent review.\n\nFor 6–8 weeks. Restrict axial loading and arm-assisted transfers. Introduce progressive resistance after clinical and radiographic union with painless controlled extension and stable pin position."
           },
           "emphasis": [
@@ -13411,8 +13641,8 @@
           "en": "Elbow flexion remains free but supination is blocked after final pin seating. How should the obstruction be localised and corrected?"
         },
         "answer": {
-          "uk": "У косих проєкціях виключити контакт спиці з шийкою променевої кістки та проникнення в проксимальний променево-ліктьовий суглоб. Скоригувати траєкторію під флюороскопією, повторно перевірити стабільність фіксації та всю дугу ротації без форсування.",
-          "en": "Use oblique views to exclude pin contact with the radial neck or penetration of the proximal radioulnar joint. Redirect the pin under fluoroscopy, recheck fixation and test the full rotation arc without force."
+          "uk": "Не форсуйте супінацію. Після остаточного занурення спиць перевірте на косих проєкціях обидва кінчики відносно шийки променевої кістки й проксимального променево-ліктьового суглоба. Змініть траєкторію спиці, що блокує рух. Повторіть пронацію й супінацію при зігнутому й розігнутому лікті, перевірте стабільність і збережіть контрольні знімки.",
+          "en": "Do not force supination. After final seating, use oblique views to locate both pin tips relative to the radial neck and proximal radioulnar joint. Redirect the impinging wire. Recheck pronation and supination with the elbow flexed and extended, confirm construct stability and save final images."
         }
       },
       "decision": [
@@ -13484,6 +13714,11 @@
           "section": 10,
           "source": 0
         }
+      ],
+      "caseEvidence": [
+        0,
+        5,
+        2
       ]
     },
     {
@@ -13512,7 +13747,13 @@
         "Brodén",
         "subtalar",
         "sustentaculum tali",
-        "ORIF"
+        "ORIF",
+        "варус горба",
+        "задня фасетка",
+        "вісь п’яти",
+        "hindfoot varus",
+        "posterior facet",
+        "heel width"
       ],
       "sections": [
         {
@@ -13779,7 +14020,7 @@
             "en": "Postoperative offloading and gait recovery"
           },
           "body": {
-            "uk": "Перші 2 тижні. Призначте підвищене положення кінцівки, розвантаження п’яти та ходьбу на милицях без опори на ушкоджену стопу. За стабільної фіксації та задовільного стану рани почніть обережні рухи в надп’ятково-гомілковому й піднадп’ятковому суглобах між 2-ю та 5-ю добою. За некрозу країв, виділень або наростання болю терміново оцініть життєздатність тканин, глибину дефекту та ознаки інфекції.\n\nЧерез 6 тижнів. Оцініть рану, рухи та бічну й аксіальну проєкції. За збереженої репозиції продовжуйте вправи на рухливість. Втрату висоти або наростання варусу оцініть до початку опори.\n\nЧерез 8–12 тижнів. Переходьте до дозованої опори за ознак зрощення, стабільної осі й відсутності наростання болю. Критерій переходу до повної опори — підтверджене зрощення. На контролі через 12 і 26 тижнів оцініть знімки, ходу й переносимість нерівної поверхні. При стійкому бічному болю перевірте малогомілкові сухожилки, виступання металу та піднадп’ятковий суглоб.",
+            "uk": "Перші 2 тижні. Призначте підвищене положення кінцівки, розвантаження п’яти та ходьбу на милицях без опори на ушкоджену стопу. За стабільної фіксації та задовільного стану рани почніть обережні рухи в надп’ятково-гомілковому й піднадп’ятковому суглобах між 2-ю та 5-ю добою. За некрозу країв, виділень або наростання болю терміново оцініть життєздатність тканин, глибину дефекту та ознаки інфекції.\n\nЧерез 6 тижнів. Оцініть рану, рухи та бічну й аксіальну проєкції. За збереженої репозиції продовжуйте вправи на рухливість. Втрату висоти або наростання варусу оцініть до початку опори.\n\nЧерез 8–12 тижнів. Переходьте до дозованої опори за ознак зрощення, стабільної осі й відсутности наростання болю. Критерій переходу до повної опори — підтверджене зрощення. На контролі через 12 і 26 тижнів оцініть знімки, ходу й переносимість нерівної поверхні. При стійкому бічному болю перевірте малогомілкові сухожилки, виступання металу та піднадп’ятковий суглоб.",
             "en": "First 2 weeks. Prescribe limb elevation, heel offloading and non-weight-bearing gait training with crutches. With stable fixation and a healthy wound begin gentle ankle and subtalar motion on days 2–5. For marginal necrosis, drainage or escalating pain, assess tissue viability, defect depth and infection urgently.\n\nAt 6 weeks. Review wound, motion and lateral and axial views. Continue mobility exercises if reduction holds. Investigate height loss or increasing varus before loading.\n\nAt 8–12 weeks. Start graded loading with evidence of healing, stable alignment and no increase in pain. Full weight bearing requires confirmed union. At 12 and 26 weeks review radiographs, gait and ability to manage uneven ground. For persistent lateral pain assess the peroneal tendons, implant prominence and subtalar joint."
           },
           "emphasis": [
@@ -14002,8 +14243,8 @@
           "en": "Böhler’s angle is restored after provisional fixation but the axial view shows tuberosity varus. What correction is required before definitive fixation?"
         },
         "answer": {
-          "uk": "Перевірити укладання для аксіальної проєкції. За підтвердженого варусу послабити тимчасову фіксацію, відновити вісь горба та повторно оцінити ширину п’яти й суглобову конгруентність до затягування ґвинтів.",
-          "en": "Verify axial positioning. If varus persists, release provisional fixation, realign the tuberosity and recheck heel width and articular congruity before tightening screws."
+          "uk": "Відновлення кута Белера на бічному знімку не визначає вісь заднього відділу стопи. Повторіть аксіальну проєкцію. Якщо варус зберігається, послабте тимчасову фіксацію та встановіть горб у нейтральне положення або невеликий вальгус. До затягування ґвинтів повторно перевірте вісь, ширину п’яти й конгруентність задньої фасетки.",
+          "en": "Restoration of Böhler’s angle on the lateral view does not establish hindfoot alignment. Repeat the axial view. For persistent varus, release provisional fixation and realign the tuberosity to neutral or slight valgus. Recheck alignment, heel width and posterior facet congruity before tightening screws."
         }
       },
       "decision": [
@@ -14076,6 +14317,11 @@
           "section": 10,
           "source": 3
         }
+      ],
+      "caseEvidence": [
+        3,
+        0,
+        5
       ]
     },
     {
@@ -14098,7 +14344,13 @@
         "CRPP",
         "ORIF",
         "first metacarpal",
-        "Kirschner"
+        "Kirschner",
+        "перший зап’ястково-п’ястковий суглоб",
+        "перелом Беннетта",
+        "міжп’ясткова фіксація",
+        "first CMC subluxation",
+        "intermetacarpal fixation",
+        "Bennett fracture"
       ],
       "sections": [
         {
@@ -14165,7 +14417,7 @@
             "en": "2/8 · Positioning and orthogonal views"
           },
           "body": {
-            "uk": "Покладіть пацієнта горілиць, руку — на рентгенопрозорий столик. Залиште передпліччя вільним для ротації. До початку репозиції перевірте, що С-дуга дає дві взаємно перпендикулярні проєкції основи пальця. Позначте суглобову щілину та основи обох п’ясткових кісток. Підготуйте набір для відкритої репозиції.\n\nПеревірте, чи асистент може утримувати відведення й пронацію першої п’ясткової кістки без накладання пальців на зону контролю. Змінюйте положення С-дуги зі збереженням вектора вправлення.",
+            "uk": "Покладіть пацієнта горілиць, руку — на рентґенопрозорий столик. Залиште передпліччя вільним для ротації. До початку репозиції перевірте, що С-дуга дає дві взаємно перпендикулярні проєкції основи пальця. Позначте суглобову щілину та основи обох п’ясткових кісток. Підготуйте набір для відкритої репозиції.\n\nПеревірте, чи асистент може утримувати відведення й пронацію першої п’ясткової кістки без накладання пальців на зону контролю. Змінюйте положення С-дуги зі збереженням вектора вправлення.",
             "en": "Position supine with the arm on a radiolucent hand table. Allow free forearm rotation. Before reduction confirm that the C-arm provides two orthogonal views of the thumb base. Mark the joint line and bases of the thumb and index metacarpals. Have instruments for open reduction available.\n\nCheck that the assistant can hold first metacarpal abduction and pronation without obscuring the imaging field. Reposition the C-arm while maintaining the reduction vector."
           },
           "emphasis": [
@@ -14359,7 +14611,7 @@
             "en": "Wire removal, opposition and pinch strength"
           },
           "body": {
-            "uk": "Перші 2 тижні. Призначте підвищене положення кисті, активні рухи вільних пальців та міжфалангового суглоба великого пальця. Контролюйте зони виходу спиць, рану, чутливість і тиск шини. За виділень, наростання болю або міґрації спиці терміново виключіть інфекцію та втрату фіксації. До видалення спиць не починайте опозицію.\n\nЧерез 4–6 тижнів. Перевірте локальну болючість, центрування суглоба й ознаки зрощення на знімках. За достатньої стабільності видаліть спиці. З терапевтом кисті розпочніть активне протиставлення й відведення великого пальця без опору.\n\nПісля підтвердженого зрощення. Поступово відновлюйте щипкове захоплення й силу стискання за відсутності болю та реактивного набряку. Перед поверненням до фізичної праці перевірте опозицію й силу захоплення порівняно зі здоровою кистю. Новий біль під навантаженням або звуження проміжку потребують повторної оцінки суглоба.",
+            "uk": "Перші 2 тижні. Призначте підвищене положення кисті, активні рухи вільних пальців та міжфалангового суглоба великого пальця. Контролюйте зони виходу спиць, рану, чутливість і тиск шини. За виділень, наростання болю або міґрації спиці терміново виключіть інфекцію та втрату фіксації. До видалення спиць не починайте опозицію.\n\nЧерез 4–6 тижнів. Перевірте локальну болючість, центрування суглоба й ознаки зрощення на знімках. За достатньої стабільности видаліть спиці. З терапевтом кисті розпочніть активне протиставлення й відведення великого пальця без опору.\n\nПісля підтвердженого зрощення. Поступово відновлюйте щипкове захоплення й силу стискання за відсутности болю та реактивного набряку. Перед поверненням до фізичної праці перевірте опозицію й силу захоплення порівняно зі здоровою кистю. Новий біль під навантаженням або звуження проміжку потребують повторної оцінки суглоба.",
             "en": "First 2 weeks. Prescribe elevation and active motion of the free digits and thumb interphalangeal joint. Inspect pin sites and wound, assess sensation and check splint pressure. Drainage, increasing pain or wire migration requires urgent evaluation for infection and fixation failure. Defer opposition until the wires have been removed.\n\nAt 4–6 weeks. Assess local tenderness, joint centring and radiographic healing. Remove wires once sufficiently stable. Begin active thumb opposition and abduction with a hand therapist and avoid resistance.\n\nAfter confirmed union. Progress pinch and grip if pain and reactive swelling are absent. Before manual work compare opposition and grip strength with the unaffected hand. New pain on loading or web space narrowing warrants joint reassessment."
           },
           "emphasis": [
@@ -14544,8 +14796,8 @@
           "en": "First metacarpal base subluxation recurs on release of longitudinal traction. Which stabilisation strategy is appropriate?"
         },
         "answer": {
-          "uk": "Рецидив підтверджує нестабільність. За анатомічної закритої репозиції утримати її спицями й перевірити центрування без тракції. При залишковій неконгруентності перейти до відкритої репозиції.",
-          "en": "Recurrence confirms instability. Secure an anatomical closed reduction with wires and recheck alignment off traction. Convert to open reduction for residual incongruity."
+          "uk": "Рецидив підвивиху підтверджує нестабільність. Якщо закрита репозиція анатомічна, стабілізуйте першу п’ясткову кістку спицями до кістки-трапеції або другої п’ясткової кістки. Відпустіть тягу, клінічно перевірте ротацію. Оцініть центрування суглоба та положення спиць у двох проєкціях. За залишкової неконгруентности перейдіть до відкритої репозиції.",
+          "en": "Recurrent subluxation confirms instability. With anatomical closed reduction, stabilise the first metacarpal with K-wires to the trapezium or second metacarpal. Release traction, assess rotation clinically and verify joint centring and wire position in two views. Persistent incongruity warrants open reduction."
         }
       },
       "decision": [
@@ -14617,6 +14869,11 @@
           "section": 1,
           "source": 0
         }
+      ],
+      "caseEvidence": [
+        1,
+        3,
+        6
       ]
     }
   ],

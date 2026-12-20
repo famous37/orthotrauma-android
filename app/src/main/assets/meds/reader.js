@@ -50,8 +50,9 @@ globalThis.MedicationReader=(()=>{
     Object.entries(options).forEach(([value,name])=>field.append(new Option(name,value)));
    }else{
     field.type=options==='time'?'time':'text';
-    if(!options)field.inputMode='decimal';
-    field.autocomplete='off';field.spellcheck=false;field.maxLength=15;
+    if(!options)field.inputMode=['age','day','parts'].includes(key)?'numeric':'decimal';
+    // Reject excess digits in RxMath. A maxlength would silently trim pasted numbers.
+    field.autocomplete='off';field.spellcheck=false;
    }
    return add(E('label',label),field);
   }
@@ -356,8 +357,42 @@ globalThis.MedicationReader=(()=>{
    }
    if(links.childNodes.length)add(root,h2(t('Суміжні протоколи','Related protocols')),links);
   }
-  function tool(entry){
+  // Manual arithmetic stays alongside the source regimen. Neither the
+  // prescription nor its limits can be inferred safely from free text.
+  function tool(entry,manual=null){
    const [key,name,scope,fields,format,formula,refs]=entry;
+   const unitKey=key==='single'?(manual?.unit??via):'mg';
+   const readback=E('div',null,'rx-check');
+   const unit=unitKey==='mcg'?t('мкг','mcg'):unitKey==='units'?t('ОД','units'):t('мг','mg');
+   const mg=t('мг','mg'),kg=t('кг','kg'),ml=t('мл','mL');
+   const describe=({kind,min,max,dec},value)=>{
+    if(kind==='choice')return t('Оберіть варіант.','Select an option.');
+    if(kind==='clock')return t('Вкажіть час початку введення.','Enter the administration start time.');
+    if(kind==='dilution')return t('Потрібна концентрація має бути нижчою за вихідну.','Target must be lower than stock strength.');
+    if(!value?.trim())return t('Заповніть це поле.','Complete this field.');
+    if(value.trim().length>15)return t('Забагато символів. Перевірте введене число.','Too many characters. Check the entered number.');
+    if(!/^\d+([.,]\d+)?$/.test(value.trim()))return t('Введіть число без одиниць виміру й пробілів. Для дробів починайте з нуля.','Enter a number without spaces or units. Use a leading zero for values below one.');
+    const range=f(min)+'–'+f(max);
+    return dec===0?t('Введіть ціле число в межах ','Enter a whole number in the range ')+range:
+     t('Допустимі значення ','Allowed range ')+range+t('. Цифр після коми не більше ','. Maximum decimal places ')+dec+'.';
+   };
+   const review=(v,r)=>{
+    const n=k=>f(M.num(v[k]));
+    const text=key==='infusion'?
+     [n('kg')+' '+kg+' × '+n('rate')+t(' мкг/кг/хв',' mcg/kg/min'),
+      n('stock')+' '+mg+' / '+n('final')+' '+ml+' ≈ '+f(M.num(v.stock)*1000/M.num(v.final))+t(' мкг/мл',' mcg/mL')]:
+     key==='single'||key==='daily'?
+      [n('kg')+' '+kg+' × '+n('rate')+' '+unit+'/'+kg+(key==='daily'?t('/добу ÷ ','/day ÷ ')+n('parts'):''),
+       r.volume?t('Концентрація ','Strength ')+n('conc')+' '+unit+'/'+ml:'']:
+     key==='dilute'?[n('stock')+' → '+n('target')+' '+mg+'/'+ml,t('Кінцевий об’єм ','Final volume ')+n('final')+' '+ml]:
+     key==='local'?[n('pct')+'% · '+f(10*M.num(v.pct))+' '+mg+'/'+ml,t('Уже введено ','Already given ')+n('used')+' '+mg]:
+     key==='renal'?[n('kg')+' '+kg+' · '+t('креатинін ','creatinine ')+n('cr')+' '+(v.unit==='mg'?t('мг/дл','mg/dL'):t('мкмоль/л','µmol/L'))]:
+     null;
+    if(text){
+     readback.append(E('strong',t('Звірте дані','Cross-check')));
+     for(const line of text)if(line)readback.append(E('div',line));
+    }
+   };
    const risk=risks.includes(key),grading=key==='dfi'||risk;
    const grid=E('div',null,grading?'rx-grading':'rx-fields');
    fields.forEach(field=>grid.append(grading?rxChoices(...field):input(...field)));
@@ -383,18 +418,43 @@ globalThis.MedicationReader=(()=>{
     meter.setAttribute('aria-label',summary.textContent);
    };
    if(grading)add(form,add(tracker,summary,meter));
+   const resetState=()=>{
+    result.replaceChildren();readback.replaceChildren();
+    form.querySelector('.rx-incomplete')?.classList.remove('rx-incomplete');
+    const previous=form.querySelector('[aria-invalid]');
+    if(previous){
+     previous.removeAttribute('aria-invalid');
+     previous.removeAttribute('aria-describedby');
+     form.querySelector('.rx-field-error')?.remove();
+    }
+   };
    form.oninput=e=>{
     if(trip&&e.target.name==='setting')grid.querySelectorAll('fieldset:not(:first-child) input:checked').forEach(el=>{el.checked=false});
     if(iron&&e.target.name!=='course')form.elements.namedItem('course').value='';
-    progress();
-    result.replaceChildren();
-    form.querySelector('.rx-incomplete')?.classList.remove('rx-incomplete');
+    progress();resetState();
     if(e.target.name==='unit')form.elements.namedItem('cr').value='';
+    // An amount or a start time may belong to the previously selected medicine.
+    if((key==='mme'&&e.target.name==='drug')||(key==='steroid'&&e.target.name==='from'))form.elements.namedItem('amount').value='';
+    if(key==='redose'&&e.target.name==='drug')form.elements.namedItem('start').value='';
    };
    form.onsubmit=e=>{
     e.preventDefault();
     const v=Object.fromEntries(new FormData(form));
-    const r=M.compute(key,v);
+    resetState();
+    let issue;
+    const r=M.compute(key,v,field=>{issue=field});
+    if(!grading&&issue){
+     const field=form.elements.namedItem(issue.key);
+     const error=E('small',describe(issue,v[issue.key]),'rx-field-error');
+     error.id='rx-input-error';
+     error.setAttribute('role','alert');
+     field.setAttribute('aria-invalid','true');
+     field.setAttribute('aria-describedby',error.id);
+     field.after(error);
+     field.focus({preventScroll:true});
+     field.closest('label').scrollIntoView({block:'center'});
+     return;
+    }
     if(grading&&!r){
      const missing=fields.find(([k])=>!v[k]);
      if(missing){
@@ -404,8 +464,13 @@ globalThis.MedicationReader=(()=>{
       field[0]?.closest('fieldset').scrollIntoView({block:'center'});
      }
     }
-    result.textContent=r?format(r,f):iron?t('Перевірте форму, масу 50–300 кг, Hb 50–<130 г/л і підтвердження нового курсу. До 1 цифри після коми.','Check product, weight 50–300 kg, Hb 50–<130 g/L and new course confirmation. Up to 1 decimal place.'):risk?t('Заповніть усі пункти. Пропуски не зараховуються як «Ні».','Complete all items. Missing answers do not count as No.'):grading?t('Дайте відповідь у кожній групі. За браку даних оберіть «Невідомо».','Complete every group. Choose Unknown when data are unavailable.'):t('Перевірте всі поля, одиниці та межі значень.','Check all fields, units and ranges.');
-    result.className=r&&!r.excess?'':'rx-error';
+    result.textContent=r?format(r,f,v):risk?t('Заповніть усі пункти. Пропуски не зараховуються як «Ні».','Complete all items. Missing answers do not count as No.'):grading?t('Дайте відповідь у кожній групі. За браку даних оберіть «Невідомо».','Complete every group. Choose Unknown when data are unavailable.'):t('Перевірте всі поля, одиниці та межі значень.','Check all fields, units and ranges.');
+    result.className=r&&!r.excess&&r.band!=='specialist'?'':'rx-error';
+    if(r&&!r.excess){
+     if(manual)result.prepend(E('small',t('За введеними даними · ','From entered values · ')+manual.name));
+     review(v,r);
+    }
+    if(r&&key==='local'&&r.excess)result.append(go(t('Підозра на системну токсичність · LAST','Suspected systemic toxicity · LAST'),'p/last','rx-return-drug'));
     if(r&&iron&&!r.outside){
      const product=r.fc?'ferric-carboxymaltose':'ferric-derisomaltose';
      result.append(go(t('Перевірити форму та обмеження','Review formulation and limits'),'d/'+product+'/iv-iron','rx-return-drug'));
@@ -413,8 +478,28 @@ globalThis.MedicationReader=(()=>{
     if(!grading||r)result.scrollIntoView({block:'nearest'});
    };
    const run=E('button',risk?t('Оцінити','Get score'):grading?t('Оцінити','Grade infection'):t('Розрахувати','Calculate'),'rx-primary');run.type='submit';
-   const clear=btn(t('Очистити','Clear'),()=>{form.reset();progress();form.querySelector('.rx-incomplete')?.classList.remove('rx-incomplete');result.replaceChildren()});
-   add(form,grid,add(E('div',null,'rx-line'),run,clear),result);
+   const clear=btn(t('Очистити','Clear'),()=>{form.reset();progress();resetState()});
+   add(form,grid,add(E('div',null,'rx-line'),run,clear),result,readback);
+   if(manual){
+    form.prepend(muted(t('Введіть призначену дозу й перевірені межі. Відповідність схемі автоматично не перевіряється.','Enter the prescribed rate and verified limits. The tool does not validate these against the regimen.')));
+    if(manual.weight!=null){
+     const weight=form.elements.namedItem('kg');
+     weight.closest('label').firstChild.textContent=t('Розрахункова маса, кг','Dosing weight, kg');
+     const hint=E('small');
+     weight.after(hint);
+     const checkWeight=()=>{
+      const entered=M.num(weight.value,.2,400,3);
+      const differs=entered!=null&&entered!==manual.weight;
+      hint.textContent=t('Маса у фільтрі · ','Filter weight · ')+f(manual.weight)+' '+kg+
+       (differs?t('. Значення різні. Звірте розрахункову масу.','. Values differ. Verify dosing weight.'):'');
+      hint.classList.toggle('rx-weight-mismatch',differs);
+     };
+     weight.addEventListener('input',checkWeight);
+     form.addEventListener('reset',()=>queueMicrotask(checkWeight));
+     checkWeight();
+    }
+    return form;
+   }
    progress();
    // Resolve iron entry by the exact formulation. Never restore patient data across cards.
    const fromIron=iron&&({'ferric-carboxymaltose':'fc','ferric-derisomaltose':'fd'})[via];
@@ -427,6 +512,10 @@ globalThis.MedicationReader=(()=>{
    const returnLink=(fromIron==='fc'||fromIron==='fd')?back('d/'+via+'/iv-iron',t('До препарату','Back to medicine')):origin?back('p/'+via,t('До протоколу','Back to protocol')):via==='diabetes'?back('diabetes',dmTitle):via==='ortho'?back('ortho',orthoTitle):back('tools',toolsTab);
    add(root,returnLink,h1(name),dmTools.includes(key)||iron||risk&&key!=='apfel'?warn(scope):muted(scope),
     grading?block(p(formula),form):block(form,p(formula)),refs&&sources(refs));
+   if(key==='local')relatedLinks(['last']);
+   if(key==='renal')relatedLinks(['tha-vte','tka-vte','hit']);
+   if(key==='redose')relatedLinks(['surgical-prophylaxis']);
+   if(key==='mme')relatedLinks(['opioid-overdose','multimodal-analgesia']);
    if(iron)relatedLinks(['iv-iron','preop-iron','postop-hb']);
    if(trip)relatedLinks(['cast-vte','dvt-workup','pe-workup']);
    if(risk&&!trip)relatedLinks([Object.keys(measures).find(k=>measures[k]===key)]);
@@ -596,12 +685,20 @@ globalThis.MedicationReader=(()=>{
    const routeName=r=>uk?r.split('/').map(k=>routes[k]||k).join(' / '):r==='Neb'?'Nebulised':r;
    let patient=null,partial=false,selected='',query='',recheck=()=>{};
    const controls=[],panels=[],filterButtons=[];
+   let openManual;
+   const closeManual=()=>{
+    if(!openManual)return;
+    openManual.button.setAttribute('aria-expanded','false');
+    openManual.form.remove();
+    openManual=null;
+   };
    const auto=doses.some(q=>q.calc);
    const fits=(q,p)=>!partial&&(!p||M.fits(q,p,previous))&&
     (!selected||q.route.split('/').includes(selected))&&match(query,q.for,q.route,routeName(q.route),ages[q.age]);
    const summary=E('div',null,'rx-dose-count');
    summary.setAttribute('role','status');
    const clearResults=()=>{
+    closeManual();
     for(const x of controls){
      if(x.rate)x.rate.value='';
      x.tick.checked=false;x.run.disabled=true;x.result.replaceChildren();
@@ -714,7 +811,7 @@ globalThis.MedicationReader=(()=>{
       result.scrollIntoView({block:'nearest'});
      },'rx-primary');
      if(rate)rate.oninput=()=>{tick.checked=false;run.disabled=true;result.replaceChildren()};
-     tick.onchange=()=>{run.disabled=!tick.checked;result.replaceChildren()};
+     tick.onchange=()=>{closeManual();run.disabled=!tick.checked;result.replaceChildren()};
      const box=add(E('div'),rateLabel,add(E('label',null,'rx-confirm'),tick,confirm),run,result);
      box.hidden=true;run.disabled=true;
      controls.push({q,box,tick,run,confirm,result,rate});panel.append(box);
@@ -722,8 +819,20 @@ globalThis.MedicationReader=(()=>{
     if(id==='ferric-carboxymaltose'||id==='ferric-derisomaltose')
      panel.append(row(t('Перша інфузія · розрахунок','First infusion calculator'),'t/iv-iron/'+id,t('Від 50 кг · Hb у г/л','From 50 kg · Hb in g/L')));
     if(q.manual){
-     const tool=tools.find(a=>a[0]===q.manual.split('/')[0]);
-     panel.append(row(t('Розрахунок дози або швидкости введення','Dose or infusion rate calculation'),'t/'+q.manual,tool[1]));
+     const [kind,unit='mg']=q.manual.split('/');
+     const label=kind==='daily'?t('Добова доза','Daily dose'):t('Разова доза','Single dose');
+     const symbol=unit==='units'?t('ОД','units'):unit==='mcg'?t('мкг','mcg'):t('мг','mg');
+     const button=btn(label+' · '+symbol+t('/кг','/kg')+(kind==='daily'?t('/добу','/day'):''),()=>{
+      if(openManual?.button===button){closeManual();return}
+      clearResults();
+      const entry=RxTools(t,unit).find(a=>a[0]===kind);
+      const form=tool(entry,{unit,name:L(d.name)+' · '+route,weight:patient?.kg});
+      button.after(form);button.setAttribute('aria-expanded','true');
+      openManual={button,form};
+      button.scrollIntoView({block:'start'});
+     },'rx-manual');
+     button.setAttribute('aria-expanded','false');
+     panel.append(button);
     }
     const evidence=E('div',null,'rx-evidence');
     for(const ix of [q.ref,...(q.support||[])]){

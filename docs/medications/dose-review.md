@@ -8,6 +8,8 @@
 
 The catalogue contains 362 regimens for 152 medicines. The preceding 336 records gained 24 new indication-specific schedules. Two combined prevention records for apixaban and rivaroxaban were split into four hip and knee schedules. Review of additions covers formulation, route, units, single or daily amount, interval, limits, duration and treatment transitions. Individually titrated therapy depends on response and monitoring.
 
+[Уточнення безпеки для 21 препарату й 18 алгоритмів / Safety update for 21 medicines and 18 pathways](rx-safety.md)
+
 ## Рішення з найбільшим впливом на дозу / Key dosing decisions
 
 | Картка / Monograph | Що змінює тактику / Decision | Підстава / Evidence |
@@ -157,8 +159,8 @@ Each line groups records sharing one primary source URL. The identifiers combine
 | [DailyMed · Flumazenil injection · Reversal of conscious sedation](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=53d9144a-b7ee-b52a-e063-6294a90a09c5>) | flumazenil/1, flumazenil/2 |
 | [DailyMed · Calcium gluconate injection · §§2.1–2.5, Table 1](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f28e9871-d546-4b48-ac3d-aead0d4c0449>) | calcium-gluconate/1, calcium-gluconate/2, calcium-gluconate/3 |
 | [DailyMed · Ondansetron injection · §2.2, Table 1, §§8.6–8.7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d62cd60b-f87e-4825-bead-1d18bbc4e480>) | ondansetron/1, ondansetron/2, ondansetron/3, ondansetron/4 |
-| [LOVENOX · DailyMed §§ 2.2–2.3, 4–5, 8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5017a927-2a24-4f27-89f9-27c805bf7d59>) | enoxaparin/1, enoxaparin/2, protamine/2 |
-| [FRAGMIN · DailyMed §§ 2.2, 2.4–2.5, Tables 2, 5, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23527b8b-9b28-4e6d-9751-33b143975ac7>) | dalteparin/1, dalteparin/2, dalteparin/3, dalteparin/4 |
+| [LOVENOX · DailyMed §§ 2.2–2.3, 4–5, 8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5017a927-2a24-4f27-89f9-27c805bf7d59>) | enoxaparin/1 +, enoxaparin/2, protamine/2 |
+| [FRAGMIN · DailyMed §§ 2.2, 2.4–2.5, Tables 2, 5, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23527b8b-9b28-4e6d-9751-33b143975ac7>) | dalteparin/1 +, dalteparin/2, dalteparin/3, dalteparin/4 |
 | [HEPARIN · DailyMed §§ 2.3–2.5, 2.7, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7014808d-cec9-4b2c-8eb5-940493e356ab>) | heparin/1, heparin/2 |
 | [ARIXTRA · DailyMed §§ 2.2, 2.4–2.5, Tables 1–3, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d3b30c68-cf45-4b46-8ba6-72090f7ba01a>) | fondaparinux/1, fondaparinux/2, fondaparinux/3 |
 | [XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>) | rivaroxaban/1, rivaroxaban/2, rivaroxaban/3, rivaroxaban/4, rivaroxaban/5 |

@@ -31,6 +31,11 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
    await page.locator('#nav a[href="#meds"]').tap();
   }
   const l=q=>page.locator(q);
+  // Android coalesces search input on the next animation frame.
+  const expectCount=async(selector,count)=>{
+   await page.waitForFunction(([css,n])=>document.querySelectorAll(css).length===n,[selector,count]);
+   assert.equal(await l(selector).count(),count);
+  };
   await l('.rx-row').first().waitFor();
   assert.equal(await l('.rx-row').count(),152);
   // Test actual deep links, radio labels, input reset, translated search and context isolation.
@@ -45,7 +50,7 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   await l('.rx-sections button').nth(6).tap();
   assert.equal(await l('.rx-ortho .rx-tile').count(),15);
   await l('.rx-ortho input').fill('Lokelma');
-  assert.equal(await l('.rx-ortho .rx-tile').count(),1);
+  await expectCount('.rx-ortho .rx-tile',1);
   await l('a[href="#meds/p/crush-k/ortho"]').tap();
   await l('.rx-steps').waitFor();
   assert.match(await l('.rx-steps').textContent(),/300 .*360/);
@@ -55,7 +60,15 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   await l('.rx-sections button').nth(2).tap();
   assert.equal(await l('.rx-ortho .rx-tile').count(),5);
   await l('.rx-ortho input').fill('апіксабан');
-  assert.equal(await l('.rx-ortho .rx-tile').count(),4);
+  // The fifth match warns about a rifampicin interaction. It must not
+  // offer apixaban as an implant-infection treatment.
+  const dair=l('.rx-ortho .rx-tile[href="#meds/p/dair-acute/ortho"]');
+  await dair.waitFor();
+  await expectCount('.rx-ortho .rx-tile',5);
+  await dair.tap();
+  assert.match(await l('.rx-steps').textContent(),/Уникайте.*рифампіцину.*апіксабаном|Avoid.*rifampicin.*apixaban/i);
+  assert.equal(await l('a[href^="#meds/d/apixaban/"]').count(),0);
+  await l('.rx-back').tap();
   await l('.rx-reset').tap();
   await l('.rx-sections button').nth(3).tap();
   await captureOrtho('clot');
@@ -121,13 +134,14 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   }
   await l('.rx-primary').tap();
   assert.match(await l('.rx output').textContent(),/Wells · 2/);
+  assert.match(await l('.rx output').textContent(),/6–8/);
   await captureOrtho('wells');
   await selectResponse('calf','no');
   assert.equal(await l('output:visible').count(),0);
   await l('.rx-primary').tap();
   assert.match(await l('output').textContent(),/Wells · 1/);
   await l('.rx-back').tap();
-  await l('.rx-actions a[href="#meds/ortho"]').tap();
+  await l(native?'.rx-back[href="#meds/ortho"]':'.rx-actions a[href="#meds/ortho"]').tap();
   await l('a[href="#meds/p/vte-treatment/ortho"]').tap();
   await l('.rx-actions button').tap();
   await l('a[href="#meds/d/rivaroxaban/vte-treatment"]').tap();
@@ -140,7 +154,7 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   assert.doesNotMatch(treatment,/10 (мг|mg)/);
   await captureOrtho('treatment');
   await l('.rx-back').tap();
-  await l('.rx-actions a[href="#meds/ortho"]').tap();
+  await l(native?'.rx-back[href="#meds/ortho"]':'.rx-actions a[href="#meds/ortho"]').tap();
   await l('.rx-sections button').first().tap();
   await l('a[href="#meds/p/compartment/ortho"]').tap();
   await l('.rx-view-map').tap();
@@ -162,7 +176,7 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   assert.match(await l('.rx-regimen').textContent(),/6 .*12 .*3 .*6 .*24/);
   await l('.rx-back').tap();
   await l('.rx-steps').waitFor();
-  await l('.rx-actions a[href="#meds/diabetes"]').tap();
+  await l(native?'.rx-back[href="#meds/diabetes"]':'.rx-actions a[href="#meds/diabetes"]').tap();
   await l('.rx-diabetes').waitFor();
   await l('a[href="#meds/p/dfi/diabetes"]').tap();
   await l('.rx-actions button').waitFor();
@@ -209,7 +223,7 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   await l('select[name=group]').selectOption('diabetes');
   assert.equal(await l('.rx-row').count(),11);
   await l('.rx input[type=search]').fill('шарко');
-  assert.equal(await l('.rx-row').count(),1);
+  await expectCount('.rx-row',1);
   await l('.rx-reset').tap();
   assert.equal(await l('.rx-row').count(),86);
   if(!native){
@@ -228,6 +242,21 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
     assert.equal(await q.inputValue(),keyword);
     assert.equal(await save.getAttribute('aria-pressed'),'false');
    }
+   // Both language packs should find the calculation by title. A generic
+   // renal estimate, a drug monograph and prophylaxis are distinct destinations.
+   for(const locale of [0,1]){
+    const tools=await page.evaluate(i=>RxTools((...pair)=>pair[i]).map(([id,title])=>[id,title]),locale);
+    assert.equal(tools.length,18);
+    for(const [id,title] of tools){
+     await q.fill(title);
+     assert.ok(await l('.results a[href="#meds/t/'+id+'"]').isVisible(),title);
+    }
+   }
+   for(const [query,target] of [['CrCl','#calc/renal'],['renal','#calc/renal'],['еноксапарин','#meds/d/enoxaparin'],
+      ['enoxaparin CrCl','#meds/t/renal'],['ліміт лідокаїну','#meds/t/local'],['MME','#meds/t/mme']]){
+    await q.fill(query);
+    assert.equal(await l('.results a').first().getAttribute('href'),target,query);
+   }
    for(const [term,path] of [['діабетична стопа','diabetes'],['glucagon','d/glucagon'],['DFO','p/dfo'],['Шарко','p/charcot'],['апфель','t/apfel'],['Wells DVT','t/wells-dvt'],['aprepitant','d/aprepitant'],['ортоПЕДІЯ','ortho'],['задишка','p/pe-workup'],['cold foot','p/arterial-injury'],['4Ts','t/four-ts'],['TRiP(cast)','t/trip-cast'],['залізо в/в','t/iv-iron'],['Wells PE','t/wells-pe']]){
     await q.fill(term);
     assert.ok(await l('.results a[href="#meds/'+path+'"]').isVisible(),term);
@@ -243,7 +272,7 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   await l('.rx-tabs a[href="#meds"]').tap();
   await l('.rx-tabs a[href="#meds"][aria-current=page]').waitFor();
   await l('.rx input[type=search]').fill('цефазолін');
-  assert.equal(await l('.rx-row').count(),1);
+  await expectCount('.rx-row',1);
   await l('.rx input[type=search]').fill('');
   await l('a[href="#meds/protocols"]').tap();
   await l('a[href="#meds/p/open-fracture"]').waitFor();
@@ -273,7 +302,10 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   await l('.rx-map').waitFor();
   await l(".rx-back").tap();
   await l('.rx-tabs a[href="#meds"]').last().tap();
-  await l('.rx-row[href="#meds/d/cefuroxime"]').tap();
+  const cefuroxime=l('.rx-row[href="#meds/d/cefuroxime"]');
+  // A direct tap must not land on a neighbouring drug after large-text reflow.
+  await cefuroxime.tap();
+  await page.waitForURL(url=>url.hash==='#meds/d/cefuroxime');
   await l('.rx-route [data-route=PO]').tap();
   assert.equal(await l('.rx form:visible').count(),0);
   await l('.rx-dose-start').evaluate(el=>el.scrollIntoView({block:'start'}));

@@ -92,7 +92,7 @@ class CatalogSearchTest {
         links.forEach { (article, protocol) -> assertEquals(article, protocol, medicationProtocolFor(article)) }
     }
 
-    @Test fun homeSearchOpensTheCorrectRiskOrFollowUpTool() {
+    @Test fun homeSearchOpensEveryPharmacyTool() {
         val queries = mapOf(
             "wells-dvt" to listOf("Wells DVT", "Веллса ТГВ", "тромбоз глибоких вен"),
             "wells-pe" to listOf("Wells PE", "Уеллс ТЕЛА", "pulmonary embolism"),
@@ -101,7 +101,17 @@ class CatalogSearchTest {
             "iv-iron" to listOf("IV iron", "залізо в/в", "Hb Monofer", "Ferinject", "Fe IV"),
             "apfel" to listOf("PONV", "Апфеля", "шкала ПОНБ", "postoperative nausea"),
             "dfi" to listOf("IWGDF/IDSA", "DFI grade", "ступінь інфекції"),
-            "ulcer" to listOf("площа рани", "ulcer 4 weeks", "загоєння виразки")
+            "ulcer" to listOf("площа рани", "ulcer 4 weeks", "загоєння виразки"),
+            "single" to listOf("мг/кг разово", "mg/kg per dose"),
+            "daily" to listOf("мг/кг/добу", "mg/kg/day"),
+            "renal" to listOf("еноксапарин кліренс", "enoxaparin CrCl"),
+            "local" to listOf("ліміт лідокаїну", "lidocaine limit"),
+            "infusion" to listOf("інфузомат", "infusion pump"),
+            "dilute" to listOf("розведення", "dilution"),
+            "mme" to listOf("ММЕ", "MME"),
+            "redose" to listOf("повторна профілактика", "redose"),
+            "xa" to listOf("перерва Xa", "DOAC interruption"),
+            "steroid" to listOf("еквівалент стероїдів", "steroid conversion")
         )
         assertEquals(queries.keys.map { "meds/t/$it" }.toSet(), medicationSearchTools.map { it.key }.toSet())
         assertTrue(medicationSections.none { it.key.startsWith("meds/t/") })
@@ -133,6 +143,17 @@ class CatalogSearchTest {
         assertEquals("meds/t/iv-iron", all.matching("IV iron").first().key)
         assertEquals("meds/d/ferric-carboxymaltose", all.matching("Ferric carboxymaltose").first().key)
         assertEquals("meds/p/hit", all.matching("Suspected HIT").first().key)
+    }
+
+    @Test fun distinguishRenalEstimationProphylaxisAndMonograph() {
+        val renal = LibraryItem("renal", LibraryText("eGFR / CrCl", "eGFR / CrCl"), null,
+            normalizeLibraryText("renal eGFR CrCl кліренс"))
+        val drug = medicationEntry("enoxaparin", LibraryText("Еноксапарин", "Enoxaparin"), false, "clexane")
+        val all = listOf(renal, drug) + medicationSearchTools
+        for (term in listOf("renal", "CrCl", "eGFR")) assertEquals(term, "renal", all.matching(term).first().key)
+        for (term in listOf("еноксапарин", "enoxaparin")) assertEquals(term, drug.key, all.matching(term).first().key)
+        for (term in listOf("еноксапарин кліренс", "enoxaparin CrCl"))
+            assertEquals(term, "meds/t/renal", all.matching(term).first().key)
     }
 
     @Test fun medicationBackLeavesAtEntryEvenAfterNestedLinksAndRestoresAfterRecreation() {

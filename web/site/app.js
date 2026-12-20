@@ -74,7 +74,7 @@ const scoreIndex=new Map(all.map(c=>[c.id,normalize([
 ].join(' '))]));
 const guideStudies=a=>a.studies??(a.imaging?[a.imaging]:[]);
 const articleIndex=new Map(articles.map(a=>[a.id,normalize([
- a.id,both(a.title),...a.keywords,...a.decision.map(both),
+ a.id,both(a.title),...a.keywords,...a.decision.map(both),...(a.onCall||[]).map(both),
  ...(a.pivot||[]).flatMap(p=>[both(p.trigger),both(p.action)]),...a.sections.flatMap(s=>[
   both(s.title),both(s.body),...(s.figure?[both(s.figure.title),both(s.figure.alt),...s.figure.legend.map(both)]:[])
  ]),...guideStudies(a).flatMap(im=>['title','technique','findings','impression'].map(key=>both(im[key]))),
@@ -568,7 +568,17 @@ const clinicalTools=[
  ['iv-iron','ic_score','Ferinject Monofer Hb Fe залізо заліза ферінжект монофер анемія карбоксимальтоза деризомальтоза iron anaemia anemia infusion ferric carboxymaltose derisomaltose calculator'],
  ['apfel','ic_score','Apfel Апфель Апфеля PONV ПОНБ ПНБ ризик блювота після операції risk post operative nausea vomiting'],
  ['dfi','ic_ankle','DFI IWGDF IDSA ступінь інфекції діабетична стопа інфекція тяжкість класифікація diabetic foot infection grade SIRS'],
- ['ulcer','ic_score','виразка площа рани діабетична стопа динаміка загоєння ulcer area wound area diabetic foot healing progress']
+ ['ulcer','ic_score','виразка площа рани діабетична стопа динаміка загоєння ulcer area wound area diabetic foot healing progress'],
+ ['single','ic_score','одна доза маса вага разової дози single dose max maximum weight', ['Маса й межа разової дози','Weight and per-dose limit'], ['мг/кг разово','mg/kg per dose']],
+ ['daily','ic_score','педіатрія діти дитяча добова доза pediatric paediatric children divided doses 24h', ['Дитячі дози за 24 години','Divided doses over 24 hours'], ['мг/кг/добу','mg/kg/day']],
+ ['renal','ic_score','renal dose enoxaparin lovenox clexane клексан еноксапарин доза дозування профілактика ендопротезування нирки', ['Профілактика після ендопротезування','Prophylaxis after hip or knee replacement'], ['еноксапарин кліренс','enoxaparin CrCl']],
+ ['local','ic_score','local anesthesia lignocaine plain максимальна доза лідокаїн інфільтрація місцева анестезія infiltration ceiling maximum', ['Інфільтраційна анестезія в дорослих','Adult infiltration anaesthesia'], ['ліміт лідокаїну','lidocaine limit']],
+ ['infusion','ic_score','швидкість інфузія мкг кг хв мл год інфузійна помпа mcg kg min ml h hour rate syringe driver', ['Від мкг/кг/хв до мл/год','From mcg/kg/min to mL/h'], ['інфузомат','infusion pump']],
+ ['dilute','ic_score','dilute solution concentration stock diluent C1V1 C2V2 розчинник концентрація розчину мг мл', ['Початкова й кінцева концентрації','Stock and target concentrations'], ['розведення','dilution']],
+ ['mme','ic_score','морфін морфіну еквівалент опіоїди опіоїдів morphine equivalent opioid oral OME', ['Добова експозиція перорального опіоїду','Daily oral opioid exposure'], ['ММЕ','MME']],
+ ['redose','ic_score','антибіотики повторне введення антибіотика повторна доза інтраопераційна профілактика antibiotic prophylaxis surgical intraoperative repeat', ['Час наступної профілактичної дози','Timing of the next prophylactic dose'], ['повторна профілактика','redose']],
+ ['xa','ic_score','апіксабан ривароксабан едоксабан антикоагулянти ПОАК перерва операція Xa DOAC interruption apixaban rivaroxaban edoxaban surgery hold', ['Планова операція в дорослих','Elective adult surgery'], ['перерва Xa','DOAC interruption']],
+ ['steroid','ic_score','стероїди глюкокортикоїди кортикостероїди перерахунок дози glucocorticoids steroids corticosteroid equivalence conversion', ['Системна протизапальна дія','Systemic anti-inflammatory potency'], ['еквівалент стероїдів','steroid conversion']]
 ];
 // The independent article reader can run without the pharmacy bundle.
 const toolNames=typeof globalThis.RxTools==='function'?
@@ -578,9 +588,12 @@ const medIndex=globalThis.medCatalog?[
   normalize('Ортопедія і травма травматологія ортопедія та травматологія невідкладна допомога операція операційна відділення чергування стаціонар переломи протоколи orthopaedics orthopedics orthopaedic orthopedic trauma ortho emergency emergencies surgery ward care on call inpatient fractures protocols')),
  catalogEntry('hub',diabetesPath,['Діабет і стопа','Diabetes & foot care','діабетична стопа','діабет','цукровий діабет','diabetic foot','diabetes','цд'],
   normalize('Діабет і стопа Diabetes & foot care діабетична стопа діабетичної стопи цукровий діабет diabetic foot diabetes цд iwgdf')),
- ...clinicalTools.filter(([id])=>toolNames.length===2&&toolNames.every(m=>m.has(id))).map(([id,icon,aliases])=>{
+ ...clinicalTools.filter(([id])=>toolNames.length===2&&toolNames.every(m=>m.has(id))).map(([id,icon,aliases,subtitle,exact])=>{
   const titles=toolNames.map(m=>m.get(id));
-  return {...catalogEntry('rx-tool','meds/t/'+id,[...titles,id,...aliases.split(' ').filter(a=>/^[A-ZА-ЯІЇЄ]{2,}$/.test(a))],normalize([...titles,id,aliases,'шкала score'].join(' '))),titles,icon};
+  const names=exact||aliases.split(' ').filter(a=>/^[A-ZА-ЯІЇЄ]{2,}$/.test(a));
+  const kind=subtitle?'калькулятор розрахунок calculator':'шкала score';
+  const index=normalize([...titles,id,...names,aliases,kind].join(' '));
+  return {...catalogEntry('rx-tool','meds/t/'+id,[...titles,id,...names],index),titles,icon,subtitle};
  }),
  ...['protocols','drugs'].flatMap(kind=>(globalThis.medCatalog?.[kind]||[]).map(item=>{
   const titles=item.title||item.name;
@@ -591,7 +604,7 @@ const medIndex=globalThis.medCatalog?[
 function medicationRow(item){
  if(item.key===orthoPath)return row(t('Ортопедія і травма','Orthopaedics & trauma'),
   t('Невідкладна допомога, операція, відділення','Emergencies, surgery and ward care'),'#'+orthoPath,'ic_bone');
- if(item.kind==='rx-tool')return row(t(...item.titles),t('Клінічний інструмент','Clinical tool'),'#'+item.key,item.icon);
+ if(item.kind==='rx-tool')return row(t(...item.titles),item.subtitle?t(...item.subtitle):t('Клінічний інструмент','Clinical tool'),'#'+item.key,item.icon);
  if(item.key===diabetesPath)return row(t('Діабет і стопа','Diabetes & foot care'),
   t('Виразка, інфекція, ішемія та глікемія','Ulcers, infection, ischaemia and glucose'),'#'+diabetesPath,'ic_ankle');
  const title=t(...item.titles),key=item.key.slice('meds/'.length);
@@ -919,9 +932,16 @@ function appendGuidePlate(root,plate){
  open.append(img);
  root.append(append(panel,heading,open,caption));
 }
-function appendGuideCase(root,example){
+function appendGuideCase(root,a){
+ const example=a.case;
  const details=append(h('details'),h('summary',t('Тактика й обґрунтування','Management and rationale')),h('p',l(example.answer)));
  const setLabel=()=>{details.querySelector('summary').textContent=details.open?t('Згорнути розбір','Collapse discussion'):t('Тактика й обґрунтування','Management and rationale')};
+ const refs=h('div',null,'case-evidence');
+ for(const index of a.caseEvidence||[]){
+  const ref=a.sources[index];
+  if(ref?.url.startsWith('https://'))refs.append(append(link('',ref.url),h('span',String(index+1)),h('span',ref.label),image('ic_external')));
+ }
+ if(refs.childElementCount)details.append(refs);
  details.ontoggle=setLabel;
  setLabel();
  root.append(append(h('section',null,'guide-case'),h('h2',t('Клінічний випадок','Clinical case')),h('p',l(example.question)),details));
@@ -988,7 +1008,103 @@ function readingPart(headings){
  }
  return lo;
 }
-function readerControls(toolbar,text){
+// In-article searches stay in this dialog. Bind results to real headings so that
+// operative studies interleaved between steps never change jump destinations.
+function readerDirectory(text,parts,a){
+ const rows=new Map();
+ function add(heading,fields,media=null){
+  if(!heading)return;
+  const index=normalize([heading.textContent,...fields.filter(Boolean).map(both)].join(' '));
+  rows.set(heading,{index,media});
+ }
+ const heading=Array.from(text.querySelectorAll(':scope > h2'));
+ add(parts[0],[a.title,...a.decision,...(a.onCall||[]),...(a.pivot||[]).flatMap(p=>[p.trigger,p.action])]);
+ a.sections.forEach((s,i)=>{
+  const f=s.figure;
+  add(heading[i],[s.title,s.body,f?.title,f?.alt,...(f?.legend||[])],f);
+ });
+ const studies=guideStudies(a);
+ for(const panel of text.querySelectorAll('.study')){
+  const im=studies.find(s=>s.id===panel.querySelector('img').dataset.image);
+  if(im)add(panel.querySelector('h2'),[im.title,im.technique,im.findings,im.impression],im);
+ }
+ if(a.case)add(text.querySelector('.guide-case h2'),[a.case.question,a.case.answer]);
+ const refs=a.sources.map(s=>s.label).join(' ');
+ add(parts.at(-1),[{uk:refs,en:''}]);
+ return parts.map((part,i)=>({heading:part,number:i,...rows.get(part)}));
+}
+function showDirectory(text,parts,a,title){
+ const sheet=h('dialog',null,'reader-sheet');
+ sheet.setAttribute('aria-label',title);
+ const close=iconButton('ic_close',t('Закрити','Close'),()=>sheet.close());
+ const list=h('div',null,'reader-index');
+ const current=readingPart(parts);
+ const rows=readerDirectory(text,parts,a);
+ let gallery=false;
+ const label=t('Ілюстрації','Figures')+' · '+rows.filter(row=>row.media).length;
+ const toggle=button(label,()=>{
+  gallery=!gallery;
+  toggle.setAttribute('aria-pressed',String(gallery));
+  paint();
+ });
+ toggle.className='gallery-switch';
+ toggle.setAttribute('aria-pressed','false');
+ const field=searchBox(t('Пошук у статті','Search this guide'),paint);
+ field.autocomplete='off';
+ field.spellcheck=false;
+ function paint(){
+  const search=catalogSearch(field.value);
+  const matches=rows.filter(row=>(!gallery||row.media)&&search.test(row.index));
+  list.replaceChildren();
+  list.classList.toggle('gallery',gallery);
+  for(const {number,heading,media} of matches){
+   const item=button(null,()=>{
+    if(gallery){
+     // Use the original control to retain labels, comparison, and credits.
+     text.querySelector('img[data-image="'+media.id+'"]').closest('button').click();
+    }else{
+     sheet.close();
+     goToPart(heading);
+    }
+   });
+   item.dataset.part=String(number);
+   if(gallery){
+    const preview=h('img');
+    preview.alt='';preview.decoding='async';
+    preview.src=text.querySelector('img[data-image="'+media.id+'"]').src;
+    item.setAttribute('aria-haspopup','dialog');
+    append(item,preview,h('span',l(media.title)),image('ic_zoom_in'));
+   }else{
+    const num=h('span',number?String(number).padStart(2,'0'):null);
+    if(!number)num.append(image('ic_up'));
+    num.setAttribute('aria-hidden','true');
+    append(item,num,h('span',number?heading.textContent:t('На початок','Back to top')));
+    if(number===current)item.setAttribute('aria-current','location');
+   }
+   list.append(item);
+  }
+  if(!matches.length){
+   const empty=h('p',t('Збігів немає','No matches'),'muted');
+   empty.setAttribute('role','status');list.append(empty);
+  }
+  list.scrollTop=0;
+ }
+ field.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&!e.isComposing&&list.querySelectorAll('button').length===1){
+   e.preventDefault();list.querySelector('button').click();
+  }
+ });
+ paint();
+ append(sheet,append(h('div',null,'sheet-title'),h('strong',title),toggle,close),
+  append(h('div',null,'reader-find'),field),list);
+ sheet.addEventListener('close',()=>sheet.remove(),{once:true});
+ text.append(sheet);
+ sheet.showModal();
+ const active=list.children[current];
+ active.focus({preventScroll:true});
+ active.scrollIntoView({block:'nearest'});
+}
+function readerControls(toolbar,text,a){
  const parts=[...text.querySelectorAll('h1,h2')];
  parts.forEach(heading=>heading.tabIndex=-1);
  const back=toolbar.firstElementChild,save=toolbar.lastElementChild;
@@ -996,32 +1112,7 @@ function readerControls(toolbar,text){
  toolbar.setAttribute('aria-label',t('Навігація статтею','Article navigation'));
  back.setAttribute('aria-label',back.textContent);
  const title=t('Зміст','Contents');
- const chooser=button(null,()=>{
-  const sheet=h('dialog',null,'reader-sheet');
-  sheet.setAttribute('aria-label',title);
-  const close=button(t('Закрити','Close'),()=>sheet.close());
-  const list=h('div',null,'reader-index');
-  const current=readingPart(parts);
-  parts.forEach((heading,index)=>{
-   const item=button(null,()=>{
-    sheet.close();
-    goToPart(heading);
-   });
-   const num=h('span',index?String(index).padStart(2,'0'):null);
-   if(!index)num.append(image('ic_up'));
-   num.setAttribute('aria-hidden','true');
-   append(item,num,h('span',index?heading.textContent:t('На початок','Back to top')));
-   if(index===current)item.setAttribute('aria-current','location');
-   list.append(item);
-  });
-  append(sheet,append(h('div',null,'sheet-title'),h('strong',title),close),list);
-  sheet.addEventListener('close',()=>sheet.remove(),{once:true});
-  text.append(sheet);
-  sheet.showModal();
-  const active=list.children[current];
-  active.focus({preventScroll:true});
-  active.scrollIntoView({block:'nearest'});
- });
+ const chooser=button(null,()=>showDirectory(text,parts,a,title));
  chooser.className='reader-contents';
  chooser.setAttribute('aria-haspopup','dialog');
  const count=h('span',null,'reader-count');
@@ -1082,6 +1173,37 @@ function guideSources(a,indices){
  }
  return sources;
 }
+// Same four source-linked actions as the Android guide. The full overview is
+// kept in the document so that print and accessible text preserve both views.
+function clinicalStart(a,headings){
+ const overview=decisionSummary(a.decision);
+ if(a.onCall?.length!==4)return overview;
+ const panel=h('div',null,'guide-start');
+ const rapid=h('div',null,'rapid-actions');
+ const labels=lang==='uk'?['Не пропустіть','Перші дії','Вибір тактики','Контроль']:
+  ['Do not miss','First steps','Decision','Reassessment'];
+ for(const [i,point] of a.onCall.entries()){
+  const destination=headings[point.section];
+  const jump=button(null,()=>goToPart(destination));
+  jump.title=destination.textContent;
+  append(jump,append(h('span'),h('strong',labels[i]),h('small','['+(point.source+1)+']')),
+   h('span',l(point),'rapid-copy'),image('ic_chevron'));
+  rapid.append(jump);
+ }
+ append(rapid,guideSources(a,[...new Set(a.onCall.map(point=>point.source))]));
+ const quick=button(t('Швидкі дії','Quick actions'),()=>select(true));
+ const full=button(t('Огляд','Overview'),()=>select(false));
+ const options=append(h('div',null,'guide-switch'),quick,full);
+ options.setAttribute('role','group');
+ options.setAttribute('aria-label',t('Режим читання','Reading mode'));
+ function select(first){
+  quick.setAttribute('aria-pressed',String(first));
+  full.setAttribute('aria-pressed',String(!first));
+  rapid.hidden=!first;overview.hidden=first;
+ }
+ select(true);
+ return append(panel,options,rapid,overview);
+}
 function clinicalPivots(a,headings){
  if(!a.pivot?.length)return null;
  const panel=h('div',null,'clinical-pivots');
@@ -1109,7 +1231,7 @@ function article(m,id,fromDuty=false){
  visitResource('article:'+id);
  const jumps=h('div',null,'links guide-jumps');
  const headings=a.sections.map(s=>h('h2',l(s.title)));
- append(text,decisionSummary(a.decision),clinicalPivots(a,headings),jumps);
+ append(text,clinicalStart(a,headings),clinicalPivots(a,headings),jumps);
  relatedTools(text,id,fromDuty);
  const studies=guideStudies(a);
  for(const [n,s] of a.sections.entries()){
@@ -1139,13 +1261,13 @@ function article(m,id,fromDuty=false){
   const linked=medCatalog.protocols.find(p=>p.id===protocol);
   if(linked)jumps.append(append(link('','#meds/p/'+protocol,'button'),image('nav_bottom_meds'),h('span',t(...linked.title))));
  }
- if(a.case)appendGuideCase(text,a.case);
+ if(a.case)appendGuideCase(text,a);
  append(text,h('h2',t('Першоджерела','References')),
   h('p',t('Переглянуто ','Reviewed ')+new Intl.DateTimeFormat(lang==='uk'?'uk-UA':'en-GB',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(a.reviewed)),'muted'));
  for(const s of a.sources)if(/^https:\/\//.test(s.url))text.append(append(h('p',null,'guide-source'),link(s.label,s.url)));
  for(const img of text.querySelectorAll('[data-image]'))img.dataset.guide=id;
  append(m,toolbar,text);
- toolbar.updatePart=readerControls(toolbar,text);
+ toolbar.updatePart=readerControls(toolbar,text,a);
 }
 
 // Clinical entries remain in this tab's memory, never in hashes or storage.
@@ -1557,7 +1679,10 @@ function calculators(m){
  });
 }
 
-function unit(id,i){if(id==='renal'&&i===2)return ['mg/dL','µmol/L',88.4];if(id==='lrinec'&&i===2)return ['g/dL','g/L',10];if(id==='lrinec'&&i===4)return ['µmol/L','mg/dL',1/88.4];if(id==='lrinec'&&i===5)return ['mmol/L','mg/dL',18];return null}
+// Both the unit pairs and conversions come from the shared Kotlin engine.
+function displayedLabValue(value){
+ return Number.isFinite(value)?String(+value.toPrecision(12)):null;
+}
 
 // Values are held only while the active tool is open. Unit changes alter the
 // presentation, never the canonical value sent to the Kotlin engine.
@@ -1568,29 +1693,32 @@ function resetCalculator(c){
  baseline=null;
  displayUnits={};
 }
-function laboratoryInput(box,inp,i,u,set){
+function laboratoryInput(box,inp,i,units,set,update){
  const select=h('select');
- const view=displayUnits[i]??={alternate:false,raw:draft[i]};
- select.setAttribute('aria-label',t('Одиниці','Units'));
- u.slice(0,2).forEach((text,n)=>{
+ const view=displayUnits[i]??={alternate:false,raw:draft[i],entered:draft[i],enteredAlt:false};
+ select.setAttribute('aria-label',t('Одиниці','Units')+' · '+inp.getAttribute('aria-label'));
+ [units.base,units.alternate].forEach((text,n)=>{
   const opt=h('option',text);opt.value=String(n);select.append(opt);
  });
  select.value=view.alternate?'1':'0';
+ inp.inputMode=view.alternate&&units.wholeAlternate?'numeric':'decimal';
  inp.value=view.raw;
  select.addEventListener('change',()=>{
-  const x=Number(draft[i].replace(',','.'));
   view.alternate=select.value==='1';
-  if(draft[i]!==''&&Number.isFinite(x)){
-   const shown=view.alternate?x*u[2]:x;
-   view.raw=String(+shown.toPrecision(12));
-   inp.value=view.raw;
-  }
+  inp.inputMode=view.alternate&&units.wholeAlternate?'numeric':'decimal';
+  // Keep a pasted decimal exactly as entered when switching back. Changing
+  // units alone must neither move a cutoff nor reinterpret an invalid value.
+  const alternate=units.toAlternate(draft[i]);
+  view.raw=view.alternate===view.enteredAlt||!Number.isFinite(alternate)
+   ?view.entered:displayedLabValue(view.alternate?alternate:Number(draft[i].replace(',','.')));
+  inp.value=view.raw;
+  update();
  });
  inp.addEventListener('input',()=>{
-  view.raw=inp.value;
-  const v=view.raw.trim();
-  const n=Number(v.replace(',','.'));
-  set(view.alternate&&v!==''&&Number.isFinite(n)?String(n/u[2]):v);
+  view.entered=view.raw=inp.value;
+  view.enteredAlt=view.alternate;
+  const text=view.raw.trim();
+  set(view.alternate?units.toBase(text):text);
  });
  box.append(append(h('div',null,'unit'),inp,select));
 }
@@ -1652,7 +1780,7 @@ function calculator(m,id,fromDuty=false){
  progress.max=c.fields.filter(f=>!f.optional).length;
  progress.setAttribute('aria-label',t('Заповнення','Completion'));
  out.setAttribute('aria-live','polite');
- const controls=[];
+ const controls=[],feedback=[];
  // A valid prefix (e.g. 1 in 120) never dismisses the keyboard.
  function finishInput(input){
   const next=controls.includes(input)&&controls.slice(controls.indexOf(input)+1).find(el=>el&&!el.disabled);
@@ -1690,8 +1818,26 @@ function calculator(m,id,fromDuty=false){
   r.valid.forEach((v,i)=>{
    if(v&&!c.fields[i].optional&&draft[i]!=='')n++;
    const el=controls[i];
-   if(el&&draft[i]!==''&&!v)el.setAttribute('aria-invalid','true');
-   else el?.removeAttribute('aria-invalid');
+   if(!el)return;
+   const hint=feedback[i],f=c.fields[i],error=draft[i]!==''&&!v;
+   const lines=[];
+   if(error){
+    el.setAttribute('aria-invalid','true');
+    if(f.units)lines.push(t('Перевірте число та одиниці вимірювання','Check the value and units'));
+    else if(f.date)lines.push(t('Перевірте дату','Check the date'));
+    else lines.push((f.whole?t('Ціле число','Whole number'):t('Допустимий діапазон','Allowed range'))+' · '+f.min+'–'+f.max);
+   }else{
+    el.removeAttribute('aria-invalid');
+    if(v&&displayUnits[i]?.alternate){
+     const base=displayedLabValue(Number(draft[i].replace(',','.')));
+     lines.push(t('Для формули ≈ ','For calculation ≈ ')+base+' '+f.units.base);
+    }
+    if(r.points?.[i]!=null)lines.push(t('Бали за показник · ','Points · ')+r.points[i]);
+   }
+   const content=lines.join(' · ');
+   if(hint.textContent!==content)hint.textContent=content;
+   hint.className=error?'warning':'muted';
+   hint.hidden=!content;
   });
   if(!status.textContent||progress.value!==n){
    progress.value=n;
@@ -1705,13 +1851,16 @@ function calculator(m,id,fromDuty=false){
   pendingMessage=message;
   out.replaceChildren(h('h2',t('Результат','Result')));
   jump.disabled=!ready;out.classList.toggle('ready',ready);
-  if(ready)append(out,h('strong',r.result),h('p',r.meaning),r.safety?h('p',r.safety,'warning'):null);
-  else append(out,h('p',message,'muted'));
+  if(ready){
+   const result=h('strong',r.result);
+   if(r.blocked)result.style.color='var(--danger)';
+   append(out,result,h('p',r.meaning),r.safety?h('p',r.safety,'warning'):null);
+  }else append(out,h('p',message,'muted'));
   if(id==='rust')rustComparison(out,c,ready);
   if(ready)out.append(scoreCopy(c,r));
  }
  c.fields.forEach((f,i)=>{
-  const box=h('fieldset'),u=unit(id,i);
+  const box=h('fieldset'),u=f.units;
   const label=u?l(f.label).split(',')[0]:l(f.label);
   append(box,h('legend',label+(f.optional?' · '+t('необов’язково','optional'):'')),
    f.help?h('p',l(f.help),'muted'):null,f.response?h('p',l(f.response),'muted'):null);
@@ -1742,11 +1891,16 @@ function calculator(m,id,fromDuty=false){
    inp.inputMode=f.whole?'numeric':'decimal';inp.value=draft[i];inp.placeholder=t('Введіть значення','Enter value');
    inp.enterKeyHint=c.fields.slice(i+1).some(f=>!f.choices.length)?'next':'done';
    inp.setAttribute('aria-label',label);inp.autocomplete='off';
-   if(u)laboratoryInput(box,inp,i,u,set);
+   if(u)laboratoryInput(box,inp,i,u,set,update);
    else{
     if(id==='mess'&&i===2&&draft[1]==='0')inp.disabled=true;
     inp.addEventListener('input',()=>set(inp.value.trim()));box.append(inp);
    }
+   const hint=feedback[i]=h('p');
+   hint.id='score-field-feedback-'+i;
+   hint.hidden=true;
+   inp.setAttribute('aria-describedby',hint.id);
+   box.append(hint);
   }
   form.append(box);
  });
@@ -1889,11 +2043,13 @@ function captureVisit(source){
  const block=Array.from(blocks).findIndex(el=>el.getBoundingClientRect().bottom>edge);
  const rect=blocks[block]?.getBoundingClientRect();
  return {source,y:scrollY,width:innerWidth,lang,font,block,
+  overview:main.querySelector('.guide-switch button:last-child')?.getAttribute('aria-pressed')==='true',
   fraction:rect?.height?(edge-rect.top)/rect.height:0,
   disclosures:Array.from(main.querySelectorAll('details'),el=>el.open)};
 }
 function resumeVisit(visit){
  const main=$('main');
+ if(visit.overview)main.querySelector('.guide-switch button:last-child')?.click();
  main.querySelectorAll('details').forEach((el,i)=>{el.open=Boolean(visit.disclosures[i])});
  const reflow=visit.lang!==lang||visit.width!==innerWidth||visit.font!==font;
  let y=visit.y;
@@ -1997,12 +2153,14 @@ function render(){
  $('footer').replaceChildren(h('span','Dr. Vasyl Shlemko'));
 }
 $('language').onclick=()=>{
+ const overview=document.querySelector('.guide-switch button:last-child')?.getAttribute('aria-pressed')==='true';
  const answerOpen=document.querySelector('.guide-case details')?.open;
  const kept=[...document.querySelectorAll('article :is(.pivot-item,.guide-evidence)')].map(e=>e.open);
  const old=Array.from(document.querySelectorAll('.reader-tools + article :is(h1,h2)'));
  const part=old.length?readingPart(old):0;
  lang=lang==='uk'?'en':'uk';put('lang',lang);render();
  const example=document.querySelector('.guide-case details');
+ if(overview)document.querySelector('.guide-switch button:last-child')?.click();
  if(answerOpen && example)example.open=true;
  document.querySelectorAll('article :is(.pivot-item,.guide-evidence)').forEach((e,i)=>{e.open=Boolean(kept[i])});
  if(part){
@@ -2033,7 +2191,8 @@ window.addEventListener('hashchange',event=>{
   if(restoreList)medList=null;
   const linked=relatedVisit?.detail===to;
   const returning=relatedVisit?.source===to&&(visit?.source||from)===relatedVisit.detail;
-  if(!linked&&returnTo?.detail!==to)returnTo=null;
+  const guideProtocol=medVisit && medVisit.source===returnTo?.detail && to.startsWith('#meds/');
+  if(!linked&&!guideProtocol&&returnTo?.detail!==to)returnTo=null;
   const readerVisit=returning?relatedVisit.visit:null;
   if(!linked)relatedVisit=null;
   render();

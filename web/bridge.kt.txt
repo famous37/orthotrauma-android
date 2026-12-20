@@ -18,6 +18,15 @@ private fun obj():dynamic=js("({})")
 private fun localized(x:L):dynamic { val o=obj();o.uk=x.uk;o.en=x.en;return o }
 private fun field(c:Calc,f:Field,i:Int):dynamic {
     val o=obj();o.label=localized(f.label);o.min=f.min;o.max=f.max;o.whole=f.whole;o.date=f.date;o.optional=optional(c.id,i)
+    ClinicalMath.labUnits(c.id,i)?.let { pair ->
+        val units=obj()
+        units.base=pair.base
+        units.alternate=pair.alternate
+        units.wholeAlternate=pair.wholeAlternate
+        units.toBase={ raw:String -> pair.toBase(raw) }
+        units.toAlternate={ raw:String -> ClinicalMath.measurement(raw)?.let { pair.toAlternate(it) } }
+        o.units=units
+    }
     val help=fieldHelp(c.id,i);o.help=help?.let{localized(it)}
     if(c.id in setOf("DASH","QuickDASH","lefs"))o.response=localized(responseMeaning(c.id,i))
     val choices=if(c.id in setOf("iss","niss"))aisLabels.mapIndexed{n,l->Choice(n.toString(),l)} else f.choices
@@ -38,10 +47,12 @@ fun main(){
         require(v.size==c.fields.size)
         val valid=v.mapIndexed{i,x->fieldValid(c,i,x)}
         o.valid=valid.toTypedArray()
+        if(id=="lrinec")o.points=v.indices.map{i->if(valid[i])labPoints(i,d(v,i)) else null}.toTypedArray()
         o.complete=valid.all{it}&&countsComplete(id,v)
         if(o.complete==true){
             runCatching{
                 o.result=c.result(v,lang);o.meaning=resultMeaning(id,v,lang)
+                o.blocked=id=="traction" && overTractionLimit(v)
                 if(id in dutyTools || id in setOf("gcs","mess","lrinec","renal","rust","caprini","infant"))o.safety=resultSafety(id,lang)
             }.onFailure{o.result=null;o.complete=false}
         }

@@ -243,7 +243,12 @@ fs.mkdirSync('review',{recursive:true});
     for(const a of data.articles){
       await page.evaluate(id=>{const m=document.getElementById('main');m.replaceChildren();appearance();article(m,id,false)},a.id);
       assert.equal(await page.locator('article h1').textContent(),a.title[locale]);
+      const rapid=page.locator('.rapid-actions');
+      assert.deepEqual(await rapid.locator('.rapid-copy').allTextContents(),a.onCall.map(v=>v[locale]));
+      assert.ok(await rapid.isVisible());
+      await page.locator('.guide-switch button').last().evaluate(b=>b.click());
       const summary=page.locator('article dl.guide-decision');
+      assert.ok(await summary.isVisible() && !await rapid.isVisible());
       assert.deepEqual(await summary.locator('dd').allTextContents(),a.decision.map(v=>v[locale]));
       assert.equal(await summary.locator('dt').count(),3);
       assert.ok(await summary.evaluate(el=>el.scrollWidth<=el.clientWidth+1));

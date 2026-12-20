@@ -1,18 +1,20 @@
 # OrthoTrauma — Clinical Reference
 
-## OrthoTrauma Test · 1.3.0-internal.9 (138)
+## OrthoTrauma Test · 1.3.0-internal.18 (147)
 
-[Тестова збірка, перевірки та знімки екрана / Test build, checks and screenshots](docs/internal-138.md) · [GitHub Actions](https://github.com/famous37/orthotrauma-android/actions/runs/50633219683)
+[Android](https://github.com/famous37/orthotrauma-android/actions/workflows/test-apk.yml) · [Браузер / Browser](https://github.com/famous37/orthotrauma-android/actions/workflows/interface-review.yml) · [Ілюстрації / Illustrations](docs/diagram-review-147.md) · [Медикаменти / Prescribing safety](docs/medications/rx-safety.md)
 
-**27 статей українською й англійською.** У кожній статті після первинної оцінки, тактики та контролю відкрийте «Що змінює тактику». Виберіть знахідку, щоб переглянути рішення, перейти до відповідного розділу чи звірити підстави. Джерела до 152 клінічних уточнень доступні безпосередньо під текстом.
+**27 статей українською й англійською.** У «Швидких діях» виберіть клінічну знахідку для переходу до відповідного розділу. Через «Зміст» шукайте терміни обома мовами або відкрийте «Ілюстрації», щоб збільшити схему чи порівняти знімки. Під розбором кожного клінічного випадку є посилання на першоджерела.
 
-**27 bilingual guides.** Open “What changes management” below the initial assessment, management and reassessment summary. Choose a finding to view the decision, jump to the relevant section or inspect its evidence. Another 152 section-specific references are available directly under the text.
+**27 bilingual guides.** Select a quick action to jump to its section. Open Contents to search in either language or choose Figures to inspect a diagram or compare images. Each clinical case links its management rationale to the relevant sources.
+
+Тестова версія потребує незалежної клінічної перевірки перед впровадженням. / Independent clinical review is required before clinical deployment.
 
 ## Клінічні матеріали / Clinical content
 
 **[Клінічні рішення / Clinical decisions](docs/clinical-decisions.md)** · [27 статей / 27 guides](docs/OrthoTrauma-guides-all.html)
 
-[152 клінічні уточнення / Section review](docs/operative-checks.md) · [39 протоколів для дорослих / Adult pathways](docs/medications/adult-pathways.md)
+[153 клінічні уточнення / Section review](docs/operative-checks.md) · [39 протоколів для дорослих / Adult pathways](docs/medications/adult-pathways.md)
 
 [362 схеми дозування · 178 основних джерел / Dose review and source map](docs/medications/dose-review.md)
 

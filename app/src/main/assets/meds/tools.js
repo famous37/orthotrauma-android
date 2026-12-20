@@ -8,16 +8,18 @@ globalThis.RxTools=(t,via)=>{
  const max=['max',t('Максимальна разова доза, мг','Single-dose limit, mg')],conc=['conc',t('Концентрація, мг/мл · необов’язково','Strength, mg/mL · optional')];
  const vol=['final',t('Кінцевий об’єм, мл','Final volume, mL')];
  const show=(x,n)=>x+' '+n;
- const dose=(r,f)=>r.excess?t('Перевищено разову або добову межу. Перевірте призначення.','The single or daily limit is exceeded. Recheck the prescription.'):
+ const dose=(r,f)=>r.excess?(r.limit==='daily'?
+  t('Перевищено добову межу. Звірте призначення та сумарну дозу за добу.','Daily limit exceeded. Recheck the prescription and cumulative daily dose.'):
+  t('Перевищено разову межу. Звірте призначення й одиниці дози.','Single-dose limit exceeded. Recheck the prescription and dose units.')):
   [show(f(r.amount),r.daily?unit:single)+t(' за раз',' per dose'),r.volume?show(f(r.volume),ml):'',r.daily?show(f(r.daily),unit)+t('/добу','/day'):''].filter(Boolean).join(' · ');
  const binary=rows=>rows.map(([k,u,e])=>[k,t(u,e),{yes:t('Так','Yes'),no:t('Ні','No')}]);
  const cancer=['cancer','Лікування злоякісної пухлини зараз чи в останні 6 міс. або паліативна допомога з цього приводу','Malignancy treated now or within 6 months, or receiving palliative care for cancer'];
- const wells=['NICE NG158 · Tables 1–2 and diagnostic pathways','https://www.nice.org.uk/guidance/ng158/chapter/Recommendations'];
+ const wells=['NICE NG158 · Tables 1–2 and diagnostic pathways','https://www.nice.org.uk/guidance/ng158/resources/venous-thromboembolic-diseases-diagnosis-management-and-thrombophilia-testing-pdf-66141847001797#page=6'];
  const stable=t('Для гемодинамічно стабільних невагітних дорослих із підозрою на тромбоз. У стаціонарі й після травми точність шкали обмежена. За високої клінічної підозри не затримуйте візуалізацію.','For stable, non-pregnant adults with suspected thrombosis. Accuracy is limited in inpatients and after trauma. Do not delay imaging when clinical suspicion is high.');
  const wellsResult=(r,f,pe)=>'Wells · '+f(r.score)+'\n'+(pe?
     r.likely?t('ТЕЛА ймовірна. Негайна КТ-ангіографія легеневих артерій. За алергії на контраст, CrCl <30 мл/хв або високого променевого ризику оцініть можливість V/Q ОФЕКТ або, за її відсутности, планарної V/Q-сцинтиграфії.','PE likely. Obtain immediate CT pulmonary angiography. For contrast allergy, CrCl <30 mL/min or high radiation risk, assess suitability for V/Q SPECT or planar V/Q imaging if SPECT is unavailable.'):
      t('ТЕЛА менш імовірна, але не виключена. Якщо алгоритм застосовний, визначте D-димер. Позитивний результат потребує візуалізації.','PE unlikely, but not excluded. When the pathway applies, obtain a D-dimer. A positive result requires imaging.'):
-    r.likely?t('ТГВ імовірний. Організуйте компресійне УЗД проксимальних вен, за можливости з результатом у межах 4 год.','DVT likely. Arrange proximal compression ultrasound with a result within 4 h if possible.'):
+    r.likely?t('ТГВ імовірний. Організуйте компресійне УЗД проксимальних вен, за можливости з результатом у межах 4 год. Якщо тромбу не виявлено, визначте D-димер. За позитивного D-димеру повторіть проксимальне УЗД через 6–8 діб.','DVT likely. Arrange proximal compression ultrasound with a result within 4 h if possible. If negative, obtain a D-dimer. If the D-dimer is positive, repeat proximal ultrasound in 6–8 days.'):
      t('ТГВ менш імовірний, але не виключений. Якщо алгоритм застосовний, визначте D-димер. За позитивного результату потрібне УЗД.','DVT unlikely, but not excluded. If the pathway applies, obtain a D-dimer. A positive result requires ultrasound.'));
  return [
  ['trip-cast',t('TRiP(cast) · іммобілізація ноги','TRiP(cast) · leg immobilisation'),
@@ -156,7 +158,7 @@ globalThis.RxTools=(t,via)=>{
    const result=[
     '', t('Ознак інфекції немає. Антибіотик для загоєння виразки не показаний.','Uninfected. Antibiotics are not indicated to heal an uninfected ulcer.'),
     t('Легка інфекція. Перевірте перфузію та можливість раннього контролю.','Mild infection. Check perfusion and ability to attend early review.'),
-    t('Помірна інфекція. Оцініть потребу в дренуванні й госпіталізації, особливо при артеріальній недостатності.','Moderate infection. Assess need for drainage and admission, especially with peripheral arterial disease.'),
+    t('Помірна інфекція. Оцініть потребу в госпіталізації, особливо за артеріальної недостатности. Негайно залучіть хірурга за поширеної гангрени, підозри на некротизувальну інфекцію, підфасціальний абсцес, компартмент-синдром або тяжку ішемію.','Moderate infection. Assess need for admission, particularly with peripheral arterial disease. Obtain urgent surgical review for extensive gangrene, suspected necrotising infection, deep abscess, compartment syndrome or severe ischaemia.'),
     t('Тяжка інфекція. Негайно госпіталізуйте, оцініть сепсис і перфузію. Терміново визначте обсяг хірургічної санації.','Severe infection. Admit immediately, assess for sepsis and impaired perfusion, and obtain an urgent surgical plan for source control.')
    ][r.grade];
    return prefix+'IWGDF/IDSA '+r.grade+(r.osteo?'(O)':'')+' · '+result;
@@ -183,16 +185,21 @@ globalThis.RxTools=(t,via)=>{
  ['renal',t('Кліренс і доза еноксапарину','Clearance and enoxaparin dose'),
   t('Профілактика після ендопротезування коліна або кульшового суглоба в дорослих за інструкцією США. Тільки стабільний креатинін. За ГУН, крайніх значень маси тіла, ампутації чи діалізу не визначайте дозу за цим розрахунком.','US prophylaxis regimen after adult knee or hip replacement. Stable creatinine only. Do not select a dose from this estimate in AKI, extreme body weight, amputation or dialysis.'),
   [['age',t('Вік, повних років','Age in completed years')],['sex',t('Стать','Sex'),{f:t('Жіноча','Female'),m:t('Чоловіча','Male')}],kg,['unit',t('Одиниці креатиніну','Creatinine units'),{mg:t('мг/дл','mg/dL'),umol:t('мкмоль/л','µmol/L')}],['cr',t('Креатинін сироватки','Serum creatinine')]],
-  (r,f)=>'CrCl ≈ '+f(r.clearance)+t(' мл/хв',' mL/min')+' · '+(r.band==='specialist'?t('CrCl <15 мл/хв. Розрахунок дози припинено. Британська інструкція Clexane не рекомендує еноксапарин для цього показання.','CrCl <15 mL/min. No dose calculated. The UK Clexane SmPC advises against enoxaparin for this indication.'):r.band==='severe'?t('15–<30. 30 мг підшкірно кожні 24 год.','15–<30. 30 mg SC every 24 h.'):t('≥30. 30 мг підшкірно кожні 12 год.','≥30. 30 mg SC every 12 h.')),
+  (r,f)=>{
+   const threshold=r.band==='specialist'?15:r.band==='severe'?30:null;
+   const near=threshold&&Number(r.clearance.toFixed(6))===threshold;
+   const estimate=near?'<'+threshold:'≈ '+f(r.clearance);
+   return 'CrCl '+estimate+t(' мл/хв',' mL/min')+'\n'+(r.band==='specialist'?t('CrCl <15 мл/хв. Розрахунок дози припинено. Британська інструкція Clexane не рекомендує еноксапарин для цього показання.','CrCl <15 mL/min. No dose calculated. The UK Clexane SmPC advises against enoxaparin for this indication.'):r.band==='severe'?t('15–<30. Еноксапарин для профілактики за інструкцією США · 30 мг підшкірно кожні 24 год.','15–<30. US enoxaparin prophylaxis · 30 mg SC every 24 h.'):t('≥30. Еноксапарин для профілактики за інструкцією США · 30 мг підшкірно кожні 12 год.','≥30. US enoxaparin prophylaxis · 30 mg SC every 12 h.'));
+  },
   t('Cockcroft–Gault. Перша доза через 12–24 год лише після гемостазу. Звірте ризик кровотечі, ГІТ, нейроаксіальний катетер і місцеву інструкцію.','Cockcroft–Gault. First dose at 12–24 h only after haemostasis. Check bleeding, HIT, neuraxial catheter timing and local labelling.'),
   [['NHS SPS · Cockcroft–Gault','https://sps.nhs.uk/articles/calculating-kidney-function/'],['Lovenox · §§2.2–2.3','https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5017a927-2a24-4f27-89f9-27c805bf7d59'],['Clexane · CrCl <15','https://www.medicines.org.uk/emc/product/1695/smpc']]],
  ['local',t('Лідокаїн без адреналіну','Plain lidocaine'),
   t('Межа для одноразової місцевої інфільтрації у здорового дорослого. Лише один анестетик. Не для блокад, ослаблених пацієнтів чи повторного введення.','Single infiltration ceiling for healthy adults using only one local anaesthetic. Excludes blocks, frailty and repeat dosing.'),
-  [kg,['pct',t('Концентрація','Strength'),{'0.5':'0.5%','1':'1%','2':'2%'}],['used',t('Уже введено під час інфільтрації, мг','Already given during infiltration, mg')]],
+  [kg,['pct',t('Концентрація','Strength'),{'0.5':t('0,5% · 5 мг/мл','0.5% · 5 mg/mL'),'1':t('1% · 10 мг/мл','1% · 10 mg/mL'),'2':t('2% · 20 мг/мл','2% · 20 mg/mL')}],['used',t('Уже введено під час інфільтрації, мг','Already given during infiltration, mg')]],
   (r,f)=>r.excess?t('Межі досягнуто або перевищено. Зупиніть введення, оцініть токсичність.','Ceiling reached or exceeded. Stop and assess for toxicity.'):
   t('Верхня межа ','Upper limit ')+show(f(r.limit),unit)+t('. До межі лишилось ','. Remaining margin ')+show(f(r.remaining),unit)+' ≈ '+show(f(r.volume),ml),
   t('Менше з 4,5 мг/кг та 300 мг. Використовуйте найменшу ефективну дозу.','Lower of 4.5 mg/kg or 300 mg. Use the lowest effective dose.'),
-  [['DailyMed · Lidocaine','https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=2c6107e2-adf9-4096-8385-299e14e3102b&type=display']]],
+  [['DailyMed · Lidocaine','https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cffda6fc-7e85-4c48-9623-2551d3552d7d'],['ASRA · LAST checklist','https://asra.com/news-publications/asra-updates/blog-landing/guidelines/2020/11/01/checklist-for-treatment-of-local-anesthetic-systemic-toxicity']]],
  ['infusion',t('Швидкість інфузії','Infusion rate'),caution,[kg,['rate',t('Призначено, мкг/кг/хв','Prescribed mcg/kg/min')],['stock',t('Загальна кількість препарату, мг','Total amount of drug, mg')],vol],
   (r,f)=>show(f(r.speed),t('мл/год','mL/h')),t('мкг/кг/хв × кг × 60 × мл ÷ (1000 × мг). Звірте межі помпи та концентрацію незалежно.','mcg/kg/min × kg × 60 × mL ÷ (1000 × mg). Check pump limits and concentration independently.')],
  ['dilute',t('Розведення розчину','Solution dilution'),t('Тільки для сумісних розчинів із відомою концентрацією. Перевірте розчинник і стабільність.','For compatible solutions of known strength only. Confirm diluent and stability.'),
@@ -202,12 +209,12 @@ globalThis.RxTools=(t,via)=>{
  ['mme',t('Морфіновий еквівалент','Morphine equivalent'),
   t('Оцінка добової експозиції одного перорального опіоїду в дорослих. Не використовуйте для ротації опіоїдів чи призначення іншого препарату.','Daily exposure for one oral opioid in adults. Never use MME for opioid rotation or to prescribe a replacement.'),
   [['drug',t('Пероральний опіоїд','Oral opioid'),names],['amount',t('Загалом за 24 год, мг','Total in 24 h, mg')]],
-  (r,f)=>f(r.mme)+t(' MME/добу',' MME/day'),t('Морфін ×1, оксикодон ×1,5, гідроморфон ×5.','Morphine ×1, oxycodone ×1.5, hydromorphone ×5.'),
+  (r,f,v)=>names[v.drug]+' · '+f(r.mme)+t(' MME/добу',' MME/day'),t('Морфін ×1, оксикодон ×1,5, гідроморфон ×5.','Morphine ×1, oxycodone ×1.5, hydromorphone ×5.'),
   [['CDC 2022 · MME','https://www.cdc.gov/mmwr/volumes/71/rr/rr7103a1.htm']]],
  ['redose',t('Повторна антибіотикопрофілактика','Antibiotic redosing'),
   t('Тривала операція, дорослий із нормальною функцією нирок. При значній крововтраті перегляньте час раніше.','Prolonged surgery in adults with normal renal function. Reassess sooner with major blood loss.'),
   [['drug',t('Препарат','Drug'),{cefazolin:t('Цефазолін','Cefazolin'),clindamycin:t('Кліндаміцин','Clindamycin')}],['start',t('Початок останньої дози','Start of last dose'),'time']],
-  r=>r.clock+(r.day?t(' наступного дня',' next day'):'')+' · '+r.interval+t(' год',' h'),
+  (r,f,v)=>(v.drug==='cefazolin'?t('Цефазолін','Cefazolin'):t('Кліндаміцин','Clindamycin'))+' · '+r.clock+(r.day?t(' наступного дня',' next day'):'')+' · '+r.interval+t(' год',' h'),
   t('Від початку введення, якщо операція ще триває. Цефазолін через 4 год, кліндаміцин через 6 год.','Count from administration start if surgery continues. Cefazolin at 4 h and clindamycin at 6 h.'),
   [['Stanford · Table 2','https://med.stanford.edu/content/dam/sm/bugsanddrugs/documents/clinicalpathways/SHC-Surgical-Prophylaxis-ABX-Guideline.pdf'],['ASHP','https://doi.org/10.2146/ajhp120568']]],
  ['xa',t('Перерва в прийомі інгібіторів Xa','Factor Xa inhibitor interruption'),
@@ -219,7 +226,7 @@ globalThis.RxTools=(t,via)=>{
  ['steroid',t('Еквіваленти глюкокортикоїдів','Glucocorticoid equivalence'),
   t('Орієнтовна системна протизапальна активність. Виключено місцеве, депо- та внутрішньосуглобове введення.','Approximate systemic anti-inflammatory potency. Excludes topical, depot and intra-articular use.'),
   [['from',t('Початковий препарат','From'),steroids],amount,['to',t('Еквівалент','To'),steroids]],
-  (r,f)=>'≈ '+show(f(r.amount),unit),t('Гідрокортизон 20 мг ≈ преднізолон 5 мг ≈ метилпреднізолон 4 мг ≈ дексаметазон 0,75 мг. Не визначає схему відміни.','Hydrocortisone 20 mg ≈ prednisolone 5 mg ≈ methylprednisolone 4 mg ≈ dexamethasone 0.75 mg. Does not determine taper.'),
+  (r,f,v)=>steroids[v.from]+' → '+steroids[v.to]+' ≈ '+show(f(r.amount),unit),t('Гідрокортизон 20 мг ≈ преднізолон 5 мг ≈ метилпреднізолон 4 мг ≈ дексаметазон 0,75 мг. Не визначає схему відміни.','Hydrocortisone 20 mg ≈ prednisolone 5 mg ≈ methylprednisolone 4 mg ≈ dexamethasone 0.75 mg. Does not determine taper.'),
   [['Endotext · Table 1','https://www.ncbi.nlm.nih.gov/books/NBK279156/table/adrenal_glucocorticoid-therapy-and-adrenal-suppression.T./']]]
  ];
 };

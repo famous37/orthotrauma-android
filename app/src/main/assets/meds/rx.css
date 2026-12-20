@@ -183,3 +183,16 @@
 @media(forced-colors:active){
  .rx :is([aria-current],button[aria-pressed=true],.rx-options input:checked+span){outline:2px solid Highlight;outline-offset:-3px}
 }
+/* Medication tools keep corrections at the field and calculations beside their indication. */
+.rx .rx-fields :is(input,select)[aria-invalid=true]{border-color:var(--danger);outline-color:var(--danger)}
+.rx .rx-field-error,.rx .rx-weight-mismatch{margin-top:6px;color:var(--danger);font-weight:600}
+.rx .rx-check:empty{display:none}
+.rx .rx-check{font-size:.94rem;color:var(--text);padding:0 12px;border-inline-start:3px solid var(--accent);font-variant-numeric:tabular-nums}
+.rx .rx-check strong{display:block;color:var(--accent);font-size:.9rem;margin-bottom:3px}
+.rx .rx-manual{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;text-align:start;background:var(--tint)}
+.rx .rx-manual:after{content:'+';font-size:1.3rem}
+.rx .rx-manual[aria-expanded=true]{background:var(--highlight);border-color:var(--accent)}
+.rx .rx-manual[aria-expanded=true]:after{content:'−'}
+.rx .rx-manual+form{margin-top:12px}
+.rx .rx-manual+form p{margin:0}
+.rx .rx-manual+form output small{color:var(--text);margin-bottom:4px}

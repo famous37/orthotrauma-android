@@ -74,8 +74,6 @@ function directory(host,lang){
   const results=root.querySelector('.rx-total')?.parentElement;
   if(results){
    results.classList.add('native-results');
-   // Measure every wrapping row when restoring a deep history entry.
-   if(!history.state?.offset)results.classList.add('native-defer');
   }
   filter.textContent=filter.textContent.replace(/^★\s*/,'');
   filter.prepend(glyph('bookmark'));

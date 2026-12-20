@@ -160,7 +160,11 @@ aside h3,aside p{margin:0 0 8px}summary{padding:10px 0;font-weight:650;cursor:po
                     if not im.get('afterStep'): show_study(im)
             if not focused:
                 case=a['case']
-                out.append('<aside><h3>'+tr('Клінічний випадок','Clinical case')+'</h3><p>'+l(case['question'])+'</p><details><summary>'+tr('Тактика й обґрунтування','Management and rationale')+'</summary><p>'+l(case['answer'])+'</p></details></aside>')
+                out.append('<aside><h3>'+tr('Клінічний випадок','Clinical case')+'</h3><p>'+l(case['question'])+'</p><details><summary>'+tr('Тактика й обґрунтування','Management and rationale')+'</summary><p>'+l(case['answer'])+'</p><div class="refset">')
+                for idx in a['caseEvidence']:
+                    ref=a['sources'][idx]
+                    out.append(f'<a href="{escape(ref["url"])}">{idx+1} · {escape(ref["label"])}</a>')
+                out.append('</div></details></aside>')
             out.append('<details><summary>'+tr('Першоджерела','References')+'</summary><ul>')
             for ordinal,ref in enumerate(a['sources'],1):
                 out.append(f'<li><a href="{escape(ref["url"])}">{ordinal} · {escape(ref["label"])}</a></li>')

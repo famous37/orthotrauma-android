@@ -1356,8 +1356,8 @@ globalThis.medCatalog={
     "Renally excreted with little hepatic metabolism. For CrCl <60 mL/min change dose and interval per label table. Haemodialysis requires a separate schedule."
    ],
    "watch": [
-    "Перевірте сонливість, атаксію й ризик падінь. Припиняйте поступово протягом щонайменше 1 тижня.",
-    "Check sedation, ataxia and fall risk. Taper over at least 1 week."
+    "Перевірте сонливість, атаксію й ризик падінь. Припиняйте поступово протягом щонайменше 1 тижня. За одночасного приймання опіоїдів починайте з найменшої дози. Після початку й підвищення дози перевіряйте рівень свідомости та дихання, особливо в літніх пацієнтів або при ХОЗЛ.",
+    "Check sedation, ataxia and fall risk. Taper over at least 1 week. If combined with opioids start at the lowest dose. Check alertness and breathing at initiation and after dose increases, particularly in older adults or with COPD."
    ],
    "forms": [
     "Капсули, таблетки або розчин негайного вивільнення.",
@@ -1367,6 +1367,10 @@ globalThis.medCatalog={
     [
      "DailyMed · Neurontin §§2.1, 2.3, 5",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=97935fd9-1d4a-43b6-a5d9-de994591187b"
+    ],
+    [
+     "FDA · Gabapentinoids, opioids and respiratory depression",
+     "https://www.fda.gov/safety/medical-product-safety-information/neurontin-gralise-horizant-gabapentin-and-lyrica-lyrica-cr-pregabalin-drug-safety-communication"
     ]
    ],
    "doses": [
@@ -1383,7 +1387,8 @@ globalThis.medCatalog={
      ],
      "ref": 0
     }
-   ]
+   ],
+   "keywords": "опіоїди ХОЗЛ гіповентиляція COPD opioids respiratory depression"
   },
   {
    "id": "pregabalin",
@@ -1405,8 +1410,8 @@ globalThis.medCatalog={
     "Renal elimination, minimal hepatic metabolism. For CrCl <60 mL/min adjust total daily dose per Table 2. A supplementary dose is required after haemodialysis."
    ],
    "watch": [
-    "Контролюйте запаморочення, падіння, набряки та збільшення маси. Скасовуйте поступово за ≥1 тиждень.",
-    "Monitor dizziness, falls, oedema and weight gain. Taper over ≥1 week."
+    "Контролюйте запаморочення, падіння, набряки та збільшення маси. Скасовуйте поступово за ≥1 тиждень. За одночасного приймання опіоїдів починайте з найменшої дози. Після початку й підвищення дози перевіряйте рівень свідомости та дихання, особливо в літніх пацієнтів або при ХОЗЛ.",
+    "Monitor dizziness, falls, oedema and weight gain. Taper over ≥1 week. If combined with opioids start at the lowest dose. Check alertness and breathing at initiation and after dose increases, particularly in older adults or with COPD."
    ],
    "forms": [
     "Капсули або розчин негайного вивільнення.",
@@ -1416,6 +1421,10 @@ globalThis.medCatalog={
     [
      "DailyMed · Lyrica §§2.3, 2.7–2.8 (Table 2), 5",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d4734e7d-5079-455e-8ff5-8f4539c998a9"
+    ],
+    [
+     "FDA · Gabapentinoids, opioids and respiratory depression",
+     "https://www.fda.gov/safety/medical-product-safety-information/neurontin-gralise-horizant-gabapentin-and-lyrica-lyrica-cr-pregabalin-drug-safety-communication"
     ]
    ],
    "doses": [
@@ -1464,7 +1473,8 @@ globalThis.medCatalog={
       "dmpain"
      ]
     }
-   ]
+   ],
+   "keywords": "опіоїди ХОЗЛ гіповентиляція COPD opioids respiratory depression"
   },
   {
    "id": "duloxetine",
@@ -2184,8 +2194,8 @@ globalThis.medCatalog={
     "Isolated renal dysfunction usually needs no adjustment up to 2 g/day. Do not exceed 2 g/day in significant combined hepatic and renal impairment."
    ],
    "watch": [
-    "Не змішуйте з розчинами кальцію, зокрема Рінґера. Немає надійного покриття MRSA та Pseudomonas.",
-    "Never mix with calcium solutions including Ringer’s. No reliable MRSA or Pseudomonas activity."
+    "Не розводьте розчинами Рінґера чи Гартмана. Не вводьте одночасно з кальцієвмісними розчинами в/в. У віці ≤28 днів за потреби в/в кальцію, зокрема у складі парентерального харчування, цефтріаксон протипоказаний. У віці >28 днів можливе послідовне введення з ретельним промиванням системи сумісним розчином. Немає надійного покриття MRSA та Pseudomonas.",
+    "Never dilute with Ringer’s or Hartmann’s. Avoid simultaneous IV calcium-containing infusions. At ≤28 days ceftriaxone is contraindicated if IV calcium is required, including in parenteral nutrition. At >28 days give sequentially with a thorough compatible flush between infusions. No reliable MRSA or Pseudomonas activity."
    ],
    "forms": [
     "Внутрішньовенно. Розчин із лідокаїном призначений лише для внутрішньом’язового введення.",
@@ -2227,6 +2237,14 @@ globalThis.medCatalog={
     [
      "CDC · Lyme arthritis, tables 1 and 2",
      "https://www.cdc.gov/lyme/hcp/clinical-care/lyme-arthritis.html"
+    ],
+    [
+     "MHRA · Ceftriaxone and calcium-containing IV solutions",
+     "https://www.gov.uk/drug-safety-update/ceftriaxone-rocephin-incompatible-with-solutions-containing-calcium"
+    ],
+    [
+     "DailyMed · Calcium gluconate injection · §§2.1–2.5, Table 1",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f28e9871-d546-4b48-ac3d-aead0d4c0449"
     ]
    ],
    "doses": [
@@ -2336,7 +2354,7 @@ globalThis.medCatalog={
      ]
     }
    ],
-   "keywords": "діабетична стопа цукровий діабет інфекція діабетичної стопи diabetes diabetic foot infection DFI",
+   "keywords": "діабетична стопа цукровий діабет інфекція діабетичної стопи diabetes diabetic foot infection DFI цефтріаксон кальцій Рінґер Гартман ceftriaxone calcium Ringer Hartmann",
    "context": {
     "dfi": {
      "use": [
@@ -4879,8 +4897,8 @@ globalThis.medCatalog={
     "Staphylococcal infection with a retained implant. Add to an active companion after debridement, drain removal and wound sealing once susceptibility is confirmed."
    ],
    "avoid": [
-    "При інфекції імплантата обов’язковий активний препарат-партнер. Індукція ферментів послаблює дію варфарину та гормональної контрацепції. Перевірте всі взаємодії.",
-    "An active companion is mandatory in implant infection. Enzyme induction reduces warfarin and hormonal contraceptive effects. Check all interactions."
+    "При інфекції імплантата обов’язковий активний препарат-партнер. Індукція ферментів послаблює дію варфарину та гормональної контрацепції. Перевірте всі взаємодії. Уникайте поєднання рифампіцину з апіксабаном або ривароксабаном через зниження антикоагулянтного ефекту. За потреби узгодьте альтернативу до першої дози.",
+    "An active companion is mandatory in implant infection. Enzyme induction reduces warfarin and hormonal contraceptive effects. Check all interactions. Avoid combining rifampicin with apixaban or rivaroxaban because anticoagulant exposure falls. Arrange an alternative before the first dose if needed."
    ],
    "organ": [
     "За наведеної схеми в дорослих ниркова корекція зазвичай не потрібна. При хворобі печінки оцініть користь і ризик та визначте план контролю АЛТ, АСТ і білірубіну.",
@@ -4914,6 +4932,14 @@ globalThis.medCatalog={
     [
      "Nelson et al. · Periprosthetic joint infection, table 2 (CID)",
      "https://doi.org/10.1093/cid/ciad360"
+    ],
+    [
+     "ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0"
+    ],
+    [
+     "XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610"
     ]
    ],
    "doses": [
@@ -4967,7 +4993,8 @@ globalThis.medCatalog={
       "dair-acute"
      ]
     }
-   ]
+   ],
+   "keywords": "рифампіцин апіксабан ривароксабан rifampin rifampicin apixaban rivaroxaban"
   },
   {
    "id": "trimethoprim-sulfamethoxazole",
@@ -5084,8 +5111,8 @@ globalThis.medCatalog={
     "Inject incrementally with aspiration. Tinnitus, perioral tingling, seizures or arrhythmia require immediate cessation and treatment for systemic toxicity."
    ],
    "forms": [
-    "Інфільтрація. 0,5% = 5 мг/мл, 1% = 10 мг/мл. Звірте наявність адреналіну.",
-    "Infiltration. 0.5% = 5 mg/mL, 1% = 10 mg/mL. Check whether adrenaline is present."
+    "Інфільтрація. 0,5% = 5 мг/мл, 1% = 10 мг/мл. Звірте наявність адреналіну. Зберігайте окремо від транексамової кислоти. Перед ін’єкцією звірте назву, концентрацію й шлях введення на етикетці.",
+    "Infiltration. 0.5% = 5 mg/mL, 1% = 10 mg/mL. Check whether adrenaline is present. Store separately from tranexamic acid. Before injection check the label for drug, concentration and route."
    ],
    "refs": [
     [
@@ -5095,6 +5122,10 @@ globalThis.medCatalog={
     [
      "UK SmPC · Lidocaine hydrochloride BP 1% · §4.2",
      "https://www.medicines.org.uk/emc/product/6277/smpc"
+    ],
+    [
+     "FDA · Tranexamic acid injection, prevention of neuraxial administration errors",
+     "https://www.fda.gov/drugs/drug-safety-and-availability/fda-provides-update-health-care-professionals-about-risk-inadvertent-intrathecal-spinal"
     ]
    ],
    "doses": [
@@ -5185,8 +5216,8 @@ globalThis.medCatalog={
     "Cardiotoxicity can be severe. Inject incrementally with aspiration and ECG monitoring. Have lipid emulsion ready."
    ],
    "forms": [
-    "Без адреналіну, 0,25% = 2,5 мг/мл.",
-    "Plain, 0.25% = 2.5 mg/mL."
+    "Без адреналіну, 0,25% = 2,5 мг/мл. Зберігайте окремо від транексамової кислоти. Перед ін’єкцією звірте назву, концентрацію й шлях введення на етикетці.",
+    "Plain, 0.25% = 2.5 mg/mL. Store separately from tranexamic acid. Before injection check the label for drug, concentration and route."
    ],
    "refs": [
     [
@@ -5196,6 +5227,10 @@ globalThis.medCatalog={
     [
      "UK SmPC · Bupivacaine 2.5 mg/mL · §4.2",
      "https://www.medicines.org.uk/emc/product/11611/smpc"
+    ],
+    [
+     "FDA · Tranexamic acid injection, prevention of neuraxial administration errors",
+     "https://www.fda.gov/drugs/drug-safety-and-availability/fda-provides-update-health-care-professionals-about-risk-inadvertent-intrathecal-spinal"
     ]
    ],
    "doses": [
@@ -5256,8 +5291,8 @@ globalThis.medCatalog={
     "Inject incrementally with aspiration. Tinnitus, perioral tingling, seizures or arrhythmia require immediate cessation and treatment for systemic toxicity."
    ],
    "forms": [
-    "0,2% = 2 мг/мл. Не вводьте тривало в суглоб.",
-    "0.2% = 2 mg/mL. Avoid continuous intra-articular delivery."
+    "0,2% = 2 мг/мл. Не вводьте тривало в суглоб. Зберігайте окремо від транексамової кислоти. Перед ін’єкцією звірте назву, концентрацію й шлях введення на етикетці.",
+    "0.2% = 2 mg/mL. Avoid continuous intra-articular delivery. Store separately from tranexamic acid. Before injection check the label for drug, concentration and route."
    ],
    "refs": [
     [
@@ -5267,6 +5302,10 @@ globalThis.medCatalog={
     [
      "UK SmPC · Ropivacaine hydrochloride 2 mg/mL · §4.2",
      "https://www.medicines.org.uk/emc/product/15803/smpc"
+    ],
+    [
+     "FDA · Tranexamic acid injection, prevention of neuraxial administration errors",
+     "https://www.fda.gov/drugs/drug-safety-and-availability/fda-provides-update-health-care-professionals-about-risk-inadvertent-intrathecal-spinal"
     ]
    ],
    "doses": [
@@ -5327,13 +5366,17 @@ globalThis.medCatalog={
     "Inject incrementally with aspiration. Tinnitus, perioral tingling, seizures or arrhythmia require immediate cessation and treatment for systemic toxicity."
    ],
    "forms": [
-    "Polocaine-MPF 1% = 10 мг/мл.",
-    "Polocaine-MPF 1% = 10 mg/mL."
+    "Polocaine-MPF 1% = 10 мг/мл. Зберігайте окремо від транексамової кислоти. Перед ін’єкцією звірте назву, концентрацію й шлях введення на етикетці.",
+    "Polocaine-MPF 1% = 10 mg/mL. Store separately from tranexamic acid. Before injection check the label for drug, concentration and route."
    ],
    "refs": [
     [
      "DailyMed · Polocaine-MPF · §2.2, Table 2",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a27d0815-ae6b-4a21-a8f5-564c01e83814"
+    ],
+    [
+     "FDA · Tranexamic acid injection, prevention of neuraxial administration errors",
+     "https://www.fda.gov/drugs/drug-safety-and-availability/fda-provides-update-health-care-professionals-about-risk-inadvertent-intrathecal-spinal"
     ]
    ],
    "doses": [
@@ -6188,8 +6231,8 @@ globalThis.medCatalog={
     "Titrate cautiously and extend monitoring in renal or hepatic impairment. There is no standard correction."
    ],
    "watch": [
-    "Стежте за повторним пригніченням дихання, особливо після тривалої дії опіоїду. Після операції надмірна доза усуває анальгезію й підвищує АТ.",
-    "Watch for recurrent respiratory depression, especially after long-acting opioids. Excess reversal after surgery removes analgesia and can raise BP."
+    "Стежте за повторним пригніченням дихання, особливо після тривалої дії опіоїду. Після операції надмірна доза усуває анальгезію й підвищує АТ. За неефективного дихання негайно підтримайте вентиляцію. Не переривайте вентиляцію або СЛР для введення препарату.",
+    "Watch for recurrent respiratory depression, especially after long-acting opioids. Excess reversal after surgery removes analgesia and can raise BP. Assist ineffective breathing immediately. Do not interrupt ventilation or CPR to administer naloxone."
    ],
    "forms": [
     "0,4 мг/мл = 400 мкг/мл. Для малих дитячих доз потрібне точне розведення. Назальний спрей 4 мг — окрема готова форма.",
@@ -6207,6 +6250,10 @@ globalThis.medCatalog={
     [
      "RCH Melbourne · Intranasal fentanyl · Treatment of opioid toxicity",
      "https://www.rch.org.au/clinicalguide/guideline_index/intranasal_fentanyl/"
+    ],
+    [
+     "AHA 2025 · Opioid overdose, adults and children",
+     "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-and-pediatric-special-circumstances-of-resuscitation/"
     ]
    ],
    "doses": [
@@ -6616,8 +6663,8 @@ globalThis.medCatalog={
     "Acute symptomatic hypocalcaemia including after massive transfusion. Doses refer to mg of calcium gluconate salt. Distinguish salt mass from elemental calcium."
    ],
    "avoid": [
-    "Гіперкальціємія та лікування цефтріаксоном у віці до 28 днів включно. Не змішуйте з цефтріаксоном, фосфатами чи бікарбонатом. Серцеві глікозиди підвищують ризик аритмії.",
-    "Contraindicated in hypercalcaemia and with ceftriaxone at age 28 days or younger. Avoid mixing with ceftriaxone, phosphate or bicarbonate. Cardiac glycosides increase arrhythmia risk."
+    "Протипоказаний при гіперкальціємії або одночасній терапії цефтріаксоном у віці ≤28 днів. У віці >28 днів вводьте ці препарати послідовно з ретельним промиванням системи сумісним розчином. Спільне введення через Y-конектор заборонене в будь-якому віці. Не змішуйте з фосфатами чи бікарбонатом. Уникайте поєднання із серцевими глікозидами через ризик аритмії.",
+    "Contraindicated in hypercalcaemia or during ceftriaxone therapy at age ≤28 days. At >28 days give these drugs sequentially with a thorough compatible flush between infusions. Never co-infuse through a Y-site at any age. Do not mix with phosphate or bicarbonate. Avoid cardiac glycoside coadministration because of arrhythmia risk."
    ],
    "organ": [
     "При нирковій недостатності почніть з нижньої межі й перевіряйте кальцій кожні 4 год. Окремої печінкової поправки немає.",
@@ -6635,6 +6682,10 @@ globalThis.medCatalog={
     [
      "DailyMed · Calcium gluconate injection · §§2.1–2.5, Table 1",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f28e9871-d546-4b48-ac3d-aead0d4c0449"
+    ],
+    [
+     "MHRA · Ceftriaxone and calcium-containing IV solutions",
+     "https://www.gov.uk/drug-safety-update/ceftriaxone-rocephin-incompatible-with-solutions-containing-calcium"
     ]
    ],
    "doses": [
@@ -6686,7 +6737,8 @@ globalThis.medCatalog={
      "ref": 0,
      "manual": "single"
     }
-   ]
+   ],
+   "keywords": "цефтріаксон кальцій Рінґер Гартман ceftriaxone calcium Ringer Hartmann"
   },
   {
    "id": "ondansetron",
@@ -6818,8 +6870,8 @@ globalThis.medCatalog={
     "Adults require adjustment at CrCl <30 mL/min. Hepatic data are limited."
    ],
    "watch": [
-    "Контролюйте тромбоцити, гемоглобін і час нейроаксіальних втручань. Немовлятам лише форма без консерванта. У дітей звірте ниркову функцію, концентрацію, можливість відміряти дозу й план корекції за анти-Ха.",
-    "Check platelets, haemoglobin and timing of neuraxial procedures. Use preservative-free product in infants. In children verify renal function, concentration, ability to measure the dose and the anti-Xa adjustment plan."
+    "Контролюйте тромбоцити, гемоглобін і час нейроаксіальних втручань. Немовлятам лише форма без консерванта. У дітей звірте ниркову функцію, концентрацію, можливість відміряти дозу й план корекції за анти-Ха. Дорослі з нормальною функцією нирок. Перед нейроаксіальною пункцією витримайте ≥12 год від низької або ≥24 год від лікувальної дози. Після травматичної пункції ASRA пропонує відкласти початок введення на 24 год після операції. При нирковій недостатності інтервали можуть бути довшими.",
+    "Check platelets, haemoglobin and timing of neuraxial procedures. Use preservative-free product in infants. In children verify renal function, concentration, ability to measure the dose and the anti-Xa adjustment plan. Adults with normal renal function. Before neuraxial placement allow ≥12 h after low or ≥24 h after therapeutic dosing. After bloody placement ASRA suggests deferring initiation for 24 h after surgery. Renal impairment may require longer intervals."
    ],
    "forms": [
     "Підшкірно. Перевірте концентрацію шприца, 100 або 150 мг/мл.",
@@ -6833,6 +6885,10 @@ globalThis.medCatalog={
     [
      "ASH/ISTH · updated paediatric VTE guidelines, tables 7–8 (2025)",
      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12235321/"
+    ],
+    [
+     "ASRA · Regional anaesthesia and antithrombotics, 5th edition (2025)",
+     "https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766"
     ]
    ],
    "doses": [
@@ -6842,14 +6898,17 @@ globalThis.medCatalog={
       "Hip or knee replacement, US prophylaxis regimen"
      ],
      "dose": [
-      "Після гемостазу через 12–24 год почніть 30 мг кожні 12 год, зазвичай 7–10 днів. При CrCl <30 мл/хв давайте 30 мг кожні 24 год.",
-      "At 12–24 h after surgery once haemostasis is established start 30 mg every 12 h, usually for 7–10 days. At CrCl <30 mL/min use 30 mg every 24 h."
+      "Після гемостазу через 12–24 год почніть 30 мг кожні 12 год, зазвичай 7–10 днів. При CrCl <30 мл/хв давайте 30 мг кожні 24 год. Додаткові умови для схеми двічі на добу після нейроаксіальної блокади. Перша доза наступного дня, ≥12 год після пункції та ≥4 год після видалення катетера. Не починайте з катетером на місці.",
+      "At 12–24 h after surgery once haemostasis is established start 30 mg every 12 h, usually for 7–10 days. At CrCl <30 mL/min use 30 mg every 24 h. Additional conditions for twice-daily dosing after neuraxial block. Start the following day, ≥12 h after placement and ≥4 h after catheter removal. Remove the catheter before starting."
      ],
      "age": "adult",
      "route": "SC",
      "ref": 0,
      "protocols": [
       "vte"
+     ],
+     "support": [
+      2
      ]
     },
     {
@@ -6987,7 +7046,7 @@ globalThis.medCatalog={
      }
     }
    ],
-   "keywords": "lovenox clexane клексан"
+   "keywords": "lovenox clexane клексан нейроаксіальна епідуральний катетер спінальна анестезія нейроаксіальний інтервал neuraxial spinal epidural catheter ASRA"
   },
   {
    "id": "dalteparin",
@@ -7005,8 +7064,8 @@ globalThis.medCatalog={
     "Active major bleeding or prior HIT. Avoid neuraxial anaesthesia with therapeutic dosing. NSAIDs increase bleeding risk."
    ],
    "organ": [
-    "При тяжкій нирковій недостатності перевіряйте анти-Ха. При печінковій недостатності оцініть гемостаз.",
-    "Check anti-Xa in severe renal impairment. Assess haemostasis in liver failure."
+    "При тяжкій нирковій недостатності перевіряйте анти-Ха. При печінковій недостатності оцініть гемостаз. За CrCl <30 мл/хв погодьте з анестезіологом подовження інтервалу до видалення катетера.",
+    "Check anti-Xa in severe renal impairment. Assess haemostasis in liver failure. At CrCl <30 mL/min agree an extended interval before catheter removal with anaesthesia."
    ],
    "watch": [
     "Дітям перевірте анти-Ха через 4 год після введення, ще до четвертої дози. Ціль 0,5–1 МО/мл. Корекція на 25 МО/кг за протоколом. Контролюйте тромбоцити.",
@@ -7020,6 +7079,10 @@ globalThis.medCatalog={
     [
      "FRAGMIN · DailyMed §§ 2.2, 2.4–2.5, Tables 2, 5, 4–5",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23527b8b-9b28-4e6d-9751-33b143975ac7"
+    ],
+    [
+     "ASRA · Regional anaesthesia and antithrombotics, 5th edition (2025)",
+     "https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766"
     ]
    ],
    "doses": [
@@ -7029,14 +7092,17 @@ globalThis.medCatalog={
       "Postoperative start after hip replacement"
      ],
      "dose": [
-      "2500 МО одноразово через 4–8 год після операції або пізніше після гемостазу. З наступного дня 5000 МО раз на добу, перерва до другої дози ≥6 год. Зазвичай 5–10 днів.",
-      "2500 IU once 4–8 h after surgery or later when haemostasis is secure. From the next day give 5000 IU daily with ≥6 h between the first two doses. Usually 5–10 days."
+      "Початок після операції за інструкцією США. Після гемостазу 2500 МО одноразово через 4–8 год або пізніше. З наступного дня 5000 МО раз на добу, зазвичай курс 5–10 днів. Без нейроаксіальної процедури між першими двома дозами ≥6 год. Після нейроаксіальної процедури за ASRA від пункції до першої дози ≥12 год, між першими двома дозами ≥24 год. За нормальної функції нирок до встановлення або видалення катетера за інструкцією FRAGMIN витримайте ≥12 год після 2500 МО чи ≥15 год після 5000 МО. Після видалення до наступної дози ≥4 год. За наявности катетера не додавайте інших засобів, що впливають на гемостаз.",
+      "US postoperative start. Once haemostasis is secure give 2500 IU once at 4–8 h or later. From the following day give 5000 IU daily, usual course 5–10 days. Without neuraxial procedures allow ≥6 h between doses one and two. After neuraxial procedures ASRA requires ≥12 h from placement to first dose and ≥24 h between doses one and two. With normal renal function the FRAGMIN label requires ≥12 h after 2500 IU or ≥15 h after 5000 IU before catheter placement or removal. Wait ≥4 h after removal before redosing. Avoid other drugs affecting haemostasis with a catheter in place."
      ],
      "age": "adult",
      "route": "SC",
      "ref": 0,
      "protocols": [
       "vte"
+     ],
+     "support": [
+      1
      ]
     },
     {
@@ -7106,7 +7172,8 @@ globalThis.medCatalog={
       "maxMonths": 204
      }
     }
-   ]
+   ],
+   "keywords": "нейроаксіальна епідуральний катетер спінальна анестезія нейроаксіальний інтервал neuraxial spinal epidural catheter ASRA"
   },
   {
    "id": "heparin",
@@ -7128,8 +7195,8 @@ globalThis.medCatalog={
     "Monitor haemostasis more closely in renal or hepatic dysfunction. Titrate therapeutic infusion by laboratory protocol."
    ],
    "watch": [
-    "Звіряйте ОД/мл. Стежте за тромбоцитами й гематокритом. Узгодьте час нейроаксіальної анестезії. У немовлят лише без консервантів.",
-    "Verify units/mL. Monitor platelets and haematocrit. Coordinate neuraxial timing. Preservative-free only in infants."
+    "Звіряйте ОД/мл. Стежте за тромбоцитами й гематокритом. Узгодьте час нейроаксіальної анестезії. У немовлят лише без консервантів. Для дорослих на 5000 ОД підшкірно 2–3 рази на добу перед нейроаксіальною пункцією витримайте 4–6 год від останньої дози або підтвердьте нормальну коагуляцію. Видалення катетера плануйте через 4–6 год від останньої дози. Ці інтервали не стосуються в/в інфузії.",
+    "Verify units/mL. Monitor platelets and haematocrit. Coordinate neuraxial timing. Preservative-free only in infants. Adults on 5000 units SC 2–3 times daily. Before neuraxial puncture allow 4–6 h from last dose or confirm normal coagulation. Plan catheter removal 4–6 h after last dose. These intervals exclude IV infusion."
    ],
    "forms": [
     "Підшкірно або внутрішньовенно. Не використовуйте розчин для промивання катетера.",
@@ -7139,6 +7206,10 @@ globalThis.medCatalog={
     [
      "HEPARIN · DailyMed §§ 2.3–2.5, 2.7, 4–5",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7014808d-cec9-4b2c-8eb5-940493e356ab"
+    ],
+    [
+     "ASRA · Regional anaesthesia and antithrombotics, 5th edition (2025)",
+     "https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766"
     ]
    ],
    "doses": [
@@ -7169,7 +7240,8 @@ globalThis.medCatalog={
      "ref": 0,
      "manual": "single/units"
     }
-   ]
+   ],
+   "keywords": "нейроаксіальна епідуральний катетер спінальна анестезія нейроаксіальний інтервал neuraxial spinal epidural catheter ASRA"
   },
   {
    "id": "fondaparinux",
@@ -7191,8 +7263,8 @@ globalThis.medCatalog={
     "Contraindicated at CrCl <30 mL/min. Accumulation possible at 30–50 mL/min. Limited severe hepatic data."
    ],
    "watch": [
-    "У дітей через 2–4 год після другої чи третьої дози визначте анти-Ха з калібратором фондапаринуксу. Ціль 0,5–1 мг/л. Повторюйте щотижня протягом місяця, далі кожні 1–3 місяці.",
-    "In children use a fondaparinux-calibrated anti-Xa assay 2–4 h after dose two or three. Aim for 0.5–1 mg/L. Repeat weekly for one month, then every 1–3 months."
+    "У дітей через 2–4 год після другої чи третьої дози визначте анти-Ха з калібратором фондапаринуксу. Ціль 0,5–1 мг/л. Повторюйте щотижня протягом місяця, далі кожні 1–3 місяці. Дорослі на 2,5 мг/добу. Перед нейроаксіальною блокадою за нормальної функції нирок ASRA пропонує перерву 36 год у молодих і 42 год у літніх пацієнтів, при CrCl 30–50 мл/хв — ≥58 год. Катетер видаліть ≥6 год до першої післяопераційної дози.",
+    "In children use a fondaparinux-calibrated anti-Xa assay 2–4 h after dose two or three. Aim for 0.5–1 mg/L. Repeat weekly for one month, then every 1–3 months. Adults on 2.5 mg daily. Before neuraxial block, ASRA suggests withholding for 36 h in younger or 42 h in older adults with normal renal function, and at CrCl 30–50 mL/min a hold of ≥58 h. Remove the catheter ≥6 h before the first postoperative dose."
    ],
    "forms": [
     "Підшкірно. Шприц 2,5 мг/0,5 мл для профілактики.",
@@ -7202,6 +7274,10 @@ globalThis.medCatalog={
     [
      "ARIXTRA · DailyMed §§ 2.2, 2.4–2.5, Tables 1–3, 4–5",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d3b30c68-cf45-4b46-8ba6-72090f7ba01a"
+    ],
+    [
+     "ASRA · Regional anaesthesia and antithrombotics, 5th edition (2025)",
+     "https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766"
     ]
    ],
    "doses": [
@@ -7286,7 +7362,8 @@ globalThis.medCatalog={
       "interval": 24
      }
     }
-   ]
+   ],
+   "keywords": "нейроаксіальна епідуральний катетер спінальна анестезія нейроаксіальний інтервал neuraxial spinal epidural catheter ASRA"
   },
   {
    "id": "rivaroxaban",
@@ -7300,16 +7377,16 @@ globalThis.medCatalog={
     "Post-arthroplasty VTE prophylaxis. Treatment of confirmed proximal DVT or haemodynamically stable PE. Paediatric treatment requires initial parenteral anticoagulation."
    ],
    "avoid": [
-    "Активна кровотеча. Уникайте сильних подвійних інгібіторів чи індукторів CYP3A та P-gp. Інші антикоагулянти посилюють кровотечу. При CrCl від 15 до <80 мл/хв уникайте одночасного блокування P-gp і помірного пригнічення CYP3A (наприклад, еритроміцином), якщо очікувана користь не переважає ризик.",
-    "Active bleeding. Avoid potent combined CYP3A and P-gp inhibitors or inducers. Other anticoagulants compound bleeding. At CrCl 15 to <80 mL/min avoid combined P-gp and moderate CYP3A inhibitors such as erythromycin unless benefit outweighs risk."
+    "Активна кровотеча. Уникайте сильних подвійних інгібіторів чи індукторів CYP3A та P-gp. Інші антикоагулянти посилюють кровотечу. При CrCl від 15 до <80 мл/хв уникайте одночасного блокування P-gp і помірного пригнічення CYP3A (наприклад, еритроміцином), якщо очікувана користь не переважає ризик. Уникайте поєднання з рифампіцином через ризик тромбозу.",
+    "Active bleeding. Avoid potent combined CYP3A and P-gp inhibitors or inducers. Other anticoagulants compound bleeding. At CrCl 15 to <80 mL/min avoid combined P-gp and moderate CYP3A inhibitors such as erythromycin unless benefit outweighs risk. Avoid rifampicin because of thrombotic risk."
    ],
    "organ": [
     "Дорослим уникайте при CrCl <15 мл/хв, при 15–29 мл/хв посильте нагляд. У дітей від 1 року уникайте при рШКФ <50 мл/хв/1,73 м², до 1 року звірте креатинін з віковим порогом. Не застосовуйте при Child–Pugh B/C або коагулопатії печінкового походження.",
     "In adults avoid at CrCl <15 mL/min and monitor closely at 15–29 mL/min. In children ≥1 year avoid if eGFR <50 mL/min/1.73 m², below 1 year check age-specific creatinine limits. Avoid Child–Pugh B/C or liver disease with coagulopathy."
    ],
    "watch": [
-    "Звірте час останньої дози перед втручанням і нейроаксіальною анестезією. У дітей перераховуйте дозу при зміні маси.",
-    "Confirm last dose before surgery and neuraxial anaesthesia. Recheck paediatric dose as weight changes."
+    "Звірте час останньої дози перед втручанням і нейроаксіальною анестезією. У дітей перераховуйте дозу при зміні маси. Нейроаксіальна анестезія в дорослих. Для планової пункції після низької дози ASRA пропонує перерву ≥24 год (30 год при CrCl <30 мл/хв), після високої ≥72 год. Першу післяопераційну дозу дайте лише після гемостазу й належного хірургічного інтервалу. Від пункції чи видалення катетера витримайте ≥6 год до низької або ≥24 год до високої дози. Після травматичної пункції відкладіть ривароксабан на ≥24 год. Якщо дозу дали за наявности катетера, до його видалення терміново погодьте тактику з анестезіологом.",
+    "Confirm last dose before surgery and neuraxial anaesthesia. Recheck paediatric dose as weight changes. Adult neuraxial procedures. For elective placement ASRA suggests withholding ≥24 h after a low dose (30 h at CrCl <30 mL/min) or ≥72 h after a high dose. Require surgical haemostasis and the applicable postoperative interval. From placement or catheter removal allow ≥6 h to the first low dose or ≥24 h to the first high dose. After traumatic puncture delay rivaroxaban ≥24 h. If given with a catheter in place, urgently consult anaesthesia before removal."
    ],
    "forms": [
     "Перорально. Для лікування ВТЕ у дітей <30 кг лише суспензія 1 мг/мл.",
@@ -7491,7 +7568,7 @@ globalThis.medCatalog={
      ]
     }
    ],
-   "keywords": "xarelto ксарелто ВТЕ ТГВ ТЕЛА венозний тромбоз тромбоемболія антикоагуляція VTE DVT PE venous thrombosis pulmonary embolism anticoagulation",
+   "keywords": "xarelto ксарелто ВТЕ ТГВ ТЕЛА венозний тромбоз тромбоемболія антикоагуляція VTE DVT PE venous thrombosis pulmonary embolism anticoagulation нейроаксіальна епідуральний катетер спінальна анестезія нейроаксіальний інтервал neuraxial spinal epidural catheter ASRA",
    "context": {
     "vte-treatment": {
      "use": [
@@ -7503,12 +7580,12 @@ globalThis.medCatalog={
       "Tablets. Verify strength and record the exact date of the dose change."
      ],
      "watch": [
-      "Не починайте за наявности нейроаксіального катетера. Час після пункції або видалення катетера узгодьте з анестезіологом. Перевірте попередню антикоагуляцію, рану й гемоглобін. Новий біль у спині або слабкість ніг потребують негайного виключення спінальної гематоми.",
-      "Do not start with a neuraxial catheter in place. Agree timing after puncture or catheter removal with anaesthesia. Check prior anticoagulation, the wound and haemoglobin. New back pain or leg weakness requires urgent exclusion of spinal haematoma."
+      "Не починайте з нейроаксіальним катетером на місці. Лікувальну дозу дайте ≥24 год після пункції чи видалення катетера, після травматичної пункції — ≥24 год. Високий ризик кровотечі може вимагати довшої перерви. Узгодьте покриття з анестезіологом. Новий біль у спині чи парез ніг потребує негайного виключення спінальної гематоми.",
+      "Do not start with a neuraxial catheter in place. Allow ≥24 h from placement or catheter removal to therapeutic dosing and ≥24 h after traumatic puncture. High bleeding risk may require longer. Agree anticoagulation cover with anaesthesia. New back pain or leg weakness warrants urgent assessment for spinal haematoma."
      ],
      "avoid": [
-      "Активна кровотеча, тяжка алергія на ривароксабан. Уникайте сильних подвійних інгібіторів або індукторів P-gp і CYP3A. Інші антикоагулянти, антиагреганти й НПЗП підвищують ризик кровотечі. При CrCl від 15 до <80 мл/хв уникайте одночасного блокування P-gp і помірного пригнічення CYP3A (наприклад, еритроміцином), якщо очікувана користь не переважає ризик.",
-      "Active bleeding or severe rivaroxaban hypersensitivity. Avoid strong dual P-gp and CYP3A inhibitors or inducers. Other anticoagulants, antiplatelets and NSAIDs increase bleeding risk. At CrCl 15 to <80 mL/min avoid combined P-gp and moderate CYP3A inhibitors such as erythromycin unless benefit outweighs risk."
+      "Активна кровотеча, тяжка алергія на ривароксабан. Уникайте сильних подвійних інгібіторів або індукторів P-gp і CYP3A. Інші антикоагулянти, антиагреганти й НПЗП підвищують ризик кровотечі. При CrCl від 15 до <80 мл/хв уникайте одночасного блокування P-gp і помірного пригнічення CYP3A (наприклад, еритроміцином), якщо очікувана користь не переважає ризик. Уникайте поєднання з рифампіцином через ризик тромбозу.",
+      "Active bleeding or severe rivaroxaban hypersensitivity. Avoid strong dual P-gp and CYP3A inhibitors or inducers. Other anticoagulants, antiplatelets and NSAIDs increase bleeding risk. At CrCl 15 to <80 mL/min avoid combined P-gp and moderate CYP3A inhibitors such as erythromycin unless benefit outweighs risk. Avoid rifampicin because of thrombotic risk."
      ],
      "organ": [
       "Схема для стабільного CrCl ≥30 мл/хв. За інструкцією США при CrCl 15–29 мл/хв дані обмежені, потрібні індивідуальний вибір і пильний нагляд. Уникайте при CrCl <15 мл/хв, Child–Pugh B/C та печінковій коагулопатії.",
@@ -7529,16 +7606,16 @@ globalThis.medCatalog={
     "VTE prophylaxis after arthroplasty or treatment of confirmed VTE. For acute thrombosis select the treatment regimen and record the dose transition date."
    ],
    "avoid": [
-    "Активна кровотеча. При дозі 2,5 мг двічі на добу уникайте одночасного приймання сильних подвійних інгібіторів P-gp і CYP3A4. Уникайте сильних індукторів обох шляхів.",
-    "Active bleeding. At 2.5 mg twice daily avoid combined strong P-gp and CYP3A4 inhibitors. Avoid strong dual inducers."
+    "Активна кровотеча. При дозі 2,5 мг двічі на добу уникайте одночасного приймання сильних подвійних інгібіторів P-gp і CYP3A4. Уникайте сильних індукторів обох шляхів. Уникайте поєднання з рифампіцином через ризик тромбозу.",
+    "Active bleeding. At 2.5 mg twice daily avoid combined strong P-gp and CYP3A4 inhibitors. Avoid strong dual inducers. Avoid rifampicin because of thrombotic risk."
    ],
    "organ": [
     "Для профілактики ВТЕ у дорослих США не вимагають корекції, при CrCl <15 мл/хв або діалізі бракує клінічних даних. У дітей ≥2 років уникайте при рШКФ <30 мл/хв/1,73 м², до 2 років перевірте віковий поріг. При Child–Pugh C не рекомендовано.",
     "US adult VTE prophylaxis needs no renal adjustment, but clinical data are lacking with CrCl <15 mL/min or dialysis. In children ≥2 years avoid at eGFR <30 mL/min/1.73 m² and check age limits below 2. Not recommended in Child–Pugh C."
    ],
    "watch": [
-    "При новому болю в спині чи слабкості ніг після нейроаксіальної пункції терміново виключіть гематому.",
-    "New back pain or leg weakness after neuraxial puncture warrants urgent evaluation for haematoma."
+    "При новому болю в спині чи слабкості ніг після нейроаксіальної пункції терміново виключіть гематому. Нейроаксіальна анестезія в дорослих. Для планової пункції після низької дози ASRA пропонує перерву ≥36 год, після високої ≥72 год. Першу післяопераційну дозу дайте лише після гемостазу й належного хірургічного інтервалу. Від пункції чи видалення катетера витримайте ≥6 год до низької або ≥24 год до високої дози. Після травматичної пункції відкладіть апіксабан на ≥48 год. Якщо дозу дали за наявности катетера, до його видалення терміново погодьте тактику з анестезіологом.",
+    "New back pain or leg weakness after neuraxial puncture warrants urgent evaluation for haematoma. Adult neuraxial procedures. For elective placement ASRA suggests withholding ≥36 h after a low dose or ≥72 h after a high dose. Require surgical haemostasis and the applicable postoperative interval. From placement or catheter removal allow ≥6 h to the first low dose or ≥24 h to the first high dose. After traumatic puncture delay apixaban ≥48 h. If given with a catheter in place, urgently consult anaesthesia before removal."
    ],
    "forms": [
     "Перорально. Дітям <4 кг потрібна форма 0,15 мг, від 4 до <35 кг таблетки для суспензії по 0,5 мг.",
@@ -7686,7 +7763,7 @@ globalThis.medCatalog={
      ]
     }
    ],
-   "keywords": "eliquis еліквіс ВТЕ ТГВ ТЕЛА венозний тромбоз тромбоемболія антикоагуляція VTE DVT PE venous thrombosis pulmonary embolism anticoagulation",
+   "keywords": "eliquis еліквіс ВТЕ ТГВ ТЕЛА венозний тромбоз тромбоемболія антикоагуляція VTE DVT PE venous thrombosis pulmonary embolism anticoagulation нейроаксіальна епідуральний катетер спінальна анестезія нейроаксіальний інтервал neuraxial spinal epidural catheter ASRA",
    "context": {
     "vte-treatment": {
      "use": [
@@ -7698,12 +7775,12 @@ globalThis.medCatalog={
       "Tablets. Verify strength and record the exact date of the dose change."
      ],
      "watch": [
-      "Не починайте за наявности нейроаксіального катетера. Час після пункції або видалення катетера узгодьте з анестезіологом. Перевірте попередню антикоагуляцію, рану й гемоглобін. Новий біль у спині або слабкість ніг потребують негайного виключення спінальної гематоми.",
-      "Do not start with a neuraxial catheter in place. Agree timing after puncture or catheter removal with anaesthesia. Check prior anticoagulation, the wound and haemoglobin. New back pain or leg weakness requires urgent exclusion of spinal haematoma."
+      "Не починайте з нейроаксіальним катетером на місці. Лікувальну дозу дайте ≥24 год після пункції чи видалення катетера, після травматичної пункції — ≥48 год. Високий ризик кровотечі може вимагати довшої перерви. Узгодьте покриття з анестезіологом. Новий біль у спині чи парез ніг потребує негайного виключення спінальної гематоми.",
+      "Do not start with a neuraxial catheter in place. Allow ≥24 h from placement or catheter removal to therapeutic dosing and ≥48 h after traumatic puncture. High bleeding risk may require longer. Agree anticoagulation cover with anaesthesia. New back pain or leg weakness warrants urgent assessment for spinal haematoma."
      ],
      "avoid": [
-      "Активна кровотеча, тяжка алергія на апіксабан. Уникайте сильних подвійних індукторів P-gp і CYP3A4. За сильних подвійних інгібіторів стандартна схема нижче не підходить. Інші антикоагулянти, антиагреганти й НПЗП підвищують ризик кровотечі.",
-      "Active bleeding or severe apixaban hypersensitivity. Avoid strong dual P-gp and CYP3A4 inducers. The standard regimen below does not apply with strong dual inhibitors. Other anticoagulants, antiplatelets and NSAIDs increase bleeding risk."
+      "Активна кровотеча, тяжка алергія на апіксабан. Уникайте сильних подвійних індукторів P-gp і CYP3A4. За сильних подвійних інгібіторів стандартна схема нижче не підходить. Інші антикоагулянти, антиагреганти й НПЗП підвищують ризик кровотечі. Уникайте поєднання з рифампіцином через ризик тромбозу.",
+      "Active bleeding or severe apixaban hypersensitivity. Avoid strong dual P-gp and CYP3A4 inducers. The standard regimen below does not apply with strong dual inhibitors. Other anticoagulants, antiplatelets and NSAIDs increase bleeding risk. Avoid rifampicin because of thrombotic risk."
      ],
      "organ": [
       "Схема для стабільного CrCl ≥30 мл/хв. За нижчих значень або гострого ураження нирок індивідуалізуйте вибір антикоагулянта. Інструкція США не передбачає ниркової корекції при ВТЕ, але при CrCl <15 мл/хв чи діалізі бракує клінічних даних. Для Child–Pugh B дозування не визначено, при C не рекомендовано.",
@@ -7888,16 +7965,16 @@ globalThis.medCatalog={
     "INR-guided VTE treatment. This regimen covers a first DVT or PE provoked by a transient risk factor."
    ],
    "avoid": [
-    "Активна кровотеча, вагітність при лікуванні ВТЕ, спінальна пункція під антикоагуляцією. Антибіотики та протигрибкові засоби можуть змінити МНВ.",
-    "Active bleeding, pregnancy for VTE treatment and spinal puncture during anticoagulation. Antibiotics and antifungals can alter INR."
+    "Активна кровотеча, вагітність при лікуванні ВТЕ, спінальна пункція під антикоагуляцією. Антибіотики та протигрибкові засоби можуть змінити МНВ. При гострій ГІТ до відновлення тромбоцитів не починайте варфарин через ризик венозної гангрени кінцівки.",
+    "Active bleeding, pregnancy for VTE treatment and spinal puncture during anticoagulation. Antibiotics and antifungals can alter INR. In acute HIT defer warfarin until platelet recovery because of the risk of venous limb gangrene."
    ],
    "organ": [
     "При ураженні печінки чутливість підвищується. При нирковій недостатності частіше контролюйте МНВ та ознаки кровотечі.",
     "Hepatic impairment increases sensitivity. Monitor INR and bleeding more frequently in renal dysfunction."
    ],
    "watch": [
-    "До стабілізації перевіряйте МНВ щодня. Підтримуйте сталий вміст вітаміну K в раціоні. При великій кровотечі потрібна термінова реверсія.",
-    "Check INR daily until stable. Keep dietary vitamin K intake consistent. Major bleeding requires urgent reversal."
+    "До стабілізації перевіряйте МНВ щодня. Підтримуйте сталий вміст вітаміну K в раціоні. При великій кровотечі потрібна термінова реверсія. За гострої ГІТ у пацієнта на варфарині припиніть його й одночасно з початком негепаринової антикоагуляції введіть вітамін K в/в.",
+    "Check INR daily until stable. Keep dietary vitamin K intake consistent. Major bleeding requires urgent reversal. If acute HIT develops during warfarin therapy stop warfarin and give IV vitamin K when starting non-heparin anticoagulation."
    ],
    "forms": [
     "Перорально. Уточнюйте силу таблетки в мг, колір залежить від виробника.",
@@ -7911,6 +7988,10 @@ globalThis.medCatalog={
     [
      "LOVENOX · DailyMed §§ 2.2",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5017a927-2a24-4f27-89f9-27c805bf7d59"
+    ],
+    [
+     "ASH · Acute HIT in patients already taking a vitamin K antagonist, recommendation 3.5",
+     "https://www.hematology.org/-/media/hematology/files/clinicians/guidelines/vte/ash-teaching-slide-setvtehitpdffinal71923.pdf#page=23"
     ]
    ],
    "doses": [
@@ -7927,7 +8008,8 @@ globalThis.medCatalog={
      "route": "PO",
      "ref": 0
     }
-   ]
+   ],
+   "keywords": "гепарин-індукована тромбоцитопенія ГІТ HIT варфарин warfarin"
   },
   {
    "id": "aspirin",
@@ -8089,8 +8171,8 @@ globalThis.medCatalog={
     "IV only. Neuraxial injection can be fatal. Rapid administration causes hypotension. Monitor blood pressure and seizures."
    ],
    "forms": [
-    "100 мг/мл. Маркуйте шприц та відокремлюйте від місцевих анестетиків.",
-    "100 mg/mL. Label the syringe and store separately from local anaesthetics."
+    "Перевірте концентрацію. В ампулі або флаконі 1000 мг/10 мл (100 мг/мл), у готовому інфузійному пакеті можливі 1000 мг/100 мл (10 мг/мл). Одразу позначте шприц «Транексамова кислота · лише в/в». Не кладіть до набору для спінальної чи епідуральної анестезії.",
+    "Verify strength. Ampoules or vials contain 1000 mg/10 mL (100 mg/mL), while a premixed bag may contain 1000 mg/100 mL (10 mg/mL). Label each syringe immediately “Tranexamic acid · IV only”. Keep out of spinal and epidural kits."
    ],
    "refs": [
     [
@@ -8108,6 +8190,10 @@ globalThis.medCatalog={
     [
      "European trauma bleeding guideline 6e · recommendations 23 and 33",
      "https://link.springer.com/article/10.1186/s13054-023-04327-7"
+    ],
+    [
+     "FDA · Tranexamic acid injection, prevention of neuraxial administration errors",
+     "https://www.fda.gov/drugs/drug-safety-and-availability/fda-provides-update-health-care-professionals-about-risk-inadvertent-intrathecal-spinal"
     ]
    ],
    "doses": [
@@ -8275,8 +8361,8 @@ globalThis.medCatalog={
     "Use a current INR and weight capped at 100 kg. Isolated INR elevation in cirrhosis without warfarin is outside this indication."
    ],
    "watch": [
-    "Одночасно введіть вітамін K. Швидкість 0,12 мл/кг/хв, максимум 8,4 мл/хв. Контролюйте МНВ, кровотечу й тромбоз. Повторне введення не рекомендоване.",
-    "Give vitamin K concurrently. Infuse at 0.12 mL/kg/min, maximum 8.4 mL/min. Monitor INR, bleeding and thrombosis. Repeat dosing is not recommended."
+    "Одночасно введіть вітамін K. Швидкість 0,12 мл/кг/хв, максимум 8,4 мл/хв. Контролюйте МНВ, кровотечу й тромбоз. Повторне введення не рекомендоване. Після тромбоемболії впродовж попередніх 3 місяців безпечність KCENTRA не вивчена. Негайно оцініть ризики з гематологом.",
+    "Give vitamin K concurrently. Infuse at 0.12 mL/kg/min, maximum 8.4 mL/min. Monitor INR, bleeding and thrombosis. Repeat dosing is not recommended. KCENTRA was not studied after thromboembolism within the preceding 3 months. Review risks immediately with haematology."
    ],
    "forms": [
     "Для розрахунку об’єму використовуйте фактичну кількість МО фактора IX на флаконі.",
@@ -10739,8 +10825,8 @@ globalThis.medCatalog={
     "Avoid standard rates in heart or kidney failure and older adults. For hypovolaemia consider individual 250 mL boluses with reassessment after each."
    ],
    "watch": [
-    "Контролюйте перфузію, дихання, діурез, електроліти й кислотно-основний стан. Великі об’єми можуть спричинити гіперхлоремічний ацидоз.",
-    "Monitor perfusion, breathing, urine output, electrolytes and acid–base status. Large volumes may cause hyperchloraemic acidosis."
+    "Контролюйте перфузію, дихання, діурез, електроліти й кислотно-основний стан. Великі об’єми можуть спричинити гіперхлоремічний ацидоз. Великі об’єми 0,9% натрію хлориду можуть спричинити гіперхлоремічний ацидоз. Не використовуйте аніонну різницю як критерій усунення ДКА.",
+    "Monitor perfusion, breathing, urine output, electrolytes and acid–base status. Large volumes may cause hyperchloraemic acidosis. Large volumes of 0.9% saline may cause hyperchloraemic acidosis. Avoid using the anion gap to judge DKA resolution."
    ],
    "forms": [
     "Ізотонічний розчин для інфузії, 9 г/л. Натрій і хлорид по 154 ммоль/л.",
@@ -10754,6 +10840,10 @@ globalThis.medCatalog={
     [
      "Sodium chloride 0.9% BP · UK SmPC §§2, 4.3–4.4",
      "https://www.medicines.org.uk/emc/product/15147/smpc"
+    ],
+    [
+     "ADA/EASD/JBDS/AACE/DTS · Hyperglycaemic crises in adults, fluids, potassium and DKA resolution",
+     "https://link.springer.com/article/10.1007/s00125-024-06183-8"
     ]
    ],
    "doses": [
@@ -10853,8 +10943,8 @@ globalThis.medCatalog={
     "Kidney or liver impairment increases hypoglycaemia risk. Individualise the rate and intensify monitoring. This pathway excludes dialysis."
    ],
    "watch": [
-    "Перевіряйте глюкозу щогодини. Повторіть K⁺ через 2 год від початку інсуліну й далі щонайменше кожні 4 год. Кожні 4 год оцінюйте електроліти, β-гідроксибутират і венозний pH. Звірте препарат, одиниці, концентрацію та помпу з другим фахівцем.",
-    "Check glucose hourly. Recheck K⁺ 2 h after starting insulin and at least every 4 h thereafter. Review electrolytes, β-hydroxybutyrate and venous pH every 4 h. Independently double-check product, units, strength and pump settings."
+    "Перевіряйте глюкозу щогодини. Повторіть K⁺ через 2 год від початку інсуліну й далі щонайменше кожні 4 год. Кожні 4 год оцінюйте електроліти, β-гідроксибутират і венозний pH. Звірте препарат, одиниці, концентрацію та помпу з другим фахівцем. Нормалізація глюкози не є підставою припиняти лікування ДКА. Для завершення перевірте β-гідроксибутират і венозний pH або бікарбонат.",
+    "Check glucose hourly. Recheck K⁺ 2 h after starting insulin and at least every 4 h thereafter. Review electrolytes, β-hydroxybutyrate and venous pH every 4 h. Independently double-check product, units, strength and pump settings. Normal glucose alone is insufficient to stop DKA therapy. Check β-hydroxybutyrate plus venous pH or bicarbonate to confirm resolution."
    ],
    "forms": [
     "Humulin R U-100, флакон 100 одиниць/мл. Для інфузії за інструкцією — 0,1–1 одиниця/мл у 0,9% натрію хлориді. Використовуйте стандартну концентрацію відділення. Не вводьте U-500 в/в.",
@@ -10868,6 +10958,10 @@ globalThis.medCatalog={
     [
      "DailyMed · HUMULIN R U-100 §§2.2, 4, 5",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=81199e55-ade9-46de-a5a3-c0415acee403"
+    ],
+    [
+     "ADA/EASD/JBDS/AACE/DTS · Hyperglycaemic crises in adults, fluids, potassium and DKA resolution",
+     "https://link.springer.com/article/10.1007/s00125-024-06183-8"
     ]
    ],
    "doses": [
@@ -14027,8 +14121,8 @@ globalThis.medCatalog={
      "Adults. Gustilo I–II without special contamination. One option with normal renal function and weight <120 kg is cefazolin 2 g IV every 8 hours for 24 hours. For severe cephalosporin allergy, assess suitability of clindamycin."
     ],
     [
-     "Дорослі, IIIA–IIIC. AAST радить охопити грамнегативні бактерії, SIS не радить рутинно розширювати спектр. Без грубого забруднення один із варіантів за протоколом Nebraska Medicine — цефтріаксон. У разі контакту із землею, гноєм тварин чи водою потрібен окремий вибір за локальним протоколом.",
-     "Adults, IIIA–IIIC. AAST advises Gram-negative coverage, SIS advises against routine broadening. Without gross contamination ceftriaxone is one Nebraska Medicine option. Soil, manure or water exposure needs a separate choice under local guidance."
+     "Дорослі, IIIA–IIIC. AAST радить охопити грамнегативні бактерії, SIS не радить рутинно розширювати спектр. Без грубого забруднення один із варіантів за протоколом Nebraska Medicine — цефтріаксон. У разі контакту із землею, гноєм тварин чи водою потрібен окремий вибір за локальним протоколом. Цефтріаксон не розводьте розчином Рінґера й не вводьте одночасно з кальцієм в/в.",
+     "Adults, IIIA–IIIC. AAST advises Gram-negative coverage, SIS advises against routine broadening. Without gross contamination ceftriaxone is one Nebraska Medicine option. Soil, manure or water exposure needs a separate choice under local guidance. Never dilute ceftriaxone with Ringer’s or infuse it concurrently with IV calcium."
     ],
     [
      "Діти, I–II. За протоколом Children’s Minnesota без зовнішнього забруднення застосовують цефазолін, із забрудненням — піперацилін/тазобактам. Дози у відповідних картках. Для типу III, тяжкої алергії або ризику MRSA негайно узгодьте схему з дитячою травматологічною командою.",
@@ -14075,6 +14169,10 @@ globalThis.medCatalog={
     [
      "Children’s Minnesota · Open fracture prophylaxis, p. 1",
      "https://www.childrensmn.org/references/CDS/recommendations-for-open-fracture-antibiotic-prophylaxis.pdf"
+    ],
+    [
+     "MHRA · Ceftriaxone and calcium-containing IV solutions",
+     "https://www.gov.uk/drug-safety-update/ceftriaxone-rocephin-incompatible-with-solutions-containing-calcium"
     ]
    ]
   },
@@ -14204,8 +14302,8 @@ globalThis.medCatalog={
      "After union and complete hardware removal, consensus suggests 6 weeks from removal. If stable hardware is retained and biofilm-active therapy is feasible, the suggested course is 12 weeks."
     ],
     [
-     "При чутливому стафілококу й залишеному імплантаті додавайте рифампіцин до іншого активного засобу після санації, герметизації рани та видалення дренажів. Перевірте взаємодії.",
-     "For susceptible staphylococci with retained hardware, add rifampicin to another active drug after debridement, wound sealing and drain removal. Check interactions."
+     "При чутливому стафілококу й залишеному імплантаті додавайте рифампіцин до іншого активного засобу після санації, герметизації рани та видалення дренажів. Уникайте поєднання рифампіцину з апіксабаном або ривароксабаном через зниження антикоагулянтного ефекту. За потреби узгодьте альтернативу до першої дози.",
+     "For susceptible staphylococci with retained hardware, add rifampicin to another active drug after debridement, wound sealing and drain removal. Avoid combining rifampicin with apixaban or rivaroxaban because anticoagulant exposure falls. Arrange an alternative before the first dose if needed."
     ]
    ],
    "alert": [
@@ -14226,9 +14324,18 @@ globalThis.medCatalog={
     [
      "FRI Consensus Group · Systemic antimicrobial therapy",
      "https://pmc.ncbi.nlm.nih.gov/articles/PMC6903362/"
+    ],
+    [
+     "ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0"
+    ],
+    [
+     "XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610"
     ]
    ],
-   "minMonths": 216
+   "minMonths": 216,
+   "keywords": "рифампіцин апіксабан ривароксабан rifampin rifampicin apixaban rivaroxaban"
   },
   {
    "id": "pji",
@@ -14258,8 +14365,8 @@ globalThis.medCatalog={
      "With a well-fixed prosthesis and no sinus, consider debridement, antibiotics and implant retention (DAIR) for symptoms lasting <3 weeks or within 30 days of implantation. Component loosening requires a revision strategy."
     ],
     [
-     "Після посівів підберіть лікування відповідно до збудника та операції. При збереженні протеза і чутливому стафілококу узгодьте комбінацію з рифампіцином. Не призначайте його окремо.",
-     "Use cultures and surgical strategy to direct treatment. With retention and susceptible staphylococci, discuss a rifampicin combination. Never use it alone."
+     "Після посівів підберіть лікування відповідно до збудника та операції. При збереженні протеза і чутливому стафілококу узгодьте комбінацію з рифампіцином. Не призначайте його окремо. Уникайте поєднання рифампіцину з апіксабаном або ривароксабаном через зниження антикоагулянтного ефекту. За потреби узгодьте альтернативу до першої дози.",
+     "Use cultures and surgical strategy to direct treatment. With retention and susceptible staphylococci, discuss a rifampicin combination. Never use it alone. Avoid combining rifampicin with apixaban or rivaroxaban because anticoagulant exposure falls. Arrange an alternative before the first dose if needed."
     ]
    ],
    "alert": [
@@ -14279,9 +14386,18 @@ globalThis.medCatalog={
     [
      "IDSA · Prosthetic joint infection, recommendations 18–23",
      "https://www.idsociety.org/globalassets/idsa/practice-guidelines/diagnosis-and-management-of-prosthetic-joint-infection-clinical-practice-guidelines-by-the-infectious-diseases-society-of-america.pdf"
+    ],
+    [
+     "ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0"
+    ],
+    [
+     "XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610"
     ]
    ],
-   "minMonths": 216
+   "minMonths": 216,
+   "keywords": "рифампіцин апіксабан ривароксабан rifampin rifampicin apixaban rivaroxaban"
   },
   {
    "id": "septic-joint",
@@ -14385,8 +14501,8 @@ globalThis.medCatalog={
    ],
    "steps": [
     [
-     "Оцініть біль у спокої та під час руху. Уточніть звичні опіоїди, функцію нирок і печінки, виразки, антикоагулянти й останні дози в операційній.",
-     "Assess pain at rest and on movement. Review baseline opioids, renal and liver function, ulcer history, anticoagulants and the last theatre doses."
+     "Оцініть біль у спокої та під час руху. Уточніть звичні опіоїди, функцію нирок і печінки, виразки, антикоагулянти й останні дози в операційній. Уточніть приймання габапентину чи прегабаліну. Поєднання з опіоїдом підвищує ризик гіповентиляції, особливо в літніх пацієнтів та при ХОЗЛ.",
+     "Assess pain at rest and on movement. Review baseline opioids, renal and liver function, ulcer history, anticoagulants and the last theatre doses. Ask specifically about gabapentin or pregabalin. Either can amplify opioid respiratory depression, especially in older patients and those with COPD."
     ],
     [
      "Призначте парацетамол перорально за відсутності протипоказань. Порахуйте добову кількість з усіх комбінованих препаратів. В/в шлях залиште для тих, хто не може приймати препарат перорально.",
@@ -14397,8 +14513,8 @@ globalThis.medCatalog={
      "Consider a short course of ibuprofen if renal and bleeding risks permit. Avoid NSAIDs for hip fractures and in frail or older patients with fractures."
     ],
     [
-     "При помірному чи сильному болю титруйте опіоїд негайного вивільнення до функціональної мети. До повторної дози оцініть частоту дихання й рівень седації. При гіповентиляції припиніть опіоїд і відновіть вентиляцію. Щодня переглядайте потребу в опіоїді.",
-     "For moderate or severe pain titrate an immediate-release opioid to the functional target. Assess respiratory rate and sedation before redosing. Withhold opioids and support ventilation for hypoventilation. Review opioid requirements daily."
+     "При помірному чи сильному болю титруйте опіоїд негайного вивільнення до функціональної мети. До повторної дози оцініть частоту дихання й рівень седації. При гіповентиляції припиніть опіоїд і відновіть вентиляцію. Щодня переглядайте потребу в опіоїді. За неефективного дихання негайно викличте реанімаційну бригаду й розпочніть вентиляцію. Не чекайте на дію налоксону.",
+     "For moderate or severe pain titrate an immediate-release opioid to the functional target. Assess respiratory rate and sedation before redosing. Withhold opioids and support ventilation for hypoventilation. Review opioid requirements daily. If breathing is ineffective activate emergency response and ventilate immediately without waiting for naloxone to work."
     ]
    ],
    "alert": [
@@ -14420,6 +14536,14 @@ globalThis.medCatalog={
     [
      "NICE NG38 · Fractures, 1.1",
      "https://www.nice.org.uk/guidance/ng38/chapter/recommendations"
+    ],
+    [
+     "FDA · Gabapentinoids, opioids and respiratory depression",
+     "https://www.fda.gov/safety/medical-product-safety-information/neurontin-gralise-horizant-gabapentin-and-lyrica-lyrica-cr-pregabalin-drug-safety-communication"
+    ],
+    [
+     "AHA 2025 · Opioid overdose, adults and children",
+     "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-and-pediatric-special-circumstances-of-resuscitation/"
     ]
    ],
    "minMonths": 216
@@ -14436,8 +14560,8 @@ globalThis.medCatalog={
    ],
    "steps": [
     [
-     "При госпіталізації та зміні стану оцініть ризики ВТЕ й кровотечі, функцію нирок, тромбоцити та анамнез гепарин-індукованої тромбоцитопенії. Погодьте час введення з анестезіологом при нейроаксіальній блокаді.",
-     "At admission and after clinical changes assess VTE and bleeding risks, kidney function, platelets and prior heparin-induced thrombocytopenia. Coordinate neuraxial timing with anaesthesia."
+     "При госпіталізації та зміні стану оцініть ризики ВТЕ й кровотечі, функцію нирок, тромбоцити та анамнез гепарин-індукованої тромбоцитопенії. Погодьте час введення з анестезіологом при нейроаксіальній блокаді. Запишіть час останньої дози, пункції та видалення катетера. Перед першою дозою мають минути і хірургічний, і нейроаксіальний інтервали. Після травматичної пункції або при порушенні функції нирок узгодьте строки окремо.",
+     "At admission and after clinical changes assess VTE and bleeding risks, kidney function, platelets and prior heparin-induced thrombocytopenia. Coordinate neuraxial timing with anaesthesia. Record last dose, puncture and catheter removal times. Meet both surgical and neuraxial intervals before dosing. Agree a separate plan for traumatic puncture or renal impairment."
     ],
     [
      "Низькоенергетичний перелом таза або проксимального відділу стегнової кістки. Один із варіантів — низькомолекулярний гепарин (НМГ) через 6–12 год після операції за надійного гемостазу, курс один місяць. За протипоказань розгляньте переміжну пневмокомпресію.",
@@ -14467,9 +14591,14 @@ globalThis.medCatalog={
     [
      "NICE NG89 · Orthopaedic surgery, 1.11",
      "https://www.nice.org.uk/guidance/ng89/chapter/Recommendations"
+    ],
+    [
+     "ASRA · Regional anaesthesia and antithrombotics, 5th edition (2025)",
+     "https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766"
     ]
    ],
-   "minMonths": 216
+   "minMonths": 216,
+   "keywords": "нейроаксіальна епідуральний катетер спінальна анестезія нейроаксіальний інтервал neuraxial spinal epidural catheter ASRA"
   },
   {
    "id": "haemorrhage",
@@ -14500,8 +14629,8 @@ globalThis.medCatalog={
     ]
    ],
    "alert": [
-    "Не починайте транексамову кислоту пізніше ніж через 3 год після травми без ознак гіперфібринолізу. Перевірте шлях введення, інтратекальне введення смертельно небезпечне.",
-    "Do not start tranexamic acid beyond 3 hours after injury without evidence of hyperfibrinolysis. Check the route. Intrathecal injection can be fatal."
+    "Не починайте транексамову кислоту пізніше ніж через 3 год після травми без ознак гіперфібринолізу. Перевірте шлях введення, інтратекальне введення смертельно небезпечне. Звірте назву й концентрацію на етикетці ампули або готового пакета до під’єднання.",
+    "Do not start tranexamic acid beyond 3 hours after injury without evidence of hyperfibrinolysis. Check the route. Intrathecal injection can be fatal. Verify the name and strength on the ampoule or premixed bag before connecting."
    ],
    "drugs": [
     "tranexamic-acid",
@@ -14516,6 +14645,10 @@ globalThis.medCatalog={
     [
      "European trauma bleeding guideline · 6th edition, recommendation 23",
      "https://pubmed.ncbi.nlm.nih.gov/36859355/"
+    ],
+    [
+     "FDA · Tranexamic acid injection, prevention of neuraxial administration errors",
+     "https://www.fda.gov/drugs/drug-safety-and-availability/fda-provides-update-health-care-professionals-about-risk-inadvertent-intrathecal-spinal"
     ]
    ],
    "minMonths": 216
@@ -14629,8 +14762,8 @@ globalThis.medCatalog={
      "Hold the anticoagulant. Establish agent, last dose and time, creatinine clearance and surgical urgency. Control the bleeding source and involve haematology in parallel."
     ],
     [
-     "Варфарин. Визначте МНВ. За потреби негайної реверсії введіть чотирифакторний концентрат протромбінового комплексу (КПК) за масою та МНВ разом із вітаміном K в/в. Повторно перевірте МНВ.",
-     "Warfarin. Check INR. Where immediate reversal is needed give four-factor prothrombin complex concentrate (PCC) by weight and INR with IV vitamin K. Recheck INR."
+     "Варфарин. Перед негайною реверсією визначте МНВ і масу тіла. Перевірте склад і протипоказання чотирифакторного концентрату протромбінового комплексу (КПК). KCENTRA містить гепарин і протипоказаний при ГІТ чи ДВЗ-синдромі. Якщо препарат придатний, введіть КПК за масою та МНВ разом із вітаміном K в/в. Повторно перевірте МНВ і гемостаз.",
+     "Warfarin. Check INR and weight before urgent reversal. Verify the four-factor prothrombin complex concentrate (PCC) formulation and contraindications. KCENTRA contains heparin and is contraindicated in HIT or DIC. If appropriate give PCC by weight and INR with IV vitamin K. Recheck INR and haemostasis."
     ],
     [
      "Дабігатран. За клінічно значущої залишкової активності та невідкладних показань введіть ідаруцизумаб 5 г в/в. Контролюйте повторну кровотечу, особливо при нирковій недостатності.",
@@ -14674,9 +14807,14 @@ globalThis.medCatalog={
     [
      "NICE NG39 · Major trauma, haemorrhage",
      "https://www.nice.org.uk/guidance/ng39/chapter/recommendations"
+    ],
+    [
+     "KCENTRA · DailyMed §§ 2.1, Table 1, 2.3, 4–5",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=eee1afb8-324c-42e4-8bf0-f0c9da5e6d42"
     ]
    ],
-   "minMonths": 216
+   "minMonths": 216,
+   "keywords": "КПК 4F-PCC KCENTRA HIT ГІТ"
   },
   {
    "id": "tetanus",
@@ -14955,8 +15093,8 @@ globalThis.medCatalog={
      "Give 4 mg naloxone as one spray into one nostril. If breathing does not recover or deteriorates again repeat every 2–3 minutes with a new device, alternating nostrils. Do not interrupt ventilation or CPR."
     ],
     [
-     "Після відповіді спостерігайте до стійкого відновлення дихання, свідомості та життєвих показників без ризику повторного пригнічення. При рецидиві розгляньте інфузію налоксону з токсикологом.",
-     "Following response observe until breathing, consciousness and vital signs remain normal and recurrence risk has resolved. For relapse consider a naloxone infusion with toxicology support."
+     "Після відповіді спостерігайте в медичному закладі до відновлення свідомости, нормалізації життєвих показників і зниження ризику рецидиву. Після пролонгованих форм може знадобитися триваліший нагляд. За повторної гіповентиляції негайно відновіть вентиляцію й повторіть налоксон. Узгодьте потребу в інфузії з токсикологом.",
+     "Observe in a healthcare setting until alertness and vital signs normalise and recurrence risk is low. Sustained-release products may require prolonged observation. For recurrent hypoventilation resume assisted ventilation immediately and repeat naloxone. Discuss an infusion with toxicology."
     ]
    ],
    "alert": [
@@ -15495,8 +15633,8 @@ globalThis.medCatalog={
      "For a daily long-acting basal analogue the evening before elective surgery, consider 75–80% of the usual dose. A reduction may be inappropriate in type 1 diabetes. Pumps, premixed and weekly insulins require separate plans. Arrange replacement insulin before stopping a pump."
     ],
     [
-     "Звичайна ціль до, під час і після операції становить 5,6–10,0 ммоль/л (100–180 мг/дл). Натще контролюйте глікемію кожні 2–4 год, під час в/в інсулінотерапії кожні 30–120 хв за протоколом. В операційній підтверджуйте покази сенсора вимірюванням глюкози крові.",
-     "The usual target before, during and after surgery is 5.6–10.0 mmol/L (100–180 mg/dL). Check glucose every 2–4 h while fasting and every 30–120 min on IV insulin per protocol. Confirm sensor values with blood glucose measurements in theatre."
+     "Звичайна ціль до, під час і після операції становить 5,6–10,0 ммоль/л (100–180 мг/дл). Натще контролюйте глікемію кожні 2–4 год, під час в/в інсулінотерапії кожні 30–120 хв за протоколом. В операційній підтверджуйте покази сенсора вимірюванням глюкози крові. За глікемії <5,6 ммоль/л перегляньте дози й харчування для запобігання гіпоглікемії. За <4,0 ммоль/л негайно перейдіть до лікування за протоколом JBDS.",
+     "The usual target before, during and after surgery is 5.6–10.0 mmol/L (100–180 mg/dL). Check glucose every 2–4 h while fasting and every 30–120 min on IV insulin per protocol. Confirm sensor values with blood glucose measurements in theatre. At glucose <5.6 mmol/L review doses and nutrition to prevent hypoglycaemia. At <4.0 mmol/L treat immediately under the JBDS pathway."
     ],
     [
      "Коли хворий знову їсть, узгодьте введення інсуліну перед їдою з фактичним часом і обсягом прийому їжі. Відновлюйте інгібітор SGLT2 лише після стабілізації стану, відновлення харчування й нормалізації кетонів. Після кетоацидозу не відновлюйте його рутинно.",
@@ -15516,8 +15654,17 @@ globalThis.medCatalog={
     [
      "ADA/EASD/JBDS/AACE/DTS 2024 · Adult hyperglycaemic crises, figs 2, 4 and table 4",
      "https://diabetesjournals.org/care/article/doi/10.2337/dci24-0032/156808/Hyperglycemic-Crises-in-Adults-With-Diabetes-A"
+    ],
+    [
+     "ADA 2027 · Updated recommendation 16.13, prevention of inpatient hypoglycaemia",
+     "https://diabetesjournals.org/care/article/50/Supplement_1/S6/173035/Summary-of-Revisions-Standards-of-Care-in-Diabetes"
+    ],
+    [
+     "JBDS 01 · Hospital hypoglycaemia, adult algorithms A, C and D, pp. 11–17",
+     "https://abcd.care/sites/default/files/site_uploads/JBDS_Guidelines_Current/JBDS_01_Hypo_Guideline_with_QR_code_January_2023.pdf"
     ]
-   ]
+   ],
+   "minMonths": 216
   },
   {
    "id": "hypo",
@@ -15556,8 +15703,8 @@ globalThis.medCatalog={
      "Once alert with safe swallowing and blood glucose >4.0 mmol/L, resume a meal or give 20 g longer-acting carbohydrate, increasing to 40 g after glucagon. If nil by mouth, consider a maintenance glucose infusion with glucose monitoring."
     ],
     [
-     "Задокументуйте епізод, перевірте харчування, функцію нирок і час попередніх доз. Після корекції перегляньте швидкість і відновіть потрібну інфузію інсуліну. Не скасовуйте базальне покриття за діабету 1 типу. Контролюйте глікемію ще 24–48 год, особливо після сульфонілсечовини чи інсуліну тривалої дії.",
-     "Document the event and review intake, renal function and dose timing. After recovery reassess the rate and resume required insulin infusion. Maintain basal coverage in type 1 diabetes. Continue glucose checks for 24–48 h, especially after a sulfonylurea or long-acting insulin."
+     "Задокументуйте епізод, перевірте харчування, функцію нирок і час попередніх доз. Після корекції перегляньте швидкість і відновіть потрібну інфузію інсуліну. Не скасовуйте базальне покриття за діабету 1 типу. Контролюйте глікемію ще 24–48 год, особливо після сульфонілсечовини чи інсуліну тривалої дії. Щоб запобігти рецидиву, перегляньте лікування вже при глікемії <5,6 ммоль/л. Цей поріг стосується перегляду призначень.",
+     "Document the event and review intake, renal function and dose timing. After recovery reassess the rate and resume required insulin infusion. Maintain basal coverage in type 1 diabetes. Continue glucose checks for 24–48 h, especially after a sulfonylurea or long-acting insulin. To prevent recurrence consider treatment changes at glucose <5.6 mmol/L. This threshold is for medication review."
     ]
    ],
    "drugs": [
@@ -15589,8 +15736,13 @@ globalThis.medCatalog={
     [
      "ADA 2027 · Hospital care §§16.12–16.17, table 16.1",
      "https://diabetesjournals.org/care/article/50/Supplement_1/S383/173028/16-Diabetes-Care-in-the-Hospital-Standards-of-Care"
+    ],
+    [
+     "ADA 2027 · Updated recommendation 16.13, prevention of inpatient hypoglycaemia",
+     "https://diabetesjournals.org/care/article/50/Supplement_1/S6/173035/Summary-of-Revisions-Standards-of-Care-in-Diabetes"
     ]
-   ]
+   ],
+   "minMonths": 216
   },
   {
    "id": "dka",
@@ -15621,12 +15773,12 @@ globalThis.medCatalog={
      "Diagnosis requires all 3 components. Known diabetes or glucose ≥11.1 mmol/L (200 mg/dL). Blood β-hydroxybutyrate ≥3.0 mmol/L or urine ketones ≥2+. Venous pH <7.3 or bicarbonate <18 mmol/L. A negative early urine strip cannot exclude DKA."
     ],
     [
-     "За гіповолемії розпочніть в/в збалансований кристалоїд або 0,9% натрію хлорид. За серцевої чи ниркової недостатности та в літньому віці потрібні менші об’єми й часта переоцінка. При еуглікемічному ДКА від початку додайте 5–10% глюкозу за протоколом ДКА.",
-     "For hypovolaemia start an IV balanced crystalloid or 0.9% sodium chloride. Use smaller volumes and frequent reassessment in heart or kidney failure and older adults. In euglycaemic DKA start 5–10% dextrose concurrently under the DKA protocol."
+     "При гіповолемії введіть в/в збалансований кристалоїд або 0,9% натрію хлорид. Без серцевої чи ниркової недостатности й за низького ризику перевантаження починайте з 500–1000 мл/год упродовж перших 2–4 год із частою переоцінкою. У літніх пацієнтів або при серцевій чи нирковій недостатності за потреби вводьте менші болюси, наприклад по 250 мл, щоразу перевіряючи гемодинаміку й ознаки перевантаження. При еуглікемічному ДКА одночасно розпочніть 5–10% глюкозу.",
+     "For hypovolaemia give IV balanced crystalloid or 0.9% saline. At low risk of overload without cardiac or renal compromise start at 500–1000 mL/h for the first 2–4 h with frequent reassessment. In older adults or with cardiac or renal failure use smaller boluses as needed, e.g. 250 mL, reassessing haemodynamics and overload after each. In euglycaemic DKA start 5–10% dextrose concurrently."
     ],
     [
-     "Перевірте калій до інфузії інсуліну. Якщо K⁺ <3,5 ммоль/л, спершу коригуйте гіпокаліємію під моніторингом і відкладіть інфузію інсуліну до K⁺ >3,5 ммоль/л. Далі ведіть за повним стаціонарним протоколом ДКА із введенням інсуліну, рідини й корекцією електролітів.",
-     "Check potassium before insulin infusion. If K⁺ <3.5 mmol/L, correct hypokalaemia under monitoring and delay insulin infusion until K⁺ >3.5 mmol/L. Continue with the full inpatient DKA pathway for insulin, fluids and electrolytes."
+     "Визначте K⁺ до інфузії інсуліну. Якщо K⁺ <3,5 ммоль/л, відкладіть її до підвищення K⁺ >3,5 ммоль/л. За збереженої функції нирок і достатнього діурезу консенсус рекомендує розпочати корекцію калію в/в зі швидкістю 10 ммоль/год під моніторингом за протоколом відділення. Калій не вводьте струминно. За олігурії чи ниркової недостатности тактику терміново узгодьте з реаніматологом.",
+     "Check K⁺ before insulin infusion. If K⁺ <3.5 mmol/L defer insulin infusion until K⁺ >3.5 mmol/L. With preserved renal function and adequate urine output, consensus recommends starting monitored IV potassium replacement at 10 mmol/h under the unit protocol. Never give potassium by IV push. For oliguria or renal failure seek an immediate critical care plan."
     ],
     [
      "У стаціонарі оберіть протокол інфузії інсуліну короткої дії. Для типової гіперглікемічної форми див. картку людського інсуліну. Якщо K⁺ знизився до <5,0 ммоль/л, за достатнього діурезу та збереженої функції нирок поповнюйте калій за протоколом до цілі 4–5 ммоль/л. Калій в/в струминно не вводьте.",
@@ -15637,8 +15789,8 @@ globalThis.medCatalog={
      "Check glucose every 1–2 h and potassium 2 h after insulin starts, then every 4 h. Repeat electrolytes, phosphate, creatinine, blood ketones and venous pH every 4 h. When glucose falls to <13.9 mmol/L, add 5–10% dextrose if not already running and adjust the insulin infusion per protocol."
     ],
     [
-     "Критерії усунення ДКА — β-гідроксибутират <0,6 ммоль/л разом із венозним pH ≥7,3 або бікарбонатом ≥18 ммоль/л. Не оцінюйте одужання за кетонами сечі. Плануючи перехід, забезпечте базальне покриття підшкірним інсуліном щонайменше за 1–2 год до припинення в/в інфузії, враховуючи вже введені дози.",
-     "Resolution requires β-hydroxybutyrate <0.6 mmol/L together with either venous pH ≥7.3 or bicarbonate ≥18 mmol/L. Avoid using urine ketones to judge recovery. When transitioning, ensure subcutaneous basal coverage at least 1–2 h before stopping the IV infusion, accounting for doses already given."
+     "ДКА усунений, коли β-гідроксибутират <0,6 ммоль/л і виконано принаймні одну з умов — венозний pH ≥7,3 або бікарбонат ≥18 ммоль/л. Не орієнтуйтеся лише на нормалізацію глюкози, аніонну різницю або кетони сечі. До зупинки в/в інфузії забезпечте перекриття підшкірним базальним інсуліном упродовж 1–2 год з урахуванням попередніх доз.",
+     "Resolution requires β-hydroxybutyrate <0.6 mmol/L plus either venous pH ≥7.3 or bicarbonate ≥18 mmol/L. Do not use glucose normalisation alone, the anion gap or urine ketones to determine resolution. Ensure 1–2 h overlap with subcutaneous basal insulin before stopping the IV infusion, accounting for prior doses."
     ]
    ],
    "drugs": [
@@ -15665,8 +15817,13 @@ globalThis.medCatalog={
     [
      "DailyMed · HUMULIN R U-100 §§2.2, 4, 5",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=81199e55-ade9-46de-a5a3-c0415acee403"
+    ],
+    [
+     "ADA/EASD/JBDS/AACE/DTS · Hyperglycaemic crises in adults, fluids, potassium and DKA resolution",
+     "https://link.springer.com/article/10.1007/s00125-024-06183-8"
     ]
-   ]
+   ],
+   "minMonths": 216
   },
   {
    "id": "dmpain",
@@ -15698,8 +15855,8 @@ globalThis.medCatalog={
      "Before treatment document pain intensity, nocturnal awakenings, mood and walking distance. Select a functional measure for reassessment. Review renal function, drug interactions and falls risk."
     ],
     [
-     "Почніть з одного засобу. Для дулоксетину врахуйте стан печінки, для прегабаліну — кліренс креатиніну. Амітриптилін обмежують аритмії й антихолінергічні ефекти, особливо в старшому віці. При локальному болю можна розглянути капсаїцин 8%. Уникайте опіоїдів, включно з трамадолом.",
-     "Start one agent. Check liver status for duloxetine and creatinine clearance for pregabalin. Arrhythmias and anticholinergic effects limit amitriptyline, especially in older adults. Consider capsaicin 8% for focal pain. Avoid opioids including tramadol."
+     "Почніть з одного засобу. Для дулоксетину врахуйте стан печінки, для прегабаліну — кліренс креатиніну. Амітриптилін обмежують аритмії й антихолінергічні ефекти, особливо в старшому віці. При локальному болю можна розглянути капсаїцин 8%. Уникайте опіоїдів, включно з трамадолом. Якщо пацієнт уже отримує опіоїд, перед призначенням прегабаліну оцініть ризик пригнічення дихання й забезпечте моніторинг.",
+     "Start one agent. Check liver status for duloxetine and creatinine clearance for pregabalin. Arrhythmias and anticholinergic effects limit amitriptyline, especially in older adults. Consider capsaicin 8% for focal pain. Avoid opioids including tramadol. If already taking an opioid, assess respiratory risk and arrange monitoring before starting pregabalin."
     ],
     [
      "Оцініть переносимість після початку лікування та кожного титрування. Якщо ризик переважає користь або за приблизно 12 тижнів терапевтичної дози немає відчутного ефекту, поступово скасуйте пероральний препарат і перейдіть на інший клас. Виражене функціональне обмеження потребує мультидисциплінарного лікування болю.",
@@ -15728,6 +15885,10 @@ globalThis.medCatalog={
     [
      "NICE NG19 · Acute foot problems and Charcot arthropathy",
      "https://www.nice.org.uk/guidance/ng19/chapter/recommendations"
+    ],
+    [
+     "FDA · Gabapentinoids, opioids and respiratory depression",
+     "https://www.fda.gov/safety/medical-product-safety-information/neurontin-gralise-horizant-gabapentin-and-lyrica-lyrica-cr-pregabalin-drug-safety-communication"
     ]
    ]
   },
@@ -16558,7 +16719,7 @@ globalThis.medCatalog={
   {
    "id": "vte-treatment",
    "minMonths": 216,
-   "keywords": "ВТЕ ТГВ ТЕЛА венозний тромбоз тромбоемболія антикоагуляція VTE DVT PE venous thrombosis pulmonary embolism anticoagulation апіксабан ривароксабан apixaban rivaroxaban DOAC ПОАК лікування Кліренс епідуральний neuraxial",
+   "keywords": "ВТЕ ТГВ ТЕЛА венозний тромбоз тромбоемболія антикоагуляція VTE DVT PE venous thrombosis pulmonary embolism anticoagulation апіксабан ривароксабан apixaban rivaroxaban DOAC ПОАК лікування Кліренс епідуральний neuraxial нейроаксіальна епідуральний катетер спінальна анестезія нейроаксіальний інтервал neuraxial spinal epidural catheter ASRA",
    "title": [
     "Проксимальний ТГВ або стабільна ТЕЛА · лікування",
     "Proximal DVT or stable PE · treatment"
@@ -17868,8 +18029,8 @@ globalThis.medCatalog={
      "Narrow to culture results. EBJIS proposes 12 weeks total after DAIR, including about 1 week of IV induction. Source control, bacteraemia, susceptibility and absorption govern step-down."
     ],
     [
-     "Рифампіцин приєднуйте після санації й припинення виділень лише з активним партнером. Перевірте взаємодії з антикоагулянтами. Персистування виділень, повторна бактеріємія чи розхитування вимагають повторного рішення щодо заміни протеза.",
-     "Start rifampicin after source control and wound drying, only with an active companion. Review anticoagulant interactions. Persistent drainage, recurrent bacteraemia or loosening requires renewed consideration of implant exchange."
+     "Рифампіцин приєднуйте після санації й припинення виділень лише з активним партнером. Уникайте поєднання рифампіцину з апіксабаном або ривароксабаном через зниження антикоагулянтного ефекту. За потреби узгодьте альтернативу до першої дози. Персистування виділень, повторна бактеріємія чи розхитування вимагають повторного рішення щодо заміни протеза.",
+     "Start rifampicin after source control and wound drying, only with an active companion. Avoid combining rifampicin with apixaban or rivaroxaban because anticoagulant exposure falls. Arrange an alternative before the first dose if needed. Persistent drainage, recurrent bacteraemia or loosening requires renewed consideration of implant exchange."
     ]
    ],
    "drugs": [
@@ -17890,9 +18051,17 @@ globalThis.medCatalog={
     [
      "Nelson et al. · Periprosthetic joint infection, table 2 (CID)",
      "https://doi.org/10.1093/cid/ciad360"
+    ],
+    [
+     "ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0"
+    ],
+    [
+     "XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610"
     ]
    ],
-   "keywords": "DAIR PJI MRSA MSSA EBJIS санація імплант liner exchange протез",
+   "keywords": "DAIR PJI MRSA MSSA EBJIS санація імплант liner exchange протез рифампіцин апіксабан ривароксабан rifampin rifampicin apixaban rivaroxaban",
    "minMonths": 216
   },
   {
@@ -18523,8 +18692,8 @@ globalThis.medCatalog={
     "After UFH or LMWH including catheter flushes. Establish the platelet trend and dates of exposure."
    ],
    "alert": [
-    "Новий тромбоз, некроз шкіри або ішемія на тлі падіння тромбоцитів потребують негайної оцінки. Заміна НФГ на НМГ небезпечна.",
-    "New thrombosis, skin necrosis or ischaemia with falling platelets requires immediate assessment. Switching UFH to LMWH is unsafe."
+    "Новий тромбоз, некроз шкіри або ішемія на тлі падіння тромбоцитів потребують негайної оцінки. Заміна НФГ на НМГ небезпечна. Не застосовуйте KCENTRA за підтвердженої ГІТ. Препарат містить гепарин.",
+    "New thrombosis, skin necrosis or ischaemia with falling platelets requires immediate assessment. Switching UFH to LMWH is unsafe. Avoid KCENTRA in confirmed HIT. It contains heparin."
    ],
    "steps": [
     [
@@ -18548,8 +18717,8 @@ globalThis.medCatalog={
      "Positive immunoassay. Maintain therapeutic non-heparin anticoagulation and obtain functional testing if available. A negative immunoassay generally permits stopping empirical therapy and resuming heparin if indicated. If discordant reassess and repeat with a different assay."
     ],
     [
-     "Шукайте прихований тромбоз. При гострій ізольованій ГІТ виконайте компресійне УЗД вен обох ніг і руки з центральним катетером. До відновлення тромбоцитів не починайте варфарин. Уникайте рутинної трансфузії тромбоцитів без кровотечі.",
-     "Screen for silent thrombosis. In acute isolated HIT obtain bilateral lower limb compression ultrasound and scan the arm with a central line. Defer warfarin until platelet recovery. Avoid routine platelet transfusion without bleeding."
+     "Шукайте прихований тромбоз. При гострій ізольованій ГІТ виконайте компресійне УЗД вен обох ніг і руки з центральним катетером. До відновлення тромбоцитів не починайте варфарин. Уникайте рутинної трансфузії тромбоцитів без кровотечі. За гострої ГІТ у пацієнта на варфарині припиніть його й одночасно з початком негепаринової антикоагуляції введіть вітамін K в/в.",
+     "Screen for silent thrombosis. In acute isolated HIT obtain bilateral lower limb compression ultrasound and scan the arm with a central line. Defer warfarin until platelet recovery. Avoid routine platelet transfusion without bleeding. If acute HIT develops during warfarin therapy stop warfarin and give IV vitamin K when starting non-heparin anticoagulation."
     ],
     [
      "Тривалість. При ізольованій ГІТ без тромбозу лікуйте щонайменше до відновлення тромбоцитів, зазвичай ≥150 × 10⁹/л. Без персистенції ГІТ уникайте курсу ≥3 міс. За ГІТ із тромбозом звичайний загальний курс 3–6 міс. з переходом на інший препарат після стабілізації.",
@@ -18576,9 +18745,17 @@ globalThis.medCatalog={
     [
      "DailyMed · Bivalirudin injection 5 mg/mL, safety",
      "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=91cf9d00-29e0-4357-a184-f70026c47edb"
+    ],
+    [
+     "ASH · Acute HIT in patients already taking a vitamin K antagonist, recommendation 3.5",
+     "https://www.hematology.org/-/media/hematology/files/clinicians/guidelines/vte/ash-teaching-slide-setvtehitpdffinal71923.pdf#page=23"
+    ],
+    [
+     "KCENTRA · DailyMed §§ 2.1, Table 1, 2.3, 4–5",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=eee1afb8-324c-42e4-8bf0-f0c9da5e6d42"
     ]
    ],
-   "keywords": "ГІТ HIT 4Т 4Ts 4T PF4 падіння тромбоцитів гепарин НМГ thrombocytopenia platelets",
+   "keywords": "ГІТ HIT 4Т 4Ts 4T PF4 падіння тромбоцитів гепарин НМГ thrombocytopenia platelets гепарин-індукована тромбоцитопенія ГІТ HIT варфарин warfarin",
    "minMonths": 216
   },
   {
@@ -18609,12 +18786,12 @@ globalThis.medCatalog={
      "When medication is contraindicated consider stockings until discharge after assessing skin, sensation and perfusion. Avoid stockings in suspected arterial insufficiency or neuropathy."
     ],
     [
-     "Пероральний антикоагулянт. Якщо основні варіанти NICE не підходять, розгляньте апіксабан. Тривалість у прикладах для інгібіторів Xa за інструкціями США становить 35 діб. Не додавайте другу схему профілактики.",
-     "Oral anticoagulant. If first-line NICE options are unsuitable consider apixaban. US factor Xa inhibitor examples below last 35 days. Avoid overlapping prophylaxis regimens."
+     "Пероральний антикоагулянт. Якщо основні варіанти NICE не підходять, розгляньте апіксабан. Тривалість у прикладах для інгібіторів Xa за інструкціями США становить 35 діб. Не додавайте другу схему профілактики. Першу профілактичну дозу апіксабану чи ривароксабану давайте після гемостазу, витримавши і строк за інструкцією, і ≥6 год після пункції або видалення катетера. Після травматичної пункції відкладіть апіксабан на ≥48 год, ривароксабан на ≥24 год.",
+     "Oral anticoagulant. If first-line NICE options are unsuitable consider apixaban. US factor Xa inhibitor examples below last 35 days. Avoid overlapping prophylaxis regimens. For initial prophylactic apixaban or rivaroxaban require haemostasis, the labelled surgical interval and ≥6 h from puncture or catheter removal. After traumatic puncture delay apixaban ≥48 h or rivaroxaban ≥24 h."
     ],
     [
-     "Перед кожною зміною. Оцініть виділення з рани, гематому, падіння Hb та динаміку функції нирок. За наростання болю в спині з парезом після нейроаксіальної процедури невідкладно виключіть компресію.",
-     "At each transition. Reassess wound drainage, haematoma, Hb decline and renal trend. Increasing back pain with weakness after neuraxial intervention requires immediate assessment for compression."
+     "При зміні схеми перевірте рану, гематому, Hb й функцію нирок. Новий парез ніг, порушення чутливости, сечовипускання або гострий біль у спині після нейроаксіальної процедури потребують негайного огляду анестезіолога, екстреної МРТ хребта й одночасного виклику нейрохірурга. За відсутности такої допомоги негайно організуйте переведення.",
+     "At each transition review wound drainage, haematoma, Hb and renal trend. New leg weakness, sensory loss, bladder dysfunction or acute back pain after a neuraxial procedure warrants immediate anaesthetic review, emergency spinal MRI and concurrent neurosurgical consultation. Arrange immediate transfer if unavailable."
     ],
     [
      "Виписка. Звірте фактично введені дози, час наступної й дату завершення. Організуйте ранню мобілізацію. Новий асиметричний набряк чи задишка потребують окремої діягностики ВТЕ.",
@@ -18638,9 +18815,17 @@ globalThis.medCatalog={
     [
      "ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0"
+    ],
+    [
+     "ASRA · Regional anaesthesia and antithrombotics, 5th edition (2025)",
+     "https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766"
+    ],
+    [
+     "ASRA · Spinal epidural haematoma, recognition and urgent assessment",
+     "https://asra.com/the-asra-family/special-interest-groups/education-in-regional-anesthesia-sig/education-in-regional-anesthesia-sig-article/legacy-b-blog-posts/2021/08/20/spinal-epidural-hematoma-a-problem-based-learning-discussion"
     ]
    ],
-   "keywords": "THA TEP ВТЕ ендопротезування hip arthroplasty prophylaxis тромбопрофілактика",
+   "keywords": "THA TEP ВТЕ ендопротезування hip arthroplasty prophylaxis тромбопрофілактика нейроаксіальна епідуральний катетер спінальна анестезія нейроаксіальний інтервал neuraxial spinal epidural catheter ASRA",
    "minMonths": 216
   },
   {
@@ -18671,12 +18856,12 @@ globalThis.medCatalog={
      "When drugs are contraindicated consider intermittent pneumatic compression until mobile. Check skin and tolerance. Reassess bleeding daily."
     ],
     [
-     "Пероральний антикоагулянт. Якщо основні варіанти NICE не підходять, розгляньте апіксабан. Тривалість у прикладах для інгібіторів Xa за інструкціями США становить 12 діб. Не додавайте другу схему профілактики.",
-     "Oral anticoagulant. If first-line NICE options are unsuitable consider apixaban. US factor Xa inhibitor examples below last 12 days. Avoid overlapping prophylaxis regimens."
+     "Пероральний антикоагулянт. Якщо основні варіанти NICE не підходять, розгляньте апіксабан. Тривалість у прикладах для інгібіторів Xa за інструкціями США становить 12 діб. Не додавайте другу схему профілактики. Першу профілактичну дозу апіксабану чи ривароксабану давайте після гемостазу, витримавши і строк за інструкцією, і ≥6 год після пункції або видалення катетера. Після травматичної пункції відкладіть апіксабан на ≥48 год, ривароксабан на ≥24 год.",
+     "Oral anticoagulant. If first-line NICE options are unsuitable consider apixaban. US factor Xa inhibitor examples below last 12 days. Avoid overlapping prophylaxis regimens. For initial prophylactic apixaban or rivaroxaban require haemostasis, the labelled surgical interval and ≥6 h from puncture or catheter removal. After traumatic puncture delay apixaban ≥48 h or rivaroxaban ≥24 h."
     ],
     [
-     "Перед кожною зміною. Оцініть виділення з рани, гематому, падіння Hb та динаміку функції нирок. За наростання болю в спині з парезом після нейроаксіальної процедури невідкладно виключіть компресію.",
-     "At each transition. Reassess wound drainage, haematoma, Hb decline and renal trend. Increasing back pain with weakness after neuraxial intervention requires immediate assessment for compression."
+     "При зміні схеми перевірте рану, гематому, Hb й функцію нирок. Новий парез ніг, порушення чутливости, сечовипускання або гострий біль у спині після нейроаксіальної процедури потребують негайного огляду анестезіолога, екстреної МРТ хребта й одночасного виклику нейрохірурга. За відсутности такої допомоги негайно організуйте переведення.",
+     "At each transition review wound drainage, haematoma, Hb and renal trend. New leg weakness, sensory loss, bladder dysfunction or acute back pain after a neuraxial procedure warrants immediate anaesthetic review, emergency spinal MRI and concurrent neurosurgical consultation. Arrange immediate transfer if unavailable."
     ],
     [
      "Виписка. Звірте фактично введені дози, час наступної й дату завершення. Організуйте ранню мобілізацію. Новий асиметричний набряк чи задишка потребують окремої діягностики ВТЕ.",
@@ -18700,9 +18885,17 @@ globalThis.medCatalog={
     [
      "ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0"
+    ],
+    [
+     "ASRA · Regional anaesthesia and antithrombotics, 5th edition (2025)",
+     "https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766"
+    ],
+    [
+     "ASRA · Spinal epidural haematoma, recognition and urgent assessment",
+     "https://asra.com/the-asra-family/special-interest-groups/education-in-regional-anesthesia-sig/education-in-regional-anesthesia-sig-article/legacy-b-blog-posts/2021/08/20/spinal-epidural-hematoma-a-problem-based-learning-discussion"
     ]
    ],
-   "keywords": "TKA TEP ВТЕ ендопротезування knee arthroplasty prophylaxis тромбопрофілактика",
+   "keywords": "TKA TEP ВТЕ ендопротезування knee arthroplasty prophylaxis тромбопрофілактика нейроаксіальна епідуральний катетер спінальна анестезія нейроаксіальний інтервал neuraxial spinal epidural catheter ASRA",
    "minMonths": 216
   },
   {
@@ -18725,16 +18918,16 @@ globalThis.medCatalog={
      "At admission. Check Hb, platelets, CrCl, weight, HIT history and last anticoagulant. Evaluate occult blood loss. Aim for surgery on admission day or the following day."
     ],
     [
-     "При затримці довше наступного дня розгляньте доопераційну профілактику. Остання доза НМГ щонайменше за 12 год, фондапаринуксу за 24 год до втручання за NICE. Для нейроаксіальних процедур потрібна окрема перевірка.",
-     "If delayed beyond the following day consider preoperative prophylaxis. NICE requires at least 12 h from the last prophylactic LMWH or 24 h from fondaparinux to surgery. Assess neuraxial timing separately."
+     "При затримці довше наступного дня розгляньте доопераційну профілактику. Остання доза НМГ щонайменше за 12 год, фондапаринуксу за 24 год до втручання за NICE. Для нейроаксіальних процедур потрібна окрема перевірка. Для спінальної анестезії після фондапаринуксу 2,5 мг за добу за нормальної функції нирок ASRA пропонує перерву 36 год у молодих та 42 год у літніх пацієнтів, при CrCl 30–50 мл/хв — ≥58 год. Якщо чекати небезпечно, обговоріть інший метод анестезії.",
+     "If delayed beyond the following day consider preoperative prophylaxis. NICE requires at least 12 h from the last prophylactic LMWH or 24 h from fondaparinux to surgery. Assess neuraxial timing separately. Before spinal anaesthesia after fondaparinux 2.5 mg daily, ASRA suggests a hold of 36 h in younger and 42 h in older adults with normal renal function, and at CrCl 30–50 mL/min a hold of ≥58 h. If delay is unsafe discuss alternative anaesthesia."
     ],
     [
      "Коли ризик кровотечі переважає, розгляньте переміжну пневмокомпресію від госпіталізації до повернення близької до звичної рухливости. Перевіряйте шкіру й щодня переглядайте протипоказання.",
      "When bleeding risk predominates consider intermittent pneumatic compression from admission until mobility approaches baseline. Check the skin and review contraindications daily."
     ],
     [
-     "За забезпеченого гемостазу і переважання ризику ВТЕ NICE пропонує НМГ через 6–12 год або фондапаринукс через 6 год за низького ризику кровотечі. Загальний орієнтир — 1 місяць. Перевірте місцеву інструкцію щодо старту.",
-     "Once haemostasis is secure and VTE risk predominates, NICE offers LMWH at 6–12 h or fondaparinux at 6 h if bleeding risk is low. Aim for 1 month in total. Verify local starting requirements."
+     "За забезпеченого гемостазу і переважання ризику ВТЕ NICE пропонує НМГ через 6–12 год або фондапаринукс через 6 год за низького ризику кровотечі. Загальний орієнтир — 1 місяць. Перевірте місцеву інструкцію щодо старту. За умови нетравматичної нейроаксіальної пункції й нормальної функції нирок першу низьку дозу НМГ вводьте не раніше ніж через 12 год від пункції. До першої дози фондапаринуксу видаліть епідуральний катетер щонайменше за 6 год.",
+     "Once haemostasis is secure and VTE risk predominates, NICE offers LMWH at 6–12 h or fondaparinux at 6 h if bleeding risk is low. Aim for 1 month in total. Verify local starting requirements. With atraumatic neuraxial placement and normal renal function, wait ≥12 h from placement before low-dose LMWH. Remove any epidural catheter ≥6 h before the first fondaparinux dose."
     ],
     [
      "Фондапаринукс. У наведеній схемі США маса <50 кг або CrCl <30 мл/хв виключають застосування. При гострій зміні функції нирок перегляньте вибір до наступної ін’єкції.",
@@ -18760,9 +18953,13 @@ globalThis.medCatalog={
     [
      "ARIXTRA · DailyMed §§ 2.2, 2.4–2.5, Tables 1–3, 4–5",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d3b30c68-cf45-4b46-8ba6-72090f7ba01a"
+    ],
+    [
+     "ASRA · Regional anaesthesia and antithrombotics, 5th edition (2025)",
+     "https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766"
     ]
    ],
-   "keywords": "перелом шийки стегнової кістки проксимальний стегно остеопороз НМГ гепарин thromboprophylaxis hip fixation",
+   "keywords": "перелом шийки стегнової кістки проксимальний стегно остеопороз НМГ гепарин thromboprophylaxis hip fixation нейроаксіальна епідуральний катетер спінальна анестезія нейроаксіальний інтервал neuraxial spinal epidural catheter ASRA",
    "minMonths": 216
   },
   {

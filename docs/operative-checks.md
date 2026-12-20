@@ -6,7 +6,7 @@
 
 ## Українська
 
-152 клінічні уточнення до 26 статей. Номер відповідає порядку розділу у повній статті. Під кожним уточненням наведено посилання на відповідні джерела.
+153 клінічні уточнення до 27 статей. Номери розділів відповідають повному тексту статті. Під кожним уточненням є посилання на джерела.
 
 - [Відкритий перелом довгої кістки](#uk-open-fracture) · 4
 - [Гострий компартмент-синдром кінцівки](#uk-acute-compartment-syndrome) · 9
@@ -24,6 +24,7 @@
 - [Некротизувальна інфекція м’яких тканин](#uk-nsti) · 5
 - [Травматичні вивихи в дорослих](#uk-dislocations) · 8
 - [Гостра травма хребта та спинного мозку в дорослих](#uk-spine) · 8
+- [Перелом шийки стегнової кістки в літньому віці](#uk-femoral-neck) · 1
 - [Вертлюгові переломи стегнової кістки](#uk-trochanteric-fracture) · 2
 - [Перелом середньої третини ключиці в дорослих](#uk-clavicle-shaft) · 2
 - [Перелом човноподібної кістки зап’ястка](#uk-scaphoid-fracture) · 1
@@ -261,7 +262,7 @@
 
 #### § 9 · 4/5 · Розбіжні латеральні спиці та динамічна проба
 
-При нестабільності на пробі визначте, де саме зміщується фраґмент відносно спиці. Додаткова спиця має захопити кістку в незахищеній колоні. Дублювання невдалої траєкторії не усуває ротаційної нестабільности.
+При нестабільности на пробі визначте, де саме зміщується фраґмент відносно спиці. Додаткова спиця має захопити кістку в незахищеній колоні. Дублювання невдалої траєкторії не усуває ротаційної нестабільности.
 
 [BOAST · Supracondylar fractures in children (2020)](<https://www.boa.ac.uk/resource/boast-11-pdf.html>) · [AO · Pin spread and rotational stability in supracondylar fractures](<https://surgeryreference.aofoundation.org/orthopedic-trauma/pediatric-trauma/distal-humerus/13-m-32-iii-and-iv/closed-reduction-k-wire-fixation>) · [EN](#en-child-supracondylar-fracture-9)
 
@@ -753,7 +754,7 @@
 
 При вивиху плеча окремо оцініть скорочення дельтоподібного м’яза й чутливість над його латеральною поверхнею. Якщо біль унеможливлює моторну пробу, позначте її як невиконану й повторіть після знеболення та вправлення.
 
-[BOASt · Arterial injuries (2026)](<https://www.boa.ac.uk/resource/diagnosis-and-management-of-arterial-injuries-associated-with-musculoskeletal-trauma.html>) · [MSD Manual · Shoulder dislocations](<https://www.msdmanuals.com/professional/injuries-poisoning/dislocations/shoulder-dislocations>) · [NICE NG37 · Vascular injury, recommendations 1.2.1–1.2.5](<https://www.nice.org.uk/guidance/ng37/chapter/recommendations>) · [EFORT Open Reviews · Irreducible knee dislocation and soft-tissue entrapment (2026)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13150330/>) · [EN](#en-dislocations-1)
+[BOASt · Arterial injuries (2026)](<https://www.boa.ac.uk/resource/diagnosis-and-management-of-arterial-injuries-associated-with-musculoskeletal-trauma.html>) · [MSD Manual · Shoulder dislocations](<https://www.msdmanuals.com/professional/injuries-poisoning/dislocations/shoulder-dislocations>) · [NICE NG37 · Vascular injury, recommendations 1.2.1–1.2.5](<https://www.nice.org.uk/guidance/ng37/chapter/recommendations>) · [EFORT Open Reviews · Multiligament-injured knee (2026)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13150330/>) · [EN](#en-dislocations-1)
 
 <a id="uk-dislocations-2"></a>
 
@@ -761,7 +762,7 @@
 
 Перевірте розгинання великого пальця, тильне згинання та еверсію стопи, чутливість у першому міжпальцевому проміжку й на підошві. Після шинування повторіть проби, перевірте тиск краю шини на шийку малогомілкової кістки.
 
-[Knee dislocations with vascular injuries (2024)](<https://pubmed.ncbi.nlm.nih.gov/38445318/>) · [MSD Manual · Tibiofemoral dislocations](<https://www.msdmanuals.com/professional/injuries-poisoning/dislocations/knee-tibiofemoral-dislocations>) · [EFORT Open Reviews · Irreducible knee dislocation and soft-tissue entrapment (2026)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13150330/>) · [EN](#en-dislocations-2)
+[Knee dislocations with vascular injuries (2024)](<https://pubmed.ncbi.nlm.nih.gov/38445318/>) · [MSD Manual · Tibiofemoral dislocations](<https://www.msdmanuals.com/professional/injuries-poisoning/dislocations/knee-tibiofemoral-dislocations>) · [EFORT Open Reviews · Multiligament-injured knee (2026)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13150330/>) · [EN](#en-dislocations-2)
 
 <a id="uk-dislocations-3"></a>
 
@@ -880,6 +881,20 @@
 До екстубації передайте анестезіологу відомості про складність доступу, набряк, гемостаз і можливість повторної інтубації. Зростання окружности шиї та зміна голосу за мінімального виділення по дренажу не виключають глибокої гематоми.
 
 [Airway compromise after anterior cervical surgery](<https://pmc.ncbi.nlm.nih.gov/articles/PMC3299954/>) · [AO Surgery Reference · B3 anterior tension band injury. Anterior plating](<https://surgeryreference.aofoundation.org/spine/trauma/subaxial-cervical/b3/anterior-plating>) · [Systematic review · Airway complications after anterior cervical spine surgery](<https://pmc.ncbi.nlm.nih.gov/articles/PMC11467286/>) · [EN](#en-spine-11)
+
+[↑ Зміст](#uk)
+
+<a id="uk-femoral-neck"></a>
+
+### Перелом шийки стегнової кістки в літньому віці
+
+<a id="uk-femoral-neck-5"></a>
+
+#### § 5 · Мобілізація, контроль фіксації та остеонекрозу
+
+За збереженої головки оцініть її стан через 6 місяців і 1 рік. Новий пахвинний біль чи втрата опороздатности вимагають позапланового огляду та візуалізації.
+
+[NICE CG124 · Hip fracture management, §§ 1.1–1.8](<https://www.nice.org.uk/guidance/cg124/chapter/Recommendations>) · [AO Surgery Reference · Impacted subcapital fracture, cannulated screws](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-femur/femoral-neck-fracture-subcapital-impacted-or-nondisplaced/cannulated-screws>) · [EN](#en-femoral-neck-5)
 
 [↑ Зміст](#uk)
 
@@ -1411,7 +1426,7 @@
 
 ## English
 
-152 clinical additions across 26 guides. Section numbers follow the full guide. References appear directly below each addition.
+153 clinical additions across 27 guides. Section numbers follow the full guide. References appear directly below each addition.
 
 - [Open long bone fracture](#en-open-fracture) · 4
 - [Acute limb compartment syndrome](#en-acute-compartment-syndrome) · 9
@@ -1429,6 +1444,7 @@
 - [Necrotising soft tissue infection](#en-nsti) · 5
 - [Traumatic major joint dislocations in adults](#en-dislocations) · 8
 - [Acute spinal column and cord injury in adults](#en-spine) · 8
+- [Femoral neck fracture in older adults](#en-femoral-neck) · 1
 - [Trochanteric fractures of the femur](#en-trochanteric-fracture) · 2
 - [Adult midshaft clavicle fracture](#en-clavicle-shaft) · 2
 - [Scaphoid fracture of the wrist](#en-scaphoid-fracture) · 1
@@ -2158,7 +2174,7 @@ Assess fascial necrosis and overlying skin viability separately. Track extension
 
 For a dislocated shoulder assess deltoid contraction and lateral deltoid sensation separately. If pain prevents motor testing, record it as untestable and repeat after analgesia and reduction.
 
-[BOASt · Arterial injuries (2026)](<https://www.boa.ac.uk/resource/diagnosis-and-management-of-arterial-injuries-associated-with-musculoskeletal-trauma.html>) · [MSD Manual · Shoulder dislocations](<https://www.msdmanuals.com/professional/injuries-poisoning/dislocations/shoulder-dislocations>) · [NICE NG37 · Vascular injury, recommendations 1.2.1–1.2.5](<https://www.nice.org.uk/guidance/ng37/chapter/recommendations>) · [EFORT Open Reviews · Irreducible knee dislocation and soft-tissue entrapment (2026)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13150330/>) · [УКР](#uk-dislocations-1)
+[BOASt · Arterial injuries (2026)](<https://www.boa.ac.uk/resource/diagnosis-and-management-of-arterial-injuries-associated-with-musculoskeletal-trauma.html>) · [MSD Manual · Shoulder dislocations](<https://www.msdmanuals.com/professional/injuries-poisoning/dislocations/shoulder-dislocations>) · [NICE NG37 · Vascular injury, recommendations 1.2.1–1.2.5](<https://www.nice.org.uk/guidance/ng37/chapter/recommendations>) · [EFORT Open Reviews · Multiligament-injured knee (2026)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13150330/>) · [УКР](#uk-dislocations-1)
 
 <a id="en-dislocations-2"></a>
 
@@ -2166,7 +2182,7 @@ For a dislocated shoulder assess deltoid contraction and lateral deltoid sensati
 
 Test hallux extension, ankle dorsiflexion, eversion and sensation in the first web space and sole. Repeat after splinting and check for splint pressure over the fibular neck.
 
-[Knee dislocations with vascular injuries (2024)](<https://pubmed.ncbi.nlm.nih.gov/38445318/>) · [MSD Manual · Tibiofemoral dislocations](<https://www.msdmanuals.com/professional/injuries-poisoning/dislocations/knee-tibiofemoral-dislocations>) · [EFORT Open Reviews · Irreducible knee dislocation and soft-tissue entrapment (2026)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13150330/>) · [УКР](#uk-dislocations-2)
+[Knee dislocations with vascular injuries (2024)](<https://pubmed.ncbi.nlm.nih.gov/38445318/>) · [MSD Manual · Tibiofemoral dislocations](<https://www.msdmanuals.com/professional/injuries-poisoning/dislocations/knee-tibiofemoral-dislocations>) · [EFORT Open Reviews · Multiligament-injured knee (2026)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13150330/>) · [УКР](#uk-dislocations-2)
 
 <a id="en-dislocations-3"></a>
 
@@ -2285,6 +2301,20 @@ Compare height with intact adjacent segments on the lateral view and inspect fac
 Before extubation discuss exposure difficulty, swelling, haemostasis and reintubation options with anaesthesia. Increasing neck girth and altered voice despite scant drain output can indicate a deep haematoma.
 
 [Airway compromise after anterior cervical surgery](<https://pmc.ncbi.nlm.nih.gov/articles/PMC3299954/>) · [AO Surgery Reference · B3 anterior tension band injury. Anterior plating](<https://surgeryreference.aofoundation.org/spine/trauma/subaxial-cervical/b3/anterior-plating>) · [Systematic review · Airway complications after anterior cervical spine surgery](<https://pmc.ncbi.nlm.nih.gov/articles/PMC11467286/>) · [УКР](#uk-spine-11)
+
+[↑ Contents](#en)
+
+<a id="en-femoral-neck"></a>
+
+### Femoral neck fracture in older adults
+
+<a id="en-femoral-neck-5"></a>
+
+#### § 5 · Mobilisation, fixation surveillance and osteonecrosis
+
+When the head is preserved, reassess at 6 months and 1 year. New groin pain or loss of weight-bearing ability warrants earlier examination and imaging.
+
+[NICE CG124 · Hip fracture management, §§ 1.1–1.8](<https://www.nice.org.uk/guidance/cg124/chapter/Recommendations>) · [AO Surgery Reference · Impacted subcapital fracture, cannulated screws](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-femur/femoral-neck-fracture-subcapital-impacted-or-nondisplaced/cannulated-screws>) · [УКР](#uk-femoral-neck-5)
 
 [↑ Contents](#en)
 

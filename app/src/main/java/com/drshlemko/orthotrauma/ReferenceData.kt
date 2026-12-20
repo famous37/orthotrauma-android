@@ -46,6 +46,11 @@ internal val medicationSections = listOf(orthoEntry, diabetesEntry)
 // These tools are defined in tools.js, separately from the protocol and medicine data.
 // Keep their routes searchable without adding more permanent rows to the home screen.
 private val scoreLabel = LibraryText("Клінічна шкала", "Clinical score")
+private fun doseTool(id: String, uk: String, en: String, subtitle: LibraryText,
+                     aliases: List<String>, keywords: String) =
+    medicationSection("meds/t/$id", LibraryText(uk, en), subtitle, aliases,
+        "$id $keywords калькулятор розрахунок calculator")
+
 internal val medicationSearchTools = listOf(
     medicationSection("meds/t/wells-dvt",
         LibraryText("Wells · тромбоз глибоких вен", "Wells · deep vein thrombosis"), scoreLabel,
@@ -86,7 +91,47 @@ internal val medicationSearchTools = listOf(
         LibraryText("Динаміка загоєння", "Healing progress"),
         listOf("площа виразки", "площа рани", "ulcer area", "wound area"),
         "виразка рана діабетична стопа динаміка загоєння зменшення розміру " +
-            "diabetic foot wound healing reduction change size calculator")
+            "diabetic foot wound healing reduction change size calculator"),
+    doseTool("single", "Разова доза за масою", "Single weight-based dose",
+        LibraryText("Маса й межа разової дози", "Weight and per-dose limit"),
+        listOf("мг/кг разово", "mg/kg per dose"),
+        "одна доза маса вага разової дози single dose max maximum weight"),
+    doseTool("daily", "Добова доза в дітей", "Paediatric daily dose",
+        LibraryText("Дитячі дози за 24 години", "Divided doses over 24 hours"),
+        listOf("мг/кг/добу", "mg/kg/day"),
+        "педіатрія діти дитяча добова доза pediatric paediatric children divided doses 24h"),
+    doseTool("renal", "Кліренс і доза еноксапарину", "Clearance and enoxaparin dose",
+        LibraryText("Профілактика після ендопротезування", "Prophylaxis after hip or knee replacement"),
+        listOf("еноксапарин кліренс", "enoxaparin CrCl"),
+        "renal dose enoxaparin lovenox clexane клексан еноксапарин доза дозування профілактика ендопротезування нирки"),
+    doseTool("local", "Лідокаїн без адреналіну", "Plain lidocaine",
+        LibraryText("Інфільтраційна анестезія в дорослих", "Adult infiltration anaesthesia"),
+        listOf("ліміт лідокаїну", "lidocaine limit"),
+        "local anesthesia lignocaine plain максимальна доза лідокаїн інфільтрація місцева анестезія infiltration ceiling maximum"),
+    doseTool("infusion", "Швидкість інфузії", "Infusion rate",
+        LibraryText("Від мкг/кг/хв до мл/год", "From mcg/kg/min to mL/h"),
+        listOf("інфузомат", "infusion pump"),
+        "швидкість інфузія мкг кг хв мл год інфузійна помпа mcg kg min ml h hour rate syringe driver"),
+    doseTool("dilute", "Розведення розчину", "Solution dilution",
+        LibraryText("Початкова й кінцева концентрації", "Stock and target concentrations"),
+        listOf("розведення", "dilution"),
+        "dilute solution concentration stock diluent C1V1 C2V2 розчинник концентрація розчину мг мл"),
+    doseTool("mme", "Морфіновий еквівалент", "Morphine equivalent",
+        LibraryText("Добова експозиція перорального опіоїду", "Daily oral opioid exposure"),
+        listOf("ММЕ", "MME"),
+        "морфін морфіну еквівалент опіоїди опіоїдів morphine equivalent opioid oral OME"),
+    doseTool("redose", "Повторна антибіотикопрофілактика", "Antibiotic redosing",
+        LibraryText("Час наступної профілактичної дози", "Timing of the next prophylactic dose"),
+        listOf("повторна профілактика", "redose"),
+        "антибіотики повторне введення антибіотика повторна доза інтраопераційна профілактика antibiotic prophylaxis surgical intraoperative repeat"),
+    doseTool("xa", "Перерва в прийомі інгібіторів Xa", "Factor Xa inhibitor interruption",
+        LibraryText("Планова операція в дорослих", "Elective adult surgery"),
+        listOf("перерва Xa", "DOAC interruption"),
+        "апіксабан ривароксабан едоксабан антикоагулянти ПОАК перерва операція Xa DOAC interruption apixaban rivaroxaban edoxaban surgery hold"),
+    doseTool("steroid", "Еквіваленти глюкокортикоїдів", "Glucocorticoid equivalence",
+        LibraryText("Системна протизапальна дія", "Systemic anti-inflammatory potency"),
+        listOf("еквівалент стероїдів", "steroid conversion"),
+        "стероїди глюкокортикоїди кортикостероїди перерахунок дози glucocorticoids steroids corticosteroid equivalence conversion")
 )
 
 private val medicationId = Regex("[a-z0-9-]+")

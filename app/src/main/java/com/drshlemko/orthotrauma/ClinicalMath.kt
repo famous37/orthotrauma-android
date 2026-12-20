@@ -7,6 +7,40 @@ import kotlin.math.max
 import java.time.LocalDate
 
 internal object ClinicalMath {
+ // Numeric text comes from keyboards and pasted lab results. Native and JS
+ // parsers otherwise disagree about hex, signed, suffixed or exponent input.
+ private val decimal = Regex("(?:[0-9]+(?:[.,][0-9]+)?|[.,][0-9]+)")
+ private val digits = Regex("[0-9]+")
+ fun measurement(raw:String, whole:Boolean=false):Double? {
+  if (!(if(whole) digits else decimal).matches(raw)) return null
+  return raw.replace(',','.').toDoubleOrNull()?.takeIf { it.isFinite() }
+ }
+
+ // Factors convert reported measurements, without rounding for display first.
+ // Use multiplication rather than division by a rounded reciprocal at cutoffs.
+ class LabUnits(val base:String, val alternate:String, private val multiply:Double=1.0,
+                private val divide:Double=1.0, val wholeAlternate:Boolean=false) {
+  fun toAlternate(baseValue:Double):Double = baseValue * multiply / divide
+  fun toBase(entered:String):String {
+   // 15,000 cells/µL is ambiguous in a bilingual form. Mark it invalid
+   // instead of silently reading it as 15 cells/µL or as 15 ×10⁹/L.
+   if(wholeAlternate && entered.isNotEmpty() && !digits.matches(entered)) return "?"
+   val parsed = measurement(entered) ?: return entered
+   return (parsed * divide / multiply).toString()
+  }
+ }
+ private val labs = mapOf(
+  "renal" to mapOf(2 to LabUnits("mg/dL", "µmol/L", multiply=88.4)),
+  "lrinec" to mapOf(
+   0 to LabUnits("mg/L", "mg/dL", divide=10.0),
+   1 to LabUnits("×10⁹/L", "/µL", multiply=1000.0,wholeAlternate=true),
+   2 to LabUnits("g/dL", "g/L", multiply=10.0),
+   4 to LabUnits("µmol/L", "mg/dL", divide=88.4),
+   5 to LabUnits("mmol/L", "mg/dL", multiply=18.0)
+  )
+ )
+ fun labUnits(id:String, index:Int):LabUnits? = labs[id]?.get(index)
+
  // Work in integers to keep rounding and exact cutoffs identical on JVM and JS.
  // Ratios use ten-thousandths, except the standard two-decimal resting ABI.
  private fun ratioUnits(n:Int,d:Int,scale:Int):Int {
@@ -45,7 +79,17 @@ internal object ClinicalMath {
 
  fun bmi(kg:Double,cm:Double):Double {require(kg.isFinite()&&cm.isFinite()&&kg>0&&cm>0);return kg/(cm/100).pow(2)}
  fun bmiCategory(bmi:Double):Int {require(bmi.isFinite()&&bmi>0);return when{bmi<18.5->0;bmi<25->1;bmi<30->2;bmi<35->3;bmi<40->4;else->5}}
- fun tractionReference(kg:Double):Double {require(kg.isFinite()&&kg>0);return kg*0.10}
+ fun tractionReference(kg:Double):Double {require(kg.isFinite()&&kg>0);return kg/10.0}
+ // Shift the entered decimal once for both display and limit checking.
+ // Binary arithmetic can put 4.2 / 10 above an equal 0.42 kg limit.
+ fun tractionLoadText(weight:String):String {
+  require(measurement(weight)?.let { it>0 }==true)
+  val entered=weight.replace(',','.')
+  val kg=entered.substringBefore('.').ifEmpty { "0" }
+  val whole=kg.dropLast(1).trimStart('0').ifEmpty { "0" }
+  val fraction=(kg.takeLast(1)+entered.substringAfter('.',"")).trimEnd('0')
+  return if(fraction.isEmpty()) whole else "$whole.$fraction"
+ }
 
  fun gcs(e:Int,v:Int,m:Int):Int? {require(e in 0..4&&v in 0..5&&m in 0..6);return if(listOf(e,v,m).contains(0))null else e+v+m}
  fun injury(a:List<Int>):Int {require(a.size>=3&&a.all{it in 0..6});return if(6 in a)75 else a.sortedDescending().take(3).sumOf{it*it}}

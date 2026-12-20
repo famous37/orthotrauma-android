@@ -160,6 +160,22 @@ def run():
     nodes = wait_for("quick action view", lambda n: find(n, "Наступний розділ") is not None
                      and find(n, "Не пропустіть") is not None)
     snapshot("05-actions-uk")
+    contents = find(nodes, "Зміст", attr="content-desc", prefix=True)
+    assert contents is not None, "Contents button unavailable"
+    click(contents)
+    nodes = wait_for("illustration tab in contents", lambda ns: find(ns, "Ілюстрації", prefix=True) is not None)
+    click(find(nodes, "Ілюстрації", prefix=True))
+    image_title = next(s["figure"]["title"]["uk"] for s in article["sections"] if "figure" in s)
+    nodes = wait_for("gallery", lambda ns: find(ns, image_title) is not None)
+    snapshot("05a-gallery-uk")
+    click(find(nodes, image_title))
+    wait_for("gallery diagram", lambda ns: find(ns, "Підписи") is not None)
+    snapshot("05b-diagram-uk")
+    shell("input", "keyevent", "KEYCODE_BACK")
+    wait_for("gallery after viewing", lambda ns: find(ns, image_title) is not None)
+    shell("input", "keyevent", "KEYCODE_BACK")
+    nodes = wait_for("quick actions after gallery", lambda ns: find(ns, "Не пропустіть") is not None)
+    print("PASS contents, image preview, viewer and Back stack", flush=True)
     click(find(nodes, "Огляд"))
     nodes = wait_for("reader",lambda n: find(n, "Первинна оцінка") is not None)
     snapshot("05-reader-uk")
@@ -213,6 +229,8 @@ def run():
     snapshot("09b-medications-under-bars-uk")
     click(find(nodes, "Медикаменти", attr="content-desc"))
     time.sleep(1)
+    nodes = wait_for("medication WebView after reselection", lambda ns: any(
+        n.get("class") == "android.webkit.WebView" for n in ns))
     snapshot("09c-medications-reselected-uk")
     assert not any("net::ERR_" in x.get("text", "") for x in nodes), "Local WebView error"
     shell("input", "keyevent", "KEYCODE_BACK")

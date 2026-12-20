@@ -357,7 +357,7 @@
 
 **Моніторинг**
 
-Не змішуйте з розчинами кальцію, зокрема Рінґера. Немає надійного покриття MRSA та Pseudomonas.
+Не розводьте розчинами Рінґера чи Гартмана. Не вводьте одночасно з кальцієвмісними розчинами в/в. У віці ≤28 днів за потреби в/в кальцію, зокрема у складі парентерального харчування, цефтріаксон протипоказаний. У віці >28 днів можливе послідовне введення з ретельним промиванням системи сумісним розчином. Немає надійного покриття MRSA та Pseudomonas.
 
 **Спондилодисцит, чутливі β-гемолітичні стрептококи · в/в**
 
@@ -376,6 +376,8 @@
 - [IDSA · Native vertebral osteomyelitis, table 2](<https://academic.oup.com/cid/article/61/6/e26/452579>)
 - [CDC · Disseminated gonococcal infection](<https://www.cdc.gov/std/treatment-guidelines/gonorrhea-adults.htm>)
 - [CDC · Lyme arthritis, tables 1 and 2](<https://www.cdc.gov/lyme/hcp/clinical-care/lyme-arthritis.html>)
+- [MHRA · Ceftriaxone and calcium-containing IV solutions](<https://www.gov.uk/drug-safety-update/ceftriaxone-rocephin-incompatible-with-solutions-containing-calcium>)
+- [DailyMed · Calcium gluconate injection · §§2.1–2.5, Table 1](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f28e9871-d546-4b48-ac3d-aead0d4c0449>)
 
 </details>
 
@@ -614,7 +616,7 @@
 
 **Моніторинг**
 
-Не змішуйте з розчинами кальцію, зокрема Рінґера. Немає надійного покриття MRSA та Pseudomonas.
+Не розводьте розчинами Рінґера чи Гартмана. Не вводьте одночасно з кальцієвмісними розчинами в/в. У віці ≤28 днів за потреби в/в кальцію, зокрема у складі парентерального харчування, цефтріаксон протипоказаний. У віці >28 днів можливе послідовне введення з ретельним промиванням системи сумісним розчином. Немає надійного покриття MRSA та Pseudomonas.
 
 **Дисемінована гонококова інфекція з артритом · в/в**
 
@@ -633,6 +635,8 @@
 - [IDSA · Native vertebral osteomyelitis, table 2](<https://academic.oup.com/cid/article/61/6/e26/452579>)
 - [CDC · Disseminated gonococcal infection](<https://www.cdc.gov/std/treatment-guidelines/gonorrhea-adults.htm>)
 - [CDC · Lyme arthritis, tables 1 and 2](<https://www.cdc.gov/lyme/hcp/clinical-care/lyme-arthritis.html>)
+- [MHRA · Ceftriaxone and calcium-containing IV solutions](<https://www.gov.uk/drug-safety-update/ceftriaxone-rocephin-incompatible-with-solutions-containing-calcium>)
+- [DailyMed · Calcium gluconate injection · §§2.1–2.5, Table 1](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f28e9871-d546-4b48-ac3d-aead0d4c0449>)
 
 </details>
 
@@ -1325,7 +1329,7 @@
 
 **Моніторинг**
 
-Не змішуйте з розчинами кальцію, зокрема Рінґера. Немає надійного покриття MRSA та Pseudomonas.
+Не розводьте розчинами Рінґера чи Гартмана. Не вводьте одночасно з кальцієвмісними розчинами в/в. У віці ≤28 днів за потреби в/в кальцію, зокрема у складі парентерального харчування, цефтріаксон протипоказаний. У віці >28 днів можливе послідовне введення з ретельним промиванням системи сумісним розчином. Немає надійного покриття MRSA та Pseudomonas.
 
 **Лайм-артрит · мінімальна відповідь після перорального курсу · в/в**
 
@@ -1344,6 +1348,8 @@
 - [IDSA · Native vertebral osteomyelitis, table 2](<https://academic.oup.com/cid/article/61/6/e26/452579>)
 - [CDC · Disseminated gonococcal infection](<https://www.cdc.gov/std/treatment-guidelines/gonorrhea-adults.htm>)
 - [CDC · Lyme arthritis, tables 1 and 2](<https://www.cdc.gov/lyme/hcp/clinical-care/lyme-arthritis.html>)
+- [MHRA · Ceftriaxone and calcium-containing IV solutions](<https://www.gov.uk/drug-safety-update/ceftriaxone-rocephin-incompatible-with-solutions-containing-calcium>)
+- [DailyMed · Calcium gluconate injection · §§2.1–2.5, Table 1](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f28e9871-d546-4b48-ac3d-aead0d4c0449>)
 
 </details>
 
@@ -1364,13 +1370,15 @@
 3. Дійте вчасно. За EBJIS виконайте втручання бажано у перші 7 діб і до 3 тижнів симптомів. При сепсисі візьміть посіви крові й негайно почніть терапію. Не чекайте результатів посіву для санації.
 4. Підготуйте змінні компоненти. У стабільному стані до антибіотиків візьміть 4–6 глибоких зразків окремими інструментами, матеріал на гістологію. Видаліть нежиттєздатні тканини, замініть мобільні компоненти, перевірте фіксацію.
 5. Звузьте покриття за посівами. За EBJIS орієнтир після DAIR становить 12 тижнів загалом, із початковим в/в етапом близько 1 тижня. Перехід залежить від контролю вогнища, бактеріємії, чутливости й абсорбції.
-6. Рифампіцин приєднуйте після санації й припинення виділень лише з активним партнером. Перевірте взаємодії з антикоагулянтами. Персистування виділень, повторна бактеріємія чи розхитування вимагають повторного рішення щодо заміни протеза.
+6. Рифампіцин приєднуйте після санації й припинення виділень лише з активним партнером. Уникайте поєднання рифампіцину з апіксабаном або ривароксабаном через зниження антикоагулянтного ефекту. За потреби узгодьте альтернативу до першої дози. Персистування виділень, повторна бактеріємія чи розхитування вимагають повторного рішення щодо заміни протеза.
 
 **Джерела протоколу**
 
 - [EBJIS 2025 · DAIR in acute hip and knee PJI](<https://jbji.copernicus.org/articles/10/139/2025/>)
 - [IDSA · Prosthetic joint infection, table 2](<https://academic.oup.com/cid/article/56/1/1/419472>)
 - [Nelson et al. · Periprosthetic joint infection, table 2 (CID)](<https://doi.org/10.1093/cid/ciad360>)
+- [ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>)
+- [XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>)
 
 #### Цефазолін
 
@@ -1456,7 +1464,7 @@
 
 **Протипоказання та застереження**
 
-При інфекції імплантата обов’язковий активний препарат-партнер. Індукція ферментів послаблює дію варфарину та гормональної контрацепції. Перевірте всі взаємодії.
+При інфекції імплантата обов’язковий активний препарат-партнер. Індукція ферментів послаблює дію варфарину та гормональної контрацепції. Перевірте всі взаємодії. Уникайте поєднання рифампіцину з апіксабаном або ривароксабаном через зниження антикоагулянтного ефекту. За потреби узгодьте альтернативу до першої дози.
 
 **Функція нирок і печінки**
 
@@ -1479,6 +1487,8 @@
 - [Perth Children’s Hospital · Rifampicin, paediatric dosing](<https://www.health.wa.gov.au/~/media/Files/Hospitals/PCH/General%20documents/Health%20professionals/ChAMP%20Monographs/Rifampicin.pdf>)
 - [DailyMed · Rifampicin · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b389b1a3-672f-47e3-916c-4a9c044b211b>)
 - [Nelson et al. · Periprosthetic joint infection, table 2 (CID)](<https://doi.org/10.1093/cid/ciad360>)
+- [ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>)
+- [XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>)
 
 </details>
 
@@ -2433,14 +2443,14 @@ Candida-артрит нативного суглоба після дренува
 
 Після НФГ або НМГ, включно з промиванням катетерів. Потрібні динаміка тромбоцитів і дати введення.
 
-> **Новий тромбоз, некроз шкіри або ішемія на тлі падіння тромбоцитів потребують негайної оцінки. Заміна НФГ на НМГ небезпечна.**
+> **Новий тромбоз, некроз шкіри або ішемія на тлі падіння тромбоцитів потребують негайної оцінки. Заміна НФГ на НМГ небезпечна. Не застосовуйте KCENTRA за підтвердженої ГІТ. Препарат містить гепарин.**
 
 1. Відтворіть перебіг. Порівняйте мінімум з піком після початку гепарину. Уточніть перший день стійкого зниження, усі експозиції за 100 днів, крововтрату, сепсис, ДВЗ і нові ліки. Перевірте мазок на агрегати.
 2. Розрахуйте 4Ts. За 0–3 балів і надійних даних рутинний тест на ГІТ і емпірична заміна гепарину не показані. За пропусків терміново відновіть дані, врахуйте вищу можливу категорію і перерахуйте при змінах.
 3. За 4–8 балів припиніть усі джерела гепарину й замовте імуноаналіз антитіл до комплексу PF4–гепарин. Не чекайте результату для вибору негепаринового антикоагулянта. При активній значній кровотечі негайно узгодьте гемостаз і тактику з гематологом.
 4. Визначте інтенсивність. За 6–8 балів або іншого показання до повної антикоагуляції застосуйте лікувальну дозу. За 4–5 без такого показання профілактична інтенсивність прийнятна тільки при високому ризику кровотечі, інакше лікувальна. Нижче лише лікувальні інфузії.
 5. Позитивний тест. Продовжуйте без гепарину в лікувальній дозі, за можливости виконайте функціональний тест. Негативний імуноаналіз зазвичай дозволяє скасувати альтернативу й відновити гепарин за показаннями. За різкої невідповідности повторіть оцінку й аналіз іншим методом.
-6. Шукайте прихований тромбоз. При гострій ізольованій ГІТ виконайте компресійне УЗД вен обох ніг і руки з центральним катетером. До відновлення тромбоцитів не починайте варфарин. Уникайте рутинної трансфузії тромбоцитів без кровотечі.
+6. Шукайте прихований тромбоз. При гострій ізольованій ГІТ виконайте компресійне УЗД вен обох ніг і руки з центральним катетером. До відновлення тромбоцитів не починайте варфарин. Уникайте рутинної трансфузії тромбоцитів без кровотечі. За гострої ГІТ у пацієнта на варфарині припиніть його й одночасно з початком негепаринової антикоагуляції введіть вітамін K в/в.
 7. Тривалість. При ізольованій ГІТ без тромбозу лікуйте щонайменше до відновлення тромбоцитів, зазвичай ≥150 × 10⁹/л. Без персистенції ГІТ уникайте курсу ≥3 міс. За ГІТ із тромбозом звичайний загальний курс 3–6 міс. з переходом на інший препарат після стабілізації.
 
 **Джерела протоколу**
@@ -2449,6 +2459,8 @@ Candida-артрит нативного суглоба після дренува
 - [ASH · HIT recommendations 2–3](<https://pmc.ncbi.nlm.nih.gov/articles/PMC6258919/>)
 - [ARGATROBAN · DailyMed §§ 2.1–2.2, 2.4–2.5, 4–5, 8.4, 12.3](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b0dedf95-8395-46bf-b94a-dcf2dd085942>)
 - [DailyMed · Bivalirudin injection 5 mg/mL, safety](<https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=91cf9d00-29e0-4357-a184-f70026c47edb>)
+- [ASH · Acute HIT in patients already taking a vitamin K antagonist, recommendation 3.5](<https://www.hematology.org/-/media/hematology/files/clinicians/guidelines/vte/ash-teaching-slide-setvtehitpdffinal71923.pdf#page=23>)
+- [KCENTRA · DailyMed §§ 2.1, Table 1, 2.3, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=eee1afb8-324c-42e4-8bf0-f0c9da5e6d42>)
 
 #### Аргатробан
 
@@ -2528,8 +2540,8 @@ Candida-артрит нативного суглоба після дренува
 1. До операції. Запишіть анамнез ВТЕ, ГІТ, кровотеч, антитромботичні препарати й час останньої дози. Визначте Hb, тромбоцити й CrCl. З анестезіологом погодьте пункцію, катетер і першу дозу.
 2. Варіанти NICE. НМГ 10 діб, потім ацетилсаліцилова кислота 75 або 150 мг раз на добу ще 28 діб. Альтернатива — НМГ 28 діб і протиемболічні панчохи до виписки за відсутности протипоказань. Ривароксабан є окремою можливістю.
 3. За протипоказань до ліків розгляньте панчохи до виписки після огляду шкіри, чутливости та перфузії. За підозри на артеріальну недостатність чи нейропатію уникайте панчіх.
-4. Пероральний антикоагулянт. Якщо основні варіанти NICE не підходять, розгляньте апіксабан. Тривалість у прикладах для інгібіторів Xa за інструкціями США становить 35 діб. Не додавайте другу схему профілактики.
-5. Перед кожною зміною. Оцініть виділення з рани, гематому, падіння Hb та динаміку функції нирок. За наростання болю в спині з парезом після нейроаксіальної процедури невідкладно виключіть компресію.
+4. Пероральний антикоагулянт. Якщо основні варіанти NICE не підходять, розгляньте апіксабан. Тривалість у прикладах для інгібіторів Xa за інструкціями США становить 35 діб. Не додавайте другу схему профілактики. Першу профілактичну дозу апіксабану чи ривароксабану давайте після гемостазу, витримавши і строк за інструкцією, і ≥6 год після пункції або видалення катетера. Після травматичної пункції відкладіть апіксабан на ≥48 год, ривароксабан на ≥24 год.
+5. При зміні схеми перевірте рану, гематому, Hb й функцію нирок. Новий парез ніг, порушення чутливости, сечовипускання або гострий біль у спині після нейроаксіальної процедури потребують негайного огляду анестезіолога, екстреної МРТ хребта й одночасного виклику нейрохірурга. За відсутности такої допомоги негайно організуйте переведення.
 6. Виписка. Звірте фактично введені дози, час наступної й дату завершення. Організуйте ранню мобілізацію. Новий асиметричний набряк чи задишка потребують окремої діягностики ВТЕ.
 
 **Джерела протоколу**
@@ -2537,6 +2549,8 @@ Candida-артрит нативного суглоба після дренува
 - [NICE NG89 §§ 1.11.2–1.11.10](<https://www.nice.org.uk/guidance/ng89/resources/venous-thromboembolism-in-over16s-reducing-the-risk-of-hospitalacquired-deep-vein-thrombosis-or-pulmonary-embolism-pdf-1837703092165#page=20>)
 - [XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>)
 - [ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>)
+- [ASRA · Regional anaesthesia and antithrombotics, 5th edition (2025)](<https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766>)
+- [ASRA · Spinal epidural haematoma, recognition and urgent assessment](<https://asra.com/the-asra-family/special-interest-groups/education-in-regional-anesthesia-sig/education-in-regional-anesthesia-sig-article/legacy-b-blog-posts/2021/08/20/spinal-epidural-hematoma-a-problem-based-learning-discussion>)
 
 #### Ацетилсаліцилова кислота (аспірин)
 
@@ -2579,7 +2593,7 @@ Candida-артрит нативного суглоба після дренува
 
 **Протипоказання та застереження**
 
-Активна кровотеча. Уникайте сильних подвійних інгібіторів чи індукторів CYP3A та P-gp. Інші антикоагулянти посилюють кровотечу. При CrCl від 15 до &lt;80 мл/хв уникайте одночасного блокування P-gp і помірного пригнічення CYP3A (наприклад, еритроміцином), якщо очікувана користь не переважає ризик.
+Активна кровотеча. Уникайте сильних подвійних інгібіторів чи індукторів CYP3A та P-gp. Інші антикоагулянти посилюють кровотечу. При CrCl від 15 до &lt;80 мл/хв уникайте одночасного блокування P-gp і помірного пригнічення CYP3A (наприклад, еритроміцином), якщо очікувана користь не переважає ризик. Уникайте поєднання з рифампіцином через ризик тромбозу.
 
 **Функція нирок і печінки**
 
@@ -2587,7 +2601,7 @@ Candida-артрит нативного суглоба після дренува
 
 **Моніторинг**
 
-Звірте час останньої дози перед втручанням і нейроаксіальною анестезією. У дітей перераховуйте дозу при зміні маси.
+Звірте час останньої дози перед втручанням і нейроаксіальною анестезією. У дітей перераховуйте дозу при зміні маси. Нейроаксіальна анестезія в дорослих. Для планової пункції після низької дози ASRA пропонує перерву ≥24 год (30 год при CrCl &lt;30 мл/хв), після високої ≥72 год. Першу післяопераційну дозу дайте лише після гемостазу й належного хірургічного інтервалу. Від пункції чи видалення катетера витримайте ≥6 год до низької або ≥24 год до високої дози. Після травматичної пункції відкладіть ривароксабан на ≥24 год. Якщо дозу дали за наявности катетера, до його видалення терміново погодьте тактику з анестезіологом.
 
 **Профілактика після ендопротезування кульшового суглоба · США · перорально**
 
@@ -2612,7 +2626,7 @@ Candida-артрит нативного суглоба після дренува
 
 **Протипоказання та застереження**
 
-Активна кровотеча. При дозі 2,5 мг двічі на добу уникайте одночасного приймання сильних подвійних інгібіторів P-gp і CYP3A4. Уникайте сильних індукторів обох шляхів.
+Активна кровотеча. При дозі 2,5 мг двічі на добу уникайте одночасного приймання сильних подвійних інгібіторів P-gp і CYP3A4. Уникайте сильних індукторів обох шляхів. Уникайте поєднання з рифампіцином через ризик тромбозу.
 
 **Функція нирок і печінки**
 
@@ -2620,7 +2634,7 @@ Candida-артрит нативного суглоба після дренува
 
 **Моніторинг**
 
-При новому болю в спині чи слабкості ніг після нейроаксіальної пункції терміново виключіть гематому.
+При новому болю в спині чи слабкості ніг після нейроаксіальної пункції терміново виключіть гематому. Нейроаксіальна анестезія в дорослих. Для планової пункції після низької дози ASRA пропонує перерву ≥36 год, після високої ≥72 год. Першу післяопераційну дозу дайте лише після гемостазу й належного хірургічного інтервалу. Від пункції чи видалення катетера витримайте ≥6 год до низької або ≥24 год до високої дози. Після травматичної пункції відкладіть апіксабан на ≥48 год. Якщо дозу дали за наявности катетера, до його видалення терміново погодьте тактику з анестезіологом.
 
 **Профілактика після ендопротезування кульшового суглоба · США · перорально**
 
@@ -2652,8 +2666,8 @@ Candida-артрит нативного суглоба після дренува
 1. До операції. Запишіть анамнез ВТЕ, ГІТ, кровотеч, антитромботичні препарати й час останньої дози. Визначте Hb, тромбоцити й CrCl. З анестезіологом погодьте пункцію, катетер і першу дозу.
 2. Варіанти NICE. Ацетилсаліцилова кислота 75 або 150 мг раз на добу протягом 14 діб, або НМГ 14 діб із протиемболічними панчохами до виписки за відсутности протипоказань, або ривароксабан. Не переносіть послідовну схему з кульшового суглоба.
 3. Коли ліки протипоказані, розгляньте переміжну пневмокомпресію до відновлення мобільности. Контролюйте шкіру й переносимість. Щодня переглядайте ризик кровотечі.
-4. Пероральний антикоагулянт. Якщо основні варіанти NICE не підходять, розгляньте апіксабан. Тривалість у прикладах для інгібіторів Xa за інструкціями США становить 12 діб. Не додавайте другу схему профілактики.
-5. Перед кожною зміною. Оцініть виділення з рани, гематому, падіння Hb та динаміку функції нирок. За наростання болю в спині з парезом після нейроаксіальної процедури невідкладно виключіть компресію.
+4. Пероральний антикоагулянт. Якщо основні варіанти NICE не підходять, розгляньте апіксабан. Тривалість у прикладах для інгібіторів Xa за інструкціями США становить 12 діб. Не додавайте другу схему профілактики. Першу профілактичну дозу апіксабану чи ривароксабану давайте після гемостазу, витримавши і строк за інструкцією, і ≥6 год після пункції або видалення катетера. Після травматичної пункції відкладіть апіксабан на ≥48 год, ривароксабан на ≥24 год.
+5. При зміні схеми перевірте рану, гематому, Hb й функцію нирок. Новий парез ніг, порушення чутливости, сечовипускання або гострий біль у спині після нейроаксіальної процедури потребують негайного огляду анестезіолога, екстреної МРТ хребта й одночасного виклику нейрохірурга. За відсутности такої допомоги негайно організуйте переведення.
 6. Виписка. Звірте фактично введені дози, час наступної й дату завершення. Організуйте ранню мобілізацію. Новий асиметричний набряк чи задишка потребують окремої діягностики ВТЕ.
 
 **Джерела протоколу**
@@ -2661,6 +2675,8 @@ Candida-артрит нативного суглоба після дренува
 - [NICE NG89 §§ 1.11.2–1.11.10](<https://www.nice.org.uk/guidance/ng89/resources/venous-thromboembolism-in-over16s-reducing-the-risk-of-hospitalacquired-deep-vein-thrombosis-or-pulmonary-embolism-pdf-1837703092165#page=20>)
 - [XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>)
 - [ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>)
+- [ASRA · Regional anaesthesia and antithrombotics, 5th edition (2025)](<https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766>)
+- [ASRA · Spinal epidural haematoma, recognition and urgent assessment](<https://asra.com/the-asra-family/special-interest-groups/education-in-regional-anesthesia-sig/education-in-regional-anesthesia-sig-article/legacy-b-blog-posts/2021/08/20/spinal-epidural-hematoma-a-problem-based-learning-discussion>)
 
 #### Ацетилсаліцилова кислота (аспірин)
 
@@ -2703,7 +2719,7 @@ Candida-артрит нативного суглоба після дренува
 
 **Протипоказання та застереження**
 
-Активна кровотеча. Уникайте сильних подвійних інгібіторів чи індукторів CYP3A та P-gp. Інші антикоагулянти посилюють кровотечу. При CrCl від 15 до &lt;80 мл/хв уникайте одночасного блокування P-gp і помірного пригнічення CYP3A (наприклад, еритроміцином), якщо очікувана користь не переважає ризик.
+Активна кровотеча. Уникайте сильних подвійних інгібіторів чи індукторів CYP3A та P-gp. Інші антикоагулянти посилюють кровотечу. При CrCl від 15 до &lt;80 мл/хв уникайте одночасного блокування P-gp і помірного пригнічення CYP3A (наприклад, еритроміцином), якщо очікувана користь не переважає ризик. Уникайте поєднання з рифампіцином через ризик тромбозу.
 
 **Функція нирок і печінки**
 
@@ -2711,7 +2727,7 @@ Candida-артрит нативного суглоба після дренува
 
 **Моніторинг**
 
-Звірте час останньої дози перед втручанням і нейроаксіальною анестезією. У дітей перераховуйте дозу при зміні маси.
+Звірте час останньої дози перед втручанням і нейроаксіальною анестезією. У дітей перераховуйте дозу при зміні маси. Нейроаксіальна анестезія в дорослих. Для планової пункції після низької дози ASRA пропонує перерву ≥24 год (30 год при CrCl &lt;30 мл/хв), після високої ≥72 год. Першу післяопераційну дозу дайте лише після гемостазу й належного хірургічного інтервалу. Від пункції чи видалення катетера витримайте ≥6 год до низької або ≥24 год до високої дози. Після травматичної пункції відкладіть ривароксабан на ≥24 год. Якщо дозу дали за наявности катетера, до його видалення терміново погодьте тактику з анестезіологом.
 
 **Профілактика після ендопротезування колінного суглоба · США · перорально**
 
@@ -2736,7 +2752,7 @@ Candida-артрит нативного суглоба після дренува
 
 **Протипоказання та застереження**
 
-Активна кровотеча. При дозі 2,5 мг двічі на добу уникайте одночасного приймання сильних подвійних інгібіторів P-gp і CYP3A4. Уникайте сильних індукторів обох шляхів.
+Активна кровотеча. При дозі 2,5 мг двічі на добу уникайте одночасного приймання сильних подвійних інгібіторів P-gp і CYP3A4. Уникайте сильних індукторів обох шляхів. Уникайте поєднання з рифампіцином через ризик тромбозу.
 
 **Функція нирок і печінки**
 
@@ -2744,7 +2760,7 @@ Candida-артрит нативного суглоба після дренува
 
 **Моніторинг**
 
-При новому болю в спині чи слабкості ніг після нейроаксіальної пункції терміново виключіть гематому.
+При новому болю в спині чи слабкості ніг після нейроаксіальної пункції терміново виключіть гематому. Нейроаксіальна анестезія в дорослих. Для планової пункції після низької дози ASRA пропонує перерву ≥36 год, після високої ≥72 год. Першу післяопераційну дозу дайте лише після гемостазу й належного хірургічного інтервалу. Від пункції чи видалення катетера витримайте ≥6 год до низької або ≥24 год до високої дози. Після травматичної пункції відкладіть апіксабан на ≥48 год. Якщо дозу дали за наявности катетера, до його видалення терміново погодьте тактику з анестезіологом.
 
 **Профілактика після ендопротезування колінного суглоба · США · перорально**
 
@@ -2774,9 +2790,9 @@ Candida-артрит нативного суглоба після дренува
 > **Не переносіть планову схему аспірину чи інгібітора Xa на ургентну операцію після перелому. Лікувальну антикоагуляцію узгоджуйте окремо.**
 
 1. При надходженні. Визначте Hb, тромбоцити, CrCl, масу тіла, анамнез ГІТ і час останнього антикоагулянта. Перевірте приховану кровотечу. Орієнтир для операції — день надходження або наступний.
-2. При затримці довше наступного дня розгляньте доопераційну профілактику. Остання доза НМГ щонайменше за 12 год, фондапаринуксу за 24 год до втручання за NICE. Для нейроаксіальних процедур потрібна окрема перевірка.
+2. При затримці довше наступного дня розгляньте доопераційну профілактику. Остання доза НМГ щонайменше за 12 год, фондапаринуксу за 24 год до втручання за NICE. Для нейроаксіальних процедур потрібна окрема перевірка. Для спінальної анестезії після фондапаринуксу 2,5 мг за добу за нормальної функції нирок ASRA пропонує перерву 36 год у молодих та 42 год у літніх пацієнтів, при CrCl 30–50 мл/хв — ≥58 год. Якщо чекати небезпечно, обговоріть інший метод анестезії.
 3. Коли ризик кровотечі переважає, розгляньте переміжну пневмокомпресію від госпіталізації до повернення близької до звичної рухливости. Перевіряйте шкіру й щодня переглядайте протипоказання.
-4. За забезпеченого гемостазу і переважання ризику ВТЕ NICE пропонує НМГ через 6–12 год або фондапаринукс через 6 год за низького ризику кровотечі. Загальний орієнтир — 1 місяць. Перевірте місцеву інструкцію щодо старту.
+4. За забезпеченого гемостазу і переважання ризику ВТЕ NICE пропонує НМГ через 6–12 год або фондапаринукс через 6 год за низького ризику кровотечі. Загальний орієнтир — 1 місяць. Перевірте місцеву інструкцію щодо старту. За умови нетравматичної нейроаксіальної пункції й нормальної функції нирок першу низьку дозу НМГ вводьте не раніше ніж через 12 год від пункції. До першої дози фондапаринуксу видаліть епідуральний катетер щонайменше за 6 год.
 5. Фондапаринукс. У наведеній схемі США маса &lt;50 кг або CrCl &lt;30 мл/хв виключають застосування. При гострій зміні функції нирок перегляньте вибір до наступної ін’єкції.
 6. На наступну добу організуйте мобілізацію, якщо немає протипоказань. Перед переведенням передайте час останньої ін’єкції, наступну дозу, дату зупинки й план контролю при кровотечі, тромбоцитопенії або симптомах ВТЕ.
 
@@ -2785,6 +2801,7 @@ Candida-артрит нативного суглоба після дренува
 - [NICE NG89 §§ 1.11.2–1.11.10](<https://www.nice.org.uk/guidance/ng89/resources/venous-thromboembolism-in-over16s-reducing-the-risk-of-hospitalacquired-deep-vein-thrombosis-or-pulmonary-embolism-pdf-1837703092165#page=20>)
 - [NICE CG124 §§ 1.1–1.2](<https://www.nice.org.uk/guidance/CG124/chapter/recommendations>)
 - [ARIXTRA · DailyMed §§ 2.2, 2.4–2.5, Tables 1–3, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d3b30c68-cf45-4b46-8ba6-72090f7ba01a>)
+- [ASRA · Regional anaesthesia and antithrombotics, 5th edition (2025)](<https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766>)
 
 #### Фондапаринукс
 
@@ -2802,7 +2819,7 @@ Candida-артрит нативного суглоба після дренува
 
 **Моніторинг**
 
-У дітей через 2–4 год після другої чи третьої дози визначте анти-Ха з калібратором фондапаринуксу. Ціль 0,5–1 мг/л. Повторюйте щотижня протягом місяця, далі кожні 1–3 місяці.
+У дітей через 2–4 год після другої чи третьої дози визначте анти-Ха з калібратором фондапаринуксу. Ціль 0,5–1 мг/л. Повторюйте щотижня протягом місяця, далі кожні 1–3 місяці. Дорослі на 2,5 мг/добу. Перед нейроаксіальною блокадою за нормальної функції нирок ASRA пропонує перерву 36 год у молодих і 42 год у літніх пацієнтів, при CrCl 30–50 мл/хв — ≥58 год. Катетер видаліть ≥6 год до першої післяопераційної дози.
 
 **Ендопротезування кульшового чи колінного суглоба або операція при переломі проксимального стегна, ≥50 кг · п/ш**
 
@@ -2813,6 +2830,7 @@ Candida-артрит нативного суглоба після дренува
 <details><summary>Усі джерела картки</summary>
 
 - [ARIXTRA · DailyMed §§ 2.2, 2.4–2.5, Tables 1–3, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d3b30c68-cf45-4b46-8ba6-72090f7ba01a>)
+- [ASRA · Regional anaesthesia and antithrombotics, 5th edition (2025)](<https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766>)
 
 </details>
 
@@ -4054,7 +4072,7 @@ Isolated renal dysfunction usually needs no adjustment up to 2 g/day. Do not exc
 
 **Monitoring**
 
-Never mix with calcium solutions including Ringer’s. No reliable MRSA or Pseudomonas activity.
+Never dilute with Ringer’s or Hartmann’s. Avoid simultaneous IV calcium-containing infusions. At ≤28 days ceftriaxone is contraindicated if IV calcium is required, including in parenteral nutrition. At >28 days give sequentially with a thorough compatible flush between infusions. No reliable MRSA or Pseudomonas activity.
 
 **Vertebral osteomyelitis, susceptible beta-haemolytic streptococci · IV**
 
@@ -4073,6 +4091,8 @@ Never mix with calcium solutions including Ringer’s. No reliable MRSA or Pseud
 - [IDSA · Native vertebral osteomyelitis, table 2](<https://academic.oup.com/cid/article/61/6/e26/452579>)
 - [CDC · Disseminated gonococcal infection](<https://www.cdc.gov/std/treatment-guidelines/gonorrhea-adults.htm>)
 - [CDC · Lyme arthritis, tables 1 and 2](<https://www.cdc.gov/lyme/hcp/clinical-care/lyme-arthritis.html>)
+- [MHRA · Ceftriaxone and calcium-containing IV solutions](<https://www.gov.uk/drug-safety-update/ceftriaxone-rocephin-incompatible-with-solutions-containing-calcium>)
+- [DailyMed · Calcium gluconate injection · §§2.1–2.5, Table 1](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f28e9871-d546-4b48-ac3d-aead0d4c0449>)
 
 </details>
 
@@ -4311,7 +4331,7 @@ Isolated renal dysfunction usually needs no adjustment up to 2 g/day. Do not exc
 
 **Monitoring**
 
-Never mix with calcium solutions including Ringer’s. No reliable MRSA or Pseudomonas activity.
+Never dilute with Ringer’s or Hartmann’s. Avoid simultaneous IV calcium-containing infusions. At ≤28 days ceftriaxone is contraindicated if IV calcium is required, including in parenteral nutrition. At >28 days give sequentially with a thorough compatible flush between infusions. No reliable MRSA or Pseudomonas activity.
 
 **Disseminated gonococcal infection with arthritis · IV**
 
@@ -4330,6 +4350,8 @@ Never mix with calcium solutions including Ringer’s. No reliable MRSA or Pseud
 - [IDSA · Native vertebral osteomyelitis, table 2](<https://academic.oup.com/cid/article/61/6/e26/452579>)
 - [CDC · Disseminated gonococcal infection](<https://www.cdc.gov/std/treatment-guidelines/gonorrhea-adults.htm>)
 - [CDC · Lyme arthritis, tables 1 and 2](<https://www.cdc.gov/lyme/hcp/clinical-care/lyme-arthritis.html>)
+- [MHRA · Ceftriaxone and calcium-containing IV solutions](<https://www.gov.uk/drug-safety-update/ceftriaxone-rocephin-incompatible-with-solutions-containing-calcium>)
+- [DailyMed · Calcium gluconate injection · §§2.1–2.5, Table 1](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f28e9871-d546-4b48-ac3d-aead0d4c0449>)
 
 </details>
 
@@ -5022,7 +5044,7 @@ Isolated renal dysfunction usually needs no adjustment up to 2 g/day. Do not exc
 
 **Monitoring**
 
-Never mix with calcium solutions including Ringer’s. No reliable MRSA or Pseudomonas activity.
+Never dilute with Ringer’s or Hartmann’s. Avoid simultaneous IV calcium-containing infusions. At ≤28 days ceftriaxone is contraindicated if IV calcium is required, including in parenteral nutrition. At >28 days give sequentially with a thorough compatible flush between infusions. No reliable MRSA or Pseudomonas activity.
 
 **Lyme arthritis · minimal response after oral therapy · IV**
 
@@ -5041,6 +5063,8 @@ Never mix with calcium solutions including Ringer’s. No reliable MRSA or Pseud
 - [IDSA · Native vertebral osteomyelitis, table 2](<https://academic.oup.com/cid/article/61/6/e26/452579>)
 - [CDC · Disseminated gonococcal infection](<https://www.cdc.gov/std/treatment-guidelines/gonorrhea-adults.htm>)
 - [CDC · Lyme arthritis, tables 1 and 2](<https://www.cdc.gov/lyme/hcp/clinical-care/lyme-arthritis.html>)
+- [MHRA · Ceftriaxone and calcium-containing IV solutions](<https://www.gov.uk/drug-safety-update/ceftriaxone-rocephin-incompatible-with-solutions-containing-calcium>)
+- [DailyMed · Calcium gluconate injection · §§2.1–2.5, Table 1](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f28e9871-d546-4b48-ac3d-aead0d4c0449>)
 
 </details>
 
@@ -5061,13 +5085,15 @@ Hip or knee. Open debridement retaining well-fixed components. The regimens belo
 3. Act promptly. EBJIS favours surgery in the first 7 days and within 3 weeks of symptoms. In sepsis obtain blood cultures and start therapy immediately. Do not await culture results for source control.
 4. Prepare exchange parts. If stable, take 4–6 deep samples with separate instruments before antibiotics and tissue for histology. Excise nonviable tissue, exchange mobile components and test fixation.
 5. Narrow to culture results. EBJIS proposes 12 weeks total after DAIR, including about 1 week of IV induction. Source control, bacteraemia, susceptibility and absorption govern step-down.
-6. Start rifampicin after source control and wound drying, only with an active companion. Review anticoagulant interactions. Persistent drainage, recurrent bacteraemia or loosening requires renewed consideration of implant exchange.
+6. Start rifampicin after source control and wound drying, only with an active companion. Avoid combining rifampicin with apixaban or rivaroxaban because anticoagulant exposure falls. Arrange an alternative before the first dose if needed. Persistent drainage, recurrent bacteraemia or loosening requires renewed consideration of implant exchange.
 
 **Pathway references**
 
 - [EBJIS 2025 · DAIR in acute hip and knee PJI](<https://jbji.copernicus.org/articles/10/139/2025/>)
 - [IDSA · Prosthetic joint infection, table 2](<https://academic.oup.com/cid/article/56/1/1/419472>)
 - [Nelson et al. · Periprosthetic joint infection, table 2 (CID)](<https://doi.org/10.1093/cid/ciad360>)
+- [ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>)
+- [XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>)
 
 #### Cefazolin
 
@@ -5153,7 +5179,7 @@ Oral capsules. Confirm the daily total and companion antibiotic dose.
 
 **Contraindications and cautions**
 
-An active companion is mandatory in implant infection. Enzyme induction reduces warfarin and hormonal contraceptive effects. Check all interactions.
+An active companion is mandatory in implant infection. Enzyme induction reduces warfarin and hormonal contraceptive effects. Check all interactions. Avoid combining rifampicin with apixaban or rivaroxaban because anticoagulant exposure falls. Arrange an alternative before the first dose if needed.
 
 **Renal and hepatic function**
 
@@ -5176,6 +5202,8 @@ Check liver tests before treatment and with hepatitis symptoms. Explain orange d
 - [Perth Children’s Hospital · Rifampicin, paediatric dosing](<https://www.health.wa.gov.au/~/media/Files/Hospitals/PCH/General%20documents/Health%20professionals/ChAMP%20Monographs/Rifampicin.pdf>)
 - [DailyMed · Rifampicin · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b389b1a3-672f-47e3-916c-4a9c044b211b>)
 - [Nelson et al. · Periprosthetic joint infection, table 2 (CID)](<https://doi.org/10.1093/cid/ciad360>)
+- [ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>)
+- [XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>)
 
 </details>
 
@@ -6130,14 +6158,14 @@ Outpatient injury, cast or brace preventing usual weight bearing. After surgery 
 
 After UFH or LMWH including catheter flushes. Establish the platelet trend and dates of exposure.
 
-> **New thrombosis, skin necrosis or ischaemia with falling platelets requires immediate assessment. Switching UFH to LMWH is unsafe.**
+> **New thrombosis, skin necrosis or ischaemia with falling platelets requires immediate assessment. Switching UFH to LMWH is unsafe. Avoid KCENTRA in confirmed HIT. It contains heparin.**
 
 1. Reconstruct the course. Compare nadir with the peak after starting heparin. Identify the first sustained fall, exposures within 100 days, bleeding, sepsis, DIC and new drugs. Check the smear for clumps.
 2. Score 4Ts. At 0–3 with reliable data, avoid routine HIT testing and empirical switching. For incomplete records retrieve missing counts urgently, consider the higher plausible category and recalculate if the picture changes.
 3. At 4–8 stop all heparin sources and request a PF4–heparin immunoassay. Choose non-heparin anticoagulation without waiting for results. Major active bleeding needs immediate haemostasis and haematology input.
 4. Choose intensity. At 6–8 or with another therapeutic indication use therapeutic dosing. At 4–5 without another indication use prophylactic intensity only if bleeding risk is high, otherwise therapeutic. Only therapeutic infusions are listed below.
 5. Positive immunoassay. Maintain therapeutic non-heparin anticoagulation and obtain functional testing if available. A negative immunoassay generally permits stopping empirical therapy and resuming heparin if indicated. If discordant reassess and repeat with a different assay.
-6. Screen for silent thrombosis. In acute isolated HIT obtain bilateral lower limb compression ultrasound and scan the arm with a central line. Defer warfarin until platelet recovery. Avoid routine platelet transfusion without bleeding.
+6. Screen for silent thrombosis. In acute isolated HIT obtain bilateral lower limb compression ultrasound and scan the arm with a central line. Defer warfarin until platelet recovery. Avoid routine platelet transfusion without bleeding. If acute HIT develops during warfarin therapy stop warfarin and give IV vitamin K when starting non-heparin anticoagulation.
 7. Duration. In isolated HIT without thrombosis continue at least to platelet recovery, usually ≥150 × 10⁹/L. Avoid ≥3 months unless HIT persists. For HIT with thrombosis a typical total course is 3–6 months, transitioning once stable.
 
 **Pathway references**
@@ -6146,6 +6174,8 @@ After UFH or LMWH including catheter flushes. Establish the platelet trend and d
 - [ASH · HIT recommendations 2–3](<https://pmc.ncbi.nlm.nih.gov/articles/PMC6258919/>)
 - [ARGATROBAN · DailyMed §§ 2.1–2.2, 2.4–2.5, 4–5, 8.4, 12.3](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b0dedf95-8395-46bf-b94a-dcf2dd085942>)
 - [DailyMed · Bivalirudin injection 5 mg/mL, safety](<https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=91cf9d00-29e0-4357-a184-f70026c47edb>)
+- [ASH · Acute HIT in patients already taking a vitamin K antagonist, recommendation 3.5](<https://www.hematology.org/-/media/hematology/files/clinicians/guidelines/vte/ash-teaching-slide-setvtehitpdffinal71923.pdf#page=23>)
+- [KCENTRA · DailyMed §§ 2.1, Table 1, 2.3, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=eee1afb8-324c-42e4-8bf0-f0c9da5e6d42>)
 
 #### Argatroban
 
@@ -6225,8 +6255,8 @@ Primary elective replacement in adults when VTE risk outweighs bleeding. Chronic
 1. Before surgery. Document prior VTE, HIT, bleeding, antithrombotics and last dose. Check Hb, platelets and CrCl. Coordinate puncture, catheter and first dose with anaesthesia.
 2. NICE options. LMWH for 10 days followed by aspirin 75 or 150 mg once daily for 28 more days. Alternatively LMWH for 28 days with stockings until discharge if suitable. Rivaroxaban is a separate option.
 3. When medication is contraindicated consider stockings until discharge after assessing skin, sensation and perfusion. Avoid stockings in suspected arterial insufficiency or neuropathy.
-4. Oral anticoagulant. If first-line NICE options are unsuitable consider apixaban. US factor Xa inhibitor examples below last 35 days. Avoid overlapping prophylaxis regimens.
-5. At each transition. Reassess wound drainage, haematoma, Hb decline and renal trend. Increasing back pain with weakness after neuraxial intervention requires immediate assessment for compression.
+4. Oral anticoagulant. If first-line NICE options are unsuitable consider apixaban. US factor Xa inhibitor examples below last 35 days. Avoid overlapping prophylaxis regimens. For initial prophylactic apixaban or rivaroxaban require haemostasis, the labelled surgical interval and ≥6 h from puncture or catheter removal. After traumatic puncture delay apixaban ≥48 h or rivaroxaban ≥24 h.
+5. At each transition review wound drainage, haematoma, Hb and renal trend. New leg weakness, sensory loss, bladder dysfunction or acute back pain after a neuraxial procedure warrants immediate anaesthetic review, emergency spinal MRI and concurrent neurosurgical consultation. Arrange immediate transfer if unavailable.
 6. At discharge. Reconcile administered doses, next dose time and stop date. Arrange early mobilisation. New asymmetric swelling or breathlessness warrants a diagnostic VTE pathway.
 
 **Pathway references**
@@ -6234,6 +6264,8 @@ Primary elective replacement in adults when VTE risk outweighs bleeding. Chronic
 - [NICE NG89 §§ 1.11.2–1.11.10](<https://www.nice.org.uk/guidance/ng89/resources/venous-thromboembolism-in-over16s-reducing-the-risk-of-hospitalacquired-deep-vein-thrombosis-or-pulmonary-embolism-pdf-1837703092165#page=20>)
 - [XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>)
 - [ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>)
+- [ASRA · Regional anaesthesia and antithrombotics, 5th edition (2025)](<https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766>)
+- [ASRA · Spinal epidural haematoma, recognition and urgent assessment](<https://asra.com/the-asra-family/special-interest-groups/education-in-regional-anesthesia-sig/education-in-regional-anesthesia-sig-article/legacy-b-blog-posts/2021/08/20/spinal-epidural-hematoma-a-problem-based-learning-discussion>)
 
 #### Acetylsalicylic acid (aspirin)
 
@@ -6276,7 +6308,7 @@ Oral. For paediatric VTE below 30 kg use 1 mg/mL suspension only.
 
 **Contraindications and cautions**
 
-Active bleeding. Avoid potent combined CYP3A and P-gp inhibitors or inducers. Other anticoagulants compound bleeding. At CrCl 15 to &lt;80 mL/min avoid combined P-gp and moderate CYP3A inhibitors such as erythromycin unless benefit outweighs risk.
+Active bleeding. Avoid potent combined CYP3A and P-gp inhibitors or inducers. Other anticoagulants compound bleeding. At CrCl 15 to &lt;80 mL/min avoid combined P-gp and moderate CYP3A inhibitors such as erythromycin unless benefit outweighs risk. Avoid rifampicin because of thrombotic risk.
 
 **Renal and hepatic function**
 
@@ -6284,7 +6316,7 @@ In adults avoid at CrCl &lt;15 mL/min and monitor closely at 15–29 mL/min. In 
 
 **Monitoring**
 
-Confirm last dose before surgery and neuraxial anaesthesia. Recheck paediatric dose as weight changes.
+Confirm last dose before surgery and neuraxial anaesthesia. Recheck paediatric dose as weight changes. Adult neuraxial procedures. For elective placement ASRA suggests withholding ≥24 h after a low dose (30 h at CrCl &lt;30 mL/min) or ≥72 h after a high dose. Require surgical haemostasis and the applicable postoperative interval. From placement or catheter removal allow ≥6 h to the first low dose or ≥24 h to the first high dose. After traumatic puncture delay rivaroxaban ≥24 h. If given with a catheter in place, urgently consult anaesthesia before removal.
 
 **Prevention after hip replacement · US label · oral**
 
@@ -6309,7 +6341,7 @@ Oral. Children &lt;4 kg require the 0.15 mg sprinkle formulation, and 4 to &lt;3
 
 **Contraindications and cautions**
 
-Active bleeding. At 2.5 mg twice daily avoid combined strong P-gp and CYP3A4 inhibitors. Avoid strong dual inducers.
+Active bleeding. At 2.5 mg twice daily avoid combined strong P-gp and CYP3A4 inhibitors. Avoid strong dual inducers. Avoid rifampicin because of thrombotic risk.
 
 **Renal and hepatic function**
 
@@ -6317,7 +6349,7 @@ US adult VTE prophylaxis needs no renal adjustment, but clinical data are lackin
 
 **Monitoring**
 
-New back pain or leg weakness after neuraxial puncture warrants urgent evaluation for haematoma.
+New back pain or leg weakness after neuraxial puncture warrants urgent evaluation for haematoma. Adult neuraxial procedures. For elective placement ASRA suggests withholding ≥36 h after a low dose or ≥72 h after a high dose. Require surgical haemostasis and the applicable postoperative interval. From placement or catheter removal allow ≥6 h to the first low dose or ≥24 h to the first high dose. After traumatic puncture delay apixaban ≥48 h. If given with a catheter in place, urgently consult anaesthesia before removal.
 
 **Prevention after hip replacement · US label · oral**
 
@@ -6349,8 +6381,8 @@ Primary elective replacement in adults when VTE risk outweighs bleeding. Chronic
 1. Before surgery. Document prior VTE, HIT, bleeding, antithrombotics and last dose. Check Hb, platelets and CrCl. Coordinate puncture, catheter and first dose with anaesthesia.
 2. NICE options. Aspirin 75 or 150 mg once daily for 14 days, or LMWH for 14 days with stockings until discharge if suitable, or rivaroxaban. Avoid importing the sequential hip regimen.
 3. When drugs are contraindicated consider intermittent pneumatic compression until mobile. Check skin and tolerance. Reassess bleeding daily.
-4. Oral anticoagulant. If first-line NICE options are unsuitable consider apixaban. US factor Xa inhibitor examples below last 12 days. Avoid overlapping prophylaxis regimens.
-5. At each transition. Reassess wound drainage, haematoma, Hb decline and renal trend. Increasing back pain with weakness after neuraxial intervention requires immediate assessment for compression.
+4. Oral anticoagulant. If first-line NICE options are unsuitable consider apixaban. US factor Xa inhibitor examples below last 12 days. Avoid overlapping prophylaxis regimens. For initial prophylactic apixaban or rivaroxaban require haemostasis, the labelled surgical interval and ≥6 h from puncture or catheter removal. After traumatic puncture delay apixaban ≥48 h or rivaroxaban ≥24 h.
+5. At each transition review wound drainage, haematoma, Hb and renal trend. New leg weakness, sensory loss, bladder dysfunction or acute back pain after a neuraxial procedure warrants immediate anaesthetic review, emergency spinal MRI and concurrent neurosurgical consultation. Arrange immediate transfer if unavailable.
 6. At discharge. Reconcile administered doses, next dose time and stop date. Arrange early mobilisation. New asymmetric swelling or breathlessness warrants a diagnostic VTE pathway.
 
 **Pathway references**
@@ -6358,6 +6390,8 @@ Primary elective replacement in adults when VTE risk outweighs bleeding. Chronic
 - [NICE NG89 §§ 1.11.2–1.11.10](<https://www.nice.org.uk/guidance/ng89/resources/venous-thromboembolism-in-over16s-reducing-the-risk-of-hospitalacquired-deep-vein-thrombosis-or-pulmonary-embolism-pdf-1837703092165#page=20>)
 - [XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>)
 - [ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>)
+- [ASRA · Regional anaesthesia and antithrombotics, 5th edition (2025)](<https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766>)
+- [ASRA · Spinal epidural haematoma, recognition and urgent assessment](<https://asra.com/the-asra-family/special-interest-groups/education-in-regional-anesthesia-sig/education-in-regional-anesthesia-sig-article/legacy-b-blog-posts/2021/08/20/spinal-epidural-hematoma-a-problem-based-learning-discussion>)
 
 #### Acetylsalicylic acid (aspirin)
 
@@ -6400,7 +6434,7 @@ Oral. For paediatric VTE below 30 kg use 1 mg/mL suspension only.
 
 **Contraindications and cautions**
 
-Active bleeding. Avoid potent combined CYP3A and P-gp inhibitors or inducers. Other anticoagulants compound bleeding. At CrCl 15 to &lt;80 mL/min avoid combined P-gp and moderate CYP3A inhibitors such as erythromycin unless benefit outweighs risk.
+Active bleeding. Avoid potent combined CYP3A and P-gp inhibitors or inducers. Other anticoagulants compound bleeding. At CrCl 15 to &lt;80 mL/min avoid combined P-gp and moderate CYP3A inhibitors such as erythromycin unless benefit outweighs risk. Avoid rifampicin because of thrombotic risk.
 
 **Renal and hepatic function**
 
@@ -6408,7 +6442,7 @@ In adults avoid at CrCl &lt;15 mL/min and monitor closely at 15–29 mL/min. In 
 
 **Monitoring**
 
-Confirm last dose before surgery and neuraxial anaesthesia. Recheck paediatric dose as weight changes.
+Confirm last dose before surgery and neuraxial anaesthesia. Recheck paediatric dose as weight changes. Adult neuraxial procedures. For elective placement ASRA suggests withholding ≥24 h after a low dose (30 h at CrCl &lt;30 mL/min) or ≥72 h after a high dose. Require surgical haemostasis and the applicable postoperative interval. From placement or catheter removal allow ≥6 h to the first low dose or ≥24 h to the first high dose. After traumatic puncture delay rivaroxaban ≥24 h. If given with a catheter in place, urgently consult anaesthesia before removal.
 
 **Prevention after knee replacement · US label · oral**
 
@@ -6433,7 +6467,7 @@ Oral. Children &lt;4 kg require the 0.15 mg sprinkle formulation, and 4 to &lt;3
 
 **Contraindications and cautions**
 
-Active bleeding. At 2.5 mg twice daily avoid combined strong P-gp and CYP3A4 inhibitors. Avoid strong dual inducers.
+Active bleeding. At 2.5 mg twice daily avoid combined strong P-gp and CYP3A4 inhibitors. Avoid strong dual inducers. Avoid rifampicin because of thrombotic risk.
 
 **Renal and hepatic function**
 
@@ -6441,7 +6475,7 @@ US adult VTE prophylaxis needs no renal adjustment, but clinical data are lackin
 
 **Monitoring**
 
-New back pain or leg weakness after neuraxial puncture warrants urgent evaluation for haematoma.
+New back pain or leg weakness after neuraxial puncture warrants urgent evaluation for haematoma. Adult neuraxial procedures. For elective placement ASRA suggests withholding ≥36 h after a low dose or ≥72 h after a high dose. Require surgical haemostasis and the applicable postoperative interval. From placement or catheter removal allow ≥6 h to the first low dose or ≥24 h to the first high dose. After traumatic puncture delay apixaban ≥48 h. If given with a catheter in place, urgently consult anaesthesia before removal.
 
 **Prevention after knee replacement · US label · oral**
 
@@ -6471,9 +6505,9 @@ Proximal femoral fracture. Includes internal fixation and replacement for fractu
 > **Do not extrapolate elective aspirin or factor Xa schedules to urgent fracture surgery. Manage therapeutic anticoagulation separately.**
 
 1. At admission. Check Hb, platelets, CrCl, weight, HIT history and last anticoagulant. Evaluate occult blood loss. Aim for surgery on admission day or the following day.
-2. If delayed beyond the following day consider preoperative prophylaxis. NICE requires at least 12 h from the last prophylactic LMWH or 24 h from fondaparinux to surgery. Assess neuraxial timing separately.
+2. If delayed beyond the following day consider preoperative prophylaxis. NICE requires at least 12 h from the last prophylactic LMWH or 24 h from fondaparinux to surgery. Assess neuraxial timing separately. Before spinal anaesthesia after fondaparinux 2.5 mg daily, ASRA suggests a hold of 36 h in younger and 42 h in older adults with normal renal function, and at CrCl 30–50 mL/min a hold of ≥58 h. If delay is unsafe discuss alternative anaesthesia.
 3. When bleeding risk predominates consider intermittent pneumatic compression from admission until mobility approaches baseline. Check the skin and review contraindications daily.
-4. Once haemostasis is secure and VTE risk predominates, NICE offers LMWH at 6–12 h or fondaparinux at 6 h if bleeding risk is low. Aim for 1 month in total. Verify local starting requirements.
+4. Once haemostasis is secure and VTE risk predominates, NICE offers LMWH at 6–12 h or fondaparinux at 6 h if bleeding risk is low. Aim for 1 month in total. Verify local starting requirements. With atraumatic neuraxial placement and normal renal function, wait ≥12 h from placement before low-dose LMWH. Remove any epidural catheter ≥6 h before the first fondaparinux dose.
 5. Fondaparinux. The US prevention schedule below excludes weight &lt;50 kg or CrCl &lt;30 mL/min. Acute renal deterioration requires review before the next injection.
 6. Mobilise on the following day unless contraindicated. At transfer hand over the last injection, next dose, stop date and review plan for bleeding, thrombocytopenia or VTE symptoms.
 
@@ -6482,6 +6516,7 @@ Proximal femoral fracture. Includes internal fixation and replacement for fractu
 - [NICE NG89 §§ 1.11.2–1.11.10](<https://www.nice.org.uk/guidance/ng89/resources/venous-thromboembolism-in-over16s-reducing-the-risk-of-hospitalacquired-deep-vein-thrombosis-or-pulmonary-embolism-pdf-1837703092165#page=20>)
 - [NICE CG124 §§ 1.1–1.2](<https://www.nice.org.uk/guidance/CG124/chapter/recommendations>)
 - [ARIXTRA · DailyMed §§ 2.2, 2.4–2.5, Tables 1–3, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d3b30c68-cf45-4b46-8ba6-72090f7ba01a>)
+- [ASRA · Regional anaesthesia and antithrombotics, 5th edition (2025)](<https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766>)
 
 #### Fondaparinux
 
@@ -6499,7 +6534,7 @@ Contraindicated at CrCl &lt;30 mL/min. Accumulation possible at 30–50 mL/min. 
 
 **Monitoring**
 
-In children use a fondaparinux-calibrated anti-Xa assay 2–4 h after dose two or three. Aim for 0.5–1 mg/L. Repeat weekly for one month, then every 1–3 months.
+In children use a fondaparinux-calibrated anti-Xa assay 2–4 h after dose two or three. Aim for 0.5–1 mg/L. Repeat weekly for one month, then every 1–3 months. Adults on 2.5 mg daily. Before neuraxial block, ASRA suggests withholding for 36 h in younger or 42 h in older adults with normal renal function, and at CrCl 30–50 mL/min a hold of ≥58 h. Remove the catheter ≥6 h before the first postoperative dose.
 
 **Hip or knee replacement or hip fracture surgery, ≥50 kg · SC**
 
@@ -6510,6 +6545,7 @@ In children use a fondaparinux-calibrated anti-Xa assay 2–4 h after dose two o
 <details><summary>All monograph references</summary>
 
 - [ARIXTRA · DailyMed §§ 2.2, 2.4–2.5, Tables 1–3, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d3b30c68-cf45-4b46-8ba6-72090f7ba01a>)
+- [ASRA · Regional anaesthesia and antithrombotics, 5th edition (2025)](<https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766>)
 
 </details>
 

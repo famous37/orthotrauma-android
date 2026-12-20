@@ -17,6 +17,7 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 - [BOAST 4 · Open fractures](<https://www.boa.ac.uk/resource/boast-4-pdf.html>)
 - [Nebraska Medicine · Open fractures I–III](<https://www.unmc.edu/intmed/_documents/id/asp/surgical-antibiotic-prophylaxis-in-open-fractures-guideline.pdf>)
 - [Children’s Minnesota · Open fracture prophylaxis, p. 1](<https://www.childrensmn.org/references/CDS/recommendations-for-open-fracture-antibiotic-prophylaxis.pdf>)
+- [MHRA · Ceftriaxone and calcium-containing IV solutions](<https://www.gov.uk/drug-safety-update/ceftriaxone-rocephin-incompatible-with-solutions-containing-calcium>)
 
 ### Антибіотикопрофілактика перед розрізом / Antibiotics before incision
 
@@ -38,6 +39,8 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 
 - [FRI Consensus Group · General treatment principles](<https://pmc.ncbi.nlm.nih.gov/articles/PMC7351827/>)
 - [FRI Consensus Group · Systemic antimicrobial therapy](<https://pmc.ncbi.nlm.nih.gov/articles/PMC6903362/>)
+- [ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>)
+- [XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>)
 
 ### Гостра перипротезна інфекція · PJI / Acute periprosthetic joint infection · PJI
 
@@ -45,6 +48,8 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 
 - [BOAST 2024 · Acute periprosthetic joint infection](<https://www.boa.ac.uk/resource/boast-acute-management-of-peri-prosthetic-joint-infection.html>)
 - [IDSA · Prosthetic joint infection, recommendations 18–23](<https://www.idsociety.org/globalassets/idsa/practice-guidelines/diagnosis-and-management-of-prosthetic-joint-infection-clinical-practice-guidelines-by-the-infectious-diseases-society-of-america.pdf>)
+- [ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>)
+- [XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>)
 
 ### Септичний артрит нативного суглоба / Septic arthritis of a native joint
 
@@ -64,12 +69,15 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 
 - [NICE NG180 · Perioperative care, postoperative pain](<https://www.nice.org.uk/guidance/ng180/chapter/Recommendations>)
 - [NICE NG38 · Fractures, 1.1](<https://www.nice.org.uk/guidance/ng38/chapter/recommendations>)
+- [FDA · Gabapentinoids, opioids and respiratory depression](<https://www.fda.gov/safety/medical-product-safety-information/neurontin-gralise-horizant-gabapentin-and-lyrica-lyrica-cr-pregabalin-drug-safety-communication>)
+- [AHA 2025 · Opioid overdose, adults and children](<https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-and-pediatric-special-circumstances-of-resuscitation/>)
 
 ### Тромбопрофілактика · травма й ендопротезування / VTE prevention · trauma and arthroplasty
 
 Дорослі. Варіанти NICE для профілактики за умови переважання ризику тромбозу над ризиком кровотечі.<br>Adults. NICE prevention options when VTE risk outweighs bleeding risk.
 
 - [NICE NG89 · Orthopaedic surgery, 1.11](<https://www.nice.org.uk/guidance/ng89/chapter/Recommendations>)
+- [ASRA · Regional anaesthesia and antithrombotics, 5th edition (2025)](<https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766>)
 
 ### Масивна травматична кровотеча / Major traumatic haemorrhage
 
@@ -77,6 +85,7 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 
 - [NICE NG39 · Major trauma, haemorrhage](<https://www.nice.org.uk/guidance/ng39/chapter/recommendations>)
 - [European trauma bleeding guideline · 6th edition, recommendation 23](<https://pubmed.ncbi.nlm.nih.gov/36859355/>)
+- [FDA · Tranexamic acid injection, prevention of neuraxial administration errors](<https://www.fda.gov/drugs/drug-safety-and-availability/fda-provides-update-health-care-professionals-about-risk-inadvertent-intrathecal-spinal>)
 
 ### Синдром тривалого стискання · рабдоміоліз / Crush syndrome · rhabdomyolysis
 
@@ -100,6 +109,7 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 - [UKCPA · Apixaban, emergency surgery](<https://periop-handbook.ukclinicalpharmacy.org/drug/apixaban-2/>)
 - [UKCPA · Dabigatran, emergency surgery](<https://periop-handbook.ukclinicalpharmacy.org/drug/dabigatran-2/>)
 - [NICE NG39 · Major trauma, haemorrhage](<https://www.nice.org.uk/guidance/ng39/chapter/recommendations>)
+- [KCENTRA · DailyMed §§ 2.1, Table 1, 2.3, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=eee1afb8-324c-42e4-8bf0-f0c9da5e6d42>)
 
 ### Правець · профілактика після травми / Tetanus prevention after injury
 
@@ -215,6 +225,8 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 - [ADA 2027 · Hospital care §§16.12–16.17, table 16.1](<https://diabetesjournals.org/care/article/50/Supplement_1/S383/173028/16-Diabetes-Care-in-the-Hospital-Standards-of-Care>)
 - [MHRA · SGLT2 inhibitors, perioperative ketone monitoring and restart](<https://www.gov.uk/drug-safety-update/sglt2-inhibitors-monitor-ketones-in-blood-during-treatment-interruption-for-surgical-procedures-or-acute-serious-medical-illness>)
 - [ADA/EASD/JBDS/AACE/DTS 2024 · Adult hyperglycaemic crises, figs 2, 4 and table 4](<https://diabetesjournals.org/care/article/doi/10.2337/dci24-0032/156808/Hyperglycemic-Crises-in-Adults-With-Diabetes-A>)
+- [ADA 2027 · Updated recommendation 16.13, prevention of inpatient hypoglycaemia](<https://diabetesjournals.org/care/article/50/Supplement_1/S6/173035/Summary-of-Revisions-Standards-of-Care-in-Diabetes>)
+- [JBDS 01 · Hospital hypoglycaemia, adult algorithms A, C and D, pp. 11–17](<https://abcd.care/sites/default/files/site_uploads/JBDS_Guidelines_Current/JBDS_01_Hypo_Guideline_with_QR_code_January_2023.pdf>)
 
 ### Гіпоглікемія · невідкладна допомога / Hypoglycaemia · rescue
 
@@ -226,6 +238,7 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 - [Baqsimi · US prescribing information §§2–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f1f5df9b-872f-44e5-a18f-f0b68e7e9254>)
 - [Zegalogue · US prescribing information §§2–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c6c32b47-c47c-4a7f-8d4d-23578f663217>)
 - [ADA 2027 · Hospital care §§16.12–16.17, table 16.1](<https://diabetesjournals.org/care/article/50/Supplement_1/S383/173028/16-Diabetes-Care-in-the-Hospital-Standards-of-Care>)
+- [ADA 2027 · Updated recommendation 16.13, prevention of inpatient hypoglycaemia](<https://diabetesjournals.org/care/article/50/Supplement_1/S6/173035/Summary-of-Revisions-Standards-of-Care-in-Diabetes>)
 
 ### Діабетичний кетоацидоз · критерії та стабілізація / Diabetic ketoacidosis · diagnosis and stabilisation
 
@@ -236,6 +249,7 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 - [MHRA · SGLT2 inhibitors, perioperative ketone monitoring and restart](<https://www.gov.uk/drug-safety-update/sglt2-inhibitors-monitor-ketones-in-blood-during-treatment-interruption-for-surgical-procedures-or-acute-serious-medical-illness>)
 - [ADA/EASD/JBDS/AACE/DTS 2024 · Insulin therapy, potassium, resolution](<https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/>)
 - [DailyMed · HUMULIN R U-100 §§2.2, 4, 5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=81199e55-ade9-46de-a5a3-c0415acee403>)
+- [ADA/EASD/JBDS/AACE/DTS · Hyperglycaemic crises in adults, fluids, potassium and DKA resolution](<https://link.springer.com/article/10.1007/s00125-024-06183-8>)
 
 ### Болісна діабетична полінейропатія / Painful diabetic polyneuropathy
 
@@ -245,6 +259,7 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 - [AAN · Treatment of painful diabetic polyneuropathy · Trial and review](<https://doi.org/10.1212/WNL.0000000000013038>)
 - [NICE CG173 · Initial treatment and review](<https://www.nice.org.uk/guidance/cg173/chapter/recommendations>)
 - [NICE NG19 · Acute foot problems and Charcot arthropathy](<https://www.nice.org.uk/guidance/ng19/chapter/recommendations>)
+- [FDA · Gabapentinoids, opioids and respiratory depression](<https://www.fda.gov/safety/medical-product-safety-information/neurontin-gralise-horizant-gabapentin-and-lyrica-lyrica-cr-pregabalin-drug-safety-communication>)
 
 ### Гострий компартмент-синдром · фасціотомія / Acute compartment syndrome · fasciotomy
 
@@ -535,6 +550,8 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 - [EBJIS 2025 · DAIR in acute hip and knee PJI](<https://jbji.copernicus.org/articles/10/139/2025/>)
 - [IDSA · Prosthetic joint infection, table 2](<https://academic.oup.com/cid/article/56/1/1/419472>)
 - [Nelson et al. · Periprosthetic joint infection, table 2 (CID)](<https://doi.org/10.1093/cid/ciad360>)
+- [ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>)
+- [XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>)
 
 ### Діабетична стопа · коли додати покриття MRSA / Diabetic foot · when to add MRSA cover
 
@@ -632,6 +649,8 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 - [ASH · HIT recommendations 2–3](<https://pmc.ncbi.nlm.nih.gov/articles/PMC6258919/>)
 - [ARGATROBAN · DailyMed §§ 2.1–2.2, 2.4–2.5, 4–5, 8.4, 12.3](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b0dedf95-8395-46bf-b94a-dcf2dd085942>)
 - [DailyMed · Bivalirudin injection 5 mg/mL, safety](<https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=91cf9d00-29e0-4357-a184-f70026c47edb>)
+- [ASH · Acute HIT in patients already taking a vitamin K antagonist, recommendation 3.5](<https://www.hematology.org/-/media/hematology/files/clinicians/guidelines/vte/ash-teaching-slide-setvtehitpdffinal71923.pdf#page=23>)
+- [KCENTRA · DailyMed §§ 2.1, Table 1, 2.3, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=eee1afb8-324c-42e4-8bf0-f0c9da5e6d42>)
 
 ### Профілактика ВТЕ · планове ендопротезування кульшового суглоба / VTE prevention · elective hip replacement
 
@@ -640,6 +659,8 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 - [NICE NG89 §§ 1.11.2–1.11.10](<https://www.nice.org.uk/guidance/ng89/resources/venous-thromboembolism-in-over16s-reducing-the-risk-of-hospitalacquired-deep-vein-thrombosis-or-pulmonary-embolism-pdf-1837703092165#page=20>)
 - [XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>)
 - [ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>)
+- [ASRA · Regional anaesthesia and antithrombotics, 5th edition (2025)](<https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766>)
+- [ASRA · Spinal epidural haematoma, recognition and urgent assessment](<https://asra.com/the-asra-family/special-interest-groups/education-in-regional-anesthesia-sig/education-in-regional-anesthesia-sig-article/legacy-b-blog-posts/2021/08/20/spinal-epidural-hematoma-a-problem-based-learning-discussion>)
 
 ### Профілактика ВТЕ · планове ендопротезування колінного суглоба / VTE prevention · elective knee replacement
 
@@ -648,6 +669,8 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 - [NICE NG89 §§ 1.11.2–1.11.10](<https://www.nice.org.uk/guidance/ng89/resources/venous-thromboembolism-in-over16s-reducing-the-risk-of-hospitalacquired-deep-vein-thrombosis-or-pulmonary-embolism-pdf-1837703092165#page=20>)
 - [XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>)
 - [ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>)
+- [ASRA · Regional anaesthesia and antithrombotics, 5th edition (2025)](<https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766>)
+- [ASRA · Spinal epidural haematoma, recognition and urgent assessment](<https://asra.com/the-asra-family/special-interest-groups/education-in-regional-anesthesia-sig/education-in-regional-anesthesia-sig-article/legacy-b-blog-posts/2021/08/20/spinal-epidural-hematoma-a-problem-based-learning-discussion>)
 
 ### Профілактика ВТЕ · операція при низькоенергетичному переломі стегна / VTE prevention · fragility hip fracture surgery
 
@@ -656,6 +679,7 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 - [NICE NG89 §§ 1.11.2–1.11.10](<https://www.nice.org.uk/guidance/ng89/resources/venous-thromboembolism-in-over16s-reducing-the-risk-of-hospitalacquired-deep-vein-thrombosis-or-pulmonary-embolism-pdf-1837703092165#page=20>)
 - [NICE CG124 §§ 1.1–1.2](<https://www.nice.org.uk/guidance/CG124/chapter/recommendations>)
 - [ARIXTRA · DailyMed §§ 2.2, 2.4–2.5, Tables 1–3, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d3b30c68-cf45-4b46-8ba6-72090f7ba01a>)
+- [ASRA · Regional anaesthesia and antithrombotics, 5th edition (2025)](<https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766>)
 
 ### Анемія перед великою ортопедичною операцією / Anaemia before major orthopaedic surgery
 
@@ -791,7 +815,7 @@ Hb вводьте у г/л. Наприклад, 9 г/дл = 90 г/л. Розра
 
 Кожне «так» дає 1 бал, крім останнього критерію (−2). Від 2 балів ТГВ імовірний. Шкала не визначає потреби в тромбопрофілактиці.<br>Each yes adds 1 except the last criterion (−2). DVT is likely at ≥2. This score does not assess the need for thromboprophylaxis.
 
-- [NICE NG158 · Tables 1–2 and diagnostic pathways](<https://www.nice.org.uk/guidance/ng158/chapter/Recommendations>)
+- [NICE NG158 · Tables 1–2 and diagnostic pathways](<https://www.nice.org.uk/guidance/ng158/resources/venous-thromboembolic-diseases-diagnosis-management-and-thrombophilia-testing-pdf-66141847001797#page=6>)
 - [NHS Borders · Calf measurement](<https://admin.rightdecisions.scot.nhs.uk/nhs-borders-clinical-guidelines/ambulatory-care/deep-venous-thrombosis-ambulatory-care-plan/>)
 - [Silveira et al. · Inpatient limitations](<https://pubmed.ncbi.nlm.nih.gov/25985219/>)
 
@@ -801,7 +825,7 @@ Hb вводьте у г/л. Наприклад, 9 г/дл = 90 г/л. Розра
 
 За «так» у перших двох пунктах по 3 бали, у наступних трьох по 1,5, в останніх двох по 1. ТЕЛА ймовірна при >4 балах.<br>Each yes scores 3 for the first two, 1.5 for the next three and 1 for the last two. PE is likely at >4.
 
-- [NICE NG158 · Tables 1–2 and diagnostic pathways](<https://www.nice.org.uk/guidance/ng158/chapter/Recommendations>)
+- [NICE NG158 · Tables 1–2 and diagnostic pathways](<https://www.nice.org.uk/guidance/ng158/resources/venous-thromboembolic-diseases-diagnosis-management-and-thrombophilia-testing-pdf-66141847001797#page=6>)
 - [Wells in trauma · clinical limitations](<https://pubmed.ncbi.nlm.nih.gov/33608103/>)
 
 ### Apfel · післяопераційна нудота й блювання / Apfel · postoperative nausea and vomiting
@@ -857,7 +881,8 @@ Cockcroft–Gault. Перша доза через 12–24 год лише піс
 
 Менше з 4,5 мг/кг та 300 мг. Використовуйте найменшу ефективну дозу.<br>Lower of 4.5 mg/kg or 300 mg. Use the lowest effective dose.
 
-- [DailyMed · Lidocaine](<https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=2c6107e2-adf9-4096-8385-299e14e3102b&type=display>)
+- [DailyMed · Lidocaine](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cffda6fc-7e85-4c48-9623-2551d3552d7d>)
+- [ASRA · LAST checklist](<https://asra.com/news-publications/asra-updates/blog-landing/guidelines/2020/11/01/checklist-for-treatment-of-local-anesthetic-systemic-toxicity>)
 
 ### Швидкість інфузії / Infusion rate
 
@@ -1320,7 +1345,7 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 
 ### Рифампіцин / Rifampicin
 
-При інфекції імплантата обов’язковий активний препарат-партнер. Індукція ферментів послаблює дію варфарину та гормональної контрацепції. Перевірте всі взаємодії.<br>An active companion is mandatory in implant infection. Enzyme induction reduces warfarin and hormonal contraceptive effects. Check all interactions.
+При інфекції імплантата обов’язковий активний препарат-партнер. Індукція ферментів послаблює дію варфарину та гормональної контрацепції. Перевірте всі взаємодії. Уникайте поєднання рифампіцину з апіксабаном або ривароксабаном через зниження антикоагулянтного ефекту. За потреби узгодьте альтернативу до першої дози.<br>An active companion is mandatory in implant infection. Enzyme induction reduces warfarin and hormonal contraceptive effects. Check all interactions. Avoid combining rifampicin with apixaban or rivaroxaban because anticoagulant exposure falls. Arrange an alternative before the first dose if needed.
 
 | Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
 |---|---|---|---|---|
@@ -1510,7 +1535,7 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 
 ### Кальцію глюконат / Calcium gluconate
 
-Гіперкальціємія та лікування цефтріаксоном у віці до 28 днів включно. Не змішуйте з цефтріаксоном, фосфатами чи бікарбонатом. Серцеві глікозиди підвищують ризик аритмії.<br>Contraindicated in hypercalcaemia and with ceftriaxone at age 28 days or younger. Avoid mixing with ceftriaxone, phosphate or bicarbonate. Cardiac glycosides increase arrhythmia risk.
+Протипоказаний при гіперкальціємії або одночасній терапії цефтріаксоном у віці ≤28 днів. У віці >28 днів вводьте ці препарати послідовно з ретельним промиванням системи сумісним розчином. Спільне введення через Y-конектор заборонене в будь-якому віці. Не змішуйте з фосфатами чи бікарбонатом. Уникайте поєднання із серцевими глікозидами через ризик аритмії.<br>Contraindicated in hypercalcaemia or during ceftriaxone therapy at age ≤28 days. At >28 days give these drugs sequentially with a thorough compatible flush between infusions. Never co-infuse through a Y-site at any age. Do not mix with phosphate or bicarbonate. Avoid cardiac glycoside coadministration because of arrhythmia risk.
 
 | Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
 |---|---|---|---|---|
@@ -1535,7 +1560,7 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 
 | Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
 |---|---|---|---|---|
-| Кульшовий або колінний суглоб, профілактика за інструкцією США<br>Hip or knee replacement, US prophylaxis regimen | SC | Після гемостазу через 12–24 год почніть 30 мг кожні 12 год, зазвичай 7–10 днів. При CrCl &lt;30 мл/хв давайте 30 мг кожні 24 год.<br>At 12–24 h after surgery once haemostasis is established start 30 mg every 12 h, usually for 7–10 days. At CrCl &lt;30 mL/min use 30 mg every 24 h. | — | [LOVENOX · DailyMed §§ 2.2–2.3, 4–5, 8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5017a927-2a24-4f27-89f9-27c805bf7d59>) |
+| Кульшовий або колінний суглоб, профілактика за інструкцією США<br>Hip or knee replacement, US prophylaxis regimen | SC | Після гемостазу через 12–24 год почніть 30 мг кожні 12 год, зазвичай 7–10 днів. При CrCl &lt;30 мл/хв давайте 30 мг кожні 24 год. Додаткові умови для схеми двічі на добу після нейроаксіальної блокади. Перша доза наступного дня, ≥12 год після пункції та ≥4 год після видалення катетера. Не починайте з катетером на місці.<br>At 12–24 h after surgery once haemostasis is established start 30 mg every 12 h, usually for 7–10 days. At CrCl &lt;30 mL/min use 30 mg every 24 h. Additional conditions for twice-daily dosing after neuraxial block. Start the following day, ≥12 h after placement and ≥4 h after catheter removal. Remove the catheter before starting. | — | [LOVENOX · DailyMed §§ 2.2–2.3, 4–5, 8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5017a927-2a24-4f27-89f9-27c805bf7d59>)<br>[ASRA · Regional anaesthesia and antithrombotics, 5th edition (2025)](<https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766>) |
 | Гострий ТГВ, перехід на варфарин, CrCl ≥30 мл/хв<br>Acute DVT, bridging to warfarin, CrCl ≥30 mL/min | SC | 1 мг/кг кожні 12 год. Поєднуйте з варфарином щонайменше 5 днів і до МНВ 2–3. При CrCl &lt;30 мл/хв інтервал становить 24 год.<br>1 mg/kg every 12 h. Overlap with warfarin for at least 5 days and until INR 2–3. If CrCl &lt;30 mL/min use a 24 h interval. | За масою / Weight | [LOVENOX · DailyMed §§ 2.2–2.3, 4–5, 8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5017a927-2a24-4f27-89f9-27c805bf7d59>) |
 | Лікування ВТЕ · До 3 місяців · лише доношені<br>VTE treatment · Under 3 months · term infants only | SC | Початкова доза 1,5–1,7 мг/кг підшкірно кожні 12 год. Перший пік анти-Ха зазвичай через 4 год після 2-ї або 3-ї дози, ціль 0,5–1 МО/мл. Далі титруйте за таблицею 8. Розрахунок без округлення. Звірте округлення до цілого мг за ASH/ISTH із протоколом дитячої гематології.<br>Initially 1.5–1.7 mg/kg SC every 12 h. Check first peak anti-Xa usually 4 h after dose 2 or 3, target 0.5–1 IU/mL. Then titrate per table 8. The calculation is unrounded. Reconcile ASH/ISTH rounding up to a whole mg with the paediatric haematology protocol. | За масою / Weight | [ASH/ISTH · updated paediatric VTE guidelines, tables 7–8 (2025)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12235321/>) |
 | Лікування ВТЕ · Від 3 до &lt;12 місяців<br>VTE treatment · 3 to &lt;12 months | SC | Початкова доза 1–1,5 мг/кг підшкірно кожні 12 год. Перший пік анти-Ха зазвичай через 4 год після 2-ї або 3-ї дози, ціль 0,5–1 МО/мл. Далі титруйте за таблицею 8. Розрахунок без округлення. Звірте округлення до цілого мг за ASH/ISTH із протоколом дитячої гематології.<br>Initially 1–1.5 mg/kg SC every 12 h. Check first peak anti-Xa usually 4 h after dose 2 or 3, target 0.5–1 IU/mL. Then titrate per table 8. The calculation is unrounded. Reconcile ASH/ISTH rounding up to a whole mg with the paediatric haematology protocol. | За масою / Weight | [ASH/ISTH · updated paediatric VTE guidelines, tables 7–8 (2025)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12235321/>) |
@@ -1548,7 +1573,7 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 
 | Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
 |---|---|---|---|---|
-| Початок після ендопротезування кульшового суглоба<br>Postoperative start after hip replacement | SC | 2500 МО одноразово через 4–8 год після операції або пізніше після гемостазу. З наступного дня 5000 МО раз на добу, перерва до другої дози ≥6 год. Зазвичай 5–10 днів.<br>2500 IU once 4–8 h after surgery or later when haemostasis is secure. From the next day give 5000 IU daily with ≥6 h between the first two doses. Usually 5–10 days. | — | [FRAGMIN · DailyMed §§ 2.2, 2.4–2.5, Tables 2, 5, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23527b8b-9b28-4e6d-9751-33b143975ac7>) |
+| Початок після ендопротезування кульшового суглоба<br>Postoperative start after hip replacement | SC | Початок після операції за інструкцією США. Після гемостазу 2500 МО одноразово через 4–8 год або пізніше. З наступного дня 5000 МО раз на добу, зазвичай курс 5–10 днів. Без нейроаксіальної процедури між першими двома дозами ≥6 год. Після нейроаксіальної процедури за ASRA від пункції до першої дози ≥12 год, між першими двома дозами ≥24 год. За нормальної функції нирок до встановлення або видалення катетера за інструкцією FRAGMIN витримайте ≥12 год після 2500 МО чи ≥15 год після 5000 МО. Після видалення до наступної дози ≥4 год. За наявности катетера не додавайте інших засобів, що впливають на гемостаз.<br>US postoperative start. Once haemostasis is secure give 2500 IU once at 4–8 h or later. From the following day give 5000 IU daily, usual course 5–10 days. Without neuraxial procedures allow ≥6 h between doses one and two. After neuraxial procedures ASRA requires ≥12 h from placement to first dose and ≥24 h between doses one and two. With normal renal function the FRAGMIN label requires ≥12 h after 2500 IU or ≥15 h after 5000 IU before catheter placement or removal. Wait ≥4 h after removal before redosing. Avoid other drugs affecting haemostasis with a catheter in place. | — | [FRAGMIN · DailyMed §§ 2.2, 2.4–2.5, Tables 2, 5, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23527b8b-9b28-4e6d-9751-33b143975ac7>)<br>[ASRA · Regional anaesthesia and antithrombotics, 5th edition (2025)](<https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766>) |
 | Симптомна ВТЕ, від народження до 2 років при гестації ≥35 тижнів<br>Symptomatic VTE, birth to &lt;2 years, gestation ≥35 weeks | SC | Почніть із 150 МО/кг двічі на добу. Подальші дози й тривалість визначає дитячий гематолог за анти-Ха та перебігом ВТЕ.<br>Start at 150 IU/kg twice daily. Paediatric haematology guides subsequent doses and duration by anti-Xa and VTE course. | За масою / Weight | [FRAGMIN · DailyMed §§ 2.2, 2.4–2.5, Tables 2, 5, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23527b8b-9b28-4e6d-9751-33b143975ac7>) |
 | Симптомна ВТЕ, від 2 до &lt;8 років<br>Symptomatic VTE, 2 to &lt;8 years | SC | Почніть із 125 МО/кг двічі на добу. Подальші дози й тривалість визначає дитячий гематолог за анти-Ха та перебігом ВТЕ.<br>Start at 125 IU/kg twice daily. Paediatric haematology guides subsequent doses and duration by anti-Xa and VTE course. | За масою / Weight | [FRAGMIN · DailyMed §§ 2.2, 2.4–2.5, Tables 2, 5, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23527b8b-9b28-4e6d-9751-33b143975ac7>) |
 | Симптомна ВТЕ, від 8 до &lt;17 років<br>Symptomatic VTE, 8 to &lt;17 years | SC | Почніть із 100 МО/кг двічі на добу. Подальші дози й тривалість визначає дитячий гематолог за анти-Ха та перебігом ВТЕ.<br>Start at 100 IU/kg twice daily. Paediatric haematology guides subsequent doses and duration by anti-Xa and VTE course. | За масою / Weight | [FRAGMIN · DailyMed §§ 2.2, 2.4–2.5, Tables 2, 5, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23527b8b-9b28-4e6d-9751-33b143975ac7>) |
@@ -1574,7 +1599,7 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 
 ### Ривароксабан / Rivaroxaban
 
-Активна кровотеча. Уникайте сильних подвійних інгібіторів чи індукторів CYP3A та P-gp. Інші антикоагулянти посилюють кровотечу. При CrCl від 15 до &lt;80 мл/хв уникайте одночасного блокування P-gp і помірного пригнічення CYP3A (наприклад, еритроміцином), якщо очікувана користь не переважає ризик.<br>Active bleeding. Avoid potent combined CYP3A and P-gp inhibitors or inducers. Other anticoagulants compound bleeding. At CrCl 15 to &lt;80 mL/min avoid combined P-gp and moderate CYP3A inhibitors such as erythromycin unless benefit outweighs risk.
+Активна кровотеча. Уникайте сильних подвійних інгібіторів чи індукторів CYP3A та P-gp. Інші антикоагулянти посилюють кровотечу. При CrCl від 15 до &lt;80 мл/хв уникайте одночасного блокування P-gp і помірного пригнічення CYP3A (наприклад, еритроміцином), якщо очікувана користь не переважає ризик. Уникайте поєднання з рифампіцином через ризик тромбозу.<br>Active bleeding. Avoid potent combined CYP3A and P-gp inhibitors or inducers. Other anticoagulants compound bleeding. At CrCl 15 to &lt;80 mL/min avoid combined P-gp and moderate CYP3A inhibitors such as erythromycin unless benefit outweighs risk. Avoid rifampicin because of thrombotic risk.
 
 | Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
 |---|---|---|---|---|
@@ -1586,7 +1611,7 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 
 ### Апіксабан / Apixaban
 
-Активна кровотеча. При дозі 2,5 мг двічі на добу уникайте одночасного приймання сильних подвійних інгібіторів P-gp і CYP3A4. Уникайте сильних індукторів обох шляхів.<br>Active bleeding. At 2.5 mg twice daily avoid combined strong P-gp and CYP3A4 inhibitors. Avoid strong dual inducers.
+Активна кровотеча. При дозі 2,5 мг двічі на добу уникайте одночасного приймання сильних подвійних інгібіторів P-gp і CYP3A4. Уникайте сильних індукторів обох шляхів. Уникайте поєднання з рифампіцином через ризик тромбозу.<br>Active bleeding. At 2.5 mg twice daily avoid combined strong P-gp and CYP3A4 inhibitors. Avoid strong dual inducers. Avoid rifampicin because of thrombotic risk.
 
 | Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
 |---|---|---|---|---|
@@ -1615,7 +1640,7 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 
 ### Варфарин / Warfarin
 
-Активна кровотеча, вагітність при лікуванні ВТЕ, спінальна пункція під антикоагуляцією. Антибіотики та протигрибкові засоби можуть змінити МНВ.<br>Active bleeding, pregnancy for VTE treatment and spinal puncture during anticoagulation. Antibiotics and antifungals can alter INR.
+Активна кровотеча, вагітність при лікуванні ВТЕ, спінальна пункція під антикоагуляцією. Антибіотики та протигрибкові засоби можуть змінити МНВ. При гострій ГІТ до відновлення тромбоцитів не починайте варфарин через ризик венозної гангрени кінцівки.<br>Active bleeding, pregnancy for VTE treatment and spinal puncture during anticoagulation. Antibiotics and antifungals can alter INR. In acute HIT defer warfarin until platelet recovery because of the risk of venous limb gangrene.
 
 | Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
 |---|---|---|---|---|

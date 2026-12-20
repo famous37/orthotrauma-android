@@ -1,6 +1,14 @@
 package com.drshlemko.orthotrauma
 
 import android.content.Context
+import android.graphics.BitmapFactory
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.produceState
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.LocalContext
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.background
@@ -153,7 +161,7 @@ private fun JSONObject.study(): GuideStudy? {
         optInt("afterStep", 0), optString("kind") == "operative")
 }
 
-internal data class GuideCase(val question: LibraryText, val answer: LibraryText)
+internal data class GuideCase(val question: LibraryText, val answer: LibraryText, val evidence: List<Int> = emptyList())
 internal data class GuideSection(
     override val title: LibraryText,
     val body: LibraryText,
@@ -321,8 +329,8 @@ internal data class LibraryItem(
     }
 }
 
-private fun JSONObject.evidenceIndices(): List<Int> =
-    optJSONArray("evidence")?.let { indices -> List(indices.length()) { indices.getInt(it) } }.orEmpty()
+private fun JSONObject.evidenceIndices(field: String = "evidence"): List<Int> =
+    optJSONArray(field)?.let { indices -> List(indices.length()) { indices.getInt(it) } }.orEmpty()
 
 internal fun JSONArray.strings() = List(length()) { getString(it) }
 internal fun <T> JSONArray.mapObjects(transform: (JSONObject) -> T) =
@@ -375,7 +383,7 @@ internal fun loadLibrary(context: Context): ClinicalLibrary {
         val pivots = obj.optJSONArray("pivot")?.mapObjects {
             GuidePivot(it.localized("trigger"), it.localized("action"), it.getInt("section"), it.evidenceIndices())
         }.orEmpty()
-        val example = obj.optJSONObject("case")?.let { GuideCase(it.localized("question"), it.localized("answer")) }
+        val example = obj.optJSONObject("case")?.let { GuideCase(it.localized("question"), it.localized("answer"), obj.evidenceIndices("caseEvidence")) }
         val body = buildString {
             onCall.forEach { append(" ").append(it.action.both()) }
             decision.forEach { append(" ").append(it.both()) }
@@ -677,7 +685,7 @@ internal fun OfflineReader(
         }
     }
     if (showIndex) {
-        ReaderIndex(labels, current, uk, { showIndex = false }) { index ->
+        ReaderIndex(labels, current, uk, guide, entry.title, pictures, { showIndex = false }) { index ->
             showIndex = false
             jump(index)
         }
@@ -857,7 +865,19 @@ internal fun OfflineReader(
                                 Text(if (expanded) (if (uk) "Згорнути розбір" else "Collapse discussion")
                                     else (if (uk) "Тактика й обґрунтування" else "Management and rationale"))
                             }
-                            if (expanded) Text(example.answer.get(lang), style = type.bodyLarge)
+                            if (expanded) {
+                                SelectionContainer { Text(example.answer.get(lang), style = type.bodyLarge) }
+                                example.evidence.forEach { number ->
+                                    val ref = guide.sources.getOrNull(number)
+                                    if (ref != null) TextButton(onClick = { onSource(ref.url) },
+                                        modifier = Modifier.fillMaxWidth()) {
+                                        Text("${number + 1}", color = colors.onSurfaceVariant)
+                                        Spacer(Modifier.width(10.dp))
+                                        Text(ref.label, Modifier.weight(1f), style = type.bodyMedium)
+                                        OrthoIcon(R.drawable.ic_external, null, size = 17.dp)
+                                    }
+                                }
+                            }
                         }
                     }
                 }
@@ -881,40 +901,97 @@ internal fun OfflineReader(
 }
 
 @Composable
+private fun GalleryPreview(item: GuideDestination) {
+    val id = item.image ?: return
+    val bounds = Modifier.size(78.dp, 60.dp).clip(RoundedCornerShape(8.dp))
+        .background(MaterialTheme.colorScheme.surfaceVariant)
+    if (item.plate != null) {
+        Image(painterResource(id), null, bounds)
+    } else {
+        // Decode only a sampled thumbnail, off the UI thread. The viewer still
+        // opens the unmodified full study and has its usual zoom and comparison.
+        val resources = LocalContext.current.resources
+        val preview by produceState<ImageBitmap?>(null, id, resources) {
+            value = withContext(Dispatchers.IO) {
+                val options = BitmapFactory.Options().apply { inScaled = false; inSampleSize = 4 }
+                BitmapFactory.decodeResource(resources, id, options)?.asImageBitmap()
+            }
+        }
+        val ready = preview
+        if (ready == null) Box(bounds) else Image(ready, null, bounds)
+    }
+}
+
+@Composable
 private fun ReaderIndex(labels: List<String>, current: Int, uk: Boolean,
+                        guide: Guide, title: LibraryText, pictures: List<PictureOption>,
                         close: () -> Unit, choose: (Int) -> Unit) {
     val colors = MaterialTheme.colorScheme
+    val lang = if (uk) "uk" else "en"
+    val directory = remember(guide, title) { guide.directory(title) }
+    val count = directory.count { it.image != null }
+    // Keep free text in memory only, including when the dialog is dismissed.
+    var query by remember { mutableStateOf("") }
+    var gallery by rememberSaveable { mutableStateOf(false) }
+    var preview by rememberSaveable { mutableStateOf<Int?>(null) }
+    val matches = remember(directory, query, gallery) { directory.guideMatches(query, gallery) }
     val list = rememberLazyListState(initialFirstVisibleItemIndex = (current - 1).coerceAtLeast(0))
+    LaunchedEffect(query, gallery) {
+        list.scrollToItem(if (query.isBlank() && !gallery) (current - 1).coerceAtLeast(0) else 0)
+    }
     Dialog(onDismissRequest = close, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.safeDrawingPadding().padding(12.dp).widthIn(max = 540.dp)
-            .fillMaxWidth().fillMaxHeight(.82f), shape = MaterialTheme.shapes.large) {
+            .fillMaxWidth().fillMaxHeight(.9f), shape = MaterialTheme.shapes.large) {
             Column {
-                Row(Modifier.fillMaxWidth().padding(start = 18.dp, end = 6.dp),
+                Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(5.dp),
                     verticalAlignment = Alignment.CenterVertically) {
                     Text(if (uk) "Зміст" else "Contents", Modifier.weight(1f),
                         style = MaterialTheme.typography.titleMedium)
+                    if (count > 0) OrthoChoiceChip(gallery, { gallery = !gallery }) {
+                        Text((if (uk) "Ілюстрації" else "Figures") + " · " + count)
+                    }
                     IconButton(onClick = close) {
                         OrthoIcon(R.drawable.ic_close, if (uk) "Закрити" else "Close")
                     }
                 }
+                Box(Modifier.padding(start = 12.dp, end = 12.dp, bottom = 8.dp)) {
+                    OrthoSearchField(query, { query = it }, if (uk) "Пошук у статті" else "Search this guide", lang)
+                }
                 HorizontalDivider()
                 LazyColumn(Modifier.weight(1f), state = list, contentPadding = PaddingValues(6.dp)) {
-                    items(labels.size) { index ->
-                        val active = index == current
+                    if (matches.isEmpty()) item {
+                        Text(if (uk) "Збігів немає" else "No matches", Modifier.padding(12.dp),
+                            color = colors.onSurfaceVariant)
+                    }
+                    items(matches, key = { it.position }) { item ->
+                        val index = item.position
+                        val active = !gallery && index == current
                         Row(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium)
                             .background(if (active) colors.primaryContainer else Color.Transparent)
-                            .semantics { selected = active }.clickable { choose(index) }
-                            .heightIn(min = 48.dp).padding(horizontal = 12.dp, vertical = 10.dp),
+                            .semantics { selected = active }.clickable(role = Role.Button) {
+                                if (gallery) preview = index else choose(index)
+                            }.heightIn(min = 48.dp).padding(horizontal = 12.dp, vertical = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            if (index == 0) OrthoIcon(R.drawable.ic_up, null, tint = colors.primary)
+                            if (gallery) GalleryPreview(item)
+                            else if (index == 0) OrthoIcon(R.drawable.ic_up, null, tint = colors.primary)
                             else Text(index.toString().padStart(2, '0'),
                                 color = colors.primary, style = MaterialTheme.typography.labelLarge)
-                            Text(labels[index], style = MaterialTheme.typography.bodyLarge,
+                            val label = if (gallery) item.imageTitle?.get(lang) else null
+                            Text(label ?: labels[index], modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge,
                                 fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal)
+                            if (gallery) OrthoIcon(R.drawable.ic_zoom_in, null, tint = colors.primary, size = 18.dp)
                         }
                     }
                 }
             }
+        }
+        val selectedImage = preview?.let { directory.getOrNull(it) }
+        if (selectedImage?.image != null) {
+            val id = selectedImage.image
+            StudyViewer(painterResource(id), selectedImage.imageTitle?.get(lang).orEmpty(),
+                uk, id, pictures, selectedImage.plate) { preview = null }
         }
     }
 }

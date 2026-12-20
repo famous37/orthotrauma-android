@@ -44,11 +44,6 @@ body{padding-inline:16px}
 #rx .rx-row strong{font-size:1.0625rem;line-height:1.41}
 #rx .rx-row small{font-size:.875rem;line-height:1.43;margin-top:0}
 #rx .rx-row .rx-arrow{color:var(--muted)}
-/* Keep initial rows eager. Skip offscreen text layout only in the two long
-   result lists. A typical name and subtitle occupy 2.75rem plus card padding. */
-@supports (contain-intrinsic-block-size:auto 2.75rem){
- #rx .native-defer > .rx-row:nth-child(n+14){
-  content-visibility:auto;contain-intrinsic-block-size:auto 2.75rem
- }
-}
+/* Measure every medication row before hit testing. Estimated heights can
+   shift wrapped drug names under a tap at large text sizes on narrow screens. */
 @media (prefers-reduced-motion:reduce){#rx *{transition:none;animation:none}}
