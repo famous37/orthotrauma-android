@@ -371,14 +371,26 @@ def run():
     capture("Налаштування", "19-menu")
     tap("Налаштування")
     nodes = capture("Оформлення", "20-settings")
-    nodes, measure = seek(nodes, "Виміряти кадри")
-    click(measure)
-    capture("Зупинити", "20a-sampling")
-    shell("input", "swipe", x, int(height*.71), x, int(height*.58), 440)
-    time.sleep(.6)
-    nodes, stop = seek(frame(), "Зупинити")
-    click(stop)
-    capture("Виміряти кадри", "20b-frames")
+    assert find(nodes,"Плавність інтерфейсу","Виміряти кадри") is None
+    nodes, _ = seek(nodes, "Керування")
+    assert find(nodes, "Режим лівої руки") is not None
+    assert find(nodes, "Плавність інтерфейсу","Виміряти кадри") is None
+    snapshot("20a-controls")
+    # Reading an About card needs no tap. Its last line can sit below the
+    # central hit-test band at the end of the list on compact displays.
+    for _ in range(5):
+        if find(nodes, "Лікар-ортопед-травматолог · розробник застосунку", prefix=True) is not None:
+            break
+        areas = [rect(n) for n in nodes if n.get("scrollable") == "true"]
+        left, top, right, bottom = max(areas, key=lambda r:(r[2]-r[0])*(r[3]-r[1]))
+        x = (left + right) // 2
+        shell("input","swipe",x,top+int(.72*(bottom-top)),x,top+int(.46*(bottom-top)),570)
+        time.sleep(.6)
+        nodes = frame()
+    assert find(nodes,"Dr. Vasyl Shlemko") is not None
+    assert find(nodes,"Лікар-ортопед-травматолог · розробник застосунку",prefix=True) is not None
+    snapshot("20b-about")
+    print("PASS controls follow font settings, developer visible, no frame meter",flush=True)
     go_back()
     tap("Шкали й калькулятори")
     tap("SI")

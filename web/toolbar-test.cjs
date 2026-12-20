@@ -74,9 +74,6 @@ module.exports=async function checkBars(browser,url){
     }
     await page.evaluate(()=>scrollBy(0,320));await check(true);
     if(path==='meds/d/amisulpride-iv'||path==='meds/p/dfu'){
-     const output='review/compact-'+path.split('/').pop()+'-'+lang+'-'+theme;
-     require('node:fs').mkdirSync('review',{recursive:true});
-     await page.screenshot({path:output+'.png'});
      assert.equal(await page.locator('.rx-compact .rx-back').count(),1);
      assert.equal(await page.locator('.rx-compact .rx-pin').count(),1);
      assert.ok(await page.locator('.rx-compact').evaluate(e=>e.scrollWidth<=e.clientWidth+1));
@@ -84,6 +81,21 @@ module.exports=async function checkBars(browser,url){
     await page.evaluate(()=>scrollBy(0,-6));await check(true);
     await page.evaluate(()=>scrollBy(0,-40));await check(false);
     await page.evaluate(()=>scrollTo(0,0));await check(false);
+    if(path==='meds/d/amisulpride-iv'||path==='meds/p/dfu'){
+     const folder=require('node:path').resolve(__dirname,'..','review');
+     require('node:fs').mkdirSync(folder,{recursive:true});
+     await page.evaluate(()=>document.documentElement.style.setProperty('--safe-top','0px'));
+     await settle();
+     await page.evaluate(()=>scrollTo(0,430));
+     await page.waitForSelector('body.dock-away .rx-compact');
+     await settle();
+     const bounds=await page.locator('.rx-compact').boundingBox();
+     assert.ok(bounds && Math.abs(bounds.y-4)<1,JSON.stringify({path,lang,theme,bounds}));
+     await page.screenshot({path:folder+'/compact-'+path.split('/').pop()+'-'+lang+'-'+theme+'.png'});
+     await page.evaluate(()=>scrollTo(0,0));
+     await page.waitForSelector('body:not(.dock-away)');
+     await settle();
+    }
    }
    assert.deepEqual(errors,[]);
    console.log('PASS toolbar hit targets, short drag, transparency, reverse and top',lang,theme);
