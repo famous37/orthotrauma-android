@@ -31,6 +31,7 @@ android {
   release {
    signingConfig = signingConfigs.findByName("permanent")
    isMinifyEnabled = true
+   isShrinkResources = true
    proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
   }
  }
