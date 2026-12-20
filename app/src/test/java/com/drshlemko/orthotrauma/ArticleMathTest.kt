@@ -24,7 +24,7 @@ class ArticleMathTest {
     }
     @Test fun noDoseWithoutExplicitCheckOrOnMalformedPaste(){
         for(uk in listOf(true,false)){
-            for(id in listOf("adult-iv","adult-im","child-iv","child-im","pain","last","hip-adult","hip-child","polytrauma")){
+            for(id in listOf("adult-iv","adult-im","child-iv","child-im","pain","last","hip-adult","hip-child","glucose","polytrauma")){
                 val form=articleForm(id,uk)
                 val data=form.fields.map { articleNumber(it.low,uk) }
                 assertTrue(form.confirm.isNotBlank())
@@ -72,6 +72,18 @@ class ArticleMathTest {
         }
         assertNull(guideCalculation("spine","Tranexamic acid in major trauma"))
         assertEquals("crush",guideCalculation("article:crush","Urine output targets and fluid titration"))
+    }
+    @Test fun initialGlucoseVolumeOnlyAtVerifiedConcentrations(){
+        val title="Intracellular potassium shift and hypoglycaemia prevention"
+        assertEquals("glucose",guideCalculation("article:crush",title))
+        assertNull(guideCalculation("crush","Potassium and glucose surveillance after insulin"))
+        for((strength,volume) in mapOf("10" to "250","20" to "125","50" to "50")){
+            val result=check("glucose",strength)
+            assertTrue(result.value.contains("$strength% · $volume mL"))
+            assertTrue(result.value.endsWith("= 25 g"))
+            assertFalse(result.value.contains("mL/h"))
+        }
+        for(bad in listOf("5","25","40","10.0","020",""))assertFalse(check("glucose",bad).valid)
     }
     @Test fun haemodynamicsUrineAndPump(){
         assertTrue(check("spine","120","60").value.contains("80 mmHg"))

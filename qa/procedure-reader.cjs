@@ -94,7 +94,8 @@ const html=pathToFileURL(process.argv[2]||'web/OrthoTrauma-1.3.0-offline.html').
      require('node:fs').mkdirSync('review',{recursive:true});
      await p.screenshot({path:'review/article-'+id+'-'+lang+'-'+theme+'.png',animations:'disabled'});
     }
-    await fields.first().fill('7e1');
+    if(id==='glucose')await fields.first().selectOption('50');
+    else await fields.first().fill('7e1');
     assert.ok(await out.isHidden());
     if(await box.count())assert.ok(!await box.isChecked());
     await submit.click();
@@ -131,6 +132,7 @@ const html=pathToFileURL(process.argv[2]||'web/OrthoTrauma-1.3.0-offline.html').
      ['spine',['120','60'],/MAP ≈ 80/],['polytrauma',['50'],/6[.,]25 (мл|mL)/]]){
     await p.goto(html+'#article/'+id);
     await p.waitForSelector('.article-tool');
+    if(id==='crush')await run('glucose',['20'],/20% · 125 (мл|mL)/,true);
     await run(id,v,expected,true);
    }
    await p.goto(html+'#article/dislocations');
@@ -140,7 +142,7 @@ const html=pathToFileURL(process.argv[2]||'web/OrthoTrauma-1.3.0-offline.html').
    await p.goto(html+'#settings');
    assert.match(await p.locator('.developer-role').innerText(),/розробник|App Developer/);
    assert.ok(await p.evaluate(()=>!JSON.stringify(localStorage).includes('7e1')));
-   console.log('PASS 11 article calculations, invalidation, ketamine routes, diagrams, return and credit',lang,theme);
+   console.log('PASS 12 article calculations, invalidation, ketamine routes, diagrams, return and credit',lang,theme);
    await go('dose');
    const input=p.locator('.procedure-card input'),out=p.locator('output');
    await input.first().fill('25');await input.last().fill('20,1');

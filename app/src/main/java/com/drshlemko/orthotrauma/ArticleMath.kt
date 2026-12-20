@@ -76,6 +76,13 @@ internal fun articleForm(id: String, uk: Boolean): ArticleForm {
               "Stop local anaesthetic, call for help and support ventilation immediately. Initial treatment from 1 month. Weight-based regimen through 70 kg inclusive."),
             listOf(kg(2.5,200.0)),t("Звірено 20% емульсію та масу. Початковий болюс ще не введено.",
               "20% emulsion and weight verified. Initial bolus not yet given."))
+        "glucose" -> ArticleForm(t("Глюкоза · об’єм для 25 г","Glucose · volume for 25 g"),
+            t("Гіперкаліємія в дорослих. Лише початкові 25 г глюкози за призначеною схемою з інсуліном. Оберіть одну концентрацію з етикетки. Цей розрахунок не охоплює подальшу профілактику гіпоглікемії.",
+              "Adult hyperkalaemia. Initial 25 g of glucose in a prescribed insulin–glucose regimen only. Choose one concentration from the label. Excludes the subsequent infusion to prevent hypoglycaemia."),
+            listOf(choices(t("Концентрація глюкози, % (г/100 мл)","Glucose concentration, % (g/100 mL)"),10,20,50)),
+            t("Перевірено глікемію, призначення та етикетку. Гіпоглікемії немає. Початкову інфузію ще не розпочато.",
+              "Blood glucose, prescription and label checked. No hypoglycaemia. Initial infusion not yet started."),
+            "UK Kidney Association · 16.3","https://guidelines.ukkidney.org/hyperkalaemia/11-1-ii-hyperkalaemia-in-hospital/11-1-4-ii-hyperkalaemia-in-hospital-16-1-16-6/")
         "crush" -> ArticleForm(t("Діурез при рабдоміолізі","Urine output in rhabdomyolysis"),
             t("Дорослі після контролю кровотечі. Введіть об’єм сечі за точно виміряний інтервал. Перевірте прохідність катетера.",
               "Adults after haemorrhage control. Use the urine collected during a timed interval. Check catheter patency."),
@@ -136,6 +143,18 @@ internal fun articleResult(id: String,uk: Boolean,raw: List<String>,confirmed: B
             ArticleAnswer("MAP ≈ "+f((a+2*b)/3,1)+" "+t("мм рт. ст.","mmHg"),
                 "("+f(a)+" + 2 × "+f(b)+") ÷ 3\n"+t("За гострої травми спинного мозку узгодьте мету з реаніматологом. Саме число не визначає дозу вазопресора.",
                 "Agree the goal for acute cord injury with critical care. MAP alone cannot determine vasopressor dose."))
+        }
+        "glucose" -> {
+            val g=t("г","g")
+            val volume=25*100/a
+            val warning=when(a.toInt()){
+                10 -> t("Врахуйте весь об’єм у балансі рідини.","Include this entire volume in the fluid balance.")
+                20 -> t("У 100 мл цього розчину лише 20 г.","A 100 mL bottle provides only 20 g.")
+                else -> t("Високий ризик ушкодження при екстравазації.","High risk of tissue injury with extravasation.")
+            }
+            ArticleAnswer(t("Глюкоза ","Glucose ")+f(a)+"% · "+f(volume)+" $ml\n"+f(a)+" $g / 100 $ml × "+f(volume)+" $ml = 25 $g",
+                warning+" "+t("Звірте венозний доступ і швидкість за місцевим протоколом. Дозу інсуліну перевірте вдвох. Контролюйте глікемію й калій за окремими графіками.",
+                "Verify access and infusion rate against the local protocol. Double-check the insulin dose independently. Monitor glucose and potassium on separate schedules."))
         }
         "crush" -> {
             val rate=values[1]*60/values[2]
@@ -235,6 +254,7 @@ internal fun sedationCharts(uk:Boolean): List<TimeChart> {
 // never silently place a medication calculator on a different section.
 internal fun guideCalculation(article:String,section:String):String? = when(article.removePrefix("article:") to section) {
     "spine" to "Mean arterial pressure targets" -> "spine"
+    "crush" to "Intracellular potassium shift and hypoglycaemia prevention" -> "glucose"
     "crush" to "Urine output targets and fluid titration" -> "crush"
     "polytrauma" to "Tranexamic acid in major trauma" -> "polytrauma"
     else -> null
