@@ -962,5 +962,59 @@ globalThis.MedicationReader=(()=>{
   group.onchange=()=>{state[groupKey]=group.value;update()};
   add(root,query,add(E('div',null,'rx-filter'),group,fav),launch,list);update();
  }
- return {paint,togglePin,hasPin:key=>pins.has(key)};
+// Paths match the 24 dp Android vector resources.
+const vectors={
+ back:'M20.5 12H3.5M11 4.5L3.5 12L11 19.5',
+ search:'M3 10.5A7.5 7.5 0 1 1 18 10.5A7.5 7.5 0 1 1 3 10.5ZM15.9 15.9L21 21',
+ bookmark:'M5 5.5Q5 2.8 7.7 2.8H16.3Q19 2.8 19 5.5V20Q19 21.7 17.6 20.8L12 17.1L6.4 20.8Q5 21.7 5 20Z'
+};
+function glyph(name){
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');
+ svg.setAttribute('viewBox','0 0 24 24');
+ svg.setAttribute('aria-hidden','true');
+ svg.classList.add('native-icon');
+ path.setAttribute('d',vectors[name]);svg.append(path);return svg;
+}
+ let disposeHeading=()=>{};
+ function navigation(host,lang){
+  disposeHeading();
+  const root=host.firstElementChild,back=root.querySelector('.rx-back'),title=root.querySelector('h1');
+  const line=back.closest('.rx-line'),heading=E('div',null,'rx-heading'),slot=E('div',null,'rx-heading-slot');
+  const label=lang==='uk'?'Назад':'Back';
+  back.setAttribute('aria-label',label);
+  back.replaceChildren(glyph('back'));
+  heading.append(back,title);
+  const pin=root.querySelector('.rx-pin');
+  if(pin){
+   const sync=()=>pin.replaceChildren(glyph('bookmark'));
+   sync();pin.addEventListener('click',sync);heading.append(pin);
+  }
+  if(line&&!line.childElementCount)line.remove();
+  root.prepend(add(slot,heading));
+  for(const a of root.querySelectorAll('.rx-actions a')){
+   if(a.hash===back.hash || a.hash===location.hash)a.remove();
+  }
+  if(!/^#meds\/(d|p|t)\//.test(location.hash))return;
+  root.classList.add('rx-detail');
+  let frame=0,compact=false;
+  function update(){
+   frame=0;
+   const next=slot.getBoundingClientRect().bottom<=0;
+   if(next===compact)return;
+   compact=next;
+   slot.style.height=next?slot.offsetHeight+'px':'';
+   heading.classList.toggle('rx-compact',next);
+  }
+  function schedule(){if(!frame)frame=requestAnimationFrame(update)}
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',schedule);
+  schedule();
+  disposeHeading=()=>{
+   window.removeEventListener('scroll',schedule);
+   window.removeEventListener('resize',schedule);
+   cancelAnimationFrame(frame);
+   disposeHeading=()=>{};
+  };
+ }
+ return {paint,togglePin,hasPin:key=>pins.has(key),navigation,glyph,leave:()=>disposeHeading()};
 })();

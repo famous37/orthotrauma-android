@@ -657,7 +657,6 @@ internal fun OfflineReader(
     val pictures = remember(guides, entry.key) { pictureOptions(guides, entry.key) }
     val count = 2 + guide.parts.size + guide.sources.size + (if (guide.example == null) 0 else 1)
     val scroll = rememberArticlePosition(entry.key, count)
-    TrackList(scroll)
     ObserveDockScroll(scroll, onDock)
     val scope = rememberCoroutineScope()
     // Header, sections interleaved with studies, optional case, then the references heading.
@@ -691,21 +690,19 @@ internal fun OfflineReader(
             jump(index)
         }
     }
-    ReadingLayout(insets, bars, edge, toolbar = {
-        val backButton: @Composable () -> Unit = {
-            OrthoBack(lang, onBack, embedded = true)
-        }
+    val headingHeight = remember(scroll) { mutableIntStateOf(0) }
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+        val bookmark: @Composable () -> Unit = { FavoriteButton(title, favorite, lang, onToggle) }
         val previous: @Composable () -> Unit = {
-            IconButton(onClick = { jump(current - 1) }, enabled = current > 0) {
+            if (current > 0) IconButton(onClick = { jump(current - 1) }) {
                 OrthoIcon(R.drawable.ic_chevron, if (uk) "Попередній розділ" else "Previous section",
                     modifier = Modifier.rotate(180f))
             }
         }
-        val nextAndSave: @Composable () -> Unit = {
-            IconButton(onClick = { jump(current + 1) }, enabled = current < labels.lastIndex) {
+        val next: @Composable () -> Unit = {
+            if (current < labels.lastIndex) IconButton(onClick = { jump(current + 1) }) {
                 OrthoIcon(R.drawable.ic_chevron, if (uk) "Наступний розділ" else "Next section")
             }
-            FavoriteButton(title, favorite, lang, onToggle)
         }
         val contents: @Composable RowScope.() -> Unit = {
             BoxWithConstraints(Modifier.weight(1f), contentAlignment = Alignment.Center) {
@@ -740,22 +737,17 @@ internal fun OfflineReader(
                 }
             }
         }
-        ReadingPanels(edge, leading = {
-            backButton()
-            if (edge.gap == 0.dp) previous()
-            contents()
-        }, trailing = {
-            if (edge.gap > 0.dp) previous()
-            nextAndSave()
-        })
-    }) { travel, safe ->
-        LazyColumn(Modifier.weight(1f).widthIn(max = 760.dp).fillMaxWidth(),
-            state = scroll,
-            contentPadding = orthoScrollPadding(safe),
+        LazyColumn(Modifier.widthIn(max = 760.dp).fillMaxSize(),
+            state = scroll, contentPadding = orthoScrollPadding(insets),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item {
-                Spacer(Modifier.height(travel))
-                Text(title, Modifier.semantics { heading() }, style = type.headlineSmall)
+                DetailHeading(headingHeight, title, lang, onBack, bookmark) {
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        previous()
+                        contents()
+                        next()
+                    }
+                }
                 if (guide.decision.isNotEmpty()) {
                     Spacer(Modifier.height(12.dp))
                     ClinicalStart(entry.key,guide,lang, { jump(it) },onSource)
@@ -898,6 +890,15 @@ internal fun OfflineReader(
                 }
             }
         }
+        CompactActions(scroll, headingHeight, insets, bars, edge, leading = {
+            OrthoBack(lang, onBack, embedded = true)
+            if (edge.gap == 0.dp) previous()
+            contents()
+        }, trailing = {
+            if (edge.gap > 0.dp) previous()
+            next()
+            bookmark()
+        })
     }
 }
 

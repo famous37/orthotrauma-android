@@ -266,7 +266,8 @@ private val sections=listOf(
  LaunchedEffect(page) {
   if (page !in listOf("calculators", "atlas", "exam", "settings", "meds")) linkedFromArticle=false
  }
- val readingLayout = page == "reading" || activeTool != null
+ val readingLayout = page == "reading" || activeTool != null ||
+     (page == "meds" && medsNavigation.detail)
  var dockVisible by remember(page, immersive, activeTool) { mutableStateOf(true) }
  val webUri = remember(currentUrl) { currentUrl.toUri() }
  val webArticle = remember(webUri) { isReadingPath(webUri.path.orEmpty()) }
@@ -503,8 +504,8 @@ private val sections=listOf(
   topBar={
    if(!immersive) key(page, canCollapse, activeTool) {
     Box(Modifier.fillMaxWidth()
-      .then(if(page=="reading") Modifier else Modifier.panelShade(bg,atTop=true,progress=bars,
-        compactHeight=if(page=="web"&&canCollapse) webRowHeight else 0.dp))) {
+      .panelShade(bg,atTop=true,progress=bars,
+        compactHeight=if(page=="web"&&canCollapse) webRowHeight else 0.dp)) {
      val webPage=page=="web"
      val favoritePage=saved.any{it.url==currentUrl}
      val bookmarkIcon=if(favoritePage) R.drawable.ic_bookmark_on else R.drawable.ic_bookmark
@@ -884,7 +885,8 @@ private val sections=listOf(
    }
   } else if(page=="meds") {
    MedicationScreen(medsNavigation, lang, if(theme=="amoled") theme else if(dark) "dark" else "light",
-       fontPercent, padding, medsStart, linkedFromArticle, ::back) { context.openExternal(it) }
+       fontPercent, padding, medsStart, linkedFromArticle, barMode == BarMode.READING,
+       onDock = { dockVisible=it }, exit = ::back) { context.openExternal(it) }
   } else if(page=="atlas") {
    AtlasScreen(references, lang, padding, ::back, atlasSearch, initialSystem, favoriteIds, ::toggleFavorite) {
     context.openExternal(it)
@@ -1022,7 +1024,10 @@ private val sections=listOf(
       quickTools.forEach { tool -> FilledTonalButton(onClick={ openEntry(tool) }) { Text(tool.title.get(lang)) } }
      }
     }
-    val recent=if(access.track)access.recent.mapNotNull(entriesByKey::get).filter { it.key!=resume?.key && it !in quickTools } else emptyList()
+    val homePins=pinned.filter { it.key!=resume?.key && it !in quickTools }.take(4)
+    val recent=if(access.track)access.recent.mapNotNull(entriesByKey::get).filter {
+     it.key!=resume?.key && it !in quickTools && it !in homePins
+    } else emptyList()
     if(recent.isNotEmpty()){
      item {
       Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
@@ -1036,14 +1041,14 @@ private val sections=listOf(
       OrthoListRow(entry.icon,entry.title.get(lang),entry.rowSubtitle(lang)){openEntry(entry)}
      }
     }
-    if(pinned.isNotEmpty()) {
+    if(homePins.isNotEmpty()) {
      item {
       Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
        OrthoSectionHeading(t("Обране","Saved"),Modifier.weight(1f))
-       if (pinned.size > 4) TextButton(onClick={page="saved"}) { Text(t("Усі","View all")) }
+       if (pinned.size > homePins.size) TextButton(onClick={page="saved"}) { Text(t("Усі","View all")) }
       }
      }
-     libraryRows(pinned.take(4),favorites,lang,::openEntry,::toggleFavorite)
+     libraryRows(homePins,favorites,lang,::openEntry,::toggleFavorite)
     }
     }
    } else if (page=="browser") {

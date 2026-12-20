@@ -1,5 +1,6 @@
 package com.drshlemko.orthotrauma
 
+import android.view.MotionEvent
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
@@ -28,24 +29,52 @@ internal fun medicationBack(entry: String, current: String, hasHistory: Boolean)
     else -> MedicationBack.ENTRY // The WebView may have been recreated after a theme or language change.
 }
 
+internal fun medicationDetail(route: String): Boolean =
+    route.startsWith("meds/d/") || route.startsWith("meds/p/") || route.startsWith("meds/t/")
+
 internal class MedicationNavigation {
+    var detail by mutableStateOf(false)
+        private set
     private var active: WebView? = null
     var showTop by mutableStateOf(false)
         private set
 
-    fun attach(view: WebView) {
+    private var motion: WebDockMotion? = null
+    fun changeRoute(route: String) {
+        motion?.reset()
+        detail = medicationDetail(route)
+    }
+
+    fun attach(frame: BrowserFrame, view: WebView, route: String, dock: (Boolean) -> Unit) {
         active = view
         showTop = false
         val action = WebScrollAction(view) { visible ->
             if (active === view) showTop = visible
         }
-        view.setOnScrollChangeListener { _, _, y, _, _ -> action.moved(y) }
+        val drag = WebDockMotion(view.resources.displayMetrics.density)
+        motion = drag
+        changeRoute(route)
+        frame.observeMotion = { v, event ->
+            if (!detail || active !== v || event.pointerCount != 1 || event.actionMasked == MotionEvent.ACTION_CANCEL) {
+                drag.reset()
+            } else when (event.actionMasked) {
+                MotionEvent.ACTION_DOWN -> drag.down(event.x, event.y, v.scrollY)
+                MotionEvent.ACTION_MOVE, MotionEvent.ACTION_UP ->
+                    drag.move(event.x, event.y, v.canScrollVertically(1))?.let(dock)
+            }
+        }
+        view.setOnScrollChangeListener { _, _, y, _, _ ->
+            action.moved(y)
+            if (detail && active === view) drag.scrolled(y)?.let(dock)
+        }
     }
 
     fun detach(view: WebView) {
         view.setOnScrollChangeListener(null)
         if (active === view) {
             active = null
+            motion = null
+            detail = false
             showTop = false
         }
     }
@@ -59,7 +88,9 @@ internal class MedicationNavigation {
 // An isolated, local-only reader. No JavaScript bridge, file access or remote scripts.
 @Composable
 internal fun MedicationScreen(navigation: MedicationNavigation, lang: String, palette: String, font: Int, insets: PaddingValues,
-                              start: String, fromArticle: Boolean, exit: () -> Unit, source: (String) -> Unit) {
+                              start: String, fromArticle: Boolean, collapsed: Boolean,
+                              onDock: (Boolean) -> Unit, exit: () -> Unit, source: (String) -> Unit) {
+    val dock by rememberUpdatedState(onDock)
     val leave by rememberUpdatedState(exit)
     val open by rememberUpdatedState(source)
     val entry = safeMedicationRoute(start)
@@ -69,7 +100,8 @@ internal fun MedicationScreen(navigation: MedicationNavigation, lang: String, pa
     var reader by remember { mutableStateOf<WebView?>(null) }
     val top = insets.calculateTopPadding().value.toInt()
     val bottom = insets.calculateBottomPadding().value.toInt()
-    val applyInsets by rememberUpdatedState("window.rxInsets && window.rxInsets($top,$bottom)")
+    val toolbar = if (collapsed) WindowInsets.displayCutout.asPaddingValues().calculateTopPadding().value.toInt() else top
+    val applyInsets by rememberUpdatedState("window.rxInsets && window.rxInsets($top,$bottom,$toolbar)")
     val direction = androidx.compose.ui.platform.LocalLayoutDirection.current
     BackHandler {
         if (unavailable) { leave(); return@BackHandler }
@@ -80,7 +112,7 @@ internal fun MedicationScreen(navigation: MedicationNavigation, lang: String, pa
             MedicationBack.ENTRY -> view?.evaluateJavascript("location.replace('#$entry')", null)
         }
     }
-    LaunchedEffect(reader, top, bottom) {
+    LaunchedEffect(reader, top, bottom, toolbar) {
         reader?.evaluateJavascript(applyInsets, null)
     }
     // The document is opaque. Only the floating Compose controls above it
@@ -110,7 +142,7 @@ internal fun MedicationScreen(navigation: MedicationNavigation, lang: String, pa
                     preferSmoothMotion()
                     android.webkit.CookieManager.getInstance().setAcceptThirdPartyCookies(this, false)
                     reader = this
-                    navigation.attach(this)
+                    navigation.attach(frame, this, route) { dock(it) }
                     setBackgroundColor(sheetColor)
                     isVerticalScrollBarEnabled = false
                     isSaveEnabled = false
@@ -161,7 +193,11 @@ internal fun MedicationScreen(navigation: MedicationNavigation, lang: String, pa
 
                         override fun doUpdateVisitedHistory(view: WebView, url: String?, isReload: Boolean) {
                             val part = url?.substringAfter('#', "") ?: return
-                            if (medicationRoute.matches(part)) route = part
+                            if (reader === view && medicationRoute.matches(part) && route != part) {
+                                route = part
+                                navigation.changeRoute(part)
+                                dock(true)
+                            }
                         }
                     }
                     // Only the originating screen and internal catalogue identifiers cross the boundary.

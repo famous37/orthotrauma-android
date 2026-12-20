@@ -196,3 +196,33 @@
 .rx .rx-manual+form{margin-top:12px}
 .rx .rx-manual+form p{margin:0}
 .rx .rx-manual+form output small{color:var(--text);margin-bottom:4px}
+
+/* The same heading is used in the standalone app and in the offline WebView. */
+.rx .rx-heading-slot{margin:0 0 12px}
+.rx .rx-heading{display:flex;align-items:center;gap:10px}
+.rx .rx-heading h1{margin:0;flex:1;line-height:1.3;font-size:1.4375rem;font-weight:650;letter-spacing:normal;text-align:start}
+.rx .rx-heading :is(.rx-back,.rx-pin){
+ display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;padding:0;
+ color:var(--accent);background:var(--surface);border:1px solid var(--card-edge);border-radius:50%;box-shadow:none
+}
+.rx .native-icon{display:block;width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rx [aria-pressed=true]>.native-icon{fill:currentColor}
+.rx .rx-heading :is(.rx-back,.rx-pin):active{background:var(--highlight)}
+.rx .rx-actions:empty{display:none}
+@media screen{
+ .rx .rx-compact{
+  position:fixed;top:calc(var(--rx-top,var(--bar-top,0px)) + 4px);z-index:4;
+  left:calc(var(--safe-left,0px) + 8px);right:calc(var(--safe-right,0px) + 8px);
+  margin:auto;max-width:560px;gap:6px;padding:2px;border-radius:32px;
+  background:var(--surface);background:color-mix(in srgb,var(--surface) 82%,transparent);
+  border:1px solid var(--rim,var(--card-edge));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)
+ }
+ .rx .rx-compact h1{font-size:1rem;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+ .rx .rx-compact :is(.rx-back,.rx-pin){border:0;background:transparent}
+ .dock-away .rx .rx-compact{top:calc(var(--safe-top,0px) + 4px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .rx .rx-compact{transition:top .22s cubic-bezier(.22,.75,.25,1);animation:rxShow .16s ease-out}
+ @keyframes rxShow{from{opacity:0;transform:translateY(-6px)}}
+}
+@media(prefers-reduced-transparency:reduce){.rx .rx-compact{background:var(--surface);backdrop-filter:none}}

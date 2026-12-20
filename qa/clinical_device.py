@@ -160,6 +160,17 @@ def run():
     nodes = wait_for("quick action view", lambda n: find(n, "Наступний розділ") is not None
                      and find(n, "Не пропустіть") is not None)
     snapshot("05-actions-uk")
+    def unique_actions(ns, labels):
+        for label in labels:
+            matches = [n for n in ns if norm(n.get("content-desc", "")).startswith(label)]
+            assert len(matches) == 1, (label, len(matches))
+    unique_actions(nodes, ["Назад","Зміст", "Наступний розділ"])
+    assert find(nodes, "Попередній розділ") is None
+    back_x = rect(find(nodes, "Назад", attr="content-desc"))
+    article_title = rect(find(nodes, title, attr="text"))
+    pin_x = rect(next(n for n in nodes if title in n.get("content-desc", "") and "обраного" in n.get("content-desc", "")))
+    assert back_x[2] <= article_title[0] < article_title[2] <= pin_x[0]
+    print("PASS one heading, one back action and one contents button",flush=True)
     contents = find(nodes, "Зміст", attr="content-desc", prefix=True)
     assert contents is not None, "Contents button unavailable"
     click(contents)
@@ -198,6 +209,7 @@ def run():
 
     nodes = wait_for("destination heading and paragraph", arrived)
     snapshot("08-section-uk")
+    unique_actions(nodes, ["Назад","Зміст","Попередній розділ","Наступний розділ"])
     bar_bottom = max(rect(n)[3] for n in nodes if n.get("content-desc") in
                      {"Наступний розділ", "Попередній розділ", "Назад"})
     title_top = rect(find(nodes, heading, attr="text"))[1]
@@ -393,6 +405,7 @@ def run():
     shell("input","swipe",x,int(height*.71),x,int(height*.25),550)
     time.sleep(.9)
     nodes = capture("Reset", "21c-gcs-compact")
+    unique_actions(nodes, ["Back","View result","Reset"])
     assert find(nodes, "Back", attr="content-desc") is not None
     assert find(nodes, "View result", attr="content-desc") is not None
     tap("Reset")

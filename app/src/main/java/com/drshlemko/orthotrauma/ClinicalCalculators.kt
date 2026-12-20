@@ -3,7 +3,6 @@ package com.drshlemko.orthotrauma
 import android.content.Intent
 import androidx.core.net.toUri
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.ui.platform.LocalDensity
@@ -13,7 +12,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.graphics.Color
@@ -379,11 +377,7 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
    val showTitle=with(density) { room >= (titleWidth+countWidth).toDp()+10.dp &&
        titleStyle.lineHeight.toDp() <= 36.dp }
    val showCount=with(density) { room >= countWidth.toDp() && countStyle.lineHeight.toDp() <= 36.dp }
-   val collapsed by remember(listState){derivedStateOf{
-    // Including contentPadding here avoids two sets of actions on a slow drag.
-    val first=listState.layoutInfo.visibleItemsInfo.firstOrNull()
-    first!=null && first.index>0
-   }}
+   val headingHeight=remember(listState){mutableIntStateOf(0)}
    val fraction=animateFloatAsState(answered.toFloat()/required, tween(180),label="answered fields")
    val resultButton: @Composable () -> Unit = {
      IconButton(enabled=result!=null,colors=IconButtonDefaults.iconButtonColors(
@@ -412,13 +406,9 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
       contentPadding=orthoScrollPadding(insets,bottomGap=16.dp,includeBottom=!keyboardVisible),
       verticalArrangement=Arrangement.spacedBy(12.dp)){
     item{
-     DirectoryHeading(calc.subtitle.get(lang),lang,onDirectBack){
-      Surface(shape=RoundedCornerShape(50),color=colors.surface,border=BorderStroke(1.dp,colors.outlineVariant),
-              modifier=Modifier.size(OrthoUi.TouchTarget)){
-       FavoriteButton(calc.title,calc.id in favoriteIds,lang){onFavorite(calc.id)}
-      }
-     }
-     Spacer(Modifier.height(10.dp))
+     DetailHeading(headingHeight,calc.subtitle.get(lang),lang,onDirectBack,bookmark={
+      FavoriteButton(calc.title,calc.id in favoriteIds,lang){onFavorite(calc.id)}
+     }) {
      Row(Modifier.fillMaxWidth().heightIn(min=OrthoUi.TouchTarget),
        verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(6.dp)){
       Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(5.dp)){
@@ -433,6 +423,7 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
       }
       resultButton()
       resetButton()
+     }
      }
     }
     item{
@@ -526,19 +517,7 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
     item{TextButton(onClick={details=!details}){Text(t("Формула та першоджерела","Formula and references"));Spacer(Modifier.width(8.dp));OrthoIcon(if(details)R.drawable.ic_up else R.drawable.ic_down,null,size=OrthoUi.SmallIcon)}}
     if(details)item{Text(t("Формула","Formula"),style=MaterialTheme.typography.titleMedium);Text(calc.formula,style=MaterialTheme.typography.bodyMedium);Spacer(Modifier.height(8.dp));Text(t("Застосування та обмеження","Use and limitations"),style=MaterialTheme.typography.titleMedium);Text(calc.note.get(lang),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant);Spacer(Modifier.height(8.dp));Text(t("Першоджерела","References"),style=MaterialTheme.typography.titleMedium);calc.sources.forEach{(label,url)->TextButton(onClick={runCatching{context.startActivity(Intent(Intent.ACTION_VIEW,url.toUri()))}}){Text(label)}}}
     }
-    val insetTop=insets.calculateTopPadding()
-    val reveal=animateFloatAsState(if(collapsed)1f else 0f,tween(170),label="compact calculator actions")
-    if(collapsed || reveal.value>0f){
-     Box(Modifier.fillMaxWidth().padding(top=edge.top)
-       .graphicsLayer {
-        translationY=(insetTop-edge.top).toPx()*bars.value-(1f-reveal.value)*8.dp.toPx()
-        alpha=reveal.value
-       }
-       .panelShade(colors.background,atTop=true,compactHeight=61.dp)
-       .padding(start=insets.calculateStartPadding(direction)+edge.start+8.dp,
-        end=insets.calculateEndPadding(direction)+edge.end+8.dp,top=4.dp,bottom=5.dp),
-       contentAlignment=Alignment.Center){
-    ReadingPanels(edge,leading={
+    CompactActions(listState,headingHeight,insets,bars,edge,leading={
      OrthoBack(lang, onDirectBack, embedded = true)
      Column(Modifier.weight(1f).padding(horizontal=6.dp).semantics(mergeDescendants=true) {
       contentDescription=calc.title+" · "+count
@@ -556,11 +535,9 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
      }
     },trailing={
      resultButton()
-     FavoriteButton(calc.title,calc.id in favoriteIds,lang){onFavorite(calc.id)}
      resetButton()
+     FavoriteButton(calc.title,calc.id in favoriteIds,lang){onFavorite(calc.id)}
     })
-     }
-    }
    }
   }
  }

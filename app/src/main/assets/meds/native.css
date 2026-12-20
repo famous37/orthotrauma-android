@@ -26,15 +26,7 @@ body{padding-top:calc(12px + var(--header,0px));padding-bottom:calc(12px + var(-
 
 /* Mirror DirectoryHeading and OrthoSearchField, including large text wrapping. */
 body{padding-inline:16px}
-#rx .native-heading{display:flex;align-items:center;gap:10px;margin:0 0 10px}
-#rx .native-heading h1{margin:0;flex:1;line-height:1.30435;font-size:1.4375rem;font-weight:650;letter-spacing:normal;text-align:start}
-#rx .native-heading :is(.rx-back,.rx-pin){
- display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;padding:0;
- color:var(--accent);background:var(--surface);border:1px solid var(--card-edge);border-radius:50%;box-shadow:none
-}
-#rx .native-icon{display:block;width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#rx [aria-pressed=true]>.native-icon{fill:currentColor}
-#rx .native-heading :is(.rx-back,.rx-pin):active{background:var(--highlight)}
+html:has(.rx-detail){scroll-padding-top:calc(var(--rx-top,0px) + 68px)}
 #rx .rx-tabs{margin:0 0 10px}
 #rx .native-search{display:flex;align-items:center;position:relative;color:var(--muted)}
 #rx .native-search svg{position:absolute;left:12px;pointer-events:none}

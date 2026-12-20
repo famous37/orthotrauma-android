@@ -22,7 +22,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.zIndex
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.drawBehind
@@ -285,39 +285,55 @@ internal fun FloatingPanel(
     }
 }
 
-/** The measured toolbar and the list have stable slots. Only the toolbar's
- * placement follows the app chrome. Reserve its travel once in the first item.
+/** Measure only the inline heading and its actions. In guides the rest of
+ * item zero may occupy several screens. The list index must stay stable for
+ * saved reading positions and jumps from the contents sheet.
  */
 @Composable
-internal fun ReadingLayout(
-    insets: PaddingValues, bars: State<Float>, edge: ReaderEdge,
-    toolbar: @Composable () -> Unit,
-    content: @Composable ColumnScope.(travel: Dp, safe: PaddingValues) -> Unit
+internal fun DetailHeading(
+    height: MutableIntState, title: String, lang: String, back: () -> Unit,
+    bookmark: @Composable () -> Unit, actions: @Composable () -> Unit
 ) {
-    val cutout = edge.top
-    val travel = (insets.calculateTopPadding() - cutout).coerceAtLeast(OrthoUi.HeaderHeight)
-    val direction = androidx.compose.ui.platform.LocalLayoutDirection.current
-    val left = insets.calculateStartPadding(direction)
-    val right = insets.calculateEndPadding(direction)
-    val bottom = WindowInsets.navigationBars.union(WindowInsets.displayCutout)
-        .asPaddingValues().calculateBottomPadding()
-    // Put the controls over the scroller, never above its viewport. The list
-    // padding also protects jump targets without clipping content on a drag.
-    val rail = OrthoUi.TouchTarget + 13.dp
-    Box(Modifier.fillMaxSize().padding(bottom = bottom)
-        .consumeWindowInsets(PaddingValues(bottom = bottom)), contentAlignment = Alignment.TopCenter) {
-        Box(Modifier.fillMaxWidth().padding(top = cutout).zIndex(1f).graphicsLayer {
-            translationY = travel.toPx() * bars.value
-        }.panelShade(MaterialTheme.colorScheme.background, atTop = true, progress = bars,
-            readerTravel = travel, cutout = cutout)
-            .padding(start = left + edge.start + 8.dp, end = right + edge.end + 8.dp,
-                top = 4.dp, bottom = 5.dp), contentAlignment = Alignment.Center) {
-            toolbar()
+    val colors = MaterialTheme.colorScheme
+    Column(Modifier.fillMaxWidth().onSizeChanged { height.intValue = it.height },
+        verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        DirectoryHeading(title, lang, back) {
+            Surface(shape = RoundedCornerShape(50), color = colors.surface,
+                border = BorderStroke(1.dp, colors.outlineVariant),
+                modifier = Modifier.size(OrthoUi.TouchTarget), content = bookmark)
         }
-        Column(Modifier.fillMaxSize().padding(start = left, end = right),
-            horizontalAlignment = Alignment.CenterHorizontally) {
-            content(travel, PaddingValues(top = cutout + rail, bottom = (insets.calculateBottomPadding() - bottom).coerceAtLeast(0.dp)))
+        actions()
+    }
+}
+
+@Composable
+internal fun CompactActions(
+    list: LazyListState, height: IntState, insets: PaddingValues, bars: State<Float>, edge: ReaderEdge,
+    leading: @Composable RowScope.() -> Unit, trailing: @Composable RowScope.() -> Unit
+) {
+    val compact by remember(list, height) {
+        derivedStateOf {
+            val layout = list.layoutInfo
+            val first = layout.visibleItemsInfo.firstOrNull()
+            first != null && (first.index > 0 ||
+                (height.intValue > 0 && first.offset + height.intValue <= layout.viewportStartOffset))
         }
+    }
+    val reveal = animateFloatAsState(if (compact) 1f else 0f, tween(160), label = "detail controls")
+    // Remove the hit targets immediately on return. The natural heading now owns them.
+    if (!compact) return
+    val dir = androidx.compose.ui.platform.LocalLayoutDirection.current
+    val top = insets.calculateTopPadding()
+    Box(Modifier.fillMaxWidth().padding(top = edge.top)
+        .graphicsLayer {
+            translationY = (top - edge.top).toPx() * bars.value - (1f - reveal.value) * 8.dp.toPx()
+            alpha = reveal.value
+        }
+        .panelShade(MaterialTheme.colorScheme.background, atTop = true, compactHeight = 61.dp)
+        .padding(start = insets.calculateStartPadding(dir) + edge.start + 8.dp,
+            end = insets.calculateEndPadding(dir) + edge.end + 8.dp, top = 4.dp, bottom = 5.dp),
+        contentAlignment = Alignment.Center) {
+        ReadingPanels(edge, leading, trailing)
     }
 }
 

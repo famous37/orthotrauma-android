@@ -5,6 +5,15 @@ import org.junit.Test
 import androidx.compose.ui.unit.dp
 
 class ReadingBarsTest {
+    @Test fun onlyDetailRoutesCollapseInMedications() {
+        listOf("meds", "meds/protocols", "meds/tools", "meds/ortho", "meds/diabetes").forEach {
+            assertFalse(it, medicationDetail(it))
+        }
+        listOf("meds/d/cefazolin/open-fracture", "meds/p/open-fracture", "meds/t/renal").forEach {
+            assertTrue(it, medicationDetail(it))
+        }
+    }
+
     @Test fun directoriesStayPinned() {
         listOf("", "/", "/search", "/search/label/Games", "/2026/12/", "/2026/",
             "/p/dr.html", "/p/blog-page_19.html", "/p/blog-page_23.html",
