@@ -249,7 +249,7 @@ for(const key of ['foot',...groups]){
  }
 }
 console.log('PASS',measurements,'ulcer area comparisons and bidirectional regimen links');
-assert.equal(count,334);
+assert.equal(count,336);
 assert.equal(protocols.reduce((sum,p)=>sum+p.steps.length,0),428);
 assert.equal(protocols.reduce((sum,p)=>sum+p.drugs.length,0),159);
 assert.deepEqual(linked('dfi','flucloxacillin').map(q=>q.route),['PO']);
@@ -426,3 +426,21 @@ for(const d of drugs)for(const [i,q] of d.doses.entries()){
 assert.equal(Object.keys(reviewed).length,count);
 for(const [key,value] of Object.entries(actual))assert.equal(value,reviewed[key],'Review regimen or monograph change: '+key);
 console.log('PASS',count,'regimen fingerprints including linked precautions, calculations and labels');
+
+// ASH/ISTH table 7 supersedes the historical two-band schedule discussed in the text.
+const pedLMWH=drugs.find(d=>d.id==='enoxaparin').doses.slice(2);
+assert.deepEqual(pedLMWH.map(q=>[q.calc.minMonths,q.calc.maxMonths,q.calc.per,q.calc.perMax]),
+ [[0,3,1.5,1.7],[3,12,1,1.5],[12,60,1,1.2],[60,216,1,undefined]]);
+for(const [n,kg,band,rate,expected] of [[1,3,0,1.5,4.5],[2,5,0,1.7,8.5],[3,5,1,1.5,7.5],[11,8,1,1,8],[12,10,2,1.2,12],[59,16,2,1,16],[60,17,3,null,17],[215,68,3,null,68]]){
+ const child=patient(kg,n,'months');
+ assert.deepEqual(matches('enoxaparin',kg,n,'months'),[band+2]);
+ const c=pedLMWH[band].calc;
+ if(c.perMax){
+  for(const v of [null,c.per-.01,c.perMax+.01])assert.equal(dose(c,child,true,v),null);
+ }
+ assert.equal(dose(c,child,false,rate),null);
+ assert.equal(dose(c,child,true,rate).amount,expected);
+}
+assert.deepEqual(matches('enoxaparin',4,14,'days'),[2]);
+assert.deepEqual(matches('enoxaparin',70,18),[0,1]);
+console.log('PASS paediatric enoxaparin treatment age transitions, rate entry and anti-Xa pathway');

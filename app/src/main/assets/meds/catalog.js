@@ -6591,8 +6591,8 @@ globalThis.medCatalog={
     "Adults require adjustment at CrCl <30 mL/min. Hepatic data are limited."
    ],
    "watch": [
-    "Перевіряйте тромбоцити, гемоглобін і час нейроаксіальної пункції або видалення катетера. Для немовлят лише без консерванта. У віці 2 повних місяців на межі вікових груп автоматичний вибір заблоковано. Зіставте точний вік із педіатричним протоколом.",
-    "Check platelets, haemoglobin and timing of neuraxial puncture or catheter removal. Preservative-free only for infants. At 2 completed months automatic selection is disabled at the band transition. Match exact age to the paediatric protocol."
+    "Контролюйте тромбоцити, гемоглобін і час нейроаксіальних втручань. Немовлятам лише форма без консерванта. У дітей звірте ниркову функцію, концентрацію, можливість відміряти дозу й план корекції за анти-Ха.",
+    "Check platelets, haemoglobin and timing of neuraxial procedures. Use preservative-free product in infants. In children verify renal function, concentration, ability to measure the dose and the anti-Xa adjustment plan."
    ],
    "forms": [
     "Підшкірно. Перевірте концентрацію шприца, 100 або 150 мг/мл.",
@@ -6604,7 +6604,7 @@ globalThis.medCatalog={
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5017a927-2a24-4f27-89f9-27c805bf7d59"
     ],
     [
-     "ASH/ISTH 2024 · Tables 7–8, dosing enoxaparin",
+     "ASH/ISTH · updated paediatric VTE guidelines, tables 7–8 (2025)",
      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12235321/"
     ]
    ],
@@ -6649,12 +6649,12 @@ globalThis.medCatalog={
     },
     {
      "for": [
-      "Лікування ВТЕ, до 2 місяців, під наглядом гематолога",
-      "VTE treatment under 2 months, haematology supervision"
+      "Лікування ВТЕ · До 3 місяців · лише доношені",
+      "VTE treatment · Under 3 months · term infants only"
      ],
      "dose": [
-      "Початкова доза 1,5 мг/кг кожні 12 год. У недоношених схему визначає неонатолог. Титруйте за піком анти-Ха 0,5–1 МО/мл через 4 год після дози.",
-      "Initially 1.5 mg/kg every 12 h. Preterm infants require neonatal specialist dosing. Titrate to peak anti-Xa 0.5–1 IU/mL at 4 h after dosing."
+      "Початкова доза 1,5–1,7 мг/кг підшкірно кожні 12 год. Перший пік анти-Ха зазвичай через 4 год після 2-ї або 3-ї дози, ціль 0,5–1 МО/мл. Далі титруйте за таблицею 8. Розрахунок без округлення. Звірте округлення до цілого мг за ASH/ISTH із протоколом дитячої гематології.",
+      "Initially 1.5–1.7 mg/kg SC every 12 h. Check first peak anti-Xa usually 4 h after dose 2 or 3, target 0.5–1 IU/mL. Then titrate per table 8. The calculation is unrounded. Reconcile ASH/ISTH rounding up to a whole mg with the paediatric haematology protocol."
      ],
      "age": "infant",
      "route": "SC",
@@ -6666,18 +6666,52 @@ globalThis.medCatalog={
       "minKg": 2.5,
       "maxKg": 7,
       "minMonths": 0,
-      "maxMonths": 2,
-      "neonatal": true
+      "maxMonths": 3,
+      "initial": true,
+      "component": [
+       "Доза до округлення",
+       "Before rounding"
+      ],
+      "neonatal": true,
+      "perMax": 1.7
      }
     },
     {
      "for": [
-      "Лікування ВТЕ, старші за 2 місяці до 18 років",
-      "VTE treatment, over 2 months to under 18 years"
+      "Лікування ВТЕ · Від 3 до <12 місяців",
+      "VTE treatment · 3 to <12 months"
      ],
      "dose": [
-      "Почніть з 1 мг/кг кожні 12 год. Титруйте за піком анти-Ха 0,5–1 МО/мл через 4 год після дози. Дітям до 5 років часто потрібна корекція.",
-      "Start at 1 mg/kg every 12 h. Titrate to peak anti-Xa 0.5–1 IU/mL at 4 h after dosing. Children under 5 often require adjustment."
+      "Початкова доза 1–1,5 мг/кг підшкірно кожні 12 год. Перший пік анти-Ха зазвичай через 4 год після 2-ї або 3-ї дози, ціль 0,5–1 МО/мл. Далі титруйте за таблицею 8. Розрахунок без округлення. Звірте округлення до цілого мг за ASH/ISTH із протоколом дитячої гематології.",
+      "Initially 1–1.5 mg/kg SC every 12 h. Check first peak anti-Xa usually 4 h after dose 2 or 3, target 0.5–1 IU/mL. Then titrate per table 8. The calculation is unrounded. Reconcile ASH/ISTH rounding up to a whole mg with the paediatric haematology protocol."
+     ],
+     "age": "infant",
+     "route": "SC",
+     "ref": 1,
+     "calc": {
+      "per": 1,
+      "unit": "mg",
+      "cap": null,
+      "minKg": 3,
+      "maxKg": 100,
+      "minMonths": 3,
+      "maxMonths": 12,
+      "initial": true,
+      "component": [
+       "Доза до округлення",
+       "Before rounding"
+      ],
+      "perMax": 1.5
+     }
+    },
+    {
+     "for": [
+      "Лікування ВТЕ · Від 1 до <5 років",
+      "VTE treatment · 1 to <5 years"
+     ],
+     "dose": [
+      "Початкова доза 1–1,2 мг/кг підшкірно кожні 12 год. Перший пік анти-Ха зазвичай через 4 год після 2-ї або 3-ї дози, ціль 0,5–1 МО/мл. Далі титруйте за таблицею 8. Розрахунок без округлення. Звірте округлення до цілого мг за ASH/ISTH із протоколом дитячої гематології.",
+      "Initially 1–1.2 mg/kg SC every 12 h. Check first peak anti-Xa usually 4 h after dose 2 or 3, target 0.5–1 IU/mL. Then titrate per table 8. The calculation is unrounded. Reconcile ASH/ISTH rounding up to a whole mg with the paediatric haematology protocol."
      ],
      "age": "child",
      "route": "SC",
@@ -6688,8 +6722,41 @@ globalThis.medCatalog={
       "cap": null,
       "minKg": 3,
       "maxKg": 100,
-      "minMonths": 3,
-      "maxMonths": 216
+      "minMonths": 12,
+      "maxMonths": 60,
+      "initial": true,
+      "component": [
+       "Доза до округлення",
+       "Before rounding"
+      ],
+      "perMax": 1.2
+     }
+    },
+    {
+     "for": [
+      "Лікування ВТЕ · Від 5 до <18 років",
+      "VTE treatment · 5 to <18 years"
+     ],
+     "dose": [
+      "Початкова доза 1 мг/кг підшкірно кожні 12 год. На межі 5 років показано спільну дозу суміжних груп таблиці 7. Перший пік анти-Ха зазвичай через 4 год після 2-ї або 3-ї дози, ціль 0,5–1 МО/мл. Далі титруйте за таблицею 8. Розрахунок без округлення. Звірте округлення до цілого мг за ASH/ISTH із протоколом дитячої гематології.",
+      "Initially 1 mg/kg SC every 12 h. At the 5-year boundary the displayed dose is common to the adjacent groups of table 7. Check first peak anti-Xa usually 4 h after dose 2 or 3, target 0.5–1 IU/mL. Then titrate per table 8. The calculation is unrounded. Reconcile ASH/ISTH rounding up to a whole mg with the paediatric haematology protocol."
+     ],
+     "age": "child",
+     "route": "SC",
+     "ref": 1,
+     "calc": {
+      "per": 1,
+      "unit": "mg",
+      "cap": null,
+      "minKg": 3,
+      "maxKg": 100,
+      "minMonths": 60,
+      "maxMonths": 216,
+      "initial": true,
+      "component": [
+       "Доза до округлення",
+       "Before rounding"
+      ]
      }
     }
    ],
