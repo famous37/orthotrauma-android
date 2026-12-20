@@ -389,6 +389,7 @@ private val sections=listOf(
   keyboard?.hide()
   linkedFromArticle=true
   when {
+   id=="procedure/ketamine" -> { tqOrigin="reading"; page="blocks" }
    id.startsWith("meds/") -> { medsStart=id; page="meds" }
    id=="exam" -> page="exam"
    id.startsWith("atlas:") -> openAtlas(id.substringAfter(':'))
@@ -893,7 +894,7 @@ private val sections=listOf(
    }
   } else if(page=="blocks") {
    Box(Modifier.fillMaxSize(),contentAlignment=Alignment.TopCenter) {
-    BlockScreen(lang,padding,::back) { context.openExternal(it) }
+    BlockScreen(lang,padding,::back,startAtKetamine=tqOrigin=="reading") { context.openExternal(it) }
    }
   } else if(page=="tourniquet") {
    Box(Modifier.fillMaxSize(),contentAlignment=Alignment.TopCenter) {
@@ -1156,6 +1157,13 @@ private val sections=listOf(
     item { AccessSettings(lang=="uk") }
     item {
      var showVersion by rememberSaveable { mutableStateOf(false) }
+     OrthoCard {
+      Text(t("Про застосунок","About"),style=typography.titleMedium,color=colors.primary)
+      Text("Dr. Vasyl Shlemko",style=typography.titleMedium)
+      Text(t("Лікар-ортопед-травматолог · розробник застосунку",
+             "Orthopaedic and Trauma Surgeon · App Developer"),
+          style=typography.bodyMedium,color=colors.onSurfaceVariant)
+     }
      HorizontalDivider(color=colors.outlineVariant)
      TextButton(onClick={ showVersion = !showVersion }) {
       OrthoIcon(R.drawable.ic_info, null, size=OrthoUi.SmallIcon)

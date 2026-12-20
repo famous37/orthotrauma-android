@@ -782,6 +782,13 @@ internal fun OfflineReader(
                         }
                     }
                 }
+                if (entry.key in setOf("article:dislocations", "article:distal-radius")) {
+                    OutlinedButton(onClick={onRelated("procedure/ketamine")}) {
+                        OrthoIcon(R.drawable.ic_exam,null,size=18.dp)
+                        Spacer(Modifier.width(6.dp))
+                        Text(if (uk) "Кетамін · седація при репозиції" else "Ketamine · sedation for reduction")
+                    }
+                }
                 val medicationProtocol = medicationProtocolFor(entry.key.removePrefix("article:"))
                 OutlinedButton(onClick = { onRelated("meds/p/$medicationProtocol") }) {
                     OrthoIcon(R.drawable.nav_bottom_meds, null, size = 18.dp)
@@ -812,6 +819,9 @@ internal fun OfflineReader(
                         style = type.titleMedium.copy(fontWeight = FontWeight.SemiBold,
                             fontSize = type.bodyLarge.fontSize * 1.15f, lineHeight = type.bodyLarge.fontSize * 1.5f),
                         color = colors.primary)
+                    guideCalculation(entry.key,section.title.en)?.let { id ->
+                        ArticleToolButton(listOf(id),uk,onSource)
+                    }
                     val annotated = remember(section,lang) { section.annotatedBody(lang) }
                     SelectionContainer { Text(annotated, style = type.bodyLarge.copy(lineHeight = type.bodyLarge.fontSize * 1.63f)) }
                     if (section.evidence.isNotEmpty()) {

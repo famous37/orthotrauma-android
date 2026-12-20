@@ -17,7 +17,7 @@ internal const val KETAMINE_PAGE = 8
 private val blockWords = Regex("\\s+")
 internal fun blockMatch(query: String): Boolean {
     if (query.isBlank()) return true
-    val terms = "анестезія анестезії блок блокада знеболення гематома гематоми провідникова місцева репозиція вправлення вивих перелом плече пальця кисть лідокаїн діти дорослі lidocaine block local regional anaesthesia anesthesia reduction fracture dislocation digital finger shoulder radius fascia iliaca last ketamine sedation pain analgesia children child forearm wrist ultrasound nerve кетамін кетаміну седація седації анестезія аналгезія блокади нерви передпліччя стегно палець знеболювання узд зап’ясток діти дитина дитячий дітьми дорослих дітей"
+    val terms = "анестезія анестезії блок блокада знеболення гематома гематоми провідникова місцева репозиція вправлення вивих перелом плече пальця кисть лідокаїн діти дорослі lidocaine block local regional anaesthesia anesthesia reduction fracture dislocation digital finger shoulder radius fascia iliaca доза дози розрахунок калькулятор кетаміну седації бупівакаїн ропівакаїн last ketamine dose calculation calculator bupivacaine ropivacaine sedation pain analgesia children child forearm wrist ultrasound nerve кетамін кетаміну седація седації анестезія аналгезія блокади нерви передпліччя стегно палець знеболювання узд зап’ясток діти дитина дитячий дітьми дорослих дітей"
     return query.trim().lowercase().split(blockWords).all { it in terms }
 }
 
@@ -213,10 +213,10 @@ internal fun ketamineCards(tab: Int) = when (tab) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun BlockScreen(lang: String, insets: PaddingValues, exit: () -> Unit, source: (String) -> Unit) {
+internal fun BlockScreen(lang: String, insets: PaddingValues, exit: () -> Unit, startAtKetamine: Boolean = false, source: (String) -> Unit) {
     val uk = lang=="uk"
     val pages = remember(uk) { topics(uk) }
-    var selected by rememberSaveable { mutableIntStateOf(-1) }
+    var selected by rememberSaveable { mutableIntStateOf(if(startAtKetamine) KETAMINE_PAGE else -1) }
     var parent by rememberSaveable { mutableIntStateOf(-1) }
     val indexState = rememberLazyListState()
     val topicState = rememberLazyListState()
@@ -235,7 +235,7 @@ internal fun BlockScreen(lang: String, insets: PaddingValues, exit: () -> Unit, 
         selected = i
     }
     fun back() {
-        if (selected<0) exit() else {
+        if (selected<0 || startAtKetamine && selected==KETAMINE_PAGE) exit() else {
             selected = parent
             parent = -1
         }
@@ -302,6 +302,9 @@ internal fun BlockScreen(lang: String, insets: PaddingValues, exit: () -> Unit, 
                     else "Check safety first. Dedicated sedation clinician, monitoring and immediate ventilation capability. Verify mg/kg, concentration and route.",
                     style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.error)
             }
+            if (isKetamine && ketamineTab in 1..2) item(key="sedation-check-$ketamineTab") {
+                ArticleToolButton(if(ketamineTab==1) listOf("adult-iv","adult-im") else listOf("child-iv","child-im"),uk,source)
+            }
             items(if(isKetamine) detail.size else section.parts.size,
                 key={"section-$selected-${if(isKetamine) detail[it] else it}"},contentType={"instruction"}) { i ->
                 val index = if (isKetamine) detail[i] else i
@@ -310,6 +313,16 @@ internal fun BlockScreen(lang: String, insets: PaddingValues, exit: () -> Unit, 
                     Text(part.first,style=MaterialTheme.typography.titleMedium,
                         color=if(selected==pages.lastIndex || isKetamine && index==9) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary)
                     Text(part.second,style=MaterialTheme.typography.bodyMedium)
+                    when {
+                        selected==5 && index==2 -> ArticleToolButton(listOf("hip-adult"),uk,source)
+                        selected==5 && index==3 -> ArticleToolButton(listOf("hip-child"),uk,source)
+                        selected==pages.lastIndex && index==1 -> ArticleToolButton(listOf("last"),uk,source)
+                        isKetamine && index==11 -> ArticleToolButton(listOf("pain"),uk,source)
+                    }
+                }
+                if(isKetamine && index==7) {
+                    Spacer(Modifier.height(10.dp))
+                    SedationRanges(uk)
                 }
             }
             item { OrthoSectionHeading(if(uk)"Джерела" else "References") }
