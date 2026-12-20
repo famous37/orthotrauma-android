@@ -18,6 +18,14 @@
 
 [Перший етап / Stage 1 proof](OrthoTrauma-guides-01.html) · [Другий етап / Stage 2 proof](OrthoTrauma-guides-02.html) · [Третій етап / Stage 3 proof](OrthoTrauma-guides-03.html) · [Четвертий етап / Stage 4 proof](OrthoTrauma-guides-04.html) · [Дані / Source text](../app/src/main/assets/library.json)
 
+## Бібліотека у збірці 138 / Library in build 138
+
+[Перелік змін / Change log](internal-138.md) · [Рішення та джерела / Decisions and references](clinical-decisions.md)
+
+У поточній редакції 27 статей, 254 розділи, 54 клінічні розгалуження, 71 схема, 274 орієнтири, 55 клінічних зображень і 27 навчальних випадків. Нижче описано окремі етапи підготовки з кількістю матеріалів на час кожного етапу.
+
+This edition contains 27 articles, 254 sections, 54 clinical decisions, 71 diagrams, 274 landmarks, 55 clinical images and 27 cases. Counts in the stage notes below describe those earlier revisions.
+
 ## Етап 1 · Невідкладна травма кінцівки
 
 Редакційна гілка `editorial/1.3-illustrated-guides` походить від [1.3.0-internal.1](https://github.com/famous37/orthotrauma-android/commit/dee9fbe7375ad6f87b106e8e4cd3ccd5bcbe9f04). Встановлена версія 1.3 цих змін не містить. Для рецензії завантажте HTML і відкрийте локально. Перемикач біля заголовка веде до тієї самої статті іншою мовою. Приклади навчальні, без даних пацієнтів.
@@ -28,7 +36,7 @@
 | Гострий компартмент-синдром | Поперечний зріз гомілки, межа між задніми ложами | Як зміниться ΔP при падінні діастолічного тиску? |
 | Ушкодження артерії | Напрям кровоплину через тимчасовий шунт | Чи достатньо пальпувати асиметричний пульс після вправлення вивиху коліна? |
 
-У кожному матеріалі нагальні рішення видно одразу. Лише відповідь до навчального випадку розгортається окремо. Усі схеми оригінальні й умовні. Вони пояснюють просторові співвідношення без масштабу, розмітки розрізів чи техніки встановлення шунта.
+У кожному матеріалі нагальні рішення видно одразу. Клінічні розгалуження, джерела й відповідь до навчального випадку можна розгорнути окремо. Усі схеми оригінальні й умовні. Вони пояснюють просторові співвідношення без масштабу, розмітки розрізів чи техніки встановлення шунта.
 
 ## Джерела й межі застосування / Sources and scope
 
@@ -121,13 +129,13 @@
 | [Задній вивих плеча](OrthoTrauma-techniques.html#uk-7) · [Locked posterior shoulder](OrthoTrauma-techniques.html#en-7) | Застарілий вивих із зачепленням зворотного дефекту Гілла–Сакса. Чи можна зберегти головку й запобігти повторному зачепленню? | [Систематичний огляд](https://pubmed.ncbi.nlm.nih.gov/38323196/) · [Варіант остеотомії](https://doi.org/10.1186/s12891-023-06221-3) |
 | [Шийний спондилодез](OrthoTrauma-techniques.html#uk-8) · [Cervical fusion](OrthoTrauma-techniques.html#en-8) | Однорівневе ушкодження B3 без анкілозу. Чи достатньо передньої реконструкції? Як команда діятиме за загрози обструкції дихальних шляхів? | [AO Spine](https://surgeryreference.aofoundation.org/spine/trauma/subaxial-cervical/b3/anterior-plating) · [DGOU](https://pmc.ncbi.nlm.nih.gov/articles/PMC6130109/) · [Дихальні шляхи](https://pmc.ncbi.nlm.nih.gov/articles/PMC11467286/) |
 
-[Повна бібліотека](OrthoTrauma-guides-all.html) містить 16 статей, 157 розділів, 60 векторних схем із 230 позначками, 9 досліджень і 16 навчальних випадків. У рисунках вказано орієнтацію, частину структур умовно прибрано. Відстані, кути, кількість ґвинтів і напрямки рухів не можна переносити зі схеми як готові параметри втручання. Незалежна фахова рецензія та перевірка на пристрої Android залишаються окремими етапами.
+На етапі 8 бібліотека містила 16 статей, 157 розділів, 60 векторних схем із 230 позначками, 9 досліджень і 16 навчальних випадків. У рисунках вказано орієнтацію, частину структур умовно прибрано. Відстані, кути, кількість ґвинтів і напрямки рухів не можна переносити зі схеми як готові параметри втручання. Незалежна фахова рецензія та перевірка на пристрої Android залишаються окремими етапами.
 
 ## English
 
 The [offline operative atlas](OrthoTrauma-techniques.html#en) now covers eight operations in 44 illustrated steps. Four additional procedures have six steps each. Each step includes a numbered diagram, an orientation note and a link to its translation. The examples are specific to the injury patterns and patient groups described in their opening sections. The evidence for lesser tuberosity transfer is largely from uncontrolled series. Drawings are schematic. Dimensions, trajectories and implant selection require patient-specific planning.
 
-The full bilingual library contains 157 sections, 60 figures with 230 landmarks, nine imaging studies and 16 cases. The focused operative and rehabilitation review contains 68 sections and 44 figures per language. Android and web readers share the same bilingual data and vector paths. Independent specialty review and native device testing are pending. This revision does not build the application or publish the site.
+The stage 8 bilingual library contained 157 sections, 60 figures with 230 landmarks, nine imaging studies and 16 cases. The focused operative and rehabilitation review contains 68 sections and 44 figures per language. Android and web readers share the same bilingual data and vector paths. Independent specialty review and native device testing are pending. Stage 8 was a source-only revision.
 
 ## Перевірки без збірки / Source-only checks
 

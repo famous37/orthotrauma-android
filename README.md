@@ -1,5 +1,15 @@
 # OrthoTrauma — Clinical Reference
 
+## OrthoTrauma Test · 1.3.0-internal.9 (138)
+
+[Тестова збірка, перевірки та знімки екрана / Test build, checks and screenshots](docs/internal-138.md) · [GitHub Actions](https://github.com/famous37/orthotrauma-android/actions/runs/50633219683)
+
+**27 статей українською й англійською.** У кожній статті після первинної оцінки, тактики та контролю відкрийте «Що змінює тактику». Виберіть знахідку, щоб переглянути рішення, перейти до відповідного розділу чи звірити підстави. Джерела до 152 клінічних уточнень доступні безпосередньо під текстом.
+
+**27 bilingual guides.** Open “What changes management” below the initial assessment, management and reassessment summary. Choose a finding to view the decision, jump to the relevant section or inspect its evidence. Another 152 section-specific references are available directly under the text.
+
+## Клінічні матеріали / Clinical content
+
 **[Клінічні рішення / Clinical decisions](docs/clinical-decisions.md)** · [27 статей / 27 guides](docs/OrthoTrauma-guides-all.html)
 
 [152 клінічні уточнення / Section review](docs/operative-checks.md) · [39 протоколів для дорослих / Adult pathways](docs/medications/adult-pathways.md)
@@ -18,7 +28,7 @@
 
 [Травма кінцівки / Limb trauma](docs/OrthoTrauma-guides-01.html) · [Переломи й вивихи / Fractures and dislocations](docs/OrthoTrauma-guides-02.html) · [Тяжка травма / Major trauma](docs/OrthoTrauma-guides-03.html) · [Інфекції та зрощення / Infection and healing](docs/OrthoTrauma-guides-04.html) · [Джерела й етапи / Sources and stages](docs/illustrated-guides.md)
 
-Зміни статей у цій гілці ще не входять до збірок нижче. The builds below predate these editorial changes.
+## Архів попередніх збірок / Earlier builds
 
 ## 1.3.0-internal.1 · Тестова версія / Internal version
 

@@ -154,7 +154,11 @@ The [15 new adult pathways](medications/adult-pathways.md#en-hit) add 91 steps. 
 
 [English · landscape · dark](medications/diabetes-hub-en-dark.png)
 
-The examples use fictional inputs. Captured offline from the application, with no device emulation claims for Android.
+У прикладах використано змодельовані дані. Знімки Android доступні у [звіті про версію 138](internal-138.md).
+
+The examples use fictional data. See the [build 138 report](internal-138.md) for Android emulator screenshots.
+
+### Попередній інтерфейс / Earlier interface
 
 | Світла / Light | Темна / Dark |
 |---|---|
@@ -187,7 +191,11 @@ The data checks compare bilingual numeric tokens, routes, sources, article and p
 
 Regenerate the [review index](medications/sources.md) with `node qa/medication-index.cjs` after a reviewed change to the catalogue. Rebuild the clinical summary index with `node qa/decision-index.cjs` after edits to article summaries, sources or linked protocol titles. Use `node qa/section-index.cjs` and `node qa/pathway-index.cjs` to refresh the clinical additions and adult pathways. The zero-based `evidence` indices on individual sections identify sources for each new closing paragraph within that article.
 
-## Перевірена версія / Verified revision
+## Перевірка версії 138 / Build 138 verification
+
+[Android, браузер та клінічні статті / Android, browser and guides](internal-138.md) · [Chrome](https://github.com/famous37/orthotrauma-android/actions/runs/50632468085) · [Offline HTML](https://github.com/famous37/orthotrauma-android/actions/runs/50632468085/artifacts/17369270498)
+
+## Архів перевірки / Previous verification
 
 [5bdaf66](https://github.com/famous37/orthotrauma-android/commit/5bdaf66ec5ad84671e848d471ccb918c893205f5) · [Android + Chrome](https://github.com/famous37/orthotrauma-android/actions/runs/50628703714) · [Editorial checks](https://github.com/famous37/orthotrauma-android/actions/runs/50628702652) · [Offline HTML](https://github.com/famous37/orthotrauma-android/actions/runs/50628703714/artifacts/17367825229)
 
