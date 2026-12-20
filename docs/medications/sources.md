@@ -1,0 +1,1169 @@
+# Дози й джерела / Regimens and sources
+
+[Медикаменти / Medications](../medications.md) · [Дані / Data](../../app/src/main/assets/meds/catalog.js)
+
+Покажчик для рецензування. Повні застереження, вікові межі, моніторинг і контроль функції органів наведено в картці. Перед клінічним застосуванням потрібна незалежна перевірка.
+
+Review index. Refer to each monograph for its full cautions, age limits, monitoring and organ function checks. Independent clinical review is pending.
+
+## Протоколи / Protocols
+
+### Відкритий перелом · перша доза / Open fracture · first dose
+
+Відкритий перелом кінцівки без встановленої інфекції. Для дітей окремий алгоритм у кроці 4.<br>Open limb fracture without established infection. See step 4 for the separate paediatric pathway.
+
+- [AAST 2024 · Antibiotic prophylaxis in injury, extremity fractures](<https://tsaco.bmj.com/content/9/1/e001304>)
+- [SIS 2022 · Open extremity fractures](<https://pubmed.ncbi.nlm.nih.gov/36350736/>)
+- [BOAST 4 · Open fractures](<https://www.boa.ac.uk/resource/boast-4-pdf.html>)
+- [Nebraska Medicine · Open fractures I–III](<https://www.unmc.edu/intmed/_documents/id/asp/surgical-antibiotic-prophylaxis-in-open-fractures-guideline.pdf>)
+- [Children’s Minnesota · Open fracture prophylaxis, p. 1](<https://www.childrensmn.org/references/CDS/recommendations-for-open-fracture-antibiotic-prophylaxis.pdf>)
+
+### Антибіотикопрофілактика перед розрізом / Antibiotics before incision
+
+Дорослі. Чистий остеосинтез або ендопротезування без активної інфекції.<br>Adults undergoing clean fixation or joint replacement without active infection.
+
+- [NICE NG125 · Surgical site infection, 1.2](<https://www.nice.org.uk/guidance/ng125/chapter/Recommendations>)
+- [SHEA 2022 update · SSI prevention, section 4](<https://www.cambridge.org/core/journals/infection-control-and-hospital-epidemiology/article/strategies-to-prevent-surgical-site-infections-in-acutecare-hospitals-2022-update/2F824B9ADD6066B29F89C8A2A127A9DC>)
+
+### Остеомієліт · від посіву до терапії / Osteomyelitis · cultures to treatment
+
+Дорослі без імплантатів. Окрема гілка для бактеріального остеомієліту хребта.<br>Adults without implants. A distinct pathway for native bacterial vertebral osteomyelitis.
+
+- [IDSA · Native vertebral osteomyelitis in adults](<https://www.idsociety.org/practice-guideline/vertebral-osteomyelitis/>)
+- [Musculoskeletal infections in the emergency department](<https://pmc.ncbi.nlm.nih.gov/articles/PMC6214631/>)
+
+### Інфекція після остеосинтезу · FRI / Fracture-related infection · FRI
+
+Дорослі. Залежність лікування від стабільності конструкції та зрощення.<br>Adults. Treatment depends on construct stability and fracture union.
+
+- [FRI Consensus Group · General treatment principles](<https://pmc.ncbi.nlm.nih.gov/articles/PMC7351827/>)
+- [FRI Consensus Group · Systemic antimicrobial therapy](<https://pmc.ncbi.nlm.nih.gov/articles/PMC6903362/>)
+
+### Гостра перипротезна інфекція · PJI / Acute periprosthetic joint infection · PJI
+
+Болючий або набряклий суглоб після ендопротезування в дорослого.<br>Painful or swollen joint after arthroplasty in an adult.
+
+- [BOAST 2024 · Acute periprosthetic joint infection](<https://www.boa.ac.uk/resource/boast-acute-management-of-peri-prosthetic-joint-infection.html>)
+- [IDSA · Prosthetic joint infection, recommendations 18–23](<https://www.idsociety.org/globalassets/idsa/practice-guidelines/diagnosis-and-management-of-prosthetic-joint-infection-clinical-practice-guidelines-by-the-infectious-diseases-society-of-america.pdf>)
+
+### Септичний артрит власного суглоба / Native joint septic arthritis
+
+Дорослі з підозрою на гострий бактеріальний артрит без протеза.<br>Adults with suspected acute bacterial arthritis of a native joint.
+
+- [EBJIS · SANJO 2023, recommendations 12–13](<https://jbji.copernicus.org/articles/8/29/2023/>)
+
+### Некротизувальна інфекція м’яких тканин / Necrotising soft-tissue infection
+
+Дорослі. Швидке поширення набряку чи непропорційний біль, особливо із системною токсичністю.<br>Adults. Rapidly progressive swelling or disproportionate pain, especially with systemic toxicity.
+
+- [IDSA · Skin and soft tissue infections, VIII](<https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/>)
+
+### Знеболення після операції / Postoperative multimodal analgesia
+
+Дорослі після ортопедичної операції. Мета — безпечний рух і сон без надмірної седації.<br>Adults after orthopaedic surgery. Aim for movement and sleep without oversedation.
+
+- [NICE NG180 · Perioperative care, postoperative pain](<https://www.nice.org.uk/guidance/ng180/chapter/Recommendations>)
+- [NICE NG38 · Fractures, 1.1](<https://www.nice.org.uk/guidance/ng38/chapter/recommendations>)
+
+### Тромбопрофілактика · травма й ендопротезування / VTE prevention · trauma and arthroplasty
+
+Дорослі. Варіанти NICE для профілактики за умови переважання ризику тромбозу над ризиком кровотечі.<br>Adults. NICE prevention options when VTE risk outweighs bleeding risk.
+
+- [NICE NG89 · Orthopaedic surgery, 1.11](<https://www.nice.org.uk/guidance/ng89/chapter/Recommendations>)
+
+### Масивна травматична кровотеча / Major traumatic haemorrhage
+
+Дорослі з активною кровотечею чи значним ризиком крововтрати.<br>Adults with ongoing bleeding or risk of significant haemorrhage.
+
+- [NICE NG39 · Major trauma, haemorrhage](<https://www.nice.org.uk/guidance/ng39/chapter/recommendations>)
+- [European trauma bleeding guideline · 6th edition, recommendation 23](<https://pubmed.ncbi.nlm.nih.gov/36859355/>)
+
+### Синдром тривалого стискання · рабдоміоліз / Crush syndrome · rhabdomyolysis
+
+Дорослі. Після первинної стабілізації з урахуванням супутньої кровотечі та серцевої недостатності.<br>Adults after initial stabilisation, accounting for concomitant bleeding and heart failure.
+
+- [AAST · Rhabdomyolysis consensus](<https://tsaco.bmj.com/content/7/1/e000836>)
+
+### Седація для репозиції · кетамін / Sedation for reduction · ketamine
+
+Дитина від 12 місяців. Коротка болюча репозиція в оснащеному відділенні невідкладної допомоги.<br>Children aged 12 months or older. Brief painful reduction in a properly equipped emergency department.
+
+- [RCH Melbourne · Ketamine for procedural sedation](<https://www.rch.org.au/clinicalguide/guideline_index/Ketamine_use_for_procedural_sedation/>)
+- [ACEP · Procedural sedation in the emergency department](<https://www.acep.org/siteassets/uploads/uploaded-files/acep/clinical-and-practice-management/clinical-policies/clinical-policy-procedural-sedation-and-analgesia-in-the-emergency-department.pdf>)
+
+### Антикоагулянти · невідкладна реверсія / Anticoagulants · urgent reversal
+
+Дорослі з небезпечною кровотечею або перед операцією, яку не можна відкласти.<br>Adults with life-threatening bleeding or surgery that cannot wait.
+
+- [ACC · Management of anticoagulant-related bleeding](<https://www.acc.org/latest-in-cardiology/ten-points-to-remember/2020/07/10/11/26/2020-acc-expert-consensus-decision-pathway-on-bleeding>)
+- [FDA · Andexxa safety update, December 2025](<https://www.fda.gov/safety/medical-product-safety-information/update-safety-andexxa-astrazeneca-fda-safety-communication>)
+- [UKCPA · Apixaban, emergency surgery](<https://periop-handbook.ukclinicalpharmacy.org/drug/apixaban-2/>)
+- [UKCPA · Dabigatran, emergency surgery](<https://periop-handbook.ukclinicalpharmacy.org/drug/dabigatran-2/>)
+- [NICE NG39 · Major trauma, haemorrhage](<https://www.nice.org.uk/guidance/ng39/chapter/recommendations>)
+
+### Правець · профілактика після травми / Tetanus prevention after injury
+
+Діти й дорослі. Схема CDC залежить від характеру рани й документованих щеплень.<br>Children and adults. CDC pathway by wound type and documented vaccination.
+
+- [CDC · Wound management to prevent tetanus](<https://www.cdc.gov/tetanus/hcp/clinical-guidance/index.html>)
+
+### Анафілаксія · адреналін в/м / Anaphylaxis · IM adrenaline
+
+Дорослі й діти зі збереженим кровообігом. Раптове ураження дихальних шляхів, дихання чи кровообігу можливе без висипу.<br>Adults and children with a pulse. Sudden airway, breathing or circulatory compromise can occur without a rash.
+
+- [RCUK 2025 · Special circumstances, anaphylaxis](<https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/special-circumstances-guidelines>)
+- [ASCIA 2026 · Acute management of anaphylaxis](<https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/>)
+- [RCUK · Refractory anaphylaxis](<https://www.resus.org.uk/sites/default/files/2021-05/Emergency%20Treatment%20of%20Anaphylaxis%20May%202021_0.pdf>)
+
+### Системна токсичність місцевих анестетиків · LAST / Local anaesthetic systemic toxicity · LAST
+
+Судоми, аритмія або гемодинамічна нестабільність після місцевого анестетика. Алгоритм ASRA.<br>Seizure, arrhythmia or haemodynamic compromise following local anaesthesia. ASRA pathway.
+
+- [ASRA · LAST checklist 2020](<https://asra.com/docs/default-source/guidelines-articles/local-anesthetic-systemic-toxicity-rgb.pdf>)
+- [RCUK 2025 · Special circumstances · Local anaesthetic systemic toxicity, weight-based dose](<https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/special-circumstances-guidelines>)
+
+### Контакт із твариною · профілактика сказу / Animal exposure · rabies prophylaxis
+
+Усі вікові групи. Внутрішньом’язова схема CDC/ACIP для людини з показаннями до профілактики.<br>All ages. CDC/ACIP intramuscular schedule when post-exposure prophylaxis is indicated.
+
+- [CDC · Rabies post-exposure prophylaxis](<https://www.cdc.gov/rabies/hcp/clinical-care/post-exposure-prophylaxis.html>)
+- [CDC · Rabies biologics](<https://www.cdc.gov/rabies/hcp/clinical-care/biologics.html>)
+- [CDC Yellow Book · Rabies](<https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/rabies.html>)
+
+### Знеболення переломів у дітей / Paediatric fracture analgesia
+
+Підозра на перелом довгої кістки у дитини до 16 років. Окрема схема інтраназального фентанілу від 12 місяців.<br>Suspected long-bone fracture in a child under 16 years. Separate intranasal fentanyl pathway from 12 months.
+
+- [NICE NG38 · Fractures, 1.1](<https://www.nice.org.uk/guidance/ng38/chapter/recommendations>)
+- [RCH Melbourne · Intranasal fentanyl](<https://www.rch.org.au/clinicalguide/guideline_index/Intranasal_fentanyl/>)
+
+### Передозування опіоїдів · пригнічення дихання / Opioid overdose · respiratory depression
+
+Дорослі й діти. Невідкладна вентиляція та налоксон. Нижче наведено схему лише для готового назального спрею 4 мг.<br>Adults and children. Immediate ventilation and naloxone. Doses below apply only to the ready-to-use 4 mg nasal spray.
+
+- [AHA 2025 · Opioid overdose, adults and children](<https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-and-pediatric-special-circumstances-of-resuscitation/>)
+- [NARCAN 4 mg · Drug Facts](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a0ebc83d-2892-40de-bc0a-775ce90b30db>)
+
+### Профілактика повторних низькоенергетичних переломів / Secondary prevention after fragility fracture
+
+Жінки після менопаузи та чоловіки від 50 років після низькоенергетичного перелому.<br>Postmenopausal women and men aged 50 years or older after a fragility fracture.
+
+- [NOGG · Pharmacological treatment, section 6](<https://www.nogg.org.uk/full-guideline/section-6-pharmacological-treatment-options>)
+- [NOGG · Fracture prevention services, section 9](<https://www.nogg.org.uk/full-guideline/section-9-models-care-fracture-prevention>)
+- [NOGG · Duration of treatment](<https://www.nogg.org.uk/frequently-asked-questions>)
+
+## Розрахунки / Calculators
+
+### Разова доза за масою / Single weight-based dose
+
+Використовуйте лише перевірене призначення для відповідного віку, маси й показання. Для новонароджених окремо звірте гестаційний та постнатальний вік.<br>Use only a verified prescription for this age, weight and indication. Check gestational and postnatal age separately in neonates.
+
+Маса × норма на кг. Для об’єму поділіть дозу на концентрацію.<br>Weight × dose per kg. Divide by concentration to obtain volume.
+
+### Добова доза в дітей / Paediatric daily dose
+
+Використовуйте лише перевірене призначення для відповідного віку, маси й показання. Для новонароджених окремо звірте гестаційний та постнатальний вік.<br>Use only a verified prescription for this age, weight and indication. Check gestational and postnatal age separately in neonates.
+
+Маса × добова норма ÷ кількість доз. Звірте також максимальну добову дозу.<br>Weight × daily rate ÷ dose count. Also check the daily ceiling.
+
+### Кліренс і доза еноксапарину / Clearance and enoxaparin dose
+
+Профілактика після ендопротезування коліна або кульшового суглоба в дорослих за інструкцією США. Тільки стабільний креатинін. При ГУН, крайніх значеннях маси, ампутації чи діалізі потрібна окрема оцінка.<br>US prophylaxis regimen after adult knee or hip replacement. Stable creatinine only. Seek individual assessment for AKI, extreme weight, amputation or dialysis.
+
+Cockcroft–Gault. Перша доза через 12–24 год лише після гемостазу. Звірте ризик кровотечі, ГІТ, нейроаксіальний катетер і місцеву інструкцію.<br>Cockcroft–Gault. First dose at 12–24 h only after haemostasis. Check bleeding, HIT, neuraxial catheter timing and local labelling.
+
+- [NHS SPS · Cockcroft–Gault](<https://sps.nhs.uk/articles/calculating-kidney-function/>)
+- [Lovenox · §§2.2–2.3](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5017a927-2a24-4f27-89f9-27c805bf7d59>)
+- [Clexane · CrCl &lt;15](<https://www.medicines.org.uk/emc/product/1695/smpc>)
+
+### Лідокаїн без адреналіну / Plain lidocaine
+
+Межа для одноразової місцевої інфільтрації у здорового дорослого. Лише один анестетик. Не для блокад, ослаблених пацієнтів чи повторного введення.<br>Single infiltration ceiling for healthy adults using only one local anaesthetic. Excludes blocks, frailty and repeat dosing.
+
+Менше з 4,5 мг/кг та 300 мг. Використовуйте найменшу ефективну дозу.<br>Lower of 4.5 mg/kg or 300 mg. Use the lowest effective dose.
+
+- [DailyMed · Lidocaine](<https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=2c6107e2-adf9-4096-8385-299e14e3102b&type=display>)
+
+### Швидкість інфузії / Infusion rate
+
+Використовуйте лише перевірене призначення для відповідного віку, маси й показання. Для новонароджених окремо звірте гестаційний та постнатальний вік.<br>Use only a verified prescription for this age, weight and indication. Check gestational and postnatal age separately in neonates.
+
+мкг/кг/хв × кг × 60 × мл ÷ (1000 × мг). Звірте межі помпи та концентрацію незалежно.<br>mcg/kg/min × kg × 60 × mL ÷ (1000 × mg). Check pump limits and concentration independently.
+
+### Розведення розчину / Solution dilution
+
+Тільки для сумісних розчинів із відомою концентрацією. Перевірте розчинник і стабільність.<br>For compatible solutions of known strength only. Confirm diluent and stability.
+
+C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Для порошку врахувати витіснення.<br>C₁V₁ = C₂V₂. Make up to final volume. Account for powder displacement.
+
+### Морфіновий еквівалент / Morphine equivalent
+
+Оцінка добової експозиції одного перорального опіоїду в дорослих. Не використовуйте для ротації опіоїдів чи призначення іншого препарату.<br>Daily exposure for one oral opioid in adults. Never use MME for opioid rotation or to prescribe a replacement.
+
+Морфін ×1, оксикодон ×1,5, гідроморфон ×5.<br>Morphine ×1, oxycodone ×1.5, hydromorphone ×5.
+
+- [CDC 2022 · MME](<https://www.cdc.gov/mmwr/volumes/71/rr/rr7103a1.htm>)
+
+### Повторна антибіотикопрофілактика / Antibiotic redosing
+
+Тривала операція, дорослий із нормальною функцією нирок. При значній крововтраті перегляньте час раніше.<br>Prolonged surgery in adults with normal renal function. Reassess sooner with major blood loss.
+
+Від початку введення, якщо операція ще триває. Цефазолін через 4 год, кліндаміцин через 6 год.<br>Count from administration start if surgery continues. Cefazolin at 4 h and clindamycin at 6 h.
+
+- [Stanford · Table 2](<https://med.stanford.edu/content/dam/sm/bugsanddrugs/documents/clinicalpathways/SHC-Surgical-Prophylaxis-ABX-Guideline.pdf>)
+- [ASHP](<https://doi.org/10.2146/ajhp120568>)
+
+### Перерва в прийомі інгібіторів Xa / Factor Xa inhibitor interruption
+
+Апіксабан, ривароксабан або едоксабан. Перерва в постійній терапії перед плановою операцією в дорослого, CrCl ≥30 мл/хв. Помірний ризик оцінюйте окремо. Для апіксабану за інструкцією США при помірному ризику перерва ≥48 год. Виключено невідкладні втручання, нейроаксіальну анестезію та глибокі блокади.<br>Apixaban, rivaroxaban or edoxaban. Interruption of chronic therapy for elective adult surgery, CrCl ≥30 mL/min. Assess moderate risk separately. The US apixaban label requires ≥48 h for moderate risk. Excludes emergencies, neuraxial procedures and deep blocks.
+
+Орієнтир для планування. Рішення приймає операційна команда. Відновлення після гемостазу, зазвичай через 1–3 доби, не раніше 24 год.<br>Planning estimate only. Surgical team decides. Resume after haemostasis, usually at 1–3 days and never before 24 h.
+
+- [Eliquis · §2.4](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>)
+- [ACC 2024](<https://www.acc.org/Latest-in-Cardiology/ten-points-to-remember/2024/08/15/15/36/perioperative-management-of>)
+
+### Еквіваленти глюкокортикоїдів / Glucocorticoid equivalence
+
+Орієнтовна системна протизапальна активність. Виключено місцеве, депо- та внутрішньосуглобове введення.<br>Approximate systemic anti-inflammatory potency. Excludes topical, depot and intra-articular use.
+
+Гідрокортизон 20 мг ≈ преднізолон 5 мг ≈ метилпреднізолон 4 мг ≈ дексаметазон 0,75 мг. Не визначає схему відміни.<br>Hydrocortisone 20 mg ≈ prednisolone 5 mg ≈ methylprednisolone 4 mg ≈ dexamethasone 0.75 mg. Does not determine taper.
+
+- [Endotext · Table 1](<https://www.ncbi.nlm.nih.gov/books/NBK279156/table/adrenal_glucocorticoid-therapy-and-adrenal-suppression.T./>)
+
+## Дозування / Dosing
+
+### Парацетамол / Paracetamol
+
+Тяжка печінкова недостатність, алергія на парацетамол або пропацетамол. Врахуйте всі комбіновані засоби.<br>Severe hepatocellular failure or allergy to paracetamol or propacetamol. Include combination products in the total.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Доношені новонароджені до 1 місяця<br>Term neonates under 1 month | PO | 10 мг/кг 3–4 рази на добу, до 40 мг/кг/добу. Лише за призначенням неонатолога.<br>10 mg/kg 3–4 times daily, up to 40 mg/kg/day. Neonatal clinician review required. | За масою / Weight | [MSF · Paracetamol oral · Dosage and precautions](<https://medicalguidelines.msf.org/en/viewport/EssDr/english/paracetamol-acetaminophen-oral-16684400.html>) |
+| Діти від 1 місяця, &lt;50 кг, без тяжкого гострого недоїдання<br>Children from 1 month, &lt;50 kg, without severe acute malnutrition | PO | 15 мг/кг 3–4 рази на добу, до 60 мг/кг/добу. При тяжкому гострому недоїданні потрібна менша доза, калькулятор не застосовувати.<br>15 mg/kg 3–4 times daily, up to 60 mg/kg/day. Severe acute malnutrition requires a lower dose, do not use the calculator. | За масою / Weight | [MSF · Paracetamol oral · Dosage and precautions](<https://medicalguidelines.msf.org/en/viewport/EssDr/english/paracetamol-acetaminophen-oral-16684400.html>) |
+| Дорослі ≥50 кг без чинників гепатотоксичності<br>Adults ≥50 kg without hepatotoxicity risk factors | PO | 1 г 3–4 рази на добу за потреби, максимум 4 г/добу.<br>1 g 3–4 times daily as needed, maximum 4 g/day. | — | [MSF · Paracetamol oral · Dosage and precautions](<https://medicalguidelines.msf.org/en/viewport/EssDr/english/paracetamol-acetaminophen-oral-16684400.html>) |
+| Доношені новонароджені, немовлята й діти ≤10 кг<br>Term neonates, infants and children ≤10 kg | IV | 7,5 мг/кг (0,75 мл/кг) за ≥15 хв, до 30 мг/кг/добу.<br>7.5 mg/kg (0.75 mL/kg) over ≥15 min, up to 30 mg/kg/day. | За масою / Weight | [Paracetamol ALTAN 10 mg/mL · UK SmPC §§4.1–4.4](<https://www.medicines.org.uk/emc/product/13649/smpc>) |
+| Маса >10–33 кг<br>Weight >10 to 33 kg | IV | 15 мг/кг (1,5 мл/кг) за ≥15 хв, до 60 мг/кг/добу, не більше 2 г/добу.<br>15 mg/kg (1.5 mL/kg) over ≥15 min, up to 60 mg/kg/day, maximum 2 g/day. | За масою / Weight | [Paracetamol ALTAN 10 mg/mL · UK SmPC §§4.1–4.4](<https://www.medicines.org.uk/emc/product/13649/smpc>) |
+| Маса >33–50 кг<br>Weight >33 to 50 kg | IV | 15 мг/кг (1,5 мл/кг) за ≥15 хв, до 60 мг/кг/добу, не більше 3 г/добу.<br>15 mg/kg (1.5 mL/kg) over ≥15 min, up to 60 mg/kg/day, maximum 3 g/day. | За масою / Weight | [Paracetamol ALTAN 10 mg/mL · UK SmPC §§4.1–4.4](<https://www.medicines.org.uk/emc/product/13649/smpc>) |
+| Маса >50 кг<br>Weight >50 kg | IV | 1 г за ≥15 хв. До 4 г/добу, при ризику гепатотоксичності до 3 г/добу.<br>1 g over ≥15 min. Limit 4 g/day or 3 g/day with hepatotoxicity risk factors. | — | [Paracetamol ALTAN 10 mg/mL · UK SmPC §§4.1–4.4](<https://www.medicines.org.uk/emc/product/13649/smpc>) |
+
+### Ібупрофен / Ibuprofen
+
+Уникайте при дегідратації, шлунково-кишковій кровотечі, реакції на аспірин чи інші НПЗП. Перевірте антикоагулянти.<br>Avoid with dehydration, GI bleeding or reactions to aspirin or other NSAIDs. Review anticoagulants.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Гострий біль у дорослого<br>Adult acute pain | PO | 400 мг кожні 4–6 год за потреби найкоротшим курсом. За цією схемою не більше 2400 мг/добу.<br>400 mg every 4–6 h as needed for the shortest course. This schedule gives at most 2400 mg/day. | — | [DailyMed · Ibuprofen tablets · Dosage and administration, warnings](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4831785a-cde2-79a2-e063-6294a90a9a40>) |
+| Діти старші 3 місяців<br>Children over 3 months | PO | 10 мг/кг з їжею кожні 6–8 год, до 400 мг за прийом. За добу до 30 мг/кг, не більше 2400 мг.<br>10 mg/kg with food every 6–8 h, up to 400 mg per dose. Limit 30 mg/kg/day and 2400 mg/day. | За масою / Weight | [Royal Children’s Hospital · Acute pain management · Analgesic dosing](<https://www.rch.org.au/clinicalguide/guideline_index/Acute_pain_management/>) |
+
+### Напроксен / Naproxen
+
+Уникайте при активній виразці, реакції на НПЗП і після коронарного шунтування. Варфарин збільшує ризик кровотечі.<br>Avoid with active ulcer, NSAID reactions and around coronary bypass. Warfarin increases bleeding risk.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Гострий біль<br>Acute pain | PO | 500 мг спочатку, далі 250 мг кожні 6–8 год за потреби, до 1250 мг/добу. Короткий курс.<br>500 mg initially, then 250 mg every 6–8 h as needed. Limit 1250 mg/day for a short course. | — | [DailyMed · Naproxen · Dosage and administration, precautions](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=570974d4-0d5b-4df2-b307-37380511835d>) |
+| Поліартикулярний ювенільний ідіопатичний артрит з 2 років<br>Polyarticular juvenile idiopathic arthritis from age 2 | PO | 5 мг/кг двічі на добу, разом близько 10 мг/кг/добу. Лише для артриту.<br>5 mg/kg twice daily for approximately 10 mg/kg/day. Arthritis indication only. | За масою / Weight | [DailyMed · Naproxen · Dosage and administration, precautions](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=570974d4-0d5b-4df2-b307-37380511835d>) |
+
+### Диклофенак / Diclofenac
+
+Уникайте при реакції на НПЗП, виразковій кровотечі, після коронарного шунтування. Антикоагулянти посилюють кровоточивість.<br>Avoid after NSAID reactions, with ulcer bleeding or around coronary bypass. Anticoagulants increase bleeding.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Гострий біль<br>Acute pain | PO | 50 мг тричі на добу, разом 150 мг/добу. Припиніть, щойно біль дозволяє.<br>50 mg three times daily, total 150 mg/day. Stop as soon as pain permits. | — | [DailyMed · Diclofenac · Dosage and administration, precautions](<https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1aa3d8d6-dd1c-46c7-96f9-2b5c9d72764a>) |
+
+### Кеторолак / Ketorolac
+
+Протипоказання включають виразку або ШКТ-кровотечу в анамнезі, неповний гемостаз, одночасне застосування аспірину чи НПЗП. Не для профілактики перед великою операцією.<br>Contraindications include previous ulcer or GI bleed, incomplete haemostasis, aspirin or NSAID use. No prophylactic use before major surgery.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| 18–64 роки, ≥50 кг, нормальна функція нирок<br>Age 18–64, ≥50 kg, normal kidney function | IV | 30 мг кожні 6 год, до 120 мг/добу, ≤5 днів.<br>30 mg every 6 h, up to 120 mg/day for ≤5 days. | — | [DailyMed · Ketorolac · Dosage and administration, precautions](<https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7a7c8579-d423-4699-9435-69c4d127c654>) |
+| Вік ≥65 років, маса &lt;50 кг або нетяжка ниркова недостатність<br>Age ≥65 years, weight &lt;50 kg or non-advanced renal impairment | IV | 15 мг кожні 6 год, до 60 мг/добу, ≤5 днів.<br>15 mg every 6 h, up to 60 mg/day for ≤5 days. | — | [DailyMed · Ketorolac · Dosage and administration, precautions](<https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7a7c8579-d423-4699-9435-69c4d127c654>) |
+
+### Мелоксикам / Meloxicam
+
+Аспіринова астма, період коронарного шунтування. Уникайте інших НПЗП. З варфарином зростає ризик кровотечі.<br>Avoid with aspirin-sensitive asthma or around coronary bypass. Avoid other NSAIDs. Warfarin increases bleeding risk.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Остеоартроз або ревматоїдний артрит<br>Osteoarthritis or rheumatoid arthritis | PO | 7,5 мг раз на добу. Якщо ефект недостатній, до 15 мг раз на добу. Найкоротший ефективний курс.<br>7.5 mg once daily. If response is insufficient, up to 15 mg once daily. Use the shortest effective course. | — | [DailyMed · Meloxicam · Dosage and administration, precautions](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=55af77dd-2abc-49a6-990c-399d5a5e7a91>) |
+| Оліго- чи поліартикулярний ювенільний артрит з 2 років<br>Oligoarticular or polyarticular juvenile arthritis from age 2 | PO | 0,125 мг/кг раз на добу, максимум 7,5 мг/добу.<br>0.125 mg/kg once daily, maximum 7.5 mg/day. | За масою / Weight | [DailyMed · Meloxicam · Dosage and administration, precautions](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=55af77dd-2abc-49a6-990c-399d5a5e7a91>) |
+
+### Целекоксиб / Celecoxib
+
+Алергія на сульфонаміди чи целекоксиб, реакція на аспірин, період коронарного шунтування. Уникайте інших НПЗП.<br>Contraindicated with sulfonamide or celecoxib allergy, aspirin reactions or around coronary bypass. Avoid other NSAIDs.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Гострий біль<br>Acute pain | PO | Першого дня 400 мг, за потреби додатково 200 мг одноразово. Далі 200 мг двічі на добу за потреби, найкоротшим курсом.<br>On the first day give 400 mg, then one extra 200 mg dose if needed. Subsequently 200 mg twice daily as needed, for the shortest course. | — | [DailyMed · Celecoxib · Dosage and administration, precautions](<https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a99a67f3-ccaa-4d54-8922-d6dd30fba274>) |
+| Ювенільний артрит з 2 років і ≥10 кг<br>Juvenile arthritis from age 2 and ≥10 kg | PO | Маса 10–25 кг включно — 50 мг двічі на добу. Понад 25 кг — 100 мг двічі на добу.<br>Weight 10–25 kg inclusive, give 50 mg twice daily. Above 25 kg give 100 mg twice daily. | Таблиця / Band | [DailyMed · Celecoxib · Dosage and administration, precautions](<https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a99a67f3-ccaa-4d54-8922-d6dd30fba274>) |
+
+### Еторикоксиб / Etoricoxib
+
+Протипоказаний при неконтрольованій гіпертензії, ІХС, ураженні периферичних артерій, цереброваскулярній хворобі, серцевій недостатності NYHA II–IV, активній виразці, запальній хворобі кишківника, вагітності й лактації.<br>Contraindications include uncontrolled hypertension, coronary, peripheral arterial or cerebrovascular disease, NYHA II–IV heart failure, active ulcer, inflammatory bowel disease, pregnancy and breastfeeding.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Остеоартроз<br>Osteoarthritis | PO | 30 мг раз на добу. При недостатньому ефекті до 60 мг/добу. Регулярно переглядайте потребу.<br>30 mg once daily. Increase to 60 mg/day if inadequate. Review need regularly. | — | [Arcoxia · UK SmPC §§4.1–4.5](<https://www.medicines.org.uk/emc/product/3302/smpc>) |
+| Гострий напад подагри, нормальна функція печінки<br>Acute gout flare, normal liver function | PO | 120 мг раз на добу, лише в гострий період, не довше 8 днів.<br>120 mg once daily during acute symptoms only, for no more than 8 days. | — | [Arcoxia · UK SmPC §§4.1–4.5](<https://www.medicines.org.uk/emc/product/3302/smpc>) |
+
+### Метамізол / Metamizole
+
+Не застосовуйте після агранулоцитозу, спричиненого піразолонами, при порушенні кровотворення або в III триместрі. Уникайте метотрексату.<br>Avoid after pyrazolone-induced agranulocytosis, with haematopoietic disorders or in the third trimester. Avoid methotrexate.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Дорослі та підлітки від 15 років, >53 кг<br>Adults and adolescents from 15 years, >53 kg | PO | 500–1000 мг кожні 6–8 год за потреби. До 4 доз та не більше 4000 мг/добу.<br>500–1000 mg every 6–8 h as needed. Up to 4 doses and no more than 4000 mg/day. | — | [EMA · Metamizole, Annex III §4.2, 500 mg tablets](<https://www.ema.europa.eu/en/documents/referral/metamizole-article-31-referral-annex-iii_en.pdf#page=2>) |
+
+### Морфін / Morphine
+
+Тяжка дихальна недостатність, декомпенсація печінки, кишкова непрохідність. Седативні препарати посилюють пригнічення дихання.<br>Avoid in severe respiratory impairment, decompensated liver disease or bowel obstruction. Sedatives amplify respiratory depression.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Доношені до 1 місяця, лише під наглядом неонатолога<br>Term neonates under 1 month, neonatal supervision only | IV | Початкова доза 0,025 мг/кг. Повтор лише після оцінки. Сумарно ≤0,1 мг/кг за 4–6 год та ≤0,6 мг/кг/добу.<br>Initial dose 0.025 mg/kg. Repeat only after review. Cumulative limit 0.1 mg/kg in 4–6 h and 0.6 mg/kg/day. | За масою / Weight | [Royal Children’s Hospital · Acute pain management · Analgesic dosing](<https://www.rch.org.au/clinicalguide/guideline_index/Acute_pain_management/>) |
+| Немовлята 1–6 місяців, лише в стаціонарі<br>Infants 1–6 months, inpatient monitoring only | IV | Початкова доза 0,05 мг/кг. Повтор лише після оцінки. Сумарно ≤0,1 мг/кг за 2–4 год та ≤1,2 мг/кг/добу.<br>Initial dose 0.05 mg/kg. Repeat only after review. Cumulative limit 0.1 mg/kg in 2–4 h and 1.2 mg/kg/day. | За масою / Weight | [Royal Children’s Hospital · Acute pain management · Analgesic dosing](<https://www.rch.org.au/clinicalguide/guideline_index/Acute_pain_management/>) |
+| Старші 6 місяців та дорослі. Розрахунок однієї частини дози<br>Over 6 months and adults. Calculation for one increment | IV | Повільно 0,05 мг/кг. Через 10 хв за потреби ще 0,05 мг/кг. Разом до 0,1 мг/кг за цикл, наступний цикл за потреби через 4 год. Не вводьте всю дозу одразу.<br>Give 0.05 mg/kg slowly. After 10 min give another 0.05 mg/kg if needed. Total up to 0.1 mg/kg per cycle, repeat cycle after 4 h if required. Never give the full dose at once. | За масою / Weight | [MSF · Morphine injectable, IV route and precautions](<https://medicalguidelines.msf.org/en/viewport/EssDr/english/morphine-injectable-16682970.html>) |
+
+### Фентаніл / Fentanyl
+
+Не застосовуйте інтраназально при порушенні свідомості, кровотечі з носа чи двобічній непрохідності носових ходів. Поєднання з іншими опіоїдами й седативними підвищує ризик апное.<br>Avoid intranasal use with altered consciousness, epistaxis or bilateral nasal obstruction. Other opioids and sedatives increase apnoea risk.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Травма, біль 7–10/10, вік 18–64 роки, початкова допомога ECAT<br>Trauma pain 7–10/10, age 18–64, initial ECAT treatment | IV | 50 мкг. За потреби через 5 хв можна повторити один раз. Сумарно до 100 мкг.<br>50 mcg. May repeat once after 5 min if needed. Cumulative maximum 100 mcg. | — | [NSW ACI · Adult ECAT, Traumatic injury · Analgesia](<https://aci.health.nsw.gov.au/ecat/adult/traumatic-injury>) |
+| Травма, біль 7–10/10, вік ≥65 років, початкова допомога ECAT<br>Trauma pain 7–10/10, age ≥65, initial ECAT treatment | IV | 25 мкг. За потреби через 5 хв можна повторити один раз. Сумарно до 50 мкг.<br>25 mcg. May repeat once after 5 min if needed. Cumulative maximum 50 mcg. | — | [NSW ACI · Adult ECAT, Traumatic injury · Analgesia](<https://aci.health.nsw.gov.au/ecat/adult/traumatic-injury>) |
+| Від 12 місяців, перша інтраназальна доза 300 мкг/мл, без надлишкової маси<br>From 12 months, first nasal dose at 300 mcg/mL, no excess weight | IN | 1,5 мкг/кг одноразово, до 100 мкг. Повторна оцінка через 5–10 хв. Рішення про другу дозу окремо за протоколом RCH.<br>1.5 mcg/kg once, up to 100 mcg. Reassess after 5–10 min. Decide on a second dose separately using the RCH protocol. | За масою / Weight | [RCH · Intranasal fentanyl, dosage and monitoring](<https://www.rch.org.au/clinicalguide/guideline_index/Intranasal_fentanyl/>) |
+
+### Трамадол / Tramadol
+
+Не застосовуйте до 12 років, після тонзилектомії чи аденотомії до 18 років або протягом 14 днів після інгібіторів МАО. Уникайте при епілепсії й грудному вигодовуванні.<br>Contraindicated under 12, after tonsillectomy or adenoidectomy under 18, or within 14 days of MAO inhibitors. Avoid with epilepsy and breastfeeding.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Дорослі після титрування або за обґрунтованої потреби у швидкій дії<br>Adults after titration or when rapid onset is justified | PO | 50–100 мг кожні 4–6 год за потреби, до 400 мг/добу. У віці понад 75 років до 300 мг/добу. Почніть з нижньої дози.<br>50–100 mg every 4–6 h as needed, maximum 400 mg/day. Over age 75 limit to 300 mg/day. Start at the low end. | — | [DailyMed · Tramadol · Dosage and administration, precautions](<https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b5852b90-e415-47ef-8f73-87266b58e033>) |
+
+### Оксикодон / Oxycodone
+
+Уникайте при пригніченні дихання, кишковій непрохідності та гострій астмі без моніторингу. Макроліди та інші інгібітори CYP3A4 можуть спричинити передозування.<br>Avoid in respiratory depression, bowel obstruction or unmonitored acute asthma. Macrolides and other CYP3A4 inhibitors can cause overdose.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| ECAT, біль 4–6/10, 18–64 роки<br>ECAT pain 4–6/10, age 18–64 | PO | 5 мг, за потреби повторити один раз через 30 хв, сумарно до 10 мг. Це не інтервал подальших доз.<br>5 mg, may repeat once after 30 min if needed, maximum total 10 mg. This interval is for one repeat only. | — | [NSW ACI · Adult ECAT, Traumatic injury · Analgesia](<https://aci.health.nsw.gov.au/ecat/adult/traumatic-injury>) |
+| ECAT, біль 4–6/10, ≥65 років<br>ECAT pain 4–6/10, ≥65 years | PO | 2,5 мг, за потреби повторити один раз через 30 хв, сумарно до 5 мг. Це не інтервал подальших доз.<br>2.5 mg, may repeat once after 30 min if needed, maximum total 5 mg. This interval is for one repeat only. | — | [NSW ACI · Adult ECAT, Traumatic injury · Analgesia](<https://aci.health.nsw.gov.au/ecat/adult/traumatic-injury>) |
+| Немовлята 1–12 місяців у стаціонарі, протокол RCH<br>Hospitalised infants 1–12 months, RCH protocol | PO | 0,05–0,1 мг/кг кожні 4 год за потреби, максимум 0,6 мг/кг/добу. Короткочасно під наглядом педіатра.<br>0.05–0.1 mg/kg every 4 h as needed, maximum 0.6 mg/kg/day. Short use with paediatric supervision. | Призначення / Prescription | [Royal Children’s Hospital · Acute pain management · Analgesic dosing](<https://www.rch.org.au/clinicalguide/guideline_index/Acute_pain_management/>) |
+| Діти старші 12 місяців у стаціонарі, протокол RCH<br>Hospitalised children over 12 months, RCH protocol | PO | 0,1–0,2 мг/кг кожні 4 год за потреби, до 1,2 мг/кг/добу. Не перевищуйте відповідну дорослу дозу. Контроль педіатра.<br>0.1–0.2 mg/kg every 4 h as needed, up to 1.2 mg/kg/day. Do not exceed the appropriate adult dose. Paediatric supervision. | Призначення / Prescription | [Royal Children’s Hospital · Acute pain management · Analgesic dosing](<https://www.rch.org.au/clinicalguide/guideline_index/Acute_pain_management/>) |
+
+### Гідроморфон / Hydromorphone
+
+Виражене пригнічення дихання, непрохідність кишківника, гостра тяжка астма без моніторингу. Уникайте бензодіазепінів та алкоголю.<br>Avoid significant respiratory depression, bowel obstruction, or unmonitored acute severe asthma. Avoid benzodiazepines and alcohol.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Початкове в/в лікування у стаціонарі<br>Initial inpatient IV therapy | IV | 0,2–1 мг повільно впродовж щонайменше 2–3 хв кожні 2–3 год за потреби. Титруйте від нижньої межі, регулярно переглядайте потребу.<br>0.2–1 mg slowly over at least 2–3 min every 2–3 h as needed. Titrate from the lower end and reassess regularly. | — | [DailyMed · Hydromorphone · Dosage and administration, precautions](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9eebd88a-5632-460f-b7b6-26c8a180540d>) |
+
+### Бупренорфін / Buprenorphine
+
+Уникайте при пригніченні дихання або кишковій непрохідності. Може спричинити абстиненцію при залежності від повних агоністів. Не поєднуйте з алкоголем чи бензодіазепінами.<br>Avoid in respiratory depression or bowel obstruction. May precipitate withdrawal in dependence on full agonists. Avoid alcohol or benzodiazepines.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Початкове лікування дорослого<br>Initial adult treatment | IV | 0,3 мг в/в протягом ≥2 хв, далі за потреби кожні 6 год. При високому ризику зменшіть початкову дозу.<br>0.3 mg IV over ≥2 min, then every 6 h if needed. Reduce the initial dose in high-risk patients. | — | [DailyMed · Buprenorphine · Dosage and administration, precautions](<https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=professional&setid=69ec3405-78ee-4cb4-9180-9bea937a8dcd>) |
+| Діти 2–12 років під наглядом анестезіолога<br>Age 2–12 years under anaesthetic supervision | IV | 2–6 мкг/кг кожні 4–6 год за потреби. Не повторюйте через 30–60 хв. Перевірте одиниці й дихання перед кожною дозою.<br>2–6 mcg/kg every 4–6 h if needed. Do not repeat after 30–60 min. Check units and ventilation before each dose. | Призначення / Prescription | [DailyMed · Buprenorphine · Dosage and administration, precautions](<https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=professional&setid=69ec3405-78ee-4cb4-9180-9bea937a8dcd>) |
+
+### Габапентин / Gabapentin
+
+Не застосовуйте при гіперчутливості. З опіоїдами або іншими седативними зростає ризик пригнічення дихання.<br>Avoid in hypersensitivity. Opioids and other sedatives increase respiratory depression risk.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Постгерпетична невралгія, CrCl ≥60 мл/хв<br>Postherpetic neuralgia, CrCl ≥60 mL/min | PO | День 1 — 300 мг одноразово, день 2 — 300 мг двічі, день 3 — 300 мг тричі. Далі за потреби й переносністю до 1800 мг/добу в 3 прийоми.<br>Day 1 take 300 mg once, day 2 take 300 mg twice, day 3 take 300 mg three times. Then titrate as needed and tolerated to 1800 mg/day in 3 doses. | — | [DailyMed · Neurontin §§2.1, 2.3, 5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=97935fd9-1d4a-43b6-a5d9-de994591187b>) |
+
+### Прегабалін / Pregabalin
+
+Гіперчутливість, попередній ангіонабряк на препарат. З опіоїдами або седативними підвищений ризик дихальних розладів.<br>Avoid in hypersensitivity or prior pregabalin angioedema. Opioids and sedatives increase the risk of respiratory compromise.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Ушкодження спинного мозку, CrCl ≥60 мл/хв<br>Spinal cord injury, CrCl ≥60 mL/min | PO | Почніть із 75 мг двічі на добу. За потреби протягом 1 тижня підвищте до 150 мг двічі. Лише після 2–3 тижнів на цій дозі за недостатнього ефекту й доброї переносності — до 300 мг двічі на добу, максимум 600 мг/добу.<br>Start at 75 mg twice daily. If needed, within 1 week increase to 150 mg twice daily. Only after 2–3 weeks at that dose, if inadequate and well tolerated, increase to at most 300 mg twice daily, maximum 600 mg/day. | — | [DailyMed · Lyrica §§2.7, 2.8, 5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d4734e7d-5079-455e-8ff5-8f4539c998a9>) |
+
+### Дулоксетин / Duloxetine
+
+Не починайте з інгібіторами МАО чи лінезолідом. З трамадолом можливий серотоніновий синдром, з НПЗП вищий ризик кровотечі.<br>Do not initiate with MAO inhibitors or linezolid. Tramadol can precipitate serotonin syndrome, NSAIDs increase bleeding risk.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Хронічний м’язово-скелетний біль<br>Chronic musculoskeletal pain | PO | 30 мг раз на добу впродовж 1 тижня, далі 60 мг раз на добу. Для цього показання не перевищуйте 60 мг/добу.<br>30 mg once daily for 1 week, then 60 mg once daily. Do not exceed 60 mg/day for this indication. | — | [DailyMed · Cymbalta §§2.5–2.7, 4–5](<https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00acd9e9-b26a-4626-949e-112ecd2f27e6>) |
+
+### Амітриптилін / Amitriptyline
+
+Протипоказаний після недавнього інфаркту, при блокаді серця, аритміях, коронарній недостатності та разом з інгібіторами МАО. Трамадол підвищує ризик судом.<br>Contraindicated after recent myocardial infarction, with heart block, arrhythmias, coronary insufficiency or MAO inhibitors. Tramadol increases seizure risk.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Нейропатичний біль<br>Neuropathic pain | PO | Спочатку 10–25 мг увечері. За переносністю збільшуйте на 10–25 мг кожні 3–7 днів. Звичайна доза 25–75 мг/добу, не більше 75 мг за один прийом.<br>Start 10–25 mg in the evening. If tolerated, increase by 10–25 mg every 3–7 days. Usual dose 25–75 mg/day, maximum 75 mg per dose. | — | [Amitriptyline hydrochloride · UK SmPC §§4.1–4.5](<https://www.medicines.org.uk/emc/product/100841/smpc>) |
+
+### Баклофен / Baclofen
+
+Гіперчутливість. Алкоголь, опіоїди та седативні посилюють пригнічення ЦНС. Оцініть, чи допомагає тонус підтримувати рівновагу.<br>Avoid in hypersensitivity. Alcohol, opioids and sedatives increase CNS depression. Check whether tone supports balance.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Спастичність спінального походження<br>Spasticity of spinal origin | PO | Почніть із 5 мг тричі на добу. Якщо потрібно й добре переноситься, кожні 3 дні підвищуйте разову дозу до 10, потім 15, далі 20 мг тричі на добу. Залиште найменшу ефективну дозу. Максимум 80 мг/добу у 4 прийоми.<br>Start 5 mg three times daily. If needed and tolerated increase each dose every 3 days to 10, then 15, then 20 mg three times daily. Keep the lowest effective dose. Maximum 80 mg/day in 4 doses. | — | [DailyMed · Baclofen · Dosage and administration, precautions](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c17527be-661d-42f5-b6f6-56a681ba7870>) |
+
+### Цефазолін / Cefazolin
+
+Алергія на цефазолін. Перевірте тяжкі сповільнені реакції на β-лактами. Уникайте пробенециду.<br>Cefazolin allergy. Check for severe delayed β-lactam reactions. Avoid probenecid.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Відкритий перелом I–II · маса &lt;120 кг<br>Type I–II open fracture · weight &lt;120 kg | IV | 2 г негайно, далі кожні 8 год, усього 3 дози. За більшої маси дотримуйтеся локального протоколу травми.<br>2 g immediately, then every 8 h for 3 doses in total. For higher weights use the local trauma protocol. | — | [UTHealth Houston · Orthopedic trauma, open fracture types I–II](<https://med.uth.edu/ortho/orthopedic-trauma-guideline-repository/orthopedic-trauma-open-fracture-antibiotic-guidelines/>) |
+| Відкритий перелом I–II без зовнішнього забруднення · від 3 міс.<br>Type I–II open fracture without external contamination · from 3 months | IV | 30 мг/кг кожні 8 год, до 2000 мг за раз. Протягом 24 год. Почніть негайно.<br>30 mg/kg every 8 h, up to 2000 mg per dose. For 24 h. Start immediately. | За масою / Weight | [Children’s Minnesota · Open fracture prophylaxis, p. 1](<https://www.childrensmn.org/references/CDS/recommendations-for-open-fracture-antibiotic-prophylaxis.pdf>) |
+| Остеосинтез · профілактика<br>Fracture fixation · prophylaxis | IV | 2 г або 3 г при масі ≥120 кг. Почніть протягом 60 хв до розрізу. Якщо операція триває й функція нирок нормальна, повторіть через 4 год від початку дози.<br>2 g, or 3 g at ≥120 kg. Start within 60 min before incision. Repeat after 4 h from dose initiation if surgery continues and renal function is normal. | Таблиця / Band | [ASHP/IDSA/SIS/SHEA · Antimicrobial prophylaxis in surgery, tables 1–2](<https://www.ashp.org/-/media/assets/policy-guidelines/docs/therapeutic-guidelines/therapeutic-guidelines-antimicrobial-prophylaxis-surgery.ashx#page=3>) |
+| Остеосинтез · від 1 міс., постменструальний вік ≥44 тиж., маса &lt;120 кг<br>Fixation · ≥1 month, postmenstrual age ≥44 weeks, weight &lt;120 kg | IV | 30 мг/кг, до 2000 мг, протягом 60 хв до розрізу. При тривалій операції повторіть через 4 год за нормальної функції нирок.<br>30 mg/kg up to 2000 mg within 60 min before incision. Redose after 4 h during prolonged surgery with normal renal function. | За масою / Weight | [Children’s Minnesota · Surgical prophylaxis, tables 2–3](<https://www.childrensmn.org/references/CDS/comprehensive-surgical-prophylaxis-guideline-external.pdf#page=12>) |
+| Перед операцією · новонароджені з постменструальним віком &lt;44 тиж.<br>Preoperative dose · neonates &lt;44 weeks postmenstrual age | IV | 30 мг/кг протягом 60 хв до розрізу. За потреби повторіть через 4 год з неонатологом. Лише після підтвердження зрілості й функції нирок.<br>30 mg/kg within 60 min before incision. If needed, redose at 4 h with neonatology. Confirm maturity and renal function first. | Призначення / Prescription | [Children’s Minnesota · Surgical prophylaxis, tables 2–3](<https://www.childrensmn.org/references/CDS/comprehensive-surgical-prophylaxis-guideline-external.pdf#page=12>) |
+| Ускладнена інфекція MSSA · CrCl >30 мл/хв<br>Complicated MSSA infection · CrCl >30 mL/min | IV | 2 г кожні 8 год. Для глибокої інфекції з нестабільною гемодинамікою узгодьте початкову дозу з інфекціоністом.<br>2 g every 8 h. Discuss initial dosing for deep infection with haemodynamic instability with infectious diseases. | — | [UCSF · Adult antimicrobial dosing, non-dialysis](<https://idmp.ucsf.edu/adult-antimicrobial-dosing-non-dialysis>) |
+| Гострий гематогенний остеомієліт · стабільна дитина від 4 міс. без імплантата й ризику MRSA<br>Acute haematogenous osteomyelitis · stable child from 4 months without hardware or MRSA risk | IV | 50 мг/кг кожні 8 год, до 2000 мг за раз. Після посівів уточніть лікування. При неускладненій інфекції S. aureus із доброю відповіддю сумарний курс зазвичай 3–4 тижні.<br>50 mg/kg every 8 h, up to 2000 mg per dose. Refine after cultures. Total treatment usually lasts 3–4 weeks for uncomplicated S. aureus infection responding well. | За масою / Weight | [UCSF · Pediatric acute osteomyelitis](<https://idmp.ucsf.edu/content/osteomyelitis>) |
+
+### Цефуроксим / Cefuroxime
+
+Алергія на цефалоспорини. Пробенецид зменшує виведення.<br>Cephalosporin allergy. Probenecid reduces clearance.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Кістка або суглоб · CrCl >20 мл/хв<br>Bone or joint · CrCl >20 mL/min | IV | 1,5 г кожні 8 год. Тривалість і перехід на пероральне лікування визначайте за вогнищем і посівами.<br>1.5 g every 8 h. Base duration and oral switch on infection site and cultures. | — | [DailyMed · Cefuroxime · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=07170ee3-1a24-424f-a2a2-00bc92e98f85&type=display>) |
+| Профілактика за місцевим протоколом · перед операцією<br>Prophylaxis when specified locally · preoperative dose | IV | 1500 мг одноразово протягом 60 хв до розрізу. Якщо операція триває, повторіть через 4 год від початку дози за нормальної функції нирок.<br>1500 mg once within 60 min before incision. Redose after 4 h from dose initiation if surgery continues and renal function is normal. | — | [ASHP/IDSA/SIS/SHEA · Antimicrobial prophylaxis in surgery, tables 1–2](<https://www.ashp.org/-/media/assets/policy-guidelines/docs/therapeutic-guidelines/therapeutic-guidelines-antimicrobial-prophylaxis-surgery.ashx#page=3>) |
+| Профілактика за місцевим протоколом · від 3 міс.<br>Prophylaxis when specified locally · from 3 months | IV | 50 мг/кг, до 1500 мг, одноразово протягом 60 хв до розрізу. За тривалої операції й нормальної функції нирок повторіть через 4 год.<br>50 mg/kg, up to 1500 mg, once within 60 min before incision. Repeat in 4 h if surgery continues and renal function is normal. | За масою / Weight | [ASHP/IDSA/SIS/SHEA · Antimicrobial prophylaxis in surgery, tables 1–2](<https://www.ashp.org/-/media/assets/policy-guidelines/docs/therapeutic-guidelines/therapeutic-guidelines-antimicrobial-prophylaxis-surgery.ashx#page=3>) |
+
+### Цефтріаксон / Ceftriaxone
+
+Уникайте при алергії на цефалоспорини. Протипоказаний недоношеним до постменструального віку 41 тиж., новонародженим із гіпербілірубінемією або потребою у внутрішньовенному кальції.<br>Avoid in cephalosporin allergy. Contraindicated in premature neonates up to 41 weeks postmenstrual age, and neonates with hyperbilirubinaemia or need for IV calcium.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Перша доза при відкритому переломі III типу без особливого забруднення<br>First dose for type III open fracture without special contamination | IV | 2 г негайно за локальним протоколом. До повторення через 24 год перевірте, чи подальша профілактика показана.<br>2 g immediately if indicated locally. Check whether further prophylaxis is warranted before any repeat at 24 h. | — | [Brown University Health · Open fractures, tables 3–4](<https://www.brownhealth.org/sites/default/files/2026-03/Open-Fracture-Antibiotic-.pdf#page=5>) |
+| Чутлива інфекція поза ЦНС · від 3 міс.<br>Susceptible non-CNS infection · from 3 months | IV | 50 мг/кг кожні 24 год, до 2000 мг за раз. Курс залежить від вогнища.<br>50 mg/kg every 24 h, up to 2000 mg per dose. Duration depends on the site. | За масою / Weight | [UCSF · Pediatric antimicrobial dosing, >1 month](<https://idmp.ucsf.edu/pediatric-antimicrobial-dosing-benioff-childrens-hospitals>) |
+
+### Цефотаксим / Cefotaxime
+
+Алергія на цефалоспорини. Пробенецид підвищує експозицію.<br>Cephalosporin allergy. Probenecid increases exposure.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Помірна або тяжка інфекція<br>Moderate to severe infection | IV | 1–2 г кожні 8 год залежно від тяжкості та чутливості. Загальна межа для дорослого 12 г/добу.<br>1–2 g every 8 h by severity and susceptibility. Overall adult ceiling 12 g/day. | — | [DailyMed · Cefotaxime · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ef1a6dc6-bc3d-4f09-8f92-7ff328f56561>) |
+| Новонароджені · за погодженням з неонатологом<br>Neonatal treatment · confirm with neonatology | IV | 50 мг/кг за раз. У перший тиждень кожні 12 год, на 2–4-му тижнях кожні 8 год. Перевірте постнатальний вік у днях.<br>50 mg/kg per dose. Every 12 h in the first week and in weeks 2–4 every 8 h. Verify postnatal age in days. | За масою / Weight | [DailyMed · Cefotaxime · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ef1a6dc6-bc3d-4f09-8f92-7ff328f56561>) |
+| Від 1 міс. до 12 років, маса &lt;50 кг<br>Age 1 month to 12 years, weight &lt;50 kg | IV | 50–180 мг/кг ЗА ДОБУ в 4–6 рівних дозах. Діапазон залежить від тяжкості. Від 50 кг застосовуйте дорослу схему.<br>50–180 mg/kg PER DAY in 4–6 equal doses according to severity. At ≥50 kg use the adult regimen. | Призначення / Prescription | [DailyMed · Cefotaxime · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ef1a6dc6-bc3d-4f09-8f92-7ff328f56561>) |
+
+### Цефепім / Cefepime
+
+Негайна тяжка реакція на β-лактами. Аміноглікозиди підвищують ризик нефро- й ототоксичності.<br>Severe immediate β-lactam hypersensitivity. Aminoglycosides increase nephrotoxicity and ototoxicity.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Тяжка інфекція P. aeruginosa · CrCl >60 мл/хв<br>Severe P. aeruginosa infection · CrCl >60 mL/min | IV | 2 г кожні 8 год короткою інфузією. Уточніть спектр і тривалість за посівами та вогнищем.<br>2 g every 8 h by short infusion. Refine therapy and duration to culture results and source. | — | [UCSF · Adult antimicrobial dosing, non-dialysis](<https://idmp.ucsf.edu/adult-antimicrobial-dosing-non-dialysis>) |
+| Тяжка грамнегативна інфекція · від 3 міс., нормальна функція нирок<br>Severe Gram-negative infection · from 3 months with normal renal function | IV | 50 мг/кг кожні 8 год, до 2000 мг за раз.<br>50 mg/kg every 8 h, up to 2000 mg per dose. | За масою / Weight | [UCSF · Pediatric antimicrobial dosing, >1 month](<https://idmp.ucsf.edu/pediatric-antimicrobial-dosing-benioff-childrens-hospitals>) |
+| До 28 днів включно й постменструальний вік &lt;45 тиж.<br>Through day 28 and postmenstrual age &lt;45 weeks | IV | 50 мг/кг кожні 12 год при нормальній для віку функції нирок. Підтвердьте з неонатологом.<br>50 mg/kg every 12 h with normal renal function for age. Confirm with neonatology. | Призначення / Prescription | [UCSF · Neonatal antimicrobial dosing, PMA &lt;45 weeks](<https://idmp.ucsf.edu/neonatal-antimicrobial-dosing-benioff-childrens-hospitals>) |
+
+### Цефалексин / Cephalexin
+
+Алергія на цефалоспорини. Метформін може накопичуватися, стежте за глікемією.<br>Cephalosporin allergy. Metformin exposure may increase, monitor glucose.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Неускладнений негнійний целюліт · CrCl ≥60 мл/хв<br>Uncomplicated nonpurulent cellulitis · CrCl ≥60 mL/min | PO | 500 мг кожні 6 год. За настановою IDSA — 5 днів при поліпшенні, за відсутності відповіді повторний огляд.<br>500 mg every 6 h. IDSA recommends 5 days if improving, with reassessment for nonresponse. | — | [UCSF · Adult antimicrobial dosing, non-dialysis](<https://idmp.ucsf.edu/adult-antimicrobial-dosing-non-dialysis>) |
+| Неускладнений целюліт без абсцесу · від 1 року<br>Uncomplicated cellulitis without abscess · from age 1 year | PO | 25 мг/кг кожні 8 год, до 500 мг за раз. 5 днів за клінічного поліпшення.<br>25 mg/kg every 8 h, up to 500 mg per dose. For 5 days if improving. | За масою / Weight | [UCSF · Pediatric skin and soft-tissue infections](<https://idmp.ucsf.edu/guidelines-empiric-therapy-categories/skin-and-soft-tissue-infections>) |
+| Остеомієліт MSSA · перехід на пероральне лікування від 1 року<br>MSSA osteomyelitis · oral step-down from age 1 year | PO | 50 мг/кг кожні 8 год, до 1000 мг за раз. Схема UCSF. Для неускладненої гострої гематогенної інфекції з доброю відповіддю загальний курс зазвичай 3–4 тижні разом із внутрішньовенною фазою.<br>50 mg/kg every 8 h, up to 1000 mg per dose. UCSF regimen. For uncomplicated acute haematogenous infection responding well, total therapy is usually 3–4 weeks including IV treatment. | За масою / Weight | [UCSF · Pediatric antimicrobial dosing, >1 month](<https://idmp.ucsf.edu/pediatric-antimicrobial-dosing-benioff-childrens-hospitals>) |
+
+### Амоксицилін / Amoxicillin
+
+Тяжка реакція на β-лактами. Алопуринол збільшує ризик висипу. Уникайте при інфекційному мононуклеозі.<br>Severe β-lactam reaction. Allopurinol increases rash risk. Avoid in infectious mononucleosis.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Чутлива легка або помірна інфекція шкіри · >40 кг<br>Mild or moderate susceptible skin infection · >40 kg | PO | 500 мг кожні 12 год.<br>500 mg every 12 h. | — | [DailyMed · Amoxicillin · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b07b5ac4-253e-4c83-91c3-3fdc46e91a0f>) |
+| Чутлива легка або помірна інфекція шкіри · від 3 міс., &lt;40 кг<br>Mild or moderate susceptible skin infection · from 3 months, &lt;40 kg | PO | 12,5 мг/кг за раз кожні 12 год, разом 25 мг/кг/добу.<br>12.5 mg/kg per dose every 12 h, totalling 25 mg/kg/day. | За масою / Weight | [DailyMed · Amoxicillin · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b07b5ac4-253e-4c83-91c3-3fdc46e91a0f>) |
+| Вік до 12 тижнів · межа дози<br>Under 12 weeks · upper limit | PO | Максимум 30 мг/кг/добу у 2 рівних дозах кожні 12 год. За підозри на інвазивну інфекцію потрібна невідкладна оцінка в стаціонарі.<br>Maximum 30 mg/kg/day in 2 equal doses every 12 h. Suspected invasive infection needs urgent hospital assessment. | Призначення / Prescription | [DailyMed · Amoxicillin · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b07b5ac4-253e-4c83-91c3-3fdc46e91a0f>) |
+
+### Амоксицилін / клавуланат / Amoxicillin / clavulanate
+
+Тяжка алергія на β-лактами або холестаз після цього препарату. Алопуринол підвищує ризик висипу.<br>Severe β-lactam allergy or prior cholestasis from this drug. Allopurinol increases rash risk.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Профілактика після укусу собаки чи кота високого ризику · CrCl >30 мл/хв<br>Prevention after a high-risk dog or cat bite · CrCl >30 mL/min | PO | 875/125 мг кожні 12 год протягом 3–5 днів за IDSA. За наявної інфекції переоцініть глибину та курс.<br>875/125 mg every 12 h for 3–5 days per IDSA. Established infection requires reassessment of depth and duration. | — | [UCSF · Adult antimicrobial dosing, non-dialysis](<https://idmp.ucsf.edu/adult-antimicrobial-dosing-non-dialysis>) |
+| Укус високого ризику · від 3 міс., розрахунок за амоксициліном<br>High-risk bite · from 3 months, amoxicillin component | PO | 22,5 мг амоксициліну/кг кожні 12 год, до 875 мг амоксициліну за раз. Профілактика 3–5 днів. Поверхнева інфекція 7–10 днів за відповіддю. Перевірте межу дози конкретної суспензії.<br>22.5 mg amoxicillin/kg every 12 h, up to 875 mg amoxicillin per dose. Prophylaxis 3–5 days. Superficial infection 7–10 days according to response. Check product-specific suspension limits. | За масою / Weight | [UCSF · Pediatric bite wounds](<https://idmp.ucsf.edu/content/bite-wound>) |
+| Лише легка чутлива інфекція, вік від 1 міс. до &lt;12 тижнів · після огляду педіатра<br>Mild susceptible infection only, age ≥1 month to &lt;12 weeks · after paediatric review | PO | 15 мг амоксициліну/кг кожні 12 год. Перевірте співвідношення компонентів. При гарячці або системних симптомах негайно скеруйте до стаціонару.<br>15 mg amoxicillin/kg every 12 h. Check the component ratio. Fever or systemic signs require immediate hospital evaluation. | За масою / Weight | [UCSF · Pediatric antimicrobial dosing, >1 month](<https://idmp.ucsf.edu/pediatric-antimicrobial-dosing-benioff-childrens-hospitals>) |
+
+### Ампіцилін / сульбактам / Ampicillin / sulbactam
+
+Тяжка реакція на β-лактами або попередній холестаз від цього препарату.<br>Severe β-lactam reaction or previous cholestasis from this drug.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Інфікований укус · CrCl >30 мл/хв<br>Infected bite · CrCl >30 mL/min | IV | 3 г сумарно кожні 6 год. Оцініть можливість переходу на пероральну терапію після контролю інфекції.<br>3 g combined every 6 h. Consider oral step-down once infection is controlled. | — | [UCSF · Adult antimicrobial dosing, non-dialysis](<https://idmp.ucsf.edu/adult-antimicrobial-dosing-non-dialysis>) |
+| Інфікований укус · від 1 року, розрахунок за ампіциліном<br>Infected bite · from age 1 year, ampicillin component | IV | 50 мг ампіциліну/кг кожні 6 год, до 2000 мг ампіциліну за раз. Типовий загальний курс 7–10 днів за відсутності ураження кістки чи суглоба.<br>50 mg ampicillin/kg every 6 h, up to 2000 mg ampicillin per dose. Typical total course 7–10 days without bone or joint involvement. | За масою / Weight | [UCSF · Pediatric bite wounds](<https://idmp.ucsf.edu/content/bite-wound>) |
+
+### Піперацилін / тазобактам / Piperacillin / tazobactam
+
+Тяжка алергія на β-лактами. Ванкоміцин у комбінації збільшує ризик гострого ураження нирок.<br>Severe β-lactam allergy. Concomitant vancomycin increases acute kidney injury risk.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Підозра на Pseudomonas · коротка інфузія за ZSFG, CrCl >40 мл/хв<br>Suspected Pseudomonas · ZSFG short infusion, CrCl >40 mL/min | IV | 4,5 г сумарно за 30 хв кожні 6 год. Звузьте спектр за посівом.<br>4.5 g combined over 30 min every 6 h. Narrow based on cultures. | — | [UCSF · Adult antimicrobial dosing, non-dialysis](<https://idmp.ucsf.edu/adult-antimicrobial-dosing-non-dialysis>) |
+| Забруднений відкритий перелом I–II · від 1 року, схема Children’s Minnesota<br>Contaminated type I–II open fracture · age ≥1 year, Children’s Minnesota protocol | IV | 80 мг піперациліну/кг кожні 8 год, до 4000 мг піперациліну за раз. Профілактика протягом 24 год лише за цим протоколом.<br>80 mg piperacillin/kg every 8 h, up to 4000 mg piperacillin per dose. Prophylaxis for 24 h under this protocol only. | За масою / Weight | [Children’s Minnesota · Open fracture prophylaxis, p. 1](<https://www.childrensmn.org/references/CDS/recommendations-for-open-fracture-antibiotic-prophylaxis.pdf>) |
+| Некротизувальна інфекція · від 1 року, схема UCSF<br>Necrotising infection · age ≥1 year, UCSF regimen | IV | 100 мг піперациліну/кг кожні 6 год, до 4000 мг піперациліну за раз. Поєднайте з ванкоміцином і кліндаміцином на старті за протоколом UCSF. Перегляньте після операції та посівів.<br>100 mg piperacillin/kg every 6 h, up to 4000 mg piperacillin per dose. Initially combine with vancomycin and clindamycin per UCSF. Review after surgery and cultures. | За масою / Weight | [UCSF · Pediatric skin and soft-tissue infections](<https://idmp.ucsf.edu/guidelines-empiric-therapy-categories/skin-and-soft-tissue-infections>) |
+
+### Кліндаміцин / Clindamycin
+
+Алергія на лінкозаміди. Підсилює нервово-м’язову блокаду, поінформуйте анестезіолога.<br>Lincosamide allergy. May potentiate neuromuscular blockade, alert anaesthesia.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Відкритий перелом I–II · тяжка алергія на цефалоспорини<br>Type I–II open fracture · severe cephalosporin allergy | IV | 900 мг негайно, далі кожні 8 год у межах 24 год профілактики.<br>900 mg promptly and then every 8 h during 24 h of prophylaxis. | — | [Nebraska Medicine · Antibiotic prophylaxis in open fractures, types I–III](<https://www.unmc.edu/intmed/_documents/id/asp/surgical-antibiotic-prophylaxis-in-open-fractures-guideline.pdf>) |
+| Альтернатива при остеосинтезі · перед операцією<br>Alternative for fracture fixation · preoperative dose | IV | 900 мг одноразово протягом 60 хв до розрізу. Якщо операція триває, повторіть через 6 год від початку дози за нормальної функції нирок.<br>900 mg once within 60 min before incision. Redose after 6 h from dose initiation if surgery continues and renal function is normal. | — | [ASHP/IDSA/SIS/SHEA · Antimicrobial prophylaxis in surgery, tables 1–2](<https://www.ashp.org/-/media/assets/policy-guidelines/docs/therapeutic-guidelines/therapeutic-guidelines-antimicrobial-prophylaxis-surgery.ashx#page=3>) |
+| Альтернатива при остеосинтезі · від 3 міс.<br>Alternative for fracture fixation · from 3 months | IV | 10 мг/кг, до 900 мг, одноразово протягом 60 хв до розрізу. За тривалої операції й нормальної функції нирок повторіть через 6 год.<br>10 mg/kg, up to 900 mg, once within 60 min before incision. Repeat in 6 h if surgery continues and renal function is normal. | За масою / Weight | [ASHP/IDSA/SIS/SHEA · Antimicrobial prophylaxis in surgery, tables 1–2](<https://www.ashp.org/-/media/assets/policy-guidelines/docs/therapeutic-guidelines/therapeutic-guidelines-antimicrobial-prophylaxis-surgery.ashx#page=3>) |
+| Некротизувальна інфекція · додаткове лікування<br>Necrotising infection · adjunct | IV | 900 мг кожні 8 год у комбінації з іншими антибіотиками. Негайно залучіть хірурга.<br>900 mg every 8 h with companion antibiotics. Involve surgery immediately. | — | [UCSF · Adult antimicrobial dosing, non-dialysis](<https://idmp.ucsf.edu/adult-antimicrobial-dosing-non-dialysis>) |
+| Гострий гематогенний остеомієліт · стабільна дитина від 4 міс., тяжка алергія на β-лактами<br>Acute haematogenous osteomyelitis · stable child from 4 months with high-risk β-lactam allergy | IV | 13 мг/кг кожні 8 год, до 900 мг за раз. За схемою UCSF для остеомієліту. Підтвердьте чутливість і перегляньте потребу у внутрішньовенній терапії.<br>13 mg/kg every 8 h, up to 900 mg per dose. UCSF osteomyelitis pathway. Confirm susceptibility and review need for IV therapy. | За масою / Weight | [UCSF · Pediatric acute osteomyelitis](<https://idmp.ucsf.edu/content/osteomyelitis>) |
+| Некротизувальна інфекція · від 3 міс., додатково<br>Necrotising infection · from 3 months, adjunct | IV | 10 мг/кг кожні 8 год, до 900 мг за раз. За схемою UCSF разом із ванкоміцином і піперациліном/тазобактамом. Після поліпшення перегляньте потребу в кліндаміцині.<br>10 mg/kg every 8 h, up to 900 mg per dose. UCSF combines this with vancomycin and piperacillin/tazobactam. Reassess clindamycin after improvement. | За масою / Weight | [UCSF · Pediatric skin and soft-tissue infections](<https://idmp.ucsf.edu/guidelines-empiric-therapy-categories/skin-and-soft-tissue-infections>) |
+
+### Метронідазол / Metronidazole
+
+Уникайте протягом 2 тижнів після дисульфіраму. З варфарином перевіряйте МНВ. За інструкцією уникайте алкоголю під час курсу й 3 дні після нього.<br>Avoid for 2 weeks after disulfiram. Monitor INR with warfarin. The label advises no alcohol during therapy or for 3 days afterwards.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Ґрунт або кал у рані відкритого перелому · додатково, протокол Rhode Island<br>Open fracture with soil or faecal contamination · adjunct, Rhode Island protocol | IV | 500 мг кожні 8 год протягом 24 год за відсутності іншого анаеробного покриття.<br>500 mg every 8 h for 24 h if other anaerobic coverage is absent. | — | [Brown University Health · Open fractures, tables 3–4](<https://www.brownhealth.org/sites/default/files/2026-03/Open-Fracture-Antibiotic-.pdf#page=5>) |
+| Забруднення ґрунтом або калом · від 3 міс., додатково<br>Soil or faecal contamination · from 3 months, adjunct | IV | 10 мг/кг кожні 8 год, до 500 мг за раз. 24 год, якщо схема не покриває анаеробів.<br>10 mg/kg every 8 h, up to 500 mg per dose. For 24 h if the regimen lacks anaerobic coverage. | За масою / Weight | [Brown University Health · Open fractures, tables 3–4](<https://www.brownhealth.org/sites/default/files/2026-03/Open-Fracture-Antibiotic-.pdf#page=5>) |
+
+### Гентаміцин / Gentamicin
+
+Уникайте з фуросемідом. Ризик блокади при міастенії. За вагітності оцініть ризик для слуху плода.<br>Avoid furosemide. Risk of blockade in myasthenia. Consider fetal auditory risk during pregnancy.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Додаткове грамнегативне покриття при операції · лише за показаннями<br>Additional Gram-negative surgical prophylaxis · only if indicated | IV | 5 мг/кг одноразово перед операцією. Якщо фактична маса перевищує 120% ідеальної, потрібна скоригована маса. Не повторюйте рутинно.<br>5 mg/kg once preoperatively. If actual weight exceeds 120% of ideal, use adjusted weight. No routine redosing. | Призначення / Prescription | [ASHP/IDSA/SIS/SHEA · Antimicrobial prophylaxis in surgery, tables 1–2](<https://www.ashp.org/-/media/assets/policy-guidelines/docs/therapeutic-guidelines/therapeutic-guidelines-antimicrobial-prophylaxis-surgery.ashx#page=3>) |
+| Лікування від 3 міс. і постменструального віку ≥52 тиж., без ожиріння<br>Treatment from 3 months and postmenstrual age ≥52 weeks, without obesity | IV | 7 мг/кг кожні 24 год, максимум 1000 мг за раз, за нормальної функції нирок. Контролюйте концентрації з фармацевтом.<br>7 mg/kg every 24 h, maximum 1000 mg per dose, for normal renal function. Monitor levels with pharmacy. | Призначення / Prescription | [UCSF · Pediatric antimicrobial dosing, >1 month](<https://idmp.ucsf.edu/pediatric-antimicrobial-dosing-benioff-childrens-hospitals>) |
+| Новонароджені з постменструальним віком від 35 до &lt;45 тиж.<br>Neonates with postmenstrual age 35 to &lt;45 weeks | IV | 4 мг/кг кожні 24 год за нормальної функції нирок. При асфіксії чи гіпоксично-ішемічній енцефалопатії потрібен довший інтервал. Контролюйте концентрації.<br>4 mg/kg every 24 h with normal renal function. Asphyxia or hypoxic-ischaemic encephalopathy requires a longer interval. Monitor levels. | Призначення / Prescription | [UCSF · Neonatal antimicrobial dosing, PMA &lt;45 weeks](<https://idmp.ucsf.edu/neonatal-antimicrobial-dosing-benioff-childrens-hospitals>) |
+
+### Ванкоміцин / Vancomycin
+
+Алергія на ванкоміцин. Поєднання з іншими нефротоксичними засобами збільшує ризик ураження нирок.<br>Vancomycin allergy. Concomitant nephrotoxins increase kidney injury risk.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Операційна профілактика за носійства MRSA · без ожиріння<br>Surgical prophylaxis in MRSA carriage · without obesity | IV | 15 мг/кг одноразово. Почніть у межах 120 хв до розрізу. Завершіть до роздування турнікета, завчасно узгодьте час для великих доз.<br>15 mg/kg once. Start within 120 min before incision. Finish before tourniquet inflation and plan ahead for larger doses. | За масою / Weight | [ASHP/IDSA/SIS/SHEA · Antimicrobial prophylaxis in surgery, tables 1–2](<https://www.ashp.org/-/media/assets/policy-guidelines/docs/therapeutic-guidelines/therapeutic-guidelines-antimicrobial-prophylaxis-surgery.ashx#page=3>) |
+| Перша доза при відкритому переломі та MRSA в анамнезі за останні 12 міс.<br>Initial open fracture dose with documented MRSA within 12 months | IV | Додайте 15 мг/кг одноразово за протоколом Rhode Island. Подальше дозування узгодьте з клінічним фармацевтом. Не дублюйте передопераційну дозу.<br>Add 15 mg/kg once under the Rhode Island protocol. Have clinical pharmacy guide further doses. Avoid duplicating the preoperative dose. | За масою / Weight | [Brown University Health · Open fractures, tables 3–4](<https://www.brownhealth.org/sites/default/files/2026-03/Open-Fracture-Antibiotic-.pdf#page=5>) |
+| Тяжка інвазивна інфекція MRSA · нормальна функція нирок, без ожиріння<br>Serious invasive MRSA · normal renal function without obesity | IV | 15–20 мг/кг за фактичною масою кожні 8–12 год із раннім контролем AUC. У критичному стані розгляньте початкове навантаження 20–35 мг/кг, до 3000 мг, під інтенсивним моніторингом. Не вводьте дві початкові дози разом.<br>15–20 mg/kg by actual weight every 8–12 h with early AUC monitoring. In critical illness consider an initial loading dose of 20–35 mg/kg, up to 3000 mg, with close monitoring. Do not stack two initial doses. | Призначення / Prescription | [ASHP/IDSA · Vancomycin, recommendations 9, 12, 13 and 18](<https://pmc.ncbi.nlm.nih.gov/articles/PMC7358040/>) |
+| Початок лікування під наглядом неонатолога · постменструальний вік &lt;45 тиж.<br>Initial treatment with neonatology oversight · postmenstrual age &lt;45 weeks | IV | До 29 тиж. включно — 10 мг/кг, 30–36 тиж. — 12,5 мг/кг, від 37 до &lt;45 тиж. — 15 мг/кг кожні 12 год. Інтервал і наступні дози лише за функцією нирок і концентраціями.<br>At ≤29 weeks use 10 mg/kg, at 30–36 weeks 12.5 mg/kg and at 37 to &lt;45 weeks 15 mg/kg every 12 h. Verify interval and further doses against renal function and drug levels. | Призначення / Prescription | [UCSF · Neonatal antimicrobial dosing, PMA &lt;45 weeks](<https://idmp.ucsf.edu/neonatal-antimicrobial-dosing-benioff-childrens-hospitals>) |
+| Початкове лікування у віці від 1 до &lt;3 міс. · постменструальний вік 45–52 тиж.<br>Initial treatment at 1 to &lt;3 months · postmenstrual age 45–52 weeks | IV | 15 мг/кг кожні 8 год. Тільки при нормальній функції нирок і серця. Підтвердьте наступні дози за моніторингом концентрацій.<br>15 mg/kg every 8 h. Only with normal renal and cardiac function. Confirm subsequent doses with therapeutic monitoring. | Призначення / Prescription | [UCSF · Pediatric antimicrobial dosing, >1 month](<https://idmp.ucsf.edu/pediatric-antimicrobial-dosing-benioff-childrens-hospitals>) |
+| Початкове лікування від 3 міс. до &lt;12 років · нормальна функція серця й нирок<br>Initial treatment from 3 months to &lt;12 years · normal cardiac and renal function | IV | 17,5 мг/кг кожні 6 год, до 1000 мг за раз. Перевірте з фармацевтом до введення. Звичайна емпірична межа 3600 мг/добу, часто достатньо до 3000 мг/добу. Подальші дози за AUC і функцією нирок.<br>17.5 mg/kg every 6 h, up to 1000 mg per dose. Verify with pharmacy before administration. Usual empirical ceiling 3600 mg/day, often ≤3000 mg/day suffices. Guide subsequent doses by AUC and renal function. | За масою / Weight | [UCSF · Pediatric antimicrobial dosing, >1 month](<https://idmp.ucsf.edu/pediatric-antimicrobial-dosing-benioff-childrens-hospitals>) |
+| Початкове лікування від 12 років до &lt;15 років · нормальна функція серця й нирок<br>Initial treatment from 12 years to &lt;15 years · normal cardiac and renal function | IV | 15 мг/кг кожні 6 год, до 1000 мг за раз. Перевірте з фармацевтом до введення. Звичайна емпірична межа 3600 мг/добу, часто достатньо до 3000 мг/добу. Подальші дози за AUC і функцією нирок.<br>15 mg/kg every 6 h, up to 1000 mg per dose. Verify with pharmacy before administration. Usual empirical ceiling 3600 mg/day, often ≤3000 mg/day suffices. Guide subsequent doses by AUC and renal function. | За масою / Weight | [UCSF · Pediatric antimicrobial dosing, >1 month](<https://idmp.ucsf.edu/pediatric-antimicrobial-dosing-benioff-childrens-hospitals>) |
+| Початкове лікування від 15 років до &lt;18 років · нормальна функція серця й нирок<br>Initial treatment from 15 years to &lt;18 years · normal cardiac and renal function | IV | 15 мг/кг кожні 8 год, до 1000 мг за раз. Перевірте з фармацевтом до введення. Звичайна емпірична межа 3600 мг/добу, часто достатньо до 3000 мг/добу. Подальші дози за AUC і функцією нирок.<br>15 mg/kg every 8 h, up to 1000 mg per dose. Verify with pharmacy before administration. Usual empirical ceiling 3600 mg/day, often ≤3000 mg/day suffices. Guide subsequent doses by AUC and renal function. | За масою / Weight | [UCSF · Pediatric antimicrobial dosing, >1 month](<https://idmp.ucsf.edu/pediatric-antimicrobial-dosing-benioff-childrens-hospitals>) |
+
+### Меропенем / Meropenem
+
+Анафілаксія на β-лактами. Уникайте поєднання з вальпроатом через падіння його концентрації та ризик судом.<br>β-lactam anaphylaxis. Avoid valproate because of reduced levels and breakthrough seizures.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Ускладнена інфекція м’яких тканин · CrCl >50 мл/хв<br>Complicated soft-tissue infection · CrCl >50 mL/min | IV | 500 мг кожні 8 год. При P. aeruginosa — 1 г кожні 8 год. Перегляньте за результатом посівів.<br>500 mg every 8 h. For P. aeruginosa use 1 g every 8 h. Review with cultures. | — | [DailyMed · Meropenem · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b0075b72-c3cc-f844-e053-2a95a90a417f>) |
+| Ускладнена інфекція м’яких тканин без P. aeruginosa · від 3 міс.<br>Complicated soft-tissue infection without P. aeruginosa · from 3 months | IV | 10 мг/кг кожні 8 год, до 500 мг за раз. Лише при нормальній функції нирок.<br>10 mg/kg every 8 h, up to 500 mg per dose. Only with normal renal function. | За масою / Weight | [DailyMed · Meropenem · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b0075b72-c3cc-f844-e053-2a95a90a417f>) |
+| Ускладнена інфекція м’яких тканин, P. aeruginosa · від 3 міс.<br>Complicated soft-tissue infection with P. aeruginosa · from 3 months | IV | 20 мг/кг кожні 8 год, до 1000 мг за раз. Лише при нормальній функції нирок.<br>20 mg/kg every 8 h, up to 1000 mg per dose. Only with normal renal function. | За масою / Weight | [DailyMed · Meropenem · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b0075b72-c3cc-f844-e053-2a95a90a417f>) |
+
+### Лінезолід / Linezolid
+
+Протипоказаний під час лікування інгібіторами МАО й 2 тижні після них. Перевірте антидепресанти та серотонінергічні опіоїди через ризик серотонінового синдрому.<br>Contraindicated during MAOI therapy and for 2 weeks thereafter. Check antidepressants and serotonergic opioids for serotonin syndrome risk.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Ускладнена інфекція м’яких тканин без остеомієліту<br>Complicated soft-tissue infection without osteomyelitis | IV | 600 мг кожні 12 год протягом 10–14 днів.<br>600 mg every 12 h for 10–14 days. | — | [DailyMed · Linezolid · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=217f3ee2-2534-4c32-8e9d-09b6d65df4af>) |
+| Ускладнена інфекція м’яких тканин без остеомієліту · 12–17 років<br>Complicated soft-tissue infection without osteomyelitis · ages 12–17 years | IV | 600 мг кожні 12 год протягом 10–14 днів.<br>600 mg every 12 h for 10–14 days. | — | [DailyMed · Linezolid · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=217f3ee2-2534-4c32-8e9d-09b6d65df4af>) |
+| Ускладнена інфекція м’яких тканин без остеомієліту · від 1 міс. до &lt;12 років<br>Complicated soft-tissue infection without osteomyelitis · ≥1 month to &lt;12 years | IV | 10 мг/кг кожні 8 год, до 600 мг за раз. За інструкцією 10–14 днів.<br>10 mg/kg every 8 h, up to 600 mg per dose. Label duration 10–14 days. | За масою / Weight | [Perth Children’s Hospital · Linezolid, paediatric dosing](<https://www.health.wa.gov.au/~/media/Files/Hospitals/PCH/General-documents/Health-professionals/ChAMP-Monographs/Linezolid.pdf#page=3>) |
+| Ускладнена інфекція м’яких тканин · недоношені, після консультації<br>Complicated soft-tissue infection · preterm neonates after specialist review | IV | 10 мг/кг кожні 8 год. При народженні до 34 тижнів гестації й віці &lt;7 днів починайте з інтервалу 12 год. Від 7 днів інтервал 8 год. Курс 10–14 днів.<br>10 mg/kg every 8 h. If born before 34 weeks and aged &lt;7 days, start every 12 h. From day 7 use the 8 h interval. Treat for 10–14 days. | Призначення / Prescription | [DailyMed · Linezolid · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=217f3ee2-2534-4c32-8e9d-09b6d65df4af>) |
+| Ускладнена інфекція м’яких тканин · лише доношені новонароджені, нагляд неонатолога<br>Complicated soft-tissue infection · term neonates only, neonatologist oversight | IV | 10 мг/кг кожні 8 год протягом 10–14 днів. Перевірте гестаційний вік до розрахунку.<br>10 mg/kg every 8 h for 10–14 days. Verify gestational age before calculating. | За масою / Weight | [DailyMed · Linezolid · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=217f3ee2-2534-4c32-8e9d-09b6d65df4af>) |
+
+### Ципрофлоксацин / Ciprofloxacin
+
+Протипоказаний із тизанідином. Уникайте при міастенії. Системні стероїди підвищують ризик розриву сухожилка.<br>Contraindicated with tizanidine. Avoid in myasthenia gravis. Systemic corticosteroids increase tendon rupture risk.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Кістково-суглобова інфекція · CrCl >50 мл/хв<br>Bone or joint infection · CrCl >50 mL/min | PO | 500–750 мг кожні 12 год протягом 4–8 тижнів за інструкцією. Для чутливої P. aeruginosa в UCSF застосовують 750 мг. За наявності імплантата курс визначають окремо.<br>Label regimen 500–750 mg every 12 h for 4–8 weeks. UCSF uses 750 mg for susceptible P. aeruginosa. Implant infections require a separate duration plan. | — | [DailyMed · Ciprofloxacin · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f818ed31-c746-4171-afdf-57a75434e5f1>) |
+| Чутлива грамнегативна інфекція · від 1 року, під наглядом інфекціоніста<br>Susceptible Gram-negative infection · from age 1 year under infectious diseases supervision | PO | 15 мг/кг кожні 12 год, до 750 мг за раз. Курс залежить від вогнища та санації.<br>15 mg/kg every 12 h, up to 750 mg per dose. Duration depends on source and debridement. | За масою / Weight | [UCSF · Pediatric antimicrobial dosing, >1 month](<https://idmp.ucsf.edu/pediatric-antimicrobial-dosing-benioff-childrens-hospitals>) |
+
+### Доксициклін / Doxycycline
+
+Алергія на тетрацикліни. При вагітності й до 8 років оцініть ризик для зубів і кісток. Залізо й антациди знижують всмоктування.<br>Tetracycline allergy. Assess dental and skeletal risks in pregnancy and under 8 years. Iron and antacids reduce absorption.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Відкритий перелом III типу після контакту з морською або солонуватою водою · додатково<br>Type III open fracture exposed to seawater or brackish water · adjunct | PO | 100 мг кожні 12 год разом із піперациліном/тазобактамом за протоколом Rhode Island. Негайно узгодьте покриття й тривалість із місцевою службою інфекційного контролю.<br>100 mg every 12 h with piperacillin/tazobactam under the Rhode Island protocol. Confirm coverage and duration promptly with local infectious diseases specialists. | — | [Brown University Health · Open fractures, tables 3–4](<https://www.brownhealth.org/sites/default/files/2026-03/Open-Fracture-Antibiotic-.pdf#page=5>) |
+| Відкритий перелом III типу після контакту з морською водою · від 9 років, додатково<br>Type III open fracture exposed to seawater · from age 9 years, adjunct | PO | 2,2 мг/кг кожні 12 год, до 100 мг за раз. За протоколом Rhode Island лише разом із піперациліном/тазобактамом, курс узгодьте з інфекціоністом.<br>2.2 mg/kg every 12 h, up to 100 mg per dose. Rhode Island protocol with piperacillin/tazobactam only. Confirm duration with infectious diseases. | За масою / Weight | [Brown University Health · Open fractures, tables 3–4](<https://www.brownhealth.org/sites/default/files/2026-03/Open-Fracture-Antibiotic-.pdf#page=5>) |
+
+### Рифампіцин / Rifampicin
+
+При інфекції імплантата обов’язковий активний препарат-партнер. Індукція ферментів послаблює дію варфарину та гормональної контрацепції. Перевірте всі взаємодії.<br>An active companion is mandatory in implant infection. Enzyme induction reduces warfarin and hormonal contraceptive effects. Check all interactions.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Чутлива стафілококова інфекція протеза · у комбінації<br>Susceptible staphylococcal prosthetic infection · combination only | PO | 300 мг кожні 12 год. Курс залежить від санації, стану імплантата й препарату-партнера.<br>300 mg every 12 h. Duration depends on debridement, implant management and companion agent. | — | [UCSF · Adult antimicrobial dosing, non-dialysis](<https://idmp.ucsf.edu/adult-antimicrobial-dosing-non-dialysis>) |
+| Складна стафілококова інфекція від 4 тижнів · лише в комбінації з іншим активним засобом<br>Complicated staphylococcal infection from 4 weeks · only with an active companion | PO | 10–20 мг/кг ЗА ДОБУ в 1–2 приймання, максимум 600 мг/добу. Схему підтверджує дитячий інфекціоніст.<br>10–20 mg/kg PER DAY in 1–2 doses, maximum 600 mg/day. Confirm with paediatric infectious diseases. | Призначення / Prescription | [Perth Children’s Hospital · Rifampicin, paediatric dosing](<https://www.health.wa.gov.au/~/media/Files/Hospitals/PCH/General%20documents/Health%20professionals/ChAMP%20Monographs/Rifampicin.pdf>) |
+
+### Ко-тримоксазол (триметоприм / сульфаметоксазол) / Co-trimoxazole (trimethoprim / sulfamethoxazole)
+
+Протипоказаний до 2 міс., при алергії на компоненти та з дофетилідом. Уникайте метотрексату. З варфарином перевіряйте МНВ.<br>Contraindicated under 2 months, with component allergy or dofetilide. Avoid methotrexate. Monitor INR with warfarin.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Шкіра й м’які тканини · CrCl >30 мл/хв<br>Skin and soft tissue · CrCl >30 mL/min | PO | По 1 таблетці DS (160/800 мг) кожні 12 год. Курс за типом інфекції та результатом дренування.<br>1 DS tablet (160/800 mg) every 12 h. Base duration on infection type and drainage response. | — | [UCSF · Adult antimicrobial dosing, non-dialysis](<https://idmp.ucsf.edu/adult-antimicrobial-dosing-non-dialysis>) |
+| Нетяжкий абсцес, чутливий MRSA · від 2 міс., за TMP<br>Non-severe abscess, susceptible MRSA · ≥2 months, TMP component | PO | 5 мг TMP/кг кожні 12 год, до 160 мг TMP за раз. 5 днів після дренування. Перевірте результат посіву.<br>5 mg TMP/kg every 12 h, up to 160 mg TMP per dose. For 5 days after drainage. Review culture results. | За масою / Weight | [UCSF · Pediatric skin and soft-tissue infections](<https://idmp.ucsf.edu/guidelines-empiric-therapy-categories/skin-and-soft-tissue-infections>) |
+
+### Лідокаїн / Lidocaine
+
+Алергія на амідні анестетики. Токсичність різних місцевих анестетиків підсумовується.<br>Amide anaesthetic allergy. Toxicity is additive across local anaesthetics.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Без адреналіну, здорові дорослі, Xylocaine США<br>Plain Xylocaine, healthy adults, US label | Local | Разова верхня межа 4,5 мг/кг, щонайбільше 300 мг. Врахуйте всі ділянки введення.<br>Single ceiling 4.5 mg/kg, up to 300 mg. Count all injection sites. | Межа / Limit | [DailyMed · Xylocaine MPF · Maximum recommended dosages, Table 1](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4dd52202-8eef-4136-92dd-ada573b7cf74>) |
+| З адреналіном, здорові дорослі, Xylocaine США<br>Xylocaine with adrenaline, healthy adults, US label | Local | Разова верхня межа 7 мг/кг, щонайбільше 500 мг. Уникайте при порушенні місцевої перфузії.<br>Single ceiling 7 mg/kg, up to 500 mg. Avoid in compromised local perfusion. | Межа / Limit | [DailyMed · Xylocaine MPF · Maximum recommended dosages, Table 1](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4dd52202-8eef-4136-92dd-ada573b7cf74>) |
+| Інфільтрація без адреналіну, BP 1%, Велика Британія<br>Plain infiltration, BP 1%, UK label | Local | До 12 років межа 3 мг/кг, інтервал щонайменше 4 год. У 12–17 років межа 4,5 мг/кг, до 200 мг за раз. Немовлятам потрібна окрема оцінка дитячого анестезіолога.<br>Under 12 years, limit 3 mg/kg at intervals of at least 4 h. Ages 12–17, limit 4.5 mg/kg up to 200 mg per dose. Infants require individual paediatric anaesthesia review. | Призначення / Prescription | [UK SmPC · Lidocaine hydrochloride BP 1% · §4.2](<https://www.medicines.org.uk/emc/product/6277/smpc>) |
+
+### Бупівакаїн / Bupivacaine
+
+Не застосовуйте для внутрішньовенної реґіонарної анестезії, при алергії на аміди чи для тривалої внутрішньосуглобової інфузії.<br>Avoid IV regional anaesthesia, amide allergy and continuous intra-articular infusion.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Місцева інфільтрація, Marcaine США<br>Local infiltration, US Marcaine | Local | До 175 мг за раз без адреналіну. Інтервал щонайменше 3 год, сумарно до 400 мг за 24 год. Для малої маси тіла межу знижуйте.<br>Up to 175 mg per dose without adrenaline. At least 3 h apart, at most 400 mg in 24 h. Reduce the ceiling at low body weight. | — | [DailyMed · Marcaine · §2, Table 3](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=67578b56-7540-487e-1fba-481255620e78>) |
+| Інфільтрація чи мала блокада, 1–12 років, британська інструкція<br>Infiltration or minor block, ages 1–12, UK label | Local | 0,5–2 мг/кг одноразово. При надмірній масі орієнтуйтеся на ідеальну масу. Схема не охоплює великі нервові блокади.<br>0.5–2 mg/kg once. Base dosing on ideal weight if overweight. This schedule excludes major nerve blocks. | Призначення / Prescription | [UK SmPC · Bupivacaine 2.5 mg/mL · §4.2](<https://www.medicines.org.uk/emc/product/11611/smpc>) |
+
+### Ропівакаїн / Ropivacaine
+
+Алергія на амідні анестетики. Токсичність різних місцевих анестетиків підсумовується.<br>Amide anaesthetic allergy. Toxicity is additive across local anaesthetics.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Інфільтрація<br>Infiltration | Local | Розчин 0,2%, 1–100 мл (2–200 мг) одноразово за розміром поля та станом пацієнта. Обирайте найменшу достатню дозу.<br>0.2% solution, 1–100 mL (2–200 mg) once according to field size and patient factors. Use the lowest effective dose. | — | [DailyMed · Naropin · §2, dosage table](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dff4a1e4-4b2a-4a64-b6d8-ea470dee88f7>) |
+| Разова периферична блокада, зокрема під клубовою фасцією, 1–12 років, британська інструкція<br>Single peripheral block including fascia iliaca, ages 1–12, UK label | Perineural | 1–1,5 мг/кг (0,5–0,75 мл/кг розчину 2 мг/мл). При надмірній масі розгляньте ідеальну масу. У тяжкохворих знизьте дозу.<br>1–1.5 mg/kg (0.5–0.75 mL/kg of 2 mg/mL). Consider ideal weight if overweight. Reduce in severe illness. | Призначення / Prescription | [UK SmPC · Ropivacaine hydrochloride 2 mg/mL · §4.2](<https://www.medicines.org.uk/emc/product/15803/smpc>) |
+
+### Мепівакаїн / Mepivacaine
+
+Алергія на амідні анестетики. Токсичність різних місцевих анестетиків підсумовується.<br>Amide anaesthetic allergy. Toxicity is additive across local anaesthetics.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Інфільтрація, здоровий дорослий середньої статури без седації<br>Infiltration in healthy unsedated adults of average size | Local | 1% до 40 мл (400 мг) за процедуру. За 24 год сумарно до 1000 мг. Зменште при малій масі тіла та старечій крихкості.<br>1% up to 40 mL (400 mg) per procedure. In 24 h give at most 1000 mg in total. Reduce in low body weight or frailty. | — | [DailyMed · Polocaine-MPF · §2.2, Table 2](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a27d0815-ae6b-4a21-a8f5-564c01e83814>) |
+| Дитяча інфільтрація, межа дози<br>Paediatric infiltration ceiling | Local | Інструкція наводить верхню межу 5–6 мг/кг залежно від клінічної оцінки. У віці до 3 років або масі до 13,6 кг застосовуйте концентрацію нижче 2%.<br>Label ceiling 5–6 mg/kg depending on clinical assessment. In children under 3 years or below 13.6 kg use concentrations below 2%. | Призначення / Prescription | [DailyMed · Polocaine-MPF · §2.2, Table 2](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a27d0815-ae6b-4a21-a8f5-564c01e83814>) |
+
+### Кетамін / Ketamine
+
+Протипоказаний, якщо підвищення АТ створює серйозну загрозу. У дітей оцініть ризик обструкції, респіраторну інфекцію та попередні проблеми з дихальними шляхами.<br>Contraindicated if a BP increase poses serious danger. In children assess airway obstruction risk, respiratory infection and prior airway difficulty.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Седація, від 1 року. При ожирінні потрібна оцінка ідеальної маси<br>Sedation from 1 year. Assess ideal weight in obesity | IV | 1–1,5 мг/кг за 1–2 хв. За потреби додавайте 0,25–0,5 мг/кг кожні 10 хв. За потреби понад 2,5 мг/кг розгляньте припинення процедури. Сумарний максимум 4,5 мг/кг.<br>1–1.5 mg/kg over 1–2 min. If needed give 0.25–0.5 mg/kg increments every 10 min. Consider stopping the procedure if more than 2.5 mg/kg is needed. Total maximum 4.5 mg/kg. | За масою / Weight | [RCH Melbourne · Ketamine use for procedural sedation · Administration](<https://www.rch.org.au/clinicalguide/guideline_index/Ketamine_use_for_procedural_sedation/>) |
+| Седація без венозного доступу, від 1 року, без ожиріння<br>Sedation without IV access, from 1 year, no obesity | IM | Спочатку 4 мг/кг. За недостатньої седації через 10 хв один раз додайте 2 мг/кг. Сумарний максимум 6 мг/кг. Не вводьте цю дозу в/в.<br>Initially 4 mg/kg. If inadequate after 10 min, give one additional 2 mg/kg dose. Total maximum 6 mg/kg. Never use this dose intravenously. | За масою / Weight | [RCH Melbourne · Ketamine use for procedural sedation · Administration](<https://www.rch.org.au/clinicalguide/guideline_index/Ketamine_use_for_procedural_sedation/>) |
+| Індукція загальної анестезії<br>General anaesthesia induction | IV | За інструкцією 1–4,5 мг/кг за 60 с, звичайно 2 мг/кг. Дозу індивідуалізуйте за гемодинамікою. Для процедурної седації потрібна окрема схема.<br>Label range 1–4.5 mg/kg over 60 s, usually 2 mg/kg. Individualise to haemodynamics. Procedural sedation requires a different regimen. | Призначення / Prescription | [DailyMed · Ketamine hydrochloride · §2.2](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=64a483f2-eb08-4993-84ce-9d8ddc757f2c>) |
+
+### Пропофол / Propofol
+
+За інструкцією Diprivan протипоказаний при алергії на компоненти чи анафілаксії на яйце або сою в анамнезі. Опіоїди підсилюють апное.<br>US Diprivan label excludes ingredient allergy or a history of egg or soy anaphylaxis. Opioids potentiate apnoea.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Індукція, до 65 років, ASA I–II<br>Induction, under 65, ASA I–II | IV | 2–2,5 мг/кг, титруйте до втрати свідомості з контролем дихальних шляхів.<br>2–2.5 mg/kg titrated to induction with airway control. | Призначення / Prescription | [DailyMed · Diprivan · §2, Induction of general anesthesia and dosage guidelines](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee0c3437-614d-4631-a061-257f5f60c70b>) |
+| Індукція, літні, ослаблені або ASA III–IV<br>Induction in older, debilitated or ASA III–IV adults | IV | 1–1,5 мг/кг, повільно титруйте за ефектом. Контролюйте гіпотензію.<br>1–1.5 mg/kg titrated slowly to effect. Monitor for hypotension. | Призначення / Prescription | [DailyMed · Diprivan · §2, Induction of general anesthesia and dosage guidelines](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee0c3437-614d-4631-a061-257f5f60c70b>) |
+| Індукція, 3–16 років, ASA I–II<br>Induction, 3–16 years, ASA I–II | IV | 2,5–3,5 мг/кг, титруйте до індукції. Не застосовуйте цю схему для седації дітей у відділенні інтенсивної терапії.<br>2.5–3.5 mg/kg titrated to induction. Do not use this schedule for paediatric ICU sedation. | Призначення / Prescription | [DailyMed · Diprivan · §2, Induction of general anesthesia and dosage guidelines](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee0c3437-614d-4631-a061-257f5f60c70b>) |
+
+### Мідазолам / Midazolam
+
+Гостра закритокутова глаукома. Опіоїди та інгібітори CYP3A можуть посилити або подовжити седацію.<br>Acute narrow-angle glaucoma. Opioids and CYP3A inhibitors can intensify or prolong sedation.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Седація без премедикації, здорові дорослі до 60 років<br>Unpremedicated sedation in healthy adults under 60 | IV | Почніть з 1 мг, первинно не більше 2,5 мг за щонайменше 2 хв. Оцініть через щонайменше 2 хв перед кожним додаванням малої дози. Зазвичай достатньо сумарно до 5 мг.<br>Start at 1 mg, initially no more than 2.5 mg over at least 2 min. Wait at least 2 min before each small increment. Usually no more than 5 mg total is needed. | — | [DailyMed · Midazolam injection · Dosage and administration, IV sedation in adults and paediatric patients](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=94e1342b-f597-44c0-b8fc-b753fde04cbe>) |
+| Седація, від 60 років або ослаблені<br>Sedation at 60 years or older or in frailty | IV | Первинно до 1,5 мг за щонайменше 2 хв. Перед повторним титруванням зачекайте ще щонайменше 2 хв. Зазвичай достатньо сумарно до 3,5 мг.<br>Initially up to 1.5 mg over at least 2 min. Reassess after at least another 2 min before titrating. Usually no more than 3.5 mg total is needed. | — | [DailyMed · Midazolam injection · Dosage and administration, IV sedation in adults and paediatric patients](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=94e1342b-f597-44c0-b8fc-b753fde04cbe>) |
+| Седація, від 6 місяців до 6 років<br>Sedation, 6 months to under 6 years | IV | Спочатку 0,05–0,1 мг/кг за 2–3 хв. Ще через 2–3 хв за потреби титруйте малими порціями. Сумарно до 0,6 мг/кг, звичайно до 6 мг.<br>Initially 0.05–0.1 mg/kg over 2–3 min. After another 2–3 min titrate in small increments if needed. Total up to 0.6 mg/kg, usually no more than 6 mg. | Призначення / Prescription | [DailyMed · Midazolam injection · Dosage and administration, IV sedation in adults and paediatric patients](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=94e1342b-f597-44c0-b8fc-b753fde04cbe>) |
+| Седація, від 6 до 12 років<br>Sedation, 6 to under 12 years | IV | Спочатку 0,025–0,05 мг/кг за 2–3 хв. Ще через 2–3 хв за потреби титруйте малими порціями. Сумарно до 0,4 мг/кг, звичайно до 10 мг.<br>Initially 0.025–0.05 mg/kg over 2–3 min. After another 2–3 min titrate in small increments if needed. Total up to 0.4 mg/kg, usually no more than 10 mg. | Призначення / Prescription | [DailyMed · Midazolam injection · Dosage and administration, IV sedation in adults and paediatric patients](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=94e1342b-f597-44c0-b8fc-b753fde04cbe>) |
+
+### Дексмедетомідин / Dexmedetomidine
+
+Ризик брадикардії та гіпотензії при гіповолемії, блокаді провідності чи одночасній дії інших засобів, що сповільнюють пульс.<br>Bradycardia and hypotension are more likely with hypovolaemia, conduction block or other negative chronotropes.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Процедурна седація<br>Procedural sedation | IV | Навантажувальна доза 1 мкг/кг за 10 хв, у віці понад 65 років 0,5 мкг/кг за 10 хв. Далі звичайно 0,6 мкг/кг/год, титруйте в межах 0,2–1 мкг/кг/год під час процедури.<br>Load 1 mcg/kg over 10 min, or if over 65 years, 0.5 mcg/kg over 10 min. Then usually 0.6 mcg/kg/h, titrated within 0.2–1 mcg/kg/h during the procedure. | Призначення / Prescription | [DailyMed · Precedex · §2.2, procedural sedation and non-invasive procedures](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=548a88c0-afda-427e-75ac-5af0cfa2224c>) |
+| Неінвазивне дослідження, 1 місяць – 17 років<br>Non-invasive procedure, 1 month through 17 years | IV | Від 1 місяця до 2 років навантаження 1,5 мкг/кг, від 2 років 2 мкг/кг. Вводьте за 10 хв. Далі 1,5 мкг/кг/год, титруйте в межах 0,5–1,5 мкг/кг/год на час дослідження.<br>From 1 month to under 2 years load 1.5 mcg/kg, from age 2 load 2 mcg/kg. Infuse over 10 min. Then 1.5 mcg/kg/h titrated within 0.5–1.5 mcg/kg/h during the procedure. | Призначення / Prescription | [DailyMed · Precedex · §2.2, procedural sedation and non-invasive procedures](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=548a88c0-afda-427e-75ac-5af0cfa2224c>) |
+
+### Етомідат / Etomidate
+
+Алергія на етомідат. Уникайте тривалої інфузії через пригнічення синтезу кортизолу. При сепсисі оцініть цей ризик.<br>Etomidate allergy. Avoid prolonged infusion because of adrenal suppression. Weigh this risk in sepsis.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Індукція у дорослих і дітей старше 10 років<br>Induction in adults and children older than 10 years | IV | Звичайно 0,3 мг/кг одноразово за 30–60 с. Дозу обирає анестезіолог у межах 0,2–0,6 мг/кг. Літнім часто потрібна менша доза.<br>Usually 0.3 mg/kg once over 30–60 s. The anaesthetist selects a dose within 0.2–0.6 mg/kg. Older adults often need less. | Призначення / Prescription | [DailyMed · Amidate · Dosage and administration](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=53522fae-90a1-4e72-b73e-3186aa23e95c>) |
+
+### Рокуроній / Rocuronium
+
+Алергія на нервово-м’язові блокатори. Аміноглікозиди, магній та інгаляційні анестетики можуть поглибити блокаду.<br>Neuromuscular blocker allergy. Aminoglycosides, magnesium and volatile anaesthetics can deepen blockade.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Планова інтубація<br>Routine intubation | IV | Початкова доза 0,6 мг/кг фактичної маси, одноразово. Уникайте повторного введення до початку відновлення провідності.<br>Initial dose 0.6 mg/kg actual weight once. Avoid redosing until evidence of recovery. | За масою / Weight | [DailyMed · Rocuronium bromide · §§2.2–2.3, 2.6, 8.4](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04c9812d-5aa3-4949-ad02-c618028f1bb0>) |
+| Швидка послідовна індукція<br>Rapid sequence induction | IV | 0,6–1,2 мг/кг одноразово залежно від потрібної швидкості початку й тривалості блокади.<br>0.6–1.2 mg/kg once according to the required onset and duration of blockade. | Призначення / Prescription | [DailyMed · Rocuronium bromide · §§2.2–2.3, 2.6, 8.4](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04c9812d-5aa3-4949-ad02-c618028f1bb0>) |
+| Планова інтубація в дітей, включно з доношеними новонародженими<br>Routine paediatric intubation including term neonates | IV | Стандартна початкова доза 0,6 мг/кг одноразово. За віком і методом анестезії може бути достатньо 0,45 мг/кг. Ця інструкція не рекомендує швидку послідовну індукцію в дітей.<br>Standard initial dose 0.6 mg/kg once. Depending on age and anaesthetic technique, 0.45 mg/kg may suffice. This label advises against paediatric rapid sequence induction. | За масою / Weight | [DailyMed · Rocuronium bromide · §§2.2–2.3, 2.6, 8.4](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04c9812d-5aa3-4949-ad02-c618028f1bb0>) |
+
+### Суксаметоній (сукцинілхолін) / Suxamethonium (succinylcholine)
+
+Протипоказаний після гострої фази тяжких опіків, політравми, поширеної денервації або ураження верхнього мотонейрона, при міопатії чи схильності до злоякісної гіпертермії. Уникайте при гіперкаліємії та рабдоміолізі.<br>Contraindicated after the acute phase of major burns, multiple trauma, extensive denervation or upper motor neuron injury, and in myopathy or susceptibility to malignant hyperthermia. Avoid with hyperkalaemia or rhabdomyolysis.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Коротка блокада при інтубації<br>Brief intubating block | IV | Звичайно 0,6 мг/кг одноразово, індивідуальний діапазон 0,3–1,1 мг/кг. Повторення підвищує ризик брадикардії.<br>Usually 0.6 mg/kg once, individual range 0.3–1.1 mg/kg. Repeat doses increase bradycardia risk. | Призначення / Prescription | [DailyMed · Succinylcholine chloride · Boxed warning, §§2.2–2.3, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=efe5a242-5ba0-4b14-844c-206a79850d81>) |
+| Екстрена інтубація дітей<br>Emergency paediatric intubation | IV | Немовлятам і малим дітям 2 мг/кг, старшим дітям та підліткам 1 мг/кг одноразово. Межі груп у цій інструкції не уточнено, вибір потребує дитячого анестезіолога.<br>Infants and small children 2 mg/kg, older children and adolescents 1 mg/kg once. The label does not define a cutoff. A paediatric anaesthetist must select the group. | Призначення / Prescription | [DailyMed · Succinylcholine chloride · Boxed warning, §§2.2–2.3, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=efe5a242-5ba0-4b14-844c-206a79850d81>) |
+
+### Адреналін (епінефрин) / Adrenaline (epinephrine)
+
+При анафілаксії не відкладайте введення через супутні хвороби. Внутрішньовенний болюс при збереженому пульсі небезпечний.<br>In anaphylaxis do not delay for comorbidities. An IV bolus in a patient with a pulse is dangerous.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Анафілаксія в дорослого, RCUK<br>Adult anaphylaxis, RCUK | IM | Негайно введіть 500 мкг (0,5 мл розчину 1 мг/мл). Якщо немає поліпшення, повторіть через 5 хв.<br>Immediately inject 500 mcg (0.5 mL of 1 mg/mL). Repeat after 5 min if there is no improvement. | — | [RCUK 2025 · Special circumstances · Anaphylaxis](<https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/special-circumstances-guidelines>) |
+| Анафілаксія у дітей, ASCIA<br>Paediatric anaphylaxis, ASCIA | IM | 10 мкг/кг (0,01 мл/кг розчину 1 мг/мл), до 500 мкг (0,5 мл) за раз. За недостатньої відповіді повторіть через 5 хв. Схема для набору зі звичайної ампули.<br>10 mcg/kg (0.01 mL/kg of 1 mg/mL), at most 500 mcg (0.5 mL) per dose. Repeat after 5 min if inadequate. This schedule is for medication drawn from an ampoule. | За масою / Weight | [ASCIA 2026 · Acute management of anaphylaxis · Initial management, p. 4](<https://allergy.org.au/wp-content/uploads/ASCIA_HP_Guidelines_Acute_Management_Anaphylaxis_2026.pdf>) |
+
+### Норадреналін (норепінефрин) / Noradrenaline (norepinephrine)
+
+Периферична або мезентеріальна ішемія може посилитися. Інгібітори МАО й трициклічні антидепресанти підсилюють пресорну відповідь.<br>Peripheral or mesenteric ischaemia may worsen. MAO inhibitors and tricyclics enhance the pressor response.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Безперервна інфузія, доза за хвилину<br>Continuous infusion, dose per minute | IV | Почніть з 8–12 мкг/хв, титруйте до гемодинамічної відповіді. Звичайна підтримка за інструкцією 2–4 мкг/хв. Вимірюйте АТ кожні 2 хв до цілі, далі кожні 5 хв або безперервно.<br>Start 8–12 mcg/min and titrate to haemodynamic response. Usual labelled maintenance 2–4 mcg/min. Check BP every 2 min until target, then every 5 min or continuously. | — | [DailyMed · Levophed · §§2.1–2.4, 5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c4de72a8-2a75-4984-ce90-e4870226dc12>) |
+
+### Атропін / Atropine
+
+Тахікардія може погіршити ішемію. При ішемічній хворобі серця інструкція обмежує сумарну дозу до 0,03–0,04 мг/кг.<br>Tachycardia can aggravate ischaemia. In ischaemic heart disease the product label limits total dose to 0.03–0.04 mg/kg.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Симптомна брадикардія за AHA<br>Symptomatic bradycardia, AHA | IV | 1 мг болюсно. Повторюйте кожні 3–5 хв за потреби, сумарно до 3 мг. При ішемічній хворобі застосуйте нижчу межу за масою.<br>1 mg bolus. Repeat every 3–5 min if needed, up to 3 mg total. Respect the lower weight-based ceiling in ischaemic disease. | — | [AHA ACLS 2025 · Adult bradycardia with a pulse](<https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-Bradycardia-250514.pdf?sc_lang=en>) |
+| Вагусна брадикардія чи первинна AV-блокада за PALS<br>Vagal bradycardia or primary AV block, PALS | IV/IO | 20 мкг/кг. Мінімум 100 мкг, максимум 500 мкг за дозу. Можна повторити один раз. При ЧСС нижче 60/хв і стійкому порушенні перфузії попри вентиляцію розпочніть СЛР.<br>20 mcg/kg. Minimum 100 mcg, maximum 500 mcg per dose. May repeat once. If HR remains below 60/min with poor perfusion despite ventilation, start CPR. | За масою / Weight | [AHA PALS 2025 · Pediatric bradycardia with a pulse](<https://cpr.heart.org/en/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-PALS-Bradycardia-250121.pdf>) |
+
+### Налоксон / Naloxone
+
+У залежних від опіоїдів можливий гострий синдром відміни. У новонароджених на тлі материнської залежності можливі судоми.<br>Acute withdrawal may occur in opioid dependence. Neonates exposed to maternal opioid dependence are at risk of seizures.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Післяопераційне пригнічення дихання<br>Postoperative respiratory depression | IV | Вводьте по 0,1–0,2 мг кожні 2–3 хв до достатньої вентиляції. Через 1–2 год можуть знадобитися додаткові дози. При погіршенні негайно відновіть вентиляційну підтримку.<br>Give 0.1–0.2 mg increments every 2–3 min until ventilation is adequate. Further doses may be needed in 1–2 h. Resume assisted ventilation immediately if the patient deteriorates. | — | [DailyMed · Naloxone hydrochloride 0.4 mg/mL · Dosage and administration, adults, children and neonates](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=21d20dff-6efe-481e-a5a0-9c80ded73ca9>) |
+| Підозра на передозування опіоїду<br>Suspected opioid overdose | IV | Спочатку 0,4–2 мг. За недостатньої відповіді повторюйте кожні 2–3 хв. Після сумарних 10 мг без відповіді перегляньте причину.<br>Start with 0.4–2 mg. Repeat every 2–3 min if inadequate. Reassess the cause if no response after a cumulative 10 mg. | — | [DailyMed · Naloxone hydrochloride 0.4 mg/mL · Dosage and administration, adults, children and neonates](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=21d20dff-6efe-481e-a5a0-9c80ded73ca9>) |
+| Післяопераційне пригнічення дихання, дитина після періоду новонародженості<br>Postoperative respiratory depression beyond the neonatal period | IV | За цією інструкцією вводьте по 5–10 мкг за раз кожні 2–3 хв до відновлення вентиляції. Це фіксована порція без множення на масу.<br>This label specifies fixed increments of 5–10 mcg every 2–3 min to restore ventilation. Do not multiply these increments by weight. | — | [DailyMed · Naloxone hydrochloride 0.4 mg/mL · Dosage and administration, adults, children and neonates](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=21d20dff-6efe-481e-a5a0-9c80ded73ca9>) |
+| Підозра на передозування у дитини, від 1 місяця<br>Suspected overdose in children, from 1 month | IV | Початкова доза 10 мкг/кг. Якщо відповіді недостатньо, інструкція передбачає наступну дозу 100 мкг/кг. Не переносіть цю схему на післяопераційне титрування.<br>Initially 10 mcg/kg. If inadequate, the label allows a subsequent dose of 100 mcg/kg. Do not use this schedule for postoperative titration. | За масою / Weight | [DailyMed · Naloxone hydrochloride 0.4 mg/mL · Dosage and administration, adults, children and neonates](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=21d20dff-6efe-481e-a5a0-9c80ded73ca9>) |
+| Ятрогенне опіоїдне пригнічення дихання у новонародженого, під наглядом неонатолога<br>Iatrogenic opioid respiratory depression in a neonate, under neonatal supervision | IV | Початкова доза 10 мкг/кг. Рішення про повторне введення за диханням приймає неонатолог. У пологовій залі пріоритет має ефективна вентиляція. За підозри на материнську залежність не використовуйте цю схему.<br>Initially 10 mcg/kg. Neonatal team to reassess ventilation before redosing. Effective ventilation takes priority at birth. Do not use this schedule if maternal opioid dependence is suspected. | За масою / Weight | [DailyMed · Naloxone hydrochloride 0.4 mg/mL · Dosage and administration, adults, children and neonates](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=21d20dff-6efe-481e-a5a0-9c80ded73ca9>) |
+| Підозра на передозування опіоїдами, готовий спрей 4 мг<br>Suspected opioid overdose, ready-to-use 4 mg spray | IN | Викличте екстрену допомогу. Одне впорскування 4 мг в одну ніздрю. Якщо дихання не відновилося або знову погіршилося, повторюйте кожні 2–3 хв новим пристроєм, чергуючи ніздрі. Не переривайте вентиляцію або СЛР.<br>Activate emergency response. Give a single 4 mg spray in one nostril. If breathing fails to recover or deteriorates again, repeat every 2–3 min with a fresh device, alternating nostrils. Continue ventilation or CPR. | — | [NARCAN 4 mg · Drug Facts](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a0ebc83d-2892-40de-bc0a-775ce90b30db>) |
+| Надмірна седація після інтраназального фентанілу, UMSS 3, від 12 місяців<br>Excess sedation after intranasal fentanyl, UMSS 3, from 12 months | IV/IM | Негайно підтримуйте вентиляцію. За протоколом RCH введіть 1–5 мкг/кг, максимум 100 мкг. За потреби повторюйте кожні 2–3 хв. При UMSS 4 дійте за окремим невідкладним алгоритмом.<br>Assist ventilation immediately. Under the RCH pathway give 1–5 mcg/kg, maximum 100 mcg. Repeat every 2–3 min if required. UMSS 4 requires a separate emergency regimen. | За масою / Weight | [RCH Melbourne · Intranasal fentanyl · Treatment of opioid toxicity](<https://www.rch.org.au/clinicalguide/guideline_index/intranasal_fentanyl/>) |
+
+### Флумазеніл / Flumazenil
+
+Не застосовуйте, якщо бензодіазепін стримує загрозливі судоми чи внутрішньочерепну гіпертензію, або за тяжкого отруєння циклічними антидепресантами. При залежності від бензодіазепінів можливі судоми.<br>Do not reverse benzodiazepines used to control life-threatening seizures or raised intracranial pressure. Contraindicated in serious cyclic antidepressant overdose. Dependence increases seizure risk.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Усунення процедурної седації<br>Reversal of procedural sedation | IV | 0,2 мг за 15 с, оцініть ще через 45 с. За потреби додавайте по 0,2 мг з інтервалом 60 с. Сумарно до 1 мг за курс.<br>0.2 mg over 15 s. Wait a further 45 s. If needed repeat 0.2 mg at 60 s intervals. Maximum 1 mg per course. | — | [DailyMed · Flumazenil injection · Reversal of conscious sedation](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=53d9144a-b7ee-b52a-e063-6294a90a09c5>) |
+| Усунення процедурної седації, старше 1 року<br>Reversal of procedural sedation, older than 1 year | IV | 10 мкг/кг, до 200 мкг за 15 с. Через 45 с за потреби повторюйте таку дозу кожні 60 с, до 4 додаткових доз. Сумарно до 50 мкг/кг або 1000 мкг, оберіть менше.<br>10 mcg/kg up to 200 mcg over 15 s. After another 45 s, repeat the dose at 60 s intervals if needed, up to 4 further doses. Total limit 50 mcg/kg or 1000 mcg, whichever is lower. | За масою / Weight | [DailyMed · Flumazenil injection · Reversal of conscious sedation](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=53d9144a-b7ee-b52a-e063-6294a90a09c5>) |
+
+### Ліпідна емульсія 20% / Lipid emulsion 20%
+
+Уникайте додаткового місцевого анестетика, вазопресину, β-блокаторів і блокаторів кальцієвих каналів. Пропофол не замінює емульсію.<br>Avoid additional local anaesthetics, vasopressin, beta blockers and calcium channel blockers. Propofol cannot replace lipid emulsion.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| LAST, маса до 70 кг включно<br>LAST, weight up to 70 kg inclusive | IV | Початковий болюс близько 1,5 мл/кг за 2–3 хв, інфузія близько 0,25 мл/кг/хв. Сумарно до 12 мл/кг. Для маси рівно 70 кг використано вагову схему RCUK.<br>Initial bolus about 1.5 mL/kg over 2–3 min and infusion about 0.25 mL/kg/min. Total maximum 12 mL/kg. At exactly 70 kg the RCUK weight-based schedule applies. | За масою / Weight | [ASRA · Local Anesthetic Systemic Toxicity Checklist · 2020 v1.1](<https://asra.com/docs/default-source/guidelines-articles/local-anesthetic-systemic-toxicity-rgb.pdf>) |
+| LAST, маса понад 70 кг<br>LAST, weight over 70 kg | IV | Болюс близько 100 мл за 2–3 хв та інфузія близько 250 мл за 15–20 хв. Сумарно до 12 мл/кг.<br>Bolus about 100 mL over 2–3 min and infuse about 250 mL over 15–20 min. Total maximum 12 mL/kg. | Межа / Limit | [ASRA · Local Anesthetic Systemic Toxicity Checklist · 2020 v1.1](<https://asra.com/docs/default-source/guidelines-articles/local-anesthetic-systemic-toxicity-rgb.pdf>) |
+
+### Магнію сульфат / Magnesium sulfate
+
+Для зазначеного 50% концентрату протипоказання включають блокаду серця, ураження міокарда та міастенію. Магній посилює нервово-м’язову блокаду.<br>Contraindications to this 50% concentrate include heart block, myocardial damage and myasthenia gravis. Magnesium potentiates neuromuscular blockade.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Torsades de pointes з пульсом<br>Torsades de pointes with pulse | IV | 8 ммоль Mg²⁺ (близько 2 г магнію сульфату гептагідрату) за 10 хв. Переоцініть ритм. Уникайте аміодарону при подовженому QT.<br>8 mmol Mg²⁺ (about 2 g magnesium sulfate heptahydrate) over 10 min. Reassess rhythm. Avoid amiodarone with prolonged QT. | — | [Resuscitation Council UK · Adult tachyarrhythmia · March 2026](<https://www.resus.org.uk/sites/default/files/2026-03/Adult%20tachyarrhythmia%20algorithm%20V3%20March%202026.pdf>) |
+| Torsades de pointes з пульсом у дітей<br>Paediatric torsades de pointes with pulse | IV | 25–50 мг/кг магнію сульфату, до 2 г за 10–15 хв. За потреби можна повторити один раз.<br>25–50 mg/kg magnesium sulfate up to 2 g over 10–15 min. May repeat once if needed. | Призначення / Prescription | [Resuscitation Council UK · Paediatric cardiac arrhythmias · 2025](<https://www.resus.org.uk/sites/default/files/2025-10/Paediatric%20arrhythmia%20algorithm%202025.pdf>) |
+
+### Кальцію глюконат / Calcium gluconate
+
+Гіперкальціємія та лікування цефтріаксоном у віці до 28 днів включно. Не змішуйте з цефтріаксоном, фосфатами чи бікарбонатом. Серцеві глікозиди підвищують ризик аритмії.<br>Contraindicated in hypercalcaemia and with ceftriaxone at age 28 days or younger. Avoid mixing with ceftriaxone, phosphate or bicarbonate. Cardiac glycosides increase arrhythmia risk.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Симптомна гіпокальціємія<br>Symptomatic hypocalcaemia | IV | 1000–2000 мг повільно, швидкість не більше 200 мг/хв. За симптомами й рівнем кальцію можна повторити через 6 год.<br>1000–2000 mg slowly, at most 200 mg/min. May repeat after 6 h according to symptoms and calcium level. | — | [DailyMed · Calcium gluconate injection · §§2.1–2.5, Table 1](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f28e9871-d546-4b48-ac3d-aead0d4c0449>) |
+| Симптомна гіпокальціємія, старше 1 місяця до 17 років<br>Symptomatic hypocalcaemia, over 1 month to under 17 years | IV | 29–60 мг/кг повільно, до 100 мг/хв. За симптомами й рівнем кальцію можна повторити через 6 год.<br>29–60 mg/kg slowly, at most 100 mg/min. May repeat after 6 h according to symptoms and calcium level. | Призначення / Prescription | [DailyMed · Calcium gluconate injection · §§2.1–2.5, Table 1](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f28e9871-d546-4b48-ac3d-aead0d4c0449>) |
+| Симптомна гіпокальціємія, вік до 1 місяця включно<br>Symptomatic hypocalcaemia, up to 1 month inclusive | IV | 100–200 мг/кг повільно, до 100 мг/хв. За симптомами й рівнем кальцію можна повторити через 6 год. Перевірте відсутність цефтріаксону.<br>100–200 mg/kg slowly, at most 100 mg/min. May repeat after 6 h according to symptoms and calcium level. Confirm no ceftriaxone exposure. | Призначення / Prescription | [DailyMed · Calcium gluconate injection · §§2.1–2.5, Table 1](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f28e9871-d546-4b48-ac3d-aead0d4c0449>) |
+
+### Ондансетрон / Ondansetron
+
+Протипоказане поєднання з апоморфіном. Уникайте при вродженому подовженні QT. Серотонінергічні засоби підвищують ризик серотонінового синдрому.<br>Do not combine with apomorphine. Avoid in congenital long QT. Serotonergic agents increase serotonin syndrome risk.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Профілактика, дорослі<br>Prophylaxis, adults | IV | 4 мг одноразово безпосередньо перед індукцією за щонайменше 30 с, бажано 2–5 хв. Повторні 4 мг після профілактики не дають додаткової користі.<br>4 mg once immediately before induction over at least 30 s, preferably 2–5 min. A second 4 mg dose after prophylaxis adds no benefit. | — | [DailyMed · Ondansetron injection · §2.2, Table 1, §§8.6–8.7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d62cd60b-f87e-4825-bead-1d18bbc4e480>) |
+| Профілактика, від 1 місяця до 12 років включно<br>Prophylaxis, 1 month to 12 years inclusive | IV | До 40 кг включно 0,1 мг/кг, понад 40 кг 4 мг. Вводьте одноразово перед індукцією за щонайменше 30 с, бажано 2–5 хв.<br>Up to 40 kg give 0.1 mg/kg, above 40 kg give 4 mg. Single dose before induction over at least 30 s, preferably 2–5 min. | За масою / Weight | [DailyMed · Ondansetron injection · §2.2, Table 1, §§8.6–8.7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d62cd60b-f87e-4825-bead-1d18bbc4e480>) |
+| Профілактика, старше 12 років<br>Prophylaxis, over 12 years | IV | 4 мг одноразово безпосередньо перед індукцією за щонайменше 30 с, бажано 2–5 хв.<br>4 mg once immediately before induction over at least 30 s, preferably 2–5 min. | — | [DailyMed · Ondansetron injection · §2.2, Table 1, §§8.6–8.7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d62cd60b-f87e-4825-bead-1d18bbc4e480>) |
+
+### Еноксапарин / Enoxaparin
+
+Значна кровотеча, імунна гепаринова тромбоцитопенія (ГІТ) за останні 100 днів або наявні антитіла. НПЗП посилюють кровоточивість.<br>Major bleeding, immune HIT within 100 days or detectable antibodies. NSAIDs increase bleeding.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Кульшовий або колінний суглоб, профілактика за інструкцією США<br>Hip or knee replacement, US prophylaxis regimen | SC | Після гемостазу через 12–24 год почніть 30 мг кожні 12 год, зазвичай 7–10 днів. При CrCl &lt;30 мл/хв давайте 30 мг кожні 24 год.<br>At 12–24 h after surgery once haemostasis is established start 30 mg every 12 h, usually for 7–10 days. At CrCl &lt;30 mL/min use 30 mg every 24 h. | — | [LOVENOX · DailyMed §§ 2.2–2.3, 4–5, 8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5017a927-2a24-4f27-89f9-27c805bf7d59>) |
+| Гострий ТГВ, перехід на варфарин, CrCl ≥30 мл/хв<br>Acute DVT, bridging to warfarin, CrCl ≥30 mL/min | SC | 1 мг/кг кожні 12 год. Поєднуйте з варфарином щонайменше 5 днів і до МНВ 2–3. При CrCl &lt;30 мл/хв інтервал становить 24 год.<br>1 mg/kg every 12 h. Overlap with warfarin for at least 5 days and until INR 2–3. If CrCl &lt;30 mL/min use a 24 h interval. | За масою / Weight | [LOVENOX · DailyMed §§ 2.2–2.3, 4–5, 8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5017a927-2a24-4f27-89f9-27c805bf7d59>) |
+| Лікування ВТЕ, до 2 місяців, під наглядом гематолога<br>VTE treatment under 2 months, haematology supervision | SC | Початкова доза 1,5 мг/кг кожні 12 год. У недоношених схему визначає неонатолог. Титруйте за піком анти-Ха 0,5–1 МО/мл через 4 год після дози.<br>Initially 1.5 mg/kg every 12 h. Preterm infants require neonatal specialist dosing. Titrate to peak anti-Xa 0.5–1 IU/mL at 4 h after dosing. | За масою / Weight | [ASH/ISTH 2024 · Tables 7–8, dosing enoxaparin](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12235321/>) |
+| Лікування ВТЕ, старші за 2 місяці до 18 років<br>VTE treatment, over 2 months to under 18 years | SC | Почніть з 1 мг/кг кожні 12 год. Титруйте за піком анти-Ха 0,5–1 МО/мл через 4 год після дози. Дітям до 5 років часто потрібна корекція.<br>Start at 1 mg/kg every 12 h. Titrate to peak anti-Xa 0.5–1 IU/mL at 4 h after dosing. Children under 5 often require adjustment. | За масою / Weight | [ASH/ISTH 2024 · Tables 7–8, dosing enoxaparin](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12235321/>) |
+
+### Далтепарин / Dalteparin
+
+Активна значна кровотеча або ГІТ в анамнезі. Лікувальні дози несумісні з нейроаксіальною анестезією. НПЗП збільшують ризик кровотечі.<br>Active major bleeding or prior HIT. Avoid neuraxial anaesthesia with therapeutic dosing. NSAIDs increase bleeding risk.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Початок після ендопротезування кульшового суглоба<br>Postoperative start after hip replacement | SC | 2500 МО одноразово через 4–8 год після операції або пізніше після гемостазу. З наступного дня 5000 МО раз на добу, перерва до другої дози ≥6 год. Зазвичай 5–10 днів.<br>2500 IU once 4–8 h after surgery or later when haemostasis is secure. From the next day give 5000 IU daily with ≥6 h between the first two doses. Usually 5–10 days. | — | [FRAGMIN · DailyMed §§ 2.2, 2.4–2.5, Tables 2, 5, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23527b8b-9b28-4e6d-9751-33b143975ac7>) |
+| Симптомна ВТЕ, від народження до 2 років при гестації ≥35 тижнів<br>Symptomatic VTE, birth to &lt;2 years, gestation ≥35 weeks | SC | Почніть із 150 МО/кг двічі на добу. Подальші дози й тривалість визначає дитячий гематолог за анти-Ха та перебігом ВТЕ.<br>Start at 150 IU/kg twice daily. Paediatric haematology guides subsequent doses and duration by anti-Xa and VTE course. | За масою / Weight | [FRAGMIN · DailyMed §§ 2.2, 2.4–2.5, Tables 2, 5, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23527b8b-9b28-4e6d-9751-33b143975ac7>) |
+| Симптомна ВТЕ, від 2 до &lt;8 років<br>Symptomatic VTE, 2 to &lt;8 years | SC | Почніть із 125 МО/кг двічі на добу. Подальші дози й тривалість визначає дитячий гематолог за анти-Ха та перебігом ВТЕ.<br>Start at 125 IU/kg twice daily. Paediatric haematology guides subsequent doses and duration by anti-Xa and VTE course. | За масою / Weight | [FRAGMIN · DailyMed §§ 2.2, 2.4–2.5, Tables 2, 5, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23527b8b-9b28-4e6d-9751-33b143975ac7>) |
+| Симптомна ВТЕ, від 8 до &lt;17 років<br>Symptomatic VTE, 8 to &lt;17 years | SC | Почніть із 100 МО/кг двічі на добу. Подальші дози й тривалість визначає дитячий гематолог за анти-Ха та перебігом ВТЕ.<br>Start at 100 IU/kg twice daily. Paediatric haematology guides subsequent doses and duration by anti-Xa and VTE course. | За масою / Weight | [FRAGMIN · DailyMed §§ 2.2, 2.4–2.5, Tables 2, 5, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23527b8b-9b28-4e6d-9751-33b143975ac7>) |
+
+### Гепарин нефракціонований / Unfractionated heparin
+
+ГІТ в анамнезі, неконтрольована кровотеча. Для лікувальних доз потрібен лабораторний контроль. Уникайте одночасного приймання НПЗП.<br>Prior HIT, uncontrolled bleeding. Therapeutic dosing requires laboratory support. Avoid concomitant NSAIDs.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Високий ризик ВТЕ, планова операція за прийнятного ризику кровотечі<br>High VTE risk, elective surgery with acceptable bleeding risk | SC | 5000 ОД за 2 год до втручання, далі 5000 ОД кожні 8–12 год протягом 7 днів або до повної мобілізації, якщо вона настає пізніше.<br>5000 units 2 h before surgery, then 5000 units every 8–12 h for 7 days or until fully ambulant, whichever is later. | — | [HEPARIN · DailyMed §§ 2.3–2.5, 2.7, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7014808d-cec9-4b2c-8eb5-940493e356ab>) |
+| Лікування тромбозу в дітей, лише за протоколом гематолога<br>Paediatric thrombosis treatment under haematology protocol | IV | Початково 75–100 ОД/кг за 10 хв. Потім безперервно немовлятам 25–30 ОД/кг/год, дітям >1 року 18–20 ОД/кг/год. Титруйте за місцевим АЧТЧ, що відповідає анти-Ха 0,35–0,70 МО/мл.<br>Initial 75–100 units/kg over 10 min. Then infuse continuously at 25–30 units/kg/h in infants or in children >1 year at 18–20 units/kg/h. Titrate using local aPTT equivalent to anti-Xa 0.35–0.70 IU/mL. | Призначення / Prescription | [HEPARIN · DailyMed §§ 2.3–2.5, 2.7, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7014808d-cec9-4b2c-8eb5-940493e356ab>) |
+
+### Фондапаринукс / Fondaparinux
+
+Активна значна кровотеча, бактеріальний ендокардит. Профілактика протипоказана дорослим &lt;50 кг. Інші антитромботичні засоби підвищують ризик кровотечі.<br>Active major bleeding, bacterial endocarditis. No adult prophylaxis below 50 kg. Other antithrombotics increase bleeding.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Ендопротезування кульшового чи колінного суглоба або операція при переломі проксимального стегна, ≥50 кг<br>Hip or knee replacement or hip fracture surgery, ≥50 kg | SC | 2,5 мг раз на добу після гемостазу. Початок не раніше ніж через 6–8 год після операції. Курс 5–9 днів. Після перелому проксимального стегна рекомендовано продовжити ще до 24 днів.<br>2.5 mg once daily after haemostasis. Start no earlier than 6–8 h postoperatively. Treat for 5–9 days. After hip fracture surgery extend by up to 24 additional days. | — | [ARIXTRA · DailyMed §§ 2.2, 2.4–2.5, Tables 1–3, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d3b30c68-cf45-4b46-8ba6-72090f7ba01a>) |
+| ВТЕ у дітей від 1 року, 10–20 кг<br>Paediatric VTE, age ≥1 year and 10–20 kg | SC | Почніть із 0,1 мг/кг раз на добу. Аптека округлює до найближчих 0,1 мг і готує індивідуальний шприц. Далі титруйте за анти-Ха.<br>Start at 0.1 mg/kg daily. Pharmacy rounds to the nearest 0.1 mg and prepares an individual syringe. Then titrate by anti-Xa. | За масою / Weight | [ARIXTRA · DailyMed §§ 2.2, 2.4–2.5, Tables 1–3, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d3b30c68-cf45-4b46-8ba6-72090f7ba01a>) |
+| ВТЕ у дітей від 1 року, >20 кг, початковий вибір шприца<br>Paediatric VTE, age ≥1 year, >20 kg, initial syringe selection | SC | Раз на добу при >20–40 кг давайте 2,5 мг, при >40–60 кг 5 мг, при >60 кг 7,5 мг. Корекція за анти-Ха, максимум 7,5 мг/добу.<br>Once daily for >20–40 kg give 2.5 mg, for >40–60 kg give 5 mg or for >60 kg give 7.5 mg. Adjust by anti-Xa, maximum 7.5 mg/day. | Таблиця / Band | [ARIXTRA · DailyMed §§ 2.2, 2.4–2.5, Tables 1–3, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d3b30c68-cf45-4b46-8ba6-72090f7ba01a>) |
+
+### Ривароксабан / Rivaroxaban
+
+Активна кровотеча. Уникайте сильних подвійних інгібіторів чи індукторів CYP3A та P-gp. Інші антикоагулянти посилюють кровотечу.<br>Active bleeding. Avoid potent combined CYP3A and P-gp inhibitors or inducers. Other anticoagulants compound bleeding.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Профілактика після ендопротезування, лише після гемостазу<br>Arthroplasty prophylaxis, only after haemostasis | PO | Почніть через 6–10 год після операції. 10 мг раз на добу протягом 35 днів для кульшового суглоба або 12 днів для колінного.<br>Start 6–10 h after surgery. Give 10 mg daily for 35 days after hip or 12 days after knee replacement. | — | [XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>) |
+| ВТЕ, після ≥5 днів парентеральної антикоагуляції, маса &lt;12 кг<br>VTE after ≥5 days of parenteral anticoagulation, weight &lt;12 kg | PO | До 6 місяців потрібні гестація ≥37 тижнів та ≥10 днів перорального годування. З їжею кожні 8 год. Маса в кг → разова доза в мг. 2,6–2,9 → 0,8. 3–3,9 → 0,9. 4–4,9 → 1,4. 5–6,9 → 1,6. 7–7,9 → 1,8. 8–8,9 → 2,4. 9–9,9 → 2,8. 10–11,9 → 3. Курс ≥3 місяців, при катетерному тромбозі до 2 років ≥1 місяця.<br>Below 6 months require gestation ≥37 weeks and ≥10 days of oral feeding. Give with food every 8 h. Weight in kg → mg per dose. 2.6–2.9 → 0.8. 3–3.9 → 0.9. 4–4.9 → 1.4. 5–6.9 → 1.6. 7–7.9 → 1.8. 8–8.9 → 2.4. 9–9.9 → 2.8. 10–11.9 → 3. Treat ≥3 months, or for catheter thrombosis under age 2 years treat ≥1 month. | Таблиця / Band | [XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>) |
+| ВТЕ у дітей ≥12 кг після ≥5 днів парентеральної антикоагуляції<br>Paediatric VTE ≥12 kg after ≥5 days of parenteral anticoagulation | PO | З їжею. При 12–29,9 кг давайте 5 мг кожні 12 год. При 30–49,9 кг давайте 15 мг раз на добу, при ≥50 кг 20 мг раз на добу. Курс ≥3 місяців, при катетерному тромбозі до 2 років ≥1 місяця.<br>With food. For 12–29.9 kg give 5 mg every 12 h. For 30–49.9 kg give 15 mg daily or for ≥50 kg give 20 mg daily. Treat ≥3 months, or for catheter thrombosis under age 2 years treat ≥1 month. | Таблиця / Band | [XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>) |
+
+### Апіксабан / Apixaban
+
+Активна кровотеча. При дозі 2,5 мг двічі на добу уникайте одночасного приймання сильних подвійних інгібіторів P-gp і CYP3A4. Уникайте сильних індукторів обох шляхів.<br>Active bleeding. At 2.5 mg twice daily avoid combined strong P-gp and CYP3A4 inhibitors. Avoid strong dual inducers.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Профілактика після ендопротезування, лише після гемостазу<br>Arthroplasty prophylaxis, only after haemostasis | PO | 2,5 мг двічі на добу з 12–24 год після втручання. Курс 35 днів після операції на кульшовому суглобі, 12 днів на колінному.<br>2.5 mg twice daily starting 12–24 h postoperatively. Continue for 35 days after hip or 12 days after knee replacement. | — | [ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>) |
+| Гострий ТГВ чи стабільна тромбоемболія легеневої артерії (ТЕЛА)<br>Acute DVT or stable pulmonary embolism (PE) | PO | 10 мг двічі на добу протягом 7 днів, далі 5 мг двічі на добу. Тривалість визначайте за причиною ВТЕ й ризиком кровотечі.<br>10 mg twice daily for 7 days, then 5 mg twice daily. Individualise duration by VTE trigger and bleeding risk. | — | [ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>) |
+| ВТЕ в дітей, від народження, ≥2,6 кг, після ≥5 днів антикоагуляції<br>Paediatric VTE from birth, ≥2.6 kg, after ≥5 days of anticoagulation | PO | Двічі на добу. Після маси у кг вказано разову дозу в мг за дні 1–7 → з дня 8. Тривалість індивідуальна.<br>2,6–&lt;4 кг · 0,3 → 0,15<br>4–&lt;6 кг · 1 → 0,5<br>6–&lt;9 кг · 2 → 1<br>9–&lt;12 кг · 3 → 1,5<br>12–&lt;18 кг · 4 → 2<br>18–&lt;25 кг · 6 → 3<br>25–&lt;35 кг · 8 → 4<br>≥35 кг · 10 → 5<br>Twice daily. Each weight band gives mg per dose on days 1–7 → from day 8. Individualise duration.<br>2.6–&lt;4 kg · 0.3 → 0.15<br>4–&lt;6 kg · 1 → 0.5<br>6–&lt;9 kg · 2 → 1<br>9–&lt;12 kg · 3 → 1.5<br>12–&lt;18 kg · 4 → 2<br>18–&lt;25 kg · 6 → 3<br>25–&lt;35 kg · 8 → 4<br>≥35 kg · 10 → 5 | Таблиця / Band | [ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>) |
+
+### Дабігатрану етексилат / Dabigatran etexilate
+
+Активна кровотеча або механічний клапан серця. Уникайте рифампіцину. При CrCl &lt;50 мл/хв уникайте інгібіторів P-gp для наведених схем ВТЕ.<br>Active bleeding or mechanical heart valve. Avoid rifampicin. For these VTE indications avoid P-gp inhibitors when CrCl &lt;50 mL/min.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Заміна кульшового суглоба, схема США<br>Hip replacement, US regimen | PO | Після гемостазу через 1–4 год після операції 110 мг одноразово, потім 220 мг раз на добу 28–35 днів. Якщо починаєте пізніше дня операції, перша доза після гемостазу 220 мг.<br>Once haemostasis is secure at 1–4 h postoperatively give 110 mg once, then 220 mg daily for 28–35 days. If starting after the day of surgery, give 220 mg as the first dose after haemostasis. | — | [PRADAXA · DailyMed §§ 2.2–2.5, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ba74e3cd-b06f-4145-b284-5fd6b84ff3c9>) |
+| Гострий ТГВ або ТЕЛА після 5–10 днів парентеральної антикоагуляції<br>Acute DVT or PE after 5–10 days of parenteral anticoagulation | PO | 150 мг двічі на добу. Тривалість залежить від причини тромбозу та ризику кровотечі.<br>150 mg twice daily. Determine duration by cause and bleeding risk. | — | [PRADAXA · DailyMed §§ 2.2–2.5, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ba74e3cd-b06f-4145-b284-5fd6b84ff3c9>) |
+| ВТЕ, 8–&lt;18 років, після ≥5 днів парентеральної антикоагуляції, лише якщо дитина ковтає цілі капсули<br>VTE, 8 to &lt;18 years, after ≥5 days of parenteral anticoagulation, only if able to swallow whole capsules | PO | Разова доза двічі на добу за фактичною масою.<br>11–&lt;16 кг · 75 мг<br>16–&lt;26 кг · 110 мг<br>26–&lt;41 кг · 150 мг<br>41–&lt;61 кг · 185 мг<br>61–&lt;81 кг · 220 мг<br>≥81 кг · 260 мг. При зміні маси перегляньте дозу.<br>Dose per administration, twice daily by actual weight.<br>11–&lt;16 kg · 75 mg<br>16–&lt;26 kg · 110 mg<br>26–&lt;41 kg · 150 mg<br>41–&lt;61 kg · 185 mg<br>61–&lt;81 kg · 220 mg<br>≥81 kg · 260 mg. Reassess as weight changes. | Таблиця / Band | [PRADAXA · DailyMed §§ 2.2–2.5, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ba74e3cd-b06f-4145-b284-5fd6b84ff3c9>) |
+
+### Едоксабан / Edoxaban
+
+Активна патологічна кровотеча. Уникайте рифампіцину. Перевірте взаємодії з інгібіторами P-gp, зокрема верапаміл і хінідин.<br>Active pathological bleeding. Avoid rifampicin. Review P-gp inhibitors including verapamil and quinidine.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Лікування після 5–10 днів парентеральної антикоагуляції<br>Treatment after 5–10 days of parenteral anticoagulation | PO | 60 мг раз на добу. Зменште до 30 мг раз на добу при CrCl 15–50 мл/хв, масі ≤60 кг або прийманні визначених інструкцією інгібіторів P-gp. Достатньо одного критерію. Тривалість за ризиком рецидиву.<br>60 mg daily. Reduce to 30 mg daily for CrCl 15–50 mL/min, weight ≤60 kg or a label-specified P-gp inhibitor. One criterion suffices. Duration depends on recurrence risk. | — | [SAVAYSA · DailyMed §§ 2.2, 4–5, 7–8, 14.2](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e77d3400-56ad-11e3-949a-0800200c9a66>) |
+
+### Варфарин / Warfarin
+
+Активна кровотеча, вагітність при лікуванні ВТЕ, спінальна пункція під антикоагуляцією. Антибіотики та протигрибкові засоби можуть змінити МНВ.<br>Active bleeding, pregnancy for VTE treatment and spinal puncture during anticoagulation. Antibiotics and antifungals can alter INR.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Перший ТГВ або ТЕЛА після минущого чинника, генотип невідомий<br>First DVT or PE provoked by a transient factor, genotype unknown | PO | Початково зазвичай 2–5 мг раз на добу, менше у літніх пацієнтів зі старечою астенією. Поєднуйте з лікувальним гепарином щонайменше 5 днів і до стійкого МНВ 2–3. Коригуйте за МНВ. Загальний курс 3 місяці.<br>Usually start 2–5 mg daily, lower in frail older patients. Overlap therapeutic heparin for at least 5 days and until INR is stable at 2–3. Titrate by INR. Total course 3 months. | — | [JANTOVEN · DailyMed §§ 2.2–2.4, 2.8, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=19a69a72-ac5d-45d5-a94d-a5aaecbe4730>) |
+
+### Ацетилсаліцилова кислота (аспірин) / Acetylsalicylic acid (aspirin)
+
+Гіперчутливість до саліцилатів, активні або рецидивні виразки, кровотеча, геморагічний діатез, подагра, метотрексат >15 мг/тиждень. Не використовуйте цю схему в дітей або в III триместрі.<br>Salicylate hypersensitivity, active or recurrent ulcers, bleeding, bleeding diathesis, gout or methotrexate >15 mg/week. Do not use this regimen in children or the third trimester.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Планова заміна кульшового суглоба<br>Elective hip replacement | PO | Завершіть 10 днів низькомолекулярного гепарину, потім 150 мг аспірину раз на добу ще 28 днів.<br>Complete 10 days of low molecular weight heparin, then give aspirin 150 mg daily for a further 28 days. | — | [Royal Devon NHS · VTE prophylaxis, pp. 37–38](<https://www.royaldevon.nhs.uk/media/dsyind0e/foi-rdf2473-24-management-of-oral-anticoagulants-in-elective-surgery.pdf#page=37>) |
+| Планова заміна колінного суглоба<br>Elective knee replacement | PO | Після операції 150 мг раз на добу протягом 14 днів.<br>Postoperatively give 150 mg once daily for 14 days. | — | [Royal Devon NHS · VTE prophylaxis, pp. 37–38](<https://www.royaldevon.nhs.uk/media/dsyind0e/foi-rdf2473-24-management-of-oral-anticoagulants-in-elective-surgery.pdf#page=37>) |
+
+### Клопідогрель / Clopidogrel
+
+Активна кровотеча або гіперчутливість. Омепразол і езомепразол знижують ефект. НПЗП посилюють кровотечу.<br>Active bleeding or hypersensitivity. Omeprazole and esomeprazole reduce activity. NSAIDs increase bleeding.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Перенесений інфаркт, ішемічний інсульт або встановлена хвороба периферичних артерій<br>Recent myocardial infarction, ischaemic stroke or established peripheral arterial disease | PO | 75 мг раз на добу без навантажувальної дози. Тривалість залежить від судинного показання. Не замінює профілактики ВТЕ.<br>75 mg once daily without a loading dose. Duration follows the vascular indication. It does not replace VTE prophylaxis. | — | [PLAVIX · DailyMed §§ 2.2, 4, 5.3, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de8b0b67-eb25-4684-83b5-7ad785314227>) |
+
+### Транексамова кислота (TXA) / Tranexamic acid (TXA)
+
+Внутрішньосудинне тромбоутворення, субарахноїдальний крововилив за інструкцією США, гіперчутливість. Перевірте супутні протромботичні засоби.<br>Active intravascular clotting, subarachnoid haemorrhage per US label and hypersensitivity. Review prothrombotic agents.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Кровотеча при травмі, початок у межах 3 год<br>Traumatic haemorrhage, start within 3 h | IV | 1 г за 10 хв одноразово, потім 1 г безперервно за 8 год. Не відкладайте до отримання результатів тромбоеластометрії.<br>Give 1 g over 10 min once, then 1 g infused over 8 h. Do not wait for thromboelastometry. | — | [European trauma guideline, 6th ed. · recommendations 23, 33](<https://pubmed.ncbi.nlm.nih.gov/36859355/>) |
+| Діти до 16 років, велика кровотеча в межах 3 год, розрахунок першої дози<br>Children under 16 years with major bleeding within 3 h, first dose calculation | IV | 15 мг/кг, не більше 1000 мг, одноразово за 10 хв. Потім 2 мг/кг/год, максимум 125 мг/год протягом 8 год або до зупинки кровотечі. Немовлятам схему погодьте з дитячою реанімацією.<br>15 mg/kg, maximum 1000 mg, once over 10 min. Then 2 mg/kg/h, maximum 125 mg/h, for 8 h or until bleeding stops. Consult paediatric intensive care for infants. | За масою / Weight | [North West Children’s Major Trauma ODN · pp. 22, 46](<https://nwchildrenstrauma.nhs.uk/_file/VlLdjsbyeY_318097.pdf#page=22>) |
+
+### Фібриноген людини / Human fibrinogen concentrate
+
+Тяжка реакція на фібриноген чи компоненти препарату. Контролюйте ризик тромбозу. Не змішуйте з іншими ліками.<br>Severe reaction to fibrinogen or excipients. Monitor for thrombosis. Do not mix with other medicines.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| FIBRYGA при набутому дефіциті й кровотечі<br>FIBRYGA for bleeding with acquired deficiency | IV | Початково 4 г одноразово. Наступна доза залежить від гемостазу й повторних вимірювань.<br>Initial 4 g once. Guide further treatment by haemostasis and repeat testing. | — | [FIBRYGA · DailyMed §§ 2.1–2.3, 4–5, 8.4](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e3422d2a-2cb6-6f49-0be7-cb960b3d5bd5>) |
+| FIBRYGA при набутому дефіциті й кровотечі, &lt;12 років<br>FIBRYGA for bleeding with acquired deficiency, &lt;12 years | IV | 70 мг/кг одноразово. Подальші дози тільки після повторної оцінки. Немовлятам потрібен дитячий трансфузіолог.<br>70 mg/kg once. Reassess before any repeat dose. Infants require paediatric transfusion expertise. | За масою / Weight | [FIBRYGA · DailyMed §§ 2.1–2.3, 4–5, 8.4](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e3422d2a-2cb6-6f49-0be7-cb960b3d5bd5>) |
+| FIBRYGA при набутому дефіциті й кровотечі, 12–17 років<br>FIBRYGA for bleeding with acquired deficiency, 12–17 years | IV | 50 мг/кг одноразово. Подальші дози визначайте за результатами контролю.<br>50 mg/kg once. Repeat dosing guided by reassessment. | За масою / Weight | [FIBRYGA · DailyMed §§ 2.1–2.3, 4–5, 8.4](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e3422d2a-2cb6-6f49-0be7-cb960b3d5bd5>) |
+
+### Чотирифакторний концентрат протромбінового комплексу (4F-PCC) / Four-factor prothrombin complex concentrate (4F-PCC)
+
+ДВЗ-синдром, ГІТ або тяжка реакція на компоненти. KCENTRA містить гепарин. Схема не призначена для прямих пероральних антикоагулянтів.<br>DIC, HIT or severe component hypersensitivity. KCENTRA contains heparin. This regimen does not apply to direct oral anticoagulants.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Варфарин, МНВ 2–&lt;4<br>Warfarin, INR 2–&lt;4 | IV | 25 МО фактора IX/кг одноразово, максимум 2500 МО. Звірте вихідне МНВ перед введенням.<br>25 factor IX IU/kg once, maximum 2500 IU. Confirm pre-treatment INR before administration. | За масою / Weight | [KCENTRA · DailyMed §§ 2.1, Table 1, 2.3, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=eee1afb8-324c-42e4-8bf0-f0c9da5e6d42>) |
+| Варфарин, МНВ 4–6<br>Warfarin, INR 4–6 | IV | 35 МО фактора IX/кг одноразово, максимум 3500 МО. Звірте вихідне МНВ перед введенням.<br>35 factor IX IU/kg once, maximum 3500 IU. Confirm pre-treatment INR before administration. | За масою / Weight | [KCENTRA · DailyMed §§ 2.1, Table 1, 2.3, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=eee1afb8-324c-42e4-8bf0-f0c9da5e6d42>) |
+| Варфарин, МНВ >6<br>Warfarin, INR >6 | IV | 50 МО фактора IX/кг одноразово, максимум 5000 МО. Звірте вихідне МНВ перед введенням.<br>50 factor IX IU/kg once, maximum 5000 IU. Confirm pre-treatment INR before administration. | За масою / Weight | [KCENTRA · DailyMed §§ 2.1, Table 1, 2.3, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=eee1afb8-324c-42e4-8bf0-f0c9da5e6d42>) |
+
+### Протаміну сульфат / Protamine sulfate
+
+Непереносимість протаміну. Після попередньої експозиції або застосування NPH-інсуліну зростає ризик реакції. Надлишок протаміну посилює кровотечу.<br>Protamine intolerance. Prior exposure or NPH insulin increases reaction risk. Excess protamine aggravates bleeding.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Кровотеча після внутрішньовенного НФГ<br>Bleeding after intravenous UFH | IV | 1 мг на 100 ОД залишкового НФГ за 10 хв, максимум 50 мг за цей час. Через 30 хв після болюса може вистачити половини розрахованої за болюсом дози. Керуйтеся коагулограмою.<br>1 mg per 100 units of residual UFH over 10 min, maximum 50 mg in that interval. At 30 min after a bolus half the bolus-based dose may suffice. Guide by coagulation testing. | — | [Protamine sulfate · Dosage and Administration, Warnings](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c76876da-b9a8-45d0-9278-7df3288d3a06>) |
+| Значна кровотеча після еноксапарину<br>Major bleeding after enoxaparin | IV | У межах 8 год дайте 1 мг на 1 мг еноксапарину, пізніше 0,5 мг на 1 мг. Через ≥12 год антидот може не знадобитися. До 50 мг за 10 хв. За 2–4 год оцініть потребу в повторному введенні. Нейтралізація анти-Ха до 60%.<br>Within 8 h give 1 mg per 1 mg enoxaparin, later 0.5 mg per 1 mg. After ≥12 h reversal may be unnecessary. Limit to 50 mg in 10 min. Reassess at 2–4 h for additional treatment. Anti-Xa reversal reaches only about 60%. | — | [LOVENOX · DailyMed §§ 10](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5017a927-2a24-4f27-89f9-27c805bf7d59>) |
+
+### Фітоменадіон (вітамін K₁) / Phytomenadione (phytonadione, vitamin K₁)
+
+Гіперчутливість. Не нейтралізує гепарин або прямі пероральні антикоагулянти. Внутрішньовенне введення може спричинити тяжку анафілаксію.<br>Hypersensitivity. Does not reverse heparin or direct oral anticoagulants. IV delivery can cause severe anaphylaxis.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Велика кровотеча на тлі антагоніста вітаміну K<br>Major haemorrhage on a vitamin K antagonist | IV | 5–10 мг одноразово разом із 4F-PCC. Вводьте окремо, не швидше 1 мг/хв для зазначеної емульсії. Не очікуйте ефекту вітаміну K перед введенням концентрату.<br>5–10 mg once together with 4F-PCC. Administer separately at no more than 1 mg/min for the referenced emulsion. Do not delay factor replacement while awaiting vitamin K effect. | — | [European trauma guideline, 6th ed. · recommendations 23, 33](<https://pubmed.ncbi.nlm.nih.gov/36859355/>) |
+
+### Ідаруцизумаб / Idarucizumab
+
+Не діє на інгібітори Ха. Оцініть гіперчутливість і спадкову непереносимість фруктози через вміст сорбітолу.<br>Does not reverse Xa inhibitors. Review hypersensitivity and hereditary fructose intolerance due to sorbitol.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Негайна нейтралізація дабігатрану<br>Emergency dabigatran reversal | IV | 5 г одноразово. Введіть обидва флакони послідовно як дві інфузії або болюсні ін’єкції. Додаткові 5 г розглядають лише при повторній клінічно значущій кровотечі або новій невідкладній операції за подовжених показників згортання. Дані обмежені.<br>5 g once. Give both vials consecutively as two infusions or bolus injections. Consider another 5 g only with elevated clotting parameters plus recurrent clinically relevant bleeding or another urgent procedure. Evidence is limited. | — | [PRAXBIND · DailyMed §§ 2.1–2.4, 5, 12.3](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c7400f8a-dcf4-a6df-6d07-983081b1bf34>) |
+
+### Десмопресин (DDAVP) / Desmopressin (DDAVP)
+
+Гіпонатріємія зараз чи раніше, SIADH, полідипсія, серцева недостатність, неконтрольована гіпертензія, петльові діуретики, системні чи інгаляційні глюкокортикоїди. Уникайте при типі 2B, судомах та активній серцево-судинній хворобі.<br>Current or prior hyponatraemia, SIADH, polydipsia, heart failure, uncontrolled hypertension, loop diuretics, systemic or inhaled glucocorticoids. Avoid in type 2B, seizure disorders and active cardiovascular disease.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Разове передопераційне введення за планом гематолога, від 2 років<br>Single preoperative dose under a haematology plan, age ≥2 years | IV | 0,3 мкг/кг фактичної маси, максимум 20 мкг. За 30 хв до втручання вводьте інфузійно протягом 15–30 хв. Не повторюйте автоматично.<br>0.3 mcg/kg actual body weight, maximum 20 mcg. Give 30 min before intervention by infusion over 15–30 min. Do not repeat automatically. | За масою / Weight | [DESMOPRESSIN · DailyMed §§ 1, 2.1–2.3, 4–5, 8.4](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1052a869-b64d-655d-e063-6294a90ad0e2>) |
+
+### Альтеплаза / Alteplase
+
+Активна внутрішня кровотеча, недавній інсульт, внутрішньочерепне або спінальне втручання чи тяжка травма голови за 3 місяці, внутрішньочерепна патологія з ризиком кровотечі, геморагічний діатез, тяжка неконтрольована гіпертензія.<br>Active internal bleeding, recent stroke, intracranial or intraspinal surgery or serious head trauma within 3 months, high-risk intracranial pathology, bleeding diathesis or severe uncontrolled hypertension.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Гостра масивна ТЕЛА, схема США для ACTIVASE<br>Acute massive PE, US ACTIVASE regimen | IV | 100 мг одноразово інфузійно за 2 год. Наприкінці або одразу після інфузії починайте парентеральну антикоагуляцію, коли частковий тромбопластиновий чи тромбіновий час ≤2 норм і немає протипоказань.<br>Administer 100 mg once over 2 h. Start parenteral anticoagulation near completion or immediately afterwards once partial thromboplastin time or thrombin time is ≤2 times normal and there is no contraindication. | — | [ACTIVASE · DailyMed §§ 2.3, 3, 4.2, 5.1](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c669f77c-fa48-478b-a14b-80b20a0139c2>) |
+
+### Аргатробан / Argatroban
+
+Велика кровотеча або гіперчутливість. Скасуйте всі джерела гепарину. Інші антикоагулянти та антиагреганти збільшують кровоточивість.<br>Major bleeding or hypersensitivity. Stop every heparin source. Other anticoagulants and antiplatelets increase bleeding.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| ГІТ без печінкової недостатності, поза коронарним втручанням<br>HIT without hepatic impairment, outside PCI | IV | Без болюса. Початок 2 мкг/кг/хв безперервно. Титруйте до АЧТЧ 1,5–3 вихідних, максимум 100 с. Не перевищуйте 10 мкг/кг/хв. У критичному стані початкову швидкість індивідуалізує реаніматолог. Тривалість і перехід узгодьте з гематологом.<br>No bolus. Start 2 mcg/kg/min continuously. Titrate to aPTT 1.5–3 times baseline, maximum 100 s. Do not exceed 10 mcg/kg/min. Critical illness requires individualised starting rates by intensive care. Plan duration and transition with haematology. | Призначення / Prescription | [ARGATROBAN · DailyMed §§ 2.1–2.2, 2.4–2.5, 4–5, 8.4, 12.3](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b0dedf95-8395-46bf-b94a-dcf2dd085942>) |
+
+### Алендронат / Alendronate
+
+Гіпокальціємія, ахалазія, стриктура стравоходу, нездатність сидіти або стояти 30 хв. Кальцій та антациди знижують всмоктування.<br>Hypocalcaemia, achalasia, oesophageal stricture or inability to remain upright for 30 min. Calcium and antacids reduce absorption.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Лікування остеопорозу в жінок після менопаузи та чоловіків<br>Treatment of osteoporosis in postmenopausal women and men | PO | 70 мг один раз на тиждень в обраний день. За NOGG планувати щонайменше 5 років, далі переоцінити ризик перелому.<br>70 mg once weekly on the same day. NOGG advises planning at least 5 years before reassessing fracture risk. | — | [DailyMed · Alendronate sodium §§2, 4, 5, 8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2baf8516-4148-9007-e063-6394a90a8094>) |
+
+### Ризедронат / Risedronate
+
+Гіпокальціємія, ахалазія, стриктура стравоходу, нездатність сидіти або стояти 30 хв. Кальцій та антациди знижують всмоктування.<br>Hypocalcaemia, achalasia, oesophageal stricture or inability to remain upright for 30 min. Calcium and antacids reduce absorption.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Лікування остеопорозу в жінок після менопаузи та чоловіків<br>Treatment of osteoporosis in postmenopausal women and men | PO | 35 мг один раз на тиждень в обраний день. За NOGG планувати щонайменше 5 років, далі переоцінити ризик перелому.<br>35 mg once weekly on the same day. NOGG advises planning at least 5 years before reassessing fracture risk. | — | [DailyMed · Actonel §§2, 4, 5, 8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=24ed00e0-25e2-49a8-97fc-66c1b417dc0b>) |
+| Глюкокортикоїдний остеопороз<br>Glucocorticoid-induced osteoporosis | PO | 5 мг щодня. Тривалість визначати за ризиком перелому та тривалістю стероїдної терапії. Не поєднувати з тижневою схемою.<br>5 mg daily. Review duration against fracture risk and steroid exposure. Do not combine with weekly dosing. | — | [DailyMed · Actonel §§2, 4, 5, 8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=24ed00e0-25e2-49a8-97fc-66c1b417dc0b>) |
+
+### Золедронова кислота / Zoledronic acid
+
+Гіпокальціємія або гостре ураження нирок. Не дублювати онкологічні форми золедронату. Переглянути нефротоксичні препарати.<br>Hypocalcaemia or acute kidney injury. Avoid duplicate oncology formulations of zoledronate. Review nephrotoxic drugs.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Лікування остеопорозу в жінок після менопаузи та чоловіків<br>Treatment of osteoporosis in postmenopausal women and men | IV | 5 мг за ≥15 хв один раз на рік. Максимум 5 мг за інфузію. За NOGG планувати щонайменше 3 роки, далі переоцінити ризик.<br>5 mg over ≥15 min once a year. Maximum 5 mg per infusion. NOGG advises planning at least 3 years before reassessment. | — | [DailyMed · Reclast §§2–5, 7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf>) |
+
+### Деносумаб / Denosumab
+
+Гіпокальціємія, вагітність. Уникати одночасного застосування інших препаратів деносумабу. Кальциміметики посилюють ризик гіпокальціємії.<br>Hypocalcaemia, pregnancy. Avoid overlapping denosumab products. Calcimimetics increase hypocalcaemia risk.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Остеопороз із високим ризиком перелому<br>Osteoporosis at high fracture risk | SC | 60 мг кожні 6 місяців у плече, стегно або живіт. За інструкцією Prolia щодня забезпечити 1000 мг кальцію та ≥400 МО вітаміну D. При тяжкій ХХН склад добавок узгодити з нефрологом.<br>60 mg every 6 months into the upper arm, thigh or abdomen. The Prolia label specifies daily calcium 1000 mg and vitamin D ≥400 IU. In advanced CKD agree supplementation with nephrology. | — | [DailyMed · Prolia §§2–5, 8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=49e5afe9-a0c7-40c4-af9f-f287a80c5c88>) |
+
+### Терипаратид / Teriparatide
+
+Уникати при незакритих зонах росту, хворобі Педжета, кісткових метастазах, опроміненні скелета чи гіперкальціємії. Дигоксин підвищує ризик токсичності при гіперкальціємії.<br>Avoid with open growth plates, Paget disease, skeletal metastases, skeletal irradiation or hypercalcaemia. Hypercalcaemia increases the risk of digoxin toxicity.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Курс за NOGG при дуже високому ризику<br>Very high fracture risk, NOGG course | SC | 20 мкг один раз на добу підшкірно в ділянку живота або стегна. Один курс до 24 місяців.<br>20 micrograms once daily under the skin of the abdomen or thigh. One course of up to 24 months. | — | [NOGG 2024 · §§6–7](<https://www.nogg.org.uk/sites/nogg/download/NOGG-Guideline-2024.pdf>) |
+
+### Ромосозумаб / Romosozumab
+
+За NOGG протипоказаний після інфаркту міокарда або інсульту в анамнезі, при гіпокальціємії та алергії до складників.<br>Under NOGG guidance contraindicated with any previous myocardial infarction or stroke, hypocalcaemia or component allergy.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Після менопаузи<br>Postmenopausal osteoporosis | SC | 210 мг раз на місяць, усього 12 доз. За один візит послідовно ввести дві ін’єкції по 105 мг у різні ділянки.<br>210 mg once monthly for 12 doses. Give two consecutive 105 mg injections at separate sites during the same visit. | — | [DailyMed · Evenity §§2–5, 8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=471baba2-7154-4488-9891-0db2f46791e7>) |
+
+### Кальцитонін лосося / Salmon calcitonin
+
+Гіперчутливість до кальцитоніну лосося чи складників. Може знизити концентрацію літію.<br>Allergy to salmon calcitonin or ingredients. May lower lithium levels.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Гостра гіперкальціємія, початкова доза<br>Acute hypercalcaemia, initial dose | SC/IM | 4 одиниці USP/кг кожні 12 год. Переоцінити відповідь через 1–2 доби. Розрахунок лише для стартової дози.<br>4 USP units/kg every 12 hours. Reassess after 1–2 days. Calculation covers the starting dose only. | За масою / Weight | [DailyMed · Miacalcin injection §§2.2, 3–5, 7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=26caf31f-7f7c-48a8-a1ac-35d2ceefda2b>) |
+
+### Холекальциферол · вітамін D₃ / Cholecalciferol · vitamin D₃
+
+Гіперкальціємія, гіперкальціурія, нефролітіаз або гіпервітаміноз D. Тіазиди можуть підвищувати кальцій.<br>Hypercalcaemia, hypercalciuria, kidney stones or vitamin D excess. Thiazides may increase calcium.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Супровід специфічної терапії остеопорозу<br>Adjunct to osteoporosis therapy | PO | 1000 МО щодня з основною їжею. Переглянути потребу під час наступного контролю кальцію й вітаміну D.<br>1000 IU daily with the main meal. Reassess need at the next calcium and vitamin D review. | — | [UK SmPC · Colecalciferol 1000 IU §§4.2–4.5](<https://www.medicines.org.uk/emc/product/101202/smpc>) |
+| Доношені до 12 місяців, 25(OH)D 30–49 нмоль/л<br>Term infants under 12 months, 25(OH)D 30–49 nmol/L | PO | 400 МО щодня 3 місяці. За постійного ризику надалі 400 МО щодня.<br>400 IU daily for 3 months. Continue 400 IU daily if risk persists. | — | [RCH Melbourne · Vitamin D deficiency, treatment table](<https://www.rch.org.au/clinicalguide/guideline_index/Vitamin_D_deficiency/>) |
+| Доношені до 12 місяців, 25(OH)D &lt;30 нмоль/л<br>Term infants under 12 months, 25(OH)D &lt;30 nmol/L | PO | 1000 МО щодня 3 місяці. У віці до 3 місяців узгодити з педіатром через обмежені дані.<br>1000 IU daily for 3 months. If under 3 months, confirm with paediatrics as evidence is limited. | — | [RCH Melbourne · Vitamin D deficiency, treatment table](<https://www.rch.org.au/clinicalguide/guideline_index/Vitamin_D_deficiency/>) |
+| 1–17 років, 25(OH)D 30–49 нмоль/л<br>Ages 1–17, 25(OH)D 30–49 nmol/L | PO | 1000–2000 МО щодня 3 місяці. За постійного ризику підтримувальна доза 400–600 МО щодня.<br>1000–2000 IU daily for 3 months. Maintenance 400–600 IU daily if risk persists. | — | [RCH Melbourne · Vitamin D deficiency, treatment table](<https://www.rch.org.au/clinicalguide/guideline_index/Vitamin_D_deficiency/>) |
+| 1–17 років, 25(OH)D &lt;30 нмоль/л<br>Ages 1–17, 25(OH)D &lt;30 nmol/L | PO | 1000–2000 МО щодня 6 місяців. При клінічному рахіті потрібна окрема схема під наглядом фахівця.<br>1000–2000 IU daily for 6 months. Clinical rickets requires a separate specialist regimen. | — | [RCH Melbourne · Vitamin D deficiency, treatment table](<https://www.rch.org.au/clinicalguide/guideline_index/Vitamin_D_deficiency/>) |
+
+### Кальцію карбонат / Calcium carbonate
+
+Уникати при гіперкальціємії. Розділити з левотироксином щонайменше на 4 год. Не приймати одночасно з пероральними бісфосфонатами чи хінолонами.<br>Avoid in hypercalcaemia. Separate from levothyroxine by at least 4 hours. Avoid simultaneous oral bisphosphonates or quinolones.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Цільове сумарне надходження від 19 років<br>Daily intake target from age 19 | PO | 19–50 років і чоловіки 51–70 років — 1000 мг/добу. Жінки 51–70 років і всі старші за 70 років — 1200 мг/добу. Додавати тільки дефіцит, оптимально до 500 мг елементарного кальцію за прийом.<br>Ages 19–50 and men aged 51–70 need 1000 mg/day. Women aged 51–70 and everyone over 70 need 1200 mg/day. Supplement only the gap, ideally ≤500 mg elemental calcium per dose. | — | [NIH ODS · Calcium, Table 1, supplements and interactions](<https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/>) |
+| Аліментарний рахіт, під наглядом педіатра<br>Nutritional rickets under paediatric supervision | PO | Забезпечити 500 мг елементарного кальцію щодня з їжі або добавок разом із лікувальним курсом вітаміну D щонайменше 3 місяці. Додавати лише різницю з харчуванням.<br>Ensure 500 mg elemental calcium daily from diet or supplements during therapeutic vitamin D for at least 3 months. Supplement only the dietary shortfall. | — | [RCH Melbourne · Vitamin D deficiency, treatment table](<https://www.rch.org.au/clinicalguide/guideline_index/Vitamin_D_deficiency/>) |
+
+### Дексаметазон / Dexamethasone
+
+Системний мікоз або гіперчутливість до препарату. При діабеті передбачити тимчасову гіперглікемію. Уточнити застосування індукторів CYP3A4.<br>Systemic fungal infection or product allergy. Anticipate transient hyperglycaemia in diabetes. Check for CYP3A4 inducers.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Профілактика в дорослих<br>Adult prophylaxis | IV | 4–8 мг одноразово під час індукції анестезії.<br>4–8 mg once at induction of anaesthesia. | — | [Gan et al. · Fourth Consensus Guidelines for PONV, Table 4](<https://www.ashp.org/-/media/assets/policy-guidelines/docs/endorsed-documents/endorsed-documents-fourth-consensus-guidelines-postop-nausea-vomiting.pdf?hash=51AA0BB14917B9FE4A6A74260899899A&rev=524685bbf01c492d9979f5bff5f4f5c2>) |
+| Профілактика у віці 3–17 років<br>Prophylaxis at ages 3–17 | IV | 0,15 мг/кг одноразово під час індукції, максимум 4 мг. При високому ризику поєднати з протиблювотним засобом іншого класу.<br>0.15 mg/kg once at induction, maximum 4 mg. In high-risk children combine with another antiemetic class. | За масою / Weight | [Gan et al. · Fifth Consensus Guidelines for PONV, paediatric prophylaxis p. 40](<https://cdn-links.lww.com/permalink/aa/f/aa_1_1_2025_09_14_gan_aa-d-25-00465_sdc1.pdf#page=41>) |
+
+### Метилпреднізолон · ацетат / Methylprednisolone acetate
+
+Не вводити при підозрі на інфекцію суглоба, інфікованій шкірі над місцем проколу чи нестабільному суглобі. Перевірити антикоагулянти та ризик кровотечі.<br>Avoid injection in suspected joint infection, infected overlying skin or joint instability. Review anticoagulants and bleeding risk.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Одна ін’єкція в один суглоб<br>One injection into one joint | IA | Колінний, надп’ятково-гомілковий або плечовий суглоб 20–80 мг. Ліктьовий або променево-зап’ястковий 10–40 мг. П’ястково-фаланговий або міжфаланговий 4–10 мг. Повторне введення лише після переоцінки.<br>Knee, ankle or shoulder 20–80 mg. Elbow or wrist 10–40 mg. Metacarpophalangeal or interphalangeal joint 4–10 mg. Reassess before considering any repeat. | — | [DailyMed · Depo-Medrol, local administration, joint size table](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9a7b3837-e038-48bf-97e9-78ad463760dc>) |
+
+### Гідрокортизон / Hydrocortisone
+
+Ризик кризи при пропуску замісної терапії. Не затримувати невідкладне введення заради аналізів. Звірити всі супутні стероїди й індуктори ферментів, зокрема рифампіцин.<br>Missed replacement risks crisis. Do not delay emergency treatment for laboratory tests. Review other steroids and enzyme inducers including rifampicin.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Велика операція в дорослого<br>Major surgery in an adult | IV | 100 мг при індукції, негайно розпочати безперервну інфузію 200 мг за 24 год. Продовжувати, доки пероральний прийом неможливий, далі скоригувати за перебігом відновлення.<br>100 mg at induction, immediately followed by continuous infusion of 200 mg over 24 hours. Continue while oral intake is impossible, then adjust to recovery. | — | [Simpson et al. · adult adrenal insufficiency, Tables 2–3](<https://pmc.ncbi.nlm.nih.gov/articles/PMC7385786/>) |
+| Велика операція, від 1 місяця до 17 років. Виключити недоношених зі скоригованим віком &lt;28 діб<br>Major surgery, 1 month to 17 years. Exclude preterm infants under 28 days corrected age | IV | При індукції 2 мг/кг, максимум 100 мг. Якщо операція триває через 6 год, повторити цю дозу. Після операції потрібна нижча доза за окремою схемою.<br>At induction give 2 mg/kg, maximum 100 mg. Repeat this dose at 6 hours if still in surgery. Use the separate lower dose postoperatively. | За масою / Weight | [BSPED 2023 · Table 4.2a–b, major surgery](<https://pmc.ncbi.nlm.nih.gov/articles/PMC10646833/>) |
+| Після великої операції, 1 місяць – 17 років. Виключити скоригований вік &lt;28 діб і тяжке ожиріння<br>After major surgery, 1 month to 17 years. Exclude corrected age under 28 days and severe obesity | IV | 1 мг/кг кожні 6 год, максимум 50 мг за введення. Продовжувати до переходу на пероральну стресову схему. При нестабільності потрібен індивідуальний план.<br>1 mg/kg every 6 hours, maximum 50 mg per dose, until oral sick-day dosing is possible. Instability requires an individual plan. | За масою / Weight | [BSPED 2023 · Table 4.2a–b, major surgery](<https://pmc.ncbi.nlm.nih.gov/articles/PMC10646833/>) |
+| Велика операція, новонароджені до 28 діб за скоригованим віком<br>Major surgery, neonates under 28 days corrected age | IV | 4 мг/кг при індукції. Якщо операція триває через 6 год, ввести 2 мг/кг. Після операції 2 мг/кг кожні 6 год до переходу на пероральну схему. Уточнити скоригований вік у неонатолога.<br>4 mg/kg at induction. If still in surgery at 6 hours, give 2 mg/kg. Postoperatively give 2 mg/kg every 6 hours until oral transition. Confirm corrected age with neonatology. | Призначення / Prescription | [BSPED 2023 · Table 4.2a–b, major surgery](<https://pmc.ncbi.nlm.nih.gov/articles/PMC10646833/>) |
+
+### Преднізолон / Prednisolone
+
+Не починати при підозрі на септичний артрит або системний мікоз. НПЗП підвищують ризик шлунково-кишкової кровотечі.<br>Do not start if septic arthritis or systemic fungal infection is suspected. NSAIDs increase gastrointestinal bleeding risk.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Поліартикулярна подагра<br>Polyarticular gout | PO | 30–35 мг один раз на добу протягом 5 днів. Не продовжувати без переоцінки.<br>30–35 mg once daily for 5 days. Reassess before any extension. | — | [Management of gout in the primary care setting · Table 2](<https://pmc.ncbi.nlm.nih.gov/articles/PMC9004428/>) |
+
+### Тріамцинолон · ацетонід / Triamcinolone acetonide
+
+Не вводити при підозрі на інфекцію суглоба, інфікованій шкірі над місцем проколу чи нестабільному суглобі. Перевірити антикоагулянти та ризик кровотечі.<br>Avoid injection in suspected joint infection, infected overlying skin or joint instability. Review anticoagulants and bleeding risk.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Початкова доза на один суглоб<br>Initial dose per joint | IA | Одноразово 2,5–5 мг у малий або 5–15 мг у великий суглоб. Обрати мінімальну дієву дозу. Повторне введення лише після переоцінки.<br>Once, 2.5–5 mg into a small joint or 5–15 mg into a large joint. Use the lowest effective dose and reassess before repeating. | — | [DailyMed · Kenalog-40 · Local dosage and administration, precautions](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0bc9c75f-963c-40b0-995b-dfcbd50371a5>) |
+
+### Колхіцин / Colchicine
+
+При порушенні функції нирок або печінки протипоказане поєднання з інгібіторами P-gp або потужними інгібіторами CYP3A4, зокрема кларитроміцином. Статини підвищують ризик міопатії.<br>With renal or hepatic impairment, coadministration with P-gp or strong CYP3A4 inhibitors such as clarithromycin is contraindicated. Statins increase myopathy risk.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Напад, нормальна функція нирок і печінки, без значущих взаємодій<br>Flare, normal renal and hepatic function, no significant interactions | PO | 1,2 мг при перших симптомах, потім 0,6 мг через 1 год. Максимум 1,8 мг за цей курс. Якщо пацієнт приймає профілактичну дозу, відновити її не раніше ніж через 12 год.<br>1.2 mg at onset, then 0.6 mg after 1 hour. Maximum 1.8 mg for this course. Resume any prophylactic dosing no sooner than 12 hours later. | — | [DailyMed · Colcrys §§2.1, 2.4–2.6, 4, 5, 7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d6adc880-5499-4691-93f3-27c87902d5fc>) |
+| Профілактика, нормальна функція нирок і печінки, без значущих взаємодій<br>Prevention, normal renal and hepatic function, no significant interactions | PO | 0,6 мг один або два рази на добу, максимум 1,2 мг/добу. Переглянути потребу при досягненні цільового рівня уратів і зникненні нападів.<br>0.6 mg once or twice daily, maximum 1.2 mg/day. Review need when the urate target is reached and flares settle. | — | [DailyMed · Colcrys §§2.1, 2.4–2.6, 4, 5, 7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d6adc880-5499-4691-93f3-27c87902d5fc>) |
+
+### Алопуринол / Allopurinol
+
+Гіперчутливість до алопуринолу. Азатіоприн та меркаптопурин потребують спеціалізованої корекції через ризик мієлосупресії. За високої поширеності HLA-B*58:01 розглянути тест до лікування.<br>Allopurinol hypersensitivity. Azathioprine and mercaptopurine require specialist adjustment to avoid marrow suppression. Consider testing before treatment in groups with high HLA-B*58:01 prevalence.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Подагра, рШКФ >60 мл/хв<br>Gout, eGFR >60 mL/min | PO | Почати зі 100 мг/добу. За інструкцією США підвищувати на 100 мг/добу щотижня до рівня уратів ≤6 мг/дл. Максимум 800 мг/добу. Дози понад 300 мг/добу розділити на кілька прийомів.<br>Start at 100 mg/day. The US label permits increases of 100 mg/day each week to serum urate ≤6 mg/dL. Maximum 800 mg/day. Divide doses over 300 mg/day. | — | [DailyMed · Allopurinol §§2.1–2.3, 2.6 Table 1, 5, 7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=005048dd-844f-468c-bf56-1a09727e3477>) |
+| Старт при подагрі й зниженій рШКФ без діалізу<br>Starting doses in gout with reduced eGFR, no dialysis | PO | рШКФ у мл/хв понад 30 до 60 включно — 50 мг щодня. Понад 15 до 30 включно — 50 мг через день. Від 5 до 15 включно — 50 мг двічі на тиждень. Нижче 5 — 50 мг раз на тиждень. Титрувати з фахівцем через 2–4 тижні.<br>eGFR in mL/min above 30 through 60, 50 mg daily. Above 15 through 30, 50 mg every other day. From 5 through 15, 50 mg twice weekly. Below 5, 50 mg once weekly. Review with a specialist for titration at 2–4 weeks. | — | [DailyMed · Allopurinol §§2.1–2.3, 2.6 Table 1, 5, 7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=005048dd-844f-468c-bf56-1a09727e3477>) |
+
+### Вакцина проти правця · DTaP, Tdap, Td / Tetanus vaccine · DTaP, Tdap, Td
+
+Анафілаксія після попередньої дози чи до складника. Після реакції Артюса відкласти щонайменше на 10 років від останньої дози. Уточнити протипоказання до кашлюкового компонента.<br>Anaphylaxis to a prior dose or component. After an Arthus reaction defer until at least 10 years after the last dose. Check pertussis-component contraindications.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Вік від 6 тижнів до 7 років, якщо показано<br>Age 6 weeks to under 7 years, when indicated | IM | DTaP 0,5 мл одноразово. Якщо дитині ще немає 6 тижнів, оцінити потребу в імуноглобуліні й запланувати початок щеплень із педіатром.<br>DTaP 0.5 mL once. If under 6 weeks, assess the need for immune globulin and arrange vaccine initiation with paediatrics. | — | [ACIP · Vaccine administration, Table 6-1](<https://www.immunize.org/wp-content/uploads/acip/general-recs.pdf#page=101>) |
+| Від 7 років і дорослі, якщо показано<br>From age 7 and adults, when indicated | IM | Tdap або Td 0,5 мл одноразово. Якщо попередньої Tdap не задокументовано, надати перевагу Tdap. Завершити неповний курс за календарем.<br>Tdap or Td 0.5 mL once. Prefer Tdap if prior Tdap is undocumented. Complete any missing series doses on schedule. | — | [ACIP · Vaccine administration, Table 6-1](<https://www.immunize.org/wp-content/uploads/acip/general-recs.pdf#page=101>) |
+
+### Протиправцевий імуноглобулін людини · TIG / Human tetanus immune globulin · TIG
+
+При чистій малій рані не показаний. Не вводити внутрішньовенно. Уточнити тяжкі реакції на імуноглобуліни людини.<br>Not indicated for clean minor wounds. Never inject intravenously. Check for severe previous reactions to human immune globulin.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Профілактика правця за CDC, усі вікові групи<br>CDC wound prophylaxis, all ages | IM | 250 МО глибоко внутрішньом’язово одноразово якомога раніше після травми.<br>250 IU by deep intramuscular injection once as soon as possible after injury. | — | [CDC · Clinical guidance for wound management to prevent tetanus](<https://www.cdc.gov/tetanus/hcp/clinical-guidance/>) |
+
+### Антирабічна вакцина / Rabies vaccine
+
+Вагітність і грудне вигодовування не перешкоджають профілактиці. Не вводити в сідницю. Першу дозу й імуноглобулін вводити різними шприцами в різні ділянки.<br>Pregnancy and lactation do not preclude prophylaxis. Avoid the gluteal site. Use separate syringes and sites for the first vaccine dose and immune globulin.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| CDC, раніше не щеплені, усі вікові групи<br>CDC, previously unvaccinated, all ages | IM | HDCV або PCECV по 1 мл у дні 0, 3, 7 і 14. При імунодефіциті додати 1 мл у день 28. Поєднати з одноразовим введенням антирабічного імуноглобуліну.<br>HDCV or PCECV 1 mL on days 0, 3, 7 and 14. Add 1 mL on day 28 for immunocompromised patients. Combine with one dose of rabies immune globulin. | — | [CDC · Rabies post-exposure prophylaxis guidance](<https://www.cdc.gov/rabies/hcp/clinical-care/post-exposure-prophylaxis.html>) |
+| CDC, імунокомпетентні з підтвердженим повним попереднім курсом<br>CDC, immunocompetent with documented complete previous vaccination | IM | HDCV або PCECV по 1 мл у дні 0 і 3. Не вводити антирабічний імуноглобулін.<br>HDCV or PCECV 1 mL on days 0 and 3. Do not give rabies immune globulin. | — | [CDC · Rabies post-exposure prophylaxis guidance](<https://www.cdc.gov/rabies/hcp/clinical-care/post-exposure-prophylaxis.html>) |
+| ВООЗ, альтернативна схема для раніше нещеплених імунокомпетентних осіб<br>WHO alternative for previously unvaccinated immunocompetent people | ID | У дні 0, 3 і 7 вводити внутрішньошкірно по 0,1 мл у кожну з двох ділянок за візит. При контакті категорії III також потрібен імуноглобулін.<br>On days 0, 3 and 7 give 0.1 mL intradermally at each of two sites per visit. Category III exposures also require immune globulin. | — | [WHO · International travel and health, Chapter 6, rabies](<https://cdn.who.int/media/docs/default-source/travel-and-health/9789241580472-eng-chapter-6.pdf#page=33>) |
+
+### Антирабічний імуноглобулін людини · HRIG / Human rabies immune globulin · HRIG
+
+Не застосовувати після належної попередньої вакцинації. Не змішувати з вакциною й не вводити в місце її першої дози. Цей розрахунок стосується лише людського імуноглобуліну.<br>Do not use after adequate prior vaccination. Never mix with vaccine or inject at the first vaccine site. This calculation applies to human immune globulin only.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| HRIG за CDC, усі вікові групи, раніше не щеплені<br>CDC HRIG, all ages, previously unvaccinated | Local/IM | 20 МО/кг загалом одноразово в день 0. Розподілити між усіма ранами, інфільтрувати в рани й навколо них у межах анатомічної безпеки. Залишок ввести внутрішньом’язово віддалено від вакцини.<br>20 IU/kg total once on day 0. Divide among all wounds, infiltrating into and around them as anatomically safe. Inject the remainder intramuscularly distant from vaccine. | За масою / Weight | [CDC · Rabies biologics, HRIG dose and diluent](<https://www.cdc.gov/rabies/hcp/clinical-care/biologics.html>) |
+| HRIG за ВООЗ, альтернативний протокол, раніше не щеплені<br>WHO HRIG, alternative protocol, previously unvaccinated | Local | Максимум 20 МО/кг загалом одноразово. Ввести лише необхідний для безпечної інфільтрації всіх ран об’єм. За ВООЗ залишок внутрішньом’язово не вводять. Не поєднувати зі схемою CDC.<br>Maximum 20 IU/kg total once. Infiltrate only the volume needed to treat all wounds safely. WHO does not require distant intramuscular injection of the remainder. Do not combine with the CDC regimen. | Межа / Limit | [WHO · Rabies clinician FAQs, wound care, PEP and RIG](<https://www.who.int/docs/default-source/ntds/rabies/rabies-clinicians-faqs-20sep2018.pdf>) |

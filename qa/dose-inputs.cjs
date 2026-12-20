@@ -1,0 +1,65 @@
+'use strict';
+// Execute each actual medication form, including confirmation and a stale-result check.
+// Run from the repository root after web/assemble.py, or pass a standalone build as argv[2].
+const {chromium}=require('playwright-core');
+const {pathToFileURL}=require('node:url');
+const assert=require('node:assert/strict');
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome'});
+ try{
+  const page=await browser.newPage({offline:true});
+  const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(pathToFileURL(process.argv[2]||'web/OrthoTrauma-1.3.0-offline.html').href+'#meds');
+  await page.locator('.rx-panel,.rx-row').first().waitFor();
+  const checked=await page.evaluate(()=>{
+   const host=document.createElement('main');document.body.append(host);
+   const input=(form,key,value)=>{
+    const el=form.querySelector('[name="'+key+'"]');
+    if(!el)throw new Error('Missing '+key);
+    el.value=String(value);el.dispatchEvent(new Event('input',{bubbles:true}));
+   };
+   const demand=(ok,msg)=>{if(!ok)throw Error(msg)};
+   const checked={uk:0,en:0};
+   for(const lang of Object.keys(checked)){
+    for(const drug of medCatalog.drugs){
+     const render=()=>MedicationReader.paint(host,lang,'d/'+drug.id,()=>{});
+     for(const [i,q] of drug.doses.entries()){
+      const c=q.calc;
+      if(!c)continue;
+      const test=lang+' '+drug.id+'/'+i;
+      for(const band of c.bands||[null]){
+       render();
+       const form=host.querySelector('form');
+       const kg=band?band[0]:c.minKg;
+       const age=Math.max(c.minMonths,kg>=70?Math.min(c.maxMonths-1,192):kg>=25?Math.min(c.maxMonths-1,96):kg>=10?Math.min(c.maxMonths-1,24):0);
+       input(form,'scale',age>=216?'years':age>0?'months':'days');
+       input(form,'age',age>=216?age/12:age);
+       if(c.inrBand!=null)input(form,'inr',[2,4,7][c.inrBand]);
+       if(band?.length===4)input(form,'day',8);
+       input(form,'kg',lang==='uk'?String(kg).replace('.',','):kg);
+       const panel=host.querySelectorAll('.rx-ref')[i].closest('section');
+       const button=panel.querySelector('.rx-primary'),tick=panel.querySelector('input[type=checkbox]'),result=panel.querySelector('output');
+       demand(!panel.hidden&&!button.parentElement.hidden&&button.disabled&&result.textContent==='',test+' eligibility');
+       if(c.perMax)input(panel,'prescribed',c.perMax);
+       tick.click();demand(!button.disabled,test+' confirmation');button.click();
+       const amount=band?band.at(-1):Math.min(c.cap??Infinity,(c.perMax??c.per)*kg);
+       const expected=c.roundToTenth?Number(amount.toFixed(1)):amount;
+       const match=result.querySelector('strong')?.textContent.match(/[0-9]+(?:[.,][0-9]+)?/);
+       demand(match&&Math.abs(Number(match[0].replace(',','.'))-expected)<1e-6,test+' '+kg+' kg '+result.textContent);
+       demand(result.textContent.includes(drug.name[lang==='uk'?0:1]),test+' identity');
+       input(form,'kg','');
+       demand(result.textContent===''&&!tick.checked&&button.disabled,test+' stale');
+       checked[lang]++;
+      }
+     }
+    }
+   }
+   return checked;
+  });
+  assert.deepEqual(errors,[]);
+  assert.ok(checked.uk>=100&&checked.uk===checked.en);
+  console.log('PASS medication form inputs, displayed dose, drug name, confirmation and reset',checked);
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
+
