@@ -72,10 +72,11 @@ const both=x=>[x.uk,x.en].join(' ');
 const scoreIndex=new Map(all.map(c=>[c.id,normalize([
  c.id,c.title,both(c.subtitle),...(library?.tools?.[c.id]||[])
 ].join(' '))]));
+const guideStudies=a=>a.studies??(a.imaging?[a.imaging]:[]);
 const articleIndex=new Map(articles.map(a=>[a.id,normalize([
  a.id,both(a.title),...a.keywords,...a.sections.flatMap(s=>[
   both(s.title),both(s.body),...(s.figure?[both(s.figure.title),both(s.figure.alt),...s.figure.legend.map(both)]:[])
- ]),...(a.imaging?['title','technique','findings','impression'].map(key=>both(a.imaging[key])):[]),
+ ]),...guideStudies(a).flatMap(im=>['title','technique','findings','impression'].map(key=>both(im[key]))),
  ...(a.case?[both(a.case.question),both(a.case.answer)]:[])
 ].join(' '))]));
 function scoreRow(c){return row(c.title,l(c.subtitle),'#calc/'+c.id,iconMap[c.id])}
@@ -746,7 +747,7 @@ function openIllustration(box,img,title,legend){
    const sorted=[...articles].sort((a,b)=>Number(b.id===img.dataset.guide)-Number(a.id===img.dataset.guide));
    for(const a of sorted){
     const group=h('optgroup');group.label=l(a.title);
-    for(const item of [...a.sections.map(s=>s.figure),a.imaging].filter(Boolean)){
+    for(const item of [...a.sections.map(s=>s.figure),...guideStudies(a)].filter(Boolean)){
      if(item.id===img.dataset.image)continue;
      if(!globalThis.orthoFigures?.[item.id]&&!globalThis.orthoStudies?.[item.id])continue;
      group.append(new Option(l(item.title),item.id));
@@ -976,7 +977,15 @@ function article(m,id,fromDuty=false){
   append(text,heading,guideParagraph(s));
   if(s.figure)appendGuidePlate(text,s.figure);
  }
- if(a.imaging)appendStudy(text,a.imaging);
+ const studies=guideStudies(a);
+ for(const study of studies)appendStudy(text,study);
+ const firstImage=text.querySelector('.study h2');
+ if(firstImage&&studies.length>1){
+  firstImage.tabIndex=-1;
+  const images=button(t('Клінічні знімки','Clinical images')+' · '+studies.length,()=>goToPart(firstImage));
+  images.className='study-jump';
+  jumps.prepend(images);
+ }
  if(a.case)appendGuideCase(text,a.case);
  text.append(h('h2',t('Першоджерела','References')));
  for(const s of a.sources)if(/^https:\/\//.test(s.url))text.append(append(h('p'),link(s.label,s.url)));

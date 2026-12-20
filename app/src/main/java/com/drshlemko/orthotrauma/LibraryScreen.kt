@@ -184,7 +184,7 @@ internal data class Guide(
     val sources: List<GuideSource>,
     val reviewed: String,
     val example: GuideCase? = null,
-    val imaging: GuideStudy? = null
+    val studies: List<GuideStudy> = emptyList()
 )
 internal data class LibraryItem(
     val key: String,
@@ -240,7 +240,8 @@ internal fun loadLibrary(context: Context): ClinicalLibrary {
             GuideSource(it.getString("label"), it.getString("url"))
         }.filter { it.url.startsWith("https://") }
         val keywords = obj.getJSONArray("keywords").strings().joinToString(" ")
-        val imaging = obj.optJSONObject("imaging")?.study()
+        val studies = obj.optJSONArray("studies")?.mapObjects { it.study() }?.filterNotNull()
+            ?: listOfNotNull(obj.optJSONObject("imaging")?.study())
         val example = obj.optJSONObject("case")?.let { GuideCase(it.localized("question"), it.localized("answer")) }
         val body = buildString {
             for (section in sections) {
@@ -250,7 +251,7 @@ internal fun loadLibrary(context: Context): ClinicalLibrary {
                     fig.legend.forEach { append(" ").append(it.both()) }
                 }
             }
-            imaging?.let { im ->
+            studies.forEach { im ->
                 append(" ").append(im.title.both()).append(" ").append(im.technique.both())
                 append(" ").append(im.findings.both()).append(" ").append(im.impression.both())
             }
@@ -258,7 +259,7 @@ internal fun loadLibrary(context: Context): ClinicalLibrary {
         }
         LibraryItem("article:" + obj.getString("id"), title, null,
             normalizeLibraryText("${obj.getString("id")} ${title.both()} $keywords $body"),
-            Guide(sections, sources, obj.getString("reviewed"), example, imaging))
+            Guide(sections, sources, obj.getString("reviewed"), example, studies))
     }
     val systems = context.assets.open("atlas.json").bufferedReader(Charsets.UTF_8).use { reader ->
         val atlas = JSONObject(reader.readText())
@@ -349,17 +350,17 @@ internal fun OfflineReader(
     val type = MaterialTheme.typography
     val pictures = remember(guides, entry.key) { pictureOptions(guides, entry.key) }
     val count = 2 + guide.sections.size + guide.sources.size +
-        (if (guide.imaging == null) 0 else 1) + (if (guide.example == null) 0 else 1)
+        guide.studies.size + (if (guide.example == null) 0 else 1)
     val scroll = rememberArticlePosition(entry.key, count)
     ObserveDockScroll(scroll, onDock)
     val scope = rememberCoroutineScope()
-    // Header, sections, optional study and case, then the references heading.
+    // Header, sections, optional studies and case, then the references heading.
     // Each destination corresponds to one LazyColumn item, including the header.
     val labels = remember(guide, lang) {
         buildList {
             add(if (uk) "На початок" else "Back to top")
             guide.sections.forEach { add(it.title.get(lang)) }
-            guide.imaging?.let { add(it.title.get(lang)) }
+            guide.studies.forEach { add(it.title.get(lang)) }
             if (guide.example != null) add(if (uk) "Клінічний випадок" else "Clinical case")
             add(if (uk) "Джерела онлайн" else "Online references")
         }
@@ -464,6 +465,13 @@ internal fun OfflineReader(
                         }
                     }
                 }
+                if (guide.studies.size > 1) {
+                    FilledTonalButton(onClick = { jump(guide.sections.size + 1) }) {
+                        OrthoIcon(R.drawable.ic_zoom_in, null, size = 18.dp)
+                        Spacer(Modifier.width(6.dp))
+                        Text((if (uk) "Клінічні знімки" else "Clinical images") + " · " + guide.studies.size)
+                    }
+                }
                 guide.sections.forEachIndexed { index, section ->
                     val caption = when (section.target) {
                         "operative" -> if (uk) "Операційна тактика" else "Operative planning"
@@ -515,8 +523,8 @@ internal fun OfflineReader(
                     }
                 }
             }
-            guide.imaging?.let { study ->
-                item(key = "study:" + entry.key) { OrthoCard { StudyPanel(study, lang, pictures, onSource) } }
+            guide.studies.forEach { study ->
+                item(key = "study:" + entry.key + ":" + study.drawable) { OrthoCard { StudyPanel(study, lang, pictures, onSource) } }
             }
             guide.example?.let { example ->
                 item(key = "case:" + entry.key) {
@@ -748,7 +756,7 @@ private fun pictureOptions(guides: List<LibraryItem>, current: String) =
     guides.sortedBy { it.key != current }.flatMap { entry ->
         val guide = entry.guide ?: return@flatMap emptyList()
         guide.sections.mapNotNull { it.figure?.let { fig -> PictureOption(fig.drawable, fig.title, entry.title) } } +
-            listOfNotNull(guide.imaging?.let { PictureOption(it.drawable, it.title, entry.title) })
+            guide.studies.map { PictureOption(it.drawable, it.title, entry.title) }
     }.distinctBy { it.drawable }
 
 @Composable

@@ -3,6 +3,7 @@ const internal=require('./inner_review.cjs');
 const {chromium}=require('playwright-core');
 const fs=require('node:fs'), assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url');
+const series=a=>a.studies??(a.imaging?[a.imaging]:[]);
 const data=JSON.parse(fs.readFileSync('app/src/main/assets/library.json','utf8'));
 const {execFileSync}=require('node:child_process');
 const art=JSON.parse(execFileSync('python3',['-c',"from web.guide_art import guide_art; import json;print(json.dumps(guide_art('app/src/main/res/drawable')))"]));
@@ -52,13 +53,13 @@ fs.mkdirSync('review',{recursive:true});
       const article=page.locator('#'+lang+'-'+i);
       const title=await article.locator('h2').textContent();
       const src=data.articles.find(a=>a.title[lang]===title);
-      assert.equal(await article.locator('.study img').count(),src.imaging?1:0);
-      if(src.imaging){
-        const im=src.imaging;
-        await article.locator('.study img').evaluate(img=>img.decode());
-        assert.equal(await article.locator('.study img').getAttribute('alt'),im.technique[lang]);
-        assert.deepEqual(await article.locator('.study a').evaluateAll(ns=>ns.map(n=>n.href)),[im.url,im.licenseUrl]);
-        assert.ok((await article.locator('.study').textContent()).includes(im.impression[lang]));
+      assert.equal(await article.locator('.study img').count(),series(src).length);
+      for(const [j,im] of series(src).entries()){
+        const panel=article.locator('.study').nth(j);
+        await panel.locator('img').evaluate(img=>img.decode());
+        assert.equal(await panel.locator('img').getAttribute('alt'),im.technique[lang]);
+        assert.deepEqual(await panel.locator('a').evaluateAll(ns=>ns.map(n=>n.href)),[im.url,im.licenseUrl]);
+        assert.ok((await panel.textContent()).includes(im.impression[lang]));
       }
       assert.equal(await article.locator('aside details p').textContent(),src.case.answer[lang]);
       assert.deepEqual(await article.locator('details a').evaluateAll(ns=>ns.map(n=>n.getAttribute('href'))),src.sources.map(s=>s.url));
@@ -249,7 +250,7 @@ fs.mkdirSync('review',{recursive:true});
         if(width===390 || width===320 || width===768)await panel.screenshot({scale:'css',style:"body > nav{visibility:hidden}",path:'review/'+width+'-'+locale+'-'+f.id+'.png'});
       }
       for(const [i,section] of a.sections.filter(s=>s.target).entries()){
-        await page.locator('.guide-jumps button').nth(i).click();
+        await page.locator('.guide-jumps button:not(.study-jump)').nth(i).click();
         const target=page.locator('h2[data-target="'+section.target+'"]');
         assert.equal(await target.textContent(),section.title[locale]);
         assert.ok(await target.evaluate(n=>n===document.activeElement && n.getBoundingClientRect().top>=60 && n.getBoundingClientRect().top<innerHeight));
@@ -261,10 +262,15 @@ fs.mkdirSync('review',{recursive:true});
         assert.equal(await answer.textContent(),a.case.answer[locale]);
         assert.ok(await answer.isVisible());
       }
-      const im=a.imaging;
-      assert.equal(await page.locator('article .study').count(),im?1:0);
-      if(im){
-        const panel=page.locator('.study');
+      const images=series(a);
+      assert.equal(await page.locator('article .study').count(),images.length);
+      if(images.length>1){
+        await page.locator('.study-jump').click();
+        assert.ok(await page.locator('.study h2').first().evaluate(el=>el===document.activeElement));
+      }
+      for(const [j,im] of images.entries()){
+        const panel=page.locator('.study').nth(j);
+        await panel.scrollIntoViewIfNeeded();
         await panel.locator('img').evaluate(img=>img.decode());
         assert.equal(await panel.locator('img').getAttribute('alt'),im.technique[locale]);
         assert.deepEqual(await panel.locator('a').evaluateAll(ns=>ns.map(n=>n.href)),[im.url,im.licenseUrl]);

@@ -94,7 +94,8 @@ aside h3,aside p{margin:0 0 8px}summary{padding:10px 0;font-weight:650;cursor:po
                     out.append('<figure><b>'+l(f['title'])+'</b>'+art[f['id']].replace('<svg ','<svg aria-hidden="true" ')+'<figcaption><ol>')
                     out.extend('<li>'+l(v)+'</li>' for v in f['legend'])
                     out.append('</ol>'+l(f['alt'])+'</figcaption></figure>')
-            if not focused and (im:=a.get("imaging")):
+            studies_for_guide=a.get('studies',[a['imaging']] if a.get('imaging') else [])
+            for im in ([] if focused else studies_for_guide):
                 out.append('<section class="study"><h3>'+l(im["title"])+'</h3>')
                 out.append('<img alt="'+l(im["technique"])+'" src="'+studies[im["id"]]+'">')
                 for key,label in [('technique',tr('Техніка','Technique')),('findings',tr('Знахідки','Findings')),('impression',tr('Висновок','Impression'))]:
