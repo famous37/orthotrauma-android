@@ -2,7 +2,7 @@ name: Android reading controls
 on:
   push:
     branches: ['editorial/1.3-illustrated-guides']
-    paths: ['qa/reader_fixture.py', 'qa/reader_display.py', 'qa/reader_android.py', '.github/workflows/reader-qa.yml']
+    paths: ['qa/article_device.py', 'qa/reader_fixture.py', 'qa/reader_display.py', 'qa/reader_android.py', '.github/workflows/reader-qa.yml']
 permissions:
   contents: read
   actions: read
@@ -10,6 +10,7 @@ jobs:
   gestures:
     if: contains(github.event.head_commit.message, '[reader-qa]') || contains(github.event.head_commit.message, '[webview-qa]')
     env:
+      ARTICLE_QA: ${{ contains(github.event.head_commit.message, '[article-qa]') }}
       FIXTURE: ${{ contains(github.event.head_commit.message, '[webview-qa]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 14
@@ -47,7 +48,7 @@ jobs:
         if: env.FIXTURE == 'true'
         run: |
           python3 -m pip install Pillow
-          python3 qa/reader_fixture.py
+          if [[ "$ARTICLE_QA" != "true" ]]; then python3 qa/reader_fixture.py; fi
           gradle --no-daemon -PcentralMirror=true -Pdistribution=internal :app:assembleDebug
       - name: Verify APK, start clean emulator and exercise both themes
         env:
@@ -110,10 +111,15 @@ jobs:
           adb logcat -c
           adb logcat -s AndroidRuntime:E libc:F OpenGLRenderer:W HWUI:W ActivityTaskManager:I >screen-check/render.log &
           adb shell settings put system screen_off_timeout 600000
-          python3 qa/reader_android.py
+          if [[ "$ARTICLE_QA" == "true" ]]; then
+            adb shell cmd connectivity airplane-mode enable
+            python3 -u qa/article_device.py
+          else
+            python3 qa/reader_android.py
+          fi
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: ${{ env.FIXTURE == 'true' && 'WebView-fixture' || 'Reader-Android-153' }}-${{ matrix.renderer }}-${{ matrix.language }}
+          name: ${{ env.ARTICLE_QA == 'true' && 'Article-tools' || env.FIXTURE == 'true' && 'WebView-fixture' || 'Reader-Android-153' }}-${{ matrix.renderer }}-${{ matrix.language }}
           path: screen-check/
           if-no-files-found: ignore
