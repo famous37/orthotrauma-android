@@ -26,11 +26,11 @@ def profile():
         return
     # Android can suppress simulated cutouts when the logical display size
     # is forced. Keep the AVD's physical resolution and read back its width.
-    shell("wm","size","reset")
     width = int(shell("wm","size").split()[-1].split("x")[0])
     installed = shell("cmd","overlay","list")
     (Path("screen-check")/"overlays.txt").write_text(installed)
     prefix="com.android.internal.display.cutout.emulation."
+    enabled=None
     for kind in ["device","emu01","hole","tall","double","corner"]:
         if kind != "device":
             if prefix+kind not in installed:
@@ -38,6 +38,7 @@ def profile():
             result=run(["adb","shell","cmd","overlay","enable-exclusive","--category",prefix+kind],timeout=15)
             if result.returncode:
                 continue
+            enabled=prefix+kind
         # Overlay activation, display resizing and SystemUI startup are asynchronous.
         # Use actual stable coordinates, never a fabricated notch or a fixed delay.
         l,t,r,b = (0,0,0,0)
@@ -66,7 +67,8 @@ def profile():
             return
     # Still run the gesture suite on a flat display. Record this explicitly
     # and require cutout coverage separately at the end of the job.
-    shell("cmd","overlay","disable",prefix+kind)
+    if enabled:
+        shell("cmd","overlay","disable",enabled)
     (Path("screen-check")/"missing-cutout.txt").write_text(shell("dumpsys","display"))
     print("::warning::No cutout reported. Testing gestures on flat display.",flush=True)
 

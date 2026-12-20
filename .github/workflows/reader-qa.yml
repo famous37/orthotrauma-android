@@ -17,6 +17,7 @@ jobs:
       fail-fast: false
       matrix:
         renderer: [swangle]
+        language: ${{ contains(github.event.head_commit.message, '[webview-qa]') && fromJSON('["uk"]') || fromJSON('["uk","en"]') }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -50,6 +51,7 @@ jobs:
           gradle --no-daemon -PcentralMirror=true -Pdistribution=internal :app:assembleDebug
       - name: Verify APK, start clean emulator and exercise both themes
         env:
+          READER_LANG: ${{ matrix.language }}
           BACKEND: ${{ matrix.renderer }}
         run: |
           set -euo pipefail
@@ -92,7 +94,7 @@ jobs:
           # Keep the display profile stable through the first hardware-accelerated frame.
           sleep 5
           if [[ "$BACKEND" == "swangle" ]]; then
-            adb shell wm size 1080x2404
+            adb shell wm size reset
             adb shell wm density 432
             gestures=com.android.internal.systemui.navbar.gestural
             if adb shell cmd overlay list | grep -F "$gestures"; then
@@ -112,6 +114,6 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: ${{ env.FIXTURE == 'true' && 'WebView-fixture' || 'Reader-Android-153' }}-${{ matrix.renderer }}
+          name: ${{ env.FIXTURE == 'true' && 'WebView-fixture' || 'Reader-Android-153' }}-${{ matrix.renderer }}-${{ matrix.language }}
           path: screen-check/
           if-no-files-found: ignore

@@ -114,13 +114,20 @@ def toolbar_top(nodes):
     assert pick(nodes,*contents)
     return bounds(pick(nodes,"Назад","Back"))[1]
 
+def localized_home(theme):
+    target=os.getenv("READER_LANG","uk")
+    switches={"uk":("UA","Switch to English"),"en":("EN","Перемкнути українською")}
+    n=snap(theme+"-home")
+    if not pick(n,*switches[target]):
+        tap(n,*switches["en" if target=="uk" else "uk"])
+        n=snap(theme+"-"+target)
+    assert pick(n,*switches[target]), (target,"wrong language")
+    return n
+
 def check(theme):
     adb("shell","cmd","uimode","night","yes" if theme=="dark" else "no")
     launch()
-    n=snap(theme+"-home")
-    if pick(n,"EN","Перемкнути українською"):
-        tap(n,"EN","Перемкнути українською")
-        n=snap(theme+"-uk")
+    n=localized_home(theme)
     tap(n,*browser)
     n=snap(theme+"-topics")
     swipe(n)
@@ -175,6 +182,13 @@ def check(theme):
     swipe(n)
     n=snap(theme+"-medicine-reading")
     assert not pick(n,*brand) and not pick(n,*home)
+    # The medication WebView reserves the full top inset. Both buttons
+    # must clear the camera and retain their entire touch area.
+    back=pick(n,"Назад","Back")
+    pin=next(node for node in n if node["content-desc"].endswith((" · Enoxaparin"," · Еноксапарин")))
+    for node in (back,pin):
+        x,y,r,b=bounds(node)
+        assert camera[3]<=y<=camera[3]+16*density and min(r-x,b-y)>=47*density, node
     swipe(n,True)
     n=snap(theme+"-medicine-return")
     assert pick(n,*brand) and pick(n,*home)
@@ -186,10 +200,7 @@ def check(theme):
 def browser_article(theme):
     adb("shell","cmd","uimode","night","yes" if theme=="dark" else "no")
     launch()
-    n=snap(theme+"-home")
-    if pick(n,"EN","Перемкнути українською"):
-        tap(n,"EN","Перемкнути українською")
-        n=snap(theme+"-uk")
+    n=localized_home(theme)
     tap(n,*browser)
     n=snap(theme+"-topics")
     swipe(n)
