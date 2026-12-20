@@ -798,12 +798,12 @@ private val sections=listOf(
    if(page=="home"){
     item{Text(t("Клінічний довідник","Clinical reference"),style=MaterialTheme.typography.headlineSmall);Text(t("Ортопедія та травматологія","Orthopaedic & trauma surgery"),style=typography.bodyMedium,color=colors.onSurfaceVariant)}
     item {
-     OutlinedTextField(query,{ query = it },Modifier.fillMaxWidth(),
+     OutlinedTextField(query,{ query = it;homeState.requestScrollToItem(0) },Modifier.fillMaxWidth(),
       shape=RoundedCornerShape(OrthoUi.FieldRadius),singleLine=true,
       textStyle=MaterialTheme.typography.bodyLarge,
       placeholder={Text(t("Пошук на пристрої","Search on device"))},
       leadingIcon={OrthoIcon(R.drawable.ic_search,null)},
-      trailingIcon={if(query.isNotEmpty()) IconButton(onClick={query=""}){
+      trailingIcon={if(query.isNotEmpty()) IconButton(onClick={query="";homeState.requestScrollToItem(0)}){
        OrthoIcon(R.drawable.ic_close,t("Очистити пошук","Clear search"))
       }},
       keyboardOptions=KeyboardOptions(imeAction=ImeAction.Search),

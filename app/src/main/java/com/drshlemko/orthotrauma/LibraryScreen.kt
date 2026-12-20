@@ -194,6 +194,7 @@ internal data class LibraryItem(
     val guide: Guide? = null
 ) {
     val titleIndex = normalizeLibraryText(title.both())
+    val exactTitles = listOf(foldSearchText(title.uk), foldSearchText(title.en))
     val atlasId get() = key.takeIf { it.startsWith("atlas:") }?.substringAfter(':')
     val icon get() = when {
         atlasId != null -> R.drawable.ic_atlas
@@ -207,31 +208,6 @@ internal fun <T> JSONArray.mapObjects(transform: (JSONObject) -> T) =
     List(length()) { transform(getJSONObject(it)) }
 internal fun JSONObject.localized(key: String) = getJSONObject(key).let {
     LibraryText(it.getString("uk"), it.getString("en"))
-}
-
-private val xrayPattern = Regex("""(?<![\p{L}\p{N}])(?:рентген[а-яіїє]*|пулю[йї][а-яіїє]*|x[\s-]*rays?|radiograph[a-z]*)(?![\p{L}\p{N}])""")
-private val punctuation = Regex("""[^\p{L}\p{N}]+""")
-internal fun normalizeLibraryText(value: String): String {
-    val text = value.lowercase(Locale.ROOT).replace('ґ', 'г')
-        .replace("’", "").replace("ʼ", "").replace("'", "")
-    // Add a common search token while retaining the spelling for partial queries.
-    return xrayPattern.replace(punctuation.replace(text, " ").trim()) { "${it.value} xray" }
-}
-
-internal fun List<LibraryItem>.matching(query: String): List<LibraryItem> {
-    val normalized = normalizeLibraryText(query)
-    if (normalized.isEmpty()) return emptyList()
-    val words = xrayPattern.replace(normalized, "xray").split(' ').distinct()
-    val exactKey = query.trim()
-    return filter { entry -> words.all { entry.index.contains(it) } }
-        .sortedBy { entry ->
-            when {
-                entry.key.equals(exactKey, ignoreCase = true) -> 0
-                words.all { entry.titleIndex.contains(it) } -> 1
-                entry.guide == null -> 2
-                else -> 3
-            }
-        }
 }
 
 internal data class ClinicalLibrary(val entries: List<LibraryItem>, val duty: DutyConfig)
@@ -280,7 +256,7 @@ internal fun loadLibrary(context: Context): ClinicalLibrary {
             example?.let { append(" ").append(it.question.both()).append(" ").append(it.answer.both()) }
         }
         LibraryItem("article:" + obj.getString("id"), title, null,
-            normalizeLibraryText("${title.both()} $keywords $body"),
+            normalizeLibraryText("${obj.getString("id")} ${title.both()} $keywords $body"),
             Guide(sections, sources, obj.getString("reviewed"), example, imaging))
     }
     val systems = context.assets.open("atlas.json").bufferedReader(Charsets.UTF_8).use { reader ->
@@ -294,7 +270,7 @@ internal fun loadLibrary(context: Context): ClinicalLibrary {
             val title = system.localized("title")
             val keywords = system.getJSONArray("keywords").strings().joinToString(" ")
             val region = regions.getValue(system.getString("region"))
-            val age = if (system.getString("population") == "child") "child pediatric paediatric діти дитячий" else "adult дорослі"
+            val age = populationKeywords(system.getString("population"))
             LibraryItem("atlas:$id", LibraryText(name, name), title,
                 normalizeLibraryText("$id $name ${title.both()} $region $age $keywords"))
         }

@@ -81,7 +81,8 @@ internal fun parseAtlas(root: JSONObject): List<AtlasSystem> {
         val name = entry.getString("name")
         val title = entry.localized("title")
         val aliases = entry.getJSONArray("keywords").strings().joinToString(" ")
-        val index = normalizeLibraryText("$name ${title.both()} ${region.title.both()} $aliases")
+        val age = populationKeywords(entry.getString("population"))
+        val index = normalizeLibraryText("${entry.getString("id")} $name ${title.both()} ${region.title.both()} $age $aliases")
         val steps = entry.getJSONArray("steps").mapObjects { step ->
             step.getString("id") to AtlasStep(step.localized("question"), step.localized("hint"),
                 step.getJSONArray("options").mapObjects {
@@ -184,10 +185,10 @@ private fun AtlasDirectory(
     val type = MaterialTheme.typography
     val colors = MaterialTheme.colorScheme
     val groups = remember(systems, population, region, query) {
-        val terms = normalizeLibraryText(query).split(' ')
+        val search = CatalogSearch(query)
         systems.filter { item ->
             (population == "all" || population == item.population) &&
-                (region.isEmpty() || region == item.region.id) && terms.all { it in item.index }
+                (region.isEmpty() || region == item.region.id) && search.matches(item.index)
         }.groupBy { it.region }
     }
     BoxWithConstraints(modifier.imePadding()) {
