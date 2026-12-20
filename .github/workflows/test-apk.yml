@@ -132,7 +132,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: ${{ fromJSON(contains(github.event.head_commit.message, '[compare-154]') && '["clinical","frames","articles","scroll","studies"]' || '["clinical","articles","scroll","studies"]') }}
+        suite: ${{ fromJSON(contains(github.event.head_commit.message, '[compare-154]') && '["clinical","frames","articles","scroll","studies","fracture-uk"]' || '["clinical","articles","scroll","studies","fracture-uk"]') }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -243,7 +243,7 @@ jobs:
           adb shell cmd connectivity airplane-mode enable
           if [[ "$SUITE" == "frames" ]]; then
             python3 -u qa/frame_compare.py
-          elif [[ "$SUITE" == "scroll" || "$SUITE" == "studies" ]]; then
+          elif [[ "$SUITE" == "scroll" || "$SUITE" == "studies" || "$SUITE" == "fracture-uk" ]]; then
             trap 'adb logcat -b crash -d | tee screen-check/crash.log || true; adb shell dumpsys activity exit-info com.drshlemko.orthotrauma.internal || true; adb emu kill || true' EXIT
             python3 -u qa/reader_stress.py com.drshlemko.orthotrauma.internal "$SUITE"
           elif [[ "$SUITE" == "articles" ]]; then
@@ -271,7 +271,7 @@ jobs:
           path: screen-check/
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v7
-        if: always() && (matrix.suite == 'scroll' || matrix.suite == 'studies')
+        if: always() && (matrix.suite == 'scroll' || matrix.suite == 'studies' || matrix.suite == 'fracture-uk')
         with:
           name: Reader-${{ matrix.suite }}-Android-158
           path: screen-check/

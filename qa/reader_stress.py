@@ -56,12 +56,20 @@ def exercise():
         low, high = int(height * .76), int(height * .21)
         for j in range(16):
             a, b = (low, high) if j < 8 or j in (10, 12, 14) else (high, low)
+            # Reopen at the saved position and cross the inline / pinned boundary
+            # in both directions, not just at first launch.
+            if uk and i % 2:
+                a, b = b, a
             ui.shell("input", "swipe", x, a, x, b, 130)
-        if i == 0:
+        if i == 0 or uk:
             time.sleep(.8)
             ns = ui.frame()
-            ui.snapshot("scrolled")
-            assert ui.find(ns, "Contents ·", "Зміст ·", prefix=True) is not None, title
+            buttons = [n.get("content-desc", "") for n in ns
+                       if n.get("content-desc", "").startswith(("Contents ·", "Зміст ·"))]
+            assert len(buttons) == 1, buttons
+            print("Current section", buttons[0])
+            if i == 0:
+                ui.snapshot("scrolled")
         checkpoint(f"{i+1} {title}")
         ui.shell("input", "keyevent", "KEYCODE_BACK")
         time.sleep(.55)

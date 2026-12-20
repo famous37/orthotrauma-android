@@ -15,8 +15,10 @@ jobs:
       fail-fast: false
       matrix:
         suite: [fracture-uk]
+        profile: [standard, recent]
     env:
       BASELINE: ${{ contains(github.event.head_commit.message, '[baseline-157]') }}
+      PROFILE: ${{ matrix.profile }}
       SUITE: ${{ matrix.suite }}
     steps:
       - uses: actions/checkout@v6
@@ -51,6 +53,12 @@ jobs:
           fi
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
           IMAGE='system-images;android-35;default;x86_64'
+          if [[ "$PROFILE" == recent ]]; then
+            sdkmanager --list > "$RUNNER_TEMP/packages"
+            IMAGE=$(awk -F' *\| *' '{gsub(/^ +/,"",$1); print $1}' "$RUNNER_TEMP/packages" | grep -E '^system-images;android-(36|37);(default|google_apis);x86_64$' | sort -ru | head -1)
+            test -n "$IMAGE"
+          fi
+          echo "Testing $IMAGE"
           if ! test -w /dev/kvm; then sudo chgrp "$(id -gn)" /dev/kvm && sudo chmod g+rw /dev/kvm; fi
           sdkmanager --install 'emulator' 'platform-tools' "$IMAGE" >/dev/null
           export ANDROID_USER_HOME="$HOME/.android"
@@ -92,6 +100,12 @@ jobs:
             adb shell wm size 810x1800
             adb shell wm density 324
           fi
+          if [[ "$PROFILE" == recent ]]; then
+            adb shell cmd uimode night yes
+            adb shell settings put system font_scale 1.2
+            sleep 2
+          fi
+          adb shell getprop ro.build.version.release
           adb install -r "$APK"
           adb shell settings put system screen_off_timeout 600000
           adb shell cmd connectivity airplane-mode enable
@@ -101,6 +115,6 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: article-diagnostics-${{ matrix.suite }}
+          name: article-diagnostics-${{ matrix.suite }}-${{ matrix.profile }}
           path: screen-check/
           retention-days: 7
