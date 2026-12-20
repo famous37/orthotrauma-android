@@ -210,3 +210,28 @@ Karl-Heinz Frosch, Alexander Korthaus, Darius Thiesen, Jannik Frings, Matthias K
 - [Original](https://media.springernature.com/full/springer-static/image/art%3A10.1007%2Fs00068-020-01422-0/MediaObjects/68_2020_1422_Fig1_HTML.jpg) `1322x2657` · Crop `1322x1077+0+1580` · [WebP](../app/src/main/res/drawable-nodpi/study_plat_fix.webp) `1080x880`
 - SHA-256 original `15473db0a71a8d0a13dcf3b55ba8a8636ba9d53684e4e60ee598c34742611f5f`
 - SHA-256 WebP `9893506ec0af580a5578868761397b4910be5dadd3b0a4c7972fa64d9b4f01be`
+
+## Перевірка і скриншоти · Verification and screenshots
+
+[Версія з матеріалами / Content revision](https://github.com/famous37/orthotrauma-android/commit/af1b013f7dc1ee5692e21f13b8f92b814202d425) · [Android і браузер / Android and browser](https://github.com/famous37/orthotrauma-android/actions/runs/50596527092) · [Редакційна перевірка / Editorial checks](https://github.com/famous37/orthotrauma-android/actions/runs/50596527054)
+
+Перевірено компіляцію Kotlin, 91 модульний тест і Android lint. APK та AAB не створювали. Скриншоти зроблено в Chromium з локального офлайн-файлу. Перевірка на фізичному Android і незалежне клінічне рецензування ще потрібні.
+
+Kotlin compilation, 91 JVM tests and Android lint passed without packaging. The browser suite checked 71 routes in each of 12 language and screen configurations. Editorial checks covered all 24 guides in both languages at 320, 390, 768 and 1280 CSS pixels. Screenshots below are from the local offline HTML in Chromium. Physical Android verification and independent clinical review remain pending.
+
+| Екран / Screen | Джерело / Source · CC BY 4.0 |
+| --- | --- |
+| [Бічне плато · до й після фіксації](operative-series/uk-plateau.png) | [Frosch et al., Fig. 1 a–d, g–h](https://link.springer.com/article/10.1007/s00068-020-01422-0#Fig1) |
+| [Distal humeral shaft · before and after fixation](operative-series/en-distal-humerus.png) | [Li et al., Fig. 3 a–d](https://link.springer.com/article/10.1186/s12891-021-04954-7#Fig3) |
+| [Проксимальний відділ плечової кістки · операційні фото](operative-series/uk-proximal-humerus.png) | [Zhang et al., Fig. 1 c–f](https://link.springer.com/article/10.1186/s12893-021-01388-9#Fig1) |
+| [Patellar reduction · fluoroscopy and operative photographs](operative-series/en-patella.png) | [Z. Lin et al., Fig. 2 A–D](https://www.frontiersin.org/journals/surgery/articles/10.3389/fsurg.2022.955651/full#F2) |
+
+Перевірено також файл Interface-Offline з GitHub Actions. Вміст статей, атласу, посилань на інструменти та 41 клінічної ілюстрації збігається з ресурсами Android. Перевірка нових статей охопила 48 відкриттів та 240 показів клінічних ілюстрацій.
+
+The separate [offline image test](../qa/operative-images.cjs) ran on the extracted Interface-Offline artifact. It checks lazy decoding, document order, captions, source and licence links, horizontal overflow and absence of network requests in both languages at six viewport sizes. Run from the repository root with Playwright Core available. Set CHROME_BIN to the Chromium executable if needed.
+
+```sh
+node qa/operative-images.cjs web/OrthoTrauma-1.3.0-offline.html
+```
+
+Interface-Offline SHA-256 `06612696f0b987eb6590417e3c303a70de7849beccd75cb7029cada28f885361`
