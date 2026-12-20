@@ -63,7 +63,7 @@ jobs:
           suites=[ET.parse(p).getroot() for p in Path("app/build/test-results/testDebugUnitTest").glob("TEST-*.xml")]
           totals={k:sum(int(s.get(k,"0")) for s in suites) for k in ["tests","failures","errors","skipped"]}
           print("JUnit", totals)
-          assert totals["tests"]>=122 and not totals["skipped"] and not totals["failures"] and not totals["errors"]
+          assert totals["tests"]>=131 and not totals["skipped"] and not totals["failures"] and not totals["errors"]
           report = Path("app/build/reports/lint-results-debug.txt").read_text().strip()
           assert report == "No issues found.", report[:4000]
           xml = Path("app/build/reports/lint-results-debug.xml")
@@ -72,7 +72,7 @@ jobs:
               issues=[(i.get("id"),i.get("severity")) for i in lint.iter("issue")]
               assert lint.tag=="issues" and not issues, issues
           print("Lint PASS, no issues")
-          for name in ['ProcedureSafetyTest','GuideDirectoryTest','ClinicalInputSafetyTest','CatalogSearchTest']:
+          for name in ['ArticleMathTest','ProcedureSafetyTest','GuideDirectoryTest','ClinicalInputSafetyTest','CatalogSearchTest']:
               assert any(s.get("name","").endswith("."+name) and int(s.get("tests",0)) for s in suites), name
           PYTHON
       - name: Assemble the internal APK after tests
@@ -93,14 +93,14 @@ jobs:
           TOOLS="$ANDROID_HOME/build-tools/36.0.0"
           CERT=5de203fe3edd88344108d5889698418a588648f87bb8379c301f4c29619b4c6e
           mkdir -p dist/apk
-          APK=dist/apk/OrthoTrauma-1.3.0-internal.24.apk
+          APK=dist/apk/OrthoTrauma-1.3.0-internal.25.apk
           "$TOOLS/apksigner" sign --ks "$KEY" --ks-type PKCS12 --ks-key-alias orthotrauma --ks-pass env:ORTHO_KEYSTORE_PASSWORD --key-pass env:ORTHO_KEYSTORE_PASSWORD --v4-signing-enabled false --out "$APK" app/build/outputs/apk/release/app-release-unsigned.apk
           "$TOOLS/apksigner" verify --verbose --print-certs "$APK" | tee dist/apk/certificate.txt
           grep -iq "certificate SHA-256 digest: $CERT" dist/apk/certificate.txt
           "$TOOLS/aapt" dump badging "$APK" > "$RUNNER_TEMP/apk-info"
           head -n1 "$RUNNER_TEMP/apk-info" | tee dist/apk/package.txt
           grep -Fq "name='com.drshlemko.orthotrauma.internal'" dist/apk/package.txt
-          grep -Fq "versionCode='153' versionName='1.3.0-internal.24'" dist/apk/package.txt
+          grep -Fq "versionCode='154' versionName='1.3.0-internal.25'" dist/apk/package.txt
           unzip -p "$APK" assets/atlas.json | cmp - app/src/main/assets/atlas.json
           unzip -p "$APK" assets/library.json | cmp - app/src/main/assets/library.json
           for source in app/src/main/assets/meds/*; do
@@ -109,13 +109,13 @@ jobs:
           (cd dist/apk && sha256sum *.apk | tee SHA256SUMS.txt)
       - uses: actions/upload-artifact@v7
         with:
-          name: OrthoTrauma-1.3.0-internal.24-signed-APK
+          name: OrthoTrauma-1.3.0-internal.25-signed-APK
           path: dist/apk/*
           if-no-files-found: error
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: Android-checks-internal.24
+          name: Android-checks-internal.25
           path: |
             app/build/reports/
             app/build/test-results/testDebugUnitTest/TEST-*.xml
@@ -132,14 +132,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: ${{ fromJSON(contains(github.event.head_commit.message, '[compare-144]') && '["clinical","frames"]' || '["clinical"]') }}
+        suite: ${{ fromJSON(contains(github.event.head_commit.message, '[compare-144]') && '["clinical","frames","articles"]' || '["clinical","articles"]') }}
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
-          name: OrthoTrauma-1.3.0-internal.24-signed-APK
+          name: OrthoTrauma-1.3.0-internal.25-signed-APK
           path: candidate
       - uses: actions/setup-java@v5
         with:
@@ -153,13 +153,13 @@ jobs:
           path: previous
           run-id: 50645434442
           github-token: ${{ github.token }}
-      - name: Fetch the previous signed build for the 151 to 153 upgrade check
-        if: matrix.suite == 'clinical' && github.event_name == 'push' && contains(github.event.head_commit.message, '[upgrade-151]')
+      - name: Fetch the previous signed build for the 153 to 154 upgrade check
+        if: matrix.suite == 'clinical' && github.event_name == 'push' && contains(github.event.head_commit.message, '[upgrade-153]')
         uses: actions/download-artifact@v8
         with:
-          name: OrthoTrauma-1.3.0-internal.22-signed-APK
+          name: OrthoTrauma-1.3.0-internal.24-signed-APK
           path: upgrade
-          run-id: 50662364263
+          run-id: 50667313210
           github-token: ${{ github.token }}
       - name: Verify the signed artifact and exercise the offline reader on Android 15
         env:
@@ -168,7 +168,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          APK=candidate/OrthoTrauma-1.3.0-internal.24.apk
+          APK=candidate/OrthoTrauma-1.3.0-internal.25.apk
           (cd candidate && sha256sum -c SHA256SUMS.txt)
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
           IMAGE='system-images;android-35;default;x86_64'
@@ -203,7 +203,11 @@ jobs:
           # Keep the display profile stable through the first hardware-accelerated frame.
           sleep 5
           if [[ "$BACKEND" == "swangle" ]]; then
-            adb shell wm size 1080x2404
+            if [[ "$SUITE" == "articles" ]]; then
+              adb shell wm size reset
+            else
+              adb shell wm size 1080x2404
+            fi
             adb shell wm density 432
             gestures=com.android.internal.systemui.navbar.gestural
             if adb shell cmd overlay list | grep -F "$gestures"; then
@@ -213,18 +217,22 @@ jobs:
             adb shell wm size 810x1800
             adb shell wm density 324
           fi
+          if [[ "$SUITE" == "articles" ]]; then
+            mkdir -p screen-check
+            python3 qa/reader_display.py
+          fi
           adb shell dumpsys window displays | grep -E 'DisplayCutout|InsetsSource.*(navigationBars|statusBars)' >clinical-screens/profile.txt || true
           if [[ "$SUITE" == "frames" ]]; then
             echo '4213a0fe85994be1e547d23042698f8effe47348db3bcc77c0c5e64d7f2a08c2  previous/OrthoTrauma-1.3.0-internal.15.apk' | sha256sum -c -
           else
             if [[ -d upgrade ]]; then
-              echo 'ae7c5a3d25fef2861adab53b1647c28e5d95f9ce3de5a99d65982ba408455656  upgrade/OrthoTrauma-1.3.0-internal.22.apk' | sha256sum -c -
-              adb install upgrade/OrthoTrauma-1.3.0-internal.22.apk
-              adb shell dumpsys package com.drshlemko.orthotrauma.internal | grep 'versionCode=151 '
+              echo '756c249eae1ecbc1b16205de23d2efd90f0677aaf27df75e3688cc7fc862ee33  upgrade/OrthoTrauma-1.3.0-internal.24.apk' | sha256sum -c -
+              adb install upgrade/OrthoTrauma-1.3.0-internal.24.apk
+              adb shell dumpsys package com.drshlemko.orthotrauma.internal | grep 'versionCode=153 '
             fi
             adb install -r "$APK"
-            adb shell dumpsys package com.drshlemko.orthotrauma.internal | grep 'versionCode=153 '
-            if [[ -d upgrade ]]; then echo 'PASS signed upgrade 151 to 153'; fi
+            adb shell dumpsys package com.drshlemko.orthotrauma.internal | grep 'versionCode=154 '
+            if [[ -d upgrade ]]; then echo 'PASS signed upgrade 153 to 154'; fi
           fi
           adb logcat -c
           adb logcat -s AndroidRuntime:E libc:F OpenGLRenderer:W HWUI:W ActivityTaskManager:I >clinical-screens/render.log &
@@ -235,18 +243,27 @@ jobs:
           adb shell cmd connectivity airplane-mode enable
           if [[ "$SUITE" == "frames" ]]; then
             python3 -u qa/frame_compare.py
+          elif [[ "$SUITE" == "articles" ]]; then
+            python3 -u qa/article_device.py
           else
             python3 -u qa/clinical_device.py
           fi
       - uses: actions/upload-artifact@v7
         if: always() && matrix.suite == 'frames'
         with:
-          name: Frame-comparison-144-153
+          name: Frame-comparison-144-154
           path: frames/
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v7
         if: always() && matrix.suite == 'clinical'
         with:
-          name: Clinical-reader-Android-153
+          name: Clinical-reader-Android-154
           path: clinical-screens/
+          if-no-files-found: ignore
+
+      - uses: actions/upload-artifact@v7
+        if: always() && matrix.suite == 'articles'
+        with:
+          name: Article-tools-Android-154
+          path: screen-check/
           if-no-files-found: ignore
