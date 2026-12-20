@@ -1,0 +1,22 @@
+name: Public Web smoke test
+on:
+  push:
+    branches: [editorial/1.3-illustrated-guides]
+    paths: ['.github/workflows/public-web-157.yml']
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check public routes without cookies
+        run: |
+          failed=0
+          for path in '' 'about/index.html' 'about/' 'about/home-uk.png' 'sw.js' 'library.js' 'clinical.js'; do
+            curl -LsS --max-time 25 -w "route=$path %{http_code} %{content_type} %{size_download} %{url_effective}\n" "https://orthotrauma.leftolm5.chatgpt.site/$path" -o /tmp/response || failed=1
+            case "$path" in
+              about/index.html|about/) grep -q 'class="primary"' /tmp/response || failed=1 ;;
+              '') grep -q 'clinical.js' /tmp/response || failed=1 ;;
+            esac
+          done
+          exit "$failed"
