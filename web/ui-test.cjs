@@ -36,7 +36,14 @@ async function exercise(browser,url,standalone){
   page.on('request',r=>{
     if(/^https?:/.test(r.url()) && !r.url().startsWith('http://127.0.0.1:'))externalRequests.push(r.url());
   });
-  const click = css=>page.locator(css).first().click();
+  const click = async css=>{
+    if(css==='#actions'||css==='#language'||css.startsWith('nav a')){
+      // Reveal the glass bars with the same short reversal used on a phone.
+      await page.evaluate(()=>{if(document.body.classList.contains('dock-away'))scrollBy(0,-72)});
+      await page.waitForSelector('body:not(.dock-away)');
+    }
+    await page.locator(css).first().click();
+  };
   const nav = async route=>{
     // The atlas and home both have a search input. Wait for hashchange to
     // replace the previous view before filling the new page's field.
@@ -322,7 +329,7 @@ async function exercise(browser,url,standalone){
     await check(0,'radius');
     assert.equal(await page.locator('.comparison').count(),0);
     assert.equal(await page.locator('.result strong').count(),0);
-    await score(1);await click('.result button');await click('.toolbar button:last-child');
+    await score(1);await click('.result button');await click('.score-reset');
     assert.equal(await page.locator('.comparison').count(),0);
     assert.equal(await page.locator('input:checked').count(),0);
     await check(0,'tibia');await score(2);

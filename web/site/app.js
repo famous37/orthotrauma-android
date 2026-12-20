@@ -684,7 +684,7 @@ function updateReader(){
 }
 let readerFrame=0;
 function scheduleReader(){
- if(readerFrame || !$('main').querySelector('.reader-tools'))return;
+ if(readerFrame || $('main').dataset.view!=='reader')return;
  readerFrame=requestAnimationFrame(()=>{readerFrame=0;updateReader()});
 }
 window.addEventListener('resize',scheduleReader);
@@ -1191,6 +1191,24 @@ function rustComparison(out,c,ready){
   }));
  }
 }
+// Measure the actual label including its widest possible count. A change from
+// 9 to 10 answers must never change the height of the first form row.
+function fitScoreTitle(meter){
+ if(!meter?.isConnected)return;
+ const head=meter.closest('.score-tools');
+ const intro=head.nextElementSibling.querySelector('div');
+ const name=head.parentElement.querySelector('h1'),values=meter.querySelector('.score-values');
+ const count=meter.querySelector('.score-count');
+ if(meter.fitWidth===meter.clientWidth)return;
+ meter.fitWidth=meter.clientWidth;
+ if(name.parentElement!==values)values.prepend(name);
+ const inline=name.offsetWidth+count.offsetWidth+10<=meter.clientWidth;
+ if(!inline)intro.prepend(name);
+ head.classList.toggle('inline-title',inline);
+}
+const scoreSize=typeof ResizeObserver==='function'
+ ?new ResizeObserver(entries=>{for(const entry of entries)fitScoreTitle(entry.target)}):null;
+
 function calculator(m,id,fromDuty=false){
  const c=all.find(x=>x.id===id);
  if(!c){resetCalculator();calculators(m);return}
@@ -1206,11 +1224,23 @@ function calculator(m,id,fromDuty=false){
  out.setAttribute('aria-live','polite');
  const controls=[];
  form.onsubmit=e=>{e.preventDefault();if(!jump.disabled)jump.click()};
- const head=append(h('div',null,'toolbar'),fromDuty?dutyBack():backLink(t('Калькулятори','Calculators'),'#calculators'),
-  star(id,c.title),iconButton('ic_reload',t('Скинути','Reset'),()=>{resetCalculator(c);render()}));
+ const reset=iconButton('ic_reload',t('Скинути','Reset'),()=>{
+  resetCalculator(c);render();
+  window.scrollTo(0,0);
+  m.querySelector('h1').focus({preventScroll:true});
+ });
+ reset.classList.add('score-reset');
+ const meter=append(h('div',null,'score-meter'),append(h('div',null,'score-values'),status),progress);
+ // Keep the same four controls as the native form, also when the result is unavailable.
+ const head=append(h('div',null,'toolbar score-tools'),fromDuty?dutyBack():backLink(t('Калькулятори','Calculators'),'#calculators'),
+  append(h('div',null,'score-progress'),meter,jump),star(id,c.title),reset);
+ const heading=h('h1',c.title);
+ heading.tabIndex=-1;
  const title=append(h('div',null,'tool-intro'),append(h('span',null,'tool-icon'),image(iconMap[id])),
-  append(h('div'),h('h1',c.title),h('p',l(c.subtitle))));
- append(m,head,title,h('p',l(c.purpose),'purpose'),append(h('div',null,'score-progress'),progress,status,jump));
+  append(h('div'),heading,h('p',l(c.subtitle))));
+ append(m,head,title,h('p',l(c.purpose),'purpose'));
+ status.style.minWidth=(String(progress.max).length*2+2)+'ch';
+ scoreSize?.observe(meter);
  m.append(append(h('details'),h('summary',t('Приклад розрахунку','Worked example')),h('p',l(c.example))));
  function update(){
   const r=api.calculate(id,draft.slice(),lang);
@@ -1273,6 +1303,7 @@ function calculator(m,id,fromDuty=false){
  for(const s of c.sources)append(refs,append(h('p'),link(s.label,s.url)));
  m.append(refs);
  update();
+ fitScoreTitle(meter);
 }
 
 function settings(m){
@@ -1372,12 +1403,13 @@ for(const region of [$('nav'),document.querySelector('header')]){
 // Correct obscured text fields on focus or resize, never while the user scrolls.
 let fieldFrame=0;
 function protectField(){
- if(fieldFrame||!document.activeElement?.matches('main input:is([type=search],[type=text],[type=date])'))return;
+ if(fieldFrame||!document.activeElement?.matches('main input:is([type=search],[type=text],[type=date]),.score-form select'))return;
  fieldFrame=requestAnimationFrame(()=>{
   fieldFrame=0;
   const field=document.activeElement,view=window.visualViewport;
-  if(!field?.matches('main input') || (view?.scale||1)>1.01)return;
-  const top=Math.max(view?.offsetTop||0,document.querySelector('header').getBoundingClientRect().bottom)+8;
+  if(!field?.matches('main input,.score-form select') || (view?.scale||1)>1.01)return;
+  const head=document.querySelector('.score-tools')||document.querySelector('header');
+  const top=Math.max(view?.offsetTop||0,head.getBoundingClientRect().bottom)+8;
   const bottom=Math.min($('nav').getBoundingClientRect().top,
     (view?.offsetTop||0)+(view?.height||innerHeight))-8;
   const rect=field.getBoundingClientRect();
@@ -1386,6 +1418,7 @@ function protectField(){
  });
 }
 document.addEventListener('focusin',protectField);
+if(!scoreSize)window.addEventListener('resize',()=>fitScoreTitle(document.querySelector('.score-meter')));
 window.addEventListener('resize',protectField);
 window.visualViewport?.addEventListener('resize',protectField);
 
@@ -1394,7 +1427,7 @@ window.visualViewport?.addEventListener('resize',protectField);
 let settingsVisit=null;
 function captureVisit(source){
  const main=$('main');
- const edge=(main.querySelector('.reader-tools')||document.querySelector('header')).getBoundingClientRect().bottom+12;
+ const edge=(main.querySelector('.reader-tools,.score-tools')||document.querySelector('header')).getBoundingClientRect().bottom+12;
  const blocks=main.querySelectorAll('article > *,form > fieldset,.atlas-surface,.result');
  const block=Array.from(blocks).findIndex(el=>el.getBoundingClientRect().bottom>edge);
  const rect=blocks[block]?.getBoundingClientRect();
@@ -1411,7 +1444,7 @@ function resumeVisit(visit){
   const node=main.querySelectorAll('article > *,form > fieldset,.atlas-surface,.result')[visit.block];
   if(node){
    const rect=node.getBoundingClientRect();
-   const edge=(main.querySelector('.reader-tools')||document.querySelector('header')).getBoundingClientRect().bottom+12;
+   const edge=(main.querySelector('.reader-tools,.score-tools')||document.querySelector('header')).getBoundingClientRect().bottom+12;
    y=scrollY+rect.top+Math.max(0,visit.fraction)*rect.height-edge;
   }
  }
@@ -1434,6 +1467,7 @@ document.addEventListener('click',e=>{
 function render(){
  appearance();
  const hash=location.hash.slice(1)||'home',m=$('main');
+ scoreSize?.disconnect();
  const fromDuty=hash.startsWith('duty/');
  const route=fromDuty?hash.slice(5):hash;
  m.querySelector('dialog[open]')?.close();
@@ -1445,7 +1479,7 @@ function render(){
  const page=route.startsWith('atlas/')?'atlas':route.startsWith('calc/')?'calculators':route.startsWith('article/')?'library':route;
  m.dataset.view=route.startsWith('article/')?'reader':route.startsWith('calc/')?'tool':route.startsWith('atlas/')?'classification':page;
  if(page!=='saved'&&page!=='settings')removedBookmark=null;
- resetDock(m.dataset.view==='reader');
+ resetDock(m.dataset.view==='reader'||m.dataset.view==='tool');
  nav(fromDuty||['atlas','duty','exam','library'].includes(page)?'home':page);
  document.querySelector('.skip').textContent=t('До вмісту','Skip to content');
  $('language').textContent=lang==='uk'?'UA':'EN';

@@ -139,6 +139,72 @@ async function savedChecks(page,go,settle,capture){
   await page.evaluate(()=>scrollTo(0,0));
 }
 
+async function calculatorChrome(page,go,settle,capture){
+  await go('calc/abi','main[data-view=tool] .score-tools');
+  await settle();
+  const fields=page.locator('.score-form fieldset input');
+  assert.equal(await fields.count(),4);
+  const check=async (hidden,progress)=>{
+    await page.waitForSelector(hidden?'body.dock-away':'body:not(.dock-away)');
+    await settle();
+    const r=await page.evaluate(()=>{
+      const rect=s=>document.querySelector(s).getBoundingClientRect();
+      const bar=rect('.score-tools'), header=rect('header .actions'), dock=rect('#nav');
+      const intro=rect('.tool-intro'), meter=rect('.score-meter');
+      return {barTop:bar.top,barBottom:bar.bottom,headEnd:header.bottom,footStart:dock.top,
+        pageHeight:document.documentElement.scrollHeight,formTop:rect('.score-form').top+scrollY,
+        cardTop:intro.top+scrollY,controls:meter.top>=bar.top&&meter.bottom<=bar.bottom,
+        progress:document.querySelector('.score-count').textContent,
+        mist:['::before','::after'].map(p=>getComputedStyle(document.body,p).opacity)};
+    });
+    assert.equal(r.progress,progress);
+    assert.ok(r.controls,JSON.stringify(r));
+    if(hidden){
+      assert.ok(Math.abs(r.barTop-4)<1 && r.headEnd<=0 && r.footStart>=page.viewportSize().height-1,JSON.stringify(r));
+      assert.deepEqual(r.mist,['0','0']);
+    }else{
+      assert.ok(r.headEnd<=r.barTop && r.cardTop>=r.barBottom+8,JSON.stringify(r));
+    }
+    return r;
+  };
+  const initial=await check(false,'0 / 4');
+  await capture('abi');
+  await page.evaluate(()=>scrollBy(0,document.querySelector('.score-form').getBoundingClientRect().top-76));
+  const compact=await check(true,'0 / 4');
+  assert.equal(compact.formTop,initial.formTop);
+  assert.equal(compact.pageHeight,initial.pageHeight);
+  await capture('abi-focus');
+  await page.evaluate(()=>scrollBy(0,-75));
+  const reverse=await check(false,'0 / 4');
+  assert.equal(reverse.formTop,initial.formTop);
+  await page.evaluate(()=>scrollBy(0,75));
+  await check(true,'0 / 4');
+  for(const [i,n] of [115,105,120,125].entries())await fields.nth(i).fill(String(n));
+  const jump=page.locator('.score-progress button');
+  assert.ok(await jump.isEnabled());
+  assert.equal(await page.textContent('.score-count'),'4 / 4');
+  await jump.click();
+  await page.waitForSelector('.result.ready:focus');
+  await settle();
+  assert.match(await page.textContent('.result strong'),/0[.,]92/);
+  const visibility=await page.evaluate(()=>{
+    const rect=s=>document.querySelector(s).getBoundingClientRect();
+    return [rect('.score-tools').bottom,rect('.result strong').top,
+      rect('.result strong').bottom,Math.min(innerHeight,rect('#nav').top)];
+  });
+  assert.ok(visibility[1]>=visibility[0] && visibility[2]<=visibility[3],JSON.stringify(visibility));
+  await capture('abi-result');
+  await page.locator('.score-reset').click();
+  await check(false,'0 / 4');
+  assert.ok(await fields.evaluateAll(nodes=>nodes.every(input=>input.value==='')));
+  assert.equal(await page.evaluate(()=>scrollY),0);
+  await page.locator('.score-tools .back-link').click();
+  await page.waitForSelector('main[data-view=calculators] .entry-row');
+  await page.evaluate(()=>scrollBy(0,500));
+  await settle();
+  assert.equal(await page.locator('body.dock-away').count(),0);
+}
+
 async function exercise(page,width,height,capture) {
   const go=async(route,selector)=>{
     await page.evaluate(r=>{location.hash=r},route);
@@ -150,6 +216,7 @@ async function exercise(page,width,height,capture) {
       .map(a=>a.finished.catch(()=>{})));
     await new Promise(requestAnimationFrame);
   });
+  await calculatorChrome(page,go,settle,capture);
   await go('calc/shock','form fieldset input');
   const inputs=page.locator('form fieldset input'),jump=page.locator('.score-progress button');
   const top=()=>inputs.last().evaluate(e=>e.getBoundingClientRect().top+scrollY);
@@ -164,7 +231,7 @@ async function exercise(page,width,height,capture) {
     await page.waitForFunction(()=>{
       const rect=document.activeElement.getBoundingClientRect();
       return document.activeElement.matches('form input') &&
-        rect.top>=document.querySelector('header').getBoundingClientRect().bottom &&
+        rect.top>=document.querySelector('.score-tools').getBoundingClientRect().bottom &&
         rect.bottom<=document.querySelector('#nav').getBoundingClientRect().top;
     });
     await page.setViewportSize({width,height});
@@ -175,7 +242,7 @@ async function exercise(page,width,height,capture) {
   await settle();
   assert.ok(await page.evaluate(()=>{
     const result=document.querySelector('.result strong').getBoundingClientRect();
-    return result.top>=document.querySelector('header .actions').getBoundingClientRect().bottom &&
+    return result.top>=document.querySelector('.score-tools').getBoundingClientRect().bottom &&
            result.bottom<=document.querySelector('#nav').getBoundingClientRect().top;
   }),'Result behind app chrome');
   await capture('result');
@@ -269,6 +336,18 @@ async function exercise(page,width,height,capture) {
   await settle();
   await safe('.reader-tools');
   await safe('#nav');
+  await go('calc/abi','.score-tools');
+  await settle();
+  await safe('.score-tools');
+  await page.evaluate(()=>scrollBy(0,300));
+  await page.waitForSelector('body.dock-away');
+  await settle();
+  await safe('.score-tools');
+  await page.evaluate(()=>scrollBy(0,-80));
+  await page.waitForSelector('body:not(.dock-away)');
+  await settle();
+  await safe('.score-tools');
+  await safe('#nav');
 }
 
 async function scaleSweep(page){
@@ -327,8 +406,16 @@ async function audit(browser,lang,[width,height,font,theme]) {
       const main=document.querySelector('main');
       const rect=s=>document.querySelector(s).getBoundingClientRect();
       const header=rect('header .actions'), dock=rect('#nav');
-      const clips=[...main.querySelectorAll('button,a,h1,h2,legend,label,fieldset')]
+      const clips=[...main.querySelectorAll('button,a,h1,h2,legend,label,fieldset,.score-values')]
         .filter(e=>e.clientWidth && e.scrollWidth>e.clientWidth+2).map(e=>e.textContent.slice(0,45));
+      if(route.startsWith('calc/')){
+        const score=rect('.score-tools'), intro=rect('.tool-intro');
+        const actions=[...main.querySelectorAll('.score-tools :is(a,button)')].map(n=>n.getBoundingClientRect());
+        if(actions.length!==4||actions.some((r,i)=>r.width<47||r.height<47||r.top<score.top||
+          r.bottom>score.bottom||r.left<score.left||r.right>score.right||
+          (i && r.left<actions[i-1].right-1)))clips.push('overlapping controls');
+        if(intro.top<score.bottom+8 || score.height>64)clips.push('calculator bar');
+      }
       return {view:main.dataset.view,overflow:document.documentElement.scrollWidth-innerWidth,
         heading:main.querySelector('h1')?.textContent,clips,
         covered:main.firstElementChild.getBoundingClientRect().top<header.bottom-1,
