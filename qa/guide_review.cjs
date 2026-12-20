@@ -7,7 +7,7 @@ const series=a=>a.studies??(a.imaging?[a.imaging]:[]);
 const data=JSON.parse(fs.readFileSync('app/src/main/assets/library.json','utf8'));
 const {execFileSync}=require('node:child_process');
 const art=JSON.parse(execFileSync('python3',['-c',"from web.guide_art import guide_art; import json;print(json.dumps(guide_art('app/src/main/res/drawable')))"]));
-const studies=JSON.parse(execFileSync('python3',['-c',"from web.guide_art import study_art; import json;print(json.dumps(study_art('app/src/main/res/drawable-nodpi')))"],{maxBuffer:8*1024*1024}));
+const studies=JSON.parse(execFileSync('python3',['-c',"from web.guide_art import study_art; import json;print(json.dumps(study_art('app/src/main/res/drawable-nodpi')))"],{maxBuffer:16*1024*1024}));
 const vectors=JSON.parse(execFileSync('python3',['-c',"from web.guide_art import ui_icons; import json;print(json.dumps(ui_icons('app/src/main/res/drawable')))"]));
 const logo=fs.readFileSync('app/src/main/res/drawable-nodpi/brand_tree.png').toString('base64');
 const shell=fs.readFileSync('web/site/index.html','utf8').replace(/<head>[^]*?<\/head>/,'').replace('brand.png','data:image/png;base64,'+logo);
@@ -22,7 +22,7 @@ fs.mkdirSync('review',{recursive:true});
    page.on('pageerror',e=>errors.push(e.message));
    page.on('request',r=>{if(/^https?:/.test(r.url()))errors.push(r.url())});
    const check=async label=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),label);
-   for(const [stage,count] of [['01',3],['02',4],['03',5],['04',4],['05',4],['06',4],['all',24]]){
+   for(const [stage,count] of [['01',3],['02',4],['03',5],['04',4],['05',4],['06',4],['07',3],['all',27]]){
     await page.goto(pathToFileURL('docs/OrthoTrauma-guides-'+stage+'.html').href);
     await page.evaluate(s=>document.documentElement.style.fontSize=s*100+'%',scale);
     await page.evaluate(()=>document.querySelectorAll('details').forEach(n=>n.open=true));
@@ -37,7 +37,7 @@ fs.mkdirSync('review',{recursive:true});
     }).map(n=>n.textContent));
     assert.deepEqual(brokenNumbers,[],'Contents numbers must fit on a single line');
     if(stage==='all'){
-     assert.equal(await page.locator('nav h2').count(),12);
+     assert.equal(await page.locator('nav h2').count(),14);
      const titles=await page.locator('#uk article h2').allTextContents();
      assert.deepEqual(titles.sort(),data.articles.map(a=>a.title.uk).sort());
      if(width<=390)for(const lang of ['uk','en']){
@@ -62,7 +62,7 @@ fs.mkdirSync('review',{recursive:true});
         assert.ok((await panel.textContent()).includes(im.impression[lang]));
       }
       assert.equal(await article.locator('aside details p').textContent(),src.case.answer[lang]);
-      assert.deepEqual(await article.locator('details a').evaluateAll(ns=>ns.map(n=>n.getAttribute('href'))),src.sources.map(s=>s.url));
+      assert.deepEqual(await article.locator(':scope > details a').evaluateAll(ns=>ns.map(n=>n.getAttribute('href'))),src.sources.map(s=>s.url));
       assert.deepEqual(await article.locator('strong').allTextContents(),src.sections.flatMap(s=>(s.emphasis||[]).map(p=>p[lang])));
       assert.equal(await article.locator('aside > p').textContent(),src.case.question[lang]);
       assert.deepEqual(await article.locator('figcaption li').allTextContents(),
@@ -80,11 +80,11 @@ fs.mkdirSync('review',{recursive:true});
    await page.evaluate(s=>document.documentElement.style.fontSize=s*100+'%',scale);
    await page.evaluate(()=>document.querySelectorAll('details').forEach(n=>n.open=true));
    await check('operative review');
-   assert.equal(await page.locator('article').count(),48);
-   assert.equal(await page.locator('article h3[id]').count(),96);
-   assert.equal(await page.locator('article figure svg').count(),88);
+   assert.equal(await page.locator('article').count(),54);
+   assert.equal(await page.locator('article h3[id]').count(),108);
+   assert.equal(await page.locator('article figure svg').count(),102);
    assert.equal(await page.locator('article aside,script').count(),0);
-   assert.equal(await page.locator('article .study img').count(),40);
+   assert.equal(await page.locator('article .study img').count(),68);
    assert.deepEqual(await page.evaluate(()=>Array.from(document.querySelectorAll('a[href^="#"]'))
      .filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash)),[]);
    for(const locale of ['uk','en']){
@@ -96,16 +96,17 @@ fs.mkdirSync('review',{recursive:true});
    await page.goto(pathToFileURL('docs/OrthoTrauma-techniques.html').href);
    await page.evaluate(s=>document.documentElement.style.fontSize=s*100+'%',scale);
    await check('techniques');
-   assert.equal(await page.locator('article figure svg').count(),88);
+   assert.equal(await page.locator('article figure svg').count(),102);
    assert.equal(await page.locator('script').count(),0);
-   assert.equal(await page.locator('article .study img').count(),40);
+   assert.equal(await page.locator('article .study img').count(),68);
    assert.deepEqual(await page.evaluate(()=>Array.from(document.querySelectorAll('a[href^="#"]'))
      .filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash)),[]);
    for(const locale of ['uk','en']){
      const other=locale==='uk'?'en':'uk';
      const cases=['acute-compartment-syndrome','child-supracondylar-fracture','distal-radius','tibial-rust',
                   'ankle-fracture','septic-joint','dislocations','spine',
-                  'patella-transverse', 'distal-humeral-shaft', 'proximal-humerus', 'lateral-tibial-plateau'];
+                  'patella-transverse', 'distal-humeral-shaft', 'proximal-humerus', 'lateral-tibial-plateau',
+                  'olecranon', 'calcaneus', 'bennett'];
      assert.equal(await page.locator('#'+locale+' article').count(),cases.length);
      for(let i=1;i<=cases.length;i++){
        const article=page.locator('#'+locale+'-'+i);
@@ -384,7 +385,7 @@ fs.mkdirSync('review',{recursive:true});
    assert.equal(await page.locator('.guide-case details p').textContent(),data.articles[0].case.answer.uk);
    assert.ok(await page.locator('.guide-case details p').isVisible());
    assert.deepEqual(errors,[]);
-   console.log('PASS',width,scale,theme,'both languages, all 24 source articles and editorial proof');
+   console.log('PASS',width,scale,theme,'both languages, all 27 source articles and editorial proof');
    await page.close();
   }
  } finally {await browser.close()}

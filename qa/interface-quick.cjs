@@ -90,7 +90,7 @@ async function exercise(browser,lang,theme){
  await q('.compare-images').click();
  const pair=q('.paired .study-scroll');
  assert.equal(await pair.count(),2);
- assert.equal(await q('.image-choice option').count(),100);
+ assert.equal(await q('.image-choice option').count(),125);
  await q('.image-choice').selectOption('study_radius');
  await page.setViewportSize({width:844,height:390});
  await page.evaluate(()=>Promise.all([...document.querySelectorAll('.paired img')].map(i=>i.decode())));
@@ -166,7 +166,7 @@ async function exercise(browser,lang,theme){
  await q('[data-tool-pin=abi]').click();
  assert.deepEqual(await value('pins'),['rust']);
  assert.deepEqual(errors,[]);
- console.log('PASS',lang,theme,'10 quick actions, 100 alternative images, reading delta',restored-y);
+ console.log('PASS',lang,theme,'10 quick actions, 125 alternative images, reading delta',restored-y);
  await page.close();
 }
 async function verifyQuickActions(browser){

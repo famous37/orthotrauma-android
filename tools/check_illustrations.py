@@ -24,6 +24,19 @@ index.update({
     'nsti': ('guide_fascia',4),
     'tibial-rust': ('guide_rust',3),
 })
+index.update({
+    'femoral-neck': ('guide_hip_neck', 4),
+    'trochanteric-fracture': ('guide_hip_troch', 4),
+    'clavicle-shaft': ('guide_clavicle', 4),
+    'scaphoid-fracture': ('guide_scaphoid', 4),
+    'olecranon': ('guide_olecranon', 4),
+    'patella-transverse': ('guide_patella_loop', 4),
+    'distal-humeral-shaft': ('guide_humerus_radial', 4),
+    'proximal-humerus': ('guide_humerus_calcar', 4),
+    'lateral-tibial-plateau': ('guide_plateau_raft', 4),
+    'calcaneus': ('guide_calcaneus_sinus', 4),
+    'bennett': ('guide_bennett_wires', 4),
+})
 series={
     'femoral-neck': ['study_neck_ap', 'study_neck_ct', 'study_neck_fix'],
     'trochanteric-fracture': ['study_troch_ap', 'study_troch_body', 'study_troch_ct'],
@@ -31,6 +44,9 @@ series={
     'scaphoid-fracture': ['study_scaph_ap', 'study_scaph_late', 'study_scaph_arrow'],
 }
 photo_procedures={
+    'olecranon': ['study_ole_fracture', 'study_ole_plate', 'study_ole_position', 'study_ole_wire', 'study_ole_follow'],
+    'calcaneus': ['study_calc_in', 'study_calc_lift', 'study_calc_lag', 'study_calc_plate', 'study_calc_out'],
+    'bennett': ['study_ben_base', 'study_ben_step', 'study_ben_pins', 'study_ben_check'],
     'patella-transverse': ['study_pat_step', 'study_pat_reduce', 'study_pat_bend', 'study_pat_loop', 'study_pat_fix'],
     'distal-humeral-shaft': ['study_shaft_in', 'study_shaft_map', 'study_shaft_nerve', 'study_shaft_out'],
     'proximal-humerus': ['study_ph_ct', 'study_ph_tag', 'study_ph_med', 'study_ph_lat', 'study_ph_fix', 'study_ph_avn'],
@@ -64,7 +80,7 @@ for a in data['articles']:
                 raw=section['body'][lang]
                 assert raw.count(phrase)==1 and raw.index(phrase)>=end,(a["id"],phrase)
                 end=raw.index(phrase)+len(phrase)
-    expected=[] if a['id'] in series else [index[a['id']]]
+    expected=[index[a['id']]]
     steps=[s for s in a['sections'] if 'step' in s]
     if a['id'] in procedures or a['id'] in photo_procedures:
         if a['id'] in procedures:
@@ -92,6 +108,9 @@ for a in data['articles']:
     assert len({s['url'].lower() for s in a['sources']})==len(a['sources'])
     for f in figures:
         assert f['id'] in art and f['id'] not in ids
+        points=f['markers']
+        assert len(points)==len(f['legend'])==len({tuple(xy) for xy in points})
+        assert all(len(xy)==2 and all(0<x<1 for x in xy) for xy in points),f['id']
         assert '"'+f['id']+'" -> R.drawable.'+f['id'] in reader
         for label in [f['title'],f['alt'],*f['legend']]:check(label)
         for lang in ('uk','en'):
@@ -100,8 +119,8 @@ for a in data['articles']:
     for label in a['case'].values():check(label)
     assert all(q.endswith('?') for q in a['case']['question'].values())
 assert ids==set(art) and len(ids)==len(index)+sum(map(len,procedures.values()))
-assert {a['id'] for a in data['articles']}==set(index)|set(series)
-print('PASS',len(index)+len(series),'guides,',len(ids),'figures,',sum(len(s['figure']['legend']) for a in data['articles'] for s in a['sections'] if 'figure' in s),'landmarks')
+assert {a['id'] for a in data['articles']}==set(index) and set(series)<=set(index)
+print('PASS',len(index),'guides,',len(ids),'figures,',sum(len(s['figure']['legend']) for a in data['articles'] for s in a['sections'] if 'figure' in s),'landmarks')
 
 # Check translated numeric tokens, not clinical validity. Keep dose and time
 # order in stages 3 and 4 so swapped values cannot silently pass a set comparison.

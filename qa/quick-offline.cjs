@@ -68,7 +68,7 @@ async function exercise(browser,lang,origin){
     viewer.querySelector('.compare-images').click();
     const select=viewer.querySelector('.image-choice');
     const options=Array.from(select.options,o=>o.value);
-    verify(options.length===100&&!options.includes(own)&&new Set(options).size===100,'alternative images');
+    verify(options.length===125&&!options.includes(own)&&new Set(options).size===125,'alternative images');
     verify(viewer.querySelectorAll('.paired img').length===2,'pair');
     if(guide.studies){
      const siblings=images.map(im=>im.dataset.image).filter(id=>id!==own);
@@ -88,8 +88,8 @@ async function exercise(browser,lang,origin){
   verify(recent.length===12&&new Set(recent).size===12,'history cap');
   return {pictures,unique:ids.size,links};
  });
- assert.equal(report.unique,101);
- assert.equal(report.pictures,101);
+ assert.equal(report.unique,126);
+ assert.equal(report.pictures,126);
  assert.equal(report.links,await page.evaluate(()=>Object.values(orthoShortcuts).flat().length));
  assert.equal(await q('dialog').count(),0);
  page.once('dialog',d=>d.accept());

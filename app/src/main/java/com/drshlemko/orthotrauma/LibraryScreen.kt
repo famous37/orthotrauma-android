@@ -78,6 +78,20 @@ internal data class GuideStudy(
 
 private fun JSONObject.study(): GuideStudy? {
     val drawable = when (getString("id")) {
+        "study_ole_fracture" -> R.drawable.study_ole_fracture
+        "study_ole_plate" -> R.drawable.study_ole_plate
+        "study_ole_position" -> R.drawable.study_ole_position
+        "study_ole_wire" -> R.drawable.study_ole_wire
+        "study_ole_follow" -> R.drawable.study_ole_follow
+        "study_calc_in" -> R.drawable.study_calc_in
+        "study_calc_lift" -> R.drawable.study_calc_lift
+        "study_calc_lag" -> R.drawable.study_calc_lag
+        "study_calc_plate" -> R.drawable.study_calc_plate
+        "study_calc_out" -> R.drawable.study_calc_out
+        "study_ben_base" -> R.drawable.study_ben_base
+        "study_ben_step" -> R.drawable.study_ben_step
+        "study_ben_pins" -> R.drawable.study_ben_pins
+        "study_ben_check" -> R.drawable.study_ben_check
         "study_elbow" -> R.drawable.study_elbow
         "study_radius" -> R.drawable.study_radius
         "study_ankle" -> R.drawable.study_ankle
@@ -197,6 +211,17 @@ private fun JSONObject.plate(): GuidePlate? {
         "guide_radius_plate" -> R.drawable.guide_radius_plate
         "guide_radius_tangent" -> R.drawable.guide_radius_tangent
         "guide_radius_tilt" -> R.drawable.guide_radius_tilt
+        "guide_hip_neck" -> R.drawable.guide_hip_neck
+        "guide_hip_troch" -> R.drawable.guide_hip_troch
+        "guide_clavicle" -> R.drawable.guide_clavicle
+        "guide_scaphoid" -> R.drawable.guide_scaphoid
+        "guide_olecranon" -> R.drawable.guide_olecranon
+        "guide_patella_loop" -> R.drawable.guide_patella_loop
+        "guide_humerus_radial" -> R.drawable.guide_humerus_radial
+        "guide_humerus_calcar" -> R.drawable.guide_humerus_calcar
+        "guide_plateau_raft" -> R.drawable.guide_plateau_raft
+        "guide_calcaneus_sinus" -> R.drawable.guide_calcaneus_sinus
+        "guide_bennett_wires" -> R.drawable.guide_bennett_wires
         "guide_ac_cage" -> R.drawable.guide_ac_cage
         "guide_ac_disc" -> R.drawable.guide_ac_disc
         "guide_ac_gap" -> R.drawable.guide_ac_gap

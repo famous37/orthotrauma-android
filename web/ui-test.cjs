@@ -89,7 +89,7 @@ async function exercise(browser,url,standalone){
     }
     assert.equal(await page.getAttribute('html','lang'),locale.slice(0,2));
     assert.equal(await page.evaluate(()=>globalThis.orthoClinical.catalog.flatMap(g=>g.items).length),21);
-    assert.ok(await page.evaluate(()=>globalThis.orthoLibrary.articles.length===24));
+    assert.ok(await page.evaluate(()=>globalThis.orthoLibrary.articles.length===27));
     await width();
     const stored=()=>page.evaluate(()=>JSON.stringify([localStorage,sessionStorage]));
     const atlas=await page.evaluate(()=>globalThis.orthoAtlas);
@@ -262,7 +262,7 @@ async function exercise(browser,url,standalone){
     await nav('home');
     await click('a[href="#library"]');
     await page.waitForSelector('a[href="#article/open-fracture"]');
-    assert.ok(await page.locator('a[href^="#article/"]').count()===24);
+    assert.ok(await page.locator('a[href^="#article/"]').count()===27);
     await click('a[href="#article/open-fracture"]');
     await page.waitForSelector('article .prose');
     const title=await page.textContent('article h1');

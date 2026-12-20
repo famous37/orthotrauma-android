@@ -788,7 +788,8 @@ main[data-view=tool] .result{border-radius:var(--radius);padding:16px 18px;scrol
 
 /* Keep clinical text together and disclose image provenance on demand. */
 .reader-tools+article .study h2{margin:0 0 12px;line-height:1.32}
-.study .image-credit{border-top:1px solid var(--card-edge);margin-top:12px}
+.study .image-credit{border:0;border-top:1px solid var(--card-edge);padding:0;margin:12px 0 0}
+.image-credit:not([open])>:not(summary){display:none}
 .image-credit summary{padding-block:12px;min-height:46px;cursor:pointer;color:var(--accent);font-size:.94rem;font-weight:600}
 .image-credit a{display:block;max-width:100%;overflow-wrap:anywhere}
 .image-credit p{font-size:.92rem;margin-bottom:0}

@@ -22,5 +22,8 @@
   "patella-transverse": ["exam", "lefs", "follow"],
   "distal-humeral-shaft": ["exam", "QuickDASH", "follow"],
   "proximal-humerus": ["atlas:neer", "exam", "QuickDASH"],
-  "lateral-tibial-plateau": ["atlas:schatzker", "exam", "lefs"]
+  "lateral-tibial-plateau": ["atlas:schatzker", "exam", "lefs"],
+  "olecranon": ["atlas:mayo", "exam", "QuickDASH", "follow"],
+  "calcaneus": ["exam", "lefs", "follow"],
+  "bennett": ["exam", "QuickDASH", "follow"]
 }

@@ -36,6 +36,12 @@ async function verifyArticle(page, guide, lang) {
       await im.decode();
       compare('dimensions', im.naturalWidth > 0 && im.naturalHeight > 0, true);
       compare('alt', im.alt, study.technique[lang]);
+      const credit = panel.querySelector('details.image-credit');
+      compare('source hidden', credit.open, false);
+      compare('licence collapsed', credit.querySelector('a').getClientRects().length, 0);
+      credit.querySelector('summary').click();
+      compare('disclosed credit', credit.open && credit.innerText.includes(study.license), true);
+      credit.open = false;
       compare('image ' + study.id, im.src === orthoStudies[study.id], true);
       compare('attribution', [...panel.querySelectorAll('a')].map(el => el.href),
         [study.url, study.licenseUrl]);
@@ -54,8 +60,8 @@ async function verifyArticle(page, guide, lang) {
 }
 
 (async () => {
-  assert.equal(guides.length, 4);
-  assert.equal(guides.flatMap(a => a.studies).length, 20);
+  assert.equal(guides.length, 7);
+  assert.equal(guides.flatMap(a => a.studies).length, 34);
   const browser = await chromium.launch({executablePath:process.env.CHROME_BIN || '/usr/bin/google-chrome'});
   try {
     for (const [width,height,font,theme] of screens) for (const lang of ['uk','en']) {
@@ -70,7 +76,7 @@ async function verifyArticle(page, guide, lang) {
       await page.goto(url);
       for (const guide of guides) await verifyArticle(page, guide, lang);
       assert.deepEqual(errors, []);
-      console.log('PASS', lang, width, height, font, theme, '4 guides, 20 images');
+      console.log('PASS', lang, width, height, font, theme, '7 guides, 34 images');
       await page.close();
     }
   } finally {

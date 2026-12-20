@@ -22,12 +22,13 @@ stages = [
      ['femoral-neck','trochanteric-fracture','clavicle-shaft','scaphoid-fracture']),
     ('Остеосинтез на клінічних прикладах', 'Fracture fixation in clinical cases',
      ['patella-transverse', 'distal-humeral-shaft', 'proximal-humerus', 'lateral-tibial-plateau']),
+    ('Лікоть, п’ята і кисть', 'Elbow, heel and hand',
+     ['olecranon', 'calcaneus', 'bennett']),
 ]
 ids = [key for _,_,group in stages for key in group]
 assert sorted(ids) == sorted(articles)
 
 def render(uk_title,en_title,guides,groups=None,*,focused=False,technique=False):
-    date=".".join(reversed(max(a["reviewed"] for a in guides).split("-")))
     out=['''<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OrthoTrauma · '''+escape(uk_title)+' / '+escape(en_title)+'''</title>
 <style>
@@ -62,7 +63,7 @@ aside h3,aside p{margin:0 0 8px}summary{padding:10px 0;font-weight:650;cursor:po
         def l(pair):return escape(pair[lang])
         out.append(f"""<section lang="{lang}" id="{lang}"><header><b>OrthoTrauma</b><a href="#{other}">{tr('English','Українська')}</a></header>
     <h1>{tr(uk_title,en_title)}</h1>
-    <p class="muted">{tr('Матеріали для фахової рецензії','For professional review')} · {date}</p><nav>""")
+    <nav>""")
         for i,a in enumerate(guides,1):
             if groups and a['id'] in groups:
                 out.append('<h2>'+escape(tr(*groups[a['id']]))+'</h2>')
@@ -86,7 +87,8 @@ aside h3,aside p{margin:0 0 8px}summary{padding:10px 0;font-weight:650;cursor:po
                 for key,pair in zip(('technique','findings','impression'),labels):
                     label=tr(*pair)
                     out.append('<p><b>'+label+'</b> '+l(im[key])+'</p>')
-                out.append(f'<small><a href="{escape(im["url"])}">{escape(im["author"])}</a> · <a href="{escape(im["licenseUrl"])}">{escape(im["license"])}</a> · {l(im["changes"])}</small></section>')
+                out.append('<details class="image-credit"><summary>'+tr('Джерело ілюстрації','Image source')+'</summary>')
+                out.append(f'<small><a href="{escape(im["url"])}">{escape(im["author"])}</a> · <a href="{escape(im["licenseUrl"])}">{escape(im["license"])}</a> · {l(im["changes"])}</small></details></section>')
             for s in a['sections']:
                 if focused and 'target' not in s and 'step' not in s: continue
                 anchor=f' id="{lang}-{i}-{s["target"]}"' if s.get('target') else ''
@@ -164,7 +166,7 @@ for key,uk,en in [
     ('dislocations','Заблокований задній вивих плеча. Модифікована операція Мак-Лафліна','Locked posterior shoulder dislocation. Modified McLaughlin procedure'),
     ('spine','Травма C5–C6 типу B3. Передня шийна дискектомія та спондилодез','C5–C6 B3 injury. Anterior cervical discectomy and fusion')]:
     technical.append(dict(articles[key],title=dict(uk=uk,en=en)))
-technical.extend(articles[key] for key in stages[-1][2])
+technical.extend(articles[key] for _,_,group in stages[5:] for key in group)
 assert {a['id'] for a in technical} == {k for k,a in articles.items() if any('step' in s for s in a['sections'])}
 (root/'docs/OrthoTrauma-techniques.html').write_text(
     render('Техніка операцій','Operative techniques',technical,focused=True,technique=True),encoding='utf-8')
