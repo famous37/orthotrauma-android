@@ -10,6 +10,8 @@ window.rxInsets=(top,bottom)=>{
  style.setProperty('--dock',Math.max(0,Number(bottom)||0)+'px');
 };
 window.rxInsets(prefs.get('top'),prefs.get('bottom'));
+const allowMotion=()=>prefs.get('motion')!=='0' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+window.rxTop=()=>scrollTo({top:0,behavior:allowMotion()?'smooth':'instant'});
 history.scrollRestoration='manual';
 // Retain only internal routes and offsets, never search or clinical inputs.
 let pending=null;
@@ -72,7 +74,7 @@ function paintMeds(change){
   back.onclick=event=>{event.preventDefault();history.back()};
  }
  directory(host,lang);
- if(change && prefs.get('motion')!=='0' && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+ if(change && allowMotion()){
   host.firstElementChild.animate([{opacity:.72,transform:'translateY(6px)'},{opacity:1,transform:'none'}],
    {duration:180,easing:'cubic-bezier(0,0,.2,1)'});
  }

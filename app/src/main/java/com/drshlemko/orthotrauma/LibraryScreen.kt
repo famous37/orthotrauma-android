@@ -618,7 +618,9 @@ internal fun OfflineReader(
     var showIndex by rememberSaveable(entry.key) { mutableStateOf(false) }
     fun jump(index: Int) {
         if (index in labels.indices) scope.launch {
-            scroll.scrollToItem(index)
+            if (kotlin.math.abs(index - scroll.firstVisibleItemIndex) <= 2)
+                scroll.animateScrollToItem(index)
+            else scroll.scrollToItem(index)
             onDock(index == 0)
         }
     }

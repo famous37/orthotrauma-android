@@ -47,9 +47,9 @@ internal class MedicationNavigation {
         }
     }
 
-    fun toTop() { active?.scrollTo(0, 0) }
+    fun toTop() { active?.evaluateJavascript("window.rxTop && window.rxTop()", null) }
     fun openList() {
-        active?.evaluateJavascript("if(location.hash==='#meds'){scrollTo(0,0)}else{location.replace('#meds')}", null)
+        active?.evaluateJavascript("if(location.hash==='#meds'){window.rxTop && window.rxTop()}else{location.replace('#meds')}", null)
     }
 }
 

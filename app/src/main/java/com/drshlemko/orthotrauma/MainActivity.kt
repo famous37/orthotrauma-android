@@ -162,6 +162,7 @@ private val sections=listOf(
  val duty = reference?.duty
  val dutyState = rememberLazyListState()
  val examState = rememberLazyListState()
+ var tqOrigin by rememberSaveable { mutableStateOf("duty") }
  var dutyQuery by remember { mutableStateOf("") }
  var libraryFailed by remember { mutableStateOf(false) }
  LaunchedEffect(references) {
@@ -379,6 +380,11 @@ private val sections=listOf(
    else -> { directTool=id; page="calculators" }
   }
  }
+ fun openTourniquet() {
+  keyboard?.hide()
+  tqOrigin=page
+  page="tourniquet"
+ }
  fun medicationList() {
   keyboard?.hide()
   linkedFromArticle=false
@@ -400,6 +406,9 @@ private val sections=listOf(
    page == "web" && web?.canGoBack() == true -> historyStep(-1)
    page == "web" -> page = webOrigin
    page == "settings" -> page = settingsOrigin
+   page == "tourniquet" -> page = tqOrigin
+   page == "duty" && dutyQuery.isNotEmpty() -> { keyboard?.hide(); dutyQuery="" }
+   page == "calculators" && directTool == null && calculatorQuery.isNotEmpty() -> { keyboard?.hide(); calculatorQuery="" }
    page == "history" -> page = "browser"
    page == "articles" && guideQuery.isNotEmpty() -> guideQuery=""
    page == "browser" && webQuery.isNotEmpty() -> webQuery = ""
@@ -841,6 +850,10 @@ private val sections=listOf(
    AtlasScreen(references, lang, padding, ::back, atlasSearch, initialSystem, favoriteIds, ::toggleFavorite) {
     context.openExternal(it)
    }
+  } else if(page=="tourniquet") {
+   Box(Modifier.fillMaxSize(),contentAlignment=Alignment.TopCenter) {
+    TourniquetScreen(lang,padding,::back) { context.openExternal(it) }
+   }
   } else if(page=="duty" || page=="exam") {
    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
     val config = duty
@@ -849,7 +862,7 @@ private val sections=listOf(
      config == null -> LinearProgressIndicator(Modifier.padding(padding).fillMaxWidth())
      page=="exam" -> ExamScreen(config,session,lang,padding,examState,::back) { context.openExternal(it) }
      else -> DutyScreen(config,library.orEmpty(),lang,padding,dutyState,dutyQuery,
-      onQuery={dutyQuery=it},onBack=::back,onExam={keyboard?.hide();page="exam"},
+      onQuery={dutyQuery=it; dutyState.requestScrollToItem(0)},onTourniquet=::openTourniquet,onBack=::back,onExam={keyboard?.hide();page="exam"},
       onOpen=::openEntry,active=session.active)
     }
    }
@@ -923,8 +936,9 @@ private val sections=listOf(
       t("Пошук на пристрої","Search on device"),lang)
     }
     if (query.isNotBlank()) {
+     val tqMatch=matchesTourniquet(query)
      item {
-      OrthoSectionHeading(t("На пристрої","On device") + " · " + results.size)
+      OrthoSectionHeading(t("На пристрої","On device") + " · " + (results.size + if(tqMatch) 1 else 0))
      }
      if ((library == null && !libraryFailed) || medicationIndex == null) item {
       LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -932,10 +946,11 @@ private val sections=listOf(
      if (medicationIndex?.isEmpty() == true) item {
       Text(t("Пошук у медикаментах недоступний.", "Medication search unavailable."), color=colors.error)
      }
-     if (library != null && medicationIndex != null && results.isEmpty()) item {
+     if (library != null && medicationIndex != null && results.isEmpty() && !tqMatch) item {
       Text(t("Збігів немає. Спробуйте іншу назву або скорочення.",
        "No matches. Try a different term or abbreviation."), style=MaterialTheme.typography.bodyMedium)
      }
+     if(tqMatch) item(key="tq") { TourniquetRow(lang,::openTourniquet) }
      libraryRows(results,favorites,lang,::openEntry,::toggleFavorite)
     } else {
     item {
@@ -1015,11 +1030,13 @@ private val sections=listOf(
       t("Знайти статтю","Find an article"),lang)
     }
     if (library == null && !libraryFailed) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
+    val tqGuide=matchesTourniquet(guideQuery)
     if (library != null) item {
-     OrthoSectionHeading(if(filteredGuides.isEmpty())t("Нічого не знайдено","No matches") else
-       t("На пристрої","On device")+" · "+filteredGuides.size)
+     OrthoSectionHeading(if(filteredGuides.isEmpty() && !tqGuide)t("Нічого не знайдено","No matches") else
+       t("На пристрої","On device")+" · "+(filteredGuides.size + if(tqGuide) 1 else 0))
     }
     libraryRows(filteredGuides,favorites,lang,::openEntry,::toggleFavorite)
+    if(tqGuide) item(key="tq") { TourniquetRow(lang,::openTourniquet) }
    }else if(page=="history"){
     item {
      DirectoryHeading(t("Історія","History"),lang,::back) {

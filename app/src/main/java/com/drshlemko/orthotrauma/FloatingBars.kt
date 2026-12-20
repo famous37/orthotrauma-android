@@ -392,7 +392,7 @@ internal fun FloatingDock(
                 }
                 tab(R.drawable.nav_bottom_home, R.drawable.nav_selected_home,
                     if (uk) "Головна" else "Home",
-                    page in setOf("home", "articles", "reading", "duty", "exam", "atlas"), home)
+                    page in setOf("home", "articles", "reading", "duty", "exam", "atlas", "tourniquet"), home)
                 tab(R.drawable.nav_bottom_web, R.drawable.nav_selected_web,
                     if (uk) "Браузер" else "Browser",
                     page in setOf("browser", "web", "history"), browser)

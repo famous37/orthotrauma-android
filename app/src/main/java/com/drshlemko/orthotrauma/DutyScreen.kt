@@ -115,13 +115,14 @@ private fun SafetyNote(message: String) {
 internal fun DutyScreen(
     config: DutyConfig, library: List<LibraryItem>, lang: String, insets: PaddingValues,
     state: LazyListState, query: String, onQuery: (String) -> Unit, onBack: () -> Unit,
-    onExam: () -> Unit, onOpen: (LibraryItem) -> Unit, active: Boolean
+    onTourniquet: () -> Unit, onExam: () -> Unit, onOpen: (LibraryItem) -> Unit, active: Boolean
 ) {
     fun t(uk: String, en: String) = lang.local(uk, en)
     val type = MaterialTheme.typography
     val byKey = remember(library, query) {
         (if (query.isBlank()) library else library.matching(query)).associateBy { it.key }
     }
+    val showTq = matchesTourniquet(query)
     val tools = config.tools.mapNotNull(byKey::get)
     val articles = config.articles.mapNotNull(byKey::get)
     TrackList(state)
@@ -131,6 +132,10 @@ internal fun DutyScreen(
         item {
             DutyHeader(lang, t("Чергування", "On call"), onBack)
             Spacer(Modifier.height(8.dp))
+            if (showTq) {
+                TourniquetRow(lang, onTourniquet)
+                Spacer(Modifier.height(OrthoUi.CardGap))
+            }
             OrthoListRow(R.drawable.ic_exam, t("Нейроваскулярний огляд", "Neurovascular exam"),
                 if (active) t("Продовжити поточний випадок", "Continue current case")
                 else t("Обидві кінцівки · повторні огляди", "Both limbs · serial examinations"), highlighted = true, onClick = onExam)
@@ -157,7 +162,7 @@ internal fun DutyScreen(
         items(articles, key = { it.key }) { entry ->
             OrthoListRow(entry.icon, entry.title.get(lang)) { onOpen(entry) }
         }
-        if (tools.isEmpty() && articles.isEmpty()) item {
+        if (tools.isEmpty() && articles.isEmpty() && !showTq) item {
             Text(t("Збігів немає", "No matches"), style = type.bodyLarge)
         }
     }
@@ -377,7 +382,7 @@ internal fun ExamScreen(
             item {
                 ChoiceGroup(t("Етап огляду", "Exam stage"), config.stages, session.stage, lang) {
                     session.stage = it
-                    scope.launch { state.scrollToItem(stageIndex) }
+                    scope.launch { state.animateScrollToItem(stageIndex) }
                 }
             }
             if (session.stage != null) {
@@ -396,7 +401,7 @@ internal fun ExamScreen(
                     val opposite = config.sides.first { it.id != current.id }
                     OutlinedButton(onClick = {
                         session.side = opposite
-                        scope.launch { state.scrollToItem(stageIndex + 1) }
+                        scope.launch { state.animateScrollToItem(stageIndex + 1) }
                     }, modifier = Modifier.fillMaxWidth()) {
                         Text(t("Інший бік", "Other side") + " · " + opposite.text.get(lang))
                     }

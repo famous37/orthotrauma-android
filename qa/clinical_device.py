@@ -234,12 +234,70 @@ def run():
                  or find(n, "Протоколи й дози") is not None)
     assert len(set(bounds)) == 1, bounds
     print("PASS directory arrows", bounds, flush=True)
+    def tap(label):
+        current = wait_for(label, lambda ns: find(ns, label) is not None)
+        click(find(current, label))
+
+    def capture(label, name):
+        current = wait_for(name, lambda ns: find(ns, label) is not None)
+        snapshot(name)
+        return current
+
+    def go_back():
+        shell("input", "keyevent", "KEYCODE_BACK")
+        time.sleep(.65)
+
+    tap("Головна")
+    tap("Чергування")
+    capture("Масивна кровотеча", "12-duty")
+    tap("Масивна кровотеча")
+    nodes = capture("Джгут при травмі", "13-tq-start")
+    height = max(rect(n)[3] for n in nodes)
+    x = max(rect(n)[2] for n in nodes) // 2
+    shell("dumpsys", "gfxinfo", PACKAGE, "reset")
+    for i in range(3):
+        shell("input", "swipe", x, int(height*.74), x, int(height*.35), 640)
+        time.sleep(.45)
+        snapshot("14-tq-scroll-" + str(i))
+    (OUTPUT / "scroll-gfxinfo.txt").write_text(shell("dumpsys", "gfxinfo", PACKAGE, "framestats"))
+    go_back()
+    tap("Масивна кровотеча")
+    tap("Уже накладено")
+    capture("Пацієнт уже з джгутом", "15-tq-arrival")
+    go_back()
+    tap("Масивна кровотеча")
+    tap("До операційної")
+    capture("Пошкодження артерії • операційна", "16-tq-surgery")
+    go_back()
+    tap("Нейроваскулярний огляд")
+    capture("Нейроваскулярний огляд", "17-exam")
+    go_back()
+    go_back()
+    tap("Атлас класифікацій")
+    capture("Атлас класифікацій", "18-atlas")
+    go_back()
+    tap("Дії")
+    capture("Налаштування", "19-menu")
+    tap("Налаштування")
+    capture("Оформлення", "20-settings")
+    go_back()
+    tap("Шкали й калькулятори")
+    tap("SI")
+    snapshot("21-shock-index")
+    go_back()
+    tap("Головна")
+    print("PASS tourniquet shortcuts, exam, atlas, settings and calculator", flush=True)
     shell("cmd", "uimode", "night", "yes")
     time.sleep(1.5)
     nodes = wait_for("dark home with language and bottom bar", lambda n:
         find(n, "Switch to English", attr="content-desc") is not None
         and find(n, "Медикаменти", attr="content-desc") is not None)
     snapshot("11-home-dark-uk")
+    tap("Чергування")
+    tap("Масивна кровотеча")
+    capture("Джгут при травмі", "22-tq-dark")
+    tap("Switch to English")
+    capture("Trauma tourniquet", "23-tq-en")
     print("PASS signed application navigation, UA/EN, native reader and local WebView", flush=True)
 
 
