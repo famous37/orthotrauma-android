@@ -51,12 +51,14 @@ def exercise():
         print("Opened", title)
         if i == 0:
             ui.snapshot("opened")
-        # Keep a fling inside the LazyColumn but outside tappable radiographs.
+        # All suites contain tappable diagrams or radiographs. Swipe along the
+        # inside margin of the scrollable area, away from the viewer hit target.
         # Under load a short adb swipe can be delivered as a single tap.
-        width = max(ui.rect(n)[2] for n in ns)
-        x = int(width * .06) if "studies" in sys.argv else width // 2
-        height = max(ui.rect(n)[3] for n in ns)
-        low, high = int(height * .76), int(height * .21)
+        areas = [ui.rect(n) for n in ns if n.get("scrollable") == "true"]
+        assert areas, "No scrollable article"
+        left, top, right, bottom = max(areas, key=lambda r: (r[2]-r[0]) * (r[3]-r[1]))
+        x = left + int((right - left) * .06)
+        low, high = (top + int((bottom - top) * f) for f in (.76, .21))
         for j in range(16):
             a, b = (low, high) if j < 8 or j in (10, 12, 14) else (high, low)
             # Reopen at the saved position and cross the inline / pinned boundary
@@ -64,15 +66,14 @@ def exercise():
             if uk and i % 2:
                 a, b = b, a
             ui.shell("input", "swipe", x, a, x, b, 130)
-        if i == 0 or uk or "studies" in sys.argv:
-            time.sleep(.8)
-            ns = ui.frame()
-            buttons = [n.get("content-desc", "") for n in ns
-                       if n.get("content-desc", "").startswith(("Contents ·", "Зміст ·"))]
-            assert len(buttons) == 1, buttons
-            print("Current section", buttons[0])
-            if i == 0:
-                ui.snapshot("scrolled")
+        time.sleep(.8)
+        ns = ui.frame()
+        buttons = [n.get("content-desc", "") for n in ns
+                   if n.get("content-desc", "").startswith(("Contents ·", "Зміст ·"))]
+        assert len(buttons) == 1, (title, buttons, "Check failure.xml for unexpected navigation")
+        print("Current section", buttons[0])
+        if i == 0:
+            ui.snapshot("scrolled")
         checkpoint(f"{i+1} {title}")
         ui.shell("input", "keyevent", "KEYCODE_BACK")
         time.sleep(.55)
