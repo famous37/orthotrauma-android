@@ -11,7 +11,7 @@ assets = root / 'app/src/main/assets'
 res = root / 'app/src/main/res'
 web = root / 'web'
 path.insert(0, str(web))
-from guide_art import guide_art, study_art, ui_icons
+from guide_art import guide_art, study_art, ui_icons, procedure_art
 
 target = Path(argv[1]) if len(argv) > 1 else web / 'OrthoTrauma-1.3.0-offline.html'
 raw = target.read_bytes()
@@ -39,6 +39,7 @@ for name in ['Library', 'Shortcuts', 'Atlas']:
     assert unpack(name) == obj, name
 
 for name, expected in [('Icons', ui_icons(res / 'drawable')), ('Figures', guide_art(res / 'drawable')),
+                       ('Procedures', procedure_art(res / 'drawable')),
                        ('Studies', study_art(res / 'drawable-nodpi'))]:
     assert unpack(name) == expected, name
     print(name, len(expected))

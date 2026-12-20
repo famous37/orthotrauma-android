@@ -152,7 +152,6 @@ private val sections=listOf(
  LaunchedEffect(view) { view.preferSmoothMotion() }
  val pulse: () -> Unit = remember(view, access) { {
   if(access.feedback) view.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY)
-  Unit
  } }
  val topList = remember { mutableStateOf<androidx.compose.foundation.lazy.LazyListState?>(null) }
  var webScrolled by remember { mutableStateOf(false) }
@@ -954,7 +953,7 @@ private val sections=listOf(
    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
    TrackList(state)
    LazyColumn(Modifier.fillMaxHeight().widthIn(max=OrthoUi.ContentWidth).fillMaxWidth().imePadding(),
-    state=state,contentPadding=OrthoScrollPadding(padding),verticalArrangement=Arrangement.spacedBy(OrthoUi.CardGap)){
+    state=state,contentPadding=orthoScrollPadding(padding),verticalArrangement=Arrangement.spacedBy(OrthoUi.CardGap)){
    if (libraryFailed && page in setOf("home","articles","reading")) item {
     Text(t("Не вдалося відкрити офлайн-бібліотеку.","Could not open the offline library."),color=colors.error)
    }

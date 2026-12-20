@@ -751,7 +751,7 @@ internal fun OfflineReader(
     }) { travel, safe ->
         LazyColumn(Modifier.weight(1f).widthIn(max = 760.dp).fillMaxWidth(),
             state = scroll,
-            contentPadding = OrthoScrollPadding(safe),
+            contentPadding = orthoScrollPadding(safe),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item {
                 Spacer(Modifier.height(travel))
@@ -911,7 +911,7 @@ private fun GalleryPreview(item: GuideDestination) {
     } else {
         // Decode only a sampled thumbnail, off the UI thread. The viewer still
         // opens the unmodified full study and has its usual zoom and comparison.
-        val resources = LocalContext.current.resources
+        val resources = androidx.compose.ui.platform.LocalResources.current
         val preview by produceState<ImageBitmap?>(null, id, resources) {
             value = withContext(Dispatchers.IO) {
                 val options = BitmapFactory.Options().apply { inScaled = false; inSampleSize = 4 }

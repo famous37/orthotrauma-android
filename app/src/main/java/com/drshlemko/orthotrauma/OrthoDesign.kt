@@ -347,7 +347,7 @@ internal fun OrthoChoiceChip(selected: Boolean, onClick: () -> Unit, label: @Com
 
 /** Content padding reserves safe resting positions but lets lazy items scroll behind chrome. */
 @Composable
-internal fun OrthoScrollPadding(
+internal fun orthoScrollPadding(
     insets: PaddingValues,
     topGap: Dp = 12.dp,
     bottomGap: Dp = 12.dp,

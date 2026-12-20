@@ -128,7 +128,7 @@ internal fun DutyScreen(
     val articles = remember(config, byKey) { groupArticles(config.articles.mapNotNull(byKey::get)) }
     TrackList(state)
     LazyColumn(Modifier.fillMaxHeight().widthIn(max = OrthoUi.ContentWidth).fillMaxWidth().imePadding(),
-        state = state, contentPadding = OrthoScrollPadding(insets),
+        state = state, contentPadding = orthoScrollPadding(insets),
         verticalArrangement = Arrangement.spacedBy(OrthoUi.CardGap)) {
         item {
             DutyHeader(lang, t("Чергування", "On call"), onBack)
@@ -337,7 +337,7 @@ internal fun ExamScreen(
         .padding(bottom = if (pinnedSave) insets.calculateBottomPadding() else 0.dp)) {
     TrackList(state)
     LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = state,
-        contentPadding = OrthoScrollPadding(insets, includeBottom = !pinnedSave),
+        contentPadding = orthoScrollPadding(insets, includeBottom = !pinnedSave),
         verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item {
             DutyHeader(lang, t("Нейроваскулярний огляд", "Neurovascular exam"), onBack,
@@ -425,7 +425,7 @@ internal fun ExamScreen(
     }
     if (pinnedSave) {
         HorizontalDivider()
-        Box(Modifier.padding(OrthoScrollPadding(insets, topGap = 0.dp, bottomGap = 0.dp,
+        Box(Modifier.padding(orthoScrollPadding(insets, topGap = 0.dp, bottomGap = 0.dp,
             includeTop = false, includeBottom = false))) { recordPanel() }
     }
     }

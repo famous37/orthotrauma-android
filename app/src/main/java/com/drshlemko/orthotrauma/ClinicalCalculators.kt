@@ -137,7 +137,7 @@ private val calculators:List<Calc> get() = listOf(
   pick("Ішемія кінцівки","Limb ischemia",ch(0,"Немає","None"),ch(1,"Пульс знижений/відсутній, перфузія збережена","Reduced/absent pulse, perfusion maintained"),ch(2,"Немає пульсу, парестезія, повільне капілярне наповнення","Pulseless, paresthesia, slow capillary refill"),ch(3,"Холодна, паралізована, нечутлива","Cold, paralyzed, insensate")),
   num("Тривалість ішемії, год","Ischemia duration, hours",0.0,168.0),
   pick("Шок","Shock",ch(0,"САТ постійно >90 мм рт. ст.","SBP consistently >90 mmHg"),ch(1,"САТ тимчасово <90 мм рт. ст.","Transient SBP <90 mmHg"),ch(2,"САТ стійко <90 мм рт. ст.","Persistent SBP <90 mmHg")),age
- ),"Tissue + ischemia × (2 if >6 h) + shock + age points (<30:0; 30–50:1; >50:2)",l("Історично ≥7 асоціювали з ампутацією; сучасна прогностична точність обмежена. Не приймайте рішення про ампутацію за балом; невідкладна оцінка перфузії, реваскуляризації та реконструкції.","Historically ≥7 was associated with amputation; modern predictive accuracy is limited. Never decide amputation from the score alone; urgent assessment of perfusion, revascularization and reconstruction."),listOf(source("Johansen et al., 1990","https://pubmed.ncbi.nlm.nih.gov/2342140/"))){v,_->"MESS = "+ClinicalMath.mess(p(v,0),p(v,1),d(v,2),p(v,3),p(v,4))},
+ ),"Tissue + ischemia × (2 if >6 h) + shock + age points (<30:0; 30–50:1; >50:2)",l("Історично ≥7 асоціювали з ампутацією; сучасна прогностична точність обмежена. Не приймайте рішення про ампутацію за балом; невідкладна оцінка перфузії, реваскуляризації та реконструкції.","Historically ≥7 was associated with amputation; modern predictive accuracy is limited. Never decide amputation from the score alone; urgent assessment of perfusion, revascularization and reconstruction."),listOf(source("Johansen et al., 1990","https://pubmed.ncbi.nlm.nih.gov/2342140/"),source("NICE NG37 · 1.2.23–1.2.25","https://www.nice.org.uk/guidance/ng37/chapter/recommendations"))){v,_->"MESS = "+ClinicalMath.mess(p(v,0),p(v,1),d(v,2),p(v,3),p(v,4))},
  Calc("caprini","Caprini 2013",l("Ризик ВТЕ · підрахунок балів","VTE risk · worksheet scoring"),listOf(1,2,3,5).map{num("Кількість підтверджених факторів по $it б.","Number of confirmed $it-point factors",0.0,40.0,true)},"1n₁ + 2n₂ + 3n₃ + 5n₅",l("Спочатку заповніть офіційну форму Caprini 2013 за посиланням. Це підрахунок груп, а не повний опитувальник. Загальні категорії: 0 дуже низький, 1–2 низький, 3–4 помірний, ≥5 високий; пороги залежать від популяції. В ортопедії враховуйте тип операції та ризик кровотечі, не призначайте профілактику лише за балом.","Complete the official 2013 form first. This totals groups, not a full questionnaire. General categories: 0 very low, 1–2 low, 3–4 moderate, ≥5 high; thresholds vary by population. Orthopaedic procedure and bleeding risk govern prophylaxis, not this score alone."),listOf(source("Caprini 2013 — form and instructions","https://pmc.ncbi.nlm.nih.gov/articles/PMC6714938/"),source("Cronin et al., 2019 (2013 RAM)","https://doi.org/10.1177/1076029619838052"))){v,_->"Caprini = "+ClinicalMath.caprini(v.map{it.toInt()})},
  Calc("lrinec","LRINEC",l("Некротизуюча інфекція м'яких тканин","Necrotizing soft tissue infection"),listOf(num("СРБ, мг/л","CRP, mg/L"),num("Лейкоцити, ×10⁹/л","WBC, ×10⁹/L",0.0,500.0),num("Гемоглобін, г/дл","Hemoglobin, g/dL",0.1,30.0),num("Натрій, ммоль/л","Sodium, mmol/L",50.0,250.0),num("Креатинін, мкмоль/л","Creatinine, µmol/L",1.0,5000.0),num("Глюкоза, ммоль/л","Glucose, mmol/L",0.1,150.0)),"CRP ≥150:4; WBC 15–25:1, >25:2; Hb 11–13.5:1, <11:2; Na <135:2; Cr >141:2; glucose >10:1.",l("≥6 підвищує підозру; ≥8 вища специфічність. Низький бал НЕ виключає некротизуючу інфекцію. За клінічної підозри термінова хірургічна оцінка без очікування бала.","≥6 increases suspicion; ≥8 has higher specificity. A low score does NOT exclude NSTI. Urgent surgical assessment if suspected; do not wait for this score."),listOf(source("Wong et al., 2004","https://doi.org/10.1097/01.CCM.0000129486.35458.7D"),source("Fernando et al., 2019","https://pubmed.ncbi.nlm.nih.gov/29672405/"),
   source("Burns & Trauma · 2025, Table 2","https://pmc.ncbi.nlm.nih.gov/articles/PMC12225674/"),
@@ -213,7 +213,7 @@ private fun fieldValid(calc:Calc,i:Int,v:String):Boolean{
  val f=calc.fields[i]
  if(((calc.id=="renal"&&i==3)||(calc.id=="traction"&&i==2))&&v.isBlank())return true
  return when{
-  f.date->runCatching{java.time.LocalDate.parse(v)}.isSuccess
+  f.date->runCatching{ClinicalMath.followup(v,0)}.isSuccess
   f.choices.isNotEmpty()->f.choices.any{it.value==v}
   else->ClinicalMath.measurement(v,f.whole)?.let { it in f.min..f.max } == true
  }
@@ -290,7 +290,7 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
    order.map { group -> group.name to group.ids.filter { it in matchingIds }.mapNotNull(byId::get) }
   }
   Box(Modifier.fillMaxSize(), contentAlignment=Alignment.TopCenter) {
-  LazyColumn(Modifier.widthIn(max=OrthoUi.ContentWidth).fillMaxSize().imePadding(),state=directoryState,contentPadding=OrthoScrollPadding(insets),verticalArrangement=Arrangement.spacedBy(OrthoUi.CardGap)){
+  LazyColumn(Modifier.widthIn(max=OrthoUi.ContentWidth).fillMaxSize().imePadding(),state=directoryState,contentPadding=orthoScrollPadding(insets),verticalArrangement=Arrangement.spacedBy(OrthoUi.CardGap)){
    item{DirectoryHeading(t("Клінічні калькулятори","Clinical calculators"),lang,onDirectBack)}
    item {
     OrthoSearchField(query, { onQuery(it); directoryState.requestScrollToItem(0) },
@@ -411,7 +411,7 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
     })
    }) { travel, safe ->
     LazyColumn(Modifier.weight(1f).widthIn(max=OrthoUi.ContentWidth).fillMaxWidth().imePadding(),state=listState,
-      contentPadding=OrthoScrollPadding(safe,bottomGap=16.dp,includeBottom=!keyboardVisible),
+      contentPadding=orthoScrollPadding(safe,bottomGap=16.dp,includeBottom=!keyboardVisible),
       verticalArrangement=Arrangement.spacedBy(12.dp)){
     item{
      Spacer(Modifier.height(travel))
@@ -686,8 +686,8 @@ private fun responseMeaning(id:String,i:Int):L{
 }
 private fun labPoints(i:Int,x:Double):Int=ClinicalMath.lrinecComponent(i,x)
 private fun resultSafety(id:String,lang:String):String=when(id){
- "shock"->tr(lang,"Низький SI не виключає кровотечі чи шоку. Для рішення щодо трансфузії оцініть перфузію, ознаки крововтрати й відповідь на реанімаційні заходи.","Low SI cannot exclude bleeding or shock. Assess perfusion, evidence of blood loss and response to resuscitation when deciding on transfusion.")
- "abi"->tr(lang,"ABI у спокої не виключає гострого травматичного ушкодження судин.","Resting ABI cannot rule out acute traumatic vascular injury.")
+ "shock"->tr(lang,"Низький SI не виключає кровотечі чи шоку. У травмованих віком ≥65 років систолічний АТ <110 мм рт. ст. є ознакою високого ризику. Для рішення щодо трансфузії оцініть перфузію, ознаки крововтрати й відповідь на реанімаційні заходи.","Low SI cannot exclude bleeding or shock. In injured adults aged ≥65 years, systolic BP <110 mmHg is a high-risk finding. Assess perfusion, evidence of blood loss and response to resuscitation when deciding on transfusion.")
+ "abi"->tr(lang,"ABI у спокої не виключає гострого травматичного ушкодження судин. За незагойної рани або підозри на хронічну ішемію, що загрожує кінцівці, терміново оцініть перфузію, зокрема пальцевий тиск і пальце-плечовий індекс із записом пульсових хвиль.","Resting ABI cannot rule out acute traumatic vascular injury. With a nonhealing wound or suspected chronic limb-threatening ischaemia, promptly assess perfusion including toe pressure and toe–brachial index with waveforms.")
  "api"->tr(lang,"Негайно зупиніть масивну кровотечу. За деформації й відсутнього пульсу відновіть вісь, шинуйте й повторіть судинний огляд. Не затримуйте реваскуляризацію.","Control major bleeding immediately. Realign and splint a deformed pulseless limb and repeat the vascular examination. Do not delay revascularisation.")
  "delta"->tr(lang,"Клінічно встановлений гострий компартмент-синдром потребує негайної декомпресії незалежно від ΔP.","Clinically established acute compartment syndrome requires immediate decompression regardless of ΔP.")
  "rts"->tr(lang,"Бал не визначає індивідуальної ймовірности виживання. Не відкладайте невідкладну допомогу.","This score does not predict individual survival. Never delay emergency care.")
@@ -701,7 +701,10 @@ private fun resultSafety(id:String,lang:String):String=when(id){
  else->tr(lang,"Профілактика ВТЕ залежить від операції та ризику кровотечі.","VTE prophylaxis depends on procedure and bleeding risk.")
 }
 private fun resultMeaning(id:String,v:List<String>,lang:String):String=when(id){
- "shock"->if(p(v,0)>p(v,1))
+ "shock"->if(p(v,1)<90)
+  tr(lang,"Систолічний АТ <90 мм рт. ст. Високий ризик при травмі незалежно від SI. Негайно оцініть перфузію та зупиніть загрозливу кровотечу.",
+   "Systolic BP <90 mmHg. High-risk trauma finding regardless of SI. Assess perfusion immediately and control life-threatening bleeding.")
+ else if(p(v,0)>p(v,1))
   tr(lang,"ЧСС перевищує систолічний АТ за числовим значенням. Це ознака високого ризику при травмі. Негайно оцініть перфузію та можливу кровотечу.",
    "Heart rate exceeds systolic BP numerically, a high-risk field triage finding in adult trauma. Reassess perfusion and possible haemorrhage immediately.")
  else tr(lang,"ЧСС за числовим значенням не перевищує систолічний АТ. Оцініть ознаки гіпоперфузії та зміни в часі.",

@@ -77,7 +77,7 @@ internal object ClinicalMath {
   )
  }
 
- fun bmi(kg:Double,cm:Double):Double {require(kg.isFinite()&&cm.isFinite()&&kg>0&&cm>0);return kg/(cm/100).pow(2)}
+ fun bmi(kg:Double,cm:Double):Double {require(kg.isFinite()&&cm.isFinite()&&kg>0&&cm>0);return kg*10000.0/(cm*cm)}
  fun bmiCategory(bmi:Double):Int {require(bmi.isFinite()&&bmi>0);return when{bmi<18.5->0;bmi<25->1;bmi<30->2;bmi<35->3;bmi<40->4;else->5}}
  fun tractionReference(kg:Double):Double {require(kg.isFinite()&&kg>0);return kg/10.0}
  // Shift the entered decimal once for both display and limit checking.
@@ -125,5 +125,12 @@ internal object ClinicalMath {
  fun lefs(scores:List<Int>):Int{require(scores.size==20&&scores.all{it in 0..4});return scores.sum()}
  fun rust(scores:List<Int>):Int{require(scores.size==4&&scores.all{it in 1..3});return scores.sum()}
  fun caprini(counts:List<Int>):Int{require(counts.size==4&&counts.all{it in 0..40});return counts.zip(listOf(1,2,3,5)).sumOf{it.first*it.second}}
- fun followup(date:String,days:Long):LocalDate {require(days in 0..3650);return LocalDate.parse(date).plusDays(days)}
+ fun followup(date:String,days:Long):LocalDate {
+  // The shared ISO form and web date input accept positive, four-digit years.
+  val format=Regex("[0-9]{4}-[0-9]{2}-[0-9]{2}")
+  require(days in 0..3650 && format.matches(date) && !date.startsWith("0000"))
+  val review=LocalDate.parse(date).plusDays(days)
+  require(format.matches(review.toString()))
+  return review
+ }
 }

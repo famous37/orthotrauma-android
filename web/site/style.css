@@ -925,3 +925,22 @@ article[data-guide] .related-tools a{min-width:0;overflow-wrap:anywhere;text-ali
  .reader-index.gallery button{grid-template-columns:62px minmax(0,1fr);gap:8px;padding:10px 6px;font-size:.93rem}
  .reader-index.gallery button .glyph{display:none}
 }
+
+/* Procedures share the clinical palette and the existing zoom dialog. */
+.procedure-card{
+ margin:12px 0;padding:clamp(12px,3vw,20px);border:1px solid var(--card-edge);
+ border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow);
+ scroll-margin-top:calc(var(--bar-top) + 14px);overflow-wrap:anywhere
+}
+.procedure-card h2{font-size:1.09rem;line-height:1.35;margin:0 0 .65rem;color:var(--accent)}
+.procedure-card h2.urgent{color:var(--danger)}
+.procedure-card p{white-space:pre-line;line-height:1.56;margin:.65rem 0}
+.procedure-card p:last-child{margin-bottom:0}
+.procedure-legend{background:var(--tint);border-radius:12px;padding:12px}
+.procedure-card .procedure-image{display:block;width:100%;padding:0;border:none;background:none;cursor:zoom-in}
+.procedure-card img{display:block;width:100%;border-radius:12px}
+.procedure-card label,.procedure-card output{display:block;margin-block:16px}
+.procedure-card output{font-weight:600}
+.procedure-card input{width:100%;display:block;margin-top:6px;min-height:48px}
+main[data-view=procedure] .quick-tools button{overflow-wrap:anywhere;min-width:0;min-height:48px;white-space:normal}
+main[data-view=procedure] .quick-tools button[aria-pressed=true]{background:var(--accent);color:var(--surface)}

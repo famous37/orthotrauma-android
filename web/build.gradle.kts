@@ -12,6 +12,7 @@ val prepareClinical by tasks.registering(Exec::class) {
     inputs.dir("../app/src/main/java/com/drshlemko/orthotrauma")
     inputs.file("prepare.py")
     inputs.file("bridge.kt.txt")
+    inputs.file("procedures.kt.txt")
     outputs.dir("build/generated/clinical")
 }
 tasks.named("compileKotlinJs") { dependsOn(prepareClinical) }

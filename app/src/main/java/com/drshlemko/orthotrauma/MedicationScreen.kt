@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.webkit.WebViewAssetLoader
@@ -64,12 +65,14 @@ internal fun MedicationScreen(navigation: MedicationNavigation, lang: String, pa
     val entry = safeMedicationRoute(start)
     val origin = if (fromArticle) "article" else "home"
     var route by rememberSaveable(entry) { mutableStateOf(entry) }
+    var unavailable by remember(entry) { mutableStateOf(false) }
     var reader by remember { mutableStateOf<WebView?>(null) }
     val top = insets.calculateTopPadding().value.toInt()
     val bottom = insets.calculateBottomPadding().value.toInt()
     val applyInsets by rememberUpdatedState("window.rxInsets && window.rxInsets($top,$bottom)")
     val direction = androidx.compose.ui.platform.LocalLayoutDirection.current
     BackHandler {
+        if (unavailable) { leave(); return@BackHandler }
         val view = reader
         when (medicationBack(entry, route, view?.canGoBack() == true)) {
             MedicationBack.EXIT -> leave()
@@ -83,13 +86,27 @@ internal fun MedicationScreen(navigation: MedicationNavigation, lang: String, pa
     // The document is opaque. Only the floating Compose controls above it
     // are translucent. Keep the same colour while the first tile loads.
     val sheetColor = androidx.compose.material3.MaterialTheme.colorScheme.background.toArgb()
+    if (unavailable) {
+        Box(Modifier.fillMaxSize().padding(insets).padding(16.dp), contentAlignment = androidx.compose.ui.Alignment.Center) {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                androidx.compose.material3.Text(if (lang == "uk")
+                    "Перегляд медикаментів перервано. Введені дані втрачено. Перед розрахунком ще раз перевірте вхідні дані."
+                    else "The medication reader closed. Inputs were cleared. Check the patient details again before calculating.")
+                androidx.compose.material3.Button(onClick = { unavailable = false }) {
+                    androidx.compose.material3.Text(if (lang == "uk") "Відкрити знову" else "Reopen reader")
+                }
+            }
+        }
+        return
+    }
     key(lang, palette, entry, origin) {
         AndroidView(modifier = Modifier.fillMaxSize().padding(
             start = insets.calculateStartPadding(direction), end = insets.calculateEndPadding(direction)).imePadding(),
             factory = { context ->
                 val loader = WebViewAssetLoader.Builder()
                     .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(context)).build()
-                WebView(context).apply {
+                val frame = BrowserFrame(context)
+                frame.addView(WebView(context).apply {
                     preferSmoothMotion()
                     android.webkit.CookieManager.getInstance().setAcceptThirdPartyCookies(this, false)
                     reader = this
@@ -102,6 +119,20 @@ internal fun MedicationScreen(navigation: MedicationNavigation, lang: String, pa
                         textZoom = font
                     }
                     webViewClient = object : WebViewClient() {
+                        override fun onRenderProcessGone(view: WebView, detail: android.webkit.RenderProcessGoneDetail): Boolean {
+                            // A lost renderer can never be reused. Remove its WebView
+                            // synchronously, without calling stopLoading or reloading it.
+                            if (frame.browser === view) {
+                                navigation.detach(view)
+                                if (reader === view) {
+                                    reader = null
+                                    unavailable = true
+                                }
+                                frame.release(view, rendererLost = true)
+                            }
+                            return true
+                        }
+
                         override fun onPageFinished(view: WebView, url: String) {
                             view.evaluateJavascript(applyInsets, null)
                         }
@@ -136,12 +167,16 @@ internal fun MedicationScreen(navigation: MedicationNavigation, lang: String, pa
                     // Only the originating screen and internal catalogue identifiers cross the boundary.
                     val motion = if (android.animation.ValueAnimator.areAnimatorsEnabled()) 1 else 0
                     loadUrl("https://$MED_HOST${MED_PATH}index.html?lang=$lang&theme=$palette&entry=$entry&from=$origin&motion=$motion&top=$top&bottom=$bottom#${safeMedicationRoute(route)}")
+                })
+                frame
+            }, onRelease = { frame ->
+                frame.browser?.let {
+                    navigation.detach(it)
+                    if (it === reader) reader = null
+                    frame.release(it, rendererLost = false)
                 }
-            }, onRelease = {
-                navigation.detach(it)
-                if (it === reader) reader = null
-                it.stopLoading()
-                it.destroy()
-            }, update = { if (it.settings.textZoom != font) it.settings.textZoom = font })
+            }, update = { frame ->
+                frame.browser?.let { if (it.settings.textZoom != font) it.settings.textZoom = font }
+            })
     }
 }

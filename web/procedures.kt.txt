@@ -1,0 +1,45 @@
+private fun record(): dynamic = js("({})")
+
+private fun reference(ref: Pair<String, String>): dynamic {
+    val entry = record()
+    entry.label = ref.first
+    entry.href = ref.second
+    return entry
+}
+
+internal fun attachProcedures(api: dynamic) {
+    api.lidocaineLeft = { kg: Double, prior: Double -> lidocaineLeft(kg, prior) }
+    api.procedures = { lang: String ->
+        val uk = lang == "uk"
+        val result = record()
+        result.topics = topics(uk).mapIndexed { i, topic ->
+            val item = record()
+            item.title = topic.title
+            item.area = topic.area
+            item.parts = topic.parts.map { arrayOf(it.first, it.second) }.toTypedArray()
+            item.sources = topic.sources.map { reference(blockReferences[it]) }.toTypedArray()
+            item.plates = blockPlates(i, uk).map { plate ->
+                val fig = record()
+                fig.id = plate.image
+                fig.title = plate.title
+                fig.legend = plate.legend
+                fig.path = plate.path
+                fig.child = plate.child
+                fig
+            }.toTypedArray()
+            item
+        }.toTypedArray()
+        result.sedation = (0..3).map { ketamineCards(it).toTypedArray() }.toTypedArray()
+        result.tourniquet = tourniquetSteps(uk).map { step ->
+            val card = record()
+            card.title = step.title
+            card.body = step.body
+            card.image = step.image
+            card.alt = step.alt
+            card.alert = step.alert
+            card
+        }.toTypedArray()
+        result.sources = tqSources.map { reference(it) }.toTypedArray()
+        result
+    }
+}

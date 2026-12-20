@@ -194,7 +194,7 @@ private fun AtlasDirectory(
             insets.calculateRightPadding(androidx.compose.ui.unit.LayoutDirection.Ltr)
         val columns = ((usable.value - 22) / (146 * scale.coerceAtLeast(1f))).toInt().coerceIn(1, 4)
         TrackList(state)
-        LazyColumn(Modifier.fillMaxSize(), state = state, contentPadding = OrthoScrollPadding(insets),
+        LazyColumn(Modifier.fillMaxSize(), state = state, contentPadding = orthoScrollPadding(insets),
             verticalArrangement = Arrangement.spacedBy(OrthoUi.CardGap)) {
             item {
                 DirectoryHeading(t("Атлас класифікацій", "Classification atlas"), lang, onBack)
@@ -298,7 +298,7 @@ private fun AtlasGuide(
     LaunchedEffect(system.id) { access.visit("atlas:" + system.id) }
     val state = rememberLazyListState()
     TrackList(state)
-    LazyColumn(modifier, state = state, contentPadding = OrthoScrollPadding(insets),
+    LazyColumn(modifier, state = state, contentPadding = orthoScrollPadding(insets),
         verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item {
             DirectoryHeading(system.name, lang, onBack) {
@@ -357,7 +357,7 @@ private fun AtlasGuide(
                     shape = MaterialTheme.shapes.large) {
                     Column(Modifier.fillMaxWidth().padding(16.dp),
                         verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text(if (canClassify) system.name + " · " + result?.code
+                        Text(if (canClassify) system.name + " · " + result.code
                             else t("Клас не визначено", "Unclassified"),
                             Modifier.semantics { heading() }, style = type.headlineSmall)
                         val label = result?.title ?: path.answers.lastOrNull()?.step?.question

@@ -91,7 +91,7 @@ internal fun SavedDirectory(
         TrackList(state)
         LazyColumn(
             Modifier.fillMaxHeight().widthIn(max = OrthoUi.ContentWidth).fillMaxWidth().imePadding(),
-            state = state, contentPadding = OrthoScrollPadding(padding),
+            state = state, contentPadding = orthoScrollPadding(padding),
             verticalArrangement = Arrangement.spacedBy(OrthoUi.CardGap)
         ) {
             item { DirectoryHeading(t("Обране", "Saved"), lang, onBack) }

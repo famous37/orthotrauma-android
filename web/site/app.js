@@ -623,15 +623,145 @@ function medicationRow(item){
  a.lastElementChild.remove();
  return append(h('div',null,'entry-row'),a,pin);
 }
+// The browser receives the same Kotlin data, reference indices and dose ceiling
+// as the Android screens. Keep transient numeric input out of navigation state.
+const procIds=['safety','digit','radius','shoulder','hand','hip','child','review','ketamine','last'];
+const procedureGuide=api?.procedures?{uk:api.procedures('uk'),en:api.procedures('en')}:null;
+const procedureLinks=procedureGuide?[
+ ...procIds.map((id,i)=>{
+  const a=procedureGuide.uk.topics[i],b=procedureGuide.en.topics[i];
+  const names=[a.title,b.title];
+  return catalogEntry('procedure','procedure/'+id,names,normalize([id,...names,a.area,b.area,
+   'блокада блокади аналгезія знеболення block analgesia reduction',i===8?'седація sedation':'' ].join(' ')));
+ }),
+ catalogEntry('procedure','procedure/tourniquet',['Травматичний джгут','Trauma tourniquet'],
+  normalize('джгут турнікет гемостаз кровотеча tourniquet trauma haemorrhage hemorrhage windlass')),
+ catalogEntry('procedure','procedure/dose',['Доза лідокаїну','Lidocaine dose'],
+  normalize('доза лідокаїну лідокаїн lidocaine lignocaine dose ceiling'))
+]:[];
+function procedureRow(item){
+ const id=item.key.split('/')[1],topic=procedureGuide[lang].topics[procIds.indexOf(id)];
+ const label=id==='dose'?t('Доза лідокаїну','Lidocaine dose'):t('Джгут при травмі','Trauma tourniquet');
+ return row(topic?.title||label,topic?.area||t('Чергування','On call'),'#'+item.key,
+  id==='dose'?'ic_scale':id==='tourniquet'?'ic_heart':'ic_exam');
+}
+function doseCeiling(m){
+ const box=h('div',null,'procedure-card'),out=h('output');
+ out.setAttribute('aria-live','polite');
+ append(box,h('h2',t('Лідокаїн без адреналіну','Plain lidocaine')),h('p',t(
+  'Для цієї схеми межа 3 мг/кг, сумарно до 200 мг. Лише для маси 10–250 кг. Врахуйте інфільтрацію шкіри та всі місця введення. При ожирінні визначте розрахункову масу за протоколом.',
+  'Ceiling for this pathway 3 mg/kg, 200 mg total. Dosing weight 10–250 kg. Include skin infiltration and every site. In obesity use the protocol dosing weight.')),
+  h('p',t('Не застосовуйте за підвищеного ризику токсичности, невідомої попередньої дози чи після інших місцевих анестетиків.',
+   'Do not use with increased toxicity risk, an unknown prior dose or other local anaesthetics.'),'urgent'));
+ const fields=[t('Маса, кг','Weight, kg'),t('Уже введено, мг','Already given, mg')].map(name=>{
+  const input=h('input');
+  input.inputMode='decimal';input.autocomplete='off';
+  input.addEventListener('input',update);
+  box.append(append(h('label',name),input));
+  return input;
+ });
+ function update(){
+  const [kg,mg]=fields.map(el=>/^[0-9]{1,4}(?:[.,][0-9]{1,2})?$/.test(el.value)?Number(el.value.replace(',','.')):NaN);
+  const left=api.lidocaineLeft(kg,mg);
+  const vol=d=>String(Math.floor(left*10/d)/10).replace('.',t(',','.'));
+  out.classList.toggle('urgent',left===0);
+  out.textContent=left==null?t('Перевірте обидва значення. Введіть 0 лише за підтвердженої відсутности попередніх доз.',
+   'Check both values. Enter zero only if you confirmed that no previous dose was given.'):
+   left===0?t('Більше не вводьте. Перевірте сумарну дозу й ознаки LAST.','Do not give more. Check cumulative dose and signs of LAST.'):
+   t('Залишок до межі ≤ '+left+' мг. 1% ≤ '+vol(10)+' мл АБО 2% ≤ '+vol(20)+' мл.',
+     'Remaining ceiling ≤ '+left+' mg. 1% ≤ '+vol(10)+' mL OR 2% ≤ '+vol(20)+' mL.');
+ }
+ update();
+ append(box,out,h('p',t('1% = 10 мг/мл. 2% = 20 мг/мл. Обирайте найменший дієвий об’єм. Не додавайте обидва варіянти.',
+  '1% = 10 mg/mL. 2% = 20 mg/mL. Use the smallest effective volume. Do not add the alternatives.')));
+ m.append(box);
+}
+function procedures(m,id){
+ const data=procedureGuide?.[lang];
+ if(!data)return onCall(m);
+ const i=procIds.indexOf(id),topic=data.topics[i];
+ const title=t('Знеболення при репозиції','Analgesia for reduction');
+ const tq=id==='tourniquet',dose=id==='dose';
+ sectionHeading(m,tq?t('Джгут при травмі','Trauma tourniquet'):dose?t('Доза лідокаїну','Lidocaine dose'):
+  topic?.title||title,tq||!topic&&!dose?'#duty':'#procedure');
+ const nav=h('div',null,'quick-tools');
+ if(!tq&&id!=='last'&&id!=='ketamine'){
+  if(!dose)nav.append(link(t('Доза лідокаїну','Lidocaine dose'),'#procedure/dose'));
+  nav.append(link('LAST','#procedure/last','urgent'));
+  m.append(nav);
+ }
+ function sources(refs){
+  m.append(h('h2',t('Джерела','References')));
+  for(const ref of refs)m.append(row(ref.label,'',ref.href,'ic_external'));
+ }
+ function picture(box,key,alt){
+  const img=h('img'),show=button('',()=>openIllustration(box,img,alt));
+  img.alt=alt;
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(globalThis.orthoProcedures[key]);
+  show.setAttribute('aria-label',t('Збільшити','Enlarge')+' · '+alt);
+  show.className='procedure-image';
+  box.append(append(show,img));
+ }
+ if(tq){
+  const steps=data.tourniquet.map(s=>{
+   const box=append(h('section',null,'procedure-card'),h('h2',s.title,s.alert?'urgent':''));
+   if(s.image)picture(box,s.image,s.alt);
+   return append(box,h('p',s.body));
+  });
+  for(const j of [4,5,6,7])nav.append(button(data.tourniquet[j].title,()=>steps[j].scrollIntoView({block:'start'})));
+  append(m,nav,...steps);
+  return sources(data.sources);
+ }
+ if(dose){
+  doseCeiling(m);
+  return sources(data.topics[2].sources.slice(0,1));
+ }
+ if(!topic){
+  m.append(h('p',t('Перед блокадою задокументуйте нейроваскулярний статус. Не затримуйте реперфузію.',
+   'Document neurovascular status before the block. Never delay reperfusion.'),'urgent'));
+  for(const j of [0,8,1,2,3,4,5,6,7])m.append(procedureRow(procedureLinks[j]));
+  return;
+ }
+ m.append(h('p',topic.area,'muted'));
+ for(const fig of topic.plates){
+  const box=append(h('section',null,'procedure-card'),h('h2',fig.title));
+  picture(box,fig.id,fig.title);
+  append(box,h('p',fig.legend,'procedure-legend'),h('p',fig.path),h('p',fig.child,'muted'));
+  m.append(box);
+ }
+ const cards=h('div',null,'procedure-steps');
+ function draw(indices){
+  cards.replaceChildren(...indices.map(n=>{
+   const [heading,body]=topic.parts[n];
+   return append(h('section',null,'procedure-card'),h('h2',heading,id==='last'||i===8&&n===9?'urgent':''),h('p',body));
+  }));
+ }
+ if(i===8){
+  const choices=t(['Безпека','Дорослі','Діти','Дихальні шляхи'],['Safety','Adults','Children','Airway rescue']);
+  const tabs=choices.map((label,j)=>button(label,()=>activate(j)));
+  const warning=h('p',t('Спершу перевірте безпеку, моніторинг, готовність до вентиляції та наявність окремого лікаря для седації.',
+   'Check safety, monitoring, ventilation readiness and the presence of a dedicated sedation clinician first.'),'urgent');
+  function activate(n){
+   tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===n)));
+   warning.hidden=n!==1&&n!==2;
+   draw(data.sedation[n]);
+  }
+  append(m,append(nav,...tabs),warning);
+  activate(0);
+ }else draw(topic.parts.map((_,j)=>j));
+ m.append(cards);
+ sources(topic.sources);
+}
+
 function home(m){
  append(m,h('h1',t('Клінічний довідник','Clinical reference')),
   h('p',t('Ортопедія та травматологія','Orthopaedic & trauma surgery'),'muted'));
  searchView(m,'home',t('Шкала, стаття, класифікація, препарат або протокол','Score, article, classification, medicine or protocol'),(body,q)=>{
   if(q){
    const search=catalogSearch(q);
-   const hits=directory.concat(medIndex).filter(item=>search.test(item.index)).sort((a,b)=>search.rank(a)-search.rank(b));
+   const hits=directory.concat(medIndex,procedureLinks).filter(item=>search.test(item.index)).sort((a,b)=>search.rank(a)-search.rank(b));
    if(hits.length)append(body,h('h2',t('На пристрої','On device')+' · '+hits.length),
-    ...hits.map(item=>item.key.startsWith("meds/")?medicationRow(item):pinRow(resource(item.key),item.key)));
+    ...hits.map(item=>item.kind==="procedure"?procedureRow(item):item.key.startsWith("meds/")?medicationRow(item):pinRow(resource(item.key),item.key)));
    else body.append(h('p',t('Збігів немає. Спробуйте іншу назву або скорочення.',
      'No matches. Try a different term or abbreviation.'),'muted'));
    return hits.length;
@@ -1293,6 +1423,13 @@ function onCall(m){
  const guides=duty.articles.map(id=>articles.find(a=>a.id===id)).filter(Boolean);
  searchView(m,'duty',t('Знайти алгоритм або шкалу','Find a guide or score'),(body,q)=>{
   const search=catalogSearch(q);
+  const procedural=procedureLinks.filter(item=>search.test(item.index));
+  if(procedureGuide){
+   if(q)body.append(...procedural.map(procedureRow));
+   else append(body,procedureRow(procedureLinks[10]),
+    row(t('Знеболення при репозиції','Analgesia for reduction'),
+     t('Блокади, кетамін і LAST','Blocks, ketamine and LAST'),'#procedure','ic_exam'));
+  }
   const scores=tools.filter(c=>search.test(scoreIndex.get(c.id)));
   const found=guides.filter(a=>search.test(articleIndex.get(a.id)));
   if(scores.length){
@@ -1307,8 +1444,8 @@ function onCall(m){
    body.append(h('h2',t('Невідкладні алгоритми','Emergency guides')));
    for(const a of found)body.append(row(l(a.title),'','#duty/article/'+a.id,'ic_library'));
   }
-  if(!found.length&&!scores.length)body.append(h('p',t('Збігів немає.','No matches.'),'muted'));
-  return scores.length+found.length;
+  if(!found.length&&!scores.length&&!procedural.length)body.append(h('p',t('Збігів немає.','No matches.'),'muted'));
+  return scores.length+found.length+procedural.length;
  });
 }
 const nvLabel=(options,key)=>l(options.find(option=>option.id===key));
@@ -2102,17 +2239,18 @@ function render(){
   if(!route.startsWith('calc/'))resetCalculator();
   if(route!=='atlas/'+branch?.id)branch=null;
  }
- const page=route.startsWith('meds/')?'meds':route.startsWith('atlas/')?'atlas':route.startsWith('calc/')?'calculators':route.startsWith('article/')?'library':route;
+ const page=route.startsWith('procedure/')?'procedure':route.startsWith('meds/')?'meds':route.startsWith('atlas/')?'atlas':route.startsWith('calc/')?'calculators':route.startsWith('article/')?'library':route;
  m.dataset.view=route.startsWith('article/')?'reader':route.startsWith('calc/')?'tool':route.startsWith('atlas/')?'classification':page;
  if(page!=='saved'&&page!=='settings')removedBookmark=null;
  resetDock(m.dataset.view==='reader'||m.dataset.view==='tool');
- nav(fromDuty||['atlas','duty','exam','library'].includes(page)?'home':page);
+ nav(fromDuty||['procedure','atlas','duty','exam','library'].includes(page)?'home':page);
  document.querySelector('.skip').textContent=t('До вмісту','Skip to content');
  $('language').textContent=lang==='uk'?'UA':'EN';
  $('language').setAttribute('aria-label',t('Switch to English','Перемкнути українською'));
  switch(page){
   case 'meds':MedicationReader.paint(m,lang,route.slice(5),()=>location.hash='home');break;
   case 'atlas':route.startsWith('atlas/')?atlasDetail(m,route.slice(6)):atlasList(m);break;
+  case 'procedure':procedures(m,route.slice(10));break;
   case 'duty':onCall(m);break;
   case 'exam':neuroExam(m);break;
   case 'calculators':route.startsWith('calc/')?calculator(m,route.slice(5),fromDuty):calculators(m);break;
