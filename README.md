@@ -1,14 +1,14 @@
 # OrthoTrauma — Clinical Reference
 
-## OrthoTrauma Test · 1.3.0-internal.18 (147)
+## OrthoTrauma Test · 1.3.0-internal.21 (150)
 
-[Збірка 147, перевірки та знімки екрана / Build 147, checks and screenshots](docs/internal-147.md) · [Android](https://github.com/famous37/orthotrauma-android/actions/workflows/test-apk.yml) · [Браузер / Browser](https://github.com/famous37/orthotrauma-android/actions/workflows/interface-review.yml) · [Ілюстрації / Illustrations](docs/diagram-review-147.md) · [Медикаменти / Prescribing safety](docs/medications/rx-safety.md)
+[Збірка, підпис і тести / Build and verification](docs/internal-150.md) · [Клінічна перевірка / Clinical review](docs/clinical-148/README.md) · [Android](https://github.com/famous37/orthotrauma-android/actions/runs/50658954572) · [Браузер / Browser](https://github.com/famous37/orthotrauma-android/actions/runs/50658954586)
 
-**27 статей українською й англійською.** У «Швидких діях» виберіть клінічну знахідку для переходу до відповідного розділу. Через «Зміст» шукайте терміни обома мовами або відкрийте «Ілюстрації», щоб збільшити схему чи порівняти знімки. Під розбором кожного клінічного випадку є посилання на першоджерела.
+**Українська й англійська, онлайн та офлайн.** Переглянуто 27 статей, 86 протоколів, 152 препарати та 362 схеми дозування. У розділі «Чергування» на обох платформах доступні схеми блокад, алгоритми седації й контролю кровотечі. Калькулятори розрізняють показання, перевіряють діапазони введення й показують одиниці вимірювання.
 
-**27 bilingual guides.** Select a quick action to jump to its section. Open Contents to search in either language or choose Figures to inspect a diagram or compare images. Each clinical case links its management rationale to the relevant sources.
+**Ukrainian and English, online and offline.** The editorial review covered 27 guides, 86 protocols, 152 medicines and 362 regimens. On call includes block diagrams, sedation and haemorrhage control on both platforms. Calculators distinguish indications, validate input ranges and display units.
 
-Тестова версія потребує незалежної клінічної перевірки перед впровадженням. / Independent clinical review is required before clinical deployment.
+Внутрішня тестова версія потребує незалежної клінічної та фармацевтичної перевірки перед впровадженням. / Independent clinical and pharmacy review is required before deployment.
 
 ## Клінічні матеріали / Clinical content
 
@@ -31,6 +31,16 @@
 [Травма кінцівки / Limb trauma](docs/OrthoTrauma-guides-01.html) · [Переломи й вивихи / Fractures and dislocations](docs/OrthoTrauma-guides-02.html) · [Тяжка травма / Major trauma](docs/OrthoTrauma-guides-03.html) · [Інфекції та зрощення / Infection and healing](docs/OrthoTrauma-guides-04.html) · [Джерела й етапи / Sources and stages](docs/illustrated-guides.md)
 
 ## Архів попередніх збірок / Earlier builds
+
+## OrthoTrauma Test · 1.3.0-internal.18 (147)
+
+[Збірка 147, перевірки та знімки екрана / Build 147, checks and screenshots](docs/internal-147.md) · [Android](https://github.com/famous37/orthotrauma-android/actions/workflows/test-apk.yml) · [Браузер / Browser](https://github.com/famous37/orthotrauma-android/actions/workflows/interface-review.yml) · [Ілюстрації / Illustrations](docs/diagram-review-147.md) · [Медикаменти / Prescribing safety](docs/medications/rx-safety.md)
+
+**27 статей українською й англійською.** У «Швидких діях» виберіть клінічну знахідку для переходу до відповідного розділу. Через «Зміст» шукайте терміни обома мовами або відкрийте «Ілюстрації», щоб збільшити схему чи порівняти знімки. Під розбором кожного клінічного випадку є посилання на першоджерела.
+
+**27 bilingual guides.** Select a quick action to jump to its section. Open Contents to search in either language or choose Figures to inspect a diagram or compare images. Each clinical case links its management rationale to the relevant sources.
+
+Тестова версія потребує незалежної клінічної перевірки перед впровадженням. / Independent clinical review is required before clinical deployment.
 
 ## 1.3.0-internal.1 · Тестова версія / Internal version
 
