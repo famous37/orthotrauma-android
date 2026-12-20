@@ -18,5 +18,9 @@
   "femoral-neck": ["atlas:garden", "atlas:pauwels", "lefs"],
   "trochanteric-fracture": ["lefs", "follow"],
   "clavicle-shaft": ["atlas:allman", "exam", "QuickDASH"],
-  "scaphoid-fracture": ["exam", "QuickDASH"]
+  "scaphoid-fracture": ["exam", "QuickDASH"],
+  "patella-transverse": ["exam", "lefs", "follow"],
+  "distal-humeral-shaft": ["exam", "QuickDASH", "follow"],
+  "proximal-humerus": ["atlas:neer", "exam", "QuickDASH"],
+  "lateral-tibial-plateau": ["atlas:schatzker", "exam", "lefs"]
 }

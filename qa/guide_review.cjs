@@ -22,7 +22,7 @@ fs.mkdirSync('review',{recursive:true});
    page.on('pageerror',e=>errors.push(e.message));
    page.on('request',r=>{if(/^https?:/.test(r.url()))errors.push(r.url())});
    const check=async label=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),label);
-   for(const [stage,count] of [['01',3],['02',4],['03',5],['04',4],['05',4],['all',20]]){
+   for(const [stage,count] of [['01',3],['02',4],['03',5],['04',4],['05',4],['06',4],['all',24]]){
     await page.goto(pathToFileURL('docs/OrthoTrauma-guides-'+stage+'.html').href);
     await page.evaluate(s=>document.documentElement.style.fontSize=s*100+'%',scale);
     await page.evaluate(()=>document.querySelectorAll('details').forEach(n=>n.open=true));
@@ -37,7 +37,7 @@ fs.mkdirSync('review',{recursive:true});
     }).map(n=>n.textContent));
     assert.deepEqual(brokenNumbers,[],'Contents numbers must fit on a single line');
     if(stage==='all'){
-     assert.equal(await page.locator('nav h2').count(),10);
+     assert.equal(await page.locator('nav h2').count(),12);
      const titles=await page.locator('#uk article h2').allTextContents();
      assert.deepEqual(titles.sort(),data.articles.map(a=>a.title.uk).sort());
      if(width<=390)for(const lang of ['uk','en']){
@@ -80,10 +80,11 @@ fs.mkdirSync('review',{recursive:true});
    await page.evaluate(s=>document.documentElement.style.fontSize=s*100+'%',scale);
    await page.evaluate(()=>document.querySelectorAll('details').forEach(n=>n.open=true));
    await check('operative review');
-   assert.equal(await page.locator('article').count(),40);
-   assert.equal(await page.locator('article h3[id]').count(),80);
+   assert.equal(await page.locator('article').count(),48);
+   assert.equal(await page.locator('article h3[id]').count(),96);
    assert.equal(await page.locator('article figure svg').count(),88);
-   assert.equal(await page.locator('article img,article aside,script').count(),0);
+   assert.equal(await page.locator('article aside,script').count(),0);
+   assert.equal(await page.locator('article .study img').count(),40);
    assert.deepEqual(await page.evaluate(()=>Array.from(document.querySelectorAll('a[href^="#"]'))
      .filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash)),[]);
    for(const locale of ['uk','en']){
@@ -96,21 +97,23 @@ fs.mkdirSync('review',{recursive:true});
    await page.evaluate(s=>document.documentElement.style.fontSize=s*100+'%',scale);
    await check('techniques');
    assert.equal(await page.locator('article figure svg').count(),88);
-   assert.equal(await page.locator('article img,script').count(),0);
+   assert.equal(await page.locator('script').count(),0);
+   assert.equal(await page.locator('article .study img').count(),40);
    assert.deepEqual(await page.evaluate(()=>Array.from(document.querySelectorAll('a[href^="#"]'))
      .filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash)),[]);
    for(const locale of ['uk','en']){
      const other=locale==='uk'?'en':'uk';
      const cases=['acute-compartment-syndrome','child-supracondylar-fracture','distal-radius','tibial-rust',
-                  'ankle-fracture','septic-joint','dislocations','spine'];
+                  'ankle-fracture','septic-joint','dislocations','spine',
+                  'patella-transverse', 'distal-humeral-shaft', 'proximal-humerus', 'lateral-tibial-plateau'];
      assert.equal(await page.locator('#'+locale+' article').count(),cases.length);
      for(let i=1;i<=cases.length;i++){
        const article=page.locator('#'+locale+'-'+i);
        const steps=data.articles.find(a=>a.id===cases[i-1]).sections.filter(s=>s.step);
-       assert.equal(steps.length,i<=4?5:6);
+       assert.equal(steps.length,i<=4?5:i<=8?6:8);
        assert.deepEqual(await article.locator('nav a').allTextContents(),steps.map(s=>s.title[locale]));
-       assert.equal(await article.locator('figure').count(),steps.length);
-       assert.deepEqual(await article.locator('figcaption li').allTextContents(),steps.flatMap(s=>s.figure.legend.map(t=>t[locale])));
+       assert.equal(await article.locator('figure').count(),steps.filter(s=>s.figure).length);
+       assert.deepEqual(await article.locator('figcaption li').allTextContents(),steps.flatMap(s=>s.figure?.legend.map(t=>t[locale])||[]));
        for(let j=1;j<=steps.length;j++){
          const key=j===1?'operative':'step-'+j;
          assert.equal(await article.locator('nav a').nth(j-1).getAttribute('href'),'#'+locale+'-'+i+'-'+key);
@@ -271,6 +274,14 @@ fs.mkdirSync('review',{recursive:true});
       for(const [j,im] of images.entries()){
         const panel=page.locator('.study').nth(j);
         await panel.scrollIntoViewIfNeeded();
+        if(im.afterStep){
+          const h=await panel.evaluate(el=>{
+            let p=el.previousElementSibling;
+            while(p && !p.matches('h2'))p=p.previousElementSibling;
+            return p?.textContent;
+          });
+          assert.equal(h,a.sections.find(s=>s.step===im.afterStep).title[locale]);
+        }
         await panel.locator('img').evaluate(img=>img.decode());
         assert.equal(await panel.locator('img').getAttribute('alt'),im.technique[locale]);
         assert.deepEqual(await panel.locator('a').evaluateAll(ns=>ns.map(n=>n.href)),[im.url,im.licenseUrl]);
@@ -371,7 +382,7 @@ fs.mkdirSync('review',{recursive:true});
    assert.equal(await page.locator('.guide-case details p').textContent(),data.articles[0].case.answer.uk);
    assert.ok(await page.locator('.guide-case details p').isVisible());
    assert.deepEqual(errors,[]);
-   console.log('PASS',width,scale,theme,'both languages, all 20 source articles and editorial proof');
+   console.log('PASS',width,scale,theme,'both languages, all 24 source articles and editorial proof');
    await page.close();
   }
  } finally {await browser.close()}

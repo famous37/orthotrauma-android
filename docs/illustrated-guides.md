@@ -1,10 +1,12 @@
 # Ілюстровані статті OrthoTrauma · Illustrated guides
 
-**[Новий розділ · Переломи на клінічних знімках / Fractures on clinical images](OrthoTrauma-guides-05.html)** · [Автори та ліцензії / Credits and licences](clinical-series.md)
+[Остеосинтез на клінічних прикладах / Fracture fixation in clinical cases](OrthoTrauma-guides-06.html) · [Джерела й автори / Credits](operative-series.md)
+
+**[Переломи на клінічних знімках / Fractures on clinical images](OrthoTrauma-guides-05.html)** · [Автори та ліцензії / Credits and licences](clinical-series.md)
 
 **[Етап 8 · Техніка операцій / Operative techniques](OrthoTrauma-techniques.html)**
 
-**[Усі 20 статей в одному файлі / All 20 guides in one file](OrthoTrauma-guides-all.html)**
+**[Усі 24 статті в одному файлі / All 24 guides in one file](OrthoTrauma-guides-all.html)**
 
 **[Етап 6 · Операційна тактика й реабілітація / Operative planning and rehabilitation](OrthoTrauma-guides-operative.html)**
 
@@ -131,3 +133,9 @@ The full bilingual library contains 157 sections, 60 figures with 230 landmarks,
 - `python3 tools/check_illustrations.py` — відповідність зображень, підписів, фраз і клінічних випадків.
 - `python3 tools/guide_proof.py` — оновлення чотирьох тематичних файлів, повного й скороченого HTML та окремого атласу технік.
 - [Chromium · етап 4](https://github.com/famous37/orthotrauma-android/actions/runs/50530033420) — п’ять документів і функція відображення статті окремо від застосунку. Перевірка не запускає Gradle, не створює APK, AAB чи PWA й не публікує сайт.
+
+## Остеосинтез на клінічних прикладах · 20 грудня 2026
+
+[Чотири нові статті](OrthoTrauma-guides-06.html#uk) містять 32 додаткові етапи операцій, 20 клінічних ілюстрацій та 4 клінічні задачі. Після додавання серії у бібліотеці 24 статті, 221 розділ, 60 схем та 41 клінічна ілюстрація. У технічному атласі 12 операцій і 76 етапів. Фотографії операційного поля мають окремі підписи до етапу, орієнтирів і перевірки результату.
+
+[Four additional guides](OrthoTrauma-guides-06.html#en) contribute 32 operative steps, 20 clinical illustrations and 4 cases. The library now includes 24 guides, 221 sections, 60 diagrams and 41 clinical illustrations. The operative atlas contains 12 procedures in 76 steps. Operative photographs use stage, landmark and verification captions. See [authors, licences and adaptations](operative-series.md).

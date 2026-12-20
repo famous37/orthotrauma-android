@@ -20,6 +20,8 @@ stages = [
      ['fri','septic-joint','nsti','tibial-rust']),
     ('Переломи на клінічних знімках', 'Fractures on clinical images',
      ['femoral-neck','trochanteric-fracture','clavicle-shaft','scaphoid-fracture']),
+    ('Остеосинтез на клінічних прикладах', 'Fracture fixation in clinical cases',
+     ['patella-transverse', 'distal-humeral-shaft', 'proximal-humerus', 'lateral-tibial-plateau']),
 ]
 ids = [key for _,_,group in stages for key in group]
 assert sorted(ids) == sorted(articles)
@@ -162,6 +164,7 @@ for key,uk,en in [
     ('dislocations','Заблокований задній вивих плеча. Модифікована операція Мак-Лафліна','Locked posterior shoulder dislocation. Modified McLaughlin procedure'),
     ('spine','Травма C5–C6 типу B3. Передня шийна дискектомія та спондилодез','C5–C6 B3 injury. Anterior cervical discectomy and fusion')]:
     technical.append(dict(articles[key],title=dict(uk=uk,en=en)))
+technical.extend(articles[key] for key in stages[-1][2])
 assert {a['id'] for a in technical} == {k for k,a in articles.items() if any('step' in s for s in a['sections'])}
 (root/'docs/OrthoTrauma-techniques.html').write_text(
     render('Техніка операцій','Operative techniques',technical,focused=True,technique=True),encoding='utf-8')

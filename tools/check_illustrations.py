@@ -30,6 +30,13 @@ series={
     'clavicle-shaft': ['study_clav_left', 'study_clav_plate', 'study_clav_fixed'],
     'scaphoid-fracture': ['study_scaph_ap', 'study_scaph_late', 'study_scaph_arrow'],
 }
+photo_procedures={
+    'patella-transverse': ['study_pat_step', 'study_pat_reduce', 'study_pat_bend', 'study_pat_loop', 'study_pat_fix'],
+    'distal-humeral-shaft': ['study_shaft_in', 'study_shaft_map', 'study_shaft_nerve', 'study_shaft_out'],
+    'proximal-humerus': ['study_ph_ct', 'study_ph_tag', 'study_ph_med', 'study_ph_lat', 'study_ph_fix', 'study_ph_avn'],
+    'lateral-tibial-plateau': ['study_plat_ct', 'study_plat_map', 'study_plat_view', 'study_plat_men', 'study_plat_fix'],
+}
+series.update(photo_procedures)
 procedures={
     'acute-compartment-syndrome': [('release',4),('leg_lateral',4),('leg_deep',4),('leg_audit',4),('leg_cover',3)],
     'child-supracondylar-fracture': [('elbow_pull',4),('elbow_flex',4),('elbow_axis',4),('pins',4),('elbow_flow',3)],
@@ -59,15 +66,23 @@ for a in data['articles']:
                 end=raw.index(phrase)+len(phrase)
     expected=[] if a['id'] in series else [index[a['id']]]
     steps=[s for s in a['sections'] if 'step' in s]
-    if a['id'] in procedures:
-        expected.extend(('guide_'+base,n) for base,n in procedures[a['id']])
-        count=len(procedures[a['id']])
+    if a['id'] in procedures or a['id'] in photo_procedures:
+        if a['id'] in procedures:
+            expected.extend(('guide_'+base,n) for base,n in procedures[a['id']])
+            count=len(procedures[a['id']])
+        else:
+            count=8
+            positions=[im['afterStep'] for im in a['studies']]
+            assert positions==sorted(positions) and all(i in range(1,count+1) for i in positions)
+            assert all(im.get('kind') in (None,'operative') for im in a['studies'])
+            assert any(im.get('kind')=='operative' for im in a['studies'])
         assert [s['step'] for s in steps]==list(range(1,count+1))
         start=a['sections'].index(steps[0])
         assert steps==a['sections'][start:start+count] and a['sections'][start+count]['target']=='rehab'
         assert steps[0]['target']=='operative'
         for i,s in enumerate(steps,1):
-            assert s['figure']['id']==expected[i][0] and s['emphasis']
+            assert s['emphasis']
+            if a['id'] in procedures:assert s['figure']['id']==expected[i][0]
             assert all(t.startswith(f'{i}/{count} · ') for t in s['title'].values())
     else:
         assert not steps
@@ -150,7 +165,14 @@ for a in data['articles']:
         raw=(photos/(ident+'.webp')).read_bytes()
         assert raw[:4]==b'RIFF' and raw[8:12]==b'WEBP' and b'EXIF' not in raw and b'XMP ' not in raw
         assert hashlib.sha256(raw).hexdigest()==im['sha256']
-        assert im['author'] and im['url']=='https://commons.wikimedia.org/wiki/File:'+im['original'].replace(' ','_')
+        assert im['author']
+        if a['id'] in photo_procedures:
+            paper,anchor=im['url'].split('#')
+            assert paper in {ref['url'] for ref in a['sources']}
+            assert re.fullmatch(r'F(?:ig)?[1-9][0-9]*',anchor)
+            assert im['license']=='CC BY 4.0' and im['original'].split(' · ')[0] in paper
+        else:
+            assert im['url']=='https://commons.wikimedia.org/wiki/File:'+im['original'].replace(' ','_')
         assert im['licenseUrl']=='https://creativecommons.org/'+licences[im['license']]
         for key in ['title','technique','findings','impression','changes']:
             check(im[key])

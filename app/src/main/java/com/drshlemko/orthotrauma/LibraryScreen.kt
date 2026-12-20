@@ -96,6 +96,26 @@ private fun JSONObject.study(): GuideStudy? {
         "study_scaph_ap" -> R.drawable.study_scaph_ap
         "study_scaph_late" -> R.drawable.study_scaph_late
         "study_scaph_arrow" -> R.drawable.study_scaph_arrow
+        "study_pat_step" -> R.drawable.study_pat_step
+        "study_pat_reduce" -> R.drawable.study_pat_reduce
+        "study_pat_bend" -> R.drawable.study_pat_bend
+        "study_pat_loop" -> R.drawable.study_pat_loop
+        "study_pat_fix" -> R.drawable.study_pat_fix
+        "study_shaft_in" -> R.drawable.study_shaft_in
+        "study_shaft_map" -> R.drawable.study_shaft_map
+        "study_shaft_nerve" -> R.drawable.study_shaft_nerve
+        "study_shaft_out" -> R.drawable.study_shaft_out
+        "study_ph_ct" -> R.drawable.study_ph_ct
+        "study_ph_tag" -> R.drawable.study_ph_tag
+        "study_ph_med" -> R.drawable.study_ph_med
+        "study_ph_lat" -> R.drawable.study_ph_lat
+        "study_ph_fix" -> R.drawable.study_ph_fix
+        "study_ph_avn" -> R.drawable.study_ph_avn
+        "study_plat_ct" -> R.drawable.study_plat_ct
+        "study_plat_map" -> R.drawable.study_plat_map
+        "study_plat_view" -> R.drawable.study_plat_view
+        "study_plat_men" -> R.drawable.study_plat_men
+        "study_plat_fix" -> R.drawable.study_plat_fix
         else -> return null
     }
     val source = getString("url").takeIf {

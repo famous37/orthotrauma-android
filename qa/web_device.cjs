@@ -151,7 +151,7 @@ async function verify(browser,locale,width,height,scheme){
       assert.equal(await storage(),initial);
     }
     assert.deepEqual(errors,[]);
-    console.log('PASS',locale,width,scheme,'20 localized guides and sources, 32 and 34 bilateral findings, two exams each, history, clear, privacy');
+    console.log('PASS',locale,width,scheme,'24 localized guides and sources, 32 and 34 bilateral findings, two exams each, history, clear, privacy');
   }finally{await context.close()}
 }
 (async()=>{

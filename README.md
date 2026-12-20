@@ -1,6 +1,8 @@
 # OrthoTrauma — Clinical Reference
 
-**[Усі 20 ілюстрованих статей / All 20 illustrated guides](docs/OrthoTrauma-guides-all.html)**
+[Остеосинтез на клінічних прикладах / Fracture fixation in clinical cases](docs/OrthoTrauma-guides-06.html) · [Джерела й автори / Credits](docs/operative-series.md)
+
+**[Усі 24 ілюстровані статті / All 24 illustrated guides](docs/OrthoTrauma-guides-all.html)**
 
 [Переломи на клінічних знімках / Fractures on clinical images](docs/OrthoTrauma-guides-05.html) · [Джерела зображень / Image credits](docs/clinical-series.md)
 
@@ -36,7 +38,7 @@ OrthoTrauma is a free bilingual clinical and educational reference for orthopaed
 
 **Classification atlas** covers 17 adult and paediatric fracture patterns and systems. Select the age group and anatomy, verify imaging landmarks, and revise individual answers. “Cannot determine” keeps an uncertain finding ungraded. Save a system to favorites without saving the answers.
 
-All 21 calculators and 20 bundled guides work offline. **On call** provides 12 emergency pathways, six quick tools and a bilateral neurovascular exam. Compare assessments before and after intervention. Exam data stay in memory for the current session. The full website and external references require internet access. Use unified local search, favorite tools and guides, and compare two RUST examinations in one session.
+All 21 calculators and 24 bundled guides work offline. **On call** provides 12 emergency pathways, six quick tools and a bilateral neurovascular exam. Compare assessments before and after intervention. Exam data stay in memory for the current session. The full website and external references require internet access. Use unified local search, favorite tools and guides, and compare two RUST examinations in one session.
 
 ## Українська
 
@@ -50,7 +52,7 @@ OrthoTrauma — безкоштовний двомовний клінічний �
 
 **Атлас класифікацій** містить 17 схем для дорослих і дітей. Виберіть вікову групу й ділянку, перевірте орієнтири на знімку й уточнюйте відповіді. Вибір «Не можу визначити» залишає клас невизначеним. В обраному зберігається сама схема без відповідей.
 
-Без мережі доступні 21 калькулятор і 20 двомовних статей. **Чергування** містить 12 невідкладних алгоритмів, шість кнопок швидкого доступу до шкал і форму для порівняння нейроваскулярних оглядів обох кінцівок. Дані огляду залишаються в пам’яті лише протягом поточного сеансу. Працюють спільний пошук, обране й порівняння двох обстежень RUST у межах сеансу. Для перегляду повного сайту та першоджерел потрібен інтернет.
+Без мережі доступні 21 калькулятор і 24 двомовні статті. **Чергування** містить 12 невідкладних алгоритмів, шість кнопок швидкого доступу до шкал і форму для порівняння нейроваскулярних оглядів обох кінцівок. Дані огляду залишаються в пам’яті лише протягом поточного сеансу. Працюють спільний пошук, обране й порівняння двох обстежень RUST у межах сеансу. Для перегляду повного сайту та першоджерел потрібен інтернет.
 
 ---
 
