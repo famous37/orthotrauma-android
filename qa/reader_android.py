@@ -174,7 +174,8 @@ def browser_article(theme):
     swipe(n)
     n=snap(theme+"-web-reading")
     assert not pick(n,*brand) and not pick(n,*home)
-    for labels in [("Назад","Back"),("Вперед","Forward"),("Додати закладку","Add bookmark")]:
+    assert not pick(n,"Вперед","Forward"), "empty forward action visible"
+    for labels in [("Назад","Back"),("Додати закладку","Add bookmark")]:
         at_top(n,labels)
     y=min(bounds(node)[1] for node in n if node["class"]=="android.webkit.WebView")
     button=bounds(pick(n,"Назад","Back"))
@@ -187,7 +188,11 @@ def browser_article(theme):
         rgb=png.convert("RGB")
         stripe=[rgb.getpixel((round(5*density),i)) for i in range(button[1],button[3])]
         assert sum(g-r>32 and g-b>10 for r,g,b in stripe) > len(stripe)*.8, stripe[::20]
-    print("PASS actual WebView pixels behind controls",theme,flush=True)
+        # The stripe must extend behind the system gesture area, not end
+        # above a solid row of window background. Sample outside the handle.
+        lower=[rgb.getpixel((round(5*density),i)) for i in range(rgb.height-round(24*density),rgb.height-2)]
+        assert sum(g-r>32 and g-b>10 for r,g,b in lower) > len(lower)*.8, lower[::8]
+        print("PASS WebView pixels at both edges",theme,rgb.size,lower[-1],flush=True)
     # Verify the upper hit area above the original padded Compose header.
     tap(n,"Додати закладку","Add bookmark")
     n=snap(theme+"-saved-reading")

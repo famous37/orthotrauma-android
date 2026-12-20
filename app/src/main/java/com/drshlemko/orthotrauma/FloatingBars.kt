@@ -243,7 +243,10 @@ internal fun Modifier.panelShade(
     val inset = if (reader) cutout.toPx() else 0f
     val tail = if (reader) 10.dp.toPx() else 15.dp.toPx()
     val compact = compactHeight.toPx()
-    val stops = listOf(outer.copy(alpha = .86f), cool.copy(alpha = .68f), base.copy(alpha = .36f), base.copy(alpha = 0f))
+    val stops = if (atTop) listOf(outer.copy(alpha = .78f), cool.copy(alpha = .58f),
+        base.copy(alpha = .28f), base.copy(alpha = 0f))
+    else listOf(outer.copy(alpha = .34f), cool.copy(alpha = .24f),
+        base.copy(alpha = .12f), base.copy(alpha = 0f))
     // Use one shader at the expanded height. Read the animation in the draw
     // callback so that this cache and its colour stops survive every frame.
     val full = Size(size.width, size.height + inset + travel + tail)
@@ -390,6 +393,7 @@ internal fun FloatingDock(
         FloatingPanel(glass, Modifier.width(width).height(OrthoUi.DockHeight).graphicsLayer {
             val position = progress.value
             // Slide the dock as one unit without resampling the icon glyphs.
+            alpha = position
             translationY = (1f - position) * (size.height + 28.dp.toPx())
         }) {
             HandedRow(Modifier.fillMaxSize().padding(4.dp).selectableGroup(),

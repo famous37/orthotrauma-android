@@ -279,7 +279,7 @@ private val sections=listOf(
   key(page, activeTool) { rememberBarPosition(barMode != BarMode.READING) }
  } else pinnedBars
  val brandVisible by remember(bars, canCollapse){derivedStateOf{!canCollapse || bars.value > 0f}}
- val webControls by remember(bars){derivedStateOf{bars.value < .625f}}
+ val webControls by remember(bars){derivedStateOf{bars.value < .5f}}
  var saved by remember{mutableStateOf(decodeSaved(prefs.getString("web_bookmarks",null)))}
  var history by remember{mutableStateOf(decodeSaved(prefs.getString("web_history",null)))}
  var clearHistoryDialog by rememberSaveable{mutableStateOf(false)}
@@ -515,14 +515,13 @@ private val sections=listOf(
        .padding(horizontal=OrthoUi.ScreenPadding,vertical=OrthoUi.HeaderGap),contentAlignment=Alignment.Center) {
      val room=maxWidth
      val fontScale=LocalDensity.current.fontScale
-     val titleBudget=(72 + 116 * fontScale.coerceAtLeast(1f)).dp
-     val showBack=webPage && room>=titleBudget + 144.dp
-     val showPin=webPage && room>=titleBudget + 192.dp
+     val showBack=webPage && room>=204.dp
+     val showPin=webPage && room>=252.dp
      val brandSpace=room-104.dp-(if(showBack)48.dp else 0.dp)-(if(showPin)48.dp else 0.dp)
      val iconOnly=brandSpace < (58 + 100 * fontScale.coerceAtLeast(1f)).dp
      Box(Modifier.widthIn(max=OrthoUi.ContentWidth - OrthoUi.ScreenPadding * 2).fillMaxWidth()
        .height(OrthoUi.TouchTarget),contentAlignment=Alignment.CenterEnd) {
-     if(brandVisible) {
+     if(brandVisible && (!webPage || !webControls || moreMenu)) {
      HandedRow(Modifier.fillMaxWidth().graphicsLayer {
        compositingStrategy=androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha
        alpha=bars.value
@@ -562,7 +561,7 @@ private val sections=listOf(
            if(!showBack)DropdownMenuItem(text={Text(t("Назад","Back"))},leadingIcon={OrthoIcon(R.drawable.ic_back,null)},onClick={moreMenu=false;back()})
            if(!showPin)DropdownMenuItem(text={Text(bookmarkLabel)},leadingIcon={OrthoIcon(bookmarkIcon,null)},onClick={moreMenu=false;bookmark()})
            DropdownMenuItem(text={Text(t("На весь екран","Full screen"))},leadingIcon={OrthoIcon(R.drawable.ic_fullscreen,null)},onClick={moreMenu=false;full=true})
-           DropdownMenuItem(text={Text(t("Вперед","Forward"))},leadingIcon={OrthoIcon(R.drawable.ic_forward,null)},enabled=canForward,onClick={moreMenu=false;historyStep(1)})
+           if(canForward)DropdownMenuItem(text={Text(t("Вперед","Forward"))},leadingIcon={OrthoIcon(R.drawable.ic_forward,null)},onClick={moreMenu=false;historyStep(1)})
            DropdownMenuItem(text={Text(t("Оновити","Reload"))},leadingIcon={OrthoIcon(R.drawable.ic_reload,null)},onClick=::retryPage)
            DropdownMenuItem(text={Text(t("Збільшити","Zoom in"))},leadingIcon={OrthoIcon(R.drawable.ic_zoom_in,null)},enabled=browserError==null,onClick={moreMenu=false;web?.zoomIn()})
            DropdownMenuItem(text={Text(t("Зменшити","Zoom out"))},leadingIcon={OrthoIcon(R.drawable.ic_zoom_out,null)},enabled=browserError==null,onClick={moreMenu=false;web?.zoomOut()})
@@ -588,7 +587,7 @@ private val sections=listOf(
      if(webPage && webControls && !moreMenu) {
       val historyButtons: @Composable () -> Unit = {
        OrthoBack(lang, ::back, embedded = true)
-       IconButton(onClick={historyStep(1)},enabled=canForward) {
+       if(canForward) IconButton(onClick={historyStep(1)}) {
         OrthoIcon(R.drawable.ic_forward,t("Вперед","Forward"))
        }
       }
@@ -601,15 +600,11 @@ private val sections=listOf(
         .widthIn(max=560.dp).fillMaxWidth()
         .graphicsLayer {
          translationY=(statusHeight-edge.top+OrthoUi.HeaderGap-webGap).toPx()*bars.value
-         alpha=(1f-bars.value*1.6f).coerceIn(0f,1f)
+         alpha=(1f-bars.value*2f).coerceIn(0f,1f)
         },
-        horizontalArrangement=if(edge.gap>0.dp) Arrangement.SpaceBetween else Arrangement.Center) {
-       if(edge.gap>0.dp) {
-        FloatingPanel(chrome) { Row { historyButtons() } }
-        FloatingPanel(chrome) { savePage() }
-       } else {
-        FloatingPanel(chrome) { Row { historyButtons();savePage() } }
-       }
+        horizontalArrangement=Arrangement.SpaceBetween) {
+       FloatingPanel(chrome) { Row { historyButtons() } }
+       FloatingPanel(chrome) { savePage() }
       }
      }
     }
@@ -664,18 +659,25 @@ private val sections=listOf(
        .only(WindowInsetsSides.Bottom).asPaddingValues().calculateBottomPadding()
    // The initial space belongs to the document. An inset on the native
    // viewport would leave an opaque shelf behind the compact controls.
-   val bottom=if(immersive)0.dp else OrthoUi.DockClearance
+   val bottom=if(immersive)0.dp else OrthoUi.DockClearance + systemBottom
    val clearance=BrowserClearance(top.value,bottom.value)
    val latestClearance by rememberUpdatedState(clearance)
    val latestLang by rememberUpdatedState(lang)
+   // No native padding at the bottom. For our pages only the last line
+   // needs space, so give the document the full dock + gesture inset.
+   // Other hosts never receive injected code. Translate a full-size viewport
+   // at the ends of a scroll instead, without resizing it during a drag.
+   var externalEnd by remember { mutableStateOf(false) }
+   val endMotion = rememberBarPosition(externalEnd)
+   val startMotion = rememberBarPosition(!webScrolled && !externalEnd)
    val viewport=when {
-    immersive -> Modifier
-    overlay -> Modifier.padding(bottom=systemBottom)
-    !webArticle -> Modifier.padding(top=top,bottom=padding.calculateBottomPadding())
-    // Non-owned sites keep their own HTML and CSS. Move the native viewport
-    // as one layer, leaving the first line clear when the brand is visible.
-    else -> Modifier.padding(bottom=systemBottom+(bottom-top).coerceAtLeast(0.dp))
-       .offset { IntOffset(0,(top.toPx()*bars.value).toInt()) }
+    immersive || overlay -> Modifier
+    browserError!=null -> Modifier.padding(top=top,bottom=bottom)
+    else -> Modifier.offset {
+     val shift=top.toPx()*bars.value*startMotion.value -
+        (systemBottom.toPx()+OrthoUi.DockClearance.toPx()*bars.value)*endMotion.value
+     IntOffset(0,shift.toInt())
+    }
    }
    Box(Modifier.fillMaxSize()
      .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
@@ -712,6 +714,7 @@ private val sections=listOf(
      }
      setOnScrollChangeListener{v,_,y,_,_->
       scrollAction.moved(y)
+      if (web === v) externalEnd = y > 0 && !v.canScrollVertically(1)
       if(articlePage && web === v && !full && !moreMenu) motion.scrolled(y)?.let { dockVisible=it }
      }
      CookieManager.getInstance().setAcceptThirdPartyCookies(this,false)
@@ -755,6 +758,7 @@ private val sections=listOf(
         view.stopLoading();browserError="blocked";progress=100;dockVisible=true;return
        }
        articlePage=isReadingPath(url.toUri().path.orEmpty())
+       externalEnd=false
        currentUrl=url;request=url;browserError=null;progress=0;dockVisible=true;motion.reset()
       }
       override fun onPageFinished(view:WebView,url:String){

@@ -62,8 +62,8 @@ internal object OrthoUi {
     val CardGap = 10.dp
     val ContentWidth = 820.dp
     val FieldRadius = 14.dp
-    const val LightChromeAlpha = .80f
-    const val DarkChromeAlpha = .84f
+    const val LightChromeAlpha = .74f
+    const val DarkChromeAlpha = .78f
 
     // Keep these tokens paired with the medication WebView and offline browser.
     val DayBackground = Color(0xFFF4F7FA)
