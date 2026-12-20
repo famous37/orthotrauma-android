@@ -246,7 +246,206 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 - [NICE CG173 · Initial treatment and review](<https://www.nice.org.uk/guidance/cg173/chapter/recommendations>)
 - [NICE NG19 · Acute foot problems and Charcot arthropathy](<https://www.nice.org.uk/guidance/ng19/chapter/recommendations>)
 
+### Гострий компартмент-синдром · фасціотомія / Acute compartment syndrome · fasciotomy
+
+Дорослі після травми, операції чи відновлення кровоплину. Особливий ризик при переломі великогомілкової кістки та розчавленні.<br>Adults after trauma, surgery or reperfusion. Be particularly vigilant after tibial fracture or crush injury.
+
+- [BOASt · Compartment syndrome · July 2025 · §§2–13 and pressure thresholds](<https://www.boa.ac.uk/resource/boast-10-pdf.html>)
+- [NICE NG37 · Vascular injury and compartment syndrome · §§1.2.1–1.2.7, p. 8](<https://www.nice.org.uk/guidance/ng37/resources/fracturescomplex-assessment-and-management-pdf-1837397402053#page=8>)
+- [AO Surgery Reference · Compartment syndrome in the leg · Diagnosis, pressure measurement and timing](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/further-reading/compartment-syndrome-leg>)
+- [Donaldson et al. · Acute compartment syndrome · Treatment](<https://pmc.ncbi.nlm.nih.gov/articles/PMC4110398/>)
+
+### Травма артерії кінцівки · відновлення кровоплину / Limb arterial injury · restoring perfusion
+
+Дорослі з переломом, вивихом чи травмою м’яких тканин і підозрою на ушкодження артерії.<br>Adults with suspected arterial injury after fracture, dislocation or soft-tissue trauma.
+
+- [BOASt · Arterial injuries · June 2026 · §§1–18 and note ii](<https://www.boa.ac.uk/resource/diagnosis-and-management-of-arterial-injuries-associated-with-musculoskeletal-trauma.html>)
+- [NICE NG37 · Vascular injury and compartment syndrome · §§1.2.1–1.2.7, p. 8](<https://www.nice.org.uk/guidance/ng37/resources/fracturescomplex-assessment-and-management-pdf-1837397402053#page=8>)
+- [ESVS 2025 · Vascular trauma · recommendations 82–84, 89, 94, 96–98](<https://uu.diva-portal.org/smash/get/diva2%3A1943947/FULLTEXT01.pdf#page=35>)
+- [BOASt · Compartment syndrome · July 2025 · §§2–13 and pressure thresholds](<https://www.boa.ac.uk/resource/boast-10-pdf.html>)
+
+### Вивих гомілки · підколінна артерія та нерви / Knee dislocation · popliteal artery and nerves
+
+Дорослі з тибіофеморальним вивихом або підозрою на самовільне вправлення. Значний набряк і груба нестабільність після епізоду деформації важливі навіть за нормальної осі на знімку.<br>Adults with tibiofemoral dislocation or suspected spontaneous reduction. Marked swelling and gross instability after transient deformity matter even with normal radiographic alignment.
+
+- [Wharton et al. · JAAOS 2026 · Evaluation and management of knee dislocations, pp. e477–e487](<https://pubmed.ncbi.nlm.nih.gov/40986691/>)
+- [Adams & Roward · Orthop Clin North Am 2025 · Post-reduction monitoring, pp. 299–304](<https://pubmed.ncbi.nlm.nih.gov/41101918/>)
+- [Frimley Health NHS · Knee dislocation and MLKI · December 2025 · local pathway §§2–11](<https://guidelines.fhft.nhs.uk/Orthopaedics_and_Trauma-Knee_Dislocation_and_Suspected_Multi-Ligament_Knee_Injury_Initial_Management>)
+- [MSD Manual · Tibiofemoral dislocations · September 2026 · Diagnosis and treatment](<https://www.msdmanuals.com/professional/injuries-poisoning/dislocations/knee-tibiofemoral-dislocations>)
+- [BOASt · Arterial injuries · June 2026 · §§1–18 and note ii](<https://www.boa.ac.uk/resource/diagnosis-and-management-of-arterial-injuries-associated-with-musculoskeletal-trauma.html>)
+- [NICE NG37 · Vascular injury and compartment syndrome · §§1.2.1–1.2.7, p. 8](<https://www.nice.org.uk/guidance/ng37/resources/fracturescomplex-assessment-and-management-pdf-1837397402053#page=8>)
+- [ESVS 2025 · Vascular trauma · recommendations 82–84, 89, 94, 96–98](<https://uu.diva-portal.org/smash/get/diva2%3A1943947/FULLTEXT01.pdf#page=35>)
+- [BOASt · Compartment syndrome · July 2025 · §§2–13 and pressure thresholds](<https://www.boa.ac.uk/resource/boast-10-pdf.html>)
+
+### Укуси кисті · людина, кіт, собака / Hand bites · human, cat and dog
+
+Дорослі. Окремо оцініть ушкодження глибоких структур, потребу в профілактиці й наявну інфекцію. Для диких та екзотичних тварин потрібна консультація фахівця.<br>Adults. Assess deep injury, need for prophylaxis and established infection separately. Seek specialist advice for wild or exotic animal bites.
+
+- [BSSH · Human and animal bites to the hand](<https://www.bssh.ac.uk/_userfiles/pages/files/professionals/Trauma%20standards/8%20Bites.pdf>)
+- [NICE NG184 · Bites, §§1.1–1.2 and adult Table 1](<https://www.nice.org.uk/guidance/ng184/resources/human-and-animal-bites-antimicrobial-prescribing-pdf-66142021681861#page=10>)
+- [American Family Physician · Acute hand infections, deep infections and fight bites](<https://www.aafp.org/afp/2019/0215/p228>)
+
+### Гнійний теносиновіт згиначів пальця / Pyogenic flexor tenosynovitis
+
+Дорослі. Болісно набряклий палець після проколу, порізу або укусу. Оцініть поширення інфекції на долоню.<br>Adults. Painful swollen digit after puncture, cut or bite. Check for spread into the palm.
+
+- [BSSH · Flexor sheath infection](<https://www.bssh.ac.uk/_userfiles/pages/files/professionals/Trauma%20standards/10%20Flexor%20sheath%20infection.pdf>)
+- [American Family Physician · Acute hand infections, deep infections and fight bites](<https://www.aafp.org/afp/2019/0215/p228>)
+- [Chapman & Ilyas · Pyogenic flexor tenosynovitis, treatment strategies](<https://pmc.ncbi.nlm.nih.gov/articles/PMC6894957/>)
+- [Pyogenic flexor tenosynovitis · Assessment and management](<https://pmc.ncbi.nlm.nih.gov/articles/PMC4753835/>)
+
+### Відкрите ушкодження сухожилків згиначів / Open flexor tendon injury
+
+Дорослі. Рана долонної поверхні пальця або кисті. Збережене згинання не виключає часткового перетину.<br>Adults. Volar finger or palm wound. Preserved flexion does not exclude partial division.
+
+- [BSSH · Lacerations with flexor tendon involvement](<https://www.bssh.ac.uk/_userfiles/pages/files/professionals/Trauma%20standards/3%20Flexor%20tendon%20final.pdf>)
+- [BSSH · Flexor tendon injury, rehabilitation and complications](<https://www.bssh.ac.uk/patients/conditions/26/flexor_tendon_injury>)
+- [Flexor tendon lacerations · Examination and early care](<https://www.ncbi.nlm.nih.gov/books/NBK493223/>)
+- [AAOS · Flexor tendon injuries](<https://orthoinfo.aaos.org/en/diseases--conditions/flexor-tendon-injuries/>)
+- [Al-Qattan · Selected partial zone II injuries, J Hand Surg Am](<https://pubmed.ncbi.nlm.nih.gov/11119672/>)
+- [BSSH · Human and animal bites to the hand](<https://www.bssh.ac.uk/_userfiles/pages/files/professionals/Trauma%20standards/8%20Bites.pdf>)
+
+### Перелом проксимального відділу стегна / Hip fracture · older adults
+
+Літні люди після низькоенергетичної травми. Запишіть, як людина ходила, обслуговувала себе та спілкувалася до падіння.<br>Older adults after low-energy trauma. Record walking ability, independence and cognition before the fall.
+
+- [NICE CG124 · Hip fracture management §§1.1–1.8](<https://www.nice.org.uk/guidance/cg124/resources/hip-fracture-management-35109449902789>)
+- [AAOS · Management of Hip Fractures in Older Adults, pp. 7–11](<https://www.aaos.org/globalassets/quality-and-practice-resources/hip-fractures-in-the-elderly/hipfxcpg.pdf>)
+- [Kellock et al. · CT for occult proximal femoral fractures, meta-analysis](<https://pubmed.ncbi.nlm.nih.gov/31461322/>)
+- [NICE CG103 · Delirium §§1.2–1.7](<https://www.nice.org.uk/guidance/cg103/resources/delirium-prevention-diagnosis-and-management-in-hospital-and-longterm-care-pdf-35109327290821>)
+
+### Післяопераційний делірій / Postoperative delirium
+
+Дорослі в ортопедичному відділенні. Особливо високий ризик за перелому стегна, деменції, тяжкого стану або віку ≥65 років.<br>Adults on an orthopaedic ward. Hip fracture, dementia, severe illness or age ≥65 years increases risk.
+
+- [NICE CG103 · Delirium §§1.2–1.7](<https://www.nice.org.uk/guidance/cg103/resources/delirium-prevention-diagnosis-and-management-in-hospital-and-longterm-care-pdf-35109327290821>)
+- [4AT · Clinical user guide and interpretation](<https://www.the4at.com/userguide>)
+- [Scottish Delirium Association · Acute management pathway](<https://www.rightdecisions.scot.nhs.uk/media/20efk2b1/scottish-delirium-association-delirium-management-comprehensive-pathway.pdf>)
+- [American Geriatrics Society · Postoperative delirium in older adults](<https://pmc.ncbi.nlm.nih.gov/articles/PMC5901697/>)
+- [Hyland et al. · Perioperative opioid stewardship, table 10](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8001960/>)
+
+### Закреп на тлі опіоїдів / Opioid-induced constipation
+
+Дорослі після ортопедичної операції, які отримують опіоїди. Схеми для пацієнтів, яким дозволено приймати ліки через рот і які безпечно ковтають.<br>Adults receiving opioids after orthopaedic surgery. Oral regimens require safe swallowing and permission to take oral medicines.
+
+- [Hyland et al. · Perioperative opioid stewardship, table 10](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8001960/>)
+- [European expert consensus · Opioid-induced constipation](<https://pmc.ncbi.nlm.nih.gov/articles/PMC6374852/>)
+- [Postoperative ileus · Clinical findings and differential diagnosis](<https://www.ncbi.nlm.nih.gov/books/NBK560780/>)
+- [NICE TA651 · Naldemedine after laxatives](<https://www.nice.org.uk/guidance/ta651/resources/naldemedine-for-treating-opioidinduced-constipation-pdf-82609193616325>)
+- [Senokot 7.5 mg Adult · UK SmPC §§4.1–4.6](<https://www.medicines.org.uk/emc/product/11140/smpc>)
+- [Rizmoic 200 micrograms · UK SmPC §§4.1–4.6](<https://www.medicines.org.uk/emc/product/10816/smpc>)
+
+### Підозра на тромбоз глибоких вен ноги / Suspected lower limb DVT
+
+Дорослі поза вагітністю. Однобічний набряк чи біль після травми, операції або іммобілізації. Строки за NICE стосуються результату обстеження.<br>Nonpregnant adults. Unilateral swelling or pain after injury, surgery or immobilisation. NICE time targets refer to results being available.
+
+- [NICE NG158 · Diagnosis §§1.1–1.2, anticoagulation §§1.3–1.4, reperfusion and filters §§1.6–1.7](<https://www.nice.org.uk/guidance/ng158/chapter/Recommendations>)
+- [ASH · Diagnosis of VTE, D-dimer limitations and serial imaging](<https://pmc.ncbi.nlm.nih.gov/articles/PMC6258916/>)
+- [Inpatient Wells score · JAMA Internal Medicine 2015](<https://doi.org/10.1001/jamainternmed.2015.1687>)
+- [Iliofemoral DVT and phlegmasia · CMAJ guideline](<https://pmc.ncbi.nlm.nih.gov/articles/PMC4646749/>)
+- [ASRA · 5th edition, therapeutic apixaban and rivaroxaban around neuraxial procedures](<https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766>)
+- [Mohamad et al. · Effect of rivaroxaban on D-dimer testing](<https://pubmed.ncbi.nlm.nih.gov/35687980/>)
+
+### Підозра на ТЕЛА після травми чи операції / Suspected PE after trauma or surgery
+
+Дорослі поза вагітністю. Нова задишка, біль у грудях, кровохаркання, непритомність або незрозуміла десатурація.<br>Nonpregnant adults. New dyspnoea, chest pain, haemoptysis, syncope or unexplained desaturation.
+
+- [NICE NG158 · Diagnosis §§1.1–1.2, anticoagulation §§1.3–1.4, reperfusion and filters §§1.6–1.7](<https://www.nice.org.uk/guidance/ng158/chapter/Recommendations>)
+- [ASH · Diagnosis of VTE, D-dimer limitations and serial imaging](<https://pmc.ncbi.nlm.nih.gov/articles/PMC6258916/>)
+- [ESC/ERS · Acute PE, figures 4–5 and table 10](<https://doi.org/10.1093/eurheartj/ehz405>)
+- [AHA/ACC multisociety guideline 2026 · Adult acute PE, risk assessment, treatment and follow-up](<https://doi.org/10.1016/j.jacc.2025.11.005>)
+- [PE prediction after trauma · American Journal of Surgery 2021](<https://pubmed.ncbi.nlm.nih.gov/33608103/>)
+- [ASRA · 5th edition, therapeutic apixaban and rivaroxaban around neuraxial procedures](<https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766>)
+- [Mohamad et al. · Effect of rivaroxaban on D-dimer testing](<https://pubmed.ncbi.nlm.nih.gov/35687980/>)
+
+### Проксимальний ТГВ або стабільна ТЕЛА · лікування / Proximal DVT or stable PE · treatment
+
+Дорослі від 18 років із підтвердженою ВТЕ без ускладнень, стабільним CrCl ≥30 мл/хв та надійним гемостазом. Нижче наведено дві альтернативи для початку лікування.<br>Adults aged ≥18 with confirmed uncomplicated VTE, stable CrCl ≥30 mL/min and secure haemostasis. The two initial treatment options below are alternatives.
+
+- [NICE NG158 · Diagnosis §§1.1–1.2, anticoagulation §§1.3–1.4, reperfusion and filters §§1.6–1.7](<https://www.nice.org.uk/guidance/ng158/chapter/Recommendations>)
+- [AHA/ACC multisociety guideline 2026 · Adult acute PE, risk assessment, treatment and follow-up](<https://doi.org/10.1016/j.jacc.2025.11.005>)
+- [ASRA · 5th edition, therapeutic apixaban and rivaroxaban around neuraxial procedures](<https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766>)
+- [NHS SPS · DOAC monitoring and creatinine clearance](<https://sps.nhs.uk/monitorings/doacs-direct-oral-anticoagulants-monitoring/>)
+- [ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>)
+- [XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>)
+
+### Гарячий суглоб · напад подагри / Hot joint · gout flare
+
+Дорослі з гострим артритом нативного суглоба. Для протезованого суглоба застосуйте окремий протокол.<br>Adults with acute arthritis in a native joint. Use the separate pathway for a prosthetic joint.
+
+- [EBJIS · SANJO 2023 · Diagnosis and timing of antibiotics](<https://jbji.copernicus.org/articles/8/29/2023/>)
+- [NICE NG219 · Gout · §§1.1–1.6](<https://www.nice.org.uk/guidance/ng219/chapter/Recommendations>)
+- [ACR 2020 · Gout · Tables 1–4](<https://pmc.ncbi.nlm.nih.gov/articles/PMC10563586/>)
+- [EULAR · Gout flares · Recommendations 1–3](<https://ard.bmj.com/content/76/1/29>)
+- [AGS Beers Criteria 2023 · Indomethacin](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12478568/>)
+
+### Подагра · зниження рівня уратів / Gout · urate-lowering therapy
+
+Дорослі з підтвердженою подагрою. Тривала профілактика нападів і ушкодження суглобів.<br>Adults with established gout. Long-term prevention of flares and joint damage.
+
+- [ACR 2020 · Gout · Tables 1–4](<https://pmc.ncbi.nlm.nih.gov/articles/PMC10563586/>)
+- [NICE NG219 · Gout · §§1.1–1.6](<https://www.nice.org.uk/guidance/ng219/chapter/Recommendations>)
+- [DailyMed · Uloric · Boxed warning, §§1–5, 8.6–8.7](<https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=54de10ef-fe5f-4930-b91d-6bbb04c664bd&type=display>)
+- [DailyMed · Allopurinol §§2.1–2.3, 2.6 Table 1, 5, 7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=005048dd-844f-468c-bf56-1a09727e3477>)
+
+### Гонартроз · від вправ до ендопротезування / Knee osteoarthritis · exercise to arthroplasty
+
+Дорослі з болем у коліні під час навантаження. Мета лікування — відновлення ходьби й повсякденної активности.<br>Adults with activity-related knee pain. Aim to restore walking and daily function.
+
+- [NICE NG226 · Osteoarthritis · §§1.1–1.7](<https://www.nice.org.uk/guidance/ng226/chapter/Recommendations>)
+- [EULAR · Intra-articular therapies · Table 1](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8458067/>)
+- [NHS Specialist Pharmacy Service · NSAID monitoring](<https://sps.nhs.uk/monitorings/nsaids-monitoring/>)
+- [EBJIS · SANJO 2023 · Diagnosis and timing of antibiotics](<https://jbji.copernicus.org/articles/8/29/2023/>)
+- [Royal Berkshire NHS · Knee osteoarthritis exercises](<https://www.royalberkshire.nhs.uk/media/xqcleqge/osteoarthritis-of-the-knee_dec23.pdf>)
+
+### Носійство S. aureus перед ортопедичною операцією / S. aureus carriage before orthopaedic surgery
+
+Дорослі з підтвердженим назальним носійством MSSA або MRSA перед плановим втручанням, зокрема ендопротезуванням.<br>Adults with documented nasal MSSA or MRSA carriage before elective surgery, including arthroplasty.
+
+- [WHO · SSI prevention in S. aureus carriers](<https://cdn.who.int/media/docs/default-source/integrated-health-services-%28ihs%29/ssi/fact-sheet-staphylococcus-web.pdf>)
+- [CDC · S. aureus prevention in acute care, high-risk surgery](<https://www.cdc.gov/staphylococcus-aureus/hcp/prevent-in-acute-care-facilities/>)
+- [NICE NG125 · Prevention before surgery](<https://www.nice.org.uk/guidance/ng125/chapter/Recommendations>)
+- [Bactroban Nasal 2% · SmPC §§4.1–4.5](<https://www.medicines.org.uk/emc/product/1155/smpc>)
+- [Hibiclens 4% · DailyMed, warnings and skin cleansing](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=424b8852-87c2-4b53-abab-838c46034a79>)
+
+### Післяопераційна нудота та блювання / Postoperative nausea and vomiting
+
+Дорослі. Оцініть ризик перед операцією та перевірте попередні дози перед лікуванням у палаті пробудження.<br>Adults. Assess risk before surgery and check previous doses before rescue in recovery.
+
+- [PONV guidance 2025 · recommendations 2.1, 12.2, 21.1](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13001765/>)
+- [PONV rescue · Anesth Analg 2022, systematic review](<https://pubmed.ncbi.nlm.nih.gov/36048730/>)
+- [DailyMed · Ondansetron injection · §2.2, Table 1, §§8.6–8.7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d62cd60b-f87e-4825-bead-1d18bbc4e480>)
+- [BARHEMSYS · DailyMed §§1–5, 7, 12.3](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ab23bc6e-b6a8-165f-e053-2a95a90ab144>)
+- [Palonosetron injection · DailyMed §§1–5, 7, 12.3](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee6f6f94-1ca7-481e-9909-b19ae64e80c2>)
+- [EMEND · DailyMed §§2.2–2.5, 4–5, 7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db16d6b9-3b89-431d-97f9-9b4a8300e913>)
+
 ## Розрахунки / Calculators
+
+### Wells · тромбоз глибоких вен / Wells · deep vein thrombosis
+
+Для гемодинамічно стабільних невагітних дорослих із підозрою на тромбоз. У стаціонарі й після травми точність шкали обмежена. За високої клінічної підозри не затримуйте візуалізацію.<br>For stable, non-pregnant adults with suspected thrombosis. Accuracy is limited in inpatients and after trauma. Do not delay imaging when clinical suspicion is high.
+
+Кожне «так» дає 1 бал, крім останнього критерію (−2). Від 2 балів ТГВ імовірний. Шкала не визначає потреби в тромбопрофілактиці.<br>Each yes adds 1 except the last criterion (−2). DVT is likely at ≥2. This score does not assess the need for thromboprophylaxis.
+
+- [NICE NG158 · Tables 1–2 and diagnostic pathways](<https://www.nice.org.uk/guidance/ng158/chapter/Recommendations>)
+- [Silveira et al. · Inpatient limitations](<https://pubmed.ncbi.nlm.nih.gov/25985219/>)
+
+### Wells · тромбоемболія легеневої артерії / Wells · pulmonary embolism
+
+Стабільні невагітні дорослі з підозрою на ТЕЛА. За шоку чи тяжкої гіпоксії невідкладна допомога має пріоритет. Після травми або операції не виключайте ТЕЛА за балом.<br>Stable, non-pregnant adults with suspected PE. Prioritise resuscitation in shock or severe hypoxia. Never rule out PE by the score after trauma or surgery.
+
+За «так» у перших двох пунктах по 3 бали, у наступних трьох по 1,5, в останніх двох по 1. ТЕЛА ймовірна при >4 балах.<br>Each yes scores 3 for the first two, 1.5 for the next three and 1 for the last two. PE is likely at >4.
+
+- [NICE NG158 · Tables 1–2 and diagnostic pathways](<https://www.nice.org.uk/guidance/ng158/chapter/Recommendations>)
+- [Wells in trauma · clinical limitations](<https://pubmed.ncbi.nlm.nih.gov/33608103/>)
+
+### Apfel · післяопераційна нудота й блювання / Apfel · postoperative nausea and vomiting
+
+Прогноз нудоти й блювання в дорослих перед загальною анестезією. Фактичний ризик змінюється залежно від анестезії та профілактики.<br>Estimates nausea and vomiting risk in adults before general anaesthesia. Actual risk varies with anaesthetic technique and prophylaxis.
+
+Кожне «так» дає 1 бал. Відсоток є оцінкою для групи пацієнтів, без автоматичного вибору ліків.<br>Each yes adds 1 point. The percentage is a population estimate. Medicines are not selected automatically.
+
+- [PONV · 2025, recommendation 2.1](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13001765/>)
 
 ### Інфекція стопи · IWGDF/IDSA / Foot infection · IWGDF/IDSA
 
@@ -374,6 +573,8 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 |---|---|---|---|---|
 | Гострий біль<br>Acute pain | PO | 500 мг спочатку, далі 250 мг кожні 6–8 год за потреби, до 1250 мг/добу. Короткий курс.<br>500 mg initially, then 250 mg every 6–8 h as needed. Limit 1250 mg/day for a short course. | — | [DailyMed · Naproxen · Dosage and administration, precautions](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=570974d4-0d5b-4df2-b307-37380511835d>) |
 | Поліартикулярний ювенільний ідіопатичний артрит з 2 років<br>Polyarticular juvenile idiopathic arthritis from age 2 | PO | 5 мг/кг двічі на добу, разом близько 10 мг/кг/добу. Лише для артриту.<br>5 mg/kg twice daily for approximately 10 mg/kg/day. Arthritis indication only. | За масою / Weight | [DailyMed · Naproxen · Dosage and administration, precautions](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=570974d4-0d5b-4df2-b307-37380511835d>) |
+| Напад подагри · суспензія 125 мг/5 мл<br>Gout flare · suspension 125 mg/5 mL | PO | 750 мг (30 мл) одноразово, далі 250 мг (10 мл) кожні 8 год до вщухання нападу. При погіршенні негайно перегляньте діягноз.<br>Give 750 mg (30 mL) once, then 250 mg (10 mL) every 8 h until the flare subsides. Reassess the diagnosis immediately if symptoms worsen. | — | [DailyMed · Naproxen · Dosage and administration, precautions](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=570974d4-0d5b-4df2-b307-37380511835d>) |
+| Гонартроз · якщо місцевий засіб не допоміг або неприйнятний<br>Knee osteoarthritis · if topical treatment failed or is unsuitable | PO | Почніть із 250 мг (10 мл суспензії 125 мг/5 мл) двічі на добу. Застосовуйте якнайкоротше з гастропротекцією. Припиніть за відсутности функціональної користи або при токсичності.<br>Start 250 mg (10 mL of 125 mg/5 mL suspension) twice daily. Use the shortest course with gastroprotection. Stop for toxicity or no functional benefit. | — | [DailyMed · Naproxen · Dosage and administration, precautions](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=570974d4-0d5b-4df2-b307-37380511835d>) |
 
 ### Диклофенак / Diclofenac
 
@@ -382,6 +583,7 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 | Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
 |---|---|---|---|---|
 | Гострий біль<br>Acute pain | PO | 50 мг тричі на добу, разом 150 мг/добу. Припиніть, щойно біль дозволяє.<br>50 mg three times daily, total 150 mg/day. Stop as soon as pain permits. | — | [DailyMed · Diclofenac · Dosage and administration, precautions](<https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1aa3d8d6-dd1c-46c7-96f9-2b5c9d72764a>) |
+| Гонартроз · гель 1%<br>Knee osteoarthritis · 1% gel | Topical | На одне коліно по 4 г гелю 4 рази на добу, максимум 2 ділянки одночасно. Якщо за 7 днів немає ефекту, припиніть. Без повторного огляду не довше 21 дня.<br>Apply 4 g of gel per knee 4 times daily, maximum 2 areas at a time. Stop if ineffective after 7 days. Limit to 21 days without reassessment. | — | [DailyMed · Voltaren Arthritis Pain 1% · Drug Facts](<https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=30a94282-0892-442a-aa10-6525cbd4fe88>) |
 
 ### Кеторолак / Ketorolac
 
@@ -550,6 +752,7 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 | Кістка або суглоб · CrCl >20 мл/хв<br>Bone or joint · CrCl >20 mL/min | IV | 1,5 г кожні 8 год. Тривалість і перехід на пероральне лікування визначайте за вогнищем і посівами.<br>1.5 g every 8 h. Base duration and oral switch on infection site and cultures. | — | [DailyMed · Cefuroxime · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=07170ee3-1a24-424f-a2a2-00bc92e98f85&type=display>) |
 | Профілактика за місцевим протоколом · перед операцією<br>Prophylaxis when specified locally · preoperative dose | IV | 1500 мг одноразово протягом 60 хв до розрізу. Якщо операція триває, повторіть через 4 год від початку дози за нормальної функції нирок.<br>1500 mg once within 60 min before incision. Redose after 4 h from dose initiation if surgery continues and renal function is normal. | — | [ASHP/IDSA/SIS/SHEA · Antimicrobial prophylaxis in surgery, tables 1–2](<https://www.ashp.org/-/media/assets/policy-guidelines/docs/therapeutic-guidelines/therapeutic-guidelines-antimicrobial-prophylaxis-surgery.ashx#page=3>) |
 | Профілактика за місцевим протоколом · від 3 міс.<br>Prophylaxis when specified locally · from 3 months | IV | 50 мг/кг, до 1500 мг, одноразово протягом 60 хв до розрізу. За тривалої операції й нормальної функції нирок повторіть через 4 год.<br>50 mg/kg, up to 1500 mg, once within 60 min before incision. Repeat in 4 h if surgery continues and renal function is normal. | За масою / Weight | [ASHP/IDSA/SIS/SHEA · Antimicrobial prophylaxis in surgery, tables 1–2](<https://www.ashp.org/-/media/assets/policy-guidelines/docs/therapeutic-guidelines/therapeutic-guidelines-antimicrobial-prophylaxis-surgery.ashx#page=3>) |
+| Укус кисті · з метронідазолом, маса ≥40 кг, CrCl >20 мл/хв<br>Hand bite · with metronidazole, weight ≥40 kg, CrCl >20 mL/min | IV | Цефуроксим 750 мг в/в кожні 8 год плюс метронідазол 500 мг в/в кожні 8 год. До 48 год перегляньте шлях введення. Загалом 3 дні для профілактики або 5 днів для неускладненої інфекції. Тяжка чи глибока інфекція потребує окремої схеми.<br>Cefuroxime 750 mg IV every 8 h plus metronidazole 500 mg IV every 8 h. Review route by 48 h. Total 3 days for prophylaxis or 5 days for uncomplicated infection. Severe or deep infection requires a separate regimen. | — | [NICE NG184 · Bites, §§1.1–1.2 and adult Table 1](<https://www.nice.org.uk/guidance/ng184/resources/human-and-animal-bites-antimicrobial-prescribing-pdf-66142021681861#page=10>) |
 
 ### Цефтріаксон / Ceftriaxone
 
@@ -611,6 +814,8 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 | Укус високого ризику · від 3 міс., розрахунок за амоксициліном<br>High-risk bite · from 3 months, amoxicillin component | PO | 22,5 мг амоксициліну/кг кожні 12 год, до 875 мг амоксициліну за раз. Профілактика 3–5 днів. Поверхнева інфекція 7–10 днів за відповіддю. Перевірте межу дози конкретної суспензії.<br>22.5 mg amoxicillin/kg every 12 h, up to 875 mg amoxicillin per dose. Prophylaxis 3–5 days. Superficial infection 7–10 days according to response. Check product-specific suspension limits. | За масою / Weight | [UCSF · Pediatric bite wounds](<https://idmp.ucsf.edu/content/bite-wound>) |
 | Лише легка чутлива інфекція, вік від 1 міс. до &lt;12 тижнів · після огляду педіатра<br>Mild susceptible infection only, age ≥1 month to &lt;12 weeks · after paediatric review | PO | 15 мг амоксициліну/кг кожні 12 год. Перевірте співвідношення компонентів. При гарячці або системних симптомах негайно скеруйте до стаціонару.<br>15 mg amoxicillin/kg every 12 h. Check the component ratio. Fever or systemic signs require immediate hospital evaluation. | За масою / Weight | [UCSF · Pediatric antimicrobial dosing, >1 month](<https://idmp.ucsf.edu/pediatric-antimicrobial-dosing-benioff-childrens-hospitals>) |
 | Помірна інфекція діабетичної стопи без остеомієліту · маса ≥40 кг, CrCl >30 мл/хв<br>Moderate diabetic foot infection without osteomyelitis · weight ≥40 kg, CrCl >30 mL/min | IV/PO | 500/125 мг перорально кожні 8 год. Якщо потрібна в/в терапія — 1000/200 мг в/в кожні 8 год інфузією за 30–40 хв. До 48 год оцініть перехід на таблетки. Загалом 7–14 днів за клінічною відповіддю, без дублювання форм.<br>500/125 mg orally every 8 h. If IV therapy is needed, give 1000/200 mg IV every 8 h as a 30–40 min infusion. Review for oral switch by 48 h. Total 7–14 days according to response, without overlapping routes. | — | [NICE NG19 · Adult diabetic foot infection, antimicrobial choices and doses (2024)](<https://www.nice.org.uk/guidance/ng19/resources/visual-summary-pdf-6954030109>) |
+| Укус кисті · NICE, маса ≥40 кг, CrCl >30 мл/хв<br>Hand bite · NICE, weight ≥40 kg, CrCl >30 mL/min | PO | 500/125 мг кожні 8 год. Профілактика за показаннями — 3 дні. Лікування неускладненої інфекції — 5 днів. Не поєднуйте зі схемою IDSA.<br>500/125 mg every 8 h. Use 3 days for indicated prophylaxis or 5 days to treat uncomplicated infection. Do not combine with the IDSA regimen. | — | [NICE NG184 · Bites, §§1.1–1.2 and adult Table 1](<https://www.nice.org.uk/guidance/ng184/resources/human-and-animal-bites-antimicrobial-prescribing-pdf-66142021681861#page=10>) |
+| Укус кисті · тяжкий стан або неможливо приймати таблетки, маса ≥40 кг, CrCl >30 мл/хв<br>Hand bite · severely unwell or unable to take oral therapy, weight ≥40 kg, CrCl >30 mL/min | IV | 1000/200 мг в/в кожні 8 год. До 48 год оцініть перехід на пероральну форму. Загалом 3 дні для профілактики або 5 днів для неускладненої інфекції. При сепсисі чи глибокій інфекції терміново узгодьте схему з фахівцем.<br>1000/200 mg IV every 8 h. Assess oral switch by 48 h. Total course 3 days for prophylaxis or 5 days for uncomplicated infection. For sepsis or deep infection obtain an urgent specialist regimen. | — | [NICE NG184 · Bites, §§1.1–1.2 and adult Table 1](<https://www.nice.org.uk/guidance/ng184/resources/human-and-animal-bites-antimicrobial-prescribing-pdf-66142021681861#page=10>) |
 
 ### Ампіцилін / сульбактам / Ampicillin / sulbactam
 
@@ -654,6 +859,8 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 | Ґрунт або кал у рані відкритого перелому · додатково, протокол Rhode Island<br>Open fracture with soil or faecal contamination · adjunct, Rhode Island protocol | IV | 500 мг кожні 8 год протягом 24 год за відсутності іншого анаеробного покриття.<br>500 mg every 8 h for 24 h if other anaerobic coverage is absent. | — | [Brown University Health · Open fractures, tables 3–4](<https://www.brownhealth.org/sites/default/files/2026-03/Open-Fracture-Antibiotic-.pdf#page=5>) |
 | Забруднення ґрунтом або калом · від 3 міс., додатково<br>Soil or faecal contamination · from 3 months, adjunct | IV | 10 мг/кг кожні 8 год, до 500 мг за раз. 24 год, якщо схема не покриває анаеробів.<br>10 mg/kg every 8 h, up to 500 mg per dose. For 24 h if the regimen lacks anaerobic coverage. | За масою / Weight | [Brown University Health · Open fractures, tables 3–4](<https://www.brownhealth.org/sites/default/files/2026-03/Open-Fracture-Antibiotic-.pdf#page=5>) |
 | Помірна або тяжка інфекція діабетичної стопи · разом із цефтріаксоном<br>Moderate or severe diabetic foot infection · with ceftriaxone | IV | 500 мг в/в кожні 8 год плюс цефтріаксон 2 г в/в кожні 24 год. За інфекції м’яких тканин загалом 7–14 днів з урахуванням переходу на пероральну терапію. Через 48 год перегляньте потребу в анаеробному покритті.<br>500 mg IV every 8 h plus ceftriaxone 2 g IV every 24 h. Soft tissue treatment usually totals 7–14 days including oral step-down. Review the need for anaerobic coverage at 48 h. | — | [NICE NG19 · Adult diabetic foot infection, antimicrobial choices and doses (2024)](<https://www.nice.org.uk/guidance/ng19/resources/visual-summary-pdf-6954030109>) |
+| Укус кисті · лише з доксицикліном у цій пероральній схемі<br>Hand bite · only with doxycycline in this oral regimen | PO | Метронідазол 400 мг кожні 8 год плюс доксициклін 200 мг у перший день, далі 100 мг раз на добу. Обидва препарати на 3 дні для профілактики або 5 днів для неускладненої інфекції. Виключіть вагітність і грудне вигодовування.<br>Metronidazole 400 mg every 8 h plus doxycycline 200 mg on the first day, then 100 mg once daily. Both drugs for 3 days for prophylaxis or 5 days for uncomplicated infection. Exclude pregnancy and breastfeeding. | — | [NICE NG184 · Bites, §§1.1–1.2 and adult Table 1](<https://www.nice.org.uk/guidance/ng184/resources/human-and-animal-bites-antimicrobial-prescribing-pdf-66142021681861#page=10>) |
+| Укус кисті · з цефуроксимом, маса ≥40 кг, CrCl >20 мл/хв. Виключіть алергію на цефалоспорини й тяжкі реакції на β-лактами<br>Hand bite · with cefuroxime, weight ≥40 kg, CrCl >20 mL/min. Exclude cephalosporin allergy and severe β-lactam reactions | IV | Цефуроксим 750 мг в/в кожні 8 год плюс метронідазол 500 мг в/в кожні 8 год. До 48 год перегляньте шлях введення. Загалом 3 дні для профілактики або 5 днів для неускладненої інфекції. Тяжка чи глибока інфекція потребує окремої схеми.<br>Cefuroxime 750 mg IV every 8 h plus metronidazole 500 mg IV every 8 h. Review route by 48 h. Total 3 days for prophylaxis or 5 days for uncomplicated infection. Severe or deep infection requires a separate regimen. | — | [NICE NG184 · Bites, §§1.1–1.2 and adult Table 1](<https://www.nice.org.uk/guidance/ng184/resources/human-and-animal-bites-antimicrobial-prescribing-pdf-66142021681861#page=10>) |
 
 ### Гентаміцин / Gentamicin
 
@@ -721,6 +928,7 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 | Відкритий перелом III типу після контакту з морською або солонуватою водою · додатково<br>Type III open fracture exposed to seawater or brackish water · adjunct | PO | 100 мг кожні 12 год разом із піперациліном/тазобактамом за протоколом Rhode Island. Негайно узгодьте покриття й тривалість із місцевою службою інфекційного контролю.<br>100 mg every 12 h with piperacillin/tazobactam under the Rhode Island protocol. Confirm coverage and duration promptly with local infectious diseases specialists. | — | [Brown University Health · Open fractures, tables 3–4](<https://www.brownhealth.org/sites/default/files/2026-03/Open-Fracture-Antibiotic-.pdf#page=5>) |
 | Відкритий перелом III типу після контакту з морською водою · від 9 років, додатково<br>Type III open fracture exposed to seawater · from age 9 years, adjunct | PO | 2,2 мг/кг кожні 12 год, до 100 мг за раз. За протоколом Rhode Island лише разом із піперациліном/тазобактамом, курс узгодьте з інфекціоністом.<br>2.2 mg/kg every 12 h, up to 100 mg per dose. Rhode Island protocol with piperacillin/tazobactam only. Confirm duration with infectious diseases. | За масою / Weight | [Brown University Health · Open fractures, tables 3–4](<https://www.brownhealth.org/sites/default/files/2026-03/Open-Fracture-Antibiotic-.pdf#page=5>) |
 | Легка інфекція діабетичної стопи · альтернатива при алергії на пеніциліни поза вагітністю<br>Mild diabetic foot infection · penicillin allergy, non-pregnant adults | PO | 200 мг у перший день, далі 100 мг раз на добу з 2-го до 7-го дня включно. Врахуйте чутливість стрептококів.<br>200 mg on the first day, then 100 mg once daily on days 2–7 inclusive. Check streptococcal susceptibility. | — | [NICE NG19 · Adult diabetic foot infection, antimicrobial choices and doses (2024)](<https://www.nice.org.uk/guidance/ng19/resources/visual-summary-pdf-6954030109>) |
+| Укус кисті · разом із метронідазолом перорально<br>Hand bite · with oral metronidazole | PO | Доксициклін 200 мг у перший день, далі 100 мг раз на добу. Додайте метронідазол 400 мг кожні 8 год від початку. Обидва препарати загалом на 3 дні для профілактики або 5 днів для неускладненої інфекції.<br>Doxycycline 200 mg on the first day, then 100 mg once daily. Add metronidazole 400 mg every 8 h from the start. Both drugs for 3 days in total for prophylaxis or 5 days for uncomplicated infection. | — | [NICE NG184 · Bites, §§1.1–1.2 and adult Table 1](<https://www.nice.org.uk/guidance/ng184/resources/human-and-animal-bites-antimicrobial-prescribing-pdf-66142021681861#page=10>) |
 
 ### Рифампіцин / Rifampicin
 
@@ -930,6 +1138,7 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 | Профілактика, дорослі<br>Prophylaxis, adults | IV | 4 мг одноразово безпосередньо перед індукцією за щонайменше 30 с, бажано 2–5 хв. Повторні 4 мг після профілактики не дають додаткової користі.<br>4 mg once immediately before induction over at least 30 s, preferably 2–5 min. A second 4 mg dose after prophylaxis adds no benefit. | — | [DailyMed · Ondansetron injection · §2.2, Table 1, §§8.6–8.7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d62cd60b-f87e-4825-bead-1d18bbc4e480>) |
 | Профілактика, від 1 місяця до 12 років включно<br>Prophylaxis, 1 month to 12 years inclusive | IV | До 40 кг включно 0,1 мг/кг, понад 40 кг 4 мг. Вводьте одноразово перед індукцією за щонайменше 30 с, бажано 2–5 хв.<br>Up to 40 kg give 0.1 mg/kg, above 40 kg give 4 mg. Single dose before induction over at least 30 s, preferably 2–5 min. | За масою / Weight | [DailyMed · Ondansetron injection · §2.2, Table 1, §§8.6–8.7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d62cd60b-f87e-4825-bead-1d18bbc4e480>) |
 | Профілактика, старше 12 років<br>Prophylaxis, over 12 years | IV | 4 мг одноразово безпосередньо перед індукцією за щонайменше 30 с, бажано 2–5 хв.<br>4 mg once immediately before induction over at least 30 s, preferably 2–5 min. | — | [DailyMed · Ondansetron injection · §2.2, Table 1, §§8.6–8.7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d62cd60b-f87e-4825-bead-1d18bbc4e480>) |
+| Лікування без попередньої профілактики<br>Treatment without prior prophylaxis | IV | Якщо симптоми виникли впродовж 2 год після операції без попередньої протиблювотної профілактики, введіть 4 мг в/в одноразово за щонайменше 30 с, бажано за 2–5 хв.<br>For symptoms within 2 h after surgery without prior antiemetic prophylaxis, give 4 mg IV once over at least 30 s, preferably over 2–5 min. | — | [DailyMed · Ondansetron injection · §2.2, Table 1, §§8.6–8.7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d62cd60b-f87e-4825-bead-1d18bbc4e480>) |
 
 ### Еноксапарин / Enoxaparin
 
@@ -974,13 +1183,14 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 
 ### Ривароксабан / Rivaroxaban
 
-Активна кровотеча. Уникайте сильних подвійних інгібіторів чи індукторів CYP3A та P-gp. Інші антикоагулянти посилюють кровотечу.<br>Active bleeding. Avoid potent combined CYP3A and P-gp inhibitors or inducers. Other anticoagulants compound bleeding.
+Активна кровотеча. Уникайте сильних подвійних інгібіторів чи індукторів CYP3A та P-gp. Інші антикоагулянти посилюють кровотечу. При CrCl від 15 до &lt;80 мл/хв уникайте одночасного блокування P-gp і помірного пригнічення CYP3A (наприклад, еритроміцином), якщо очікувана користь не переважає ризик.<br>Active bleeding. Avoid potent combined CYP3A and P-gp inhibitors or inducers. Other anticoagulants compound bleeding. At CrCl 15 to &lt;80 mL/min avoid combined P-gp and moderate CYP3A inhibitors such as erythromycin unless benefit outweighs risk.
 
 | Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
 |---|---|---|---|---|
 | Профілактика після ендопротезування, лише після гемостазу<br>Arthroplasty prophylaxis, only after haemostasis | PO | Почніть через 6–10 год після операції. 10 мг раз на добу протягом 35 днів для кульшового суглоба або 12 днів для колінного.<br>Start 6–10 h after surgery. Give 10 mg daily for 35 days after hip or 12 days after knee replacement. | — | [XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>) |
 | ВТЕ, після ≥5 днів парентеральної антикоагуляції, маса &lt;12 кг<br>VTE after ≥5 days of parenteral anticoagulation, weight &lt;12 kg | PO | До 6 місяців потрібні гестація ≥37 тижнів та ≥10 днів перорального годування. З їжею кожні 8 год. Маса в кг → разова доза в мг. 2,6–2,9 → 0,8. 3–3,9 → 0,9. 4–4,9 → 1,4. 5–6,9 → 1,6. 7–7,9 → 1,8. 8–8,9 → 2,4. 9–9,9 → 2,8. 10–11,9 → 3. Курс ≥3 місяців, при катетерному тромбозі до 2 років ≥1 місяця.<br>Below 6 months require gestation ≥37 weeks and ≥10 days of oral feeding. Give with food every 8 h. Weight in kg → mg per dose. 2.6–2.9 → 0.8. 3–3.9 → 0.9. 4–4.9 → 1.4. 5–6.9 → 1.6. 7–7.9 → 1.8. 8–8.9 → 2.4. 9–9.9 → 2.8. 10–11.9 → 3. Treat ≥3 months, or for catheter thrombosis under age 2 years treat ≥1 month. | Таблиця / Band | [XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>) |
 | ВТЕ у дітей ≥12 кг після ≥5 днів парентеральної антикоагуляції<br>Paediatric VTE ≥12 kg after ≥5 days of parenteral anticoagulation | PO | З їжею. При 12–29,9 кг давайте 5 мг кожні 12 год. При 30–49,9 кг давайте 15 мг раз на добу, при ≥50 кг 20 мг раз на добу. Курс ≥3 місяців, при катетерному тромбозі до 2 років ≥1 місяця.<br>With food. For 12–29.9 kg give 5 mg every 12 h. For 30–49.9 kg give 15 mg daily or for ≥50 kg give 20 mg daily. Treat ≥3 months, or for catheter thrombosis under age 2 years treat ≥1 month. | Таблиця / Band | [XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>) |
+| Підтверджений проксимальний ТГВ або стабільна ТЕЛА · початок лікування, від 18 років<br>Confirmed proximal DVT or stable PE · initial treatment from age 18 | PO | Дні 1–21 — по 15 мг перорально двічі на добу з їжею. З дня 22 — по 20 мг раз на добу з їжею. Загальний курс щонайменше 3 місяці. Якщо хворий не може їсти, узгодьте інший варіант.<br>Days 1–21, give 15 mg orally twice daily with food. From day 22, give 20 mg once daily with food. Treat for at least 3 months in total. Arrange an alternative if oral feeding is impossible. | — | [XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>) |
 
 ### Апіксабан / Apixaban
 
@@ -989,7 +1199,7 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 | Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
 |---|---|---|---|---|
 | Профілактика після ендопротезування, лише після гемостазу<br>Arthroplasty prophylaxis, only after haemostasis | PO | 2,5 мг двічі на добу з 12–24 год після втручання. Курс 35 днів після операції на кульшовому суглобі, 12 днів на колінному.<br>2.5 mg twice daily starting 12–24 h postoperatively. Continue for 35 days after hip or 12 days after knee replacement. | — | [ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>) |
-| Гострий ТГВ чи стабільна тромбоемболія легеневої артерії (ТЕЛА)<br>Acute DVT or stable pulmonary embolism (PE) | PO | 10 мг двічі на добу протягом 7 днів, далі 5 мг двічі на добу. Тривалість визначайте за причиною ВТЕ й ризиком кровотечі.<br>10 mg twice daily for 7 days, then 5 mg twice daily. Individualise duration by VTE trigger and bleeding risk. | — | [ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>) |
+| Підтверджений проксимальний ТГВ або стабільна ТЕЛА · початок лікування, від 18 років<br>Confirmed proximal DVT or stable PE · initial treatment from age 18 | PO | Дні 1–7 — по 10 мг перорально двічі на добу. З дня 8 — по 5 мг двічі на добу, незалежно від їди. Загальний курс щонайменше 3 місяці. Не застосовуйте критерії зниження дози для фібриляції передсердь.<br>Days 1–7, give 10 mg orally twice daily. From day 8, give 5 mg twice daily, with or without food. Treat for at least 3 months in total. The atrial fibrillation dose reduction criteria do not apply. | — | [ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>) |
 | ВТЕ в дітей, від народження, ≥2,6 кг, після ≥5 днів антикоагуляції<br>Paediatric VTE from birth, ≥2.6 kg, after ≥5 days of anticoagulation | PO | Двічі на добу. Після маси у кг вказано разову дозу в мг за дні 1–7 → з дня 8. Тривалість індивідуальна.<br>2,6–&lt;4 кг · 0,3 → 0,15<br>4–&lt;6 кг · 1 → 0,5<br>6–&lt;9 кг · 2 → 1<br>9–&lt;12 кг · 3 → 1,5<br>12–&lt;18 кг · 4 → 2<br>18–&lt;25 кг · 6 → 3<br>25–&lt;35 кг · 8 → 4<br>≥35 кг · 10 → 5<br>Twice daily. Each weight band gives mg per dose on days 1–7 → from day 8. Individualise duration.<br>2.6–&lt;4 kg · 0.3 → 0.15<br>4–&lt;6 kg · 1 → 0.5<br>6–&lt;9 kg · 2 → 1<br>9–&lt;12 kg · 3 → 1.5<br>12–&lt;18 kg · 4 → 2<br>18–&lt;25 kg · 6 → 3<br>25–&lt;35 kg · 8 → 4<br>≥35 kg · 10 → 5 | Таблиця / Band | [ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>) |
 
 ### Дабігатрану етексилат / Dabigatran etexilate
@@ -1237,7 +1447,7 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 
 ### Колхіцин / Colchicine
 
-При порушенні функції нирок або печінки протипоказане поєднання з інгібіторами P-gp або потужними інгібіторами CYP3A4, зокрема кларитроміцином. Статини підвищують ризик міопатії.<br>With renal or hepatic impairment, coadministration with P-gp or strong CYP3A4 inhibitors such as clarithromycin is contraindicated. Statins increase myopathy risk.
+При порушенні функції нирок або печінки протипоказане поєднання з інгібіторами P-gp або потужними інгібіторами CYP3A4, зокрема кларитроміцином. Статини підвищують ризик міопатії. Перевірте інгібітори CYP3A4 і P-gp зараз та за попередні 14 днів, зокрема кларитроміцин. Навіть за нормальної функції органів може знадобитися перерва або зниження дози.<br>With renal or hepatic impairment, coadministration with P-gp or strong CYP3A4 inhibitors such as clarithromycin is contraindicated. Statins increase myopathy risk. Review CYP3A4 and P-gp inhibitors now and in the preceding 14 days, including clarithromycin. Dose reduction or interruption may be necessary even with normal organ function.
 
 | Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
 |---|---|---|---|---|
@@ -1355,3 +1565,101 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 | Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
 |---|---|---|---|---|
 | ДКА · початкова глюкоза ≥13,9 ммоль/л, калій перевірено<br>DKA · initial glucose ≥13.9 mmol/L and potassium checked | IV | Після початку регідратації та перевірки калію розпочніть безперервну інфузію 0,1 одиниці/кг/год. Коли глюкоза &lt;13,9 ммоль/л, додайте 5–10% глюкозу та зменште швидкість до 0,05 одиниці/кг/год. Далі підтримуйте глікемію близько 11,1 ммоль/л до усунення ДКА. Забезпечте перекриття з базальним підшкірним інсуліном упродовж 1–2 год до зупинки інфузії.<br>After starting fluids and checking potassium, begin a continuous infusion at 0.1 units/kg/h. When glucose falls below 13.9 mmol/L add 5–10% dextrose and reduce to 0.05 units/kg/h. Then titrate to about 11.1 mmol/L until DKA resolves. Ensure basal subcutaneous insulin overlaps the infusion for 1–2 h before stopping IV insulin. | Під моніторингом / Monitored infusion | [ADA/EASD/JBDS/AACE/DTS 2024 · Insulin therapy, potassium, resolution](<https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/>) |
+
+### Бісакодил / Bisacodyl
+
+Кишкова непрохідність, парез, гостре запалення кишківника, гострий живіт, сильний біль із нудотою чи блюванням, тяжка дегідратація, алергія на складники.<br>Obstruction, ileus, acute bowel inflammation, acute abdomen, severe pain with nausea or vomiting, severe dehydration or allergy to ingredients.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Епізодичний закреп · короткий курс<br>Occasional constipation · short course | PO | 5 мг через рот на ніч. За потреби підвищте до 10 мг на ніч, максимум 10 мг/добу. Припиніть після нормалізації випорожнень. Без переоцінки не довше 5 днів поспіль.<br>Take 5 mg orally at bedtime. If necessary increase to 10 mg at bedtime, maximum 10 mg/day. Stop once regular. Limit to 5 consecutive days without reassessment. | — | [Dulcolax Adult 5 mg · UK SmPC §§4.1–4.5](<https://www.medicines.org.uk/emc/product/361/smpc>) |
+
+### Сена · сенозиди / Senna · sennosides
+
+Для Senokot Adult протипоказані інші проносні одночасно, вагітність, грудне вигодовування, непрохідність, стеноз, атонія, апендицит, запальні хвороби кишківника, нез’ясований біль у животі, тяжке зневоднення або алергія на складники.<br>Senokot Adult contraindications include concurrent laxatives, pregnancy, breastfeeding, obstruction, stenosis, atony, appendicitis, inflammatory bowel disease, unexplained abdominal pain, severe dehydration and ingredient allergy.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Епізодичний закреп · монотерапія<br>Occasional constipation · single agent | PO | 7,5 мг через рот на ніч за потреби, за недостатнього ефекту до 15 мг на ніч. Зазвичай досить 2–3 прийомів на тиждень. Без випорожнень за 3 дні потрібен огляд. Максимальна тривалість 7 днів.<br>Take 7.5 mg orally at bedtime as needed, increasing to 15 mg at bedtime if necessary. Usually 2–3 doses per week suffice. Reassess if no bowel movement by 3 days. Maximum duration 7 days. | — | [Senokot 7.5 mg Adult · UK SmPC §§4.1–4.6](<https://www.medicines.org.uk/emc/product/11140/smpc>) |
+
+### Макрогол 3350 з електролітами / Macrogol 3350 with electrolytes
+
+Непрохідність, парез, перфорація, тяжкі запальні захворювання кишківника, токсичний мегаколон або гіперчутливість. Макрогол розріджує суміші з крохмальними загусниками, що небезпечно при дисфагії.<br>Obstruction, ileus, perforation, severe inflammatory bowel disease, toxic megacolon or hypersensitivity. Macrogol thins starch-thickened liquids, posing a risk in dysphagia.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Закреп без калового завалу<br>Constipation without impaction | PO | Почніть з 1 пакетика через рот на добу, за потреби до 3 пакетиків на добу окремими прийомами. Звичайний курс до 14 днів. Для тривалішого лікування повторно оцініть потребу й дозу.<br>Start with 1 sachet orally daily. Titrate to 3 sachets per day in divided doses if needed. Usual course up to 14 days. Reassess indication and dose before extending. | — | [Movicol Plain 13.7 g · UK SmPC §§2, 4.1–4.5](<https://www.medicines.org.uk/emc/product/257/smpc>) |
+
+### Налдемедин / Naldemedine
+
+Відома або підозрювана непрохідність, перфорація, підвищений ризик рецидиву непрохідности чи гіперчутливість. За ризику порушення цілости кишкової стінки, зокрема після втручання на кишківнику, потрібна оцінка хірурга.<br>Known or suspected obstruction or perforation, increased risk of recurrent obstruction or hypersensitivity. Seek surgical review for possible bowel wall compromise, including after bowel surgery.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Опіоїдний закреп після лікування проносними<br>Opioid-induced constipation after laxative treatment | PO | 200 мкг через рот раз на добу в той самий час незалежно від їжі. Продовжуйте за наявности ефекту й потреби в опіоїді. Припиніть зі скасуванням опіоїду.<br>Take 200 micrograms orally once daily at the same time with or without food. Continue while effective and opioid treatment is needed. Stop when the opioid is discontinued. | — | [Rizmoic 200 micrograms · UK SmPC §§4.1–4.6](<https://www.medicines.org.uk/emc/product/10816/smpc>) |
+
+### Фебуксостат / Febuxostat
+
+Протипоказане поєднання з азатіоприном або меркаптопурином. У пацієнтів із серцево-судинними захворюваннями дослідження CARES виявило вищу серцево-судинну смертність порівняно з алопуринолом. Обговоріть альтернативи.<br>Contraindicated with azathioprine or mercaptopurine. In established cardiovascular disease, CARES found higher cardiovascular mortality than with allopurinol. Discuss alternatives.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Подагра · CrCl ≥30 мл/хв · США<br>Gout · CrCl ≥30 mL/min · US | PO | 40 мг раз на добу. Якщо за 2 тижні урати ≥6 мг/дл, підвищте до 80 мг раз на добу. Надалі продовжуйте дозу, що утримує цільовий рівень, до 80 мг/добу.<br>Start 40 mg once daily. After 2 weeks, if serum urate is ≥6 mg/dL, increase to 80 mg once daily. Continue the dose maintaining target, up to 80 mg/day. | — | [DailyMed · Uloric · Boxed warning, §§1–5, 8.6–8.7](<https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=54de10ef-fe5f-4930-b91d-6bbb04c664bd&type=display>) |
+| Подагра · CrCl 15–29 мл/хв · США<br>Gout · CrCl 15–29 mL/min · US | PO | 40 мг раз на добу тривало. Не збільшуйте дозу. Якщо цілі не досягнуто, перегляньте терапію з ревматологом.<br>40 mg once daily long term. Do not escalate. If target is missed, review with rheumatology. | — | [DailyMed · Uloric · Boxed warning, §§1–5, 8.6–8.7](<https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=54de10ef-fe5f-4930-b91d-6bbb04c664bd&type=display>) |
+
+### Індометацин / Indomethacin
+
+Протипоказаний при гіперчутливості, астмі чи кропив’янці після аспірину або НПЗП і під час коронарного шунтування. Уникайте при активній виразці, кровотечі, тяжкій серцевій недостатності, вагітності та у віці ≥65 років через ризик токсичности.<br>Contraindicated with hypersensitivity, asthma or urticaria after aspirin or NSAIDs and in the setting of coronary bypass. Avoid in active ulcer, bleeding, severe heart failure, pregnancy or age ≥65 years due to toxicity.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Гострий напад подагри · дорослі до 65 років<br>Acute gout · adults under 65 years | PO | 50 мг тричі на добу лише до переносного рівня болю. Потім швидко знизьте дозу до повного скасування. При погіршенні терміново перегляньте діягноз.<br>50 mg three times daily only until pain is tolerable. Then reduce rapidly to discontinuation. Reassess the diagnosis urgently if worsening. | — | [DailyMed · Indomethacin · §§2.4, 4–5, 7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db0f1127-ebd8-636c-e053-2a95a90a4d44>) |
+
+### Омепразол / Omeprazole
+
+Протипоказаний при гіперчутливості до похідних бензімідазолу та з нелфінавіром. При прийманні клопідогрелю оберіть інший засіб гастропротекції.<br>Contraindicated with hypersensitivity to substituted benzimidazoles or concurrent nelfinavir. Choose alternative gastroprotection with clopidogrel.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Профілактика виразки при прийманні НПЗП<br>Ulcer prevention during NSAID therapy | PO | 20 мг один раз на добу вранці на час приймання перорального НПЗП. Після його скасування перегляньте потребу в гастропротекції.<br>20 mg once daily in the morning while taking the oral NSAID. Review the need for gastroprotection when stopping the NSAID. | — | [Omeprazole · UK SmPC §§4.1–4.5](<https://www.medicines.org.uk/emc/product/663/smpc>) |
+
+### Мупіроцин назальний / Intranasal mupirocin
+
+Гіперчутливість до складників. Не застосовуйте шкірну мазь у носі. Уникайте контакту з очима.<br>Allergy to ingredients. Do not substitute skin ointment for the nasal product. Avoid eye contact.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Носійство MSSA або MRSA<br>MSSA or MRSA carriage | IN | Невелику кількість завбільшки із сірникову голівку наносьте до переднього відділу кожної ніздрі двічі на добу протягом 5 днів перед днем операції. Обережно стисніть крила носа для розподілу мазі.<br>Place a match-head amount inside the front of each nostril twice daily for the 5 days preceding surgery. Gently press the sides of the nose together to distribute. | — | [CDC · S. aureus prevention in acute care, high-risk surgery](<https://www.cdc.gov/staphylococcus-aureus/hcp/prevent-in-acute-care-facilities/>) |
+
+### Хлоргексидин · миття шкіри / Chlorhexidine skin wash
+
+Алергія на хлоргексидин. Не наносити на голову, обличчя, слизові, геніталії, відкриті рани. Берегти очі, вуха, рот і мозкові оболони.<br>Chlorhexidine allergy. Avoid head, face, mucosa, genitals and open wounds. Keep away from eyes, ears, mouth and meninges.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Передопераційне миття<br>Preoperative bathing | Topical | Мийте неушкоджену шкіру нижче шиї раз на добу до 5 днів перед операцією з урахуванням заборонених ділянок. Намочіть, обережно намильте, ретельно змийте водою й витріться чистим рушником.<br>Wash intact skin below the neck once daily for up to 5 days before surgery, avoiding excluded areas. Wet, gently lather, rinse thoroughly and dry with a clean towel. | — | [CDC · S. aureus prevention in acute care, high-risk surgery](<https://www.cdc.gov/staphylococcus-aureus/hcp/prevent-in-acute-care-facilities/>) |
+
+### Палоносетрон / Palonosetron
+
+Гіперчутливість до складників. Не дублюйте з ондансетроном. Врахуйте інші серотонінергічні препарати, зокрема трамадол.<br>Hypersensitivity to ingredients. Avoid duplication with ondansetron. Review serotonergic drugs including tramadol.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Профілактика до операції<br>Preoperative prophylaxis | IV | 0,075 мг (75 мкг, тобто 1,5 мл при 0,05 мг/мл) в/в одноразово за 10 с безпосередньо перед індукцією анестезії.<br>0.075 mg (75 micrograms, i.e. 1.5 mL at 0.05 mg/mL) IV once over 10 s immediately before induction of anaesthesia. | — | [Palonosetron injection · DailyMed §§1–5, 7, 12.3](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee6f6f94-1ca7-481e-9909-b19ae64e80c2>) |
+
+### Амісульприд в/в / Amisulpride IV
+
+Гіперчутливість. Уникайте при вродженому подовженні QT, застосуванні дроперидолу або леводопи.<br>Hypersensitivity. Avoid with congenital long QT, droperidol or levodopa.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Профілактика до операції<br>Preoperative prophylaxis | IV | 5 мг в/в одноразово за 1–2 хв під час індукції анестезії.<br>5 mg IV once over 1–2 min at induction of anaesthesia. | — | [BARHEMSYS · DailyMed §§1–5, 7, 12.3](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ab23bc6e-b6a8-165f-e053-2a95a90ab144>) |
+| Лікування після операції<br>Postoperative rescue | IV | 10 мг в/в одноразово за 1–2 хв при нудоті чи блюванні без попередньої профілактики або після профілактики іншим класом. Не повторюйте після профілактичної дози амісульприду.<br>10 mg IV once over 1–2 min for nausea or vomiting after no prophylaxis or prophylaxis with a different class. Do not repeat after prophylactic amisulpride. | — | [BARHEMSYS · DailyMed §§1–5, 7, 12.3](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ab23bc6e-b6a8-165f-e053-2a95a90ab144>) |
+
+### Апрепітант / Aprepitant
+
+Гіперчутливість. Не поєднуйте з пімозидом, терфенадином, астемізолом чи цизапридом. Перевірте взаємодії з індукторами та інгібіторами CYP3A4.<br>Hypersensitivity. Do not combine with pimozide, terfenadine, astemizole or cisapride. Check CYP3A4 inducer and inhibitor interactions.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Профілактика до операції<br>Preoperative prophylaxis | PO | 40 мг перорально одноразово в межах 3 год перед індукцією анестезії. Узгодьте приймання з анестезіологом.<br>40 mg orally once within 3 h before induction of anaesthesia. Coordinate oral administration with anaesthesia. | — | [EMEND · DailyMed §§2.2–2.5, 4–5, 7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db16d6b9-3b89-431d-97f9-9b4a8300e913>) |

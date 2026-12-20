@@ -279,7 +279,8 @@ internal data class LibraryItem(
     val title: LibraryText,
     val subtitle: LibraryText?,
     val index: String,
-    val guide: Guide? = null
+    val guide: Guide? = null,
+    private val aliases: List<String> = emptyList()
 ) {
     val titleIndex = normalizeLibraryText(title.both())
     val isMedication get() = key.startsWith("meds/")
@@ -287,11 +288,14 @@ internal data class LibraryItem(
         add(foldSearchText(title.uk))
         add(foldSearchText(title.en))
         if (isMedication) add(foldSearchText(key.substringAfterLast('/')))
-        if (key == "meds/diabetes") addAll(listOf("діабетична стопа", "діабет", "цукровий діабет", "diabetic foot"))
+        aliases.forEach { add(foldSearchText(it)) }
     }
     val atlasId get() = key.takeIf { it.startsWith("atlas:") }?.substringAfter(':')
     val icon get() = when {
-        key == "meds/diabetes" -> R.drawable.ic_ankle
+        key == "meds/ortho" -> R.drawable.ic_bone
+        key == "meds/diabetes" || key == "meds/t/dfi" -> R.drawable.ic_ankle
+        key == "meds/t/wells-dvt" || key == "meds/t/wells-pe" -> R.drawable.ic_vte
+        key.startsWith("meds/t/") -> R.drawable.ic_score
         isMedication -> R.drawable.nav_bottom_meds
         atlasId != null -> R.drawable.ic_atlas
         guide != null -> R.drawable.ic_library
@@ -427,6 +431,18 @@ internal fun LazyListScope.libraryRows(
     }
 }
 
+// Keep the native reader's shortcuts aligned with medCatalog.articleLinks.
+internal fun medicationProtocolFor(articleId: String): String = when (articleId) {
+    "open-fracture", "septic-joint", "crush", "nsti", "fri" -> articleId
+    "polytrauma", "pelvis" -> "haemorrhage"
+    "acute-compartment-syndrome" -> "compartment"
+    "limb-arterial-injury" -> "arterial-injury"
+    "femoral-neck", "trochanteric-fracture" -> "hip-fracture"
+    "child-supracondylar-fracture" -> "paediatric-analgesia"
+    "ankle-fracture" -> "vte"
+    else -> "multimodal-analgesia"
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun OfflineReader(
@@ -558,13 +574,7 @@ internal fun OfflineReader(
                         }
                     }
                 }
-                val medicationProtocol = when (entry.key.removePrefix("article:")) {
-                    "open-fracture", "septic-joint", "crush", "nsti", "fri" -> entry.key.removePrefix("article:")
-                    "polytrauma", "pelvis", "limb-arterial-injury" -> "haemorrhage"
-                    "child-supracondylar-fracture" -> "paediatric-analgesia"
-                    "ankle-fracture", "femoral-neck", "trochanteric-fracture" -> "vte"
-                    else -> "multimodal-analgesia"
-                }
+                val medicationProtocol = medicationProtocolFor(entry.key.removePrefix("article:"))
                 OutlinedButton(onClick = { onRelated("meds/p/$medicationProtocol") }) {
                     OrthoIcon(R.drawable.nav_bottom_meds, null, size = 18.dp)
                     Spacer(Modifier.width(6.dp))

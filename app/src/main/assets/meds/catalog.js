@@ -292,8 +292,8 @@ globalThis.medCatalog={
    ],
    "group": "pain",
    "use": [
-    "Біль при тендиніті, бурситі. У дітей окрема схема при поліартикулярному ювенільному артриті.",
-    "Tendinitis and bursitis pain. Separate paediatric regimen for polyarticular juvenile arthritis."
+    "Біль при тендиніті, бурситі, нападі подагри або гонартрозі. Для ювенільного артриту передбачено окрему схему.",
+    "Tendinitis, bursitis, gout flare or knee osteoarthritis pain. Separate regimen for juvenile arthritis."
    ],
    "avoid": [
     "Уникайте при активній виразці, реакції на НПЗП і після коронарного шунтування. Варфарин збільшує ризик кровотечі.",
@@ -304,8 +304,8 @@ globalThis.medCatalog={
     "Avoid at CrCl <30 mL/min. Cirrhosis increases unbound drug."
    ],
    "watch": [
-    "Збовтайте флакон. Контролюйте тиск і шлунково-кишкову кровотечу. Уникайте з 30 тижнів вагітності.",
-    "Shake the bottle. Monitor blood pressure and GI bleeding. Avoid from 30 weeks of pregnancy."
+    "Збовтайте флакон. Не поєднуйте з іншими НПЗП. Контролюйте тиск, функцію нирок і ознаки кровотечі. Від 20 тижнів вагітности обмежте застосування, від 30 тижнів уникайте.",
+    "Shake the bottle. Avoid combining NSAIDs. Monitor blood pressure, renal function and signs of bleeding. Limit from 20 weeks of gestation and avoid from 30 weeks."
    ],
    "forms": [
     "Суспензія напроксену 125 мг/5 мл. Звірте сіль препарату.",
@@ -352,6 +352,38 @@ globalThis.medCatalog={
       "maxMonths": 216,
       "unit": "mg"
      }
+    },
+    {
+     "for": [
+      "Напад подагри · суспензія 125 мг/5 мл",
+      "Gout flare · suspension 125 mg/5 mL"
+     ],
+     "age": "adult",
+     "route": "PO",
+     "dose": [
+      "750 мг (30 мл) одноразово, далі 250 мг (10 мл) кожні 8 год до вщухання нападу. При погіршенні негайно перегляньте діягноз.",
+      "Give 750 mg (30 mL) once, then 250 mg (10 mL) every 8 h until the flare subsides. Reassess the diagnosis immediately if symptoms worsen."
+     ],
+     "ref": 0,
+     "protocols": [
+      "gout-flare"
+     ]
+    },
+    {
+     "for": [
+      "Гонартроз · якщо місцевий засіб не допоміг або неприйнятний",
+      "Knee osteoarthritis · if topical treatment failed or is unsuitable"
+     ],
+     "age": "adult",
+     "route": "PO",
+     "dose": [
+      "Почніть із 250 мг (10 мл суспензії 125 мг/5 мл) двічі на добу. Застосовуйте якнайкоротше з гастропротекцією. Припиніть за відсутности функціональної користи або при токсичності.",
+      "Start 250 mg (10 mL of 125 mg/5 mL suspension) twice daily. Use the shortest course with gastroprotection. Stop for toxicity or no functional benefit."
+     ],
+     "ref": 0,
+     "protocols": [
+      "knee-oa"
+     ]
     }
    ]
   },
@@ -363,8 +395,8 @@ globalThis.medCatalog={
    ],
    "group": "pain",
    "use": [
-    "Короткочасне лікування легкого та помірного болю.",
-    "Short-term relief of mild to moderate pain."
+    "Короткочасне знеболення перорально або місцеве лікування остеоартрозу коліна.",
+    "Short-term oral analgesia or topical treatment of knee osteoarthritis."
    ],
    "avoid": [
     "Уникайте при реакції на НПЗП, виразковій кровотечі, після коронарного шунтування. Антикоагулянти посилюють кровоточивість.",
@@ -379,13 +411,17 @@ globalThis.medCatalog={
     "Assess cardiovascular risk. Avoid from 30 weeks of pregnancy. Stop immediately for jaundice."
    ],
    "forms": [
-    "Диклофенак калію 50 мг негайного вивільнення. Інші форми мають різну кінетику.",
-    "Diclofenac potassium 50 mg immediate release. Other formulations have different kinetics."
+    "Диклофенак калію 50 мг негайного вивільнення або гель диклофенаку натрію 1%. Не поєднуйте різні форми самостійно.",
+    "Immediate-release diclofenac potassium 50 mg or diclofenac sodium 1% gel. Avoid unsupervised combination of formulations."
    ],
    "refs": [
     [
      "DailyMed · Diclofenac · Dosage and administration, precautions",
      "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1aa3d8d6-dd1c-46c7-96f9-2b5c9d72764a"
+    ],
+    [
+     "DailyMed · Voltaren Arthritis Pain 1% · Drug Facts",
+     "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=30a94282-0892-442a-aa10-6525cbd4fe88"
     ]
    ],
    "doses": [
@@ -401,8 +437,40 @@ globalThis.medCatalog={
       "50 mg three times daily, total 150 mg/day. Stop as soon as pain permits."
      ],
      "ref": 0
+    },
+    {
+     "for": [
+      "Гонартроз · гель 1%",
+      "Knee osteoarthritis · 1% gel"
+     ],
+     "age": "adult",
+     "route": "Topical",
+     "dose": [
+      "На одне коліно по 4 г гелю 4 рази на добу, максимум 2 ділянки одночасно. Якщо за 7 днів немає ефекту, припиніть. Без повторного огляду не довше 21 дня.",
+      "Apply 4 g of gel per knee 4 times daily, maximum 2 areas at a time. Stop if ineffective after 7 days. Limit to 21 days without reassessment."
+     ],
+     "ref": 1,
+     "protocols": [
+      "knee-oa"
+     ]
     }
-   ]
+   ],
+   "context": {
+    "knee-oa": {
+     "use": [
+      "Місцеве знеболення при остеоартрозі коліна.",
+      "Topical analgesia for knee osteoarthritis."
+     ],
+     "forms": [
+      "Гель диклофенаку натрію 1% зі шкалою для відмірювання дози. Для інших концентрацій дози відрізняються.",
+      "Diclofenac sodium 1% gel with dosing card. Other strengths have different regimens."
+     ],
+     "watch": [
+      "Наносьте на чисту суху неушкоджену шкіру без пов’язки, нагрівання чи інших місцевих засобів. Не додавайте інший НПЗП. Від 20 тижнів вагітности уникайте без спеціалізованої оцінки.",
+      "Apply to clean dry intact skin without bandages, heat or other topical products. Avoid concurrent NSAIDs. From 20 weeks of pregnancy avoid without specialist review."
+     ]
+    }
+   }
   },
   {
    "id": "ketorolac",
@@ -1824,6 +1892,14 @@ globalThis.medCatalog={
     [
      "DailyMed · Cefuroxime · prescribing information",
      "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=07170ee3-1a24-424f-a2a2-00bc92e98f85&type=display"
+    ],
+    [
+     "NICE NG184 · Bites, §§1.1–1.2 and adult Table 1",
+     "https://www.nice.org.uk/guidance/ng184/resources/human-and-animal-bites-antimicrobial-prescribing-pdf-66142021681861#page=10"
+    ],
+    [
+     "Cefuroxime · UK SmPC §§4.2–4.5",
+     "https://www.medicines.org.uk/emc/product/149/smpc"
     ]
    ],
    "doses": [
@@ -1874,8 +1950,37 @@ globalThis.medCatalog={
       "minMonths": 3,
       "maxMonths": 216
      }
+    },
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Укус кисті · з метронідазолом, маса ≥40 кг, CrCl >20 мл/хв",
+      "Hand bite · with metronidazole, weight ≥40 kg, CrCl >20 mL/min"
+     ],
+     "dose": [
+      "Цефуроксим 750 мг в/в кожні 8 год плюс метронідазол 500 мг в/в кожні 8 год. До 48 год перегляньте шлях введення. Загалом 3 дні для профілактики або 5 днів для неускладненої інфекції. Тяжка чи глибока інфекція потребує окремої схеми.",
+      "Cefuroxime 750 mg IV every 8 h plus metronidazole 500 mg IV every 8 h. Review route by 48 h. Total 3 days for prophylaxis or 5 days for uncomplicated infection. Severe or deep infection requires a separate regimen."
+     ],
+     "ref": 2,
+     "protocols": [
+      "bite-hand"
+     ]
     }
-   ]
+   ],
+   "keywords": "укушена рана укус кисті людини кота собаки зуб кулак human cat dog animal bite hand fight bite clenched fist Eikenella Pasteurella",
+   "context": {
+    "bite-hand": {
+     "use": [
+      "Укус кисті. В/в альтернатива з метронідазолом, коли амоксицилін із клавуланатом не підходить і цефалоспорин безпечний.",
+      "Hand bite. IV alternative with metronidazole when co-amoxiclav is unsuitable and a cephalosporin is safe."
+     ],
+     "avoid": [
+      "Протипоказаний при алергії на цефалоспорини або тяжкій реакції на будь-який інший β-лактам. За алергії на пеніциліни уточніть тип реакції. Якщо цефалоспорин непридатний, зверніться до інфекціоніста.",
+      "Contraindicated in cephalosporin allergy or severe hypersensitivity to any other β-lactam. Clarify the reaction in penicillin allergy. Seek specialist advice if a cephalosporin is unsuitable."
+     ]
+    }
+   }
   },
   {
    "id": "ceftriaxone",
@@ -2446,6 +2551,10 @@ globalThis.medCatalog={
     [
      "Co-amoxiclav 1000/200 mg IV · UK SmPC §§4.1–4.5",
      "https://www.medicines.org.uk/emc/product/8753/smpc"
+    ],
+    [
+     "NICE NG184 · Bites, §§1.1–1.2 and adult Table 1",
+     "https://www.nice.org.uk/guidance/ng184/resources/human-and-animal-bites-antimicrobial-prescribing-pdf-66142021681861#page=10"
     ]
    ],
    "doses": [
@@ -2529,9 +2638,41 @@ globalThis.medCatalog={
      "protocols": [
       "dfi"
      ]
+    },
+    {
+     "age": "adult",
+     "route": "PO",
+     "for": [
+      "Укус кисті · NICE, маса ≥40 кг, CrCl >30 мл/хв",
+      "Hand bite · NICE, weight ≥40 kg, CrCl >30 mL/min"
+     ],
+     "dose": [
+      "500/125 мг кожні 8 год. Профілактика за показаннями — 3 дні. Лікування неускладненої інфекції — 5 днів. Не поєднуйте зі схемою IDSA.",
+      "500/125 mg every 8 h. Use 3 days for indicated prophylaxis or 5 days to treat uncomplicated infection. Do not combine with the IDSA regimen."
+     ],
+     "ref": 9,
+     "protocols": [
+      "bite-hand"
+     ]
+    },
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Укус кисті · тяжкий стан або неможливо приймати таблетки, маса ≥40 кг, CrCl >30 мл/хв",
+      "Hand bite · severely unwell or unable to take oral therapy, weight ≥40 kg, CrCl >30 mL/min"
+     ],
+     "dose": [
+      "1000/200 мг в/в кожні 8 год. До 48 год оцініть перехід на пероральну форму. Загалом 3 дні для профілактики або 5 днів для неускладненої інфекції. При сепсисі чи глибокій інфекції терміново узгодьте схему з фахівцем.",
+      "1000/200 mg IV every 8 h. Assess oral switch by 48 h. Total course 3 days for prophylaxis or 5 days for uncomplicated infection. For sepsis or deep infection obtain an urgent specialist regimen."
+     ],
+     "ref": 9,
+     "protocols": [
+      "bite-hand"
+     ]
     }
    ],
-   "keywords": "діабетична стопа цукровий діабет інфекція діабетичної стопи diabetes diabetic foot infection DFI",
+   "keywords": "діабетична стопа цукровий діабет інфекція діабетичної стопи diabetes diabetic foot infection DFI укушена рана укус кисті людини кота собаки зуб кулак human cat dog animal bite hand fight bite clenched fist Eikenella Pasteurella",
    "context": {
     "dfi": {
      "use": [
@@ -2541,6 +2682,20 @@ globalThis.medCatalog={
      "watch": [
       "Пероральну форму приймайте на початку їди. Звірте час останньої в/в дози перед переходом на таблетки.",
       "Take oral doses at the start of meals. Reconcile the last IV dose before oral step-down."
+     ]
+    },
+    "bite-hand": {
+     "use": [
+      "Укус кисті. Перший вибір за NICE NG184, якщо антибіотик показаний. Виберіть один шлях введення.",
+      "Hand bite. NICE NG184 first choice when an antibiotic is indicated. Use one route at a time."
+     ],
+     "forms": [
+      "Вказано обидва компоненти. Не замінюйте таблетку 500/125 мг двома по 250/125 мг.",
+      "Both components are listed. Do not replace a 500/125 mg tablet with two 250/125 mg tablets."
+     ],
+     "watch": [
+      "Приймайте таблетки на початку їди. Ураження суглоба, кістки чи сухожилкової піхви потребує хірургічної оцінки й окремого курсу лікування.",
+      "Take tablets at the start of a meal. Joint, bone or sheath involvement needs surgical review and an individual treatment plan."
      ]
     }
    }
@@ -3010,6 +3165,14 @@ globalThis.medCatalog={
     [
      "IWGDF/IDSA 2023 · Diabetes-related foot infections, recommendations 1–23",
      "https://www.idsociety.org/practice-guideline/diabetic-foot-infections/"
+    ],
+    [
+     "NICE NG184 · Bites, §§1.1–1.2 and adult Table 1",
+     "https://www.nice.org.uk/guidance/ng184/resources/human-and-animal-bites-antimicrobial-prescribing-pdf-66142021681861#page=10"
+    ],
+    [
+     "Metronidazole · UK SmPC §§4.2–4.5",
+     "https://www.medicines.org.uk/emc/product/12817/smpc"
     ]
    ],
    "doses": [
@@ -3063,14 +3226,60 @@ globalThis.medCatalog={
      "protocols": [
       "dfi"
      ]
+    },
+    {
+     "age": "adult",
+     "route": "PO",
+     "for": [
+      "Укус кисті · лише з доксицикліном у цій пероральній схемі",
+      "Hand bite · only with doxycycline in this oral regimen"
+     ],
+     "dose": [
+      "Метронідазол 400 мг кожні 8 год плюс доксициклін 200 мг у перший день, далі 100 мг раз на добу. Обидва препарати на 3 дні для профілактики або 5 днів для неускладненої інфекції. Виключіть вагітність і грудне вигодовування.",
+      "Metronidazole 400 mg every 8 h plus doxycycline 200 mg on the first day, then 100 mg once daily. Both drugs for 3 days for prophylaxis or 5 days for uncomplicated infection. Exclude pregnancy and breastfeeding."
+     ],
+     "ref": 6,
+     "protocols": [
+      "bite-hand"
+     ]
+    },
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Укус кисті · з цефуроксимом, маса ≥40 кг, CrCl >20 мл/хв. Виключіть алергію на цефалоспорини й тяжкі реакції на β-лактами",
+      "Hand bite · with cefuroxime, weight ≥40 kg, CrCl >20 mL/min. Exclude cephalosporin allergy and severe β-lactam reactions"
+     ],
+     "dose": [
+      "Цефуроксим 750 мг в/в кожні 8 год плюс метронідазол 500 мг в/в кожні 8 год. До 48 год перегляньте шлях введення. Загалом 3 дні для профілактики або 5 днів для неускладненої інфекції. Тяжка чи глибока інфекція потребує окремої схеми.",
+      "Cefuroxime 750 mg IV every 8 h plus metronidazole 500 mg IV every 8 h. Review route by 48 h. Total 3 days for prophylaxis or 5 days for uncomplicated infection. Severe or deep infection requires a separate regimen."
+     ],
+     "ref": 6,
+     "protocols": [
+      "bite-hand"
+     ]
     }
    ],
-   "keywords": "діабетична стопа цукровий діабет інфекція діабетичної стопи diabetes diabetic foot infection DFI",
+   "keywords": "діабетична стопа цукровий діабет інфекція діабетичної стопи diabetes diabetic foot infection DFI укушена рана укус кисті людини кота собаки зуб кулак human cat dog animal bite hand fight bite clenched fist Eikenella Pasteurella",
    "context": {
     "dfi": {
      "use": [
       "Анаеробний компонент схеми з цефтріаксоном. Піперацилін із тазобактамом уже діє на анаероби.",
       "Anaerobic component of the ceftriaxone combination. Piperacillin with tazobactam already covers anaerobes."
+     ]
+    },
+    "bite-hand": {
+     "use": [
+      "Укус кисті. При непридатності амоксициліну з клавуланатом оберіть одну пару препаратів. Метронідазол окремо не забезпечує потрібного спектра.",
+      "Hand bite. Choose one pair if co-amoxiclav is unsuitable. Metronidazole alone lacks the required coverage."
+     ],
+     "avoid": [
+      "Алергія на нітроімідазоли, дисульфірам протягом останніх 2 тижнів. З варфарином перевіряйте МНВ. За інструкцією США уникайте алкоголю під час курсу й 3 дні після нього.",
+      "Nitroimidazole hypersensitivity or disulfiram within the last 2 weeks. Monitor INR with warfarin. The US label advises avoiding alcohol during treatment and for 3 days afterwards."
+     ],
+     "watch": [
+      "Звірте протипоказання обох препаратів. За вагітности або грудного вигодовування альтернативу узгодьте з фахівцем. Нова атаксія або парестезії вимагають негайного огляду.",
+      "Check exclusions for both drugs. Seek specialist advice on alternatives in pregnancy or breastfeeding. New ataxia or paraesthesia requires immediate review."
      ]
     }
    }
@@ -3784,6 +3993,14 @@ globalThis.medCatalog={
     [
      "IWGDF/IDSA 2023 · Diabetes-related foot infections, recommendations 1–23",
      "https://www.idsociety.org/practice-guideline/diabetic-foot-infections/"
+    ],
+    [
+     "NICE NG184 · Bites, §§1.1–1.2 and adult Table 1",
+     "https://www.nice.org.uk/guidance/ng184/resources/human-and-animal-bites-antimicrobial-prescribing-pdf-66142021681861#page=10"
+    ],
+    [
+     "Doxycycline · UK SmPC §§4.2–4.5",
+     "https://www.medicines.org.uk/emc/product/13082/smpc"
     ]
    ],
    "doses": [
@@ -3837,14 +4054,44 @@ globalThis.medCatalog={
      "protocols": [
       "dfi"
      ]
+    },
+    {
+     "age": "adult",
+     "route": "PO",
+     "for": [
+      "Укус кисті · разом із метронідазолом перорально",
+      "Hand bite · with oral metronidazole"
+     ],
+     "dose": [
+      "Доксициклін 200 мг у перший день, далі 100 мг раз на добу. Додайте метронідазол 400 мг кожні 8 год від початку. Обидва препарати загалом на 3 дні для профілактики або 5 днів для неускладненої інфекції.",
+      "Doxycycline 200 mg on the first day, then 100 mg once daily. Add metronidazole 400 mg every 8 h from the start. Both drugs for 3 days in total for prophylaxis or 5 days for uncomplicated infection."
+     ],
+     "ref": 6,
+     "protocols": [
+      "bite-hand"
+     ]
     }
    ],
-   "keywords": "діабетична стопа цукровий діабет інфекція діабетичної стопи diabetes diabetic foot infection DFI",
+   "keywords": "діабетична стопа цукровий діабет інфекція діабетичної стопи diabetes diabetic foot infection DFI укушена рана укус кисті людини кота собаки зуб кулак human cat dog animal bite hand fight bite clenched fist Eikenella Pasteurella",
    "context": {
     "dfi": {
      "use": [
       "Пероральна альтернатива при легкій інфекції за чутливости збудника.",
       "Oral alternative for mild infection if the pathogen is susceptible."
+     ]
+    },
+    "bite-hand": {
+     "use": [
+      "Укус кисті. Пероральна альтернатива за алергії на пеніциліни або непридатности амоксициліну з клавуланатом. Застосовуйте з метронідазолом.",
+      "Hand bite. Oral alternative for penicillin allergy or when co-amoxiclav is unsuitable. Use with metronidazole."
+     ],
+     "avoid": [
+      "За наведеною британською інструкцією протипоказаний при вагітності, грудному вигодовуванні й алергії на тетрацикліни. Залізо й антациди знижують всмоктування.",
+      "The cited UK product is contraindicated in pregnancy, breastfeeding and tetracycline allergy. Iron and antacids reduce absorption."
+     ],
+     "forms": [
+      "Капсули 100 мг. Приймайте сидячи або стоячи, запиваючи водою.",
+      "100 mg capsules. Take with water while sitting or standing."
      ]
     }
    }
@@ -5646,7 +5893,10 @@ globalThis.medCatalog={
       "4 мг одноразово безпосередньо перед індукцією за щонайменше 30 с, бажано 2–5 хв. Повторні 4 мг після профілактики не дають додаткової користі.",
       "4 mg once immediately before induction over at least 30 s, preferably 2–5 min. A second 4 mg dose after prophylaxis adds no benefit."
      ],
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "ponv"
+     ]
     },
     {
      "for": [
@@ -5686,6 +5936,22 @@ globalThis.medCatalog={
       "4 mg once immediately before induction over at least 30 s, preferably 2–5 min."
      ],
      "ref": 0
+    },
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Лікування без попередньої профілактики",
+      "Treatment without prior prophylaxis"
+     ],
+     "dose": [
+      "Якщо симптоми виникли впродовж 2 год після операції без попередньої протиблювотної профілактики, введіть 4 мг в/в одноразово за щонайменше 30 с, бажано за 2–5 хв.",
+      "For symptoms within 2 h after surgery without prior antiemetic prophylaxis, give 4 mg IV once over at least 30 s, preferably over 2–5 min."
+     ],
+     "ref": 0,
+     "protocols": [
+      "ponv"
+     ]
     }
    ]
   },
@@ -6120,8 +6386,8 @@ globalThis.medCatalog={
     "VTE prophylaxis after arthroplasty. VTE treatment."
    ],
    "avoid": [
-    "Активна кровотеча. Уникайте сильних подвійних інгібіторів чи індукторів CYP3A та P-gp. Інші антикоагулянти посилюють кровотечу.",
-    "Active bleeding. Avoid potent combined CYP3A and P-gp inhibitors or inducers. Other anticoagulants compound bleeding."
+    "Активна кровотеча. Уникайте сильних подвійних інгібіторів чи індукторів CYP3A та P-gp. Інші антикоагулянти посилюють кровотечу. При CrCl від 15 до <80 мл/хв уникайте одночасного блокування P-gp і помірного пригнічення CYP3A (наприклад, еритроміцином), якщо очікувана користь не переважає ризик.",
+    "Active bleeding. Avoid potent combined CYP3A and P-gp inhibitors or inducers. Other anticoagulants compound bleeding. At CrCl 15 to <80 mL/min avoid combined P-gp and moderate CYP3A inhibitors such as erythromycin unless benefit outweighs risk."
    ],
    "organ": [
     "Дорослим уникайте при CrCl <15 мл/хв, при 15–29 мл/хв посильте нагляд. У дітей від 1 року уникайте при рШКФ <50 мл/хв/1,73 м², до 1 року звірте креатинін з віковим порогом. Не застосовуйте при Child–Pugh B/C або коагулопатії печінкового походження.",
@@ -6139,6 +6405,18 @@ globalThis.medCatalog={
     [
      "XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610"
+    ],
+    [
+     "NICE NG158 · Diagnosis §§1.1–1.2, anticoagulation §§1.3–1.4, reperfusion and filters §§1.6–1.7",
+     "https://www.nice.org.uk/guidance/ng158/chapter/Recommendations"
+    ],
+    [
+     "ASRA · 5th edition, therapeutic apixaban and rivaroxaban around neuraxial procedures",
+     "https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766"
+    ],
+    [
+     "NHS SPS · DOAC monitoring and creatinine clearance",
+     "https://sps.nhs.uk/monitorings/doacs-direct-oral-anticoagulants-monitoring/"
     ]
    ],
    "doses": [
@@ -6263,9 +6541,49 @@ globalThis.medCatalog={
        24
       ]
      }
+    },
+    {
+     "for": [
+      "Підтверджений проксимальний ТГВ або стабільна ТЕЛА · початок лікування, від 18 років",
+      "Confirmed proximal DVT or stable PE · initial treatment from age 18"
+     ],
+     "age": "adult",
+     "route": "PO",
+     "ref": 0,
+     "protocols": [
+      "vte-treatment"
+     ],
+     "dose": [
+      "Дні 1–21 — по 15 мг перорально двічі на добу з їжею. З дня 22 — по 20 мг раз на добу з їжею. Загальний курс щонайменше 3 місяці. Якщо хворий не може їсти, узгодьте інший варіант.",
+      "Days 1–21, give 15 mg orally twice daily with food. From day 22, give 20 mg once daily with food. Treat for at least 3 months in total. Arrange an alternative if oral feeding is impossible."
+     ]
     }
    ],
-   "keywords": "xarelto ксарелто"
+   "keywords": "xarelto ксарелто ВТЕ ТГВ ТЕЛА венозний тромбоз тромбоемболія антикоагуляція VTE DVT PE venous thrombosis pulmonary embolism anticoagulation",
+   "context": {
+    "vte-treatment": {
+     "use": [
+      "Для гемодинамічно стабільних дорослих із надійним гемостазом. Оберіть один препарат. Доза для профілактики після ендопротезування недостатня для лікування гострої ВТЕ.",
+      "For haemodynamically stable adults with secure haemostasis. Choose one drug. The arthroplasty prophylaxis dose is inadequate for acute VTE treatment."
+     ],
+     "forms": [
+      "Таблетки. Звірте дозування таблетки та запишіть календарну дату переходу на наступну схему.",
+      "Tablets. Verify strength and record the exact date of the dose change."
+     ],
+     "watch": [
+      "Не починайте за наявности нейроаксіального катетера. Час після пункції або видалення катетера узгодьте з анестезіологом. Перевірте попередню антикоагуляцію, рану й гемоглобін. Новий біль у спині або слабкість ніг потребують негайного виключення спінальної гематоми.",
+      "Do not start with a neuraxial catheter in place. Agree timing after puncture or catheter removal with anaesthesia. Check prior anticoagulation, the wound and haemoglobin. New back pain or leg weakness requires urgent exclusion of spinal haematoma."
+     ],
+     "avoid": [
+      "Активна кровотеча, тяжка алергія на ривароксабан. Уникайте сильних подвійних інгібіторів або індукторів P-gp і CYP3A. Інші антикоагулянти, антиагреганти й НПЗП підвищують ризик кровотечі. При CrCl від 15 до <80 мл/хв уникайте одночасного блокування P-gp і помірного пригнічення CYP3A (наприклад, еритроміцином), якщо очікувана користь не переважає ризик.",
+      "Active bleeding or severe rivaroxaban hypersensitivity. Avoid strong dual P-gp and CYP3A inhibitors or inducers. Other anticoagulants, antiplatelets and NSAIDs increase bleeding risk. At CrCl 15 to <80 mL/min avoid combined P-gp and moderate CYP3A inhibitors such as erythromycin unless benefit outweighs risk."
+     ],
+     "organ": [
+      "Схема для стабільного CrCl ≥30 мл/хв. За інструкцією США при CrCl 15–29 мл/хв дані обмежені, потрібні індивідуальний вибір і пильний нагляд. Уникайте при CrCl <15 мл/хв, Child–Pugh B/C та печінковій коагулопатії.",
+      "This pathway assumes stable CrCl ≥30 mL/min. US label data are limited at CrCl 15–29 mL/min. Individualise treatment and monitor closely. Avoid at CrCl <15 mL/min, in Child–Pugh B/C or hepatic coagulopathy."
+     ]
+    }
+   }
   },
   {
    "id": "apixaban",
@@ -6298,6 +6616,18 @@ globalThis.medCatalog={
     [
      "ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0"
+    ],
+    [
+     "NICE NG158 · Diagnosis §§1.1–1.2, anticoagulation §§1.3–1.4, reperfusion and filters §§1.6–1.7",
+     "https://www.nice.org.uk/guidance/ng158/chapter/Recommendations"
+    ],
+    [
+     "ASRA · 5th edition, therapeutic apixaban and rivaroxaban around neuraxial procedures",
+     "https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766"
+    ],
+    [
+     "NHS SPS · DOAC monitoring and creatinine clearance",
+     "https://sps.nhs.uk/monitorings/doacs-direct-oral-anticoagulants-monitoring/"
     ]
    ],
    "doses": [
@@ -6319,16 +6649,19 @@ globalThis.medCatalog={
     },
     {
      "for": [
-      "Гострий ТГВ чи стабільна тромбоемболія легеневої артерії (ТЕЛА)",
-      "Acute DVT or stable pulmonary embolism (PE)"
+      "Підтверджений проксимальний ТГВ або стабільна ТЕЛА · початок лікування, від 18 років",
+      "Confirmed proximal DVT or stable PE · initial treatment from age 18"
      ],
      "dose": [
-      "10 мг двічі на добу протягом 7 днів, далі 5 мг двічі на добу. Тривалість визначайте за причиною ВТЕ й ризиком кровотечі.",
-      "10 mg twice daily for 7 days, then 5 mg twice daily. Individualise duration by VTE trigger and bleeding risk."
+      "Дні 1–7 — по 10 мг перорально двічі на добу. З дня 8 — по 5 мг двічі на добу, незалежно від їди. Загальний курс щонайменше 3 місяці. Не застосовуйте критерії зниження дози для фібриляції передсердь.",
+      "Days 1–7, give 10 mg orally twice daily. From day 8, give 5 mg twice daily, with or without food. Treat for at least 3 months in total. The atrial fibrillation dose reduction criteria do not apply."
      ],
      "age": "adult",
      "route": "PO",
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "vte-treatment"
+     ]
     },
     {
      "for": [
@@ -6403,7 +6736,31 @@ globalThis.medCatalog={
      }
     }
    ],
-   "keywords": "eliquis еліквіс"
+   "keywords": "eliquis еліквіс ВТЕ ТГВ ТЕЛА венозний тромбоз тромбоемболія антикоагуляція VTE DVT PE venous thrombosis pulmonary embolism anticoagulation",
+   "context": {
+    "vte-treatment": {
+     "use": [
+      "Для гемодинамічно стабільних дорослих із надійним гемостазом. Оберіть один препарат. Доза для профілактики після ендопротезування недостатня для лікування гострої ВТЕ.",
+      "For haemodynamically stable adults with secure haemostasis. Choose one drug. The arthroplasty prophylaxis dose is inadequate for acute VTE treatment."
+     ],
+     "forms": [
+      "Таблетки. Звірте дозування таблетки та запишіть календарну дату переходу на наступну схему.",
+      "Tablets. Verify strength and record the exact date of the dose change."
+     ],
+     "watch": [
+      "Не починайте за наявности нейроаксіального катетера. Час після пункції або видалення катетера узгодьте з анестезіологом. Перевірте попередню антикоагуляцію, рану й гемоглобін. Новий біль у спині або слабкість ніг потребують негайного виключення спінальної гематоми.",
+      "Do not start with a neuraxial catheter in place. Agree timing after puncture or catheter removal with anaesthesia. Check prior anticoagulation, the wound and haemoglobin. New back pain or leg weakness requires urgent exclusion of spinal haematoma."
+     ],
+     "avoid": [
+      "Активна кровотеча, тяжка алергія на апіксабан. Уникайте сильних подвійних індукторів P-gp і CYP3A4. За сильних подвійних інгібіторів стандартна схема нижче не підходить. Інші антикоагулянти, антиагреганти й НПЗП підвищують ризик кровотечі.",
+      "Active bleeding or severe apixaban hypersensitivity. Avoid strong dual P-gp and CYP3A4 inducers. The standard regimen below does not apply with strong dual inhibitors. Other anticoagulants, antiplatelets and NSAIDs increase bleeding risk."
+     ],
+     "organ": [
+      "Схема для стабільного CrCl ≥30 мл/хв. За нижчих значень або гострого ураження нирок потрібен окремий план. Інструкція США не передбачає ниркової корекції при ВТЕ, але при CrCl <15 мл/хв чи діалізі бракує клінічних даних. Для Child–Pugh B дозування не визначено, при C не рекомендовано.",
+      "This pathway assumes stable CrCl ≥30 mL/min. Seek individual advice below this level or with acute kidney injury. The US label specifies no renal adjustment for VTE, but clinical data are lacking at CrCl <15 mL/min or on dialysis. No established dose in Child–Pugh B, not recommended in C."
+     ]
+    }
+   }
   },
   {
    "id": "dabigatran",
@@ -8021,7 +8378,10 @@ globalThis.medCatalog={
       "4–8 мг одноразово під час індукції анестезії.",
       "4–8 mg once at induction of anaesthesia."
      ],
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "ponv"
+     ]
     },
     {
      "for": [
@@ -8260,7 +8620,10 @@ globalThis.medCatalog={
       "30–35 мг один раз на добу протягом 5 днів. Не продовжувати без переоцінки.",
       "30–35 mg once daily for 5 days. Reassess before any extension."
      ],
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "gout-flare"
+     ]
     }
    ]
   },
@@ -8309,9 +8672,20 @@ globalThis.medCatalog={
       "Одноразово 2,5–5 мг у малий або 5–15 мг у великий суглоб. Обрати мінімальну дієву дозу. Повторне введення лише після переоцінки.",
       "Once, 2.5–5 mg into a small joint or 5–15 mg into a large joint. Use the lowest effective dose and reassess before repeating."
      ],
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "knee-oa"
+     ]
     }
-   ]
+   ],
+   "context": {
+    "knee-oa": {
+     "use": [
+      "Синовіт при гонартрозі, коли інші засоби не допомогли або неприйнятні. Застосуйте схему для великого суглоба.",
+      "Knee osteoarthritis with synovitis when other measures fail or are unsuitable. Use the large-joint dose."
+     ]
+    }
+   }
   },
   {
    "id": "colchicine",
@@ -8325,8 +8699,8 @@ globalThis.medCatalog={
     "Acute gout flare or flare prevention when starting urate-lowering treatment."
    ],
    "avoid": [
-    "При порушенні функції нирок або печінки протипоказане поєднання з інгібіторами P-gp або потужними інгібіторами CYP3A4, зокрема кларитроміцином. Статини підвищують ризик міопатії.",
-    "With renal or hepatic impairment, coadministration with P-gp or strong CYP3A4 inhibitors such as clarithromycin is contraindicated. Statins increase myopathy risk."
+    "При порушенні функції нирок або печінки протипоказане поєднання з інгібіторами P-gp або потужними інгібіторами CYP3A4, зокрема кларитроміцином. Статини підвищують ризик міопатії. Перевірте інгібітори CYP3A4 і P-gp зараз та за попередні 14 днів, зокрема кларитроміцин. Навіть за нормальної функції органів може знадобитися перерва або зниження дози.",
+    "With renal or hepatic impairment, coadministration with P-gp or strong CYP3A4 inhibitors such as clarithromycin is contraindicated. Statins increase myopathy risk. Review CYP3A4 and P-gp inhibitors now and in the preceding 14 days, including clarithromycin. Dose reduction or interruption may be necessary even with normal organ function."
    ],
    "organ": [
     "При тяжкій нирковій чи печінковій недостатності курс при нападі не повторювати раніше ніж через 2 тижні. На діалізі при нападі лише 0,6 мг одноразово. За органної недостатності на тлі профілактики уникати додаткової дози для нападу.",
@@ -8358,7 +8732,10 @@ globalThis.medCatalog={
       "1,2 мг при перших симптомах, потім 0,6 мг через 1 год. Максимум 1,8 мг за цей курс. Якщо пацієнт приймає профілактичну дозу, відновити її не раніше ніж через 12 год.",
       "1.2 mg at onset, then 0.6 mg after 1 hour. Maximum 1.8 mg for this course. Resume any prophylactic dosing no sooner than 12 hours later."
      ],
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "gout-flare"
+     ]
     },
     {
      "for": [
@@ -8371,9 +8748,30 @@ globalThis.medCatalog={
       "0,6 мг один або два рази на добу, максимум 1,2 мг/добу. Переглянути потребу при досягненні цільового рівня уратів і зникненні нападів.",
       "0.6 mg once or twice daily, maximum 1.2 mg/day. Review need when the urate target is reached and flares settle."
      ],
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "gout-ult"
+     ]
     }
-   ]
+   ],
+   "context": {
+    "gout-flare": {
+     "use": [
+      "Раннє лікування нападу подагри після виключення інфекції суглоба.",
+      "Early treatment of a gout flare after excluding joint infection."
+     ]
+    },
+    "gout-ult": {
+     "use": [
+      "Профілактика нападів на початку й під час титрування уратознижувальної терапії.",
+      "Flare prevention during initiation and titration of urate-lowering therapy."
+     ],
+     "organ": [
+      "Ця схема лише для нормальної функції нирок і печінки. При її порушенні перевірте спеціальну схему в інструкції. Під час профілактики за цих умов не додавайте колхіцин для лікування нападу.",
+      "This schedule requires normal renal and hepatic function. For impairment check the specific label schedule and avoid extra colchicine for flares while on prophylaxis."
+     ]
+    }
+   }
   },
   {
    "id": "allopurinol",
@@ -8420,7 +8818,10 @@ globalThis.medCatalog={
       "Почати зі 100 мг/добу. За інструкцією США підвищувати на 100 мг/добу щотижня до рівня уратів ≤6 мг/дл. Максимум 800 мг/добу. Дози понад 300 мг/добу розділити на кілька прийомів.",
       "Start at 100 mg/day. The US label permits increases of 100 mg/day each week to serum urate ≤6 mg/dL. Maximum 800 mg/day. Divide doses over 300 mg/day."
      ],
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "gout-ult"
+     ]
     },
     {
      "for": [
@@ -8433,7 +8834,10 @@ globalThis.medCatalog={
       "рШКФ у мл/хв понад 30 до 60 включно — 50 мг щодня. Понад 15 до 30 включно — 50 мг через день. Від 5 до 15 включно — 50 мг двічі на тиждень. Нижче 5 — 50 мг раз на тиждень. Титрувати з фахівцем через 2–4 тижні.",
       "eGFR in mL/min above 30 through 60, 50 mg daily. Above 15 through 30, 50 mg every other day. From 5 through 15, 50 mg twice weekly. Below 5, 50 mg once weekly. Review with a specialist for titration at 2–4 weeks."
      ],
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "gout-ult"
+     ]
     }
    ]
   },
@@ -9312,6 +9716,747 @@ globalThis.medCatalog={
      "dose": [
       "Після початку регідратації та перевірки калію розпочніть безперервну інфузію 0,1 одиниці/кг/год. Коли глюкоза <13,9 ммоль/л, додайте 5–10% глюкозу та зменште швидкість до 0,05 одиниці/кг/год. Далі підтримуйте глікемію близько 11,1 ммоль/л до усунення ДКА. Забезпечте перекриття з базальним підшкірним інсуліном упродовж 1–2 год до зупинки інфузії.",
       "After starting fluids and checking potassium, begin a continuous infusion at 0.1 units/kg/h. When glucose falls below 13.9 mmol/L add 5–10% dextrose and reduce to 0.05 units/kg/h. Then titrate to about 11.1 mmol/L until DKA resolves. Ensure basal subcutaneous insulin overlaps the infusion for 1–2 h before stopping IV insulin."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bisacodyl",
+   "group": "ward",
+   "name": [
+    "Бісакодил",
+    "Bisacodyl"
+   ],
+   "keywords": "Dulcolax Дульколакс закреп проносне laxative OIC constipation",
+   "use": [
+    "Короткочасне лікування епізодичного закрепу за збереженої моторики кишківника.",
+    "Short-term relief of occasional constipation with functioning bowel."
+   ],
+   "avoid": [
+    "Кишкова непрохідність, парез, гостре запалення кишківника, гострий живіт, сильний біль із нудотою чи блюванням, тяжка дегідратація, алергія на складники.",
+    "Obstruction, ileus, acute bowel inflammation, acute abdomen, severe pain with nausea or vomiting, severe dehydration or allergy to ingredients."
+   ],
+   "organ": [
+    "У літніх людей і за ниркової недостатности припиніть препарат при втраті рідини. Перед відновленням перевірте гідратацію й електроліти.",
+    "In older adults or kidney impairment stop if fluid loss occurs. Review hydration and electrolytes before restarting."
+   ],
+   "watch": [
+    "Ковтайте цілою, запиваючи водою. Не приймайте одночасно з молоком, антацидами чи інгібіторами протонної помпи. Контролюйте спазми, діарею і калій за значних втрат рідини.",
+    "Swallow whole with water. Avoid simultaneous milk, antacids or proton pump inhibitors. Watch for cramps and diarrhoea. Check potassium after significant fluid loss."
+   ],
+   "forms": [
+    "Dulcolax Adult, кишковорозчинні таблетки по 5 мг. Схема лише для таблеток.",
+    "Dulcolax Adult, 5 mg gastro-resistant tablets. Tablet regimen only."
+   ],
+   "refs": [
+    [
+     "Dulcolax Adult 5 mg · UK SmPC §§4.1–4.5",
+     "https://www.medicines.org.uk/emc/product/361/smpc"
+    ],
+    [
+     "Hyland et al. · Perioperative opioid stewardship, table 10",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC8001960/"
+    ]
+   ],
+   "doses": [
+    {
+     "for": [
+      "Епізодичний закреп · короткий курс",
+      "Occasional constipation · short course"
+     ],
+     "dose": [
+      "5 мг через рот на ніч. За потреби підвищте до 10 мг на ніч, максимум 10 мг/добу. Припиніть після нормалізації випорожнень. Без переоцінки не довше 5 днів поспіль.",
+      "Take 5 mg orally at bedtime. If necessary increase to 10 mg at bedtime, maximum 10 mg/day. Stop once regular. Limit to 5 consecutive days without reassessment."
+     ],
+     "age": "adult",
+     "route": "PO",
+     "ref": 0,
+     "protocols": [
+      "opioid-constipation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "senna",
+   "group": "ward",
+   "name": [
+    "Сена · сенозиди",
+    "Senna · sennosides"
+   ],
+   "keywords": "Senokot сенна сенокот сенозид проносне закреп laxative OIC constipation",
+   "use": [
+    "Короткий курс за епізодичного закрепу після неефективности дієтичних заходів.",
+    "Short course for occasional constipation after dietary measures fail."
+   ],
+   "avoid": [
+    "Для Senokot Adult протипоказані інші проносні одночасно, вагітність, грудне вигодовування, непрохідність, стеноз, атонія, апендицит, запальні хвороби кишківника, нез’ясований біль у животі, тяжке зневоднення або алергія на складники.",
+    "Senokot Adult contraindications include concurrent laxatives, pregnancy, breastfeeding, obstruction, stenosis, atony, appendicitis, inflammatory bowel disease, unexplained abdominal pain, severe dehydration and ingredient allergy."
+   ],
+   "organ": [
+    "За ниркової недостатности стежте за водно-електролітним балансом. При діареї чи олігурії припиніть і переоцініть стан.",
+    "Monitor fluid and electrolyte balance in renal impairment. Stop and reassess for diarrhoea or oliguria."
+   ],
+   "watch": [
+    "При втраті калію зростає ризик аритмії. Перевірте призначення дигоксину, антиаритмічних засобів, діуретиків і кортикостероїдів. Виключіть каловий завал.",
+    "Potassium loss increases arrhythmia risk. Review digoxin, antiarrhythmics, diuretics and corticosteroids. Exclude faecal impaction."
+   ],
+   "forms": [
+    "Senokot Adult, таблетка з еквівалентом 7,5 мг глікозидів у перерахунку на сенозид B.",
+    "Senokot Adult tablet containing 7.5 mg glycosides expressed as sennoside B."
+   ],
+   "refs": [
+    [
+     "Senokot 7.5 mg Adult · UK SmPC §§4.1–4.6",
+     "https://www.medicines.org.uk/emc/product/11140/smpc"
+    ],
+    [
+     "Hyland et al. · Perioperative opioid stewardship, table 10",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC8001960/"
+    ]
+   ],
+   "doses": [
+    {
+     "for": [
+      "Епізодичний закреп · монотерапія",
+      "Occasional constipation · single agent"
+     ],
+     "dose": [
+      "7,5 мг через рот на ніч за потреби, за недостатнього ефекту до 15 мг на ніч. Зазвичай досить 2–3 прийомів на тиждень. Без випорожнень за 3 дні потрібен огляд. Максимальна тривалість 7 днів.",
+      "Take 7.5 mg orally at bedtime as needed, increasing to 15 mg at bedtime if necessary. Usually 2–3 doses per week suffice. Reassess if no bowel movement by 3 days. Maximum duration 7 days."
+     ],
+     "age": "adult",
+     "route": "PO",
+     "ref": 0,
+     "protocols": [
+      "opioid-constipation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "macrogol",
+   "group": "ward",
+   "name": [
+    "Макрогол 3350 з електролітами",
+    "Macrogol 3350 with electrolytes"
+   ],
+   "keywords": "Movicol PEG3350 PEG polyethylene glycol поліетиленгліколь проносне закреп laxative OIC constipation",
+   "use": [
+    "Осмотичний засіб при стійкому закрепі, зокрема на тлі регулярного вживання опіоїдів. Схема не охоплює калового завалу.",
+    "Osmotic laxative for persistent constipation including regular opioid use. This regimen excludes impaction."
+   ],
+   "avoid": [
+    "Непрохідність, парез, перфорація, тяжкі запальні захворювання кишківника, токсичний мегаколон або гіперчутливість. Макрогол розріджує суміші з крохмальними загусниками, що небезпечно при дисфагії.",
+    "Obstruction, ileus, perforation, severe inflammatory bowel disease, toxic megacolon or hypersensitivity. Macrogol thins starch-thickened liquids, posing a risk in dysphagia."
+   ],
+   "organ": [
+    "Ниркова недостатність не потребує зміни дози. Врахуйте близько 187 мг натрію в пакетику. За набряків, задишки чи дегідратації припиніть і перевірте електроліти.",
+    "No renal dose adjustment. Allow for about 187 mg of sodium per sachet. Stop and check electrolytes for oedema, dyspnoea or dehydration."
+   ],
+   "watch": [
+    "Витримуйте інтервал щонайменше 1 год до і після інших пероральних ліків. Підтримуйте звичний дозволений об’єм пиття. За діареї зменште дозу або тимчасово припиніть.",
+    "Separate from other oral medicines by at least 1 h on either side. Maintain usual permitted fluid intake. Reduce or hold for diarrhoea."
+   ],
+   "forms": [
+    "Movicol Plain, пакетик 13,7 г містить 13,125 г макроголу та електроліти. Розчиніть у 125 мл води.",
+    "Movicol Plain, a 13.7 g sachet contains 13.125 g of macrogol plus electrolytes. Dissolve in 125 mL water."
+   ],
+   "refs": [
+    [
+     "Movicol Plain 13.7 g · UK SmPC §§2, 4.1–4.5",
+     "https://www.medicines.org.uk/emc/product/257/smpc"
+    ],
+    [
+     "Hyland et al. · Perioperative opioid stewardship, table 10",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC8001960/"
+    ]
+   ],
+   "doses": [
+    {
+     "for": [
+      "Закреп без калового завалу",
+      "Constipation without impaction"
+     ],
+     "dose": [
+      "Почніть з 1 пакетика через рот на добу, за потреби до 3 пакетиків на добу окремими прийомами. Звичайний курс до 14 днів. Для тривалішого лікування повторно оцініть потребу й дозу.",
+      "Start with 1 sachet orally daily. Titrate to 3 sachets per day in divided doses if needed. Usual course up to 14 days. Reassess indication and dose before extending."
+     ],
+     "age": "adult",
+     "route": "PO",
+     "ref": 0,
+     "protocols": [
+      "opioid-constipation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "naldemedine",
+   "group": "ward",
+   "name": [
+    "Налдемедин",
+    "Naldemedine"
+   ],
+   "keywords": "налдемедін Rizmoic Symproic PAMORA opioid induced constipation OIC опіоїдний закреп",
+   "use": [
+    "Периферичний антагоніст μ-опіоїдних рецепторів при стійкому закрепі на тлі опіоїдів після недостатнього ефекту проносних. Не застосовуйте як профілактику чи лікування післяопераційного парезу кишківника.",
+    "Peripheral μ-opioid receptor antagonist for established opioid-induced constipation after inadequate laxative response. Do not use to prevent or treat postoperative ileus."
+   ],
+   "avoid": [
+    "Відома або підозрювана непрохідність, перфорація, підвищений ризик рецидиву непрохідности чи гіперчутливість. За ризику порушення цілости кишкової стінки, зокрема після втручання на кишківнику, потрібна оцінка хірурга.",
+    "Known or suspected obstruction or perforation, increased risk of recurrent obstruction or hypersensitivity. Seek surgical review for possible bowel wall compromise, including after bowel surgery."
+   ],
+   "organ": [
+    "Дозу при нирковій недостатності не змінюйте, за тяжкого порушення забезпечте посилений нагляд на початку. При тяжкій печінковій недостатності застосування не рекомендоване.",
+    "No renal dose adjustment. Monitor closely at initiation in severe renal impairment. Use is not recommended in severe hepatic impairment."
+   ],
+   "watch": [
+    "Уникайте сильних інгібіторів та індукторів CYP3A, зокрема кларитроміцину й рифампіцину. При сильному чи наростаючому болю в животі або синдромі відміни опіоїдів припиніть і терміново огляньте пацієнта. Стежте за діареєю та зневодненням.",
+    "Avoid strong CYP3A inhibitors and inducers including clarithromycin and rifampicin. Stop and assess urgently for severe or worsening abdominal pain or opioid withdrawal. Monitor diarrhoea and dehydration."
+   ],
+   "forms": [
+    "Rizmoic, таблетка 200 мкг (0,2 мг).",
+    "Rizmoic, 200 microgram (0.2 mg) tablet."
+   ],
+   "refs": [
+    [
+     "Rizmoic 200 micrograms · UK SmPC §§4.1–4.6",
+     "https://www.medicines.org.uk/emc/product/10816/smpc"
+    ],
+    [
+     "NICE TA651 · Naldemedine after laxatives",
+     "https://www.nice.org.uk/guidance/ta651/resources/naldemedine-for-treating-opioidinduced-constipation-pdf-82609193616325"
+    ],
+    [
+     "European expert consensus · Opioid-induced constipation",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC6374852/"
+    ]
+   ],
+   "doses": [
+    {
+     "for": [
+      "Опіоїдний закреп після лікування проносними",
+      "Opioid-induced constipation after laxative treatment"
+     ],
+     "dose": [
+      "200 мкг через рот раз на добу в той самий час незалежно від їжі. Продовжуйте за наявности ефекту й потреби в опіоїді. Припиніть зі скасуванням опіоїду.",
+      "Take 200 micrograms orally once daily at the same time with or without food. Continue while effective and opioid treatment is needed. Stop when the opioid is discontinued."
+     ],
+     "age": "adult",
+     "route": "PO",
+     "ref": 0,
+     "protocols": [
+      "opioid-constipation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "febuxostat",
+   "name": [
+    "Фебуксостат",
+    "Febuxostat"
+   ],
+   "group": "bone",
+   "keywords": "Uloric урати уратознижувальна терапія подагра ULT gout urate",
+   "use": [
+    "Тривала терапія подагри за інструкцією США, якщо алопуринол протипоказаний, погано переноситься або неефективний після повного титрування. Не застосовуйте при безсимптомній гіперурикемії.",
+    "Long-term gout therapy under US labelling when allopurinol is inadvisable, intolerable or inadequate after full titration. Avoid for asymptomatic hyperuricaemia."
+   ],
+   "avoid": [
+    "Протипоказане поєднання з азатіоприном або меркаптопурином. У пацієнтів із серцево-судинними захворюваннями дослідження CARES виявило вищу серцево-судинну смертність порівняно з алопуринолом. Обговоріть альтернативи.",
+    "Contraindicated with azathioprine or mercaptopurine. In established cardiovascular disease, CARES found higher cardiovascular mortality than with allopurinol. Discuss alternatives."
+   ],
+   "organ": [
+    "При CrCl 15–29 мл/хв максимум 40 мг/добу. При CrCl <15 мл/хв, діалізі або тяжкому порушенні функції печінки потрібна спеціалізована оцінка.",
+    "For CrCl 15–29 mL/min limit to 40 mg/day. Seek specialist advice for CrCl <15 mL/min, dialysis or severe hepatic impairment."
+   ],
+   "watch": [
+    "До початку перевірте АЛТ, АСТ, лужну фосфатазу й білірубін. Жовтяниця, тяжкий висип або ознаки судинної події вимагають невідкладної оцінки. При підозрі на тяжку шкірну реакцію негайно припиніть лікування.",
+    "Check ALT, AST, alkaline phosphatase and bilirubin before treatment. Jaundice, severe rash or vascular symptoms need urgent evaluation. Stop immediately for a suspected serious skin reaction."
+   ],
+   "forms": [
+    "Таблетки Uloric 40 або 80 мг. Перевірте місцеву інструкцію.",
+    "Uloric 40 or 80 mg tablets. Verify local labelling."
+   ],
+   "refs": [
+    [
+     "DailyMed · Uloric · Boxed warning, §§1–5, 8.6–8.7",
+     "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=54de10ef-fe5f-4930-b91d-6bbb04c664bd&type=display"
+    ],
+    [
+     "ACR 2020 · Gout · Tables 1–4",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC10563586/"
+    ],
+    [
+     "NICE NG219 · Gout · §§1.1–1.6",
+     "https://www.nice.org.uk/guidance/ng219/chapter/Recommendations"
+    ]
+   ],
+   "doses": [
+    {
+     "for": [
+      "Подагра · CrCl ≥30 мл/хв · США",
+      "Gout · CrCl ≥30 mL/min · US"
+     ],
+     "age": "adult",
+     "route": "PO",
+     "dose": [
+      "40 мг раз на добу. Якщо за 2 тижні урати ≥6 мг/дл, підвищте до 80 мг раз на добу. Надалі продовжуйте дозу, що утримує цільовий рівень, до 80 мг/добу.",
+      "Start 40 mg once daily. After 2 weeks, if serum urate is ≥6 mg/dL, increase to 80 mg once daily. Continue the dose maintaining target, up to 80 mg/day."
+     ],
+     "ref": 0,
+     "protocols": [
+      "gout-ult"
+     ]
+    },
+    {
+     "for": [
+      "Подагра · CrCl 15–29 мл/хв · США",
+      "Gout · CrCl 15–29 mL/min · US"
+     ],
+     "age": "adult",
+     "route": "PO",
+     "dose": [
+      "40 мг раз на добу тривало. Не збільшуйте дозу. Якщо цілі не досягнуто, перегляньте терапію з ревматологом.",
+      "40 mg once daily long term. Do not escalate. If target is missed, review with rheumatology."
+     ],
+     "ref": 0,
+     "protocols": [
+      "gout-ult"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "indomethacin",
+   "name": [
+    "Індометацин",
+    "Indomethacin"
+   ],
+   "group": "pain",
+   "keywords": "indometacin гостра подагра gout flare НПЗП NSAID",
+   "use": [
+    "Альтернативний НПЗП при гострій подагрі у дорослих із низьким ризиком ускладнень.",
+    "Alternative NSAID for acute gout in adults at low risk of adverse effects."
+   ],
+   "avoid": [
+    "Протипоказаний при гіперчутливості, астмі чи кропив’янці після аспірину або НПЗП і під час коронарного шунтування. Уникайте при активній виразці, кровотечі, тяжкій серцевій недостатності, вагітності та у віці ≥65 років через ризик токсичности.",
+    "Contraindicated with hypersensitivity, asthma or urticaria after aspirin or NSAIDs and in the setting of coronary bypass. Avoid in active ulcer, bleeding, severe heart failure, pregnancy or age ≥65 years due to toxicity."
+   ],
+   "organ": [
+    "Уникайте при гострому ураженні нирок, тяжкій хворобі нирок чи дегідратації. При хворобі печінки оцініть ризик кровотечі. Перевірте креатинін, калій і супутні діуретики, інгібітори АПФ або сартани.",
+    "Avoid in acute kidney injury, advanced kidney disease or dehydration. Assess bleeding risk with liver disease. Check creatinine, potassium and concurrent diuretics, ACE inhibitors or ARBs."
+   ],
+   "watch": [
+    "Не поєднуйте з іншим НПЗП. Перевірте антикоагулянти й артеріальний тиск. При кровотечі, сплутаності свідомости або олігурії негайно припиніть і обстежте пацієнта.",
+    "Avoid combining NSAIDs. Review anticoagulants and blood pressure. Stop and assess urgently for bleeding, confusion or oliguria."
+   ],
+   "forms": [
+    "Капсули 50 мг негайного вивільнення.",
+    "Immediate-release 50 mg capsules."
+   ],
+   "refs": [
+    [
+     "DailyMed · Indomethacin · §§2.4, 4–5, 7",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db0f1127-ebd8-636c-e053-2a95a90a4d44"
+    ],
+    [
+     "AGS Beers Criteria 2023 · Indomethacin",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC12478568/"
+    ],
+    [
+     "NHS Specialist Pharmacy Service · NSAID monitoring",
+     "https://sps.nhs.uk/monitorings/nsaids-monitoring/"
+    ]
+   ],
+   "doses": [
+    {
+     "for": [
+      "Гострий напад подагри · дорослі до 65 років",
+      "Acute gout · adults under 65 years"
+     ],
+     "age": "adult",
+     "route": "PO",
+     "dose": [
+      "50 мг тричі на добу лише до переносного рівня болю. Потім швидко знизьте дозу до повного скасування. При погіршенні терміново перегляньте діягноз.",
+      "50 mg three times daily only until pain is tolerable. Then reduce rapidly to discontinuation. Reassess the diagnosis urgently if worsening."
+     ],
+     "ref": 0,
+     "protocols": [
+      "gout-flare"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "omeprazole",
+   "name": [
+    "Омепразол",
+    "Omeprazole"
+   ],
+   "group": "pain",
+   "keywords": "гастропротекція виразка НПЗП ІПП PPI gastroprotection NSAID ulcer",
+   "use": [
+    "Гастропротекція під час приймання НПЗП при ризику гастродуоденальної виразки, зокрема у віці >60 років, після виразки або кровотечі з верхніх відділів травного тракту.",
+    "Gastroprotection during NSAID use for patients at ulcer risk, including age >60 years, previous ulcer or upper gastrointestinal bleeding."
+   ],
+   "avoid": [
+    "Протипоказаний при гіперчутливості до похідних бензімідазолу та з нелфінавіром. При прийманні клопідогрелю оберіть інший засіб гастропротекції.",
+    "Contraindicated with hypersensitivity to substituted benzimidazoles or concurrent nelfinavir. Choose alternative gastroprotection with clopidogrel."
+   ],
+   "organ": [
+    "При порушенні функції нирок дозу не змінюють. При печінковій недостатності може вистачити 10–20 мг/добу.",
+    "No renal adjustment. In hepatic impairment 10–20 mg/day may suffice."
+   ],
+   "watch": [
+    "Не усуває ризику кровотечі, ниркових чи серцево-судинних ускладнень НПЗП. Мелена або криваве блювання вимагають невідкладної допомоги. При підозрі на інтерстиційний нефрит припиніть і обстежте пацієнта.",
+    "GI bleeding and renal or cardiovascular NSAID risks remain. Melaena or haematemesis require emergency care. Stop and investigate suspected interstitial nephritis."
+   ],
+   "forms": [
+    "Кишковорозчинна таблетка 20 мг. Ковтати цілою.",
+    "Gastro-resistant 20 mg tablet. Swallow whole."
+   ],
+   "refs": [
+    [
+     "Omeprazole · UK SmPC §§4.1–4.5",
+     "https://www.medicines.org.uk/emc/product/663/smpc"
+    ],
+    [
+     "NICE NG226 · Osteoarthritis · §§1.1–1.7",
+     "https://www.nice.org.uk/guidance/ng226/chapter/Recommendations"
+    ],
+    [
+     "NICE NG219 · Gout · §§1.1–1.6",
+     "https://www.nice.org.uk/guidance/ng219/chapter/Recommendations"
+    ]
+   ],
+   "doses": [
+    {
+     "for": [
+      "Профілактика виразки при прийманні НПЗП",
+      "Ulcer prevention during NSAID therapy"
+     ],
+     "age": "adult",
+     "route": "PO",
+     "dose": [
+      "20 мг один раз на добу вранці на час приймання перорального НПЗП. Після його скасування перегляньте потребу в гастропротекції.",
+      "20 mg once daily in the morning while taking the oral NSAID. Review the need for gastroprotection when stopping the NSAID."
+     ],
+     "ref": 0,
+     "protocols": [
+      "gout-flare",
+      "knee-oa"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mupirocin",
+   "name": [
+    "Мупіроцин назальний",
+    "Intranasal mupirocin"
+   ],
+   "group": "antibiotics",
+   "keywords": "Bactroban Бактробан носійство MRSA MSSA стафілокок деколонізація decolonisation staphylococcus",
+   "use": [
+    "Носійство S. aureus перед ортопедичною операцією. Схема CDC для дорослих.",
+    "Nasal S. aureus carriage before orthopaedic surgery. Adult CDC regimen."
+   ],
+   "avoid": [
+    "Гіперчутливість до складників. Не застосовуйте шкірну мазь у носі. Уникайте контакту з очима.",
+    "Allergy to ingredients. Do not substitute skin ointment for the nasal product. Avoid eye contact."
+   ],
+   "organ": [
+    "Для місцевої назальної форми перерахунку за кліренсом креатиніну чи функцією печінки не передбачено.",
+    "The local nasal regimen has no renal or hepatic dose calculation."
+   ],
+   "watch": [
+    "За істотного подразнення видаліть мазь і припиніть застосування. Не подовжуйте курс самостійно через ризик резистентности.",
+    "Remove the ointment and stop for significant irritation. Avoid unsupervised extension because of resistance risk."
+   ],
+   "forms": [
+    "Назальна мазь 2% (20 мг/г).",
+    "Nasal ointment 2% (20 mg/g)."
+   ],
+   "refs": [
+    [
+     "CDC · S. aureus prevention in acute care, high-risk surgery",
+     "https://www.cdc.gov/staphylococcus-aureus/hcp/prevent-in-acute-care-facilities/"
+    ],
+    [
+     "Bactroban Nasal 2% · SmPC §§4.1–4.5",
+     "https://www.medicines.org.uk/emc/product/1155/smpc"
+    ],
+    [
+     "WHO · SSI prevention in S. aureus carriers",
+     "https://cdn.who.int/media/docs/default-source/integrated-health-services-%28ihs%29/ssi/fact-sheet-staphylococcus-web.pdf"
+    ]
+   ],
+   "doses": [
+    {
+     "age": "adult",
+     "route": "IN",
+     "for": [
+      "Носійство MSSA або MRSA",
+      "MSSA or MRSA carriage"
+     ],
+     "dose": [
+      "Невелику кількість завбільшки із сірникову голівку наносьте до переднього відділу кожної ніздрі двічі на добу протягом 5 днів перед днем операції. Обережно стисніть крила носа для розподілу мазі.",
+      "Place a match-head amount inside the front of each nostril twice daily for the 5 days preceding surgery. Gently press the sides of the nose together to distribute."
+     ],
+     "ref": 0,
+     "protocols": [
+      "decolonisation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chlorhexidine-wash",
+   "name": [
+    "Хлоргексидин · миття шкіри",
+    "Chlorhexidine skin wash"
+   ],
+   "group": "prevention",
+   "keywords": "хлоргексидину біглюконат Hibiclens CHG MSSA MRSA деколонізація disinfection decolonisation",
+   "use": [
+    "Передопераційне миття неушкодженої шкіри разом із назальною деколонізацією.",
+    "Intact skin cleansing alongside preoperative nasal decolonisation."
+   ],
+   "forms": [
+    "Водний мийний засіб із 4% хлоргексидину глюконату, який потрібно змити. Спиртовий розчин для операційного поля не підходить.",
+    "Rinse-off 4% chlorhexidine gluconate wash. Do not substitute an alcohol-based surgical skin preparation."
+   ],
+   "avoid": [
+    "Алергія на хлоргексидин. Не наносити на голову, обличчя, слизові, геніталії, відкриті рани. Берегти очі, вуха, рот і мозкові оболони.",
+    "Chlorhexidine allergy. Avoid head, face, mucosa, genitals and open wounds. Keep away from eyes, ears, mouth and meninges."
+   ],
+   "organ": [
+    "Для зовнішнього миття неушкодженої шкіри корекції за функцією нирок чи печінки не передбачено.",
+    "No renal or hepatic adjustment is specified for washing intact skin."
+   ],
+   "watch": [
+    "При подразненні змийте засіб і припиніть застосування. Кропив’янка з утрудненим диханням потребує невідкладної допомоги.",
+    "Rinse off and stop if irritation develops. Hives with breathing difficulty require emergency care."
+   ],
+   "refs": [
+    [
+     "CDC · S. aureus prevention in acute care, high-risk surgery",
+     "https://www.cdc.gov/staphylococcus-aureus/hcp/prevent-in-acute-care-facilities/"
+    ],
+    [
+     "Hibiclens 4% · DailyMed, warnings and skin cleansing",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=424b8852-87c2-4b53-abab-838c46034a79"
+    ],
+    [
+     "WHO · SSI prevention in S. aureus carriers",
+     "https://cdn.who.int/media/docs/default-source/integrated-health-services-%28ihs%29/ssi/fact-sheet-staphylococcus-web.pdf"
+    ]
+   ],
+   "doses": [
+    {
+     "age": "adult",
+     "route": "Topical",
+     "for": [
+      "Передопераційне миття",
+      "Preoperative bathing"
+     ],
+     "dose": [
+      "Мийте неушкоджену шкіру нижче шиї раз на добу до 5 днів перед операцією з урахуванням заборонених ділянок. Намочіть, обережно намильте, ретельно змийте водою й витріться чистим рушником.",
+      "Wash intact skin below the neck once daily for up to 5 days before surgery, avoiding excluded areas. Wet, gently lather, rinse thoroughly and dry with a clean towel."
+     ],
+     "ref": 0,
+     "protocols": [
+      "decolonisation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "palonosetron",
+   "name": [
+    "Палоносетрон",
+    "Palonosetron"
+   ],
+   "group": "emergency",
+   "keywords": "PONV післяопераційна нудота блювання 5HT3 Aloxi prophylaxis antiemetic",
+   "use": [
+    "Профілактика післяопераційної нудоти та блювання в дорослих упродовж перших 24 год.",
+    "Prevention of postoperative nausea and vomiting in adults during the first 24 h."
+   ],
+   "forms": [
+    "0,05 мг/мл для в/в введення. Розрізняйте дози для операції та хіміотерапії.",
+    "0.05 mg/mL IV solution. Distinguish surgical from chemotherapy dosing."
+   ],
+   "avoid": [
+    "Гіперчутливість до складників. Не дублюйте з ондансетроном. Врахуйте інші серотонінергічні препарати, зокрема трамадол.",
+    "Hypersensitivity to ingredients. Avoid duplication with ondansetron. Review serotonergic drugs including tramadol."
+   ],
+   "organ": [
+    "За порушення функції нирок чи печінки стандартна разова доза зазвичай не потребує зміни.",
+    "The standard single dose usually does not require renal or hepatic adjustment."
+   ],
+   "watch": [
+    "Контролюйте пульс і прояви алергії. За збудження, клонусу й гіпертермії перевірте на серотоніновий синдром.",
+    "Check pulse and watch for allergy. Assess agitation, clonus and hyperthermia for serotonin syndrome."
+   ],
+   "refs": [
+    [
+     "Palonosetron injection · DailyMed §§1–5, 7, 12.3",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee6f6f94-1ca7-481e-9909-b19ae64e80c2"
+    ],
+    [
+     "PONV guidance 2025 · recommendations 2.1, 12.2, 21.1",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC13001765/"
+    ]
+   ],
+   "doses": [
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Профілактика до операції",
+      "Preoperative prophylaxis"
+     ],
+     "dose": [
+      "0,075 мг (75 мкг, тобто 1,5 мл при 0,05 мг/мл) в/в одноразово за 10 с безпосередньо перед індукцією анестезії.",
+      "0.075 mg (75 micrograms, i.e. 1.5 mL at 0.05 mg/mL) IV once over 10 s immediately before induction of anaesthesia."
+     ],
+     "ref": 0,
+     "protocols": [
+      "ponv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "amisulpride-iv",
+   "name": [
+    "Амісульприд в/в",
+    "Amisulpride IV"
+   ],
+   "group": "emergency",
+   "keywords": "BARHEMSYS PONV nausea vomiting rescue протиблювотний нудота блювання",
+   "use": [
+    "Профілактика або лікування післяопераційної нудоти й блювання. Для лікування уточніть клас попереднього препарату.",
+    "Prevention or treatment of postoperative nausea and vomiting. Check the prior antiemetic class before rescue."
+   ],
+   "forms": [
+    "Ін’єкційна форма 2,5 мг/мл. Таблетки для цього показання непридатні.",
+    "Injection 2.5 mg/mL. Do not substitute oral tablets."
+   ],
+   "avoid": [
+    "Гіперчутливість. Уникайте при вродженому подовженні QT, застосуванні дроперидолу або леводопи.",
+    "Hypersensitivity. Avoid with congenital long QT, droperidol or levodopa."
+   ],
+   "organ": [
+    "Після одноразового введення системна експозиція при тяжкій нирковій недостатності вища. При діалізі або тяжкому ураженні печінки узгодьте вибір з анестезіологом.",
+    "Single-dose exposure is higher with severe renal impairment. In dialysis or severe liver disease review selection with anaesthesia."
+   ],
+   "watch": [
+    "Скоригуйте дефіцит калію й магнію. Моніторинг ЕКГ показаний при аритміях, серцевій недостатності, електролітних розладах та інших засобах, що подовжують QT.",
+    "Correct low potassium and magnesium. Monitor ECG for arrhythmia, heart failure, electrolyte disturbance or concurrent QT-prolonging medicines."
+   ],
+   "refs": [
+    [
+     "BARHEMSYS · DailyMed §§1–5, 7, 12.3",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ab23bc6e-b6a8-165f-e053-2a95a90ab144"
+    ],
+    [
+     "PONV guidance 2025 · recommendations 2.1, 12.2, 21.1",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC13001765/"
+    ]
+   ],
+   "doses": [
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Профілактика до операції",
+      "Preoperative prophylaxis"
+     ],
+     "dose": [
+      "5 мг в/в одноразово за 1–2 хв під час індукції анестезії.",
+      "5 mg IV once over 1–2 min at induction of anaesthesia."
+     ],
+     "ref": 0,
+     "protocols": [
+      "ponv"
+     ]
+    },
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Лікування після операції",
+      "Postoperative rescue"
+     ],
+     "dose": [
+      "10 мг в/в одноразово за 1–2 хв при нудоті чи блюванні без попередньої профілактики або після профілактики іншим класом. Не повторюйте після профілактичної дози амісульприду.",
+      "10 mg IV once over 1–2 min for nausea or vomiting after no prophylaxis or prophylaxis with a different class. Do not repeat after prophylactic amisulpride."
+     ],
+     "ref": 0,
+     "protocols": [
+      "ponv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aprepitant",
+   "name": [
+    "Апрепітант",
+    "Aprepitant"
+   ],
+   "group": "emergency",
+   "keywords": "PONV Emend NK1 нудота блювання antiemetic high risk",
+   "use": [
+    "Профілактика післяопераційної нудоти й блювання у дорослих. Не призначений для лікування симптомів, які вже виникли.",
+    "Adult postoperative nausea and vomiting prophylaxis. Not indicated for established symptoms."
+   ],
+   "forms": [
+    "Капсула 40 мг для приймання через рот.",
+    "40 mg oral capsule."
+   ],
+   "avoid": [
+    "Гіперчутливість. Не поєднуйте з пімозидом, терфенадином, астемізолом чи цизапридом. Перевірте взаємодії з індукторами та інгібіторами CYP3A4.",
+    "Hypersensitivity. Do not combine with pimozide, terfenadine, astemizole or cisapride. Check CYP3A4 inducer and inhibitor interactions."
+   ],
+   "organ": [
+    "При нирковій недостатності, у тому числі на гемодіалізі, корекція не потрібна. Обережно за тяжкої печінкової недостатности.",
+    "No renal dose adjustment, including haemodialysis. Use caution in severe hepatic impairment."
+   ],
+   "watch": [
+    "При тривалому лікуванні варфарином перевіряйте МНВ протягом 2 тижнів, особливо на 7–10-й день. Потрібна додаткова негормональна контрацепція протягом 1 місяця після дози.",
+    "For long-term warfarin monitor INR for 2 weeks, especially on days 7–10. Advise non-hormonal backup contraception for 1 month after dosing."
+   ],
+   "refs": [
+    [
+     "EMEND · DailyMed §§2.2–2.5, 4–5, 7",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db16d6b9-3b89-431d-97f9-9b4a8300e913"
+    ],
+    [
+     "PONV guidance 2025 · recommendations 2.1, 12.2, 21.1",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC13001765/"
+    ]
+   ],
+   "doses": [
+    {
+     "age": "adult",
+     "route": "PO",
+     "for": [
+      "Профілактика до операції",
+      "Preoperative prophylaxis"
+     ],
+     "dose": [
+      "40 мг перорально одноразово в межах 3 год перед індукцією анестезії. Узгодьте приймання з анестезіологом.",
+      "40 mg orally once within 3 h before induction of anaesthesia. Coordinate oral administration with anaesthesia."
+     ],
+     "ref": 0,
+     "protocols": [
+      "ponv"
      ]
     }
    ]
@@ -11040,6 +12185,1269 @@ globalThis.medCatalog={
      "https://www.nice.org.uk/guidance/ng19/chapter/recommendations"
     ]
    ]
+  },
+  {
+   "id": "compartment",
+   "title": [
+    "Гострий компартмент-синдром · фасціотомія",
+    "Acute compartment syndrome · fasciotomy"
+   ],
+   "scope": [
+    "Дорослі після травми, операції чи відновлення кровоплину. Особливий ризик при переломі великогомілкової кістки та розчавленні.",
+    "Adults after trauma, surgery or reperfusion. Be particularly vigilant after tibial fracture or crush injury."
+   ],
+   "keywords": "ACS compartment syndrome fasciotomy pressure delta ΔP ICP passive stretch ischaemia ischemia crush compartmental leg tibia forearm компартмент синдром компартмент-синдром фасціальний футляр фасціотомія декомпресія ішемія тиск ложе гомілка передпліччя",
+   "alert": [
+    "Біль, непропорційний травмі, його посилення при пасивному розтягненні чи зростання потреби в анальгетиках вимагають негайного огляду хірурга. Пульс може зберігатися. За переконливої клінічної картини негайно виконайте фасціотомію, не чекаючи вимірювання тиску.",
+    "Disproportionate pain, pain with passive stretch or escalating analgesic requirements demand immediate surgical review. Pulses may persist. A clear acute clinical diagnosis requires fasciotomy now, without waiting for pressure measurements."
+   ],
+   "steps": [
+    [
+     "Розсічіть усі циркулярні шари пов’язки чи ґіпсу разом із підкладкою до шкіри. Утримуйте кінцівку на рівні серця, коригуйте гіпотензію. Якщо діягноз лишається непевним, повторіть огляд у межах 30 хв, а за погіршення — негайно.",
+     "Release every circumferential layer of cast or dressing, including padding, down to skin. Keep the limb at heart level and correct hypotension. If uncertainty remains, recheck within 30 min or immediately on deterioration."
+    ],
+    [
+     "Поки є ризик, щогодини фіксуйте час, рівень свідомости, біль, реакцію на розтягнення, напруження лож, рухи, чутливість і кровоплин. Запишіть дози й швидкість введення анальгетиків. При переломі великогомілкової кістки зберігайте пильність упродовж 48 год після травми чи фіксації.",
+     "While at risk, document time, consciousness, pain, stretch response, compartment tension, motor and sensory findings and perfusion hourly. Record analgesic doses and administration rates. After tibial fracture remain vigilant for 48 h after injury or fixation."
+    ],
+    [
+     "При порушенні свідомости, реґіонарному блоці чи суперечливих ознаках залучіть старшого ортопеда. Виміряйте тиск у кожному підозрілому ложі одночасно з артеріальним тиском. Якщо огляд ненадійний, розгляньте безперервний моніторинг.",
+     "For impaired consciousness, regional blockade or equivocal signs, involve a senior orthopaedic surgeon. Measure pressure in each suspect compartment with concurrent blood pressure. Consider continuous monitoring if examination is unreliable."
+    ],
+    [
+     "ΔP = діастолічний артеріальний тиск мінус тиск у ложі. За BOASt ΔP <30 мм рт. ст. означає підвищений ризик. При тиску в ложі >40 мм рт. ст. терміново розгляньте декомпресію. Зіставте показники з клінічною динамікою. Одного вимірювання недостатньо для виключення синдрому.",
+     "ΔP = diastolic blood pressure minus compartment pressure. BOASt flags ΔP <30 mmHg as increased risk. Consider urgent release for compartment pressure >40 mmHg. Interpret readings with the clinical trend. A single measurement cannot exclude an evolving syndrome."
+    ],
+    [
+     "За обґрунтованої підозри й відсутности манометра дійте за клінічними ознаками. Якщо місцева команда може виконати невідкладну декомпресію, не відкладайте її заради переведення. Інакше одразу організуйте екстрене переведення до хірургічного центру.",
+     "With strong clinical suspicion and no monitor, act on clinical findings. If local staff can decompress safely, do not delay release for transfer. Otherwise arrange emergency transfer directly to a surgical team."
+    ],
+    [
+     "Відкрийте всі уражені ложа. На гомілці через 2 розрізи декомпресуйте 4 ложа, зокрема глибоке заднє. Висічіть нежиттєздатні м’язи, опишіть стан тканин кожного ложа. При пізньому зверненні з імовірним незворотним некрозом рішення про операцію чи нагляд ухвалюють двоє старших хірургів з оцінкою й захистом функції нирок.",
+     "Release all affected compartments. In the leg use 2 incisions to release all 4 compartments, including the deep posterior one. Excise non-viable muscle and document each compartment. In delayed cases with likely irreversible necrosis, two senior surgeons should weigh surgery against observation with renal assessment and protection."
+    ],
+    [
+     "Після фасціотомії повторно оцініть перфузію, рухи й чутливість. Стійкі симптоми вимагають негайної перевірки повноти декомпресії. Залучіть пластичного хірурга в межах 24 год. Повторно ревізуйте рану в межах 72 год або раніше за показаннями, сплануйте закриття дефекту.",
+     "Recheck perfusion, motor and sensory function after fasciotomy. Persistent symptoms require immediate review for incomplete release. Discuss with plastic surgery within 24 h. Re-explore within 72 h or earlier if indicated and plan definitive coverage."
+    ]
+   ],
+   "drugs": [],
+   "minMonths": 216,
+   "refs": [
+    [
+     "BOASt · Compartment syndrome · July 2025 · §§2–13 and pressure thresholds",
+     "https://www.boa.ac.uk/resource/boast-10-pdf.html"
+    ],
+    [
+     "NICE NG37 · Vascular injury and compartment syndrome · §§1.2.1–1.2.7, p. 8",
+     "https://www.nice.org.uk/guidance/ng37/resources/fracturescomplex-assessment-and-management-pdf-1837397402053#page=8"
+    ],
+    [
+     "AO Surgery Reference · Compartment syndrome in the leg · Diagnosis, pressure measurement and timing",
+     "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/further-reading/compartment-syndrome-leg"
+    ],
+    [
+     "Donaldson et al. · Acute compartment syndrome · Treatment",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC4110398/"
+    ]
+   ]
+  },
+  {
+   "id": "arterial-injury",
+   "title": [
+    "Травма артерії кінцівки · відновлення кровоплину",
+    "Limb arterial injury · restoring perfusion"
+   ],
+   "scope": [
+    "Дорослі з переломом, вивихом чи травмою м’яких тканин і підозрою на ушкодження артерії.",
+    "Adults with suspected arterial injury after fracture, dislocation or soft-tissue trauma."
+   ],
+   "keywords": "vascular trauma arterial injury limb ischaemia ischemia tourniquet shunt revascularisation revascularization reperfusion CTA ABI popliteal graft arterial repair турнікет ішемія судинна травма артерії кінцівок КТА ангіографія шунт шунтування реваскуляризація реперфузія",
+   "alert": [
+    "Шок із неконтрольованою кровотечею потребує одночасної реанімації й операції. При загрозі кінцівці відновлюйте кровоплин негайно. Орієнтир BOASt — розпочати реваскуляризацію в межах 1 год після прибуття до лікарні. Безпечного часу ішемії немає.",
+    "Shock with uncontrolled bleeding requires simultaneous resuscitation and surgery. Restore flow immediately in a threatened limb. BOASt targets initiation of revascularisation within 1 h of hospital arrival. No duration of ischaemia is safe."
+   ],
+   "steps": [
+    [
+     "Зупиніть кровотечу прямим тиском або тампонадою. За загрозливої кровотечі, яку не вдається спинити, накладіть турнікет проксимальніше рани й запишіть час. Не затискайте судини наосліп. Одразу залучіть ортопеда й судинного хірурга.",
+     "Control bleeding with direct pressure or wound packing. For uncontrolled life-threatening limb bleeding apply a tourniquet proximal to the wound and record the time. Avoid blind clamping. Call orthopaedic and vascular surgeons immediately."
+    ],
+    [
+     "Порівняйте пульс з обох боків, колір і температуру кінцівок. Запишіть час, рухи й чутливість у зонах відповідних нервів. За деформації кінцівки без пальпованого пульсу терміново відновіть вісь, вправте вивих, накладіть шину й одразу повторіть огляд.",
+     "Compare bilateral pulses, colour and temperature. Record time and motor and sensory function by nerve. For a pulseless deformed limb urgently realign, reduce any dislocation and splint. Repeat the examination immediately."
+    ],
+    [
+     "Якщо після вправлення пульс не пальпується, триває кровотеча або збільшується гематома, негайно виконайте хірургічну ревізію. Не затримуйте реваскуляризацію заради ангіографії. Капілярне наповнення чи сигнал доплера не виключають ушкодження.",
+     "If a palpable pulse remains absent, bleeding continues or a haematoma expands after reduction, explore immediately. Do not delay revascularisation for angiography. Capillary refill or a Doppler signal cannot exclude injury."
+    ],
+    [
+     "У стабільного пацієнта без показань до негайної ревізії слабший пульс або інша підозра на ушкодження потребують термінової КТ-ангіографії, за потреби разом із КТ усього тіла. Якщо обстеження чи реконструкція недоступні, негайно узгодьте переведення, передайте час ішемії, накладання турнікета й результати повторних оглядів.",
+     "In a stable patient without indications for immediate exploration, weaker pulses or other suspicion warrant urgent CT angiography, combined with whole-body CT if needed. If imaging or reconstruction is unavailable, arrange emergency transfer and hand over ischaemia onset, tourniquet time and serial findings."
+    ],
+    [
+     "При припиненні кровоплину через перелом довгої кістки спершу відновіть перфузію тимчасовим внутрішньосудинним шунтом. Далі швидко стабілізуйте перелом, перевірте дистальний кровоплин і виконайте остаточну реконструкцію артерії прямим швом або вставкою трансплантата.",
+     "For a devascularised limb after long-bone fracture restore perfusion first with a temporary intravascular shunt. Rapidly stabilise the fracture, recheck distal flow and proceed to definitive direct repair or interposition grafting."
+    ],
+    [
+     "Судинна команда може обрати нагляд за окремими неоклюзійними ушкодженнями ступеня 1 або 2 за ESVS, якщо перфузія збережена, активної кровотечі немає та доступні повторні огляди й візуалізація. При погіршенні перфузії негайно перегляньте тактику.",
+     "The vascular team may observe selected non-occlusive ESVS grade 1 or 2 lesions with intact perfusion, no active bleeding and reliable clinical and imaging follow-up. Any deterioration in perfusion requires immediate reassessment."
+    ],
+    [
+     "Після реперфузії завжди оцініть потребу у фасціотомії. Якщо її відкладено, вкажіть підстави й відповідального хірурга. Поки зберігається ризик компартмент-синдрому, щогодини перевіряйте біль, напруження лож, рухи, чутливість і кровоплин. Втрата пульсу чи сигналу потребує негайного огляду судинного хірурга.",
+     "Always assess the need for fasciotomy after reperfusion. If deferred, document why and name the senior surgeon. While compartment syndrome remains a risk, check pain, compartment tension, movement, sensation and perfusion hourly. Loss of a pulse or signal requires immediate vascular review."
+    ],
+    [
+     "Після реконструкції зважте ризик кровотечі перед призначенням одного антиагреганта. Заплануйте огляд у хірурга, який відновив кровоплин. Розгляньте дуплексне сканування через 1 місяць, за появи симптомів чи відхилень — раніше.",
+     "After repair weigh bleeding risk before considering single antiplatelet therapy. Arrange review with the reconstructing team. Consider duplex ultrasound at 1 month or sooner if symptoms or abnormal findings develop."
+    ]
+   ],
+   "drugs": [],
+   "minMonths": 216,
+   "refs": [
+    [
+     "BOASt · Arterial injuries · June 2026 · §§1–18 and note ii",
+     "https://www.boa.ac.uk/resource/diagnosis-and-management-of-arterial-injuries-associated-with-musculoskeletal-trauma.html"
+    ],
+    [
+     "NICE NG37 · Vascular injury and compartment syndrome · §§1.2.1–1.2.7, p. 8",
+     "https://www.nice.org.uk/guidance/ng37/resources/fracturescomplex-assessment-and-management-pdf-1837397402053#page=8"
+    ],
+    [
+     "ESVS 2025 · Vascular trauma · recommendations 82–84, 89, 94, 96–98",
+     "https://uu.diva-portal.org/smash/get/diva2%3A1943947/FULLTEXT01.pdf#page=35"
+    ],
+    [
+     "BOASt · Compartment syndrome · July 2025 · §§2–13 and pressure thresholds",
+     "https://www.boa.ac.uk/resource/boast-10-pdf.html"
+    ]
+   ]
+  },
+  {
+   "id": "knee-dislocation",
+   "title": [
+    "Вивих гомілки · підколінна артерія та нерви",
+    "Knee dislocation · popliteal artery and nerves"
+   ],
+   "scope": [
+    "Дорослі з тибіофеморальним вивихом або підозрою на самовільне вправлення. Значний набряк і груба нестабільність після епізоду деформації важливі навіть за нормальної осі на знімку.",
+    "Adults with tibiofemoral dislocation or suspected spontaneous reduction. Marked swelling and gross instability after transient deformity matter even with normal radiographic alignment."
+   ],
+   "keywords": "knee dislocation tibiofemoral MLKI KD multiligament ligament popliteal artery peroneal nerve foot drop ABI ABPI CTA вивих коліна гомілки колінного суглоба зв’язки ушкодження кількох зв’язок підколінна артерія малогомілковий нерв КПІ КТА",
+   "alert": [
+    "Негайно вправте вивих. Навіть тепла стопа зі збереженим пульсом не виключає ушкодження підколінної артерії або відстроченого тромбозу. Зникнення пульсу, похолодання стопи чи новий неврологічний дефіцит вимагають негайного огляду хірурга.",
+    "Reduce a persisting dislocation immediately. A warm foot with palpable pulses cannot exclude popliteal injury or delayed thrombosis. Pulse loss, a cool foot or a new neurological deficit requires immediate surgical review."
+   ],
+   "steps": [
+    [
+     "До та відразу після вправлення й шинування зафіксуйте час, порівняйте пульс на тильних артеріях стоп і задніх великогомілкових артеріях. Перевірте тильне й підошовне згинання стопи та чутливість тилу й підошви для оцінки малогомілкового й великогомілкового нервів.",
+     "Before and immediately after reduction and splinting, record the time and compare dorsalis pedis and posterior tibial pulses bilaterally. Check ankle dorsiflexion, plantar flexion and dorsal and plantar sensation for peroneal and tibial nerve function."
+    ],
+    [
+     "Забезпечте знеболення та за потреби седацію під моніторингом. Якщо закрите вправлення неможливе, переходьте до екстреного відкритого вправлення. Після успішного вправлення зафіксуйте коліно шиною чи ортезом і підтвердьте конґруентність на прямому й бічному знімках.",
+     "Provide analgesia and monitored sedation as needed. If closed reduction fails, proceed to emergency open reduction. After successful reduction immobilise in a splint or brace and confirm congruity on AP and lateral radiographs."
+    ],
+    [
+     "Якщо після вправлення немає пальпованого пульсу, триває кровотеча або збільшується гематома, негайно залучіть судинного хірурга для ревізії. Візуалізація не має затримувати відновлення кровоплину.",
+     "If a palpable pulse is absent after reduction, bleeding persists or a haematoma expands, involve vascular surgery for immediate exploration. Imaging must not delay restoration of flow."
+    ],
+    [
+     "За стабільної гемодинаміки без показань до негайної ревізії виконайте термінову КТ-ангіографію за протоколом для підозрюваного вивиху. Слабший пульс або будь-які сумніви щодо перфузії вимагають негайної консультації судинного хірурга, навіть за нормальних результатів досліджень.",
+     "If stable without indications for immediate exploration, obtain urgent CT angiography under a suspected-dislocation pathway. A weaker pulse or persistent concern about perfusion warrants immediate vascular consultation even after reassuring investigations."
+    ],
+    [
+     "Якщо місцевий протокол передбачає кісточково-плечовий індекс (КПІ), за порогом MSD значення ≤0,90 вимагає негайної судинної консультації. ESVS застерігає від використання КПІ для підтвердження або виключення травми судини. Нормальний КПІ не скасовує показань до ангіографії.",
+     "Where local protocols include an ankle–brachial index (ABI), the MSD threshold of ≤0.90 triggers immediate vascular consultation. ESVS advises against using ABI to diagnose or exclude traumatic arterial injury. A normal ABI does not override indications for angiography."
+    ],
+    [
+     "Після вправлення спостерігайте в стаціонарі 24–48 год з повторними оглядами судин, нервів і м’язових лож. За ризику компартмент-синдрому оглядайте щогодини. При будь-якій зміні — негайно. Якщо неможливо забезпечити необхідну ангіографію, судинну допомогу чи надійний нагляд, організуйте термінове переведення.",
+     "Observe in hospital for 24–48 h after reduction with serial vascular, nerve and compartment checks. Assess hourly while at risk of compartment syndrome and immediately on any change. Arrange urgent transfer if required angiography, vascular care or reliable monitoring is unavailable."
+    ],
+    [
+     "Якщо ортез не втримує вправлення, застосуйте тимчасовий зовнішній фіксатор через колінний суглоб. Розгляньте його також при тяжкій відкритій травмі, нестабільному переломі чи потребі захистити судинну реконструкцію. Після фіксації повторно перевірте кровоплин і нерви.",
+     "If bracing fails to maintain reduction, use a temporary knee-spanning external fixator. Also consider it for a severe open injury, an unstable associated fracture or protection of a vascular repair. Recheck perfusion and nerve function after fixation."
+    ],
+    [
+     "Рано залучіть фахівця з хірургії коліна. Після стабілізації кровоплину й суглоба узгодьте обстеження зв’язок, строки реконструкції, дозволений обсяг рухів і навантаження з урахуванням стану м’яких тканин та судинного шва.",
+     "Involve a knee specialist early. Once perfusion and joint alignment are stable, plan ligament evaluation, reconstruction timing, permitted motion and weight-bearing around soft-tissue condition and any vascular repair."
+    ]
+   ],
+   "drugs": [],
+   "minMonths": 216,
+   "refs": [
+    [
+     "Wharton et al. · JAAOS 2026 · Evaluation and management of knee dislocations, pp. e477–e487",
+     "https://pubmed.ncbi.nlm.nih.gov/40986691/"
+    ],
+    [
+     "Adams & Roward · Orthop Clin North Am 2025 · Post-reduction monitoring, pp. 299–304",
+     "https://pubmed.ncbi.nlm.nih.gov/41101918/"
+    ],
+    [
+     "Frimley Health NHS · Knee dislocation and MLKI · December 2025 · local pathway §§2–11",
+     "https://guidelines.fhft.nhs.uk/Orthopaedics_and_Trauma-Knee_Dislocation_and_Suspected_Multi-Ligament_Knee_Injury_Initial_Management"
+    ],
+    [
+     "MSD Manual · Tibiofemoral dislocations · September 2026 · Diagnosis and treatment",
+     "https://www.msdmanuals.com/professional/injuries-poisoning/dislocations/knee-tibiofemoral-dislocations"
+    ],
+    [
+     "BOASt · Arterial injuries · June 2026 · §§1–18 and note ii",
+     "https://www.boa.ac.uk/resource/diagnosis-and-management-of-arterial-injuries-associated-with-musculoskeletal-trauma.html"
+    ],
+    [
+     "NICE NG37 · Vascular injury and compartment syndrome · §§1.2.1–1.2.7, p. 8",
+     "https://www.nice.org.uk/guidance/ng37/resources/fracturescomplex-assessment-and-management-pdf-1837397402053#page=8"
+    ],
+    [
+     "ESVS 2025 · Vascular trauma · recommendations 82–84, 89, 94, 96–98",
+     "https://uu.diva-portal.org/smash/get/diva2%3A1943947/FULLTEXT01.pdf#page=35"
+    ],
+    [
+     "BOASt · Compartment syndrome · July 2025 · §§2–13 and pressure thresholds",
+     "https://www.boa.ac.uk/resource/boast-10-pdf.html"
+    ]
+   ]
+  },
+  {
+   "id": "bite-hand",
+   "minMonths": 216,
+   "keywords": "укушена рана укус кисті людини кота собаки зуб кулак human cat dog animal bite hand fight bite clenched fist Eikenella Pasteurella MCP п’ястково-фаланговий правець сказ tetanus rabies",
+   "title": [
+    "Укуси кисті · людина, кіт, собака",
+    "Hand bites · human, cat and dog"
+   ],
+   "scope": [
+    "Дорослі. Окремо оцініть ушкодження глибоких структур, потребу в профілактиці й наявну інфекцію. Для диких та екзотичних тварин потрібна консультація фахівця.",
+    "Adults. Assess deep injury, need for prophylaxis and established infection separately. Seek specialist advice for wild or exotic animal bites."
+   ],
+   "alert": [
+    "Рана над п’ястково-фаланговим суглобом після удару кулаком об зуби потребує термінової хірургічної ревізії. Інфекція, ішемія, проникнення в суглоб або піхву, відкритий перелом чи значна втрата тканин вимагають негайної допомоги хірурга кисті.",
+    "A wound over a knuckle after punching teeth needs urgent surgical exploration. Infection, ischaemia, joint or sheath penetration, open fracture or major tissue loss requires emergency hand surgery assessment."
+   ],
+   "steps": [
+    [
+     "Запишіть час і механізм. Оцініть кровоплин, чутливість і рухи. При ударі об зуби огляньте рану також зі зігнутими пальцями. Перевірте розгинач і капсулу. На рентґенограмах шукайте перелом та уламок зуба.",
+     "Record time and mechanism. Test perfusion, sensation and motion. For a fight bite also inspect with the fist flexed. Assess the extensor and capsule. Obtain radiographs for fracture and tooth fragments."
+    ],
+    [
+     "Рясно промийте рану, видаліть забруднення. Залиште рану після удару об зуби відкритою. Перевірте профілактику правця, після контакту з твариною — сказу. При укусі людини оцініть ризик контакту з кров’ю для обох осіб і потребу в постконтактній профілактиці.",
+     "Irrigate thoroughly and remove debris. Leave fight bites open. Assess tetanus protection and, after animal exposure, rabies risk. For human bites assess blood exposure and post-exposure prophylaxis for both people."
+    ],
+    [
+     "Скеруйте всі укуси людини з порушенням цілости шкіри до хірурга кисті. За показаннями виконайте первинну обробку в межах 24 год від травми. При загрозі глибоким структурам, значному забрудненні або сепсисі дійте негайно. За відсутности належних умов організуйте переведення.",
+     "Refer all skin-breaking human bites for hand surgery review. Perform indicated initial surgery within 24 h of injury. Act immediately for threatened deep structures, gross contamination or sepsis. Transfer if adequate facilities are unavailable."
+    ],
+    [
+     "Без інфекції. За цілої шкіри антибіотик не потрібний. Після укусу людини або кота до крові призначте профілактику. За ушкодження шкіри без кровотечі розгляньте її при укусі людини в кисть або ймовірно глибокому укусі кота.",
+     "Uninfected wound. Intact skin needs no antibiotic. Offer prophylaxis for human or cat bites drawing blood. If skin is broken without bleeding, consider prophylaxis for a human bite to the hand or a potentially deep cat bite."
+    ],
+    [
+     "Укус собаки. За NICE без кровотечі профілактику не призначають. Якщо є кровотеча, призначте її при проколі, розчавленні, глибокій або забрудненій рані, значному ушкодженні тканин. В інших випадках із кровотечею розгляньте профілактику через локалізацію на кисті.",
+     "Dog bite. NICE advises no prophylaxis if no blood was drawn. If bleeding occurred, offer prophylaxis for puncture, crush, deep or contaminated wounds or significant tissue injury. Otherwise consider it for a bleeding wound because the hand is high risk."
+    ],
+    [
+     "Наростання болю, запалення, виділення чи гарячка потребують лікування. Візьміть виділення для посіву, при операції — глибокі зразки. Розпочніть антибіотик без зволікання. За тяжкого стану або неможливости приймати ліки перорально почніть в/в.",
+     "Increasing pain, inflammation, discharge or fever warrants treatment. Culture discharge and collect deep samples at surgery. Start antibiotics promptly. Use IV therapy for severe illness or inability to take oral treatment."
+    ],
+    [
+     "За NICE профілактика триває 3 дні, лікування більшости інфікованих ран — 5 днів. За значного руйнування тканин після огляду можливий курс до 7 днів. При інфекції суглоба, піхви або кістки потрібен окремий план.",
+     "NICE prophylaxis lasts 3 days and treatment of most infected wounds 5 days. Consider up to 7 days after review for substantial tissue destruction. Septic arthritis, sheath or bone infection needs its own plan."
+    ],
+    [
+     "Тримайте кисть піднятою щонайменше 48 год. Відновлюйте рухи рано з урахуванням реконструкції. Огляньте негайно при погіршенні або непропорційному болю й повторно за відсутности поліпшення через 24–48 год.",
+     "Elevate the hand for at least 48 h. Start motion early within reconstruction limits. Reassess immediately if worse or pain is disproportionate and again if not improving within 24–48 h."
+    ]
+   ],
+   "drugs": [
+    "amoxicillin-clavulanate",
+    "doxycycline",
+    "metronidazole",
+    "cefuroxime"
+   ],
+   "refs": [
+    [
+     "BSSH · Human and animal bites to the hand",
+     "https://www.bssh.ac.uk/_userfiles/pages/files/professionals/Trauma%20standards/8%20Bites.pdf"
+    ],
+    [
+     "NICE NG184 · Bites, §§1.1–1.2 and adult Table 1",
+     "https://www.nice.org.uk/guidance/ng184/resources/human-and-animal-bites-antimicrobial-prescribing-pdf-66142021681861#page=10"
+    ],
+    [
+     "American Family Physician · Acute hand infections, deep infections and fight bites",
+     "https://www.aafp.org/afp/2019/0215/p228"
+    ]
+   ]
+  },
+  {
+   "id": "flexor-sheath",
+   "minMonths": 216,
+   "keywords": "кисть палець згинач інфекція сухожилкова піхва гнійний тендовагініт теносиновіт Канавела Канавеля Kanavel pyogenic flexor sheath infection PFT hand finger",
+   "title": [
+    "Гнійний теносиновіт згиначів пальця",
+    "Pyogenic flexor tenosynovitis"
+   ],
+   "scope": [
+    "Дорослі. Болісно набряклий палець після проколу, порізу або укусу. Оцініть поширення інфекції на долоню.",
+    "Adults. Painful swollen digit after puncture, cut or bite. Check for spread into the palm."
+   ],
+   "alert": [
+    "Негайно залучіть хірурга кисті. За відсутности операційної допомоги розпочніть в/в антибіотики й організуйте термінове переведення. Зволікання загрожує некрозом сухожилка й втратою пальця.",
+    "Contact hand surgery immediately. If operative care is unavailable, start IV antibiotics and arrange urgent transfer. Delay risks tendon necrosis and digit loss."
+   ],
+   "steps": [
+    [
+     "Перевірте ознаки Канавела. Біль при пасивному розгинанні, болючість уздовж піхви згиначів, веретеноподібний набряк і напівзігнуте положення пальця. Неповна картина й нормальні маркери запалення не виключають інфекції.",
+     "Check Kanavel signs. Pain on passive extension, flexor sheath tenderness, fusiform swelling and a partly flexed resting posture. Incomplete signs and normal inflammatory markers do not exclude infection."
+    ],
+    [
+     "Оцініть перфузію, чутливість і системний стан. Підніміть кисть і накладіть шину в безпечному положенні зі згинанням п’ястково-фалангових суглобів і розгинанням міжфалангових у межах переносимості.",
+     "Check perfusion, sensation and systemic status. Elevate and splint in the safe position with metacarpophalangeal flexion and interphalangeal extension as tolerated."
+    ],
+    [
+     "Негайно розпочніть в/в терапію проти стафілококів і стрептококів за місцевим протоколом. Врахуйте MRSA. Після укусу й при імуносупресії передбачте також грамнегативну та анаеробну флору. Візьміть матеріал із піхви під час операції та звузьте спектр за посівом.",
+     "Start local protocol IV therapy against staphylococci and streptococci immediately. Address MRSA risk. Include Gram-negative and anaerobic cover after bites and in immunosuppression. Collect sheath specimens at surgery and narrow to culture results."
+    ],
+    [
+     "Більшості потрібне термінове промивання. Лише за дуже ранніх легких проявів хірург кисті може обрати в/в терапію під постійним наглядом у стаціонарі. Оперуйте при будь-якому погіршенні або за відсутности чіткого поліпшення за 12–24 год.",
+     "Most patients require urgent washout. Only in very early mild cases may the hand surgeon trial IV therapy under close inpatient observation. Operate if worse at any point or without clear improvement in 12–24 h."
+    ],
+    [
+     "Оперуйте якнайшвидше, за стандартом BSSH не пізніше 24 год від рішення. За життєздатного сухожилка промийте піхву фізіологічним розчином від проксимального до дистального доступу до чистого відтоку. Забезпечте вільний вихід рідини, щоб не підвищити тиск у пальці.",
+     "Operate as soon as possible, within the BSSH maximum of 24 h from the decision. If the tendon is viable, irrigate the sheath with saline from proximal to distal access until clear. Ensure free drainage to avoid raising digital pressure."
+    ],
+    [
+     "При некрозі розширте доступ для відкритої хірургічної обробки. За наявности гною BSSH рекомендує запланувати повторне промивання через 48 год. При погіршенні проведіть ревізію раніше.",
+     "With necrosis extend exposure for open debridement. For purulence BSSH recommends a planned repeat washout at 48 h. Re-explore earlier if deteriorating."
+    ],
+    [
+     "За дозволом хірурга розпочніть контрольовані активні рухи вже наступного дня. Проводьте терапію кисті щотижня щонайменше 6 тижнів. Відстежуйте набряк, сумарну амплітуду активних рухів і ковзання сухожилка.",
+     "If cleared by the surgeon, start supervised active motion as early as the next day. Offer weekly hand therapy for at least 6 weeks. Track oedema, total active motion and tendon glide."
+    ]
+   ],
+   "drugs": [],
+   "refs": [
+    [
+     "BSSH · Flexor sheath infection",
+     "https://www.bssh.ac.uk/_userfiles/pages/files/professionals/Trauma%20standards/10%20Flexor%20sheath%20infection.pdf"
+    ],
+    [
+     "American Family Physician · Acute hand infections, deep infections and fight bites",
+     "https://www.aafp.org/afp/2019/0215/p228"
+    ],
+    [
+     "Chapman & Ilyas · Pyogenic flexor tenosynovitis, treatment strategies",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC6894957/"
+    ],
+    [
+     "Pyogenic flexor tenosynovitis · Assessment and management",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC4753835/"
+    ]
+   ]
+  },
+  {
+   "id": "flexor-tendon",
+   "minMonths": 216,
+   "keywords": "кисть пальці палець згинач сухожилок сухожилля поріз рана розрив шов FDP FDS DIP PIP flexor tendon laceration repair volar zone II hand finger",
+   "title": [
+    "Відкрите ушкодження сухожилків згиначів",
+    "Open flexor tendon injury"
+   ],
+   "scope": [
+    "Дорослі. Рана долонної поверхні пальця або кисті. Збережене згинання не виключає часткового перетину.",
+    "Adults. Volar finger or palm wound. Preserved flexion does not exclude partial division."
+   ],
+   "alert": [
+    "Ішемія пальця, неконтрольована кровотеча, відкритий перелом або глибока інфекція вимагають невідкладної хірургічної допомоги. Не відкладайте переведення заради УЗД.",
+    "Digital ischaemia, uncontrolled bleeding, open fracture or deep infection requires emergency surgical care. Do not delay transfer for ultrasound."
+   ],
+   "steps": [
+    [
+     "До анестезії зафіксуйте капілярне наповнення та розрізнення двох точок з обох боків пальця. Оцініть положення пальців у спокої й пасивне згинання пальців при розгинанні зап’ястка. Запитайте, в якому положенні була кисть під час травми.",
+     "Before anaesthesia document capillary refill and two-point discrimination on both sides of the digit. Observe the resting cascade and passive finger flexion with wrist extension. Ask how the hand was positioned at injury."
+    ],
+    [
+     "Перевірте глибокий згинач (FDP). Утримуйте проксимальний міжфаланговий суглоб розігнутим і попросіть зігнути дистальний. Для поверхневого згинача (FDS) утримуйте інші пальці розігнутими й перевірте згинання проксимального міжфалангового суглоба.",
+     "Test the deep flexor (FDP) by holding the proximal interphalangeal joint extended and asking for distal joint flexion. Test the superficial flexor (FDS) by holding the other fingers extended and asking for proximal interphalangeal flexion."
+    ],
+    [
+     "Шукайте стороннє тіло й перелом за механізмом травми. За підозри на скло виконайте рентґенографію. Якщо безперервність сухожилка сумнівна, розгляньте УЗД. Промийте рану, накладіть стерильну пов’язку й захисну шину, перевірте профілактику правця.",
+     "Assess for a foreign body and fracture according to mechanism. Obtain radiographs for suspected glass. Consider ultrasound for uncertain tendon continuity. Irrigate, apply a sterile dressing and protective splint, and review tetanus prophylaxis."
+    ],
+    [
+     "За ізольованої травми зі збереженим кровоплином організуйте огляд хірурга кисті бажано впродовж 24 год. Повний перетин із втратою функції зазвичай потребує шва. За окремих часткових ушкоджень після ревізії можливе захищене відновлення рухів без шва, якщо сухожилок ковзає вільно.",
+     "For an isolated perfused injury arrange hand review ideally within 24 h. Complete division with lost function usually requires repair. Selected partial injuries may undergo protected mobilisation without repair after exploration confirms free gliding."
+    ],
+    [
+     "За показаннями відновіть сухожилок у чистій рані протягом 4 діб від травми за стандартом BSSH. За інфекції чи значного забруднення спершу проведіть хірургічну обробку. Узгодьте відтерміноване відновлення.",
+     "When indicated, repair in a clean wound within 4 days of injury under BSSH standards. For infection or gross contamination, debride first and plan delayed reconstruction."
+    ],
+    [
+     "Приклад BSSH для зони II в дорослого — блокувальний внутрішньосухожилковий шов щонайменше з 4 нитками через лінію розриву, калібр 3-0 або товщий відповідно до розміру сухожилка. Запишіть рівень, техніку та стан кільцеподібних зв’язок.",
+     "A BSSH example for adult zone II uses a locking core repair with at least 4 strands crossing the repair, calibre 3-0 or thicker according to tendon size. Document level, technique and any pulley damage or release."
+    ],
+    [
+     "Перший огляд фахівця з терапії кисті через 3–5 днів після операції. Почніть захищені рухи за міцністю шва й супутніми ушкодженнями. Заняття щотижня щонайменше 6 тижнів. Зменшуйте час носіння ортеза й відновлюйте захват лише за погодженням із командою.",
+     "First hand therapy visit 3–5 days after repair. Begin protected motion according to repair strength and associated injuries. Offer weekly therapy for at least 6 weeks. Wean the orthosis and resume grip only with team approval."
+    ],
+    [
+     "Контроль щонайменше до 12 тижнів. Вимірюйте сумарну амплітуду активних рухів. Раптова втрата згинання потребує негайного огляду через можливий розрив шва. Поступове відставання активних рухів від пасивних може свідчити про спайки.",
+     "Follow for at least 12 weeks. Measure total active motion. Sudden loss of flexion needs immediate assessment for repair rupture. A gradually widening gap between active and passive motion may indicate adhesions."
+    ]
+   ],
+   "drugs": [],
+   "refs": [
+    [
+     "BSSH · Lacerations with flexor tendon involvement",
+     "https://www.bssh.ac.uk/_userfiles/pages/files/professionals/Trauma%20standards/3%20Flexor%20tendon%20final.pdf"
+    ],
+    [
+     "BSSH · Flexor tendon injury, rehabilitation and complications",
+     "https://www.bssh.ac.uk/patients/conditions/26/flexor_tendon_injury"
+    ],
+    [
+     "Flexor tendon lacerations · Examination and early care",
+     "https://www.ncbi.nlm.nih.gov/books/NBK493223/"
+    ],
+    [
+     "AAOS · Flexor tendon injuries",
+     "https://orthoinfo.aaos.org/en/diseases--conditions/flexor-tendon-injuries/"
+    ],
+    [
+     "Al-Qattan · Selected partial zone II injuries, J Hand Surg Am",
+     "https://pubmed.ncbi.nlm.nih.gov/11119672/"
+    ],
+    [
+     "BSSH · Human and animal bites to the hand",
+     "https://www.bssh.ac.uk/_userfiles/pages/files/professionals/Trauma%20standards/8%20Bites.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "hip-fracture",
+   "minMonths": 216,
+   "title": [
+    "Перелом проксимального відділу стегна",
+    "Hip fracture · older adults"
+   ],
+   "keywords": "старший вік ортогеріатрія шийка стегна перелом шийки стегнової кістки вертлюговий остеосинтез ендопротезування кульшовий суглоб прихований перелом МРТ рентген рентґен пулюївський hip fracture fragility neck of femur NOF extracapsular intracapsular occult trochanteric THA DHS CMN orthogeriatrics",
+   "scope": [
+    "Літні люди після низькоенергетичної травми. Запишіть, як людина ходила, обслуговувала себе та спілкувалася до падіння.",
+    "Older adults after low-energy trauma. Record walking ability, independence and cognition before the fall."
+   ],
+   "alert": [
+    "Стійкий біль у пахвині або неможливість стати на ногу після падіння потребують дообстеження навіть за нормальних знімків. Не змушуйте пацієнта ходити.",
+    "Persistent groin pain or inability to bear weight after a fall warrants further assessment even with normal radiographs. Do not force walking."
+   ],
+   "steps": [
+    [
+     "Оцініть біль і відразу знеболіть. Повторіть оцінку за 30 хв, далі щогодини до влаштування в палаті. За наявности підготовленого фахівця додайте блокаду нерва, щоб зменшити потребу в опіоїдах. Уникайте рутинного витягнення.",
+     "Assess pain and provide immediate analgesia. Reassess within 30 min, then hourly until settled on the ward. A trained clinician can add a nerve block to reduce opioid need. Avoid routine traction."
+    ],
+    [
+     "Якщо на якісних знімках перелому не видно, але підозра зберігається, призначте МРТ. За протипоказань або неможливости виконати МРТ упродовж 24 год розгляньте КТ. Якщо сумніви залишилися після КТ, потрібна МРТ. Без доступу до візуалізації чи операції організуйте переведення зі знеболенням і розвантаженням кінцівки.",
+     "If adequate radiographs are negative but suspicion persists, obtain MRI. Consider CT if MRI is contraindicated or unavailable within 24 h. Seek MRI if concern persists after CT. If imaging or surgery is unavailable, arrange transfer with analgesia and protect the limb from loading."
+    ],
+    [
+     "Оперуйте в день госпіталізації або наступного дня. Разом з анестезіологом і геріатром одразу коригуйте гіповолемію, анемію, електролітні порушення та серцево-легеневу декомпенсацію. Звірте останню дозу антикоагулянту й узгодьте тромбопрофілактику.",
+     "Operate on admission day or the following day. Work with anaesthesia and geriatrics to correct hypovolaemia, anaemia, electrolyte derangement and cardiopulmonary decompensation promptly. Check the last anticoagulant dose and plan thromboprophylaxis."
+    ],
+    [
+     "При зміщеному внутрішньокапсульному переломі запропонуйте ендопротезування з цементованою ніжкою. Тотальне розгляньте, якщо пацієнт ходив надворі самостійно щонайбільше з ціпком, переносить таке втручання і, ймовірно, збереже побутову самостійність понад 2 роки. В інших випадках розгляньте геміартропластику.",
+     "For displaced intracapsular fractures offer arthroplasty with a cemented stem. Consider total replacement if the patient walked independently outdoors with at most a stick, is fit for the procedure and is likely to remain independent in daily activities beyond 2 years. Otherwise consider hemiarthroplasty."
+    ],
+    [
+     "При стабільному вколоченому переломі шийки обговоріть внутрішню фіксацію, ендопротезування або у вибраних випадках консервативне лікування з наглядом. За паліятивної мети оцініть, чи полегшить операція біль і догляд.",
+     "For a stable impacted neck fracture discuss fixation, hemiarthroplasty or selected nonoperative care with surveillance. Even when care is palliative, assess whether surgery would improve comfort and nursing care."
+    ],
+    [
+     "За AAOS при стабільному міжвертлюговому переломі оберіть ковзний стегновий ґвинт із пластиною або цефаломедулярний стрижень. За нестабільного, зворотно-косого чи підвертлюгового перелому рекомендований цефаломедулярний стрижень.",
+     "AAOS recommends a sliding hip screw or cephalomedullary nail for stable intertrochanteric fractures. Use a cephalomedullary nail for unstable intertrochanteric, reverse oblique or subtrochanteric fractures."
+    ],
+    [
+     "Мета операції — одразу дозволити повне навантаження за переносністю. Запишіть винятки та їх причини. За відсутности протипоказань наступного дня з фізичним терапевтом почніть пересаджування, вставання і ходьбу з опорою. Мобілізуйте щодня.",
+     "Aim for immediate full weight bearing as tolerated. Document any restrictions and why. Unless contraindicated, start transfers, standing and assisted walking with physiotherapy the next day. Mobilise daily."
+    ],
+    [
+     "Щодня перевіряйте свідомість і стан шкіри. Перед ранньою випискою з підтримкою підтвердіть медичну стабільність, здатність брати участь у реабілітації, пересідати й долати коротку відстань. Організуйте подальшу реабілітацію, профілактику падінь і лікування остеопорозу.",
+     "Review cognition and skin daily. Before early supported discharge confirm medical stability, capacity to participate in rehabilitation, transfers and short-distance mobility. Arrange ongoing rehabilitation, falls prevention and osteoporosis care."
+    ]
+   ],
+   "drugs": [],
+   "refs": [
+    [
+     "NICE CG124 · Hip fracture management §§1.1–1.8",
+     "https://www.nice.org.uk/guidance/cg124/resources/hip-fracture-management-35109449902789"
+    ],
+    [
+     "AAOS · Management of Hip Fractures in Older Adults, pp. 7–11",
+     "https://www.aaos.org/globalassets/quality-and-practice-resources/hip-fractures-in-the-elderly/hipfxcpg.pdf"
+    ],
+    [
+     "Kellock et al. · CT for occult proximal femoral fractures, meta-analysis",
+     "https://pubmed.ncbi.nlm.nih.gov/31461322/"
+    ],
+    [
+     "NICE CG103 · Delirium §§1.2–1.7",
+     "https://www.nice.org.uk/guidance/cg103/resources/delirium-prevention-diagnosis-and-management-in-hospital-and-longterm-care-pdf-35109327290821"
+    ]
+   ]
+  },
+  {
+   "id": "delirium",
+   "minMonths": 216,
+   "title": [
+    "Післяопераційний делірій",
+    "Postoperative delirium"
+   ],
+   "keywords": "делірій деліріум сплутаність свідомости свідомості сонливість збудження дезорієнтація деменція галюцинації ортогеріатрія 4AT CAM ICU ICDSC confusion cognition dementia agitation sleepy hypoactive hyperactive",
+   "scope": [
+    "Дорослі в ортопедичному відділенні. Особливо високий ризик за перелому стегна, деменції, тяжкого стану або віку ≥65 років.",
+    "Adults on an orthopaedic ward. Hip fracture, dementia, severe illness or age ≥65 years increases risk."
+   ],
+   "alert": [
+    "Раптове пригнічення свідомости, гіповентиляція після опіоїдів, гіпоксія, гіпоглікемія, сепсис або новий вогнищевий дефіцит потребують негайного втручання. Не чекайте результату скринінгу.",
+    "Acute reduced consciousness, hypoventilation after opioids, hypoxia, hypoglycaemia, sepsis or a new focal deficit require immediate action. Do not wait for screening."
+   ],
+   "steps": [
+    [
+     "Уточніть у близьких звичний стан пацієнта. Упродовж 24 год від госпіталізації складіть план профілактики. Забезпечте окуляри, слуховий апарат, видимий годинник і календар, денне світло та нічний спокій.",
+     "Ask family about the usual mental state. Plan prevention within 24 h of admission. Provide glasses, hearing aids, a visible clock and calendar, daylight and a quiet night."
+    ],
+    [
+     "Щонайменше щодня шукайте зміни за останні години чи дні. Неуважність, відстороненість, уповільнені відповіді та відмова від їжі можуть бути проявами гіпоактивного делірію.",
+     "Check at least daily for changes over hours or days. Inattention, withdrawal, slowed responses and reduced intake may signal hypoactive delirium."
+    ],
+    [
+     "За появи змін у палаті використайте 4AT. Результат ≥4 вказує на можливий делірій, 1–3 на можливе когнітивне порушення. Навіть 0 не виключає делірію. У післянаркозній палаті та інтенсивній терапії застосуйте CAM-ICU або ICDSC. Діягноз підтвердіть клінічно.",
+     "For new changes on the ward use 4AT. A score ≥4 suggests delirium, 1–3 suggests cognitive impairment. Even 0 cannot exclude delirium. Use CAM-ICU or ICDSC in recovery or intensive care. Confirm clinically."
+    ],
+    [
+     "Перевірте дихання, сатурацію, тиск, температуру й глікемію. Оцініть біль, крововтрату, інфекцію, дегідратацію, затримку сечі та закреп. За показаннями перевірте гемоглобін, електроліти й функцію нирок. Після травми голови або за вогнищевих симптомів терміново оцініть потребу в КТ голови.",
+     "Check breathing, oxygen saturation, blood pressure, temperature and glucose. Assess pain, blood loss, infection, dehydration, urinary retention and constipation. Check haemoglobin, electrolytes and renal function as indicated. After head injury or with focal signs urgently assess the need for head CT."
+    ],
+    [
+     "Усуньте причини. Перегляньте опіоїди, антихолінергічні та седативні препарати. Виключіть синдром відміни алкоголю чи бензодіазепінів. Забезпечте знеболення, пиття з урахуванням обмежень, ранню мобілізацію й видаліть непотрібні катетери.",
+     "Treat the causes. Review opioids, anticholinergics and sedatives. Assess for alcohol or benzodiazepine withdrawal. Provide analgesia, fluids within restrictions and early mobilisation. Remove unnecessary catheters."
+    ],
+    [
+     "Поясніть, де пацієнт і що відбувається. Залучіть близьких. У разі збудження спочатку спробуйте заспокоїти словами та зменшити подразники. Не призначайте рутинно антипсихотики чи бензодіазепіни. Синдром відміни потребує окремої схеми.",
+     "Explain where the patient is and what is happening. Involve family. For agitation start with reassurance and fewer stimuli. Avoid routine antipsychotics and benzodiazepines. Withdrawal requires a separate treatment pathway."
+    ],
+    [
+     "Якщо зберігається тяжкий дистрес або небезпека для оточення чи пацієнта, терміново залучіть старшого лікаря. Задокументуйте перебіг і передайте інформацію при виписці. Якщо делірій триває, повторно шукайте причини та заплануйте оцінку когнітивних функцій.",
+     "Seek senior review urgently for persistent severe distress or danger to self or others. Document the course and include it in discharge communication. If delirium persists, reassess causes and arrange cognitive follow-up."
+    ]
+   ],
+   "drugs": [],
+   "refs": [
+    [
+     "NICE CG103 · Delirium §§1.2–1.7",
+     "https://www.nice.org.uk/guidance/cg103/resources/delirium-prevention-diagnosis-and-management-in-hospital-and-longterm-care-pdf-35109327290821"
+    ],
+    [
+     "4AT · Clinical user guide and interpretation",
+     "https://www.the4at.com/userguide"
+    ],
+    [
+     "Scottish Delirium Association · Acute management pathway",
+     "https://www.rightdecisions.scot.nhs.uk/media/20efk2b1/scottish-delirium-association-delirium-management-comprehensive-pathway.pdf"
+    ],
+    [
+     "American Geriatrics Society · Postoperative delirium in older adults",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC5901697/"
+    ],
+    [
+     "Hyland et al. · Perioperative opioid stewardship, table 10",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC8001960/"
+    ]
+   ]
+  },
+  {
+   "id": "opioid-constipation",
+   "minMonths": 216,
+   "title": [
+    "Закреп на тлі опіоїдів",
+    "Opioid-induced constipation"
+   ],
+   "keywords": "закреп запор опіоїд морфін оксикодон трамадол випорожнення каловий завал парез кишківника кишкова непрохідність проносні послаблювальні OIC constipation laxatives PAMORA ileus faecal impaction fecal impaction",
+   "scope": [
+    "Дорослі після ортопедичної операції, які отримують опіоїди. Схеми для пацієнтів, яким дозволено приймати ліки через рот і які безпечно ковтають.",
+    "Adults receiving opioids after orthopaedic surgery. Oral regimens require safe swallowing and permission to take oral medicines."
+   ],
+   "alert": [
+    "Наростання болю чи здуття живота, блювання із затримкою газів або перитонеальні симптоми потребують термінового огляду хірурга. До виключення парезу кишківника, непрохідности чи перфорації утримайтеся від проносних і налдемедину.",
+    "Increasing abdominal pain or distension, vomiting with absent flatus or peritoneal signs require urgent surgical assessment. Withhold laxatives and naldemedine until ileus, obstruction and perforation are excluded."
+   ],
+   "steps": [
+    [
+     "Уточніть, коли пацієнт востаннє мав випорожнення, як часто вони бувають і чи відходять гази. Запитайте про консистенцію калу та натужування. Огляньте живіт. Порівняйте початок симптомів із призначенням або збільшенням дози опіоїду.",
+     "Check usual bowel frequency, last movement, passage of flatus, stool consistency and straining. Examine the abdomen. Relate symptom onset to opioid initiation or dose escalation."
+    ],
+    [
+     "Зменшуйте потребу в опіоїді завдяки мультимодальному знеболенню. Організуйте ранню мобілізацію, доступ до туалету, приватність і достатнє пиття в межах призначеного об’єму. Щодня ведіть облік випорожнень.",
+     "Reduce opioid requirements with multimodal analgesia. Provide early mobilisation, toilet access, privacy and hydration within fluid limits. Chart bowel movements daily."
+    ],
+    [
+     "На початку регулярної опіоїдної терапії передбачте профілактику за місцевим протоколом. За збереженої роботи кишківника розгляньте один стимулювальний засіб. Не поєднуйте сену з бісакодилом.",
+     "Plan prevention when regular opioids start, following local policy. If bowel function is intact consider a single stimulant laxative. Avoid combining senna and bisacodyl."
+    ],
+    [
+     "При твердому калі або недостатній відповіді розгляньте макрогол з електролітами. Звірте сумісність препаратів. За інструкцією Senokot Adult не можна одночасно вживати інше проносне, тому при переході спершу скасуйте цей препарат.",
+     "For hard stools or inadequate response consider macrogol with electrolytes. Check product compatibility. The Senokot Adult label prohibits other concurrent laxatives, so discontinue that product before switching."
+    ],
+    [
+     "За відсутности ефекту повторно огляньте пацієнта. Рідкі підтікання можливі при каловому завалі. За підозри й відсутности протипоказань виконайте пальцеве дослідження прямої кишки. Завал потребує окремого лікування.",
+     "If treatment fails, re-examine. Liquid seepage can indicate overflow around impacted stool. If suspected and safe, perform digital rectal examination. Impaction requires separate management."
+    ],
+    [
+     "Налдемедин розгляньте лише при стійкому опіоїдному закрепі після адекватного курсу проносних і повторної оцінки. Не застосовуйте для рутинної ранньої післяопераційної профілактики. Після зменшення дози опіоїду перегляньте потребу в проносних. Коли опіоїд скасовано, припиніть налдемедин.",
+     "Only consider naldemedine for persistent opioid-induced constipation after adequate laxative treatment and reassessment. Avoid routine early postoperative prophylaxis with it. Review laxative need as opioid doses fall. Stop naldemedine when the opioid stops."
+    ]
+   ],
+   "drugs": [
+    "bisacodyl",
+    "senna",
+    "macrogol",
+    "naldemedine"
+   ],
+   "refs": [
+    [
+     "Hyland et al. · Perioperative opioid stewardship, table 10",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC8001960/"
+    ],
+    [
+     "European expert consensus · Opioid-induced constipation",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC6374852/"
+    ],
+    [
+     "Postoperative ileus · Clinical findings and differential diagnosis",
+     "https://www.ncbi.nlm.nih.gov/books/NBK560780/"
+    ],
+    [
+     "NICE TA651 · Naldemedine after laxatives",
+     "https://www.nice.org.uk/guidance/ta651/resources/naldemedine-for-treating-opioidinduced-constipation-pdf-82609193616325"
+    ],
+    [
+     "Senokot 7.5 mg Adult · UK SmPC §§4.1–4.6",
+     "https://www.medicines.org.uk/emc/product/11140/smpc"
+    ],
+    [
+     "Rizmoic 200 micrograms · UK SmPC §§4.1–4.6",
+     "https://www.medicines.org.uk/emc/product/10816/smpc"
+    ]
+   ]
+  },
+  {
+   "id": "dvt-workup",
+   "minMonths": 216,
+   "keywords": "ВТЕ ТГВ ТЕЛА венозний тромбоз тромбоемболія антикоагуляція VTE DVT PE venous thrombosis pulmonary embolism anticoagulation Wells D-dimer duplex ultrasound D-димер Д-димер УЗД компресія набряк флегмазія phlegmasia",
+   "title": [
+    "Підозра на тромбоз глибоких вен ноги",
+    "Suspected lower limb DVT"
+   ],
+   "scope": [
+    "Дорослі поза вагітністю. Однобічний набряк чи біль після травми, операції або іммобілізації. Строки за NICE стосуються результату обстеження.",
+    "Nonpregnant adults. Unilateral swelling or pain after injury, surgery or immobilisation. NICE time targets refer to results being available."
+   ],
+   "alert": [
+    "Задишка, біль у грудях, непритомність або гіпоксемія потребують негайної оцінки щодо ТЕЛА. Масивний болючий набряк із ціанозом чи порушенням чутливости загрожує кінцівці. Негайно залучіть судинного хірурга й виключіть компартмент-синдром.",
+    "Dyspnoea, chest pain, syncope or hypoxaemia requires immediate PE assessment. Massive painful swelling with cyanosis or sensory loss threatens the limb. Obtain emergency vascular review and assess for compartment syndrome."
+   ],
+   "steps": [
+    [
+     "Огляньте обидві ноги, рану й пов’язки. Перевірте перфузію, чутливість і рухи. Виключіть гематому, інфекцію та стискання ґіпсом. Тромбопрофілактика не виключає тромбозу.",
+     "Examine both legs, the wound and dressings. Check perfusion, sensation and movement. Look for haematoma, infection and cast compression. Thrombosis can occur despite prophylaxis."
+    ],
+    [
+     "У стаціонарі низька оцінка за Wells ненадійна, а після операції D-димер часто підвищений. За клінічної підозри після значної травми організуйте компресійне УЗД без зволікання. Позитивний D-димер сам по собі не підтверджує ТГВ.",
+     "Inpatients may have DVT despite a low Wells score. D-dimer is often elevated after surgery. When suspicion persists after major injury obtain urgent compression ultrasound. A positive D-dimer alone cannot confirm DVT."
+    ],
+    [
+     "Якщо за алгоритмом потрібен D-димер, візьміть зразок до тимчасової лікувальної антикоагуляції. Після її початку негативний результат може бути хибним. За стійкої підозри потрібна візуалізація.",
+     "If the pathway calls for D-dimer, collect it before interim therapeutic anticoagulation. A negative result drawn after treatment starts can be false. Obtain imaging for persistent suspicion."
+    ],
+    [
+     "Якщо застосовна дворівнева шкала Wells для ТГВ і сума ≥2, потрібне УЗД проксимальних вен у межах 4 год. Якщо результат затримається, візьміть D-димер, за прийнятного ризику кровотечі розпочніть тимчасову лікувальну антикоагуляцію й отримайте результат УЗД у межах 24 год.",
+     "When the two-level DVT Wells pathway applies and the score is ≥2, obtain proximal vein ultrasound within 4 h. If delayed, draw D-dimer, start interim therapeutic anticoagulation if bleeding risk permits and obtain the scan result within 24 h."
+    ],
+    [
+     "За Wells ≤1 визначте високочутливий D-димер у межах 4 год. Негативний результат у цій групі виключає ТГВ. За позитивного потрібне УЗД у межах 4 год або до 24 год із тимчасовою лікувальною антикоагуляцією, якщо безпечно. Якщо результат D-димеру затримується понад 4 год, на час очікування також призначте таку антикоагуляцію, якщо безпечно.",
+     "With Wells ≤1 obtain a high-sensitivity D-dimer within 4 h. A negative result excludes DVT in this group. If positive obtain ultrasound within 4 h or by 24 h with interim therapeutic anticoagulation if safe. Also offer interim therapy if D-dimer is delayed beyond 4 h."
+    ],
+    [
+     "Перевірте гемостаз і час останньої дози антикоагулянту. За активної кровотечі утримайтеся від антикоагуляції. Після травми голови чи хребта, нещодавньої операції або за епідурального катетера негайно узгодьте тактику з хірургом та анестезіологом. Прискорте обстеження й переведення.",
+     "Check haemostasis and the last anticoagulant dose. Withhold anticoagulation during active bleeding. Head or spinal injury, recent surgery or an epidural catheter requires immediate surgical and anaesthetic review. Expedite imaging and transfer."
+    ],
+    [
+     "До першої лікувальної дози візьміть кров на загальний аналіз із тромбоцитами, показники функції нирок і печінки, ПЧ та АЧТЧ. За відсутности протипоказань не затримуйте показану антикоагуляцію, очікуючи аналізів. Перегляньте результати й скоригуйте лікування в межах 24 год.",
+     "Before therapeutic dosing draw a full blood count with platelets, kidney and liver tests, PT and aPTT. If safe to proceed, do not delay indicated anticoagulation for results. Review and act on results within 24 h."
+    ],
+    [
+     "За Wells ≥2 і негативного УЗД проксимальних вен використайте D-димер зі зразка, взятого до антикоагуляції, або визначте його зараз, якщо лікування ще не починали. Якщо він позитивний, припиніть тимчасову лікувальну антикоагуляцію й повторіть УЗД через 6–8 днів. За неінформативного дослідження чи погіршення стану терміново повторіть або розширте візуалізацію.",
+     "With Wells ≥2 and a negative proximal scan use the pre-treatment D-dimer sample or obtain one now if anticoagulation has not started. If positive stop interim therapeutic anticoagulation and repeat ultrasound after 6–8 days. An inadequate scan or worsening symptoms warrants urgent repeat or additional imaging."
+    ],
+    [
+     "Підтверджений проксимальний ТГВ потребує лікування. За Wells ≤1 та якісного негативного УЗД шукайте іншу причину симптомів. Для ізольованого дистального тромбозу потрібна окрема оцінка. Після виключення ТГВ скасуйте лише тимчасове лікування, перевірте інші показання до антикоагуляції та поясніть ознаки ТЕЛА.",
+     "Treat confirmed proximal DVT. With Wells ≤1 and an adequate negative scan assess alternative causes. Assess isolated distal thrombosis separately. Once DVT is excluded stop only interim therapy, review other anticoagulation indications and explain PE warning signs."
+    ]
+   ],
+   "drugs": [],
+   "refs": [
+    [
+     "NICE NG158 · Diagnosis §§1.1–1.2, anticoagulation §§1.3–1.4, reperfusion and filters §§1.6–1.7",
+     "https://www.nice.org.uk/guidance/ng158/chapter/Recommendations"
+    ],
+    [
+     "ASH · Diagnosis of VTE, D-dimer limitations and serial imaging",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC6258916/"
+    ],
+    [
+     "Inpatient Wells score · JAMA Internal Medicine 2015",
+     "https://doi.org/10.1001/jamainternmed.2015.1687"
+    ],
+    [
+     "Iliofemoral DVT and phlegmasia · CMAJ guideline",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC4646749/"
+    ],
+    [
+     "ASRA · 5th edition, therapeutic apixaban and rivaroxaban around neuraxial procedures",
+     "https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766"
+    ],
+    [
+     "Mohamad et al. · Effect of rivaroxaban on D-dimer testing",
+     "https://pubmed.ncbi.nlm.nih.gov/35687980/"
+    ]
+   ]
+  },
+  {
+   "id": "pe-workup",
+   "minMonths": 216,
+   "keywords": "ВТЕ ТГВ ТЕЛА венозний тромбоз тромбоемболія антикоагуляція VTE DVT PE venous thrombosis pulmonary embolism anticoagulation задишка емболія легеневої артерії гіпоксемія шок Wells D-димер КТ-ангіографія CTPA VQ D-dimer PERT shock thrombolysis тромболізис",
+   "title": [
+    "Підозра на ТЕЛА після травми чи операції",
+    "Suspected PE after trauma or surgery"
+   ],
+   "scope": [
+    "Дорослі поза вагітністю. Нова задишка, біль у грудях, кровохаркання, непритомність або незрозуміла десатурація.",
+    "Nonpregnant adults. New dyspnoea, chest pain, haemoptysis, syncope or unexplained desaturation."
+   ],
+   "alert": [
+    "Шок, стійка гіпотензія або наростання дихальної недостатности вимагають негайної реанімаційної допомоги. Паралельно виключайте кровотечу, напружений пневмоторакс і тампонаду. Не чекайте на D-димер.",
+    "Shock, persistent hypotension or worsening respiratory failure requires immediate resuscitation support. Check simultaneously for haemorrhage, tension pneumothorax and tamponade. Do not wait for D-dimer."
+   ],
+   "steps": [
+    [
+     "Оцініть прохідність дихальних шляхів, дихання й кровообіг. Моніторуйте ЕКГ, сатурацію та тиск. За гіпоксемії дайте кисень. Забезпечте венозний доступ. За браку ресурсів одразу координуйте переведення з моніторингом.",
+     "Assess airway, breathing and circulation. Monitor ECG, oxygen saturation and blood pressure. Give oxygen for hypoxaemia and obtain IV access. If resources are limited arrange monitored transfer immediately."
+    ],
+    [
+     "За нестабільної гемодинаміки виконайте невідкладну КТ-ангіографію легеневих артерій, якщо транспортування безпечне. Інакше потрібна ехокардіографія біля ліжка з оцінкою правого шлуночка. Компресійне УЗД вен ніг може виявити проксимальний ТГВ. Негативне УЗД ніг не виключає ТЕЛА.",
+     "If unstable obtain emergency CT pulmonary angiography (CTPA) if transport is safe. Otherwise use bedside echocardiography to assess the right ventricle. Leg compression ultrasound may detect proximal DVT. A negative leg scan cannot exclude PE."
+    ],
+    [
+     "За підтвердженої ТЕЛА з шоком негайно залучіть інтенсивну терапію та команду реперфузії. За NICE, якщо немає протипоказань, почніть безперервну в/в інфузію нефракціонованого гепарину за лікарняним протоколом. Одразу оцініть можливість реперфузії.",
+     "Confirmed PE with shock requires immediate critical care and reperfusion team involvement. Under NICE guidance start continuous IV unfractionated heparin per hospital protocol unless contraindicated. Assess reperfusion options immediately."
+    ],
+    [
+     "За ESC велика травма, операція або травма голови впродовж останніх 3 тижнів є протипоказанням до системного тромболізису. Терміново обговоріть механічну тромбектомію чи хірургічну емболектомію. За стабільної гемодинаміки системний тромболізис рутинно не застосовують.",
+     "ESC lists major trauma, surgery or head injury within the preceding 3 weeks as a contraindication to systemic thrombolysis. Urgently discuss mechanical thrombectomy or surgical embolectomy. Avoid routine systemic thrombolysis in haemodynamically stable PE."
+    ],
+    [
+     "У стабільного пацієнта оцініть клінічну ймовірність. Після значної травми шкали ризику недостатньо надійні, після операції D-димер часто підвищений. За високої підозри або за Wells для ТЕЛА >4 негайно виконайте КТ-ангіографію. За алергії на контраст або CrCl <30 мл/хв розгляньте вентиляційно-перфузійну сцинтиграфію.",
+     "In stable patients assess clinical probability. Major trauma limits prediction scores and surgery often elevates D-dimer. High suspicion or a PE Wells score >4 warrants immediate CTPA. For contrast allergy or CrCl <30 mL/min consider a ventilation–perfusion scan."
+    ],
+    [
+     "Якщо за алгоритмом потрібен D-димер, візьміть зразок до тимчасової лікувальної антикоагуляції. Після її початку негативний результат може бути хибним. За стійкої підозри потрібна візуалізація.",
+     "If the pathway calls for D-dimer, collect it before interim therapeutic anticoagulation. A negative result drawn after treatment starts can be false. Obtain imaging for persistent suspicion."
+    ],
+    [
+     "Якщо дворівнева шкала Wells застосовна й сума ≤4, отримайте високочутливий D-димер у межах 4 год. Негативний результат виключає ТЕЛА в цій групі. За позитивного негайно візуалізуйте легеневі артерії. Якщо показана візуалізація недоступна одразу або D-димер затримується понад 4 год, за прийнятного ризику кровотечі призначте тимчасову лікувальну антикоагуляцію.",
+     "When the two-level Wells pathway applies and the score is ≤4 obtain a high-sensitivity D-dimer within 4 h. A negative result rules out PE in this group. A positive result warrants immediate imaging. If indicated imaging is unavailable immediately or D-dimer is delayed beyond 4 h, offer interim therapeutic anticoagulation when bleeding risk permits."
+    ],
+    [
+     "Перевірте гемостаз і час останньої дози антикоагулянту. За активної кровотечі утримайтеся від антикоагуляції. Після травми голови чи хребта, нещодавньої операції або за епідурального катетера негайно узгодьте тактику з хірургом та анестезіологом. Прискорте обстеження й переведення.",
+     "Check haemostasis and the last anticoagulant dose. Withhold anticoagulation during active bleeding. Head or spinal injury, recent surgery or an epidural catheter requires immediate surgical and anaesthetic review. Expedite imaging and transfer."
+    ],
+    [
+     "До першої лікувальної дози візьміть кров на загальний аналіз із тромбоцитами, показники функції нирок і печінки, ПЧ та АЧТЧ. За відсутности протипоказань не затримуйте показану антикоагуляцію, очікуючи аналізів. Перегляньте результати й скоригуйте лікування в межах 24 год.",
+     "Before therapeutic dosing draw a full blood count with platelets, kidney and liver tests, PT and aPTT. If safe to proceed, do not delay indicated anticoagulation for results. Review and act on results within 24 h."
+    ],
+    [
+     "За підтвердженої ТЕЛА оцініть правий шлуночок, тропонін і потребу в моніторингу. За високої підозри попри негативну КТ-ангіографію узгодьте додаткове обстеження. Після надійного виключення ТЕЛА перевірте наявність ТГВ і скасуйте лише тимчасову терапію без інших показань.",
+     "With confirmed PE assess right ventricular function, troponin and monitoring needs. If suspicion remains high despite negative CTPA discuss further testing. Once PE is reliably excluded check for DVT and stop only interim therapy with no other indication."
+    ]
+   ],
+   "drugs": [],
+   "refs": [
+    [
+     "NICE NG158 · Diagnosis §§1.1–1.2, anticoagulation §§1.3–1.4, reperfusion and filters §§1.6–1.7",
+     "https://www.nice.org.uk/guidance/ng158/chapter/Recommendations"
+    ],
+    [
+     "ASH · Diagnosis of VTE, D-dimer limitations and serial imaging",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC6258916/"
+    ],
+    [
+     "ESC/ERS · Acute PE, figures 4–5 and table 10",
+     "https://doi.org/10.1093/eurheartj/ehz405"
+    ],
+    [
+     "AHA/ACC multisociety guideline 2026 · Adult acute PE, risk assessment, treatment and follow-up",
+     "https://doi.org/10.1016/j.jacc.2025.11.005"
+    ],
+    [
+     "PE prediction after trauma · American Journal of Surgery 2021",
+     "https://pubmed.ncbi.nlm.nih.gov/33608103/"
+    ],
+    [
+     "ASRA · 5th edition, therapeutic apixaban and rivaroxaban around neuraxial procedures",
+     "https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766"
+    ],
+    [
+     "Mohamad et al. · Effect of rivaroxaban on D-dimer testing",
+     "https://pubmed.ncbi.nlm.nih.gov/35687980/"
+    ]
+   ]
+  },
+  {
+   "id": "vte-treatment",
+   "minMonths": 216,
+   "keywords": "ВТЕ ТГВ ТЕЛА венозний тромбоз тромбоемболія антикоагуляція VTE DVT PE venous thrombosis pulmonary embolism anticoagulation апіксабан ривароксабан apixaban rivaroxaban DOAC ПОАК лікування Кліренс епідуральний neuraxial",
+   "title": [
+    "Проксимальний ТГВ або стабільна ТЕЛА · лікування",
+    "Proximal DVT or stable PE · treatment"
+   ],
+   "scope": [
+    "Дорослі від 18 років із підтвердженою ВТЕ без ускладнень, стабільним CrCl ≥30 мл/хв та надійним гемостазом. Нижче наведено дві альтернативи для початку лікування.",
+    "Adults aged ≥18 with confirmed uncomplicated VTE, stable CrCl ≥30 mL/min and secure haemostasis. The two initial treatment options below are alternatives."
+   ],
+   "alert": [
+    "Шок, дихальна недостатність, загроза кінцівці або активна кровотеча потребують негайної спеціалізованої допомоги. За потреби в реперфузії чи терміновій операції не починайте наведені пероральні схеми.",
+    "Shock, respiratory failure, a threatened limb or active bleeding requires emergency specialist care. Do not initiate these oral regimens if reperfusion or urgent surgery is needed."
+   ],
+   "steps": [
+    [
+     "Підтвердьте локалізацію тромбу, оцініть тяжкість ТЕЛА, ризик кровотечі, рану та дренажі. Якщо антикоагуляція протипоказана, терміново обговоріть тимчасовий кава-фільтр і план його видалення. Повторно оцінюйте можливість антикоагуляції.",
+     "Confirm clot location and assess PE severity, bleeding risk, wound and drains. If anticoagulation is contraindicated urgently discuss a retrievable vena cava filter with a removal plan. Reassess when anticoagulation can begin."
+    ],
+    [
+     "Перевірте гемоглобін, тромбоцити, ПЧ, АЧТЧ, печінкові проби та CrCl за Кокрофтом–Ґолтом. За гострого ураження нирок, CrCl <30 мл/хв, маси <50 або >120 кг, активного раку, вагітности, грудного вигодовування чи антифосфоліпідного синдрому потрібен окремий план.",
+     "Check haemoglobin, platelets, PT, aPTT, liver tests and Cockcroft–Gault CrCl. Individualise care for acute kidney injury, CrCl <30 mL/min, weight <50 or >120 kg, active cancer, pregnancy, breastfeeding or antiphospholipid syndrome."
+    ],
+    [
+     "Нейроаксіальний катетер. Не починайте лікувальні дози апіксабану чи ривароксабану з катетером на місці. За ASRA від пункції або видалення катетера до першої післяопераційної лікувальної дози має минути щонайменше 24 год. Після травматичної пункції для апіксабану потрібно щонайменше 48 год. За високого ризику кровотечі інтервал може бути довшим. Негайно погодьте альтернативу з анестезіологом.",
+     "Neuraxial catheter. Do not start therapeutic apixaban or rivaroxaban with a catheter in place. ASRA suggests at least 24 h between needle placement or catheter removal and the first postoperative treatment dose. After traumatic puncture allow at least 48 h for apixaban. High bleeding risk may require longer. Agree an alternative with anaesthesia immediately."
+    ],
+    [
+     "За відсутности протипоказань почніть один препарат у лікувальній дозі. Попередня терапія гепарином для цих схем не обов’язкова. Перевірте час останньої ін’єкції. Якщо лікування вже почато, узгодьте перехід без дублювання доз або повторного початку курсу.",
+     "If eligible start one agent at treatment strength. Neither regimen requires a heparin lead-in. Check the last injection time. If treatment has begun arrange a supervised switch without overlapping doses or restarting the initial course."
+    ],
+    [
+     "Звірте взаємодії, особливо з антиагрегантами, НПЗП, азольними протигрибковими засобами та рифампіцином. Перед випискою запишіть дату зміни дози й перевірте доступність препарату. За кровотечі, травми голови, посилення задишки чи непритомности потрібна невідкладна оцінка.",
+     "Review interactions, particularly antiplatelets, NSAIDs, azole antifungals and rifampicin. Document the dose transition date and ensure supply before discharge. Bleeding, head injury, worsening dyspnoea or syncope warrants emergency assessment."
+    ],
+    [
+     "Після ТЕЛА зв’яжіться з пацієнтом упродовж 1 тижня після виписки. Через 1 місяць від початку пероральної терапії перевірте дотримання схеми та ознаки кровотечі. За стійкої задишки оцініть можливість хронічної тромбоемболічної хвороби.",
+     "After PE arrange contact within 1 week of discharge. Review adherence and bleeding 1 month after starting oral treatment. Investigate persistent dyspnoea for chronic thromboembolic disease."
+    ],
+    [
+     "Лікуйте щонайменше 3 місяці. За неускладненої ВТЕ після великої операції чи травми розгляньте скасування через 3 місяці, лише якщо чинник ризику усунено. За тривалої нерухомости, рецидиву або неспровокованої ВТЕ переоцініть користь подовження та ризик кровотечі.",
+     "Treat for at least 3 months. For uncomplicated VTE after major surgery or trauma consider stopping at 3 months only if the provoking factor has resolved. With persistent immobility, recurrence or unprovoked VTE review the benefit of extension against bleeding risk."
+    ]
+   ],
+   "drugs": [
+    "apixaban",
+    "rivaroxaban"
+   ],
+   "refs": [
+    [
+     "NICE NG158 · Diagnosis §§1.1–1.2, anticoagulation §§1.3–1.4, reperfusion and filters §§1.6–1.7",
+     "https://www.nice.org.uk/guidance/ng158/chapter/Recommendations"
+    ],
+    [
+     "AHA/ACC multisociety guideline 2026 · Adult acute PE, risk assessment, treatment and follow-up",
+     "https://doi.org/10.1016/j.jacc.2025.11.005"
+    ],
+    [
+     "ASRA · 5th edition, therapeutic apixaban and rivaroxaban around neuraxial procedures",
+     "https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766"
+    ],
+    [
+     "NHS SPS · DOAC monitoring and creatinine clearance",
+     "https://sps.nhs.uk/monitorings/doacs-direct-oral-anticoagulants-monitoring/"
+    ],
+    [
+     "ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0"
+    ],
+    [
+     "XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610"
+    ]
+   ]
+  },
+  {
+   "id": "gout-flare",
+   "minMonths": 216,
+   "title": [
+    "Гарячий суглоб · напад подагри",
+    "Hot joint · gout flare"
+   ],
+   "scope": [
+    "Дорослі з гострим артритом нативного суглоба. Для протезованого суглоба застосуйте окремий протокол.",
+    "Adults with acute arthritis in a native joint. Use the separate pathway for a prosthetic joint."
+   ],
+   "keywords": "подагра подагричний артрит кристали моноартрит сечова кислота пункція gout acute arthritis podagra monoarthritis arthrocentesis crystals",
+   "alert": [
+    "Насамперед виключіть септичний артрит. Кристали уратів або відсутність гарячки не виключають інфекції. При підозрі на інфекцію потрібна невідкладна допомога. Не вводьте стероїд у суглоб.",
+    "Exclude septic arthritis first. Urate crystals or absence of fever cannot rule out infection. Suspected infection needs emergency assessment. Withhold intra-articular steroids."
+   ],
+   "steps": [
+    [
+     "Оцініть гемодинаміку, шкіру, рани й недавні втручання. При сепсисі негайно розпочніть реанімаційні заходи й емпіричну антибіотикотерапію. Не чекайте пункції чи переведення.",
+     "Assess haemodynamics, skin, wounds and recent procedures. In sepsis start resuscitation and empirical antibiotics immediately. Do not wait for aspiration or transfer."
+    ],
+    [
+     "При підозрі на інфекцію без сепсису терміново аспіруйте рідину до антибіотиків. Пріоритет має посів, далі лейкоцити з формулою й кристали. Додайте фарбування за Грамом і посіви крові при гарячці або підозрі на бактеріємію. Після забору матеріалу розпочніть емпіричні антибіотики. Якщо пункція недоступна, негайно організуйте переведення.",
+     "If infection is suspected without sepsis, aspirate urgently before antibiotics. Prioritise culture, then differential cell count and crystals. Include Gram stain and obtain blood cultures for fever or suspected bacteraemia. Start empirical antibiotics after sampling. Arrange immediate transfer if aspiration is unavailable."
+    ],
+    [
+     "Якщо діягноз подагри сумнівний, шукайте кристали в аспіраті. Якщо пункція неможлива, розгляньте УЗД або двоенергетичну КТ. При рівні уратів <360 мкмоль/л повторіть аналіз через ≥2 тижні після стихання нападу.",
+     "When gout is uncertain, look for crystals in aspirate. If aspiration is impractical, consider ultrasound or dual-energy CT. For serum urate <360 µmol/L repeat testing ≥2 weeks after resolution."
+    ],
+    [
+     "Після виключення інфекції почніть лікування рано. Оберіть низькодозовий колхіцин, один НПЗП або короткий курс перорального стероїду. За поліартриту з протипоказаннями до НПЗП розгляньте преднізолон із контролем глікемії.",
+     "Once infection is excluded, treat early. Choose low-dose colchicine, one NSAID or a short course of oral steroid. For polyarthritis with NSAID contraindications, consider prednisolone with glucose monitoring."
+    ],
+    [
+     "До призначення перевірте функцію нирок, антикоагулянти й взаємодії колхіцину, зокрема з кларитроміцином. При тяжкій нирковій недостатності уникайте НПЗП і стандартної схеми колхіцину. При прийманні НПЗП розгляньте гастропротекцію.",
+     "Check renal function, anticoagulants and colchicine interactions, especially clarithromycin. Avoid NSAIDs and standard colchicine dosing in severe renal impairment. Consider gastroprotection with oral NSAIDs."
+    ],
+    [
+     "Продовжуйте раніше призначену уратознижувальну терапію за відсутности токсичности. При погіршенні, гарячці чи відсутності відповіді терміново повторно оцініть ризик інфекції. Після стихання нападу обговоріть профілактику рецидивів.",
+     "Continue established urate-lowering therapy unless toxicity develops. Worsening, fever or lack of response warrants urgent reassessment for infection. Review prevention after the flare."
+    ]
+   ],
+   "drugs": [
+    "colchicine",
+    "naproxen",
+    "prednisolone",
+    "indomethacin",
+    "omeprazole"
+   ],
+   "refs": [
+    [
+     "EBJIS · SANJO 2023 · Diagnosis and timing of antibiotics",
+     "https://jbji.copernicus.org/articles/8/29/2023/"
+    ],
+    [
+     "NICE NG219 · Gout · §§1.1–1.6",
+     "https://www.nice.org.uk/guidance/ng219/chapter/Recommendations"
+    ],
+    [
+     "ACR 2020 · Gout · Tables 1–4",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC10563586/"
+    ],
+    [
+     "EULAR · Gout flares · Recommendations 1–3",
+     "https://ard.bmj.com/content/76/1/29"
+    ],
+    [
+     "AGS Beers Criteria 2023 · Indomethacin",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC12478568/"
+    ]
+   ]
+  },
+  {
+   "id": "gout-ult",
+   "minMonths": 216,
+   "title": [
+    "Подагра · зниження рівня уратів",
+    "Gout · urate-lowering therapy"
+   ],
+   "scope": [
+    "Дорослі з підтвердженою подагрою. Тривала профілактика нападів і ушкодження суглобів.",
+    "Adults with established gout. Long-term prevention of flares and joint damage."
+   ],
+   "keywords": "подагра урати тофуси гіперурикемія сечова кислота уратознижувальна терапія ULT gout tophi uric acid hyperuricaemia",
+   "alert": [
+    "Новий висип при прийманні алопуринолу потребує негайного скасування препарату й термінового огляду. Фебуксостат протипоказаний з азатіоприном або меркаптопурином. Для алопуринолу така комбінація потребує спеціалізованої корекції.",
+    "Stop allopurinol immediately for a new rash and assess urgently. Febuxostat is contraindicated with azathioprine or mercaptopurine. Allopurinol with either requires specialist dose adjustment."
+   ],
+   "steps": [
+    [
+     "За ACR розпочніть терапію за наявности тофусів, спричиненого подагрою ушкодження суглоба на знімках або ≥2 нападів на рік. Після першого нападу обговоріть лікування при ХХН ≥3 стадії, уратах >9 мг/дл або сечокам’яній хворобі.",
+     "ACR recommends treatment for tophi, imaging evidence of gout damage or ≥2 attacks per year. After a first flare discuss therapy if CKD stage ≥3, urate >9 mg/dL or urinary stones are present."
+    ],
+    [
+     "До першої дози визначте урати, рШКФ, показники крові й печінкові проби. Перед алопуринолом розгляньте HLA-B*58:01 для осіб китайського походження з етнічної групи хань, корейського чи тайського походження та афроамериканців.",
+     "Check urate, eGFR, blood count and liver tests before treatment. Consider HLA-B*58:01 testing before allopurinol in people of Han Chinese, Korean or Thai ancestry and African Americans."
+    ],
+    [
+     "За NICE зазвичай починайте через 2–4 тижні після стихання нападу. При частих нападах можна розпочати під час загострення з протизапальним лікуванням. Перший вибір за ACR — алопуринол із низької дози з урахуванням рШКФ.",
+     "NICE usually advises starting 2–4 weeks after resolution. With frequent flares, initiation during a treated flare is possible. ACR prefers low-dose allopurinol adjusted for eGFR."
+    ],
+    [
+     "За наявного серцево-судинного захворювання віддайте перевагу алопуринолу. За інструкцією США фебуксостат застосовуйте при неефективності повністю титрованого алопуринолу, непереносності чи протипоказаннях. При новій судинній події перегляньте вибір.",
+     "Prefer allopurinol in cardiovascular disease. US labelling reserves febuxostat for failure of fully titrated allopurinol, intolerance or unsuitability. Reconsider febuxostat after a new vascular event."
+    ],
+    [
+     "За ACR передбачте протизапальну профілактику на 3–6 місяців, за повторних нападів довше. Для колхіцину перевірте функцію нирок і печінки та взаємодії. Проривний напад лікуйте окремо.",
+     "ACR advises anti-inflammatory prophylaxis for 3–6 months, longer with persistent flares. Check renal and hepatic function and interactions before colchicine. Treat breakthrough attacks separately."
+    ],
+    [
+     "Ціль — урати <360 мкмоль/л (<6 мг/дл). При тофусах, хронічному подагричному артриті чи частих нападах попри досягнуту ціль NICE пропонує розглянути <300 мкмоль/л (<5 мг/дл).",
+     "Target serum urate <360 µmol/L (<6 mg/dL). With tophi, chronic gouty arthritis or frequent flares despite target, NICE suggests considering <300 µmol/L (<5 mg/dL)."
+    ],
+    [
+     "Під час титрування за NICE перевіряйте урати щомісяця. У картках окремо наведено схеми США. Дотримуйтеся одного графіка. Після стабілізації розгляньте щорічний контроль. Терапія зазвичай пожиттєва.",
+     "During NICE titration check urate monthly. The drug cards separately describe US labelling. Follow one schedule. Once stable consider annual monitoring. Treatment is usually lifelong."
+    ]
+   ],
+   "drugs": [
+    "allopurinol",
+    "febuxostat",
+    "colchicine"
+   ],
+   "refs": [
+    [
+     "ACR 2020 · Gout · Tables 1–4",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC10563586/"
+    ],
+    [
+     "NICE NG219 · Gout · §§1.1–1.6",
+     "https://www.nice.org.uk/guidance/ng219/chapter/Recommendations"
+    ],
+    [
+     "DailyMed · Uloric · Boxed warning, §§1–5, 8.6–8.7",
+     "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=54de10ef-fe5f-4930-b91d-6bbb04c664bd&type=display"
+    ],
+    [
+     "DailyMed · Allopurinol §§2.1–2.3, 2.6 Table 1, 5, 7",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=005048dd-844f-468c-bf56-1a09727e3477"
+    ]
+   ]
+  },
+  {
+   "id": "knee-oa",
+   "minMonths": 216,
+   "title": [
+    "Гонартроз · від вправ до ендопротезування",
+    "Knee osteoarthritis · exercise to arthroplasty"
+   ],
+   "scope": [
+    "Дорослі з болем у коліні під час навантаження. Мета лікування — відновлення ходьби й повсякденної активности.",
+    "Adults with activity-related knee pain. Aim to restore walking and daily function."
+   ],
+   "keywords": "гонартроз артроз остеоартроз коліна колінного суглоба коліно ендопротезування ін’єкції knee OA osteoarthritis gonarthrosis arthroplasty TKA",
+   "alert": [
+    "Раптово гаряче набрякле коліно потребує термінового виключення інфекції. За підозри на інфекцію не вводьте стероїд. Недавня травма або швидка деформація потребують окремого обстеження.",
+    "An acutely hot swollen knee requires urgent assessment for infection. Withhold steroid injection if infection is suspected. Evaluate recent trauma or rapidly progressive deformity separately."
+   ],
+   "steps": [
+    [
+     "У віці ≥45 років за наявности болю при навантаженні й відсутности ранкової скутости або її тривалости ≤30 хв типовий діягноз клінічний. Візуалізацію призначайте при нетиповій картині чи підозрі на іншу патологію.",
+     "At age ≥45 years with activity-related pain and absent morning stiffness or stiffness lasting ≤30 min, typical disease is a clinical diagnosis. Image atypical presentations or suspected alternative pathology."
+    ],
+    [
+     "Зафіксуйте дистанцію ходьби, здатність підводитися зі стільця й долати сходи. Почніть із доступних вправ для чотириголового м’яза, вставання зі стільця та ходьби. Поступово збільшуйте навантаження за переносністю. За потреби залучіть фізичного терапевта.",
+     "Record walking distance, chair rise and stair function. Start with quadriceps exercises, sit-to-stand and walking. Progress as tolerated, with physiotherapy if needed."
+    ],
+    [
+     "При надмірній масі тіла запропонуйте підтримку для її зниження. За потреби доберіть тростину. Для полегшення руху спочатку запропонуйте місцевий НПЗП.",
+     "Offer weight management support if overweight and a walking stick when needed. For pain limiting activity, offer a topical NSAID first."
+    ],
+    [
+     "Якщо місцеве лікування неприйнятне або не допомагає, розгляньте короткий курс одного перорального НПЗП з гастропротекцією. До початку оцініть ризики кровотечі, серцево-судинних і ниркових ускладнень. Не призначайте сильних опіоїдів.",
+     "If topical treatment is unsuitable or insufficient, consider a short course of one oral NSAID with gastroprotection. Assess bleeding, cardiovascular and renal risks first. Avoid strong opioids."
+    ],
+    [
+     "Повторно оцініть ходьбу, сходи й переносність вправ у погоджений термін. При тривалому прийманні НПЗП усередину розгляньте перевірку креатиніну й показників крові впродовж 2 тижнів, тиску — 4 тижнів від початку або зміни дози.",
+     "Reassess walking, stairs and exercise tolerance at an agreed review. For ongoing oral NSAIDs consider creatinine and blood count within 2 weeks and blood pressure within 4 weeks of starting or changing dose."
+    ],
+    [
+     "Якщо інші засоби неприйнятні або біль заважає вправам, після виключення інфекції розгляньте асептичне внутрішньосуглобове введення стероїду. Полегшення зазвичай триває 2–10 тижнів. При діабеті контролюйте глікемію особливо в дні 1–3. Перед ендопротезуванням залиште інтервал ≥3 місяці.",
+     "If other options are unsuitable or pain prevents exercise, consider an aseptic intra-articular steroid injection after excluding infection. Relief usually lasts 2–10 weeks. In diabetes monitor glucose particularly on days 1–3. Allow ≥3 months before arthroplasty."
+    ],
+    [
+     "При істотному погіршенні якости життя через біль, обмеження функції чи прогресування деформації та неефективності або неприйнятності консервативної терапії скеруйте на оцінку щодо ендопротезування. Вік чи ІМТ самі по собі не виключають скерування. Артроскопічне промивання при ізольованому артрозі не показане.",
+     "Refer for arthroplasty assessment if pain, disability or progressive deformity substantially impairs quality of life and non-operative care has failed or is unsuitable. Age or BMI alone should not block referral. Avoid arthroscopic lavage for isolated osteoarthritis."
+    ]
+   ],
+   "drugs": [
+    "diclofenac",
+    "naproxen",
+    "omeprazole",
+    "triamcinolone"
+   ],
+   "refs": [
+    [
+     "NICE NG226 · Osteoarthritis · §§1.1–1.7",
+     "https://www.nice.org.uk/guidance/ng226/chapter/Recommendations"
+    ],
+    [
+     "EULAR · Intra-articular therapies · Table 1",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC8458067/"
+    ],
+    [
+     "NHS Specialist Pharmacy Service · NSAID monitoring",
+     "https://sps.nhs.uk/monitorings/nsaids-monitoring/"
+    ],
+    [
+     "EBJIS · SANJO 2023 · Diagnosis and timing of antibiotics",
+     "https://jbji.copernicus.org/articles/8/29/2023/"
+    ],
+    [
+     "Royal Berkshire NHS · Knee osteoarthritis exercises",
+     "https://www.royalberkshire.nhs.uk/media/xqcleqge/osteoarthritis-of-the-knee_dec23.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "decolonisation",
+   "title": [
+    "Носійство S. aureus перед ортопедичною операцією",
+    "S. aureus carriage before orthopaedic surgery"
+   ],
+   "minMonths": 216,
+   "keywords": "деколонізація ендопротезування стафілокок MRSA MSSA SSI arthroplasty decolonization decolonisation",
+   "scope": [
+    "Дорослі з підтвердженим назальним носійством MSSA або MRSA перед плановим втручанням, зокрема ендопротезуванням.",
+    "Adults with documented nasal MSSA or MRSA carriage before elective surgery, including arthroplasty."
+   ],
+   "alert": [
+    "Деколонізація не замінює системної антибіотикопрофілактики. За ознак активної інфекції окремо оцініть вогнище й термін планової імплантації.",
+    "Decolonisation does not replace systemic prophylaxis. Active infection requires separate evaluation and review of elective implant timing."
+   ],
+   "steps": [
+    [
+     "Перевірте результат мазка. З’ясуйте попереднє носійство MRSA, вплив мупіроцину й алергію на антисептики. За невідомого статусу дотримуйтесь місцевої програми скринінгу.",
+     "Check the swab result. Review prior MRSA carriage, mupirocin exposure and antiseptic allergy. Follow local screening policy if status is unknown."
+    ],
+    [
+     "Узгодьте дати. Для комбінованої схеми CDC заплануйте назальний мупіроцин протягом 5 днів перед днем операції та щоденне миття хлоргексидином до 5 днів.",
+     "Set dates. For the combined CDC regimen schedule nasal mupirocin for the 5 days before the operation and daily chlorhexidine washing for up to 5 days."
+    ],
+    [
+     "Покажіть пацієнтові обидві форми. Назальна мазь і мийний засіб мають різні місця нанесення. Якщо хлоргексидин протипоказаний, узгодьте схему без нього з командою інфекційного контролю.",
+     "Demonstrate both products. The nasal ointment and wash go on different sites. For chlorhexidine contraindications agree a regimen without it with infection prevention staff."
+    ],
+    [
+     "У день операції перевірте виконання курсу та стан шкіри. Якщо потрібно видалити волосся, використайте машинку з одноразовою головкою. Не голіть лезом.",
+     "On the day of surgery check adherence and skin condition. If hair removal is necessary, use clippers with a disposable head. Avoid shaving."
+    ],
+    [
+     "Передайте статус MRSA операційній команді. Звірте місцеву антибіотикопрофілактику, алергію та час введення. Неповний курс обговоріть із відповідальним хірургом.",
+     "Tell the theatre team about MRSA. Review local antibiotic prophylaxis, allergy and timing. Discuss incomplete courses with the operating surgeon."
+    ],
+    [
+     "Не повторюйте курси автоматично. При стійкому носійстві перевірте дотримання схеми й обговоріть з мікробіологом резистентність та потребу повторного мазка.",
+     "Avoid automatic repeat courses. For persistent carriage check adherence and discuss resistance and repeat sampling with microbiology."
+    ]
+   ],
+   "drugs": [
+    "mupirocin",
+    "chlorhexidine-wash"
+   ],
+   "refs": [
+    [
+     "WHO · SSI prevention in S. aureus carriers",
+     "https://cdn.who.int/media/docs/default-source/integrated-health-services-%28ihs%29/ssi/fact-sheet-staphylococcus-web.pdf"
+    ],
+    [
+     "CDC · S. aureus prevention in acute care, high-risk surgery",
+     "https://www.cdc.gov/staphylococcus-aureus/hcp/prevent-in-acute-care-facilities/"
+    ],
+    [
+     "NICE NG125 · Prevention before surgery",
+     "https://www.nice.org.uk/guidance/ng125/chapter/Recommendations"
+    ],
+    [
+     "Bactroban Nasal 2% · SmPC §§4.1–4.5",
+     "https://www.medicines.org.uk/emc/product/1155/smpc"
+    ],
+    [
+     "Hibiclens 4% · DailyMed, warnings and skin cleansing",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=424b8852-87c2-4b53-abab-838c46034a79"
+    ]
+   ]
+  },
+  {
+   "id": "ponv",
+   "title": [
+    "Післяопераційна нудота та блювання",
+    "Postoperative nausea and vomiting"
+   ],
+   "minMonths": 216,
+   "keywords": "післяопераційне блювання антиеметики ПОНБ профілактика апфель апфеля PONV Apfel rescue nausea vomiting prophylaxis",
+   "scope": [
+    "Дорослі. Оцініть ризик перед операцією та перевірте попередні дози перед лікуванням у палаті пробудження.",
+    "Adults. Assess risk before surgery and check previous doses before rescue in recovery."
+   ],
+   "alert": [
+    "При порушенні свідомости, гіпоксії, гіпотензії або підозрі на аспірацію спершу забезпечте прохідність дихальних шляхів і терміново залучіть анестезіолога.",
+    "With impaired consciousness, hypoxia, hypotension or suspected aspiration, prioritise airway protection and urgent anaesthetic review."
+   ],
+   "steps": [
+    [
+     "Оцініть ризик за Apfel. Перевірте анамнез післяопераційного блювання або захитування, куріння, стать і план післяопераційного знеболення опіоїдами.",
+     "Assess Apfel risk. Review previous postoperative nausea or vomiting or motion sickness, smoking, sex and planned postoperative opioids."
+    ],
+    [
+     "Зменште потребу в опіоїдах. Розгляньте регіонарне знеболення, мультимодальну аналгезію та за показаннями в/в анестезію пропофолом. Підтримуйте належну гідратацію.",
+     "Reduce opioid requirements. Consider regional analgesia, multimodal pain relief and propofol-based IV anaesthesia when appropriate. Maintain adequate hydration."
+    ],
+    [
+     "Узгодьте профілактику з анестезіологом. При помірному або високому ризику оберіть 2–3 препарати різних класів з огляду на протипоказання. Доступний варіант — дексаметазон та ондансетрон. При діабеті контролюйте глікемію.",
+     "Plan prophylaxis with anaesthesia. For moderate or high risk choose 2–3 different classes after checking contraindications. Dexamethasone with ondansetron is an accessible option. Monitor glucose in diabetes."
+    ],
+    [
+     "При симптомах перегляньте карту анестезії. Перевірте час введення, опіоїди, оксигенацію, гемодинаміку та біль. Здуття, виражений біль у животі чи затримка газів потребують оцінки кишкової непрохідности.",
+     "If symptoms develop review the anaesthetic chart. Check timing, opioids, oxygenation, haemodynamics and pain. Distension, marked abdominal pain or absent flatus warrants evaluation for obstruction."
+    ],
+    [
+     "Для лікування оберіть інший клас. Після ондансетрону не замінюйте його палоносетроном. Перевірте QT, взаємодії та електроліти. Якщо профілактики не було, звірте часові межі в картці ондансетрону.",
+     "Use a different class for rescue. Do not switch from ondansetron to palonosetron. Review QT, interactions and electrolytes. Without prophylaxis check the timing limits in the ondansetron card."
+    ],
+    [
+     "Повторно оцініть стан до переведення або виписки. За стійкого блювання перевірте баланс рідини й електроліти, перегляньте причину з анестезіологом. Передайте час останньої дози наступній зміні.",
+     "Reassess before transfer or discharge. For persistent vomiting review fluid balance, electrolytes and the cause with anaesthesia. Hand over the timing of the last dose."
+    ]
+   ],
+   "drugs": [
+    "dexamethasone",
+    "ondansetron",
+    "palonosetron",
+    "aprepitant",
+    "amisulpride-iv"
+   ],
+   "refs": [
+    [
+     "PONV guidance 2025 · recommendations 2.1, 12.2, 21.1",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC13001765/"
+    ],
+    [
+     "PONV rescue · Anesth Analg 2022, systematic review",
+     "https://pubmed.ncbi.nlm.nih.gov/36048730/"
+    ],
+    [
+     "DailyMed · Ondansetron injection · §2.2, Table 1, §§8.6–8.7",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d62cd60b-f87e-4825-bead-1d18bbc4e480"
+    ],
+    [
+     "BARHEMSYS · DailyMed §§1–5, 7, 12.3",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ab23bc6e-b6a8-165f-e053-2a95a90ab144"
+    ],
+    [
+     "Palonosetron injection · DailyMed §§1–5, 7, 12.3",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee6f6f94-1ca7-481e-9909-b19ae64e80c2"
+    ],
+    [
+     "EMEND · DailyMed §§2.2–2.5, 4–5, 7",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db16d6b9-3b89-431d-97f9-9b4a8300e913"
+    ]
+   ]
   }
  ],
  "figures": {
@@ -11452,6 +13860,148 @@ globalThis.medCatalog={
     ]
    },
    "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 206\" width=\"360\" height=\"206\"><path d=\"M0 0H360V206H0Z\" fill=\"#F2F7F6\" /><path d=\"M180 16V190\" fill=\"none\" stroke=\"#A0BDBB\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M12 119l37 -30q7 -11 3 -27q-1 -16 17 -16q-8 27 0 54q-10 1 -16 -3l-41 30Z\" fill=\"#FFF6DF\" stroke=\"#153D48\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M69 46q-8 27 0 54\" fill=\"none\" stroke=\"#08776F\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M79 53c15 -24 48 -19 57 1q16 -1 18 17q0 22 -10 27q-9 4 -18 3c-31 20 -69 -14 -47 -48Z\" fill=\"#FFF6DF\" stroke=\"#153D48\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M87 57q19 -24 43 3q18 -2 14 28q-3 7 -20 6q-13 10 -30 1q-20 -16 -7 -38Z\" fill=\"#F2DFB7\" /><path d=\"M79 53q-16 23 4 42\" fill=\"none\" stroke=\"#08776F\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M24 73h8m6 0h8m6 0h8m6 0h8m6 0h8m6 0h8m6 0h8m6 0h8m6 0h8m6 0h8\" fill=\"none\" stroke=\"#456772\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M102 73a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z\" fill=\"#08776F\" /><path d=\"M192 119l37 -30q7 -11 3 -27q-1 -16 17 -16q-8 27 0 54q-10 1 -16 -3l-41 30Z\" fill=\"#FFF6DF\" stroke=\"#153D48\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M249 46q-8 27 0 54\" fill=\"none\" stroke=\"#08776F\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M259 113c15 -24 48 -19 57 1q16 -1 18 17q0 22 -10 27q-9 4 -18 3c-31 20 -69 -14 -47 -48Z\" fill=\"#FFF6DF\" stroke=\"#153D48\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M267 117q19 -24 43 3q18 -2 14 28q-3 7 -20 6q-13 10 -30 1q-20 -16 -7 -38Z\" fill=\"#F2DFB7\" /><path d=\"M259 113q-16 23 4 42\" fill=\"none\" stroke=\"#AF3F2B\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M204 73h8m6 0h8m6 0h8m6 0h8m6 0h8m6 0h8m6 0h8m6 0h8m6 0h8m6 0h8\" fill=\"none\" stroke=\"#456772\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M282 133a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z\" fill=\"#AF3F2B\" /><path d=\"M286 76V118L279 111M286 118L293 111\" fill=\"none\" stroke=\"#AF3F2B\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M43 34L68 55\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M43 34L68 55\" fill=\"none\" stroke=\"#153D48\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M19 27a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z\" fill=\"#153D48\" stroke=\"#FFFFFF\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M32 27m-3 -3l3 -3v12m-3 0h6\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M120 150L106 80\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M120 150L106 80\" fill=\"none\" stroke=\"#153D48\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M108 163a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z\" fill=\"#153D48\" stroke=\"#FFFFFF\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M121 163m-4 -3c1 -5 8 -4 8 0c0 3 -6 6 -8 9h8\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M245 173L282 138\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M245 173L282 138\" fill=\"none\" stroke=\"#153D48\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M221 180a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z\" fill=\"#153D48\" stroke=\"#FFFFFF\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M234 180m-4 -5q8 -3 7 2q0 3 -4 3q5 0 5 3q0 5 -8 2\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /></svg>"
+  ],
+  "compartment": [
+   {
+    "id": "guide_leg",
+    "title": {
+     "uk": "Поперечний зріз гомілки",
+     "en": "Cross-section of the leg"
+    },
+    "alt": {
+     "uk": "Спереду — вгорі. Великогомілкова кістка ліворуч на схемі, малогомілкова праворуч. Глибоке заднє ложе лежить між кістками та поверхневим заднім ложем.",
+     "en": "Anterior is up. The tibia is on the left of the diagram and the fibula on the right. The deep posterior compartment lies between the bones and the superficial posterior compartment."
+    },
+    "legend": [
+     {
+      "uk": "Переднє ложе",
+      "en": "Anterior compartment"
+     },
+     {
+      "uk": "Бічне ложе",
+      "en": "Lateral compartment"
+     },
+     {
+      "uk": "Глибоке заднє ложе",
+      "en": "Deep posterior compartment"
+     },
+     {
+      "uk": "Поверхневе заднє ложе",
+      "en": "Superficial posterior compartment"
+     }
+    ],
+    "markers": [
+     [
+      0.513889,
+      0.232759
+     ],
+     [
+      0.877778,
+      0.362069
+     ],
+     [
+      0.508333,
+      0.525862
+     ],
+     [
+      0.369444,
+      0.771552
+     ]
+    ]
+   },
+   "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 232\" width=\"360\" height=\"232\"><path d=\"M0 0H360V232H0Z\" fill=\"#F2F7F6\" /><path d=\"M78 65Q103 11 165 9Q248 7 282 70Q313 128 274 183Q237 228 168 224Q102 221 73 169Q50 116 78 65Z\" fill=\"#F1C09D\" stroke=\"#955744\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M85 68Q109 20 163 18Q240 15 274 74Q302 128 266 177Q232 218 168 214Q105 213 81 163Q60 123 85 68Z\" fill=\"#D3DBD1\" stroke=\"#153D48\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M79 106Q112 111 153 136Q219 158 277 124Q280 203 195 213Q126 225 86 168Q70 140 79 106Z\" fill=\"#83BDAB\" stroke=\"#153D48\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M87 154Q117 128 168 180Q210 146 267 159Q240 206 186 208Q116 213 87 154Z\" fill=\"#5B9E91\" /><path d=\"M83 139Q115 115 164 160Q209 132 270 145M87 153Q120 128 168 180Q210 146 267 159M168 180Q165 193 171 211M98 160Q130 166 157 196M186 196Q218 165 252 166\" fill=\"none\" stroke=\"#D2EEE4\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M134 23Q212 3 254 49L237 95L218 100L155 79Z\" fill=\"#6FC3D6\" stroke=\"#153D48\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M151 30Q164 60 154 74M208 25Q226 58 212 91M221 34Q237 55 223 83M163 26L170 46\" fill=\"none\" stroke=\"#3C889B\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M254 49Q286 77 283 115L276 129L239 119L235 96Z\" fill=\"#EBA360\" stroke=\"#153D48\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M261 66Q253 88 251 113M269 78L265 115\" fill=\"none\" stroke=\"#B46B39\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M78 105L130 77L155 79L226 100L239 118L276 129Q235 158 169 148Q108 128 78 111Z\" fill=\"#AF9ACB\" stroke=\"#153D48\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M110 106L124 122M127 99L149 136M149 96L168 125M195 99L215 146M207 104L229 140\" fill=\"none\" stroke=\"#8067A5\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M123 29Q131 21 138 27L161 77Q166 86 154 90L91 99Q75 98 82 83Z\" fill=\"#FFF6DF\" stroke=\"#695848\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M128 42Q132 35 136 42L151 75Q153 80 144 80L101 89Q94 89 98 82Z\" fill=\"#D6AC80\" stroke=\"#BB906C\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M108 82L132 49L141 73Z M117 68L143 74L127 60L119 81\" fill=\"none\" stroke=\"#FBE0B4\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M229 91Q246 90 247 106Q246 121 232 123Q212 116 217 100Z\" fill=\"#FFF6DF\" stroke=\"#695848\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M225 107a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z\" fill=\"#D6AC80\" /><path d=\"M172 54a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z\" fill=\"#153D48\" stroke=\"#FFFFFF\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M185 54m-3 -3l3 -3v12m-3 0h6\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M303 84H289L267 97\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M303 84H289L267 97\" fill=\"none\" stroke=\"#153D48\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M303 84a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z\" fill=\"#153D48\" stroke=\"#FFFFFF\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M316 84m-4 -3c1 -5 8 -4 8 0c0 3 -6 6 -8 9h8\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M170 122a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z\" fill=\"#153D48\" stroke=\"#FFFFFF\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M183 122m-4 -5q8 -3 7 2q0 3 -4 3q5 0 5 3q0 5 -8 2\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M120 179a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z\" fill=\"#153D48\" stroke=\"#FFFFFF\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M133 179m2 6v-12l-7 8h10\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /></svg>"
+  ],
+  "arterial-injury": [
+   {
+    "id": "guide_shunt",
+    "title": {
+     "uk": "Тимчасове відновлення кровоплину",
+     "en": "Temporary restoration of flow"
+    },
+    "alt": {
+     "uk": "Стрілки показують, як кров проходить через шунт з проксимального відрізка артерії в дистальний. Схема пояснює принцип, без деталей фіксації шунта.",
+     "en": "Arrows show blood flowing through the shunt from the proximal arterial segment to the distal one. This schematic omits shunt fixation details."
+    },
+    "legend": [
+     {
+      "uk": "Проксимальний відрізок артерії",
+      "en": "Proximal arterial segment"
+     },
+     {
+      "uk": "Тимчасовий шунт",
+      "en": "Temporary shunt"
+     },
+     {
+      "uk": "Дистальний відрізок артерії",
+      "en": "Distal arterial segment"
+     }
+    ],
+    "markers": [
+     [
+      0.127778,
+      0.83908
+     ],
+     [
+      0.5,
+      0.12069
+     ],
+     [
+      0.869444,
+      0.83908
+     ]
+    ]
+   },
+   "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 174\" width=\"360\" height=\"174\"><path d=\"M0 0H360V174H0Z\" fill=\"#F2F7F6\" /><path d=\"M17 75q55 4 99 0v44q-47 -4 -99 0Z\" fill=\"#BB5655\" stroke=\"#833940\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M17 80q50 3 99 0v34q-49 -3 -99 0Z\" fill=\"#F39282\" /><path d=\"M17 86q50 3 99 0v22q-48 -3 -99 0Z\" fill=\"#FFF2DC\" /><path d=\"M17 86q50 3 99 0M17 108q50 -3 99 0\" fill=\"none\" stroke=\"#953D42\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M244 75q55 4 99 0v44q-47 -4 -99 0Z\" fill=\"#BB5655\" stroke=\"#833940\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M244 80q50 3 99 0v34q-49 -3 -99 0Z\" fill=\"#F39282\" /><path d=\"M244 86q50 3 99 0v22q-48 -3 -99 0Z\" fill=\"#FFF2DC\" /><path d=\"M244 86q50 3 99 0M244 108q50 -3 99 0\" fill=\"none\" stroke=\"#953D42\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M76 97H110C141 97 144 55 180 55S219 97 250 97H284\" fill=\"none\" stroke=\"#134E61\" stroke-width=\"24\" stroke-linecap=\"butt\" stroke-linejoin=\"round\" /><path d=\"M76 97H110C141 97 144 55 180 55S219 97 250 97H284\" fill=\"none\" stroke=\"#54ABAF\" stroke-width=\"20\" stroke-linecap=\"butt\" stroke-linejoin=\"round\" /><path d=\"M76 97H110C141 97 144 55 180 55S219 97 250 97H284\" fill=\"none\" stroke=\"#E7F9F6\" stroke-width=\"13\" stroke-linecap=\"butt\" stroke-linejoin=\"round\" /><path d=\"M26 97h22m-5 -4l5 4l-5 4\" fill=\"none\" stroke=\"#A62B30\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M85 97h22m-5 -4l5 4l-5 4\" fill=\"none\" stroke=\"#A62B30\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M168 55h22m-5 -4l5 4l-5 4\" fill=\"none\" stroke=\"#A62B30\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M250 97h22m-5 -4l5 4l-5 4\" fill=\"none\" stroke=\"#A62B30\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M308 97h22m-5 -4l5 4l-5 4\" fill=\"none\" stroke=\"#A62B30\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M46 133V113\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M46 133V113\" fill=\"none\" stroke=\"#153D48\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M33 146a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z\" fill=\"#153D48\" stroke=\"#FFFFFF\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M46 146m-3 -3l3 -3v12m-3 0h6\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M180 34V44\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M180 34V44\" fill=\"none\" stroke=\"#153D48\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M167 21a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z\" fill=\"#153D48\" stroke=\"#FFFFFF\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M180 21m-4 -3c1 -5 8 -4 8 0c0 3 -6 6 -8 9h8\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M313 133V113\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M313 133V113\" fill=\"none\" stroke=\"#153D48\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M300 146a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z\" fill=\"#153D48\" stroke=\"#FFFFFF\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M313 146m-4 -5q8 -3 7 2q0 3 -4 3q5 0 5 3q0 5 -8 2\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /></svg>"
+  ],
+  "hip-fracture": [
+   {
+    "id": "guide_hip_neck",
+    "title": {
+     "uk": "Де переривається контур шийки",
+     "en": "Where the neck contour breaks"
+    },
+    "alt": {
+     "uk": "Пряма проєкція лівої стегнової кістки. Червона лінія під головкою перетинає обидва контури шийки. Зеленим виділено краї, уздовж яких слід шукати зміщення.",
+     "en": "AP view of the left femur. The red subcapital line crosses both neck cortices. The green contours guide assessment of displacement."
+    },
+    "legend": [
+     {
+      "uk": "Головка стегнової кістки",
+      "en": "Femoral head"
+     },
+     {
+      "uk": "Підголовкова лінія перелому",
+      "en": "Subcapital fracture line"
+     },
+     {
+      "uk": "Нижній контур шийки",
+      "en": "Inferior neck cortex"
+     },
+     {
+      "uk": "Великий вертлюг",
+      "en": "Greater trochanter"
+     }
+    ],
+    "markers": [
+     [
+      0.12778,
+      0.24464
+     ],
+     [
+      0.50556,
+      0.07725
+     ],
+     [
+      0.18056,
+      0.71674
+     ],
+     [
+      0.85278,
+      0.38197
+     ]
+    ]
+   },
+   "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 233\" width=\"360\" height=\"233\"><path d=\"M0 0H360V233H0Z\" fill=\"#F2F7F6\" /><path d=\"M192.3 224.1L190.95 220.05Q190.95 202.5 181.5 198.45C172.05 194.4 165.3 189 168 179.55L173.4 166.05C178.8 151.2 166.65 129.6 147.75 110.7Q143.7 106.65 135.6 108C111.3 112.05 89.7 97.2 84.3 75.6C77.55 49.95 92.4 25.65 116.7 20.25C139.65 14.85 165.3 28.35 169.35 54Q170.7 66.15 182.85 75.6L195 83.7Q205.8 90.45 211.2 82.35C216.6 71.55 217.95 59.4 228.75 59.4C242.25 58.05 243.6 72.9 250.35 79.65C262.5 89.1 259.8 109.35 254.4 122.85C246.3 141.75 243.6 160.65 243.6 179.55L242.25 224.1Z\" fill=\"#FFF6DF\" stroke=\"#906B4E\" stroke-width=\"2.23\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M193.65 224.1L192.3 206.55Q190.95 195.75 177.45 193.05L185.55 179.55C193.65 160.65 182.85 133.65 155.85 113.4Q184.2 124.2 199.05 153.9C208.5 175.5 200.4 211.95 203.1 224.1Z\" fill=\"#ECD4A8\" /><path d=\"M228.75 224.1L230.1 202.5C230.1 160.65 230.1 153.9 240.9 130.95C249 113.4 258.45 97.2 249 86.4Q262.5 95.85 251.7 125.55Q240.9 151.2 240.9 184.95L240.9 224.1Z\" fill=\"#ECD4A8\" /><path d=\"M84.3 60.75C88.35 32.4 115.35 14.85 136.95 22.95Q153.15 27 162.6 44.55C136.95 29.7 105.9 35.1 84.3 60.75Z\" fill=\"#FFFCED\" /><path d=\"M85.65 71.55Q97.8 101.25 135.6 95.85Q142.35 97.2 154.5 87.75L146.4 102.6Q139.65 108 128.85 106.65C104.55 106.65 91.05 91.8 85.65 71.55Z\" fill=\"#ECD4A8\" /><path d=\"M222 64.8Q231.45 52.65 242.25 74.25L251.7 85.05Q234.15 76.95 228.75 99.9Q219.3 91.8 215.25 85.05Z\" fill=\"#ECD4A8\" /><path d=\"M174.75 168.75Q181.5 151.2 189.6 175.5L181.5 194.4Q174.75 195.75 170.7 187.65Q166.65 180.9 174.75 168.75Z\" fill=\"#F0DBB4\" stroke=\"#C29765\" stroke-width=\"1.49\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M88.35 58.05C95.1 31.05 120.75 21.6 138.3 27M177.45 182.25Q181.5 174.15 178.8 170.1M209.85 91.8Q224.7 103.95 219.3 126.9M236.85 71.55Q224.7 74.25 220.65 83.7\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.84\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M185.55 82.35Q209.85 102.6 204.45 122.85M238.2 76.95Q226.05 86.4 231.45 108M168 64.8Q157.2 87.75 142.35 105.3\" fill=\"none\" stroke=\"#D3B486\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M192.3 190.35Q201.75 114.75 101.85 48.6M190.95 179.55Q184.2 99.9 118.05 43.2M186.9 159.3Q181.5 82.35 128.85 41.85M234.15 172.8Q217.95 116.1 109.95 85.05M236.85 157.95Q211.2 99.9 111.3 76.95M231.45 140.4Q199.05 87.75 112.65 70.2\" fill=\"none\" stroke=\"#DDC49A\" stroke-width=\"1.15\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M201.75 170.1Q203.1 160.65 235.5 97.2M200.4 156.6Q207.15 124.2 243.6 95.85M130.2 97.2Q155.85 68.85 157.2 48.6M115.35 89.1Q143.7 67.5 143.7 33.75M100.5 85.05Q124.8 71.55 134.25 33.75\" fill=\"none\" stroke=\"#E5CCA0\" stroke-width=\"1.08\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M196.35 218.7L196.35 213.3M236.85 218.7L236.85 201.15\" fill=\"none\" stroke=\"#C29D70\" stroke-width=\"1.89\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M147.75 109.35Q174.75 136.35 174.75 163.35\" fill=\"none\" stroke=\"#06786F\" stroke-width=\"4.19\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M174.75 68.85Q178.8 75.6 196.35 85.05\" fill=\"none\" stroke=\"#06786F\" stroke-width=\"4.19\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M170.7 63.45L163.95 71.55L165.3 76.95L155.85 82.35L157.2 87.75L147.75 97.2L143.7 108\" fill=\"none\" stroke=\"#FFF2DF\" stroke-width=\"6.34\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M170.7 63.45L163.95 71.55L165.3 76.95L155.85 82.35L157.2 87.75L147.75 97.2L143.7 108\" fill=\"none\" stroke=\"#B7332C\" stroke-width=\"3.24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M46 57L77 57L116 63\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"4.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M46 57L77 57L116 63\" fill=\"none\" stroke=\"#153D48\" stroke-width=\"1.72\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M113.4 63a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0Z\" fill=\"#153D48\" stroke=\"#FFFFFF\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M33 57a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z\" fill=\"#153D48\" stroke=\"#FFFFFF\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M46 57m-3 -3l3 -3v12m-3 0h6\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M182 18L160 18L157 82\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"4.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M182 18L160 18L157 82\" fill=\"none\" stroke=\"#153D48\" stroke-width=\"1.72\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M154.4 82a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0Z\" fill=\"#B7332C\" stroke=\"#FFFFFF\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M169 18a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z\" fill=\"#153D48\" stroke=\"#FFFFFF\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M182 18m-4 -3c1 -5 8 -4 8 0c0 3 -6 6 -8 9h8\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M65 167L116 167L170 142\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"4.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M65 167L116 167L170 142\" fill=\"none\" stroke=\"#153D48\" stroke-width=\"1.72\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M167.4 142a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0Z\" fill=\"#06786F\" stroke=\"#FFFFFF\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M52 167a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z\" fill=\"#153D48\" stroke=\"#FFFFFF\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M65 167m-4 -5q8 -3 7 2q0 3 -4 3q5 0 5 3q0 5 -8 2\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M307 89L279 89L238 98\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"4.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M307 89L279 89L238 98\" fill=\"none\" stroke=\"#153D48\" stroke-width=\"1.72\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M235.4 98a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0Z\" fill=\"#153D48\" stroke=\"#FFFFFF\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M294 89a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z\" fill=\"#153D48\" stroke=\"#FFFFFF\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M307 89m2 6v-12l-7 8h10\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /></svg>"
   ]
  },
  "articleLinks": {
@@ -11465,10 +14015,10 @@ globalThis.medCatalog={
   "child-supracondylar-fracture": "paediatric-analgesia",
   "dislocations": "multimodal-analgesia",
   "ankle-fracture": "vte",
-  "femoral-neck": "vte",
-  "trochanteric-fracture": "vte",
-  "acute-compartment-syndrome": "multimodal-analgesia",
-  "limb-arterial-injury": "haemorrhage",
+  "femoral-neck": "hip-fracture",
+  "trochanteric-fracture": "hip-fracture",
+  "acute-compartment-syndrome": "compartment",
+  "limb-arterial-injury": "arterial-injury",
   "distal-radius": "multimodal-analgesia",
   "tibial-rust": "multimodal-analgesia",
   "amputation": "multimodal-analgesia",

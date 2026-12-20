@@ -11,9 +11,9 @@ const textPair=pair=>{
  assert.deepEqual(digits(pair[0]),digits(pair[1]),JSON.stringify(pair));
 };
 const ids=new Set(drugs.map(d=>d.id)),routes=new Set(protocols.map(d=>d.id));
-assert.equal(ids.size,108);assert.equal(drugs.length,108);
-assert.equal(routes.size,30);assert.equal(protocols.length,30);
-assert.equal(RxTools((u,e)=>e).length,12);
+assert.equal(ids.size,120);assert.equal(drugs.length,120);
+assert.equal(routes.size,47);assert.equal(protocols.length,47);
+assert.equal(RxTools((u,e)=>e).length,15);
 const refs=new Set();
 for(const d of [...drugs,...protocols]){
  assert.ok(d.refs.length);
@@ -103,7 +103,7 @@ for(const d of protocols.find(x=>x.id==='vte').drugs){
  assert.ok(z.length===1&&z[0].age==='adult'&&!z[0].calc);
 }
 assert.equal(articleLinks.dislocations,'multimodal-analgesia');
-assert.equal(articleLinks['limb-arterial-injury'],'haemorrhage');
+assert.equal(articleLinks['limb-arterial-injury'],'arterial-injury');
 const k=linked('sedation','ketamine')[0].calc,p=patient(24,8,'years');
 for(const rate of [undefined,0.9,1.51,4])assert.equal(dose(k,p,true,rate),null);
 assert.equal(dose(k,p,true,'1,5').amount,36);
@@ -156,6 +156,47 @@ assert.deepEqual(compute('redose',{drug:'cefazolin',start:'21:40'}),{clock:'01:4
 assert.equal(compute('xa',{risk:'high',elapsed:56}).short,4);
 assert.equal(compute('steroid',{from:'hydrocortisone',to:'dexamethasone',amount:20}).amount,.75);
 for(const [id] of RxTools(()=>''))assert.equal(compute(id,{}),null);
+// Independent score tables. Enumerate every possible complete binary form.
+const riskTables=[
+ ['wells-dvt',{cancer:1,immobilised:1,bed:1,tender:1,entire:1,calf:1,oedema:1,veins:1,prior:1,alternative:-2},s=>s>=2],
+ ['wells-pe',{leg:3,alternative:3,pulse:1.5,immobile:1.5,prior:1.5,blood:1,cancer:1},s=>s>4],
+ ['apfel',{female:1,prior:1,nonsmoker:1,opioids:1},s=>s>=3]
+];
+const riskForms=[RxTools(uk=>uk),RxTools((uk,en)=>en)];
+let riskCases=0;
+for(const [id,weights,flag] of riskTables){
+ const keys=Object.keys(weights);
+ const [uk,en]=riskForms.map(tools=>{
+  const forms=tools.filter(t=>t[0]===id);
+  assert.equal(forms.length,1,id);
+  const fields=forms[0][3];
+  assert.equal(fields.length,keys.length,id);
+  assert.deepEqual(fields.map(([key])=>key).sort(),[...keys].sort(),id);
+  return fields.map(([key,label,options])=>{
+   assert.ok(label.trim(),id+'/'+key);
+   const choices=Object.keys(options);
+   assert.ok(choices.includes('yes')&&choices.includes('no'),id+'/'+key);
+   return [key,choices];
+  });
+ });
+ assert.deepEqual(uk,en,id);
+ for(let mask=0;mask<2**keys.length;mask++){
+  const v=Object.fromEntries(keys.map((key,i)=>[key,mask&(1<<i)?'yes':'no']));
+  const score=keys.reduce((sum,k)=>sum+(v[k]==='yes'?weights[k]:0),0);
+  const got=compute(id,v),label=id+'/'+mask;
+  assert.equal(got?.score,score,label);
+  assert.equal(got.excess,flag(score),label);
+  if(id!=='apfel')assert.equal(got.likely,flag(score),label);
+  riskCases++;
+ }
+ for(const missing of keys){
+  const v=Object.fromEntries(keys.filter(k=>k!==missing).map(k=>[k,'yes']));
+  assert.equal(compute(id,v),null,id+'/'+missing);
+  assert.equal(compute(id,{...v,[missing]:'unknown'}),null,id+'/'+missing);
+ }
+}
+assert.equal(riskCases,1168);
+console.log('PASS',riskCases,'Wells DVT, Wells PE and Apfel combinations, missing and unknown inputs, bilingual forms');
 // Independently exercise all possible combinations, including unknown SIRS domains.
 const groups=['temperature','pulse','breathing','cells'];
 let combinations=0;
@@ -205,9 +246,9 @@ for(const key of ['foot',...groups]){
  }
 }
 console.log('PASS',measurements,'ulcer area comparisons and bidirectional regimen links');
-assert.equal(count,257);
-assert.equal(protocols.reduce((sum,p)=>sum+p.steps.length,0),159);
-assert.equal(protocols.reduce((sum,p)=>sum+p.drugs.length,0),79);
+assert.equal(count,282);
+assert.equal(protocols.reduce((sum,p)=>sum+p.steps.length,0),284);
+assert.equal(protocols.reduce((sum,p)=>sum+p.drugs.length,0),108);
 assert.deepEqual(linked('dfi','flucloxacillin').map(q=>q.route),['PO']);
 assert.deepEqual(linked('dfo','flucloxacillin').map(q=>q.route),['IV']);
 assert.equal(linked('dfi','cefazolin').length,0);
@@ -216,4 +257,4 @@ for(const p of protocols.filter(x=>['dfi','dfo','dmperi','dka','hypo','dfprevent
 }
 for(const entry of [...drugs,...protocols])assert.match(entry.id,/^[a-z0-9-]+$/);
 console.log('PASS',combinations,'infection inputs, ulcer thresholds, adult-only indications');
-console.log('PASS',drugs.length,'drugs',count,'regimens',rules,'weight rules',cases,'boundary cases',protocols.length,'protocols',refs.size,'source URLs',Object.keys(figures).length,'figures, 12 tools');
+console.log('PASS',drugs.length,'drugs',count,'regimens',rules,'weight rules',cases,'boundary cases',protocols.length,'protocols',refs.size,'source URLs',Object.keys(figures).length,'figures, 15 tools');

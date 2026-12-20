@@ -21,10 +21,58 @@ internal class ReferenceData(app: Application) : AndroidViewModel(app) {
 
 internal fun <T> Lazy<T>.loadedOrNull(): T? = if (isInitialized()) value else null
 
-internal val diabetesEntry = LibraryItem(
+private fun medicationSection(key: String, title: LibraryText, subtitle: LibraryText,
+                              aliases: List<String>, keywords: String) = LibraryItem(
+    key, title, subtitle, normalizeLibraryText("${title.both()} ${aliases.joinToString(" ")} $keywords"),
+    aliases = aliases
+)
+
+internal val orthoEntry = medicationSection(
+    "meds/ortho", LibraryText("Ортопедія і травма", "Orthopaedics & trauma"),
+    LibraryText("Невідкладна допомога, операція, відділення", "Emergencies, surgery and ward care"),
+    listOf("ортопедія", "травма", "травматологія", "ортопедія та травматологія", "orthopaedics",
+        "orthopedics", "orthopaedic trauma", "orthopedic trauma", "ortho", "trauma"),
+    "невідкладна допомога операція операційна відділення чергування стаціонар дорослі переломи протоколи " +
+        "emergency emergencies surgery ward care on call inpatient adult fractures protocols"
+)
+internal val diabetesEntry = medicationSection(
     "meds/diabetes", LibraryText("Діабет і стопа", "Diabetes & foot care"),
     LibraryText("Виразка, інфекція, ішемія та глікемія", "Ulcers, infection, ischaemia and glucose"),
-    normalizeLibraryText("Діабет і стопа Diabetes & foot care діабетична стопа діабетичної стопи цукровий діабет diabetic foot diabetes цд iwgdf")
+    listOf("діабетична стопа", "діабет", "цукровий діабет", "diabetic foot", "diabetes", "цд"),
+    "діабетичної стопи iwgdf"
+)
+internal val medicationSections = listOf(orthoEntry, diabetesEntry)
+
+// These tools are defined in tools.js, separately from the protocol and medicine data.
+// Keep their routes searchable without adding more permanent rows to the home screen.
+private val scoreLabel = LibraryText("Клінічна шкала", "Clinical score")
+internal val medicationSearchTools = listOf(
+    medicationSection("meds/t/wells-dvt",
+        LibraryText("Wells · тромбоз глибоких вен", "Wells · deep vein thrombosis"), scoreLabel,
+        listOf("Wells DVT", "ТГВ", "DVT", "тромбоз глибоких вен"),
+        "Веллс Веллса Велс Велса Уеллс Уеллса Уелс Уелса шкала ймовірність венозний тромбоз " +
+            "нижніх кінцівок score probability leg deep venous thrombosis"),
+    medicationSection("meds/t/wells-pe",
+        LibraryText("Wells · тромбоемболія легеневої артерії", "Wells · pulmonary embolism"), scoreLabel,
+        listOf("Wells PE", "ТЕЛА", "PE", "тромбоемболія легеневої артерії"),
+        "Веллс Веллса Велс Велса Уеллс Уеллса Уелс Уелса шкала ймовірність легенева емболія " +
+            "score probability pulmonary thromboembolism"),
+    medicationSection("meds/t/apfel",
+        LibraryText("Apfel · післяопераційна нудота й блювання", "Apfel · postoperative nausea and vomiting"), scoreLabel,
+        listOf("Apfel", "Апфель", "Апфеля", "PONV", "ПОНБ", "ПНБ"),
+        "шкала ризик блювота після операції score risk post operative nausea vomiting"),
+    medicationSection("meds/t/dfi",
+        LibraryText("Інфекція стопи · IWGDF/IDSA", "Foot infection · IWGDF/IDSA"),
+        LibraryText("Ступінь інфекції", "Infection grade"),
+        listOf("IWGDF/IDSA", "DFI", "ступінь інфекції"),
+        "діабетична стопа інфекція діабетичної стопи тяжкість класифікація шкала " +
+            "diabetic foot infection grade severity classification score SIRS"),
+    medicationSection("meds/t/ulcer",
+        LibraryText("Площа виразки · 4 тижні", "Ulcer area · 4 weeks"),
+        LibraryText("Динаміка загоєння", "Healing progress"),
+        listOf("площа виразки", "площа рани", "ulcer area", "wound area"),
+        "виразка рана діабетична стопа динаміка загоєння зменшення розміру " +
+            "diabetic foot wound healing reduction change size calculator")
 )
 
 private val medicationId = Regex("[a-z0-9-]+")
@@ -47,5 +95,5 @@ private fun medicationDirectory(source: String): List<LibraryItem> {
         medicationEntry(row.getString("id"), LibraryText(pair.getString(0), pair.getString(1)),
             key == "protocols", row.optString("keywords"))
     }
-    return listOf(diabetesEntry) + entries("protocols", "title") + entries("drugs", "name")
+    return medicationSections + entries("protocols", "title") + entries("drugs", "name") + medicationSearchTools
 }

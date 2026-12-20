@@ -10,7 +10,48 @@ globalThis.RxTools=(t,via)=>{
  const show=(x,n)=>x+' '+n;
  const dose=(r,f)=>r.excess?t('Перевищено разову або добову межу. Перевірте призначення.','The single or daily limit is exceeded. Recheck the prescription.'):
   [show(f(r.amount),r.daily?unit:single)+t(' за раз',' per dose'),r.volume?show(f(r.volume),ml):'',r.daily?show(f(r.daily),unit)+t('/добу','/day'):''].filter(Boolean).join(' · ');
+ const binary=rows=>rows.map(([k,u,e])=>[k,t(u,e),{yes:t('Так','Yes'),no:t('Ні','No')}]);
+ const cancer=['cancer','Лікування злоякісної пухлини зараз чи в останні 6 міс. або паліативна допомога з цього приводу','Malignancy treated now or within 6 months, or receiving palliative care for cancer'];
+ const wells=['NICE NG158 · Tables 1–2 and diagnostic pathways','https://www.nice.org.uk/guidance/ng158/chapter/Recommendations'];
+ const stable=t('Для гемодинамічно стабільних невагітних дорослих із підозрою на тромбоз. У стаціонарі й після травми точність шкали обмежена. За високої клінічної підозри не затримуйте візуалізацію.','For stable, non-pregnant adults with suspected thrombosis. Accuracy is limited in inpatients and after trauma. Do not delay imaging when clinical suspicion is high.');
+ const wellsResult=(r,f,pe)=>'Wells · '+f(r.score)+'\n'+(pe?
+    r.likely?t('ТЕЛА ймовірна. Негайно організуйте КТ-ангіографію легеневих артерій або прийнятну альтернативу.','PE likely. Arrange immediate CT pulmonary angiography or an appropriate alternative.'):
+     t('ТЕЛА менш імовірна, але не виключена. Якщо алгоритм застосовний, визначте D-димер. Позитивний результат потребує візуалізації.','PE unlikely, but not excluded. When the pathway applies, obtain a D-dimer. A positive result requires imaging.'):
+    r.likely?t('ТГВ імовірний. Організуйте компресійне УЗД проксимальних вен, за можливости з результатом у межах 4 год.','DVT likely. Arrange proximal compression ultrasound with a result within 4 h if possible.'):
+     t('ТГВ менш імовірний, але не виключений. Якщо алгоритм застосовний, визначте D-димер. За позитивного результату потрібне УЗД.','DVT unlikely, but not excluded. If the pathway applies, obtain a D-dimer. A positive result requires ultrasound.'));
  return [
+ ['wells-dvt',t('Wells · тромбоз глибоких вен','Wells · deep vein thrombosis'),stable,
+  binary([cancer,
+   ['immobilised','Парез, параліч або нещодавня іммобілізація ноги в ґіпсі','Leg paresis, paralysis or recent plaster immobilisation'],
+   ['bed','Нещодавно ліжковий режим ≥3 діб або велика операція під загальною чи регіонарною анестезією впродовж 12 тижнів','Recent bed rest ≥3 days or major surgery with general or regional anaesthesia in the last 12 weeks'],
+   ['tender','Болючість уздовж глибоких вен','Local tenderness along the deep veins'],
+   ['entire','Набряк усієї ноги','Swelling of the entire leg'],
+   ['calf','Обвід литки на ≥3 см більший, ніж з безсимптомного боку','Calf circumference ≥3 cm greater than on the asymptomatic side'],
+   ['oedema','Набряк із ямкою при натисканні лише на ураженій нозі','Pitting oedema limited to the symptomatic leg'],
+   ['veins','Розширені поверхневі колатералі без варикозу','Visible non-varicose collateral veins'],
+   ['prior','ТГВ у минулому підтверджено документально','Previously documented DVT'],
+   ['alternative','Інший діягноз щонайменше так само ймовірний, як ТГВ','An alternative diagnosis is at least as likely as DVT']]),
+  (r,f)=>wellsResult(r,f,false),
+  t('Кожне «так» дає 1 бал, крім останнього критерію (−2). Від 2 балів ТГВ імовірний. Шкала не визначає потреби в тромбопрофілактиці.','Each yes adds 1 except the last criterion (−2). DVT is likely at ≥2. This score does not assess the need for thromboprophylaxis.'),
+  [wells,['Silveira et al. · Inpatient limitations','https://pubmed.ncbi.nlm.nih.gov/25985219/']]],
+ ['wells-pe',t('Wells · тромбоемболія легеневої артерії','Wells · pulmonary embolism'),
+  t('Стабільні невагітні дорослі з підозрою на ТЕЛА. За шоку чи тяжкої гіпоксії невідкладна допомога має пріоритет. Після травми або операції не виключайте ТЕЛА за балом.','Stable, non-pregnant adults with suspected PE. Prioritise resuscitation in shock or severe hypoxia. Never rule out PE by the score after trauma or surgery.'),
+  binary([
+   ['leg','Клінічні ознаки ТГВ, щонайменше набряк ноги й болючість при пальпації глибоких вен','Signs of DVT including at least leg swelling and pain on deep venous palpation'],
+   ['alternative','ТЕЛА ймовірніша за альтернативний діягноз','PE is more likely than an alternative diagnosis'],
+   ['pulse','ЧСС >100/хв','Heart rate >100/min'],
+   ['immobile','Іммобілізація >3 діб або операція в останні 4 тижні','Immobilisation >3 days or surgery within 4 weeks'],
+   ['prior','ТГВ або ТЕЛА в анамнезі','Previous DVT or PE'],
+   ['blood','Кровохаркання','Haemoptysis'],cancer]),
+  (r,f)=>wellsResult(r,f,true),
+  t('За «так» у перших двох пунктах по 3 бали, у наступних трьох по 1,5, в останніх двох по 1. ТЕЛА ймовірна при >4 балах.','Each yes scores 3 for the first two, 1.5 for the next three and 1 for the last two. PE is likely at >4.'),
+  [wells,['Wells in trauma · clinical limitations','https://pubmed.ncbi.nlm.nih.gov/33608103/']]],
+ ['apfel',t('Apfel · післяопераційна нудота й блювання','Apfel · postoperative nausea and vomiting'),
+  t('Прогноз нудоти й блювання в дорослих перед загальною анестезією. Фактичний ризик змінюється залежно від анестезії та профілактики.','Estimates nausea and vomiting risk in adults before general anaesthesia. Actual risk varies with anaesthetic technique and prophylaxis.'),
+  binary([['female','Жіноча стать','Female sex'],['prior','Нудота або блювання після попередньої операції чи захитування','Prior postoperative nausea or vomiting, or motion sickness'],['nonsmoker','Не курить','Non-smoker'],['opioids','Після операції заплановані опіоїди','Postoperative opioids planned']]),
+  r=>'Apfel · '+r.score+'/4 · ≈ '+[10,21,39,61,79][r.score]+'%\n'+(r.excess?t('Високий ризик','High risk'):r.score===2?t('Помірний ризик','Moderate risk'):t('Низький ризик','Low risk'))+t('. Узгодьте профілактику з анестезіологом.','. Plan prophylaxis with anaesthesia.'),
+  t('Кожне «так» дає 1 бал. Відсоток є оцінкою для групи пацієнтів, без автоматичного вибору ліків.','Each yes adds 1 point. The percentage is a population estimate. Medicines are not selected automatically.'),
+  [['PONV · 2025, recommendation 2.1','https://pmc.ncbi.nlm.nih.gov/articles/PMC13001765/']]],
  ['dfi',t('Інфекція стопи · IWGDF/IDSA','Foot infection · IWGDF/IDSA'),
   t('Дорослі з цукровим діабетом. За підозри на сепсис, некротизувальну інфекцію, глибокий абсцес, гангрену або тяжку ішемію негайно залучіть хірурга. Не чекайте підрахунку.',
     'Adults with diabetes. Suspected sepsis, necrotising infection, deep abscess, gangrene or severe ischaemia warrants immediate surgical assessment. Do not wait for grading.'),

@@ -61,6 +61,20 @@ globalThis.RxMath=(()=>{
   const kg=()=>val('kg',.2,400,3);
   try{
    switch(id){
+    case 'wells-dvt':case 'wells-pe':case 'apfel':{
+     // Only explicit binary answers are scored. Never impute an unchecked criterion.
+     const yes=key=>pick(key,{yes:1,no:0});
+     if(id==='apfel'){
+      const score=yes('female')+yes('prior')+yes('nonsmoker')+yes('opioids');
+      return {score,excess:score>=3};
+     }
+     const dvt=id==='wells-dvt';
+     const score=dvt?
+      ['cancer','immobilised','bed','tender','entire','calf','oedema','veins','prior'].reduce((sum,k)=>sum+yes(k),0)-2*yes('alternative'):
+      3*(yes('leg')+yes('alternative'))+1.5*(yes('pulse')+yes('immobile')+yes('prior'))+yes('blood')+yes('cancer');
+     const likely=dvt?score>=2:score>4;
+     return {score,likely,excess:likely};
+    }
     case 'dfi':{
      // IWGDF/IDSA 2023, table 1. Each SIRS domain contributes at most once.
      const foot=pick('foot',{clear:'clear',doubt:'doubt',skin:'skin',deep:'deep',bone:'bone'});

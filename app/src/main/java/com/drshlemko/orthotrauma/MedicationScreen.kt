@@ -15,24 +15,36 @@ import androidx.webkit.WebViewAssetLoader
 private const val MED_HOST = "appassets.androidplatform.net"
 private const val MED_PATH = "/assets/meds/"
 private val files = setOf("index.html", "native.css", "rx.css", "native.js", "reader.js", "catalog.js", "math.js", "tools.js")
+private val medicationRoute = Regex("meds(/[a-z0-9-]+){0,3}")
+
+internal fun safeMedicationRoute(value: String) = value.takeIf(medicationRoute::matches) ?: "meds"
+
+internal enum class MedicationBack { EXIT, HISTORY, ENTRY }
+internal fun medicationBack(entry: String, current: String, hasHistory: Boolean) = when {
+    current == entry -> MedicationBack.EXIT
+    hasHistory -> MedicationBack.HISTORY
+    else -> MedicationBack.ENTRY // The WebView may have been recreated after a theme or language change.
+}
 
 // An isolated, local-only reader. No JavaScript bridge, file access or remote scripts.
 @Composable
 internal fun MedicationScreen(lang: String, palette: String, font: Int, insets: PaddingValues,
-                              start: String, exit: () -> Unit, source: (String) -> Unit) {
+                              start: String, fromArticle: Boolean, exit: () -> Unit, source: (String) -> Unit) {
     val leave by rememberUpdatedState(exit)
     val open by rememberUpdatedState(source)
-    var route by rememberSaveable(start) { mutableStateOf(start) }
+    val entry = safeMedicationRoute(start)
+    val origin = if (fromArticle) "article" else "home"
+    var route by rememberSaveable(entry) { mutableStateOf(entry) }
     var reader by remember { mutableStateOf<WebView?>(null) }
     BackHandler {
         val view = reader
-        when {
-            view != null && view.canGoBack() -> view.goBack()
-            route != "meds" && route != start -> view?.evaluateJavascript("location.replace('#meds')", null)
-            else -> leave()
+        when (medicationBack(entry, route, view?.canGoBack() == true)) {
+            MedicationBack.EXIT -> leave()
+            MedicationBack.HISTORY -> view?.goBack()
+            MedicationBack.ENTRY -> view?.evaluateJavascript("location.replace('#$entry')", null)
         }
     }
-    key(lang, palette, start) {
+    key(lang, palette, entry, origin) {
         AndroidView(modifier = Modifier.fillMaxSize().padding(insets).imePadding(),
             factory = { context ->
                 val loader = WebViewAssetLoader.Builder()
@@ -72,10 +84,11 @@ internal fun MedicationScreen(lang: String, palette: String, font: Int, insets: 
 
                         override fun doUpdateVisitedHistory(view: WebView, url: String?, isReload: Boolean) {
                             val part = url?.substringAfter('#', "") ?: return
-                            if (part.matches(Regex("meds(/[a-z0-9-]+){0,3}"))) route = part
+                            if (medicationRoute.matches(part)) route = part
                         }
                     }
-                    loadUrl("https://$MED_HOST${MED_PATH}index.html?lang=$lang&theme=$palette#$route")
+                    // Only the originating screen and internal catalogue identifiers cross the boundary.
+                    loadUrl("https://$MED_HOST${MED_PATH}index.html?lang=$lang&theme=$palette&entry=$entry&from=$origin#${safeMedicationRoute(route)}")
                 }
             }, onRelease = {
                 if (it === reader) reader = null

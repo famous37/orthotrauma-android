@@ -558,9 +558,23 @@ function atlasDetail(m,id){
 
 // Medication results open their own offline reader. Its stars live in ortho.medPins.
 const diabetesPath='meds/diabetes';
+const orthoPath='meds/ortho';
+const clinicalTools=[
+ ['wells-dvt','ic_vte','Wells DVT ТГВ тромбоз глибоких вен Веллс Веллса Велс Велса Уеллс Уеллса Уелс Уелса ймовірність нижніх кінцівок deep venous thrombosis'],
+ ['wells-pe','ic_vte','Wells PE ТЕЛА Веллс Веллса Велс Велса Уеллс Уеллса Уелс Уелса легенева емболія pulmonary thromboembolism'],
+ ['apfel','ic_score','Apfel Апфель Апфеля PONV ПОНБ ПНБ ризик блювота після операції risk post operative nausea vomiting'],
+ ['dfi','ic_ankle','DFI IWGDF IDSA ступінь інфекції діабетична стопа інфекція тяжкість класифікація diabetic foot infection grade SIRS'],
+ ['ulcer','ic_score','виразка площа рани діабетична стопа динаміка загоєння ulcer area wound area diabetic foot healing progress']
+];
 const medIndex=[
+ catalogEntry('hub',orthoPath,['Ортопедія і травма','Orthopaedics & trauma','ортопедія','травма','травматологія','orthopaedics','orthopedics','ortho','trauma'],
+  normalize('Ортопедія і травма травматологія ортопедія та травматологія невідкладна допомога операція операційна відділення чергування стаціонар переломи протоколи orthopaedics orthopedics orthopaedic orthopedic trauma ortho emergency emergencies surgery ward care on call inpatient fractures protocols')),
  catalogEntry('hub',diabetesPath,['Діабет і стопа','Diabetes & foot care','діабетична стопа','діабет','цукровий діабет','diabetic foot','diabetes','цд'],
   normalize('Діабет і стопа Diabetes & foot care діабетична стопа діабетичної стопи цукровий діабет diabetic foot diabetes цд iwgdf')),
+ ...clinicalTools.map(([id,icon,aliases])=>{
+  const titles=[0,1].map(i=>RxTools((...pair)=>pair[i]).find(x=>x[0]===id)[1]);
+  return {...catalogEntry('rx-tool','meds/t/'+id,[...titles,id,...aliases.split(' ').filter(a=>/^[A-ZА-ЯІЇЄ]{2,}$/.test(a))],normalize([...titles,id,aliases,'шкала score'].join(' '))),titles,icon};
+ }),
  ...['protocols','drugs'].flatMap(kind=>(globalThis.medCatalog?.[kind]||[]).map(item=>{
   const titles=item.title||item.name;
   const key='meds/'+(item.title?'p/':'d/')+item.id;
@@ -568,6 +582,9 @@ const medIndex=[
  }))
 ];
 function medicationRow(item){
+ if(item.key===orthoPath)return row(t('Ортопедія і травма','Orthopaedics & trauma'),
+  t('Невідкладна допомога, операція, відділення','Emergencies, surgery and ward care'),'#'+orthoPath,'ic_bone');
+ if(item.kind==='rx-tool')return row(t(...item.titles),t('Клінічний інструмент','Clinical tool'),'#'+item.key,item.icon);
  if(item.key===diabetesPath)return row(t('Діабет і стопа','Diabetes & foot care'),
   t('Виразка, інфекція, ішемія та глікемія','Ulcers, infection, ischaemia and glucose'),'#'+diabetesPath,'ic_ankle');
  return row(t(...item.titles),item.kind==='protocols'?t('Протокол','Protocol'):t('Препарат','Medicine'),'#'+item.key,'nav_bottom_meds');
@@ -591,7 +608,7 @@ function home(m){
    primaryRow(t('Клінічні калькулятори','Clinical calculators'),t('Шкали, індекси й розрахунки','Scores, indices and calculations'),'#calculators','nav_calc'),
    primaryRow(t('Статті','Articles'),t('Техніка операцій і реабілітація','Surgical techniques and rehabilitation'),'#library','ic_library')));
   body.append(row(t('Медикаменти','Medications'),t('Дози, протоколи й розрахунки','Doses, protocols and calculations'),'#meds','nav_bottom_meds'));
-  body.append(medicationRow(medIndex[0]));
+  body.append(medicationRow(medIndex[0]),medicationRow(medIndex[1]));
   quickHome(body);
   const shortcuts=saved.filter(key=>byResource.has(key));
   if(shortcuts.length){
@@ -1826,11 +1843,20 @@ function resumeVisit(visit){
 }
 
 // Retain only the referring resource and list offset, never form values or search text.
-let returnTo=null,relatedVisit=null;
+let returnTo=null,relatedVisit=null,medVisit=null,medList=null;
 document.addEventListener('click',e=>{
  const link=e.target.closest('main a[href^="#"]');
  if(!link || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)return;
  const source=location.hash||'#home';
+ if(link.hash.startsWith('#meds/')){
+  if(source==='#home'||source.startsWith('#article/')||source.startsWith('#duty/article/')){
+   medVisit={source,detail:link.hash,visit:captureVisit(source)};
+  }
+  if(['#meds','#meds/protocols','#meds/tools'].includes(source)){
+   medList={source,detail:link.hash,offset:scrollY};
+  }
+  return;
+ }
  if(link.closest('.related-tools')){
   relatedVisit={source,detail:link.hash,visit:captureVisit(source)};
   return;
@@ -1872,6 +1898,16 @@ function render(){
   default:home(m);
  }
  topShortcut();
+ if(page==='meds'){
+  const back=m.querySelector('a.rx-back');
+  if(back&&medList?.detail===location.hash){
+   back.href=medList.source;
+   back.textContent='← '+(medList.source==='#meds/tools'?t('Розрахунки','Calculators'):medList.source==='#meds/protocols'?t('Протоколи','Protocols'):t('Медикаменти','Medications'));
+  }else if(back&&medVisit?.detail===location.hash){
+   back.href=medVisit.source;
+   back.textContent='← '+(medVisit.source==='#home'?t('Головна','Home'):t('До статті','Back to guide'));
+  }
+ }
  if(relatedVisit?.detail===location.hash){
   const back=m.querySelector('.toolbar .back-link,.section-heading .back-link');
   if(back){
@@ -1920,7 +1956,11 @@ window.addEventListener('hashchange',event=>{
   settingsVisit=null;
   if(visit&&!resuming){resetCalculator();branch=null}
   const restoring=returnTo && (visit?.source||from)===returnTo.detail && to===returnTo.source;
-  const offset=restoring?returnTo.offset:0;
+  const restoreMed=medVisit?.source===to&&medVisit.detail===(visit?.source||from)?medVisit.visit:null;
+  const restoreList=medList?.source===to&&medList.detail===(visit?.source||from);
+  const offset=restoring?returnTo.offset:restoreList?medList.offset:0;
+  if(!to.startsWith('#meds')){medVisit=null;medList=null}
+  if(restoreList)medList=null;
   const linked=relatedVisit?.detail===to;
   const returning=relatedVisit?.source===to&&(visit?.source||from)===relatedVisit.detail;
   if(!linked&&returnTo?.detail!==to)returnTo=null;
@@ -1928,6 +1968,7 @@ window.addEventListener('hashchange',event=>{
   if(!linked)relatedVisit=null;
   render();
   if(resuming)resumeVisit(visit);
+  else if(restoreMed)resumeVisit(restoreMed);
   else if(readerVisit)resumeVisit(readerVisit);
   else if(!restoreReading())window.scrollTo(0,offset);
   topShortcut();

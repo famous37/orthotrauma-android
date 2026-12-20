@@ -826,7 +826,7 @@ private val sections=listOf(
    }
   } else if(page=="meds") {
    MedicationScreen(lang, if(theme=="amoled") theme else if(dark) "dark" else "light",
-       fontPercent, padding, medsStart, ::back) { context.openExternal(it) }
+       fontPercent, padding, medsStart, linkedFromArticle, ::back) { context.openExternal(it) }
   } else if(page=="atlas") {
    AtlasScreen(references, lang, padding, ::back, atlasSearch, initialSystem, favoriteIds, ::toggleFavorite) {
     context.openExternal(it)
@@ -907,7 +907,8 @@ private val sections=listOf(
      OutlinedTextField(query,{ query = it;homeState.requestScrollToItem(0) },Modifier.fillMaxWidth(),
       shape=RoundedCornerShape(OrthoUi.FieldRadius),singleLine=true,
       textStyle=MaterialTheme.typography.bodyLarge,
-      placeholder={Text(t("Пошук на пристрої","Search on device"))},
+      placeholder={Text(t("Шкала, стаття, препарат чи протокол","Score, guide, drug or protocol"),
+       style=MaterialTheme.typography.bodyMedium, maxLines=1, overflow=TextOverflow.Ellipsis)},
       leadingIcon={OrthoIcon(R.drawable.ic_search,null)},
       trailingIcon={if(query.isNotEmpty()) IconButton(onClick={query="";homeState.requestScrollToItem(0)}){
        OrthoIcon(R.drawable.ic_close,t("Очистити пошук","Clear search"))
@@ -944,9 +945,9 @@ private val sections=listOf(
       keyboard?.hide(); linkedFromArticle=false; medsStart="meds"; page="meds"
      }
     }
-    item(key="meds/diabetes") {
-     OrthoListRow(diabetesEntry.icon, diabetesEntry.title.get(lang), diabetesEntry.rowSubtitle(lang)) {
-      openEntry(diabetesEntry)
+    items(medicationSections, key={it.key}) { section ->
+     OrthoListRow(section.icon, section.title.get(lang), section.rowSubtitle(lang)) {
+      openEntry(section)
      }
     }
     val resume=if(access.track) access.last?.let(entriesByKey::get)?.takeIf { it.guide!=null } else null

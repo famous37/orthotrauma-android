@@ -85,8 +85,116 @@ globalThis.MedicationReader=(()=>{
    dmperi:['hypo','dka','surgical-prophylaxis'],hypo:['dmperi','dka'],dka:['dmperi','hypo'],dmpain:['dfpad','charcot','dfprevent'],
    osteomyelitis:['dfo','dfi'],nsti:['dfi'], 'surgical-prophylaxis':['dmperi']
   };
+  const orthoTitle=t('Ортопедія і травма','Orthopaedics & trauma');
+  const groups=[
+   ['limb',t('Кінцівки','Limbs'),t('Травма кінцівок','Limb trauma'),[
+    ['compartment',t('Компартмент-синдром','Compartment syndrome'),t('Повторний огляд, тиск, фасціотомія','Serial exams, pressure, fasciotomy'),'pressure'],
+    ['arterial-injury',t('Ушкодження артерії','Arterial injury'),t('Кровотеча, ішемія, шунтування','Bleeding, ischaemia, shunting'),'pulse'],
+    ['knee-dislocation',t('Вивих коліна','Knee dislocation'),t('Вправлення, судини, нагляд','Reduction, perfusion, observation'),'joint'],
+    ['hip-fracture',t('Перелом стегна','Hip fracture'),t('Проксимальний відділ, операція й ходьба','Proximal femur, surgery, mobilisation'),'bone']
+   ]],
+   ['hand',t('Кисть','Hand'),t('Травми та інфекції кисті','Hand trauma and infection'),[
+    ['bite-hand',t('Укушена рана','Hand bite'),t('Укус людини або тварини','Human or animal bite'),'hand'],
+    ['flexor-sheath',t('Гнійний теносиновіт','Flexor sheath infection'),t('Ознаки Канавела, дренування','Kanavel signs, drainage'),'heat'],
+    ['flexor-tendon',t('Рана сухожилка','Flexor tendon injury'),t('Тести згиначів, шина, шов','Examination, splinting, repair'),'hand']
+   ]],
+   ['clot',t('Тромбоз','VTE'),t('Венозна тромбоемболія','Venous thromboembolism'),[
+    ['dvt-workup',t('Підозра на ТГВ','Suspected DVT'),t('Wells, D-димер, УЗД','Wells, D-dimer, ultrasound'),'drop'],
+    ['pe-workup',t('Підозра на ТЕЛА','Suspected PE'),t('Стабільність і візуалізація','Stability and imaging'),'lung'],
+    ['vte-treatment',t('Лікування ВТЕ','VTE treatment'),t('Підтверджений проксимальний ТГВ чи ТЕЛА','Confirmed proximal DVT or PE'),'shield'],
+    ['vte',t('Профілактика ВТЕ','VTE prevention'),t('Травма й ендопротезування','Trauma and arthroplasty'),'clock']
+   ]],
+   ['ward',t('Відділення','Ward'),t('До та після операції','Perioperative care'),[
+    ['decolonisation',t('Носійство S. aureus','S. aureus carriage'),t('Планове втручання, MRSA і MSSA','Elective surgery, MRSA and MSSA'),'shield'],
+    ['ponv',t('Нудота й блювання','Nausea and vomiting'),t('Apfel, профілактика й лікування','Apfel, prophylaxis and rescue'),'cross'],
+    ['delirium',t('Делірій','Delirium'),t('Гостра зміна поведінки, 4AT','Acute mental status change, 4AT'),'nerve'],
+    ['opioid-constipation',t('Закреп при опіоїдах','Opioid constipation'),t('Виключення непрохідности, проносні','Exclude obstruction, review laxatives'),'clock']
+   ]],
+   ['joint',t('Суглоби','Joints'),t('Біль і запалення суглоба','Joint pain and inflammation'),[
+    ['septic-joint',t('Септичний артрит','Septic arthritis'),t('Пункція, посіви, санація','Aspiration, cultures, washout'),'heat'],
+    ['gout-flare',t('Напад подагри','Gout flare'),t('Гострий моноартрит','Acute monoarthritis'),'joint'],
+    ['gout-ult',t('Зниження уратів','Urate lowering'),t('Титрування й контроль','Titration and monitoring'),'drop'],
+    ['knee-oa',t('Гонартроз','Knee osteoarthritis'),t('Вправи, знеболення, ендопротезування','Exercise, pain relief, arthroplasty'),'joint']
+   ]]
+  ];
+  const pathways=new Map(groups.flatMap(([,name,title,items])=>items.map(item=>[item[0],item])));
+  const measures={'dvt-workup':'wells-dvt','pe-workup':'wells-pe',ponv:'apfel'};
+  const risks=Object.values(measures);
+  const brief={'wells-dvt':t('Wells · ТГВ','Wells · DVT'),'wells-pe':t('Wells · ТЕЛА','Wells · PE'),apfel:'Apfel'};
+  const buttonTitle=key=>cards.get(key)?.[1]||pathways.get(key)?.[1]||L(protocols.find(p=>p.id===key).title);
+  function orthopaedics(){
+   root.classList.add('rx-ortho');
+   add(root,back('protocols',protoTab),h1(orthoTitle));
+   const search=E('input');search.type='search';search.autocomplete='off';
+   search.placeholder=t('Стан, симптом або препарат','Condition, symptom or medicine');
+   search.setAttribute('aria-label',search.placeholder);
+   const nav=E('div',null,'rx-sections');
+   nav.setAttribute('role','group');nav.setAttribute('aria-label',t('Клінічна група','Clinical group'));
+   const body=E('div'),count=E('span',null,'rx-count');
+   count.setAttribute('role','status');
+   const tabs=[['',t('Усі','All')],...groups];
+   for(const [id,name] of tabs){
+    const el=btn(name,()=>{state.area=id;state.find='';search.value='';draw()});
+    nav.append(el);
+   }
+   const fast=E('div',null,'rx-links rx-fast');
+   for(const k of risks)fast.append(go(brief[k],'t/'+k+'/ortho'));
+   add(root,search,nav,body);
+   function draw(){
+    const q=search.value.trim();
+    const selected=state.area||'';
+    [...nav.children].forEach((el,i)=>el.setAttribute('aria-pressed',String(tabs[i][0]===selected)));
+    body.replaceChildren();
+    let n=0;
+    for(const [id,label,title,items] of groups){
+     if(selected&&id!==selected)continue;
+     const tiles=E('div',null,'rx-tiles');
+     for(const [key,name,sub,glyph] of items){
+      const p=protocols.find(x=>x.id===key);
+      if(!p||!match(q,name,sub,p.id,p.title,p.scope,p.keywords||'',p.drugs,p.drugs.map(k=>drugs.find(x=>x.id===k)?.name||[])))continue;
+      tiles.append(shortcut('p/'+key+'/ortho',name,sub,glyph));
+      n++;
+     }
+     if(tiles.childNodes.length)add(body,h2(title),tiles);
+    }
+    if(!n)body.append(p(t('Збігів немає. Виберіть «Усі» або змініть запит.','No matches. Choose All or edit the query.')));
+    if(!q&&(!selected||selected==='clot'||selected==='ward'))add(body,h2(t('Клінічні шкали','Clinical scores')),fast);
+    if(q||selected){
+     const reset=btn(t('Скинути фільтри','Reset filters'),()=>{state.area='';state.find='';search.value='';draw();search.focus()},'rx-reset');
+     count.textContent=protoTab+' · '+n;
+     body.prepend(add(E('div',null,'rx-line rx-total'),count,reset));
+    }
+   }
+   search.value=state.find||'';
+   search.oninput=()=>{state.find=search.value;state.area='';draw()};
+   draw();
+  }
+  Object.assign(branches,{
+   compartment:['arterial-injury','crush','open-fracture','knee-dislocation'],
+   'arterial-injury':['haemorrhage','compartment','knee-dislocation','open-fracture'],
+   'knee-dislocation':['arterial-injury','compartment','sedation'],
+   'hip-fracture':['multimodal-analgesia','vte','delirium','secondary-prevention','dmperi'],
+   'bite-hand':['flexor-sheath','flexor-tendon','septic-joint','tetanus','rabies','open-fracture'],
+   'flexor-sheath':['bite-hand','septic-joint','nsti'], 'flexor-tendon':['bite-hand','flexor-sheath','tetanus'],
+   'dvt-workup':['pe-workup','vte-treatment','vte'], 'pe-workup':['dvt-workup','vte-treatment','reversal'],
+   'vte-treatment':['dvt-workup','pe-workup','reversal','vte'],vte:['dvt-workup','pe-workup','vte-treatment'],
+   'gout-flare':['septic-joint','gout-ult','pji'],'gout-ult':['gout-flare','knee-oa'],
+   'knee-oa':['septic-joint','gout-flare','dmperi','decolonisation'],
+   'septic-joint':['gout-flare','pji','bite-hand'],pji:['septic-joint','decolonisation'],
+   decolonisation:['surgical-prophylaxis','pji','anaphylaxis'], 'surgical-prophylaxis':['decolonisation','dmperi'],
+   ponv:['multimodal-analgesia','dmperi','opioid-constipation'],
+   delirium:['hypo','opioid-overdose','hip-fracture','opioid-constipation'],
+   'opioid-constipation':['multimodal-analgesia','ponv','delirium'],
+   'multimodal-analgesia':['ponv','opioid-constipation','opioid-overdose','compartment'],
+   crush:['compartment','arterial-injury'],haemorrhage:['arterial-injury','reversal'],
+   'open-fracture':['compartment','arterial-injury','tetanus','fri'],reversal:['haemorrhage','vte-treatment']
+  });
   function icon(key){
    const paths={
+    pressure:'M4 3v18M20 3v18M1 12h8l-3-3m3 3-3 3m17-3h-8l3-3m-3 3 3 3',
+    hand:'M7 13V5a1.5 1.5 0 1 1 3 0v5-7a1.5 1.5 0 1 1 3 0v7-5.5a1.5 1.5 0 1 1 3 0V11 7a1.5 1.5 0 1 1 3 0v8c0 9-10 9-13 4l-4-6c-1-2 1-3 2-2l3 3',
+    joint:'M8 2v4l-2 2a2.6 2.6 0 0 0 4 3q2-2 4 0a2.6 2.6 0 0 0 4-3l-2-2V2M9 22v-4l-2-2q-2-3 2-2h6q4-1 2 2l-2 2v4',
+    lung:'M12 2v8l-4 4m4-4 4 4M9 7C6 4 2 13 2 18c0 4 6 2 7 0m6-11c3-3 7 6 7 11 0 4-6 2-7 0',
     foot:'M17 3v7c0 3 3 6 2 9-.4 1.3-1.6 2-3 2H5a2 2 0 0 1-.7-3.9l4.6-2C11 14 11 12 11 10V3 M15 15h.1',
     cross:'M9 3h6v6h6v6h-6v6H9v-6H3V9h6z',pulse:'M2 12h5l3-8 4 16 3-8h5',
     bone:'M6.5 14 14 6.5C13 2 19 1 19 5c4 0 3 6-1.5 5L10 17.5C11 22 5 23 5 19c-4 0-3-6 1.5-5Z',
@@ -134,36 +242,47 @@ globalThis.MedicationReader=(()=>{
    const links=E('div',null,'rx-links');
    for(const key of ids){
     const dest=protocols.find(a=>a.id===key);
-    if(dest)links.append(go(cards.get(key)?.[1]||L(dest.title),'p/'+key+(cards.has(key)?'/diabetes':'')));
+    if(dest)links.append(go(buttonTitle(key),'p/'+key+(cards.has(key)?'/diabetes':pathways.has(key)?'/ortho':'')));
    }
    if(links.childNodes.length)add(root,h2(t('Суміжні протоколи','Related protocols')),links);
   }
   function tool(entry){
    const [key,name,scope,fields,format,formula,refs]=entry;
-   const grading=key==='dfi';
+   const risk=risks.includes(key),grading=key==='dfi'||risk;
    const grid=E('div',null,grading?'rx-grading':'rx-fields');
    fields.forEach(field=>grid.append(grading?rxChoices(...field):input(...field)));
    const result=E('output');result.setAttribute('aria-live','polite');
    const form=E('form');form.autocomplete='off';
    form.oninput=e=>{
     result.replaceChildren();
+    form.querySelector('.rx-incomplete')?.classList.remove('rx-incomplete');
     if(e.target.name==='unit')form.elements.namedItem('cr').value='';
    };
    form.onsubmit=e=>{
     e.preventDefault();
     const v=Object.fromEntries(new FormData(form));
     const r=M.compute(key,v);
-    result.textContent=r?format(r,f):grading?t('Дайте відповідь у кожній групі. За браку даних оберіть «Невідомо».','Complete every group. Choose Unknown when data are unavailable.'):t('Перевірте всі поля, одиниці та межі значень.','Check all fields, units and ranges.');
+    if(grading&&!r){
+     const missing=fields.find(([k])=>!v[k]);
+     if(missing){
+      const field=form.elements.namedItem(missing[0]);
+      field[0]?.closest('fieldset').classList.add('rx-incomplete');
+      field[0]?.focus({preventScroll:true});
+      field[0]?.closest('fieldset').scrollIntoView({block:'center'});
+     }
+    }
+    result.textContent=r?format(r,f):risk?t('Заповніть усі пункти. Пропуски не зараховуються як «Ні».','Complete all items. Missing answers do not count as No.'):grading?t('Дайте відповідь у кожній групі. За браку даних оберіть «Невідомо».','Complete every group. Choose Unknown when data are unavailable.'):t('Перевірте всі поля, одиниці та межі значень.','Check all fields, units and ranges.');
     result.className=r&&!r.excess?'':'rx-error';
-    result.scrollIntoView({block:'nearest'});
+    if(!grading||r)result.scrollIntoView({block:'nearest'});
    };
-   const run=E('button',grading?t('Оцінити','Grade infection'):t('Розрахувати','Calculate'),'rx-primary');run.type='submit';
-   const clear=btn(t('Очистити','Clear'),()=>{form.reset();result.replaceChildren()});
+   const run=E('button',risk?t('Оцінити','Get score'):grading?t('Оцінити','Grade infection'):t('Розрахувати','Calculate'),'rx-primary');run.type='submit';
+   const clear=btn(t('Очистити','Clear'),()=>{form.reset();form.querySelector('.rx-incomplete')?.classList.remove('rx-incomplete');result.replaceChildren()});
    add(form,grid,add(E('div',null,'rx-line'),run,clear),result);
-   const origin=dmTools.includes(key)&&protocols.find(x=>x.id===via);
-   const returnLink=origin?back('p/'+via,t('До протоколу','Back to protocol')):via==='diabetes'?back('diabetes',dmTitle):back('tools',toolsTab);
-   add(root,returnLink,h1(name),dmTools.includes(key)?warn(scope):muted(scope),
+   const origin=(risk||dmTools.includes(key))&&protocols.find(x=>x.id===via);
+   const returnLink=origin?back('p/'+via,t('До протоколу','Back to protocol')):via==='diabetes'?back('diabetes',dmTitle):via==='ortho'?back('ortho',orthoTitle):back('tools',toolsTab);
+   add(root,returnLink,h1(name),dmTools.includes(key)||risk&&key!=='apfel'?warn(scope):muted(scope),
     grading?block(p(formula),form):block(form,p(formula)),refs&&sources(refs));
+   if(risk)relatedLinks([Object.keys(measures).find(k=>measures[k]===key)]);
    if(dmTools.includes(key))relatedLinks(grading?['dfi','dfo','dfpad']:['dfu','dfpad']);
   }
   function diagram(item){
@@ -187,8 +306,11 @@ globalThis.MedicationReader=(()=>{
    return block(h2(figure.title[language]),canvas,buttons,muted(figure.alt[language]));
   }
   function protocol(a){
-   add(root,add(E('div',null,'rx-line'),via==='diabetes'?back('diabetes',dmTitle):back('protocols',protoTab),pin('p/'+a.id,L(a.title))),h1(L(a.title)),muted(L(a.scope)),warn(L(a.alert)));
+   add(root,add(E('div',null,'rx-line'),via==='diabetes'?back('diabetes',dmTitle):via==='ortho'?back('ortho',orthoTitle):back('protocols',protoTab),pin('p/'+a.id,L(a.title))),h1(L(a.title)),muted(L(a.scope)),warn(L(a.alert)));
    const actions=E('div',null,'rx-links rx-actions');
+   if(pathways.has(a.id)&&via!=='ortho')actions.append(go(orthoTitle,'ortho'));
+   const scale=measures[a.id];
+   if(scale)actions.append(go(brief[scale],'t/'+scale+'/'+a.id));
    if(cards.has(a.id)&&via!=='diabetes')actions.append(go(dmTitle,'diabetes'));
    if(['dfi','dfo'].includes(a.id))actions.append(go(t('Оцінити за IWGDF/IDSA','Grade by IWGDF/IDSA'),'t/dfi/'+a.id));
    if(['dfu','dfpad'].includes(a.id))actions.append(go(t('Зміна площі виразки','Ulcer area change'),'t/ulcer/'+a.id));
@@ -196,12 +318,16 @@ globalThis.MedicationReader=(()=>{
     const section=root.querySelector('.rx-regimens');
     section.focus({preventScroll:true});section.scrollIntoView({block:'start'});
    }));
+   if(figures[a.id]){
+    const see=btn(t('До схеми','View diagram'),()=>root.querySelector('.rx-map').scrollIntoView({block:'center'}),'rx-view-map');
+    actions.append(see);
+   }
    if(actions.childNodes.length)root.append(actions);
    const list=E('ol',null,'rx-steps');
    a.steps.forEach(s=>{
     const item=E('li'),copy=E('span'),text=L(s);
     const lead=text.match(/^([^.!?]{3,54}[.!?])\s+(.+)$/u);
-    if(lead&&cards.has(a.id))add(copy,E('strong',lead[1]+' '),lead[2]);
+    if(lead&&(cards.has(a.id)||pathways.has(a.id)))add(copy,E('strong',lead[1]+' '),lead[2]);
     else copy.textContent=text;
     list.append(add(item,copy));
    });root.append(list);
@@ -210,6 +336,14 @@ globalThis.MedicationReader=(()=>{
     const head=h2(t('Пов’язані схеми','Related regimens'));
     head.className='rx-regimens';head.tabIndex=-1;
     const advice={
+     'bite-hand':t('Спершу відрізніть профілактику від лікування. За потреби поєднуйте доксициклін або цефуроксим із метронідазолом за відповідною схемою NICE.','Distinguish prophylaxis from treatment. Pair doxycycline or cefuroxime with metronidazole as specified in the applicable NICE regimen.'),
+     'vte-treatment':t('Оберіть один антикоагулянт лише після перевірки гемостазу, функції нирок і нейроаксіальних процедур. Це лікувальні дози.','Treatment doses. Select one anticoagulant after checking haemostasis, renal function and neuraxial procedures.'),
+     'gout-flare':t('Спочатку виключіть інфекцію. Оберіть один протизапальний засіб. Не поєднуйте два НПЗП. Омепразол потрібен лише за показаннями до гастропротекції.','Exclude infection first. Select one anti-inflammatory treatment. Do not combine NSAIDs. Omeprazole is for gastroprotection when indicated.'),
+     'gout-ult':t('Алопуринол та фебуксостат — альтернативи. Колхіцин застосовують окремо для профілактики нападів.','Allopurinol and febuxostat are alternatives. Colchicine has a separate role in flare prevention.'),
+     'knee-oa':t('Почніть із вправ. Не додавайте системний НПЗП до місцевого без перевірки сумарного ризику. Перед ін’єкцією виключіть інфекцію.','Start with exercise. Check cumulative risk before adding systemic NSAIDs to topical therapy. Exclude infection before injection.'),
+     'opioid-constipation':t('Спочатку виключіть непрохідність. Перевірте сумісність конкретного препарату з іншими проносними.','Exclude obstruction first. Check whether the selected product can be combined with other laxatives.'),
+     ponv:t('Звірте вже введені препарати. Для лікування після невдалої профілактики оберіть інший клас.','Review prior doses. Choose a different class for rescue after failed prophylaxis.'),
+     decolonisation:t('Мазь — у передній відділ ніздрів. Мийний засіб — на неушкоджену шкіру нижче шиї з урахуванням заборонених ділянок.','Ointment goes inside the nostrils. Use the wash on intact skin below the neck, avoiding excluded areas.'),
      dfi:t('Врахуйте тяжкість і посіви. Цефтріаксон і метронідазол становлять одну комбіновану схему. Додаткове покриття MRSA залежить від ризику та чутливости.',
        'Use severity and cultures to choose treatment. Ceftriaxone with metronidazole is one combination regimen. Add MRSA coverage according to risk and susceptibility.'),
      dfo:t('Альтернативи лише для підтвердженої моноінфекції MSSA. Врахуйте стан країв резекції.','Alternatives for confirmed monomicrobial MSSA only. Check resection margins.'),
@@ -230,7 +364,7 @@ globalThis.MedicationReader=(()=>{
      if(d){
       if(a.id==='dfi'&&groupTitles[key])root.append(E('h3',groupTitles[key],'rx-group-title'));
       const choices=d.doses.filter(q=>q.protocols?.includes(a.id));
-      root.append(row(L(d.name),'d/'+key+'/'+a.id,choices.length===1?L(choices[0].for):null));
+      root.append(row(L(d.name),'d/'+key+'/'+a.id,choices.map(q=>L(q.for)).filter((v,i,a)=>a.indexOf(v)===i).join(' · ')));
      }
     }
    }
@@ -244,10 +378,16 @@ globalThis.MedicationReader=(()=>{
    const head=add(E('div',null,'rx-line'),previous?back('p/'+via,t('До протоколу','Back to protocol')):back('',drugTab),pin('d/'+id,L(d.name)));
    add(root,head,h1(L(d.name)),previous&&muted(L(previous.title)),p(L(d.use)),muted(L(d.forms)),
      warn(L(d.avoid)),block(h2(t('Нирки й печінка','Kidney and liver')),p(L(d.organ)),h2(t('Контроль','Monitoring')),p(L(d.watch))));
+   const jump=btn(t('До дозування','Jump to doses'),()=>{
+    const target=root.querySelector('.rx-dose-start');
+    target.focus({preventScroll:true});target.scrollIntoView({block:'start'});
+   },'rx-jump');
+   root.querySelector('.rx-warn').after(jump);
    if(id==='regular-insulin')root.append(row(t('Перевірити етапи лікування ДКА','Review DKA management steps'),'p/dka/diabetes'));
    const routes={IV:'в/в',IM:'в/м',SC:'п/ш',PO:'перорально',IN:'інтраназально',Local:'місцево',Perineural:'периневрально',IO:'внутрішньокістково',SL:'під язик',PR:'ректально',ID:'внутрішньошкірно',IA:'внутрішньосуглобово',Topical:'місцево',TD:'трансдермально'};
    const ages={adult:t('Дорослі','Adults'),child:t('Діти','Children'),neonate:t('Новонароджені','Neonates'),infant:t('Немовлята','Infants'),all:t('За показанням','By indication')};
-   root.append(h2(t('Дози за показаннями','Doses by indication')));
+   const doseStart=h2(t('Дози за показаннями','Doses by indication'));
+   doseStart.className='rx-dose-start';doseStart.tabIndex=-1;root.append(doseStart);
    let patient=null;
    const controls=[],panels=[];
    const fits=(q,p)=>{
@@ -336,6 +476,7 @@ globalThis.MedicationReader=(()=>{
    const links=protocols.filter(x=>x.drugs.includes(id)&&x!==previous&&id!=='regular-insulin');
    if(links.length)add(root,h2(protoTab),...links.map(x=>row(L(x.title),'p/'+x.id)));
   }
+  if(type==='ortho'){orthopaedics();return}
   if(type==='diabetes'){diabetes();return}
   const current=type==='d'?drugs.find(d=>d.id===id):type==='p'?protocols.find(p=>p.id===id):type==='t'?tools.find(a=>a[0]===id):null;
   if(current){({d:drug,p:protocol,t:tool})[type](current);return}
@@ -345,11 +486,19 @@ globalThis.MedicationReader=(()=>{
    const el=go(name,key);if(type===key)el.setAttribute('aria-current','page');tabs.append(el);
   }
   root.append(tabs);
-  const launch=shortcut('diabetes',dmTitle,t('Виразка, інфекція, ішемія та глікемія','Ulcers, infection, ischaemia and glucose'),'foot','rx-tile rx-feature');
-  launch.append(E('span','›','rx-arrow'));
-  root.append(launch);
+  const launch=add(E('div',null,'rx-tiles rx-hubs'),
+   shortcut('ortho',orthoTitle,null,'bone','rx-tile rx-feature'),
+   shortcut('diabetes',dmTitle,null,'foot','rx-tile rx-feature'));
   if(type==='tools'){
-   for(const [key,name] of tools)root.append(row(name,'t/'+key));
+   const sets=[
+    [t('Клінічна оцінка','Clinical assessment'),[...risks,...dmTools]],
+    [t('Доза й введення','Dose and administration'),['single','daily','renal','local','infusion','dilute']],
+    [t('Операція та перерахунок доз','Perioperative care and dose conversion'),['redose','xa','mme','steroid']]
+   ];
+   for(const [label,keys] of sets){
+    root.append(h2(label));
+    for(const key of keys)root.append(row(tools.find(t=>t[0]===key)[1],'t/'+key));
+   }
    return;
   }
   const list=E('div'),protocolList=type==='protocols';
@@ -358,15 +507,17 @@ globalThis.MedicationReader=(()=>{
   query.setAttribute('aria-label',query.placeholder);
   const prop=protocolList?'proto':'search';query.value=state[prop]||'';
   const categories={
-   infection:['open-fracture','surgical-prophylaxis','osteomyelitis','fri','pji','septic-joint','nsti','dfi','dfo'],
-   urgent:['haemorrhage','crush','nsti','anaphylaxis','last','opioid-overdose','reversal','hypo','dka'],
-   surgery:['surgical-prophylaxis','multimodal-analgesia','sedation','vte','reversal','dmperi'],
-   prevention:['tetanus','rabies','secondary-prevention','dfprevent','vte'],diabetes:[...cards.keys()]
+   ortho:[...pathways.keys()],hand:['bite-hand','flexor-sheath','flexor-tendon'],clot:['dvt-workup','pe-workup','vte-treatment','vte','reversal'],ward:['hip-fracture','delirium','opioid-constipation','ponv','multimodal-analgesia','dmperi'],joint:['gout-flare','gout-ult','knee-oa','septic-joint','pji'],
+   infection:['bite-hand','flexor-sheath','decolonisation','open-fracture','surgical-prophylaxis','osteomyelitis','fri','pji','septic-joint','nsti','dfi','dfo'],
+   urgent:['compartment','arterial-injury','knee-dislocation','pe-workup','dvt-workup','delirium','flexor-sheath','haemorrhage','crush','nsti','anaphylaxis','last','opioid-overdose','reversal','hypo','dka'],
+   surgery:['decolonisation','ponv','hip-fracture','surgical-prophylaxis','multimodal-analgesia','sedation','vte','reversal','dmperi'],
+   prevention:['decolonisation','tetanus','rabies','secondary-prevention','dfprevent','vte'],diabetes:[...cards.keys()]
   };
   const group=input('group','',protocolList?{
+   ortho:orthoTitle,hand:t('Кисть','Hand'),clot:t('Тромбоз і ТЕЛА','DVT and PE'),ward:t('Відділення','Ward'),joint:t('Суглоби','Joints'),
    diabetes:dmTitle,urgent:t('Невідкладні стани','Emergencies'),infection:t('Інфекції','Infections'),
    surgery:t('Операційна','Perioperative care'),prevention:t('Профілактика','Prevention')
-  }:{diabetes:t('Глікемія й рідини','Glucose and fluids'),'pain':t('Біль','Pain'),antibiotics:t('Антибіотики','Antibiotics'),hemostasis:t('Гемостаз і тромбоз','Haemostasis and thrombosis'),emergency:t('Анестезія і невідкладна допомога','Anaesthesia and emergencies'),bone:t('Кістка та запалення','Bone and inflammation'),prevention:t('Імунопрофілактика','Immunisation')}).lastChild;
+  }:{ward:t('Кишківник','Bowel care'),diabetes:t('Глікемія й рідини','Glucose and fluids'),'pain':t('Біль','Pain'),antibiotics:t('Антибіотики','Antibiotics'),hemostasis:t('Гемостаз і тромбоз','Haemostasis and thrombosis'),emergency:t('Анестезія і невідкладна допомога','Anaesthesia and emergencies'),bone:t('Кістка та запалення','Bone and inflammation'),prevention:t('Профілактика','Prevention')}).lastChild;
   const groupKey=protocolList?'clinicalGroup':'group',savedKey=protocolList?'savedProtocols':'saved';
   group.firstChild.textContent=t('Усі групи','All groups');group.value=state[groupKey]||'';
   group.setAttribute('aria-label',t('Група','Group'));
@@ -379,6 +530,14 @@ globalThis.MedicationReader=(()=>{
      match(query.value,p.id,p.title,p.scope,p.keywords||'',p.drugs,p.drugs.map(key=>drugs.find(d=>d.id===key)?.name||[]))):
     drugs.filter(d=>(!onlySaved||pins.has('d/'+d.id))&&(!group.value||group.value===d.group)&&
      match(query.value,d.name,d.id,d.use,d.keywords||'',d.doses.map(q=>q.for))).sort((a,b)=>L(a.name).localeCompare(L(b.name),uk?'uk':'en'));
+   const token=norm(query.value);
+   if(token){
+    const rank=entry=>{
+     const names=[...(entry.title||entry.name),entry.id].map(norm);
+     return names.includes(token)?0:names.some(k=>k.startsWith(token))?1:2;
+    };
+    found.sort((a,b)=>rank(a)-rank(b));
+   }
    const total=muted((protocolList?protoTab:drugTab)+' · '+found.length);
    total.setAttribute('role','status');
    const clear=btn(t('Скинути фільтри','Reset filters'),()=>{
@@ -387,13 +546,13 @@ globalThis.MedicationReader=(()=>{
    list.replaceChildren(add(E('div',null,'rx-line rx-total'),total,launch.hidden&&clear));
    for(const item of found){
     const path=(protocolList?'p/':'d/')+item.id;
-    list.append(row(L(item.name||item.title),path,protocolList?cards.get(item.id)?.[2]:item.name[uk?1:0],pins.has(path)?'★':'›'));
+    list.append(row(L(item.name||item.title),path,protocolList?(cards.get(item.id)||pathways.get(item.id))?.[2]:item.name[uk?1:0],pins.has(path)?'★':'›'));
    }
    if(!found.length)list.append(p(t('Немає збігів за цими умовами.','No matches for these filters.')));
   }
   query.oninput=()=>{state[prop]=query.value;update()};
   group.onchange=()=>{state[groupKey]=group.value;update()};
-  add(root,query,add(E('div',null,'rx-filter'),group,fav),list);update();
+  add(root,query,add(E('div',null,'rx-filter'),group,fav),launch,list);update();
  }
  return {paint};
 })();

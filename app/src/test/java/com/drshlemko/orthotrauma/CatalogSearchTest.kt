@@ -67,4 +67,66 @@ class CatalogSearchTest {
     fun aMedicationIdCannotInjectAnotherRoute() {
         medicationEntry("glucose/dfi", LibraryText("Глюкоза", "Glucose"), false, "")
     }
+
+    @Test fun homeSectionsAndOrthopaedicSearchStayInSync() {
+        assertEquals(listOf("meds/ortho", "meds/diabetes"), medicationSections.map { it.key })
+        val incidental = medicationEntry("fracture", LibraryText("Травма кінцівки", "Limb trauma"),
+            true, "orthopaedics")
+        val rows = listOf(incidental) + medicationSections
+        for (q in listOf("Ортопедія і травма", "травма", "Травматологія", "ortho", "orthopedics",
+            "Orthopaedics", "Orthopedic trauma", "ward care", "чергування", "невідкладна допомога")) {
+            assertEquals(q, "meds/ortho", rows.matching(q).first().key)
+        }
+        assertEquals("meds/p/fracture", rows.matching("Limb trauma").first().key)
+        assertEquals("meds/diabetes", rows.matching("ЦД").single().key)
+    }
+
+    @Test fun articleShortcutsRespectTraumaSpecificProtocols() {
+        val links = mapOf(
+            "acute-compartment-syndrome" to "compartment", "limb-arterial-injury" to "arterial-injury",
+            "femoral-neck" to "hip-fracture", "trochanteric-fracture" to "hip-fracture",
+            "polytrauma" to "haemorrhage", "pelvis" to "haemorrhage", "ankle-fracture" to "vte",
+            "child-supracondylar-fracture" to "paediatric-analgesia", "open-fracture" to "open-fracture"
+        )
+        links.forEach { (article, protocol) -> assertEquals(article, protocol, medicationProtocolFor(article)) }
+    }
+
+    @Test fun homeSearchOpensTheCorrectRiskOrFollowUpTool() {
+        val queries = mapOf(
+            "wells-dvt" to listOf("Wells DVT", "Веллса ТГВ", "тромбоз глибоких вен"),
+            "wells-pe" to listOf("Wells PE", "Уеллс ТЕЛА", "pulmonary embolism"),
+            "apfel" to listOf("PONV", "Апфеля", "шкала ПОНБ", "postoperative nausea"),
+            "dfi" to listOf("IWGDF/IDSA", "DFI grade", "ступінь інфекції"),
+            "ulcer" to listOf("площа рани", "ulcer 4 weeks", "загоєння виразки")
+        )
+        assertEquals(queries.keys.map { "meds/t/$it" }.toSet(), medicationSearchTools.map { it.key }.toSet())
+        assertTrue(medicationSections.none { it.key.startsWith("meds/t/") })
+        assertEquals(2, medicationSearchTools.matching("wells").size)
+        queries.forEach { (id, terms) ->
+            val expectedIcon = when (id) {
+                "wells-dvt", "wells-pe" -> R.drawable.ic_vte
+                "dfi" -> R.drawable.ic_ankle
+                else -> R.drawable.ic_score
+            }
+            terms.forEach { term ->
+                val tool = medicationSearchTools.matching(term).first()
+                assertEquals(term, "meds/t/$id", tool.key)
+                assertEquals(tool.key, safeMedicationRoute(tool.key))
+                assertEquals(expectedIcon, tool.icon)
+            }
+        }
+    }
+
+    @Test fun medicationBackLeavesAtEntryEvenAfterNestedLinksAndRestoresAfterRecreation() {
+        for (entry in listOf("meds", "meds/ortho", "meds/p/hip-fracture", "meds/d/glucose")) {
+            assertEquals(entry, safeMedicationRoute(entry))
+            assertEquals(MedicationBack.EXIT, medicationBack(entry, entry, false))
+            assertEquals(MedicationBack.EXIT, medicationBack(entry, entry, true))
+            assertEquals(MedicationBack.HISTORY, medicationBack(entry, "meds/p/dfi", true))
+            assertEquals(MedicationBack.ENTRY, medicationBack(entry, "meds/p/dfi", false))
+        }
+        for (bad in listOf("meds/p/x?from=home", "meds/../x", "meds/'", "home", "meds/p/a/b/c")) {
+            assertEquals("meds", safeMedicationRoute(bad))
+        }
+    }
 }
