@@ -909,7 +909,11 @@ function actions(){
  });
  append(change,image(dark?'ic_sun':'ic_moon'),t(dark?'Світла тема':'Темна тема',dark?'Light theme':'Dark theme'));
  const settingsLink=append(link('','#settings'),image('nav_bottom_settings'),t('Налаштування','Settings'));
- settingsLink.onclick=closeActions;
+ settingsLink.onclick=e=>{
+  closeActions();
+  if(location.hash==='#settings'||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  settingsVisit=captureVisit(location.hash||'#home');
+ };
  options.replaceChildren(change,settingsLink);
 }
 $('actions').onclick=()=>{
@@ -1156,7 +1160,12 @@ function calculator(m,id,fromDuty=false){
 }
 
 function settings(m){
- sectionHeading(m,t('Налаштування','Settings'));
+ sectionHeading(m,t('Налаштування','Settings'),settingsVisit?.source||'#home');
+ if(settingsVisit)m.querySelector('.back-link').onclick=e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  history.back();
+ };
  const card=()=>h('section',null,'settings-card');
  const themeSelect=h('select');
  themeSelect.setAttribute('aria-label',t('Тема','Theme'));
@@ -1234,6 +1243,38 @@ document.addEventListener('focusin',protectField);
 window.addEventListener('resize',protectField);
 window.visualViewport?.addEventListener('resize',protectField);
 
+// Settings are a temporary stop in a single visit. Keep only geometry, disclosure
+// indices and the original hash here. Clinical data stay in the live tool.
+let settingsVisit=null;
+function captureVisit(source){
+ const main=$('main');
+ const edge=(main.querySelector('.reader-tools')||document.querySelector('header')).getBoundingClientRect().bottom+12;
+ const blocks=main.querySelectorAll('article > *,form > fieldset,.atlas-surface,.result');
+ const block=Array.from(blocks).findIndex(el=>el.getBoundingClientRect().bottom>edge);
+ const rect=blocks[block]?.getBoundingClientRect();
+ return {source,y:scrollY,width:innerWidth,lang,font,block,
+  fraction:rect?.height?(edge-rect.top)/rect.height:0,
+  disclosures:Array.from(main.querySelectorAll('details'),el=>el.open)};
+}
+function resumeVisit(visit){
+ const main=$('main');
+ main.querySelectorAll('details').forEach((el,i)=>{el.open=Boolean(visit.disclosures[i])});
+ const reflow=visit.lang!==lang||visit.width!==innerWidth||visit.font!==font;
+ let y=visit.y;
+ if(reflow && y>0 && visit.block>=0){
+  const node=main.querySelectorAll('article > *,form > fieldset,.atlas-surface,.result')[visit.block];
+  if(node){
+   const rect=node.getBoundingClientRect();
+   const edge=(main.querySelector('.reader-tools')||document.querySelector('header')).getBoundingClientRect().bottom+12;
+   y=scrollY+rect.top+Math.max(0,visit.fraction)*rect.height-edge;
+  }
+ }
+ window.scrollTo(0,y);
+ // The programmatic scroll must not look like a downward gesture.
+ lastY=scrollY;travel=0;
+ updateReader();
+}
+
 // Retain only the referring resource and list offset, never form values or search text.
 let returnTo=null;
 document.addEventListener('click',e=>{
@@ -1251,8 +1292,10 @@ function render(){
  const route=fromDuty?hash.slice(5):hash;
  m.querySelector('dialog[open]')?.close();
  m.replaceChildren();
- if(!route.startsWith('calc/'))resetCalculator();
- if(route!=='atlas/'+branch?.id)branch=null;
+ if(route!=='settings'||!settingsVisit){
+  if(!route.startsWith('calc/'))resetCalculator();
+  if(route!=='atlas/'+branch?.id)branch=null;
+ }
  const page=route.startsWith('atlas/')?'atlas':route.startsWith('calc/')?'calculators':route.startsWith('article/')?'library':route;
  m.dataset.view=route.startsWith('article/')?'reader':route.startsWith('calc/')?'tool':route.startsWith('atlas/')?'classification':page;
  resetDock(m.dataset.view==='reader');
@@ -1296,13 +1339,26 @@ $('language').onclick=()=>{
  }
  updateReader();
 };
+if('scrollRestoration' in history)history.scrollRestoration='manual';
 window.addEventListener('hashchange',event=>{
- const restoring=returnTo && new URL(event.oldURL).hash===returnTo.detail &&
-    (location.hash||'#home')===returnTo.source;
- const offset=restoring?returnTo.offset:0;
- if(returnTo?.detail!==location.hash)returnTo=null;
- render();
- window.scrollTo(0,offset);
+ const from=new URL(event.oldURL).hash||'#home',to=location.hash||'#home';
+ if(to==='#settings'){
+  // Forward navigation can also re-enter settings without clicking its menu link.
+  if(!settingsVisit && from!==to)settingsVisit=captureVisit(from);
+  render();
+  window.scrollTo(0,0);
+ }else{
+  const visit=from==='#settings'?settingsVisit:null;
+  const resuming=visit?.source===to;
+  settingsVisit=null;
+  if(visit&&!resuming){resetCalculator();branch=null}
+  const restoring=returnTo && (visit?.source||from)===returnTo.detail && to===returnTo.source;
+  const offset=restoring?returnTo.offset:0;
+  if(returnTo?.detail!==to)returnTo=null;
+  render();
+  if(resuming)resumeVisit(visit);
+  else window.scrollTo(0,offset);
+ }
  $('main').focus({preventScroll:true});
 });
 document.querySelector('.skip').onclick=e=>{e.preventDefault();$('main').focus()};

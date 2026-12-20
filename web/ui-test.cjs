@@ -48,6 +48,15 @@ async function exercise(browser,url,standalone){
     await page.waitForFunction(({node,route})=>!node.isConnected && location.hash==='#'+route,{node:oldHeading,route});
     await oldHeading.dispose();
   };
+  const resumeFromSettings = async (viaBrowser=false)=>{
+    const previous=await page.evaluate(()=>location.hash||'#home');
+    await nav('settings');
+    assert.equal(await page.getAttribute('.section-heading a','href'),previous);
+    if(viaBrowser)await page.goBack();
+    else await click('.section-heading a');
+    await page.waitForFunction(hash=>(location.hash||'#home')===hash &&
+      document.querySelector('main').dataset.view!=='settings',previous);
+  };
   const search = q=>page.locator('input[type=search]').fill(q);
   const width = async()=>{
     const extra = await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);
@@ -122,6 +131,8 @@ async function exercise(browser,url,standalone){
     assert.equal(await page.getAttribute('#atlas-result','data-code'),result.code);
     assert.ok((await page.textContent('.atlas-surface')).includes(result.why[locale.slice(0,2)]));
     assert.ok(page.url().endsWith(route));
+    await resumeFromSettings();
+    assert.equal(await page.getAttribute('#atlas-result','data-code'),result.code);
     assert.equal(await stored(),beforeClassification);
     await width();
     await click('#language');
@@ -242,6 +253,15 @@ async function exercise(browser,url,standalone){
     await click('a[href="#article/open-fracture"]');
     await page.waitForSelector('article .prose');
     const title=await page.textContent('article h1');
+    await page.evaluate(()=>scrollTo(0,1860));
+    await page.waitForSelector('body.dock-away');
+    await page.evaluate(()=>scrollBy(0,-200));
+    await page.waitForSelector('body:not(.dock-away)');
+    const y=await page.evaluate(()=>scrollY);
+    await resumeFromSettings(true);
+    assert.equal(await page.evaluate(()=>scrollY),y,'Reader offset lost');
+    assert.equal(await page.getAttribute('.reader-tools .back-link','href'),'#library');
+    await page.evaluate(()=>scrollTo(0,0));
     await click('.toolbar [aria-pressed="false"]');
     await click('#language');
     assert.notEqual(await page.textContent('article h1'),title);
@@ -264,6 +284,10 @@ async function exercise(browser,url,standalone){
     await page.fill('.unit input','144,976'); // 1.64 mg/dL
     await click('.toolbar [aria-pressed="false"]');
     await click('#language');
+    await click('main details:first-of-type summary');
+    await resumeFromSettings();
+    assert.ok(await page.locator('main details').first().evaluate(e=>e.open));
+    assert.equal(await page.getAttribute('.toolbar .back-link','href'),'#home');
     assert.equal(await page.inputValue('.unit input'),'144,976');
     assert.equal(await page.inputValue('.unit select'),'1');
     assert.equal(await page.textContent('.result strong'),'45 mL/min/1.73 m² · G3a');
@@ -277,6 +301,8 @@ async function exercise(browser,url,standalone){
     assert.equal(await page.textContent('tbody tr:last-child td'),'8');
     assert.equal(await page.locator('.result strong').count(),0);
     await score(3);await click('#language');
+    await resumeFromSettings(true);
+    assert.equal(await page.textContent('tbody tr:last-child td'),'8');
     assert.equal(await page.textContent('tbody tr:last-child td:last-child'),'12');
     await width();
     await check(0,'radius');
@@ -285,6 +311,12 @@ async function exercise(browser,url,standalone){
     await score(1);await click('.result button');await click('.toolbar button:last-child');
     assert.equal(await page.locator('.comparison').count(),0);
     assert.equal(await page.locator('input:checked').count(),0);
+    await check(0,'tibia');await score(2);
+    await nav('settings');
+    await nav('calculators');await click('a[href="#calc/rust"]');
+    await page.waitForSelector('form fieldset');
+    assert.equal(await page.locator('input:checked').count(),0,'Leaving a visit must clear the tool');
+    assert.equal(await page.locator('.comparison').count(),0);
     await nav('settings');
     await page.locator('input[type=range]').press('End');
     await page.selectOption('main select','amoled');
@@ -306,7 +338,7 @@ async function exercise(browser,url,standalone){
     assert.deepEqual(errors,[]);
     assert.deepEqual(externalRequests,[]);
     console.log('PASS',standalone?'standalone offline desktop':'offline PWA mobile',locale,
-      'atlas, reversible classification, gestures, on call, five acute tools, serial bilateral findings, privacy, search, saved items, articles, units, eGFR, RUST, themes and width');
+      'atlas, reversible classification, gestures, on call, five acute tools, serial bilateral findings, settings return and reset, privacy, search, saved items, articles, units, eGFR, RUST, themes and width');
   } finally { await context.close(); }
 }
 
