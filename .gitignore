@@ -6,3 +6,8 @@ local.properties
 *.keystore
 *.pem
 *KEYSTORE*.txt
+
+# Generated browser review outputs
+/review/
+/web/__pycache__/
+/web/OrthoTrauma-*-offline.html
