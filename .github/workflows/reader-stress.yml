@@ -14,8 +14,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [fracture-uk]
-        profile: ${{ fromJSON(contains(github.event.head_commit.message, '[recent-only]') && '["recent"]' || '["standard","recent"]') }}
+        include:
+          - {suite: fracture-uk, profile: standard}
+          - {suite: fracture-uk, profile: recent}
+          - {suite: studies, profile: standard}
+          - {suite: scroll, profile: standard}
     env:
       BASELINE: ${{ contains(github.event.head_commit.message, '[baseline-157]') }}
       PROFILE: ${{ matrix.profile }}

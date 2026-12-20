@@ -51,7 +51,10 @@ def exercise():
         print("Opened", title)
         if i == 0:
             ui.snapshot("opened")
-        x = max(ui.rect(n)[2] for n in ns) // 2
+        # Keep a fling inside the LazyColumn but outside tappable radiographs.
+        # Under load a short adb swipe can be delivered as a single tap.
+        width = max(ui.rect(n)[2] for n in ns)
+        x = int(width * .06) if "studies" in sys.argv else width // 2
         height = max(ui.rect(n)[3] for n in ns)
         low, high = int(height * .76), int(height * .21)
         for j in range(16):
@@ -61,7 +64,7 @@ def exercise():
             if uk and i % 2:
                 a, b = b, a
             ui.shell("input", "swipe", x, a, x, b, 130)
-        if i == 0 or uk:
+        if i == 0 or uk or "studies" in sys.argv:
             time.sleep(.8)
             ns = ui.frame()
             buttons = [n.get("content-desc", "") for n in ns
