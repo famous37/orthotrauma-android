@@ -2,27 +2,27 @@
 
 [Дози й першоджерела / Regimens and references](medications/sources.md) · [Перевірки / Checks](https://github.com/famous37/orthotrauma-android/actions/workflows/interface-review.yml?query=branch%3Aeditorial%2F1.3-illustrated-guides)
 
-[24 протоколи для дорослих / 24 adult pathways](medications/adult-pathways.md) · [152 уточнення до статей / Section references](operative-checks.md)
+[39 протоколів для дорослих / 39 adult pathways](medications/adult-pathways.md) · [152 уточнення до статей / Section references](operative-checks.md)
 
-[Звірка 336 схем і типи джерел / Dose review and source types](medications/dose-review.md)
+[362 схеми дозування та їхні джерела / Dose review and source types](medications/dose-review.md)
 
 ## Українською
 
-**Ортопедія і травма** відкривається з головного екрана або через кнопку з капсулою. У восьми групах доступно 48 із 71 протоколів довідника. Пошук у цьому розділі враховує українські й англійські назви препаратів, скорочення та синоніми. Щоб перейти безпосередньо до потрібного розділу, скористайтеся пошуком або виберіть групу.
+**Ортопедія і травма** відкривається з головного екрана або через кнопку з капсулою. У восьми групах доступно 63 із 86 протоколів довідника. Пошук у цьому розділі враховує українські й англійські назви препаратів, скорочення та синоніми. Щоб перейти безпосередньо до потрібного розділу, скористайтеся пошуком або виберіть групу.
 
 | Розділ | Що знайдете |
 |---|---|
-| Кінцівки | Компартмент-синдром, артеріальна травма, вивихи коліна та стегна, перелом проксимального відділу стегна, відкритий перелом, переломи кісточок |
+| Кінцівки | Компартмент-синдром, артеріальна травма, вивихи коліна, ліктя та стегна, розрив ахіллового сухожилка, переломи проксимального відділу стегна включно з прихованими, відкритий перелом, переломи кісточок |
 | Кисть | Укушена рана, гнійний теносиновіт, відкрите ушкодження сухожилка згинача, дистальний відділ променевої кістки та човноподібна кістка |
-| Тромбоз | Окремі алгоритми при підозрі на ТГВ і ТЕЛА, лікування підтвердженої ВТЕ та профілактика при іммобілізації |
-| Відділення | Деколонізація носіїв S. aureus, нудота і блювання, делірій, закреп на тлі опіоїдів |
+| Тромбоз | Окремі алгоритми при підозрі на ТГВ і ТЕЛА, лікування підтвердженої ВТЕ та профілактика при іммобілізації, після планового протезування кульші чи коліна й після перелому стегна, ГІТ |
+| Відділення | Деколонізація носіїв S. aureus, нудота і блювання, делірій, закреп на тлі опіоїдів, анемія, вибір заліза, трансфузія, перший епізод, рецидив і фульмінантна CDI |
 | Кістка | Переломи хребців, вторинна профілактика, завершення лікування деносумабом, хвороба Педжета |
 | Суглоби | Септичний артрит, Лайм-артрит, Candida-артрит, гострий напад подагри, уратознижувальна терапія, гонартроз, коксартроз |
-| Інфекції | DAIR, Candida-остеомієліт, MRSA при інфекції стопи, клостридійний міонекроз, некротизуючі інфекції, GAS, Vibrio, піоміозит, остеомієліт, спондилодисцит, гонококовий артрит, целюліт і профілактика рецидивів |
+| Інфекції | Оцінка операційної рани, MRSA шкіри та м’яких тканин, DAIR, Candida-остеомієліт, MRSA при інфекції стопи, клостридійний міонекроз, некротизуючі інфекції, GAS, Vibrio, піоміозит, остеомієліт, спондилодисцит, гонококовий артрит, целюліт і профілактика рецидивів |
 | Гострі стани | Розчавлення, тяжка гіперкаліємія та біль після травми м’яких тканин |
 
 - Спробуйте «набряк литки», «холодна стопа», «біль у пахвині», «ТЕЛА» або «Апфель».
-- У шкалах Wells та Apfel потрібно відповісти на кожне запитання. За зміни даних попередній результат зникає. У стаціонарі та після тяжкої травми не виключайте ВТЕ за шкалою Wells.
+- У шкалах Wells, Apfel, 4Ts і TRiP(cast) потрібно відповісти на кожне запитання. За зміни даних попередній результат зникає. У стаціонарі та після тяжкої травми не виключайте ВТЕ за шкалою Wells.
 - У протоколі можна відразу перейти до потрібної шкали, схеми чи препарату. Кнопка «До дозування» розташована під застереженнями. Щоб переглянути інші показання, відкрийте повну картку.
 - У браузері збережіть протокол чи препарат у головному пошуку або в його картці. У розділі «Медикаменти» виберіть відповідну вкладку й натисніть «Обране». Браузер зберігає лише ідентифікатори закладок.
 - У статтях про компартмент-синдром, травму артерій, переломи проксимального відділу стегна, кісточок, дистального відділу променевої та човноподібної кісток кнопка з капсулою веде до профільного протоколу.
@@ -45,24 +45,24 @@
 
 ## English
 
-**Orthopaedics & trauma** opens from Home or the capsule tab. Eight groups provide direct access to 48 of the 71 protocols. Search by diagnosis, medicine or synonym in either language.
+**Orthopaedics & trauma** opens from Home or the capsule tab. Eight groups provide direct access to 63 of the 86 protocols. Search by diagnosis, medicine or synonym in either language.
 
 | Group | Pathways |
 |---|---|
-| Limbs | Compartment syndrome, arterial injury, knee and hip dislocations, proximal femoral fracture, open fractures and ankle fractures |
+| Limbs | Compartment syndrome, arterial injury, elbow, knee and hip dislocations, Achilles rupture, proximal femoral fracture including occult injury, open fractures and ankle fractures |
 | Hand | Human and animal bites, flexor sheath infection, flexor tendon laceration, distal radius and scaphoid fractures |
-| VTE | Suspected DVT, suspected PE, confirmed VTE treatment and prevention during immobilisation |
-| Ward | S. aureus decolonisation, nausea and vomiting, delirium, opioid constipation |
+| VTE | Suspected DVT, suspected PE, confirmed VTE treatment, HIT, immobilisation, elective hip or knee replacement and prophylaxis after hip fracture surgery |
+| Ward | S. aureus decolonisation, nausea and vomiting, delirium, opioid constipation, anaemia, iron replacement, transfusion and initial, recurrent or fulminant CDI |
 | Bone | Vertebral fractures, secondary prevention, denosumab discontinuation, Paget disease |
 | Joints | Septic arthritis, Lyme arthritis, Candida arthritis, gout flare, urate lowering and osteoarthritis of the hip and knee |
-| Infection | DAIR, Candida osteomyelitis, foot infection with MRSA, clostridial myonecrosis, necrotising infection, GAS, Vibrio, pyomyositis, osteomyelitis, spondylodiscitis, gonococcal arthritis, cellulitis and recurrence prevention |
+| Infection | Surgical site assessment, MRSA skin infection, DAIR, Candida osteomyelitis, foot infection with MRSA, clostridial myonecrosis, necrotising infection, GAS, Vibrio, pyomyositis, osteomyelitis, spondylodiscitis, gonococcal arthritis, cellulitis and recurrence prevention |
 | Acute care | Crush injury, severe hyperkalaemia and pain after soft tissue injury |
 
 - Try “calf swelling”, “cold foot”, “groin pain”, “Wells PE” or “Apfel”.
-- The two Wells scores and Apfel require an answer to every question. Any change clears the result. Do not rule out VTE by a Wells score alone in hospital or after significant trauma.
+- Both Wells scores, Apfel, 4Ts and TRiP(cast) require an answer to every question. Any change clears the result. Do not rule out VTE by a Wells score alone in hospital or after significant trauma.
 - Follow links to the relevant score, diagram or regimen. “Jump to doses” appears below the safety warnings. Open the full drug monograph for other indications.
 - In the browser, save a protocol or drug from Home search or its card. Open the corresponding tab under Medications and select Saved. The bookmark list stores only entry IDs.
-- The capsule button in the compartment syndrome, limb arterial injury proximal femur, ankle, distal radius and scaphoid fracture guides opens the corresponding protocol.
+- The capsule button in the compartment syndrome, limb arterial injury, proximal femur, ankle, distal radius and scaphoid fracture guides opens the corresponding protocol.
 
 **Diabetes & foot care** opens from Home or Medications. Eleven adult pathways cover ulcer care and offloading, soft tissue infection, MRSA coverage, osteomyelitis, ischaemia, Charcot foot, recurrence prevention, painful neuropathy, perioperative care, hypoglycaemia and initial DKA management.
 
@@ -83,23 +83,51 @@
 
 | Показник / Measure | Кількість / Count |
 |---|---:|
-| Препарати / Medicines | 141 |
-| Схеми з джерелами / Sourced regimens | 336 |
-| Протоколи / Protocols | 71 |
-| Кроки / Steps | 428 |
+| Препарати / Medicines | 152 |
+| Схеми з джерелами / Sourced regimens | 362 |
+| Протоколи / Protocols | 86 |
+| Кроки / Steps | 520 |
 | Інтерактивні схеми на основі ілюстрацій статей / Interactive diagrams adapted from existing guides | 12 |
-| Прямі переходи з протоколів до препаратів / Protocol-to-drug links | 159 |
-| Зв’язки схем із показаннями / Indication-specific regimen links | 186 |
-| Фіксовані схеми з додатковими межами віку чи маси / Additional fixed-dose age or weight limits | 45 |
-| Клінічні інструменти / Clinical tools | 15 |
+| Прямі переходи з протоколів до препаратів / Protocol-to-drug links | 184 |
+| Зв’язки схем із показаннями / Indication-specific regimen links | 220 |
+| Фіксовані схеми з додатковими межами віку чи маси / Additional fixed-dose age or weight limits | 47 |
+| Клінічні інструменти / Clinical tools | 18 |
 | Вбудовані розрахунки за масою / Embedded weight rules | 87 |
-| Переходи до арифметики за призначенням / Prescription arithmetic links | 37 |
+| Переходи до арифметики за призначенням / Prescription arithmetic links | 36 |
 
-Останнє доповнення містить 11 протоколів для дорослих, 66 кроків і 11 препаратів. Додано 28 схем за показаннями й повторно використано наявну схему лінезоліду. Для лікування ВТЕ в дітей дві схеми еноксапарину замінено чотирма за таблицею 7 ASH/ISTH. Вибір дози в межах діапазону залишається за клініцистом.
+<a id="clinical-tools"></a>
 
-The latest addition contains 11 adult pathways, 66 steps, 11 medicines, 28 new indication-specific regimens and a link to the existing linezolid regimen. Four paediatric enoxaparin schedules based on ASH/ISTH table 7 replace two older records. The prescriber selects a dose within the applicable range.
+## Нові клінічні алгоритми й інструменти / New clinical pathways and tools
+
+[15 нових протоколів](medications/adult-pathways.md#uk-hit) містять 91 крок. Ще один крок уточнює межі застосування TRiP(cast). До покажчика додано 11 препаратів і 24 нові схеми. Дві спільні схеми профілактики після протезування замінено чотирма окремими для кульші й коліна.
+
+The [15 new adult pathways](medications/adult-pathways.md#en-hit) add 91 steps. An additional step clarifies TRiP(cast) eligibility. There are 11 new medicines and a net increase of 26 regimens, including separate prophylaxis records for hip and knee replacement.
+
+| Напрям / Group | Українська | English |
+|---|---|---|
+| Травма / Trauma | [Прихований перелом стегна](medications/adult-pathways.md#uk-occult-hip) · [Лікоть після вправлення](medications/adult-pathways.md#uk-elbow-reduction) · [Розрив ахіллового сухожилка](medications/adult-pathways.md#uk-achilles) | [Occult hip fracture](medications/adult-pathways.md#en-occult-hip) · [Post-reduction elbow stability](medications/adult-pathways.md#en-elbow-reduction) · [Achilles rupture](medications/adult-pathways.md#en-achilles) |
+| ВТЕ / VTE | [Ендопротезування кульші](medications/adult-pathways.md#uk-tha-vte) · [Ендопротезування коліна](medications/adult-pathways.md#uk-tka-vte) · [Перелом стегна](medications/adult-pathways.md#uk-fragility-vte) · [ГІТ](medications/adult-pathways.md#uk-hit) | [Elective THA](medications/adult-pathways.md#en-tha-vte) · [Elective TKA](medications/adult-pathways.md#en-tka-vte) · [Hip fracture surgery](medications/adult-pathways.md#en-fragility-vte) · [HIT](medications/adult-pathways.md#en-hit) |
+| Анемія / Anaemia | [До операції](medications/adult-pathways.md#uk-preop-iron) · [Вибір в/в заліза](medications/adult-pathways.md#uk-iv-iron) · [Трансфузія](medications/adult-pathways.md#uk-postop-hb) | [Preoperative workup](medications/adult-pathways.md#en-preop-iron) · [IV iron selection](medications/adult-pathways.md#en-iv-iron) · [Transfusion](medications/adult-pathways.md#en-postop-hb) |
+| Інфекція / Infection | [Глибина інфекції рани](medications/adult-pathways.md#uk-incision) · [MRSA шкіри та м’яких тканин](medications/adult-pathways.md#uk-mrsa-skin) | [Wound depth](medications/adult-pathways.md#en-incision) · [MRSA skin and soft tissue infection](medications/adult-pathways.md#en-mrsa-skin) |
+| C. difficile | [Перший епізод](medications/adult-pathways.md#uk-cdi-first) · [Рецидив](medications/adult-pathways.md#uk-cdi-recur) · [Фульмінантний коліт](medications/adult-pathways.md#uk-cdi-shock) | [Initial episode](medications/adult-pathways.md#en-cdi-first) · [Recurrence](medications/adult-pathways.md#en-cdi-recur) · [Fulminant colitis](medications/adult-pathways.md#en-cdi-shock) |
+
+| Завдання / Decision | Перехід / Open | Межі / Scope |
+|---|---|---|
+| Іммобілізація / Immobilisation | [TRiP(cast)](https://pmc.ncbi.nlm.nih.gov/articles/PMC7152815/) · [CASTING](https://pubmed.ncbi.nlm.nih.gov/38368901/) | Спочатку перевірка відповідності критеріям, далі 14 складових. Окремий висновок при вагітності, після пологів, попередній ВТЕ або тяжкій тромбофілії. / Eligibility precedes 14 scored items. Special populations receive a separate interpretation. |
+| ГІТ / HIT | [4Ts · ASH](https://www.hematology.org/-/media/hematology/files/education/clinicians/guidelines-quality/documents/ash_vte_hit_pocketguide.pdf#page=2) | Варіант ASH з вікном 5–14 діб. Шкала оцінює передтестову ймовірність. / The ASH pocket guide variant uses days 5–14 for the typical timing category. It estimates pretest probability. |
+| Перша інфузія / First infusion | [Ferinject](https://www.medicines.org.uk/emc/medicine/24167) · [Monofer](https://www.medicines.org.uk/emc/product/5676/smpc) | Hb 50–&lt;130 г/л, маса 50–300 кг. Лише новий курс у відібраних дорослих. Виведено мг Fe та об’єм препарату до розведення. / Hb in g/L, body weight in kg. Restricted to new courses in eligible adults. The mL field describes the concentrate before dilution. |
+
+**Зміна параметрів.** Результат зникає відразу після редагування. Повернення до анкети після вибору «поза умовами» вимагає нового заповнення. Перехід з картки заліза підставляє тільки конкретну форму препарату. Рішення про інфузію, розведення й моніторинг залишаються окремими кроками.
+
+**Editing data.** The result clears on input. Returning from the out-of-scope TRiP(cast) branch clears previous answers. Opening iron planning from a medicine selects only the formulation. Eligibility, dilution and monitoring require separate review.
 
 ## Скриншоти браузера / Browser screenshots
+
+| Інструмент / Tool | UA · 412 px | UA · 320 px · 130% | EN · 844 px |
+|---|---|---|---|
+| TRiP(cast) | [Світла](medications/ortho-trip-uk-light.png) | [AMOLED](medications/ortho-trip-uk-amoled.png) | [Landscape · dark](medications/ortho-trip-en-dark.png) |
+| 4Ts · ASH | [Світла](medications/ortho-hit-uk-light.png) | [AMOLED](medications/ortho-hit-uk-amoled.png) | [Landscape · dark](medications/ortho-hit-en-dark.png) |
+| Перша інфузія заліза / First IV iron infusion | [Світла](medications/ortho-iron-uk-light.png) | [AMOLED](medications/ortho-iron-uk-amoled.png) | [Landscape · dark](medications/ortho-iron-en-dark.png) |
 
 [Відбір схеми · 412 px](medications/ortho-dose-filter-uk-light.png) · [AMOLED · 320 px](medications/ortho-dose-filter-uk-amoled.png) · [Route selection · landscape](medications/ortho-dose-filter-en-dark.png)
 
@@ -155,25 +183,26 @@ node qa/medication-reader.cjs
 node qa/dose-inputs.cjs
 ```
 
-The data checks compare bilingual numeric tokens, routes, sources, article and protocol links, 1,168 Wells and Apfel combinations, 405 IWGDF/IDSA input combinations, 49,551 ulcer-area comparisons and 672 weight-band boundary cases. The offline reader checks 229 screens per configuration using the standalone HTML and local Android asset paths in Chrome. The input suite exercises each rule and band, with 112 examples per language. These checks cover arithmetic and user interaction. They cannot establish the clinical appropriateness of a prescription or replace physical device testing.
+The data checks compare bilingual numeric tokens, routes, sources, article and protocol links, 147,456 TRiP(cast) combinations, 81 ASH 4Ts combinations, 1,168 Wells and Apfel combinations, 405 IWGDF/IDSA input combinations, 49,551 ulcer-area comparisons and 672 weight-band boundary cases. The offline reader checks 258 screens per configuration using the standalone HTML and local Android asset paths in Chrome. The input suite exercises each rule and band, with 112 examples per language. These checks cover arithmetic and user interaction. They cannot establish the clinical appropriateness of a prescription or replace physical device testing.
 
 Regenerate the [review index](medications/sources.md) with `node qa/medication-index.cjs` after a reviewed change to the catalogue. Rebuild the clinical summary index with `node qa/decision-index.cjs` after edits to article summaries, sources or linked protocol titles. Use `node qa/section-index.cjs` and `node qa/pathway-index.cjs` to refresh the clinical additions and adult pathways. The zero-based `evidence` indices on individual sections identify sources for each new closing paragraph within that article.
 
 ## Перевірена версія / Verified revision
 
-[b6df1be](https://github.com/famous37/orthotrauma-android/commit/b6df1bea48eec30e1448f694a7bfe9c7551c4d4b) · [Android + Chrome](https://github.com/famous37/orthotrauma-android/actions/runs/50625371083) · [Offline HTML](https://github.com/famous37/orthotrauma-android/actions/runs/50625371083/artifacts/17365404008)
+[5bdaf66](https://github.com/famous37/orthotrauma-android/commit/5bdaf66ec5ad84671e848d471ccb918c893205f5) · [Android + Chrome](https://github.com/famous37/orthotrauma-android/actions/runs/50628703714) · [Editorial checks](https://github.com/famous37/orthotrauma-android/actions/runs/50628702652) · [Offline HTML](https://github.com/famous37/orthotrauma-android/actions/runs/50628703714/artifacts/17367825229)
 
 | Перевірка / Check | Результат / Result |
 |---|---|
-| Android JVM | 99/99 · 16 suites · 0 skipped |
+| Android JVM | 100/100 · 16 suites · 0 skipped |
 | Android Lint | 0 errors · 118 warnings · 1 hint |
-| Chrome | 229 screens per configuration · local Android assets and offline HTML · UA light 412 × 915, UA AMOLED 320 × 680 at 130%, EN dark 844 × 390 |
-| Модулі й дози / Modules and doses | 21 modules in both languages · 112 dose inputs per language · 672 boundary cases · 336 regimen fingerprints |
+| Chrome | 258 screens in each of six configurations · local Android assets and offline HTML · UA light 412 × 915, UA AMOLED 320 × 680 at 130%, EN dark 844 × 390 |
+| Статті / Articles | 27 bilingual guides · 320, 390, 768 and 1280 px |
+| Модулі й дози / Modules and doses | 21 modules in both languages · 112 dose inputs per language · 672 boundary cases · 362 regimen fingerprints |
 
-У цьому запуску APK та AAB не створювалися. Перевірки не охоплювали емулятор чи фізичний Android-пристрій. [Аудит схем](medications/dose-review.md) окремо описує джерела, розбіжності й межі клінічної перевірки.
+APK та AAB не створювалися. Перевірки не охоплювали емулятор чи фізичний Android-пристрій. [Аудит схем](medications/dose-review.md) описує джерела, розбіжності й межі клінічної перевірки.
 
-No APK or AAB was produced. No emulator or physical Android device was used. The [dose review](medications/dose-review.md) documents the evidence and its limits. The technical checks do not constitute independent clinical or pharmacy approval.
+No APK or AAB was produced. No emulator or physical Android device was used. The [dose review](medications/dose-review.md) documents the evidence and its limits. Independent clinical and pharmacy review is pending.
 
-Завантажений із GitHub файл / Downloaded GitHub artifact · `OrthoTrauma-1.3.0-offline.html` · 10,283,957 bytes
+Завантажений із GitHub файл / Downloaded GitHub artifact · `OrthoTrauma-1.3.0-offline.html` · 10,445,163 bytes
 
-SHA-256 `aad48a2ce83e6a9085b64fb8a2954756b3c3b7584b6b72e84ae39e423fefb49d`
+SHA-256 `2b51f29665283de27a2cf962a87795d244eb7bc4afc64634734b9a9cfc87b558`

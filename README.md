@@ -2,11 +2,13 @@
 
 **[Клінічні рішення / Clinical decisions](docs/clinical-decisions.md)** · [27 статей / 27 guides](docs/OrthoTrauma-guides-all.html)
 
-[152 клінічні уточнення / Section review](docs/operative-checks.md) · [24 протоколи для дорослих / Adult pathways](docs/medications/adult-pathways.md)
+[152 клінічні уточнення / Section review](docs/operative-checks.md) · [39 протоколів для дорослих / Adult pathways](docs/medications/adult-pathways.md)
 
-[336 схем дозування · 165 основних джерел / Dose review and source map](docs/medications/dose-review.md)
+[362 схеми дозування · 178 основних джерел / Dose review and source map](docs/medications/dose-review.md)
 
-**[Медикаменти / Medications · 1.3](docs/medications.md)** · [141 препарат, 71 протокол, 15 інструментів / Medicines, protocols and tools](docs/medications/sources.md)
+[Нові клінічні алгоритми та розрахунки / New pathways and calculations](docs/medications.md#clinical-tools)
+
+**[Медикаменти / Medications · 1.3](docs/medications.md)** · [152 препарати, 86 протоколів, 18 інструментів / Medicines, protocols and tools](docs/medications/sources.md)
 
 [Лікоть, п’ята й кисть / Elbow, heel and hand](docs/OrthoTrauma-guides-07.html) · [Схеми, знімки й джерела / Diagrams, images and credits](docs/illustrated-operations.md)
 
@@ -48,11 +50,11 @@ OrthoTrauma is a bilingual clinical reference for orthopaedic and trauma surgeon
 
 **Dosing** filters multi-indication cards by route and clinical context. Enter age in months below two years or days for neonates. Changing an input or filter invalidates the prior calculation.
 
-**Orthopaedics & trauma** groups 48 pathways by clinical presentation. Search for a diagnosis or medication in either language. The spine infection pathway groups regimens by pathogen. Home search opens the Wells DVT and PE scores, Apfel score, foot infection grading and ulcer area review. VTE prevention and treatment link to separate dosing instructions.
+**Orthopaedics & trauma** groups 63 pathways by clinical presentation. Search for a diagnosis or medication in either language. The spine infection pathway groups regimens by pathogen. Home search opens Wells DVT and PE, Apfel, TRiP(cast), ASH 4Ts, first IV iron infusion planning, foot infection grading and ulcer area review. VTE prevention and treatment link to separate dosing instructions.
 
 **Diabetes & foot care** opens from Home and Medications. Search either language to open a protocol or a medicine. Eleven adult protocols cover foot complications, MRSA, pain, perioperative care, hypoglycaemia and initial management of ketoacidosis. Two tools help grade foot infection and track ulcer area over four weeks.
 
-All 21 clinical calculators, 15 medication tools and 27 bundled guides work offline on this branch. **On call** provides 12 emergency pathways, six quick tools and a bilateral neurovascular exam. Compare assessments before and after intervention. Exam data stay in memory for the current session. The full website and external references require internet access. Use unified local search, favorite tools and guides, and compare two RUST examinations in one session.
+All 21 clinical calculators, 18 medication tools and 27 bundled guides work offline on this branch. **On call** provides 12 emergency pathways, six quick tools and a bilateral neurovascular exam. Compare assessments before and after intervention. Exam data stay in memory for the current session. The full website and external references require internet access. Use unified local search, favorite tools and guides, and compare two RUST examinations in one session.
 
 ## Українська
 
@@ -68,11 +70,11 @@ OrthoTrauma — двомовний клінічний довідник для о
 
 **Дозування** можна відбирати за показанням і шляхом введення. До двох років вік зазначають у місяцях, у новонароджених — у днях. Зміна даних або фільтра скидає попередній розрахунок.
 
-**Ортопедія і травма** відкриває 48 протоколів за вісьмома темами. Пошук працює за діагнозом і назвою препарату обома мовами. При спондилодисциті схеми згруповано за збудником. З головного пошуку можна перейти до шкал Wells для ТГВ та ТЕЛА, шкали Apfel, оцінки інфекції стопи та динаміки площі виразки. Для тромбопрофілактики й лікування підтвердженої ВТЕ передбачено окремі картки дозування.
+**Ортопедія і травма** відкриває 63 протоколи за вісьмома темами. Пошук працює за діагнозом і назвою препарату обома мовами. При спондилодисциті схеми згруповано за збудником. З головного пошуку можна перейти до шкал Wells для ТГВ та ТЕЛА, Apfel, TRiP(cast), 4Ts за ASH, розрахунку першої інфузії заліза, оцінки інфекції стопи та динаміки площі виразки. Для тромбопрофілактики й лікування підтвердженої ВТЕ передбачено окремі картки дозування.
 
 **Діабет і стопа** відкривається з головного екрана та розділу «Медикаменти». Пошук обома мовами веде одразу до протоколу чи препарату. Одинадцять протоколів для дорослих охоплюють ускладнення з боку стопи, MRSA, біль, ведення пацієнта під час операції, гіпоглікемію та перші дії при кетоацидозі. Два інструменти допоможуть оцінити тяжкість інфекції та зміну площі виразки за чотири тижні.
 
-У цій гілці без мережі доступні 21 клінічний калькулятор, 15 інструментів у розділі «Медикаменти» і 27 двомовних статей. **Чергування** містить 12 невідкладних алгоритмів, шість кнопок швидкого доступу до шкал і форму для порівняння нейроваскулярних оглядів обох кінцівок. Дані огляду залишаються в пам’яті лише протягом поточного сеансу. Працюють спільний пошук, обране й порівняння двох обстежень RUST у межах сеансу. Для перегляду повного сайту та першоджерел потрібен інтернет.
+У цій гілці без мережі доступні 21 клінічний калькулятор, 18 інструментів у розділі «Медикаменти» і 27 двомовних статей. **Чергування** містить 12 невідкладних алгоритмів, шість кнопок швидкого доступу до шкал і форму для порівняння нейроваскулярних оглядів обох кінцівок. Дані огляду залишаються в пам’яті лише протягом поточного сеансу. Працюють спільний пошук, обране й порівняння двох обстежень RUST у межах сеансу. Для перегляду повного сайту та першоджерел потрібен інтернет.
 
 ---
 
