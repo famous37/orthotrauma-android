@@ -18,11 +18,14 @@ stages = [
      ['polytrauma','pelvis','spine','crush','amputation']),
     ('Інфекції та зрощення переломів', 'Infection and fracture healing',
      ['fri','septic-joint','nsti','tibial-rust']),
+    ('Переломи на клінічних знімках', 'Fractures on clinical images',
+     ['femoral-neck','trochanteric-fracture','clavicle-shaft','scaphoid-fracture']),
 ]
 ids = [key for _,_,group in stages for key in group]
 assert sorted(ids) == sorted(articles)
 
 def render(uk_title,en_title,guides,groups=None,*,focused=False,technique=False):
+    date=".".join(reversed(max(a["reviewed"] for a in guides).split("-")))
     out=['''<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OrthoTrauma · '''+escape(uk_title)+' / '+escape(en_title)+'''</title>
 <style>
@@ -57,7 +60,7 @@ aside h3,aside p{margin:0 0 8px}summary{padding:10px 0;font-weight:650;cursor:po
         def l(pair):return escape(pair[lang])
         out.append(f"""<section lang="{lang}" id="{lang}"><header><b>OrthoTrauma</b><a href="#{other}">{tr('English','Українська')}</a></header>
     <h1>{tr(uk_title,en_title)}</h1>
-    <p class="muted">{tr('Матеріали для фахової рецензії','For professional review')} · 19.12.2026</p><nav>""")
+    <p class="muted">{tr('Матеріали для фахової рецензії','For professional review')} · {date}</p><nav>""")
         for i,a in enumerate(guides,1):
             if groups and a['id'] in groups:
                 out.append('<h2>'+escape(tr(*groups[a['id']]))+'</h2>')

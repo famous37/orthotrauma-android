@@ -6487,6 +6487,965 @@
           "en": "Cropped to the spine. Converted to WebP."
         }
       }
+    },
+    {
+      "id": "femoral-neck",
+      "title": {
+        "uk": "Перелом шийки стегнової кістки в літньому віці",
+        "en": "Femoral neck fracture in older adults"
+      },
+      "keywords": [
+        "шийка стегна",
+        "внутрішньокапсульний",
+        "вколочений",
+        "субкапітальний",
+        "кульшовий суглоб",
+        "Гарден",
+        "Ґарден",
+        "Паувельс",
+        "остеонекроз",
+        "Garden",
+        "Pauwels",
+        "intracapsular",
+        "subcapital",
+        "occult hip fracture",
+        "hemiarthroplasty",
+        "Hansson"
+      ],
+      "sections": [
+        {
+          "title": {
+            "uk": "Після падіння болить пах",
+            "en": "Groin pain after a fall"
+          },
+          "body": {
+            "uk": "Неможливість стати на ногу після падіння вимагає виключити перелом проксимального відділу стегнової кістки. При вколоченому переломі пацієнт іноді ще ходить. Відсутність укорочення або зовнішньої ротації не виключає травми.\n\nУточніть рухливість до травми, когнітивний стан, приймання антикоагулянтів і час останньої дози. Оцініть інші ушкодження, перфузію й чутливість стопи. Знеболіть, підтримайте кінцівку та уникайте повторних ротаційних проб.",
+            "en": "Inability to bear weight after a fall warrants assessment for a proximal femoral fracture. A patient with impaction may still walk. The leg need not be shortened or externally rotated.\n\nDocument baseline mobility, cognition, anticoagulants and the last dose. Check for other injuries and assess foot perfusion and sensation. Provide analgesia and limb support. Avoid repeated rotation tests."
+          },
+          "emphasis": [
+            {
+              "uk": "Неможливість стати на ногу після падіння",
+              "en": "Inability to bear weight after a fall"
+            }
+          ]
+        },
+        {
+          "title": {
+            "uk": "Де шукати перелом",
+            "en": "Tracing the femoral neck"
+          },
+          "body": {
+            "uk": "На прямій проєкції таза знайдіть головку у кульшовій западині. Ведіть погляд уздовж верхнього, потім нижнього контуру шийки до вертлюгів. Шукайте кортикальну сходинку, смугу ущільнених трабекул і зміну кута між головкою та шийкою.\n\nБічна проєкція з горизонтальним променем допомагає побачити задній нахил головки, який можна пропустити на прямому знімку. Garden описує зміщення, Pauwels — нахил лінії перелому. Обидві оцінки залежать від проєкції.",
+            "en": "On the AP pelvis, locate the head in the acetabulum. Trace the superior and inferior neck cortices out to the trochanters. Look for a cortical step, a band of crowded trabeculae and a change in head–neck alignment.\n\nA cross-table lateral view can reveal posterior tilt of the head missed on the AP image. Garden describes displacement and Pauwels the inclination of the fracture line. Both assessments depend on the projection."
+          },
+          "emphasis": [
+            {
+              "uk": "Бічна проєкція з горизонтальним променем",
+              "en": "A cross-table lateral view"
+            }
+          ]
+        },
+        {
+          "title": {
+            "uk": "Коли знімки непереконливі",
+            "en": "When radiographs are inconclusive"
+          },
+          "body": {
+            "uk": "Якщо на якісних знімках перелому не видно, а підозра зберігається, призначте МРТ. Якщо вона протипоказана або недоступна протягом 24 годин, розгляньте КТ. За стійкої підозри після негативної КТ обговоріть МРТ з радіологом.\n\nЗа відсутности обох методів забезпечте захищене переміщення без опори на уражену кінцівку, знеболення та переведення для уточнення діягнозу. Пробна ходьба не замінює візуалізації.",
+            "en": "If adequate radiographs are negative but suspicion persists, request MRI. Consider CT if MRI is contraindicated or unavailable within 24 hours. If clinical concern persists after negative CT, discuss MRI with radiology.\n\nIf neither is available, protect the limb from loading during transfers, provide analgesia and arrange transfer for imaging. A walking trial cannot clear a suspected fracture."
+          },
+          "emphasis": [
+            {
+              "uk": "призначте МРТ",
+              "en": "request MRI"
+            }
+          ]
+        },
+        {
+          "title": {
+            "uk": "Фіксація чи ендопротезування",
+            "en": "Fixation or arthroplasty"
+          },
+          "body": {
+            "uk": "Вколочений або незміщений перелом. Перевірте стабільність у двох проєкціях. Збереження головки з внутрішньою фіксацією можливе за прийнятної геометрії. Обговоріть ризики вторинного зміщення, незрощення й остеонекрозу. У вибраних пацієнтів розгляньте геміартропластику або консервативне ведення з планом контролю.\n\nЗміщений внутрішньокапсульний перелом. У літньому віці зазвичай показане ендопротезування. Розгляньте тотальне замість однополюсного чи біполярного, якщо до травми пацієнт самостійно ходив надворі щонайбільше з ціпком, придатний до втручання і ймовірно зберігатиме побутову незалежність понад 2 роки. Обговоріть ризик вивиху.\n\nПлануйте операцію в день госпіталізації або наступного дня. Разом з анестезіологом відразу коригуйте оборотні порушення. Для ендопротезування після перелому NICE рекомендує цементовану ніжку з командними заходами безпеки під час цементування.",
+            "en": "Impacted or undisplaced fracture. Check stability in both views. Head-preserving fixation is an option with acceptable alignment. Discuss secondary displacement, nonunion and osteonecrosis. In selected patients consider hemiarthroplasty or closely monitored nonoperative care.\n\nDisplaced intracapsular fracture. Arthroplasty is generally indicated in older adults. Consider total replacement over hemiarthroplasty for a patient who previously walked outdoors independently with at most a stick, is fit for the procedure and is likely to remain independent in daily activities beyond 2 years. Discuss dislocation risk.\n\nAim for surgery on the day of admission or the next day. Correct reversible problems promptly with anaesthesia. For fracture arthroplasty, NICE recommends a cemented stem with team precautions during cementation."
+          },
+          "emphasis": [
+            {
+              "uk": "Вколочений або незміщений перелом.",
+              "en": "Impacted or undisplaced fracture."
+            },
+            {
+              "uk": "Зміщений внутрішньокапсульний перелом.",
+              "en": "Displaced intracapsular fracture."
+            }
+          ],
+          "target": "operative"
+        },
+        {
+          "title": {
+            "uk": "Рухливість і віддалені ризики",
+            "en": "Mobility and late risks"
+          },
+          "body": {
+            "uk": "Наступного дня після операції фізіотерапевт оцінює пересаджування й ходьбу з опорою. Якщо стан і реконструкція дозволяють, дозвольте повне навантаження за переносимістю. Щодня оцінюйте мобільність, біль і делірій. Узгодьте профілактику тромбозу та повторних падінь.\n\nПісля остеосинтезу перевірте рану й функцію через 10–14 днів, положення уламків на знімках через 3–6 тижнів, динаміку зрощення ще через 6 тижнів.\n\nЗа збереженої головки оцініть її стан через 6 місяців і 1 рік. Новий паховий біль чи втрата опороздатности вимагають позапланового огляду та візуалізації.",
+            "en": "The day after surgery, physiotherapy should assess transfers and assisted walking. Allow full weight bearing as tolerated if the clinical condition and reconstruction permit. Review mobility, pain and delirium daily. Plan thromboprophylaxis and prevention of further falls.\n\nAfter fixation, review the wound and function at 10–14 days, alignment on radiographs at 3–6 weeks and progression of union another 6 weeks later.\n\nWhen the head is preserved, reassess at 6 months and 1 year. New groin pain or loss of weight-bearing ability warrants earlier examination and imaging."
+          },
+          "emphasis": [
+            {
+              "uk": "Наступного дня після операції",
+              "en": "The day after surgery"
+            },
+            {
+              "uk": "Після остеосинтезу",
+              "en": "After fixation"
+            },
+            {
+              "uk": "За збереженої головки",
+              "en": "When the head is preserved"
+            }
+          ],
+          "target": "rehab"
+        }
+      ],
+      "sources": [
+        {
+          "label": "NICE CG124 · Hip fracture management, §§ 1.1–1.8",
+          "url": "https://www.nice.org.uk/guidance/cg124/chapter/Recommendations"
+        },
+        {
+          "label": "AAOS · Management of Hip Fractures in Older Adults",
+          "url": "https://www.aaos.org/globalassets/quality-and-practice-resources/hip-fractures-in-the-elderly/hipfxcpg.pdf"
+        },
+        {
+          "label": "AO Surgery Reference · Impacted subcapital fracture, cannulated screws",
+          "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-femur/femoral-neck-fracture-subcapital-impacted-or-nondisplaced/cannulated-screws"
+        },
+        {
+          "label": "AO Surgery Reference · Assessment and imaging",
+          "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-femur/further-reading/patient-assessment"
+        },
+        {
+          "label": "Injury · Occult femoral neck fractures and CT sensitivity",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27771042/"
+        }
+      ],
+      "reviewed": "2026-12-20",
+      "studies": [
+        {
+          "id": "study_neck_ap",
+          "url": "https://commons.wikimedia.org/wiki/File:X-ray_of_mildly_compressed_hip_fracture,_annotated.jpg",
+          "original": "X-ray of mildly compressed hip fracture, annotated.jpg",
+          "author": "Mikael Häggström, M.D.",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "sha256": "d2e9189280ddd7f16ec9cb6e2123dfe5a0331978a80e847fa0fa34faee1cfa79",
+          "title": {
+            "uk": "Шийка стегна · первинні знімки",
+            "en": "Femoral neck · initial films"
+          },
+          "technique": {
+            "uk": "Права кульшова ділянка у прямій і бічній проєкціях. Стрілки автора.",
+            "en": "Right hip, AP and lateral radiographs. Original arrows."
+          },
+          "findings": {
+            "uk": "На межі головки й шийки стрілки вказують на ледь помітну нерівність контуру. Головка залишається у западині.",
+            "en": "At the head–neck junction the arrows mark a subtle contour irregularity. The head remains seated in the acetabulum."
+          },
+          "impression": {
+            "uk": "Підозра на вколочений субкапітальний перелом. Зіставте з наступною КТ цього самого пацієнта.",
+            "en": "Suspected impacted subcapital fracture. Compare with the next CT image from the same patient."
+          },
+          "changes": {
+            "uk": "Конвертовано у WebP зі збереженням розмірів.",
+            "en": "Converted to WebP at the original dimensions."
+          }
+        },
+        {
+          "id": "study_neck_ct",
+          "url": "https://commons.wikimedia.org/wiki/File:CT_of_mildly_compressed_hip_fracture,_annotated.png",
+          "original": "CT of mildly compressed hip fracture, annotated.png",
+          "author": "Mikael Häggström, M.D.",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "sha256": "c9a1d49963ef0f5964a6822d506d70ee03ef7d9559e9e067761891f5261db131",
+          "title": {
+            "uk": "Шийка стегна · підтвердження на КТ",
+            "en": "Femoral neck · CT confirmation"
+          },
+          "technique": {
+            "uk": "КТ правого кульшового суглоба, корональна реконструкція в кістковому вікні.",
+            "en": "Right hip CT, coronal reconstruction in a bone window."
+          },
+          "findings": {
+            "uk": "Біла стрілка позначає локальне порушення плавного кортикального контуру відразу під головкою, проксимальніше від великого вертлюга.",
+            "en": "The white arrow marks a focal break in the smooth cortical contour just below the head, proximal to the greater trochanter."
+          },
+          "impression": {
+            "uk": "Вколочений перелом шийки. Для оцінки нахилу й зміщення потрібні інші площини.",
+            "en": "Impacted femoral neck fracture. Review additional planes to assess tilt and displacement."
+          },
+          "changes": {
+            "uk": "Конвертовано у WebP зі збереженням розмірів.",
+            "en": "Converted to WebP at the original dimensions."
+          }
+        },
+        {
+          "id": "study_neck_fix",
+          "url": "https://commons.wikimedia.org/wiki/File:X-ray_of_Hansson_pins_for_mildly_compressed_hip_fracture.jpg",
+          "original": "X-ray of Hansson pins for mildly compressed hip fracture.jpg",
+          "author": "Mikael Häggström, M.D.",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "sha256": "12e683364d074fa0e544ecf1104a5b83c5f26a3cddb0277047ad47cab07a6e90",
+          "title": {
+            "uk": "Той самий випадок · фіксація Hansson",
+            "en": "Same case · Hansson pin fixation"
+          },
+          "technique": {
+            "uk": "Післяопераційні знімки правої кульшової ділянки у двох проєкціях.",
+            "en": "Postoperative right hip radiographs in two projections."
+          },
+          "findings": {
+            "uk": "Два фіксатори проходять від бічної кортикальної пластинки через шийку в головку. На бічному знімку їхні проєкції частково накладаються.",
+            "en": "Two pins pass from the lateral cortex across the neck into the head. Their projections partly overlap on the lateral image."
+          },
+          "impression": {
+            "uk": "Після остеосинтезу штифтами Hansson. За цими знімками ще не можна підтвердити зрощення або життєздатність головки.",
+            "en": "Following Hansson pin fixation. These films cannot establish union or viability of the femoral head."
+          },
+          "changes": {
+            "uk": "Конвертовано у WebP зі збереженням розмірів.",
+            "en": "Converted to WebP at the original dimensions."
+          }
+        }
+      ],
+      "case": {
+        "question": {
+          "uk": "Пацієнтка 81 року після падіння пройшла кілька кроків. Первинні знімки без явної лінії перелому. Тепер через паховий біль не може встати. МРТ доступна через 3 дні. Що робити сьогодні?",
+          "en": "An 81-year-old woman walked a few steps after falling. Initial films show no definite fracture. Groin pain now prevents standing. MRI is available in 3 days. What should happen today?"
+        },
+        "answer": {
+          "uk": "Захистіть кінцівку від навантаження, знеболіть і організуйте КТ без зволікання. Якщо КТ не пояснює симптомів, продовжуйте захист і організуйте МРТ та повторний огляд.",
+          "en": "Protect the limb from loading, provide analgesia and arrange prompt CT. If CT does not explain the symptoms, continue protection and arrange MRI and reassessment."
+        }
+      }
+    },
+    {
+      "id": "trochanteric-fracture",
+      "title": {
+        "uk": "Вертлюгові переломи стегнової кістки",
+        "en": "Trochanteric fractures of the femur"
+      },
+      "keywords": [
+        "черезвертлюговий",
+        "міжвертлюговий",
+        "підвертлюговий",
+        "позасуглобовий",
+        "бічна стінка",
+        "зворотна коса лінія",
+        "pertrochanteric",
+        "intertrochanteric",
+        "extracapsular",
+        "reverse obliquity",
+        "DHS",
+        "SHS",
+        "CMN",
+        "31A"
+      ],
+      "sections": [
+        {
+          "title": {
+            "uk": "Перша оцінка",
+            "en": "Initial assessment"
+          },
+          "body": {
+            "uk": "Після падіння з болем у кульшовій ділянці, укороченням і зовнішньою ротацією кінцівки перевірте гемодинаміку, перфузію стопи й супутні травми. Оцініть крововтрату в тканини стегна, гемоглобін у динаміці та приймання антикоагулянтів.\n\nЗнеболіть, підтримайте кінцівку. Залучіть анестезіолога й команду догляду відразу. За можливости оперуйте в день госпіталізації або наступного дня після швидкої корекції оборотних порушень.",
+            "en": "After a fall with hip pain, limb shortening and external rotation, assess haemodynamics, foot perfusion and associated injuries. Consider blood loss into the thigh, the haemoglobin trend and anticoagulant use.\n\nProvide analgesia and support the limb. Involve anaesthesia and nursing early. Aim for surgery on the day of admission or the following day, promptly correcting reversible problems."
+          },
+          "emphasis": [
+            {
+              "uk": "Після падіння",
+              "en": "After a fall"
+            }
+          ]
+        },
+        {
+          "title": {
+            "uk": "Лінія перелому чи складка шкіри",
+            "en": "Fracture line or skin fold"
+          },
+          "body": {
+            "uk": "На прямому знімку таза знайдіть великий вертлюг латерально і малий вертлюг медіально. Простежте контур від нижнього краю шийки до медіальної стінки діяфіза. Перевірте бічну стінку та ділянку нижче малого вертлюга.\n\nСкладка шкіри може продовжуватися за межі кістки. Зіставте обидві проєкції та шукайте зміщення кортикального шару, порушення трабекул і окремі уламки. Якщо сумнів зберігається, уточніть морфологію на КТ. За підозри на прихований перелом після негативних знімків перевагу має МРТ.",
+            "en": "On the AP pelvis, locate the greater trochanter laterally and the lesser trochanter medially. Follow the inferior neck cortex into the medial shaft. Inspect the lateral wall and the region below the lesser trochanter.\n\nA skin fold may extend beyond the bone. Compare both projections for cortical offset, disrupted trabeculae and separate fragments. Use CT to clarify uncertain morphology. If adequate films are negative but occult fracture is suspected, MRI is preferred."
+          },
+          "emphasis": [
+            {
+              "uk": "Зіставте обидві проєкції",
+              "en": "Compare both projections"
+            }
+          ]
+        },
+        {
+          "title": {
+            "uk": "Які опори втрачено",
+            "en": "Which buttresses are lost"
+          },
+          "body": {
+            "uk": "Бічна стінка обмежує надмірне переміщення діяфіза досередини при ковзанні шийкового ґвинта. Оцініть її цілісність, задньомедіальну опору, напрям лінії та підвертлюгове поширення. Окремий фраґмент малого вертлюга сам по собі не визначає підтипу.\n\nЗворотно-коса лінія прямує від проксимально-медіальної ділянки до дистально-латеральної. Оцініть усю довжину стегнової кістки при дистальному поширенні чи підозрі на супутнє ушкодження діяфіза.",
+            "en": "The lateral wall limits excessive medial translation of the shaft as the hip screw slides. Assess its integrity, posteromedial support, fracture direction and subtrochanteric extension. A separate lesser trochanter fragment alone does not establish the subtype.\n\nA reverse oblique line runs from proximal medial to distal lateral. Assess the full length of the femur if the fracture extends distally or an associated shaft injury is suspected."
+          },
+          "emphasis": [
+            {
+              "uk": "Бічна стінка",
+              "en": "The lateral wall"
+            }
+          ]
+        },
+        {
+          "title": {
+            "uk": "Вибір фіксатора і якість репозиції",
+            "en": "Implant choice and reduction"
+          },
+          "body": {
+            "uk": "Стабільний перелом. AAOS допускає динамічний стегновий ґвинт із пластиною або цефаломедулярний стрижень. NICE надає перевагу екстрамедулярній фіксації для переломів до рівня малого вертлюга включно, крім зворотно-косих.\n\nНестабільний перелом. AAOS рекомендує цефаломедулярний стрижень, зокрема при зворотно-косій лінії або підвертлюговому переломі. За відсутности потрібного імплантата чи візуалізації узгодьте раннє переведення. Консервативне ведення потребує індивідуального рішення щодо ризику операції та цілей догляду.\n\nНа прямій проєкції відновіть медіальний кортикальний контур і виключіть варус. На бічній перевірте передню кортикальну лінію та провисання діяфіза. Перед завершенням операції перевірте положення шийкового елемента у двох проєкціях і виключіть проникнення в суглоб.",
+            "en": "Stable pattern. AAOS supports either a sliding hip screw with plate or a cephalomedullary nail. NICE favours extramedullary fixation for fractures down to and including the lesser trochanter, except reverse oblique patterns.\n\nUnstable pattern. AAOS recommends a cephalomedullary nail, including for reverse obliquity or a subtrochanteric fracture. Arrange early transfer if suitable implants or imaging are unavailable. Nonoperative care requires an individual assessment of operative risk and goals of care.\n\nRestore the medial cortical line and exclude varus on the AP view. Check anterior cortical continuity and shaft sag on the lateral view. Before finishing, confirm cephalic implant position in both views and exclude joint penetration."
+          },
+          "emphasis": [
+            {
+              "uk": "Стабільний перелом.",
+              "en": "Stable pattern."
+            },
+            {
+              "uk": "Нестабільний перелом.",
+              "en": "Unstable pattern."
+            }
+          ],
+          "target": "operative"
+        },
+        {
+          "title": {
+            "uk": "Навантаження і спостереження",
+            "en": "Loading and surveillance"
+          },
+          "body": {
+            "uk": "Наступного дня після стабільної фіксації літнього пацієнта за відсутности протипоказань починайте пересаджування й ходьбу з ходунками з навантаженням за переносимістю. Узгодьте профілактику тромбозу, пролежнів і делірію.\n\nЧерез 10–14 днів перевірте рану, біль, безпечне вставання й ходьбу. Через 3–6 тижнів зіставте вісь, ковзання шийкового елемента і стан бічної стінки з початковими знімками. Оцініть зрощення ще через 6 тижнів.\n\nПри раптовій втраті опороздатности припиніть навантаження до огляду. Негайно перевірте, чи немає варусного колапсу, прорізування ґвинта або нового перелому біля імплантата.",
+            "en": "The next day, if fixation is stable and there are no contraindications, start transfers and walking with a frame, bearing weight as tolerated in older adults. Coordinate prevention of thrombosis, pressure injury and delirium.\n\nAt 10–14 days, review the wound, pain, safe standing and walking. At 3–6 weeks compare alignment, implant sliding and lateral wall integrity with baseline films. Reassess union another 6 weeks later.\n\nIf weight-bearing ability suddenly deteriorates, stop loading pending assessment. Promptly look for varus collapse, screw cut-out or a new fracture adjacent to the implant."
+          },
+          "emphasis": [
+            {
+              "uk": "Наступного дня",
+              "en": "The next day"
+            },
+            {
+              "uk": "Через 10–14 днів",
+              "en": "At 10–14 days"
+            },
+            {
+              "uk": "При раптовій втраті опороздатности",
+              "en": "If weight-bearing ability suddenly deteriorates"
+            }
+          ],
+          "target": "rehab"
+        }
+      ],
+      "sources": [
+        {
+          "label": "NICE CG124 · Hip fracture management, §§ 1.1–1.8",
+          "url": "https://www.nice.org.uk/guidance/cg124/chapter/Recommendations"
+        },
+        {
+          "label": "AAOS · Management of Hip Fractures in Older Adults",
+          "url": "https://www.aaos.org/globalassets/quality-and-practice-resources/hip-fractures-in-the-elderly/hipfxcpg.pdf"
+        },
+        {
+          "label": "AO/OTA · 31A1.3, posteromedial involvement",
+          "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-femur/trochanteric-fracture-simple-pertrochanteric-with-posteromedial-involvement/definition"
+        },
+        {
+          "label": "AO/OTA · Multifragmentary fracture, lateral wall",
+          "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-femur/trochanteric-fracture-multifragmentary-pertrochanteric-incompetent-lateral-wall/definition"
+        },
+        {
+          "label": "AO Surgery Reference · Reduction and nailing",
+          "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-femur/trochanteric-fracture-intertrochanteric/nailing-short-nail"
+        }
+      ],
+      "reviewed": "2026-12-20",
+      "studies": [
+        {
+          "id": "study_troch_ap",
+          "url": "https://commons.wikimedia.org/wiki/File:Skin_folds_over_a_hip_fracture.jpg",
+          "original": "Skin folds over a hip fracture.jpg",
+          "author": "Mikael Häggström, M.D.",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "sha256": "7d7a9adf50ac8eb2b6450ec8b81aaac202d9b6b9625363e6a09fca6a8e43a4b2",
+          "title": {
+            "uk": "Таз · складка над переломом",
+            "en": "Pelvis · skin fold over the fracture"
+          },
+          "technique": {
+            "uk": "Оглядовий прямий знімок таза. Права стегнова кістка пацієнта ліворуч на зображенні.",
+            "en": "AP pelvic radiograph. The patient’s right femur is on the left of the image."
+          },
+          "findings": {
+            "uk": "Коса смуга просвітлення перетинає праву вертлюгову ділянку. Біля малого вертлюга порушено медіальний контур. З протилежного боку видно ендопротез.",
+            "en": "An oblique lucent band crosses the right trochanteric region. The medial contour is disrupted near the lesser trochanter. A prosthesis is present on the opposite side."
+          },
+          "impression": {
+            "uk": "Підозра на правобічний вертлюговий перелом попри накладання складки. Порівняйте з прицільними знімками.",
+            "en": "Suspected right trochanteric fracture despite a superimposed fold. Compare with the dedicated views."
+          },
+          "changes": {
+            "uk": "Конвертовано у WebP зі збереженням розмірів.",
+            "en": "Converted to WebP at the original dimensions."
+          }
+        },
+        {
+          "id": "study_troch_body",
+          "url": "https://commons.wikimedia.org/wiki/File:Skin_folds_close_to_a_hip_fracture.jpg",
+          "original": "Skin folds close to a hip fracture.jpg",
+          "author": "Mikael Häggström, M.D.",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "sha256": "e73abe2611a1048e500402039523be73ea56f113b7530333149589769538059f",
+          "title": {
+            "uk": "Вертлюги · прицільні проєкції",
+            "en": "Trochanters · dedicated views"
+          },
+          "technique": {
+            "uk": "Дві додаткові проєкції правої кульшової ділянки того самого пацієнта.",
+            "en": "Two further views of the same patient’s right hip."
+          },
+          "findings": {
+            "uk": "Складка змінила положення щодо кістки. У вертлюговій ділянці зберігаються коса щілина та порушення безперервности кортикального шару.",
+            "en": "The fold has shifted relative to the bone. An oblique gap and cortical discontinuity persist in the trochanteric region."
+          },
+          "impression": {
+            "uk": "Ознаки позакапсульного перелому. На наступній реконструкції видно співвідношення уламків.",
+            "en": "Features of an extracapsular fracture. The next reconstruction shows the fragment relationship."
+          },
+          "changes": {
+            "uk": "Конвертовано у WebP зі збереженням розмірів.",
+            "en": "Converted to WebP at the original dimensions."
+          }
+        },
+        {
+          "id": "study_troch_ct",
+          "url": "https://commons.wikimedia.org/wiki/File:CT_of_a_pertrochanteric_fracture.jpg",
+          "original": "CT of a pertrochanteric fracture.jpg",
+          "author": "Mikael Häggström, M.D.",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "sha256": "50aa6617687fafd9963d2b00f6840bfdea5c9aba53c45a808e9d510f320477c2",
+          "title": {
+            "uk": "Вертлюги · корональна КТ",
+            "en": "Trochanters · coronal CT"
+          },
+          "technique": {
+            "uk": "КТ правого проксимального відділу стегнової кістки того самого пацієнта. Один корональний зріз.",
+            "en": "CT of the same right proximal femur. Single coronal image."
+          },
+          "findings": {
+            "uk": "Чітка щілина відділяє шийку з головкою від вертлюгової ділянки й прямує до медіального кортикального шару біля малого вертлюга.",
+            "en": "A clear gap separates the head–neck fragment from the trochanteric region and extends to the medial cortex near the lesser trochanter."
+          },
+          "impression": {
+            "uk": "Черезвертлюговий перелом підтверджено. Для оцінки задньої фраґментації й бічної стінки перегляньте повну серію.",
+            "en": "Pertrochanteric fracture confirmed. Assess posterior fragmentation and the lateral wall on the complete series."
+          },
+          "changes": {
+            "uk": "Конвертовано у WebP зі збереженням розмірів.",
+            "en": "Converted to WebP at the original dimensions."
+          }
+        }
+      ],
+      "case": {
+        "question": {
+          "uk": "На прямому знімку темна смуга виходить за межі стегнової кістки. Пацієнт після падіння не може стати на ногу. Чи досить пояснити знахідку складкою шкіри?",
+          "en": "A dark band on the AP film extends beyond the femur. The patient cannot bear weight after falling. Is a skin fold sufficient explanation?"
+        },
+        "answer": {
+          "uk": "Ні. Артефакт може накладатися на справжній перелом. Перевірте обидва кортикальні контури на прицільних проєкціях. За стійкої підозри захистіть кінцівку й організуйте додаткову візуалізацію.",
+          "en": "No. An artefact may overlie a true fracture. Reassess both cortices on dedicated views. Protect the limb and arrange further imaging if suspicion persists."
+        }
+      }
+    },
+    {
+      "id": "clavicle-shaft",
+      "title": {
+        "uk": "Перелом середньої третини ключиці в дорослих",
+        "en": "Adult midshaft clavicle fracture"
+      },
+      "keywords": [
+        "ключиця",
+        "ключиці",
+        "діяфіз",
+        "діафіз",
+        "надпліччя",
+        "плечове сплетення",
+        "зміщення",
+        "clavicle",
+        "collarbone",
+        "midshaft",
+        "Allman",
+        "plate fixation"
+      ],
+      "sections": [
+        {
+          "title": {
+            "uk": "Спочатку огляньте шкіру",
+            "en": "Inspect the skin first"
+          },
+          "body": {
+            "uk": "Побіління та нерухомість шкіри над гострим уламком, відкрита рана, наростання гематоми, холодна кисть чи новий неврологічний дефіцит потребують невідкладної оцінки. Окремо перевірте дихання й ознаки травми грудної клітки.\n\nПорівняйте пульс, капілярне наповнення, рухи й чутливість обох рук. Задокументуйте стан до та після іммобілізації. При ознаках ішемії негайно залучіть судинного хірурга.",
+            "en": "Blanched, fixed skin over a sharp fragment, an open wound, expanding haematoma, a cold hand or a new neurological deficit require urgent assessment. Check breathing and assess for chest injury separately.\n\nCompare pulses, capillary refill, movement and sensation in both arms. Document findings before and after immobilisation. Involve vascular surgery immediately for signs of ischaemia."
+          },
+          "emphasis": [
+            {
+              "uk": "Побіління та нерухомість шкіри над гострим уламком",
+              "en": "Blanched, fixed skin over a sharp fragment"
+            }
+          ]
+        },
+        {
+          "title": {
+            "uk": "Простежте ключицю від груднини до акроміона",
+            "en": "Trace the clavicle from sternum to acromion"
+          },
+          "body": {
+            "uk": "На прямому знімку й у проєкції з краніальним нахилом променя визначте локалізацію, контакт кортикальних шарів і проміжні уламки. Знімок у вертикальному положенні за можливости краще демонструє зміщення під вагою руки. За однією косою проєкцією не визначайте точного вкорочення.\n\nГруднинно-ключично-соскоподібний м’яз тягне медіальний уламок догори. Латеральний уламок опускається разом із плечовим поясом. Позаду й нижче ключиці проходять підключичні судини та плечове сплетення.",
+            "en": "On AP and cephalic tilt views, assess the level, cortical contact and intermediate fragments. Upright imaging when safe may better show displacement under the weight of the arm. Avoid precise shortening measurements from a single oblique view.\n\nThe sternocleidomastoid elevates the medial fragment. The lateral fragment descends with the shoulder girdle. The subclavian vessels and brachial plexus pass deep to the clavicle."
+          },
+          "emphasis": [
+            {
+              "uk": "Знімок у вертикальному положенні",
+              "en": "Upright imaging"
+            }
+          ]
+        },
+        {
+          "title": {
+            "uk": "Коли достатньо косинки",
+            "en": "When a sling is appropriate"
+          },
+          "body": {
+            "uk": "При закритому стабільному переломі зі збереженим контактом уламків, інтактною шкірою та нормальним нейроваскулярним статусом застосуйте косинку для підтримки руки. Перевірте, чи підтримує вона лікоть і чи не тисне на шию. Восьмиподібна пов’язка зазвичай не потрібна.\n\nПоясніть, як щодня перевіряти шкіру. Задишка, побіління шкіри над уламком, оніміння, похолодання кисті або посилення болю вимагають негайної повторної оцінки.",
+            "en": "For a stable closed fracture with fragment contact, healthy skin and normal neurovascular findings, use a supportive sling. Check that it supports the elbow without compressing the neck. A figure-of-eight brace is usually unnecessary.\n\nExplain daily skin checks. Breathlessness, whitening of the skin over a fragment, numbness, a cold hand or increasing pain warrant immediate reassessment."
+          },
+          "emphasis": [
+            {
+              "uk": "косинку для підтримки руки",
+              "en": "a supportive sling"
+            }
+          ]
+        },
+        {
+          "title": {
+            "uk": "Що змінює показання до фіксації",
+            "en": "When fixation changes the outlook"
+          },
+          "body": {
+            "uk": "Відкритий перелом, загроза шкірі або судинне ушкодження вимагають термінового хірургічного рішення. Для ізольованого зміщеного перелому без цих ознак обговоріть ступінь зміщення, багатоуламковість, функціональні потреби та ризик незрощення.\n\nУ дорослих фіксація зміщених переломів підвищує частоту зрощення та покращує ранню функцію. Віддалені оцінки пацієнтів часто подібні. Врахуйте ризики інфекції, оніміння під рубцем, подразнення пластиною й повторної операції.\n\nПри багатоуламковому переломі пластина може краще підтримувати довжину. Зберігайте м’якотканинні зв’язки проміжних фраґментів, захищайте глибокі структури під час свердління та перевіряйте довжину ґвинтів у додатковій проєкції.",
+            "en": "An open fracture, threatened skin or vascular injury requires urgent surgical decision-making. For an isolated displaced fracture without these features, discuss displacement, comminution, functional demands and nonunion risk.\n\nIn adults, fixation of displaced fractures improves union rates and early function. Longer-term patient-reported outcomes are often similar. Discuss infection, numbness below the scar, implant irritation and further surgery.\n\nWith comminution a plate may better maintain length. Preserve soft-tissue attachments to intermediate fragments, protect deep structures during drilling and check screw length in an additional projection."
+          },
+          "emphasis": [
+            {
+              "uk": "Відкритий перелом, загроза шкірі або судинне ушкодження",
+              "en": "An open fracture, threatened skin or vascular injury"
+            }
+          ],
+          "target": "operative"
+        },
+        {
+          "title": {
+            "uk": "Відновлення після консервативного лікування",
+            "en": "Rehabilitation without surgery"
+          },
+          "body": {
+            "uk": "До кінця 3-го тижня підтримуйте руку, рухайте пальцями, зап’ястком і ліктем. Починайте полегшені рухи плечем з підтримкою в межах комфорту. При несподіваному посиленні болю перевірте положення уламків.\n\nНа 4–6-му тижні поступово зменшуйте підтримку й додавайте піднімання руки з допомогою до рівня плеча, якщо біль слабшає і положення стабільне. Перед подальшим розширенням рухів перевірте клінічні та променеві ознаки зрощення.\n\nНа 7–12-му тижні за достатнього зрощення переходьте до рухів вище плеча. Опір додавайте лише після консолідації. До контактного спорту повертайтеся після підтвердженого зрощення, відновлення безболісних рухів і сили.",
+            "en": "Through week 3, support the arm and move the fingers, wrist and elbow. Begin comfortable gravity-eliminated assisted shoulder motion. Recheck alignment if pain unexpectedly increases.\n\nDuring weeks 4–6, reduce support gradually and add assisted elevation to shoulder height if pain is settling and alignment is stable. Check clinical and radiographic healing before progressing.\n\nDuring weeks 7–12, progress above shoulder height if healing permits. Add resistance only after consolidation. Return to contact sport requires confirmed union, painless motion and restored strength."
+          },
+          "emphasis": [
+            {
+              "uk": "До кінця 3-го тижня",
+              "en": "Through week 3"
+            },
+            {
+              "uk": "На 4–6-му тижні",
+              "en": "During weeks 4–6"
+            },
+            {
+              "uk": "На 7–12-му тижні",
+              "en": "During weeks 7–12"
+            }
+          ],
+          "target": "rehab"
+        }
+      ],
+      "sources": [
+        {
+          "label": "AAOS · Treatment of Clavicle Fractures",
+          "url": "https://www.aaos.org/globalassets/quality-and-practice-resources/clavicle-fractures/clavicle-fractures-cpg.pdf"
+        },
+        {
+          "label": "AO Surgery Reference · Nonoperative rehabilitation",
+          "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/clavicle-fractures/diaphyseal-wedge-fragmentary-wedge/nonoperative-treatment"
+        },
+        {
+          "label": "Current concepts in the treatment of midshaft clavicle fractures in adults",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8423531/"
+        },
+        {
+          "label": "NCBI Bookshelf · Clavicle fractures",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507892/"
+        }
+      ],
+      "reviewed": "2026-12-20",
+      "studies": [
+        {
+          "id": "study_clav_left",
+          "url": "https://commons.wikimedia.org/wiki/File:Dislozierte_Claviculafraktur_links.jpg",
+          "original": "Dislozierte Claviculafraktur links.jpg",
+          "author": "Ramessos",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "sha256": "0df2a4be08351b1a648e8f4e0c8667765563de0ddfb28bfcb8e231bfc77789f3",
+          "title": {
+            "uk": "Ліва ключиця · зміщення уламків",
+            "en": "Left clavicle · fragment displacement"
+          },
+          "technique": {
+            "uk": "Прямий знімок лівої ключиці. Маркер L позначає бік пацієнта.",
+            "en": "Frontal radiograph of the left clavicle. The L marker indicates the patient’s side."
+          },
+          "findings": {
+            "uk": "Медіальний уламок розташований вище від латерального. Між ними видно окремий косий фраґмент. Простежте латеральний уламок до акроміального кінця.",
+            "en": "The medial fragment lies above the lateral one. A separate oblique fragment is visible between them. Follow the lateral fragment to the acromial end."
+          },
+          "impression": {
+            "uk": "Зміщений багатоуламковий перелом тіла ключиці. Стан шкіри та судин оцінюють клінічно.",
+            "en": "Displaced comminuted clavicular shaft fracture. Skin and vascular status require clinical examination."
+          },
+          "changes": {
+            "uk": "Зменшено до 1400 пікселів завширшки, конвертовано у WebP.",
+            "en": "Resized to 1400 pixels wide and converted to WebP."
+          }
+        },
+        {
+          "id": "study_clav_plate",
+          "url": "https://commons.wikimedia.org/wiki/File:Clavicula_mit_Platte.JPG",
+          "original": "Clavicula mit Platte.JPG",
+          "author": "renato bär (Rbaer)",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "sha256": "8a142203811372075cd3e1982f390915e43c31f9050e9547b456abb2c3761523",
+          "title": {
+            "uk": "Інший випадок · пластина",
+            "en": "Different case · plate fixation"
+          },
+          "technique": {
+            "uk": "Права ключиця після остеосинтезу. Дві проєкції, маркер R.",
+            "en": "Right clavicle after fixation. Two projections with an R marker."
+          },
+          "findings": {
+            "uk": "Пластина перекриває ділянку перелому, ґвинти утримують кістку з обох боків. У нижній проєкції краще видно вигин пластини.",
+            "en": "A plate bridges the fracture region with screws on both sides. The lower projection better demonstrates the contour of the plate."
+          },
+          "impression": {
+            "uk": "Приклад накісткової фіксації праворуч. Це інший пацієнт. Для оцінки зрощення потрібна динаміка.",
+            "en": "Example of right-sided plate fixation in a different patient. Assess healing on serial studies."
+          },
+          "changes": {
+            "uk": "Конвертовано у WebP зі збереженням розмірів.",
+            "en": "Converted to WebP at the original dimensions."
+          }
+        },
+        {
+          "id": "study_clav_fixed",
+          "url": "https://commons.wikimedia.org/wiki/File:Clavicula_fracture_fixed.png",
+          "original": "Clavicula fracture fixed.png",
+          "author": "Ophirh22",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sha256": "ea83e752bf887531eaa1f09d331c7e615eb09af11b2b50cb7b86df5c705f2a5b",
+          "title": {
+            "uk": "Інший випадок · інтрамедулярний фіксатор",
+            "en": "Different case · intramedullary fixation"
+          },
+          "technique": {
+            "uk": "Одна проєкція ключиці після фіксації. Окремий клінічний приклад.",
+            "en": "Single postoperative clavicle projection from a separate case."
+          },
+          "findings": {
+            "uk": "Вузький металевий фіксатор проєктується вздовж осі тіла ключиці. Порівняйте його положення з пластиною в попередньому прикладі.",
+            "en": "A narrow metallic implant projects along the long axis of the shaft. Compare its position with the plate in the previous example."
+          },
+          "impression": {
+            "uk": "Інтрамедулярна фіксація. За однією проєкцією неможливо оцінити ротацію або положення обох кінців імплантата у просторі.",
+            "en": "Intramedullary fixation. One projection cannot establish rotation or the spatial position of both implant ends."
+          },
+          "changes": {
+            "uk": "Конвертовано у WebP зі збереженням розмірів.",
+            "en": "Converted to WebP at the original dimensions."
+          }
+        }
+      ],
+      "case": {
+        "question": {
+          "uk": "У дорослого закритий зміщений перелом. Пульс збережений, але над гострим медіальним уламком шкіра бліда й не зміщується. Чи можна відкласти огляд до планового візиту?",
+          "en": "An adult has a closed displaced fracture and a palpable pulse, but the skin over the sharp medial fragment is pale and fixed. Can assessment wait for a routine visit?"
+        },
+        "answer": {
+          "uk": "Ні. Пульс на променевій артерії не свідчить про життєздатність шкіри над уламком. Підтримайте руку, не тисніть на виступ і організуйте термінову оцінку для усунення загрози некрозу.",
+          "en": "No. A radial pulse does not establish viability of the skin over the fragment. Support the arm, avoid pressure on the prominence and arrange urgent assessment to relieve threatened skin."
+        }
+      }
+    },
+    {
+      "id": "scaphoid-fracture",
+      "title": {
+        "uk": "Перелом човноподібної кістки зап’ястка",
+        "en": "Scaphoid fracture of the wrist"
+      },
+      "keywords": [
+        "човноподібна кістка кисті",
+        "човноподібної кістки кисті",
+        "анатомічна табакерка",
+        "перешийок",
+        "проксимальний полюс",
+        "скафоїд",
+        "скафоїдна",
+        "scaphoid",
+        "snuffbox",
+        "occult fracture",
+        "waist",
+        "SWIFFT",
+        "perilunate"
+      ],
+      "sections": [
+        {
+          "title": {
+            "uk": "Біль із променевого боку зап’ястка",
+            "en": "Radial-sided wrist pain"
+          },
+          "body": {
+            "uk": "Після падіння на розігнуту кисть перевірте болючість у дні анатомічної табакерки та над горбком човноподібної кістки з долонного боку. Біль при осьовому навантаженні на великий палець може підтримати підозру. Окремий тест не виключає перелому.\n\nПальпуйте дистальний відділ променевої кістки, перевірте функцію серединного нерва. Деформація зап’ястка, наростання парестезій або порушення співвідношень кісток потребують термінового виключення перилунарного ушкодження.",
+            "en": "After a fall on an extended wrist, check for tenderness in the anatomical snuffbox and over the volar scaphoid tubercle. Pain with axial thumb loading may support suspicion. No single test excludes fracture.\n\nPalpate the distal radius and examine median nerve function. Wrist deformity, evolving paraesthesia or carpal malalignment require urgent assessment for a perilunate injury."
+          },
+          "emphasis": [
+            {
+              "uk": "Після падіння на розігнуту кисть",
+              "en": "After a fall on an extended wrist"
+            }
+          ]
+        },
+        {
+          "title": {
+            "uk": "Знайдіть перешийок і проксимальний полюс",
+            "en": "Find the waist and proximal pole"
+          },
+          "body": {
+            "uk": "На прямому знімку знайдіть шилоподібний відросток променевої кістки. Дистальніше простежте човноподібну кістку вздовж променевого краю зап’ястка. Її увігнута поверхня обернена до головчастої кістки. Між полюсами лежить перешийок.\n\nОсновні судини входять через тильний гребінь і прямують внутрішньокістково до проксимального полюса. Ушкодження цього шляху пояснює ризик ішемії проксимального уламка та незрощення.",
+            "en": "On the frontal image locate the radial styloid. Trace the scaphoid distally along the radial border of the carpus. Its concavity faces the capitate. The waist lies between the poles.\n\nThe main vessels enter the dorsal ridge and run within the bone towards the proximal pole. Interruption of this route puts the proximal fragment at risk of ischaemia and nonunion."
+          },
+          "emphasis": [
+            {
+              "uk": "перешийок",
+              "en": "waist"
+            }
+          ]
+        },
+        {
+          "title": {
+            "uk": "Що робити після першого знімка",
+            "en": "After the initial radiograph"
+          },
+          "body": {
+            "uk": "За BSSH виконайте щонайменше 4 проєкції — задньопередню, бічну, косу в напівпронації та спеціальну з виведенням човноподібної кістки на повну довжину.\n\nЗнімки негативні, підозра зберігається. Іммобілізуйте зап’ясток шиною. Організуйте ранню МРТ або фаховий огляд протягом 1 тижня. Без чіткого альтернативного діягнозу узгодьте остаточний план із МРТ або КТ протягом 2 тижнів від звернення. Якщо обидва методи недоступні, не знімайте захист лише на підставі негативного знімка, організуйте скерування.\n\nПерелом видно. Накладіть лонгету нижче ліктя. Для оцінки зміщення виконайте КТ із реконструкціями вздовж довгої осі човноподібної кістки у двох взаємно перпендикулярних площинах.",
+            "en": "BSSH advises at least 4 views — PA, lateral, semipronated oblique and an elongated scaphoid view.\n\nNegative films with persistent suspicion. Splint the wrist. Arrange early MRI or specialist assessment within 1 week. Without a clear alternative diagnosis, establish a definitive plan including MRI or CT within 2 weeks of presentation. If neither is available, maintain protection and arrange referral despite negative films.\n\nVisible fracture. Apply a below-elbow backslab. Assess displacement on CT with orthogonal sagittal and coronal reconstructions aligned to the scaphoid long axis."
+          },
+          "emphasis": [
+            {
+              "uk": "Знімки негативні, підозра зберігається.",
+              "en": "Negative films with persistent suspicion."
+            },
+            {
+              "uk": "Перелом видно.",
+              "en": "Visible fracture."
+            }
+          ]
+        },
+        {
+          "title": {
+            "uk": "Іммобілізація чи остеосинтез",
+            "en": "Cast or fixation"
+          },
+          "body": {
+            "uk": "Стабільний перелом перешийка зі зміщенням менш як 2 мм за критеріями BSSH можна лікувати короткою ґіпсовою пов’язкою з вільним великим пальцем. У дослідженні SWIFFT для ізольованих бікортикальних переломів перешийка зі зміщенням до 2 мм початкова іммобілізація з оперативним лікуванням підтвердженого незрощення була обґрунтованою стратегією.\n\nТермінова консультація хірурга кисті потрібна при зміщенні перешийка понад 2 мм, будь-якому зміщенні проксимального полюса, нестабільному ушкодженні зап’ястка або супутньому зміщеному переломі дистального відділу променевої кістки. За показаннями фіксацію планують у межах 2 тижнів від травми. Перилунарний вивих вимагає невідкладного вправлення.\n\nПри межовому зміщенні повторно оцініть КТ, кутову деформацію, фраґментацію та карпальну стабільність. Висновки щодо перешийка не переносіть на проксимальний полюс.",
+            "en": "A stable waist fracture displaced by less than 2 mm can be managed in a below-elbow cast with the thumb free under BSSH standards. In SWIFFT, initial casting with surgery for confirmed nonunion was a reasonable strategy for isolated bicortical waist fractures displaced by up to 2 mm.\n\nUrgent hand surgery review is required for waist displacement over 2 mm, any displaced proximal pole fracture, unstable carpal injury or an associated displaced distal radius fracture. When indicated, aim for fixation within 2 weeks of injury. A perilunate dislocation needs emergency reduction.\n\nFor borderline displacement review CT, angulation, comminution and carpal stability. Do not extrapolate waist fracture evidence to the proximal pole."
+          },
+          "emphasis": [
+            {
+              "uk": "Стабільний перелом перешийка",
+              "en": "A stable waist fracture"
+            },
+            {
+              "uk": "Термінова консультація хірурга кисті",
+              "en": "Urgent hand surgery review"
+            }
+          ],
+          "target": "operative"
+        },
+        {
+          "title": {
+            "uk": "Контроль зрощення і повернення до опори",
+            "en": "Union and return to loading"
+          },
+          "body": {
+            "uk": "Під час іммобілізації підтримуйте рухи пальців, ліктя та плеча. Не дозволяйте опору на долоню чи силовий хват до підтвердження достатнього зрощення. Наростання болю або оніміння під пов’язкою вимагає негайного огляду.\n\nЧерез 6–8 тижнів після травми за консервативного лікування виконайте знімки без пов’язки або КТ. Стійка болючість без прогресу зрощення чи кістозні зміни потребують КТ. Стійка щілина без ознак зрощення потребує обговорення фіксації.\n\nПри частковому зрощенні продовжуйте захист із повторною оцінкою на 12-му тижні. За BSSH один із критеріїв завершення нагляду — кісткові містки на КТ на понад 50% площі поперечного перерізу перелому. Відновлюйте рухи й силу поступово з терапевтом кисті.",
+            "en": "During immobilisation, keep the fingers, elbow and shoulder moving. Avoid loading the palm or forceful grip until adequate healing is confirmed. Increasing pain or numbness in the cast requires immediate review.\n\nAt 6–8 weeks after injury in nonoperative care, obtain out-of-cast radiographs or CT. Persistent tenderness without healing progression or cystic change warrants CT. A persistent gap without signs of healing warrants discussion of fixation.\n\nWith partial union, continue protection and reassess at 12 weeks. One BSSH criterion for discharge is CT bridging across more than 50% of the fracture cross-section. Restore motion and strength gradually with hand therapy."
+          },
+          "emphasis": [
+            {
+              "uk": "Під час іммобілізації",
+              "en": "During immobilisation"
+            },
+            {
+              "uk": "Через 6–8 тижнів",
+              "en": "At 6–8 weeks"
+            },
+            {
+              "uk": "При частковому зрощенні",
+              "en": "With partial union"
+            }
+          ],
+          "target": "rehab"
+        }
+      ],
+      "sources": [
+        {
+          "label": "BSSH · Acute scaphoid fracture standards",
+          "url": "https://www.bssh.ac.uk/_userfiles/pages/files/professionals/Trauma%20standards/Scaphoid%20standards.pdf"
+        },
+        {
+          "label": "BSSH / GIRFT · Scaphoid pathway",
+          "url": "https://www.bssh.ac.uk/_userfiles/pages/files/professionals/GIRFT/GIRFT-scaphoid.pdf"
+        },
+        {
+          "label": "EFORT Open Reviews · Acute scaphoid fractures",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7047900/"
+        },
+        {
+          "label": "SWIFFT · Lancet, 2020",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32771106/"
+        },
+        {
+          "label": "Jarraya et al. · Radiographically occult and subtle fractures",
+          "url": "https://doi.org/10.1155/2013/370169"
+        }
+      ],
+      "reviewed": "2026-12-20",
+      "studies": [
+        {
+          "id": "study_scaph_ap",
+          "url": "https://commons.wikimedia.org/wiki/File:Scaphoid_fracture_-_barely_visible_on_initial_X-ray.jpg",
+          "original": "Scaphoid fracture - barely visible on initial X-ray.jpg",
+          "author": "Mohamed Jarraya, Daichi Hayashi, Frank W. Roemer, Michel D. Crema, Luis Diaz, Jane Conlin, Monica D. Marra, Nabil Jomaah, Ali Guermazi",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "sha256": "713bf158e48c7ac109b88c9f4502b6ae987256f67b1d14af4e6c45189d903001",
+          "title": {
+            "uk": "Човноподібна кістка · перший знімок",
+            "en": "Scaphoid · initial film"
+          },
+          "technique": {
+            "uk": "Пряма проєкція зап’ястка. Біла стрілка з оригінальної публікації.",
+            "en": "Frontal wrist radiograph. White arrow from the original publication."
+          },
+          "findings": {
+            "uk": "Відшукайте головчасту кістку в центрі. На суміжній поверхні човноподібної кістки стрілка вказує на ледь помітну лінію просвітлення.",
+            "en": "Locate the capitate centrally. At the adjacent scaphoid surface the arrow points to a faint linear lucency."
+          },
+          "impression": {
+            "uk": "Підозра на перелом із виходом до човноподібно-головчастого суглоба. Порівняйте з наступним знімком.",
+            "en": "Suspected fracture extending to the scaphocapitate articulation. Compare with the next film."
+          },
+          "changes": {
+            "uk": "Конвертовано у WebP зі збереженням розмірів.",
+            "en": "Converted to WebP at the original dimensions."
+          }
+        },
+        {
+          "id": "study_scaph_late",
+          "url": "https://commons.wikimedia.org/wiki/File:Scaphoid_fracture_with_a_radiolucent_line_after_12_days.jpg",
+          "original": "Scaphoid fracture with a radiolucent line after 12 days.jpg",
+          "author": "Mohamed Jarraya, Daichi Hayashi, Frank W. Roemer, Michel D. Crema, Luis Diaz, Jane Conlin, Monica D. Marra, Nabil Jomaah, Ali Guermazi",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "sha256": "603a6f4fa498388bccc5d49075524adfd7544bd3bcc133b010908eb8adbb385f",
+          "title": {
+            "uk": "Той самий випадок · через 12 днів",
+            "en": "Same case · 12 days later"
+          },
+          "technique": {
+            "uk": "Повторна пряма проєкція того самого зап’ястка.",
+            "en": "Repeat frontal radiograph of the same wrist."
+          },
+          "findings": {
+            "uk": "На рівні перешийка видно чіткішу поперечну смугу просвітлення. Біла стрілка позначає її середню частину.",
+            "en": "A transverse lucency is clearer at the waist. The white arrow marks its central portion."
+          },
+          "impression": {
+            "uk": "Перелом став очевидним на контрольному знімку. Для точного вимірювання зміщення потрібна КТ вздовж осі кістки.",
+            "en": "The fracture is clear on follow-up. Use CT along the scaphoid axis to measure displacement accurately."
+          },
+          "changes": {
+            "uk": "Конвертовано у WebP зі збереженням розмірів.",
+            "en": "Converted to WebP at the original dimensions."
+          }
+        },
+        {
+          "id": "study_scaph_arrow",
+          "url": "https://commons.wikimedia.org/wiki/File:X-ray_of_scaphoid_fracture.png",
+          "original": "X-ray of scaphoid fracture.png",
+          "author": "Gilo1969",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "sha256": "baacc357c30f6425ab6fdd3ced234377bdbbe2ea6d4e53b3dea17b4898ab924a",
+          "title": {
+            "uk": "Інший випадок · перелом перешийка",
+            "en": "Different case · waist fracture"
+          },
+          "technique": {
+            "uk": "Прицільний знімок зап’ястка. Червона стрілка автора.",
+            "en": "Dedicated wrist radiograph. Original red arrow."
+          },
+          "findings": {
+            "uk": "Від променевого краю човноподібної кістки поперек її перешийка проходить виразна щілина. Поруч видно головчасту кістку.",
+            "en": "A distinct gap runs from the radial border of the scaphoid across its waist. The capitate lies alongside."
+          },
+          "impression": {
+            "uk": "Перелом перешийка в іншого пацієнта. За однією проєкцією не можна встановити стабільність перелому.",
+            "en": "Scaphoid waist fracture in a different patient. A single view cannot establish fracture stability."
+          },
+          "changes": {
+            "uk": "Конвертовано у WebP зі збереженням розмірів.",
+            "en": "Converted to WebP at the original dimensions."
+          }
+        }
+      ],
+      "case": {
+        "question": {
+          "uk": "Після падіння болить анатомічна табакерка. На першому знімку видно лише тонку лінію біля головчастої кістки. Чи варто чекати, поки вона стане виразнішою, без іммобілізації?",
+          "en": "After a fall there is snuffbox tenderness. The first film shows only a faint line near the capitate. Should the patient wait without immobilisation for the line to become clearer?"
+        },
+        "answer": {
+          "uk": "Ні. Зафіксуйте зап’ясток і організуйте уточнення діягнозу. Серія демонструє, як перелом став помітнішим через 12 днів. Це приклад пропущеної ознаки, а не рекомендований термін очікування.",
+          "en": "No. Immobilise the wrist and arrange definitive imaging. The sequence shows a fracture becoming clearer after 12 days. It illustrates a missed sign and does not prescribe a waiting period."
+        }
+      }
     }
   ],
   "duty": {

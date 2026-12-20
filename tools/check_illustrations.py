@@ -24,6 +24,12 @@ index.update({
     'nsti': ('guide_fascia',4),
     'tibial-rust': ('guide_rust',3),
 })
+series={
+    'femoral-neck': ['study_neck_ap', 'study_neck_ct', 'study_neck_fix'],
+    'trochanteric-fracture': ['study_troch_ap', 'study_troch_body', 'study_troch_ct'],
+    'clavicle-shaft': ['study_clav_left', 'study_clav_plate', 'study_clav_fixed'],
+    'scaphoid-fracture': ['study_scaph_ap', 'study_scaph_late', 'study_scaph_arrow'],
+}
 procedures={
     'acute-compartment-syndrome': [('release',4),('leg_lateral',4),('leg_deep',4),('leg_audit',4),('leg_cover',3)],
     'child-supracondylar-fracture': [('elbow_pull',4),('elbow_flex',4),('elbow_axis',4),('pins',4),('elbow_flow',3)],
@@ -40,7 +46,7 @@ def check(pair):
 ids=set()
 for a in data['articles']:
     figures=[s['figure'] for s in a['sections'] if 'figure' in s]
-    assert a["id"] in index and "case" in a
+    assert (a["id"] in index or a["id"] in series) and "case" in a
     for section in a['sections']:
         marks=section.get('emphasis',[])
         for mark in marks:check(mark)
@@ -49,9 +55,9 @@ for a in data['articles']:
             for mark in marks:
                 phrase=mark[lang]
                 raw=section['body'][lang]
-                assert raw.count(phrase)==1 and raw.index(phrase)>=end
+                assert raw.count(phrase)==1 and raw.index(phrase)>=end,(a["id"],phrase)
                 end=raw.index(phrase)+len(phrase)
-    expected=[index[a['id']]]
+    expected=[] if a['id'] in series else [index[a['id']]]
     steps=[s for s in a['sections'] if 'step' in s]
     if a['id'] in procedures:
         expected.extend(('guide_'+base,n) for base,n in procedures[a['id']])
@@ -79,7 +85,8 @@ for a in data['articles']:
     for label in a['case'].values():check(label)
     assert all(q.endswith('?') for q in a['case']['question'].values())
 assert ids==set(art) and len(ids)==len(index)+sum(map(len,procedures.values()))
-print('PASS',len(index),'guides,',len(ids),'figures,',sum(len(s['figure']['legend']) for a in data['articles'] for s in a['sections'] if 'figure' in s),'landmarks')
+assert {a['id'] for a in data['articles']}==set(index)|set(series)
+print('PASS',len(index)+len(series),'guides,',len(ids),'figures,',sum(len(s['figure']['legend']) for a in data['articles'] for s in a['sections'] if 'figure' in s),'landmarks')
 
 # Check translated numeric tokens, not clinical validity. Keep dose and time
 # order in stages 3 and 4 so swapped values cannot silently pass a set comparison.
@@ -88,7 +95,7 @@ def numeric_tokens(raw):
 
 strict_ids={'polytrauma','pelvis','spine','crush','amputation','fri','septic-joint','nsti','tibial-rust'}
 for a in data['articles']:
-    if a['id'] in strict_ids:
+    if a['id'] in strict_ids or a['id'] in series:
         assert len(set(a['keywords'])) == len(a['keywords'])
     for pair in [*[s['body'] for s in a['sections']],*a['case'].values()]:
         uk, en = pair['uk'], pair['en']
@@ -122,21 +129,31 @@ licences={
     'CC BY-SA 4.0':'licenses/by-sa/4.0/', 'CC BY 4.0':'licenses/by/4.0/',
     'CC0 1.0':'publicdomain/zero/1.0/'
 }
-assert set(available)=={'study_'+s for s in expected.values()}
+seen_studies=set()
 for a in data['articles']:
-    im=a.get('imaging')
-    if a['id'] not in expected:
-        assert not im
-        continue
-    ident=im['id']
-    assert ident=='study_'+expected[a['id']]
-    assert '"'+ident+'" -> R.drawable.'+ident in reader
-    raw=(photos/(ident+'.webp')).read_bytes()
-    assert raw[:4]==b'RIFF' and raw[8:12]==b'WEBP' and b'EXIF' not in raw and b'XMP ' not in raw
-    assert hashlib.sha256(raw).hexdigest()==im['sha256']
-    assert im['author'] and im['url']=='https://commons.wikimedia.org/wiki/File:'+im['original'].replace(' ','_')
-    assert im['licenseUrl']=='https://creativecommons.org/'+licences[im['license']]
-    for key in ['title','technique','findings','impression','changes']:
-        check(im[key])
-        assert numeric_tokens(im[key]['uk'])==numeric_tokens(im[key]['en'])
+    key=a['id']
+    if key in series:
+        assert 'imaging' not in a
+        items=a['studies']
+        assert [im['id'] for im in items]==series[key]
+    else:
+        assert 'studies' not in a
+        items=[a['imaging']] if key in expected else []
+        assert ('imaging' in a)==bool(items)
+        if items:
+            assert items[0]['id']=='study_'+expected[key]
+    for im in items:
+        ident=im['id']
+        assert ident not in seen_studies and ident in available
+        seen_studies.add(ident)
+        assert '"'+ident+'" -> R.drawable.'+ident in reader
+        raw=(photos/(ident+'.webp')).read_bytes()
+        assert raw[:4]==b'RIFF' and raw[8:12]==b'WEBP' and b'EXIF' not in raw and b'XMP ' not in raw
+        assert hashlib.sha256(raw).hexdigest()==im['sha256']
+        assert im['author'] and im['url']=='https://commons.wikimedia.org/wiki/File:'+im['original'].replace(' ','_')
+        assert im['licenseUrl']=='https://creativecommons.org/'+licences[im['license']]
+        for key in ['title','technique','findings','impression','changes']:
+            check(im[key])
+            assert numeric_tokens(im[key]['uk'])==numeric_tokens(im[key]['en'])
+assert seen_studies==set(available)
 print('PASS',len(available),'offline imaging studies with paired reports, hashes and licences')

@@ -14,5 +14,9 @@
   "septic-joint": ["follow"],
   "nsti": ["lrinec", "shock"],
   "dislocations": ["exam"],
-  "spine": ["gcs", "rts"]
+  "spine": ["gcs", "rts"],
+  "femoral-neck": ["atlas:garden", "atlas:pauwels", "lefs"],
+  "trochanteric-fracture": ["lefs", "follow"],
+  "clavicle-shaft": ["atlas:allman", "exam", "QuickDASH"],
+  "scaphoid-fracture": ["exam", "QuickDASH"]
 }

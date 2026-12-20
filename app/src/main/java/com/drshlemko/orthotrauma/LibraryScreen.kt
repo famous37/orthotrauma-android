@@ -81,6 +81,18 @@ private fun JSONObject.study(): GuideStudy? {
         "study_cervical" -> R.drawable.study_cervical
         "study_fascia" -> R.drawable.study_fascia
         "study_popliteal" -> R.drawable.study_popliteal
+        "study_neck_ap" -> R.drawable.study_neck_ap
+        "study_neck_ct" -> R.drawable.study_neck_ct
+        "study_neck_fix" -> R.drawable.study_neck_fix
+        "study_troch_ap" -> R.drawable.study_troch_ap
+        "study_troch_body" -> R.drawable.study_troch_body
+        "study_troch_ct" -> R.drawable.study_troch_ct
+        "study_clav_left" -> R.drawable.study_clav_left
+        "study_clav_plate" -> R.drawable.study_clav_plate
+        "study_clav_fixed" -> R.drawable.study_clav_fixed
+        "study_scaph_ap" -> R.drawable.study_scaph_ap
+        "study_scaph_late" -> R.drawable.study_scaph_late
+        "study_scaph_arrow" -> R.drawable.study_scaph_arrow
         else -> return null
     }
     val source = getString("url").takeIf { it.startsWith("https://commons.wikimedia.org/wiki/File:") } ?: return null

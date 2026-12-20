@@ -34,7 +34,7 @@ for item in lib['articles']:
     for source in item['sources']:
         url = urlsplit(source['url'])
         assert url.scheme == 'https' and url.hostname and not url.username and source['label'].strip()
-assert len(seen) == 16
+assert len(seen) == 20
 duty = lib['duty']
 assert len(set(duty['articles'])) == len(duty['articles']) == 12
 assert set(duty['articles']).issubset(seen)
