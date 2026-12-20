@@ -71,14 +71,14 @@ jobs:
           TOOLS="$ANDROID_HOME/build-tools/36.0.0"
           CERT=5de203fe3edd88344108d5889698418a588648f87bb8379c301f4c29619b4c6e
           mkdir -p dist/apk
-          APK=dist/apk/OrthoTrauma-1.3.0-internal.9.apk
+          APK=dist/apk/OrthoTrauma-1.3.0-internal.10.apk
           "$TOOLS/apksigner" sign --ks "$KEY" --ks-type PKCS12 --ks-key-alias orthotrauma --ks-pass env:ORTHO_KEYSTORE_PASSWORD --key-pass env:ORTHO_KEYSTORE_PASSWORD --v4-signing-enabled false --out "$APK" app/build/outputs/apk/release/app-release-unsigned.apk
           "$TOOLS/apksigner" verify --verbose --print-certs "$APK" | tee dist/apk/certificate.txt
           grep -iq "certificate SHA-256 digest: $CERT" dist/apk/certificate.txt
           "$TOOLS/aapt" dump badging "$APK" > "$RUNNER_TEMP/apk-info"
           head -n1 "$RUNNER_TEMP/apk-info" | tee dist/apk/package.txt
           grep -Fq "name='com.drshlemko.orthotrauma.internal'" dist/apk/package.txt
-          grep -Fq "versionCode='138' versionName='1.3.0-internal.9'" dist/apk/package.txt
+          grep -Fq "versionCode='139' versionName='1.3.0-internal.10'" dist/apk/package.txt
           unzip -p "$APK" assets/atlas.json | cmp - app/src/main/assets/atlas.json
           unzip -p "$APK" assets/library.json | cmp - app/src/main/assets/library.json
           for source in app/src/main/assets/meds/*; do
@@ -87,13 +87,13 @@ jobs:
           (cd dist/apk && sha256sum *.apk | tee SHA256SUMS.txt)
       - uses: actions/upload-artifact@v4
         with:
-          name: OrthoTrauma-1.3.0-internal.9-signed-APK
+          name: OrthoTrauma-1.3.0-internal.10-signed-APK
           path: dist/apk/*
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: Android-checks-internal.9
+          name: Android-checks-internal.10
           path: app/build/reports/
           if-no-files-found: ignore
 
@@ -107,7 +107,7 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
-          name: OrthoTrauma-1.3.0-internal.9-signed-APK
+          name: OrthoTrauma-1.3.0-internal.10-signed-APK
           path: candidate
       - uses: actions/setup-java@v4
         with:
@@ -119,7 +119,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          APK=candidate/OrthoTrauma-1.3.0-internal.9.apk
+          APK=candidate/OrthoTrauma-1.3.0-internal.10.apk
           (cd candidate && sha256sum -c SHA256SUMS.txt)
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
           IMAGE='system-images;android-35;default;x86_64'
@@ -177,6 +177,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: Clinical-reader-Android-138
+          name: Clinical-reader-Android-139
           path: clinical-screens/
           if-no-files-found: ignore

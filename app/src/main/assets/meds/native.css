@@ -19,3 +19,7 @@ html[data-theme=amoled] {
 }
 body{margin:0;padding:12px clamp(12px,4.1vw,18px);color:var(--text);background:var(--bg)}
 @media(max-width:360px){body{padding-inline:12px}}
+
+/* Insets belong to the scrollable document. Keep focus and deep links clear. */
+html{scroll-padding-top:var(--header,0px);scroll-padding-bottom:var(--dock,0px)}
+body{padding-top:calc(12px + var(--header,0px));padding-bottom:calc(12px + var(--dock,0px))}

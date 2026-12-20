@@ -4,35 +4,41 @@ const prefs=new URLSearchParams(location.search);
 document.documentElement.dataset.theme=prefs.get('theme');
 document.documentElement.lang=prefs.get('lang');
 const entry=prefs.get('entry');
-// Keep only the originating list, selected resource and offset for this WebView visit.
-// The reader retains its own search and filters in memory. No input goes in a URL.
-let listVisit=null;
+window.rxInsets=(top,bottom)=>{
+ const style=document.documentElement.style;
+ style.setProperty('--header',Math.max(0,Number(top)||0)+'px');
+ style.setProperty('--dock',Math.max(0,Number(bottom)||0)+'px');
+};
+window.rxInsets(prefs.get('top'),prefs.get('bottom'));
+history.scrollRestoration='manual';
+// Retain only internal routes and offsets, never search or clinical inputs.
+let pending=null;
 document.addEventListener('click',event=>{
- const link=event.target.closest('a.rx-row[href^="#meds/"],a.rx-feature[href^="#meds/"]');
- if(link&&['#meds','#meds/protocols','#meds/tools'].includes(location.hash)){
-  listVisit={list:location.hash,detail:link.hash,top:scrollY};
- }
+ const link=event.target.closest('a[href^="#meds"]');
+ if(!link||link.hash===location.hash||event.defaultPrevented)return;
+ history.replaceState({...history.state,offset:scrollY},'');
+ pending={from:location.hash,to:link.hash};
 });
 function paintMeds(change){
  const host=document.getElementById('rx'),lang=document.documentElement.lang;
  MedicationReader.paint(host,lang,
   location.hash.replace(/^#meds\/?/,''),()=>location.assign('/exit'));
+ if(pending?.to===location.hash && change && new URL(change.oldURL).hash===pending.from){
+  history.replaceState({parent:pending.from},'');
+ }
+ pending=null;
  const back=host.querySelector('a.rx-back');
  if(back&&entry&&entry!=='meds'&&location.hash==='#'+entry){
   const article=prefs.get('from')==='article';
   back.href='/exit';
-  back.textContent=article?(lang==='uk'?'← До статті':'← Back to guide'):(lang==='uk'?'← Головна':'← Home');
- }else if(back&&location.hash===listVisit?.detail){
-  back.href=listVisit.list;
-  if(listVisit.list==='#meds')back.textContent=lang==='uk'?'← Медикаменти':'← Medications';
-  // Popping a direct result avoids opening it again on the next Android Back.
-  if(change?.oldURL&&new URL(change.oldURL).hash===listVisit.list){
-   back.onclick=event=>{event.preventDefault();history.back()};
-  }
+  if(article)back.textContent=lang==='uk'?'← До статті':'← Back to guide';
+  else back.textContent=lang==='uk'?'← Назад':'← Back';
+ }else if(back&&history.state?.parent){
+  back.href=history.state.parent;
+  back.textContent=lang==='uk'?'← Назад':'← Back';
+  back.onclick=event=>{event.preventDefault();history.back()};
  }
- const returning=location.hash===listVisit?.list;
- window.scrollTo(0,returning?listVisit.top:0);
- if(returning)listVisit=null;
+ window.scrollTo(0,history.state?.offset||0);
 }
 window.addEventListener('hashchange',paintMeds);
 paintMeds();

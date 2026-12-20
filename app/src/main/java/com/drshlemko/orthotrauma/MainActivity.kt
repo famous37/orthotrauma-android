@@ -197,6 +197,7 @@ private val sections=listOf(
   initialSystem = id
   page = "atlas"
  }
+ var medsVisit by rememberSaveable { mutableIntStateOf(0) }
  var medsStart by rememberSaveable { mutableStateOf("meds") }
  var articleKey by rememberSaveable { mutableStateOf("") }
  var directTool by rememberSaveable { mutableStateOf<String?>(null) }
@@ -378,6 +379,14 @@ private val sections=listOf(
    else -> { directTool=id; page="calculators" }
   }
  }
+ fun medicationList() {
+  keyboard?.hide()
+  linkedFromArticle=false
+  returnPage="home"
+  medsStart="meds"
+  if(page=="meds") medsVisit++
+  page="meds"
+ }
  fun calculatorList() { linkedFromArticle=false; directTool = null; keyboard?.hide(); page = "calculators" }
  fun goHome() {
   keyboard?.hide()
@@ -399,7 +408,7 @@ private val sections=listOf(
     directTool = null
     page = if(linkedFromArticle) "reading" else returnPage
    }
-   page == "meds" -> page = if(linkedFromArticle) "reading" else "home"
+   page == "meds" -> page = if(linkedFromArticle) "reading" else returnPage
    page == "reading" -> page = returnPage
    page == "atlas" -> page = atlasOrigin
    page == "exam" -> page = if(linkedFromArticle) "reading" else "duty"
@@ -590,7 +599,7 @@ private val sections=listOf(
        },
        browser={keyboard?.hide();if(page=="browser")scope.launch{browserState.animateScrollToItem(0)};page="browser"},
        saved={keyboard?.hide();if(page=="saved")scope.launch{savedState.animateScrollToItem(0)};page="saved"},
-       meds={keyboard?.hide(); linkedFromArticle=false; medsStart="meds"; page="meds"},
+       meds=::medicationList,
        tools={if(page!="calculators" || directTool!=null)calculatorList() else scope.launch { calculatorState.animateScrollToItem(0) }})
    }
   }
@@ -824,8 +833,8 @@ private val sections=listOf(
     }
    }
   } else if(page=="meds") {
-   MedicationScreen(lang, if(theme=="amoled") theme else if(dark) "dark" else "light",
-       fontPercent, padding, medsStart, linkedFromArticle, ::back) { context.openExternal(it) }
+   key(medsVisit) { MedicationScreen(lang, if(theme=="amoled") theme else if(dark) "dark" else "light",
+       fontPercent, padding, medsStart, linkedFromArticle, ::back) { context.openExternal(it) } }
   } else if(page=="atlas") {
    AtlasScreen(references, lang, padding, ::back, atlasSearch, initialSystem, favoriteIds, ::toggleFavorite) {
     context.openExternal(it)
@@ -936,7 +945,7 @@ private val sections=listOf(
     }
     item {
      StartProtocols(lang,onMedications={
-      keyboard?.hide(); linkedFromArticle=false; medsStart="meds"; page="meds"
+      medicationList()
      },onSection=::openEntry)
     }
     val resume=if(access.track) access.last?.let(entriesByKey::get)?.takeIf { it.guide!=null } else null

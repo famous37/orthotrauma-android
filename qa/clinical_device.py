@@ -200,6 +200,17 @@ def run():
     nodes = wait_for("medication WebView", lambda n: any(
         x.get("class") == "android.webkit.WebView" for x in n), attempts=7)
     snapshot("09-medications-uk")
+    left, top, right, bottom = rect(next(n for n in nodes if n.get("class") == "android.webkit.WebView"))
+    header = rect(find(nodes, "Switch to English", attr="content-desc"))
+    dock = rect(find(nodes, "Медикаменти", attr="content-desc"))
+    assert top < header[3] and bottom > dock[1], (top, header, bottom, dock)
+    x = (left + right) // 2
+    shell("input", "swipe", x, int(bottom * .71), x, int(bottom * .53), 520)
+    time.sleep(.8)
+    snapshot("09b-medications-under-bars-uk")
+    click(find(nodes, "Медикаменти", attr="content-desc"))
+    time.sleep(1)
+    snapshot("09c-medications-reselected-uk")
     assert not any("net::ERR_" in x.get("text", "") for x in nodes), "Local WebView error"
     shell("input", "keyevent", "KEYCODE_BACK")
     wait_for("home after medication reader", lambda n: find(n, "Клінічна практика") is not None

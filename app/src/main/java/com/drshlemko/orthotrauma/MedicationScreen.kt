@@ -36,6 +36,10 @@ internal fun MedicationScreen(lang: String, palette: String, font: Int, insets: 
     val origin = if (fromArticle) "article" else "home"
     var route by rememberSaveable(entry) { mutableStateOf(entry) }
     var reader by remember { mutableStateOf<WebView?>(null) }
+    val top = insets.calculateTopPadding().value.toInt()
+    val bottom = insets.calculateBottomPadding().value.toInt()
+    val applyInsets by rememberUpdatedState("window.rxInsets && window.rxInsets($top,$bottom)")
+    val direction = androidx.compose.ui.platform.LocalLayoutDirection.current
     BackHandler {
         val view = reader
         when (medicationBack(entry, route, view?.canGoBack() == true)) {
@@ -44,14 +48,19 @@ internal fun MedicationScreen(lang: String, palette: String, font: Int, insets: 
             MedicationBack.ENTRY -> view?.evaluateJavascript("location.replace('#$entry')", null)
         }
     }
+    LaunchedEffect(reader, top, bottom) {
+        reader?.evaluateJavascript(applyInsets, null)
+    }
     key(lang, palette, entry, origin) {
-        AndroidView(modifier = Modifier.fillMaxSize().padding(insets).imePadding(),
+        AndroidView(modifier = Modifier.fillMaxSize().padding(
+            start = insets.calculateStartPadding(direction), end = insets.calculateEndPadding(direction)).imePadding(),
             factory = { context ->
                 val loader = WebViewAssetLoader.Builder()
                     .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(context)).build()
                 WebView(context).apply {
                     reader = this
                     setBackgroundColor(android.graphics.Color.TRANSPARENT)
+                    isVerticalScrollBarEnabled = false
                     isSaveEnabled = false
                     settings.apply {
                         javaScriptEnabled = true
@@ -62,6 +71,10 @@ internal fun MedicationScreen(lang: String, palette: String, font: Int, insets: 
                         textZoom = font
                     }
                     webViewClient = object : WebViewClient() {
+                        override fun onPageFinished(view: WebView, url: String) {
+                            view.evaluateJavascript(applyInsets, null)
+                        }
+
                         override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse {
                             val u = request.url
                             if (u.scheme == "https" && u.authority == MED_HOST && u.path?.startsWith(MED_PATH) == true &&
@@ -88,7 +101,7 @@ internal fun MedicationScreen(lang: String, palette: String, font: Int, insets: 
                         }
                     }
                     // Only the originating screen and internal catalogue identifiers cross the boundary.
-                    loadUrl("https://$MED_HOST${MED_PATH}index.html?lang=$lang&theme=$palette&entry=$entry&from=$origin#${safeMedicationRoute(route)}")
+                    loadUrl("https://$MED_HOST${MED_PATH}index.html?lang=$lang&theme=$palette&entry=$entry&from=$origin&top=$top&bottom=$bottom#${safeMedicationRoute(route)}")
                 }
             }, onRelease = {
                 if (it === reader) reader = null

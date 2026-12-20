@@ -325,11 +325,12 @@ internal fun ExamScreen(
             }
         }
     }
+    val pinnedSave = !inlineSave && recording
     Column(Modifier.fillMaxHeight().widthIn(max = 760.dp).fillMaxWidth()
-        .padding(bottom = insets.calculateBottomPadding())) {
+        .padding(bottom = if (pinnedSave) insets.calculateBottomPadding() else 0.dp)) {
     TrackList(state)
     LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = state,
-        contentPadding = OrthoScrollPadding(insets, includeBottom = false),
+        contentPadding = OrthoScrollPadding(insets, includeBottom = !pinnedSave),
         verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item {
             DutyHeader(lang, t("Нейроваскулярний огляд", "Neurovascular exam"), onBack,
@@ -415,7 +416,7 @@ internal fun ExamScreen(
             }
         }
     }
-    if (!inlineSave && recording) {
+    if (pinnedSave) {
         HorizontalDivider()
         Box(Modifier.padding(OrthoScrollPadding(insets, topGap = 0.dp, bottomGap = 0.dp,
             includeTop = false, includeBottom = false))) { recordPanel() }
