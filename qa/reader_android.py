@@ -61,7 +61,8 @@ def snap(name):
 
 def pick(nodes,*labels):
     for n in nodes:
-        if n["text"] in labels or n["content-desc"] in labels:
+        if (n["text"] in labels or n["content-desc"] in labels or
+            (labels == contents and any(n["content-desc"].startswith(a+" · ") for a in labels))):
             return n
     return None
 
@@ -124,7 +125,12 @@ def check(theme):
     n=snap(theme+"-menu")
     tap(n,"Articles","Статті")
     n=snap(theme+"-list")
-    tap(n,"Open long bone fracture","Відкритий перелом довгої кістки")
+    # Use a second fresh guide in dark mode. The first guide retains its
+    # reading position on purpose, even across activity restarts.
+    if theme=="light":
+        tap(n,"Open long bone fracture","Відкритий перелом довгої кістки")
+    else:
+        tap(n,"Acute limb compartment syndrome","Гострий компартмент-синдром кінцівки")
     n=snap(theme+"-start")
     assert pick(n,*home) and pick(n,*brand)
     top=toolbar_top(n)
@@ -133,17 +139,18 @@ def check(theme):
     assert not pick(n,*home) and not pick(n,*brand)
     compact = toolbar_top(n)
     assert 0 <= compact < top
-    for labels in [("Назад","Back"),contents,("Next section","Наступний розділ"),
-                   ("Previous section","Попередній розділ")]:
+    for labels in [("Назад","Back"),contents,("Next section","Наступний розділ")]:
         at_top(n,labels)
     print(theme,"toolbar moved from",top,"to",compact,flush=True)
     tap(n,"Next section","Наступний розділ")
     n=snap(theme+"-next")
     assert pick(n,*contents) and not pick(n,*brand)
+    at_top(n,("Previous section","Попередній розділ"))
     swipe(n,True)
     n=snap(theme+"-return")
     assert pick(n,*brand) and pick(n,*home) and pick(n,*contents)
-    assert abs(toolbar_top(n) - top) <= 2
+    # The first screen uses a full title, the returning bar follows the brand.
+    assert toolbar_top(n) >= bounds(pick(n,*brand))[3]
     swipe(n)
     n=snap(theme+"-second-collapse")
     assert pick(n,*contents) and not pick(n,*brand)
@@ -151,6 +158,25 @@ def check(theme):
     n=snap(theme+"-exit")
     assert pick(n,*brand) and pick(n,*home)
     print("PASS",theme,"status bar, browser, dock, contents, reveal, exit",flush=True)
+    tap(n,*home)
+    n=snap(theme+"-search")
+    tap(n,"Пошук на пристрої","Search on device")
+    adb("shell","input","text","enoxaparin")
+    n=snap(theme+"-medicine-result")
+    tap(n,"Еноксапарин","Enoxaparin")
+    n=snap(theme+"-medicine-open")
+    assert any(item["class"]=="android.webkit.WebView" for item in n)
+    assert pick(n,*brand) and pick(n,*home)
+    swipe(n)
+    n=snap(theme+"-medicine-reading")
+    assert not pick(n,*brand) and not pick(n,*home)
+    swipe(n,True)
+    n=snap(theme+"-medicine-return")
+    assert pick(n,*brand) and pick(n,*home)
+    adb("shell","input","keyevent","KEYCODE_BACK")
+    n=snap(theme+"-medicine-exit")
+    assert pick(n,"Еноксапарин","Enoxaparin") and pick(n,*brand)
+    print("PASS",theme,"search to medication, collapse, reverse and return to results",flush=True)
 
 def browser_article(theme):
     adb("shell","cmd","uimode","night","yes" if theme=="dark" else "no")
