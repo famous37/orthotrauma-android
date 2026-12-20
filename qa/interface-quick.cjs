@@ -107,12 +107,28 @@ async function exercise(browser,lang,theme){
  await page.keyboard.press('Escape');
  await q('.study-viewer').waitFor({state:'detached'});
  await page.setViewportSize({width:390,height:844});
+ // A landscape modal may have already collapsed the dock. Start a fresh gesture
+ // after portrait layout, then wait for the actual compact position, not a stale class.
+ await page.waitForFunction(()=>innerWidth===390&&innerHeight===844);
+ await page.evaluate(async()=>{
+  await new Promise(requestAnimationFrame);
+  window.scrollTo(0,0);
+  await new Promise(requestAnimationFrame);
+  await new Promise(requestAnimationFrame);
+ });
+ const settled=async (collapsed,top)=>page.waitForFunction(([hidden,y])=>
+  document.body.classList.contains('dock-away')===hidden&&
+  Math.abs(document.querySelector('.reader-tools').getBoundingClientRect().top-y)<1,
+  [collapsed,top]);
+ await settled(false,70);
  await page.evaluate(()=>document.querySelectorAll('article > h2')[4].scrollIntoView());
- await page.waitForFunction(()=>scrollY>500&&document.body.classList.contains('dock-away'));
+ await settled(true,4);
+ const down=await page.evaluate(()=>scrollY);
+ assert.ok(down>500);
  await page.evaluate(()=>scrollBy(0,-160));
- await page.waitForSelector('body:not(.dock-away)');
- await page.waitForFunction(()=>document.querySelector('.reader-tools').getBoundingClientRect().top>=69);
+ await settled(false,70);
  const y=await page.evaluate(()=>scrollY);
+ assert.equal(down-y,160);
  await route('home','.continue-guide');
  assert.ok((await value('recent')).includes('atlas:wrist'));
  await snap('home');
