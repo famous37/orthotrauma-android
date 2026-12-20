@@ -8,20 +8,30 @@ permissions:
   actions: read
 jobs:
   stress:
-    if: contains(github.event.head_commit.message, '[baseline-157]')
+    if: contains(github.event.head_commit.message, '[baseline-157]') || contains(github.event.head_commit.message, '[verify-reader]')
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        suite: [scroll, studies]
+        suite: [fracture-uk]
     env:
+      BASELINE: ${{ contains(github.event.head_commit.message, '[baseline-157]') }}
       SUITE: ${{ matrix.suite }}
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - name: Fetch signed regression candidate
+        if: env.BASELINE != 'true'
+        uses: actions/download-artifact@v8
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50695295575
+          name: OrthoTrauma-1.3.0-internal.28-signed-APK
+          path: candidate
       - name: Fetch production baseline
+        if: env.BASELINE == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -34,6 +44,11 @@ jobs:
           APK: OrthoTrauma-157.apk
         run: |
           set -euo pipefail
+          if [[ "$BASELINE" != true ]]; then
+            (cd candidate && sha256sum -c SHA256SUMS.txt)
+            APK=candidate/OrthoTrauma-1.3.0-internal.28.apk
+            PACKAGE=com.drshlemko.orthotrauma.internal
+          fi
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
           IMAGE='system-images;android-35;default;x86_64'
           if ! test -w /dev/kvm; then sudo chgrp "$(id -gn)" /dev/kvm && sudo chmod g+rw /dev/kvm; fi

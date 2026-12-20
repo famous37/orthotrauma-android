@@ -24,11 +24,16 @@ def tap(title):
     ui.click(ui.find(nodes, title))
 
 def exercise():
-    tap("Articles")
-    first = "Acute limb compartment syndrome"
+    uk = "fracture-uk" in sys.argv
+    if uk:
+        tap("Перемкнути українською")
+    tap("Статті" if uk else "Articles")
+    first = "Відкритий перелом довгої кістки" if uk else "Acute limb compartment syndrome"
     ui.wait_for(first, lambda ns: ui.find(ns, first) is not None)
     checkpoint("catalogue")
-    if "studies" in sys.argv:
+    if uk:
+        titles = [first] * 6
+    elif "studies" in sys.argv:
         tap("Find an article")
         ui.shell("input", "text", "olecranon")
         time.sleep(.6)
@@ -41,7 +46,9 @@ def exercise():
     for i, title in enumerate(titles):
         tap(title)
         ns = ui.frame()
-        assert ui.find(ns, "Find an article") is None and ui.find(ns, title, "Contents ·", prefix=True) is not None, title
+        assert ui.find(ns, "Find an article", "Знайти статтю") is None, title
+        assert ui.find(ns, title, "Contents ·", "Зміст ·", prefix=True) is not None, title
+        print("Opened", title)
         if i == 0:
             ui.snapshot("opened")
         x = max(ui.rect(n)[2] for n in ns) // 2
@@ -54,6 +61,7 @@ def exercise():
             time.sleep(.8)
             ns = ui.frame()
             ui.snapshot("scrolled")
+            assert ui.find(ns, "Contents ·", "Зміст ·", prefix=True) is not None, title
         checkpoint(f"{i+1} {title}")
         ui.shell("input", "keyevent", "KEYCODE_BACK")
         time.sleep(.55)
