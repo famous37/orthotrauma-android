@@ -590,7 +590,21 @@ function medicationRow(item){
  if(item.kind==='rx-tool')return row(t(...item.titles),t('Клінічний інструмент','Clinical tool'),'#'+item.key,item.icon);
  if(item.key===diabetesPath)return row(t('Діабет і стопа','Diabetes & foot care'),
   t('Виразка, інфекція, ішемія та глікемія','Ulcers, infection, ischaemia and glucose'),'#'+diabetesPath,'ic_ankle');
- return row(t(...item.titles),item.kind==='protocols'?t('Протокол','Protocol'):t('Препарат','Medicine'),'#'+item.key,'nav_bottom_meds');
+ const title=t(...item.titles),key=item.key.slice('meds/'.length);
+ const a=row(title,item.kind==='protocols'?t('Протокол','Protocol'):t('Препарат','Medicine'),'#'+item.key,'nav_bottom_meds');
+ if(!globalThis.MedicationReader?.hasPin)return a;
+ const pin=button('',()=>{MedicationReader.togglePin(key);sync()});
+ pin.className='pin';
+ function sync(){
+  const active=MedicationReader.hasPin(key);
+  pin.replaceChildren(image(active?'ic_bookmark_on':'ic_bookmark'));
+  pin.setAttribute('aria-pressed',String(active));
+  pin.setAttribute('aria-label',t('Обране в медикаментах · ','Saved in Medications · ')+title);
+  pin.title=active?t('Прибрати з обраного в медикаментах','Remove from saved medications'):t('Зберегти в медикаментах','Save in Medications');
+ }
+ sync();
+ a.lastElementChild.remove();
+ return append(h('div',null,'entry-row'),a,pin);
 }
 function home(m){
  append(m,h('h1',t('Клінічний довідник','Clinical reference')),

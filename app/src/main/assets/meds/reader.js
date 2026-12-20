@@ -15,7 +15,14 @@ globalThis.MedicationReader=(()=>{
  function saved(){
   try{const data=JSON.parse(localStorage.getItem('ortho.medPins'));return new Set(Array.isArray(data)?data:[])}catch{return new Set()}
  }
- let pins=saved();
+ const pins=saved();
+ // Home search and the embedded reader share one set of medicine and protocol IDs.
+ function togglePin(key){
+  if(!/^[pd]\/[a-z0-9-]+$/.test(key))return false;
+  pins.has(key)?pins.delete(key):pins.add(key);
+  try{localStorage.setItem('ortho.medPins',JSON.stringify([...pins]))}catch{}
+  return pins.has(key);
+ }
  function paint(host,language,route,exit){
   const {drugs,protocols,figures}=globalThis.medCatalog;
   const uk=language==='uk',t=(u,e)=>uk?u:e,L=x=>x[uk?0:1];
@@ -50,8 +57,7 @@ globalThis.MedicationReader=(()=>{
   }
   function pin(key,name){
    const b=btn('',()=>{
-    pins.has(key)?pins.delete(key):pins.add(key);
-    try{localStorage.setItem('ortho.medPins',JSON.stringify([...pins]))}catch{}
+    togglePin(key);
     sync();
    },'rx-pin');
    function sync(){
@@ -557,5 +563,5 @@ globalThis.MedicationReader=(()=>{
   group.onchange=()=>{state[groupKey]=group.value;update()};
   add(root,query,add(E('div',null,'rx-filter'),group,fav),launch,list);update();
  }
- return {paint};
+ return {paint,togglePin,hasPin:key=>pins.has(key)};
 })();

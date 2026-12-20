@@ -146,6 +146,19 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   if(!native){
    await l('#nav a[href="#home"]').tap();
    const q=l('main[data-view=home] input[type=search]');
+   for(const [keyword,route] of [['Пулюй','p/hip-fracture'],['aprepitant','d/aprepitant']]){
+    await q.fill(keyword);
+    const hit=l('.results a[href="#meds/'+route+'"]');
+    const save=l('.results a[href="#meds/'+route+'"] + button.pin');
+    await save.tap();
+    assert.equal(await save.getAttribute('aria-pressed'),'true');
+    await hit.tap();
+    assert.equal(await l('.rx-pin').getAttribute('aria-pressed'),'true');
+    await l('.rx-pin').tap();
+    await l('.rx-back[href="#home"]').tap();
+    assert.equal(await q.inputValue(),keyword);
+    assert.equal(await save.getAttribute('aria-pressed'),'false');
+   }
    for(const [term,path] of [['діабетична стопа','diabetes'],['glucagon','d/glucagon'],['DFO','p/dfo'],['Шарко','p/charcot'],['апфель','t/apfel'],['Wells DVT','t/wells-dvt'],['aprepitant','d/aprepitant'],['ортоПЕДІЯ','ortho'],['задишка','p/pe-workup'],['cold foot','p/arterial-injury'],['Wells PE','t/wells-pe']]){
     await q.fill(term);
     assert.ok(await l('.results a[href="#meds/'+path+'"]').isVisible(),term);
