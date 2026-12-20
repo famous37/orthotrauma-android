@@ -192,7 +192,8 @@ def medication(theme,n):
     assert back and pin, "Missing medication controls"
     for node in (back,pin):
         x,y,r,b=bounds(node)
-        assert camera[3]<=y<=camera[3]+16*density and min(r-x,b-y)>=47*density, node
+        assert camera[3]<=y<=camera[3]+16*density and min(r-x,b-y)>=48*density-1, node
+    print("Medication Back and Bookmark bounds",bounds(back),bounds(pin),flush=True)
     swipe(n,True)
     n=snap(theme+"-medicine-return")
     assert pick(n,*brand) and pick(n,*home)
