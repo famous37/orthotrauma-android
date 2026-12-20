@@ -1,12 +1,12 @@
 # OrthoTrauma — Clinical Reference
 
-## OrthoTrauma Test · 1.3.0-internal.25 (154)
+## OrthoTrauma Test · 1.3.0-internal.27 (156)
 
-[Підписаний APK у ZIP / Signed APK in ZIP](https://github.com/famous37/orthotrauma-android/actions/runs/50675836026/artifacts/17386047343) · [Перевірки / Build and tests](https://github.com/famous37/orthotrauma-android/actions/runs/50675836026) · [Сертифікат і контрольна сума / Certificate and checksum](docs/article-calculators.md#android-154)
+[Підписаний APK у ZIP / Signed APK in ZIP](https://github.com/famous37/orthotrauma-android/actions/runs/50680351646/artifacts/17388386522) · [Web UA/EN](https://github.com/famous37/orthotrauma-android/actions/runs/50680351652/artifacts/17388052951) · [Перевірки й контрольна сума / Tests and checksum](docs/internal-156.md)
 
-Розпакуйте ZIP і встановіть APK поверх OrthoTrauma Test 153. Розрахунки доступні в статтях українською й англійською без підключення до мережі.
+Розпакуйте ZIP і встановіть APK поверх OrthoTrauma Test 154. Під час читання картки препарату або протоколу кнопки «Назад» і «Обране» переміщуються до верхнього краю. Заголовок враховує розташування камери. У налаштуваннях після розміру тексту відразу доступне керування.
 
-Extract the ZIP and install the APK over OrthoTrauma Test 153. The Ukrainian and English in-article calculators work offline.
+Extract the ZIP and install the APK over OrthoTrauma Test 154. While reading a medication or protocol, Back and Saved move to the top edge. The title leaves room for the camera. Controls now follow text size in Settings.
 
 ## Розрахунки у статтях / In-article calculations
 
