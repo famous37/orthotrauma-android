@@ -42,7 +42,15 @@ module.exports=async function checkBars(browser,url){
          !e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
       }).map(e=>e.className);
       const surfaces=['.brand','.actions','#nav',bar].map(s=>getComputedStyle(q(s)));
-      return {head:head.bottom,dock:dock.top,end:dock.bottom,top:tools.top,missed,count:buttons.length,
+      // color-mix() may serialize as color(srgb ... / alpha) or rgba().
+      // Read the painted alpha instead of depending on CSS string formats.
+      const ctx=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
+      const alpha=surfaces.map(s=>{
+       ctx.clearRect(0,0,1,1);
+       ctx.fillStyle=s.backgroundColor;ctx.fillRect(0,0,1,1);
+       return ctx.getImageData(0,0,1,1).data[3];
+      });
+      return {alpha,head:head.bottom,dock:dock.top,end:dock.bottom,top:tools.top,missed,count:buttons.length,
        colors:surfaces.map(s=>s.backgroundColor),motion:surfaces.map(s=>s.transitionDuration),
        theme:document.documentElement.dataset.theme,lang:document.documentElement.lang,
        nav:getComputedStyle(q('#nav')).opacity,y:scrollY};
@@ -50,7 +58,7 @@ module.exports=async function checkBars(browser,url){
      const info=JSON.stringify({path,hidden,state});
      assert.equal(state.lang,lang,info);assert.equal(state.theme,theme,info);
      assert.ok(state.count>=2&&!state.missed.length,info);
-     assert.ok(state.colors.slice(0,hidden?4:3).every(c=>c.startsWith('rgba(')&&!c.endsWith(', 0)')),info);
+     assert.ok(state.alpha.slice(0,hidden?4:3).every(a=>a>0&&a<255),info);
      if(theme==='dark')assert.ok(state.motion.every(t=>t==='0s'),info);
      if(hidden)assert.ok(state.head<=0&&state.dock>=843&&state.nav==='0'&&Math.abs(state.top-52)<1,info);
      else assert.ok(state.head<=state.top&&state.end<=820&&state.nav==='1',info);
