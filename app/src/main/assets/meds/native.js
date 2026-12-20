@@ -50,6 +50,18 @@ function directory(host,lang){
  root.prepend(heading);
  const search=root.querySelector(':scope > input[type=search]');
  if(search){
+  // Coalesce rapid IME edits. Commit on blur before following a result.
+  const filterNow=search.oninput;
+  if(filterNow){
+   let frame=0;
+   const flush=()=>{
+    if(!frame)return;
+    cancelAnimationFrame(frame);frame=0;
+    if(search.isConnected)filterNow.call(search);
+   };
+   search.oninput=()=>{if(!frame)frame=requestAnimationFrame(flush)};
+   search.addEventListener('blur',flush);
+  }
   const field=document.createElement('div');
   field.className='native-search';search.before(field);
   field.append(glyph('search'),search);

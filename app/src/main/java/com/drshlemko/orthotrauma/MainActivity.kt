@@ -85,6 +85,15 @@ private fun decodeSaved(raw:String?):List<SavedPage> = runCatching {
 }.getOrDefault(emptyList())
 private fun encodeSaved(items:List<SavedPage>)=JSONArray().apply{items.forEach{put(JSONObject().put("title",it.title).put("url",it.url))}}.toString()
 class MainActivity:ComponentActivity(){
+ internal val frameSample by lazy { FrameSample(window) }
+ override fun onWindowFocusChanged(hasFocus: Boolean) {
+  super.onWindowFocusChanged(hasFocus)
+  if (hasFocus) window.updateRefreshPreference()
+ }
+ override fun onStop() {
+  frameSample.stop()
+  super.onStop()
+ }
  override fun onCreate(savedInstanceState: Bundle?) {
   super.onCreate(savedInstanceState)
   enableEdgeToEdge()
@@ -381,6 +390,11 @@ private val sections=listOf(
    else -> { directTool=id; page="calculators" }
   }
  }
+ fun openBlocks() {
+  keyboard?.hide()
+  tqOrigin=page
+  page="blocks"
+ }
  fun openTourniquet() {
   keyboard?.hide()
   tqOrigin=page
@@ -407,7 +421,7 @@ private val sections=listOf(
    page == "web" && web?.canGoBack() == true -> historyStep(-1)
    page == "web" -> page = webOrigin
    page == "settings" -> page = settingsOrigin
-   page == "tourniquet" -> page = tqOrigin
+   page == "tourniquet" || page == "blocks" -> page = tqOrigin
    page == "duty" && dutyQuery.isNotEmpty() -> { keyboard?.hide(); dutyQuery="" }
    page == "calculators" && directTool == null && calculatorQuery.isNotEmpty() -> { keyboard?.hide(); calculatorQuery="" }
    page == "history" -> page = "browser"
@@ -631,7 +645,7 @@ private val sections=listOf(
    if (page == "reading" && article == null && !libraryFailed) {
     LinearProgressIndicator(Modifier.padding(padding).fillMaxWidth())
    } else visit.SaveableStateProvider(page) {
-   Box(if (page == "atlas") Modifier.fillMaxSize() else Modifier.fillMaxSize().screenEntrance(page)) {
+   Box(if (page == "atlas" || page == "blocks") Modifier.fillMaxSize() else Modifier.fillMaxSize().screenEntrance(page)) {
   if(page=="web"){
    val ownSite=isOwnWebOrigin(webUri.scheme,webUri.host)
    val overlay=ownSite&&earlyWebInsets
@@ -857,6 +871,10 @@ private val sections=listOf(
    AtlasScreen(references, lang, padding, ::back, atlasSearch, initialSystem, favoriteIds, ::toggleFavorite) {
     context.openExternal(it)
    }
+  } else if(page=="blocks") {
+   Box(Modifier.fillMaxSize(),contentAlignment=Alignment.TopCenter) {
+    BlockScreen(lang,padding,::back) { context.openExternal(it) }
+   }
   } else if(page=="tourniquet") {
    Box(Modifier.fillMaxSize(),contentAlignment=Alignment.TopCenter) {
     TourniquetScreen(lang,padding,::back) { context.openExternal(it) }
@@ -869,7 +887,7 @@ private val sections=listOf(
      config == null -> LinearProgressIndicator(Modifier.padding(padding).fillMaxWidth())
      page=="exam" -> ExamScreen(config,session,lang,padding,examState,::back) { context.openExternal(it) }
      else -> DutyScreen(config,library.orEmpty(),lang,padding,dutyState,dutyQuery,
-      onQuery={dutyQuery=it; dutyState.requestScrollToItem(0)},onTourniquet=::openTourniquet,onBack=::back,onExam={keyboard?.hide();page="exam"},
+      onQuery={dutyQuery=it; dutyState.requestScrollToItem(0)},onBlocks=::openBlocks,onTourniquet=::openTourniquet,onBack=::back,onExam={keyboard?.hide();page="exam"},
       onOpen=::openEntry,active=session.active)
     }
    }
@@ -944,8 +962,9 @@ private val sections=listOf(
     }
     if (query.isNotBlank()) {
      val tqMatch=matchesTourniquet(query)
+     val blockHit=blockMatch(query)
      item {
-      OrthoSectionHeading(t("На пристрої","On device") + " · " + (results.size + if(tqMatch) 1 else 0))
+      OrthoSectionHeading(t("На пристрої","On device") + " · " + (results.size + listOf(tqMatch,blockHit).count { it }))
      }
      if ((library == null && !libraryFailed) || medicationIndex == null) item {
       LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -953,11 +972,12 @@ private val sections=listOf(
      if (medicationIndex?.isEmpty() == true) item {
       Text(t("Пошук у медикаментах недоступний.", "Medication search unavailable."), color=colors.error)
      }
-     if (library != null && medicationIndex != null && results.isEmpty() && !tqMatch) item {
+     if (library != null && medicationIndex != null && results.isEmpty() && !tqMatch && !blockHit) item {
       Text(t("Збігів немає. Спробуйте іншу назву або скорочення.",
        "No matches. Try a different term or abbreviation."), style=MaterialTheme.typography.bodyMedium)
      }
      if(tqMatch) item(key="tq") { TourniquetRow(lang,::openTourniquet) }
+     if(blockHit) item(key="blocks") { BlockRow(lang,::openBlocks) }
      libraryRows(results,favorites,lang,::openEntry,::toggleFavorite)
     } else {
     item {
@@ -1038,11 +1058,13 @@ private val sections=listOf(
     }
     if (library == null && !libraryFailed) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
     val tqGuide=matchesTourniquet(guideQuery)
+    val blockGuide=blockMatch(guideQuery)
     if (library != null) item {
-     OrthoSectionHeading(if(filteredGuides.isEmpty() && !tqGuide)t("Нічого не знайдено","No matches") else
-       t("На пристрої","On device")+" · "+(filteredGuides.size + if(tqGuide) 1 else 0))
+     OrthoSectionHeading(if(filteredGuides.isEmpty() && !tqGuide && !blockGuide)t("Нічого не знайдено","No matches") else
+       t("На пристрої","On device")+" · "+(filteredGuides.size + listOf(tqGuide,blockGuide).count { it }))
     }
     libraryRows(filteredGuides,favorites,lang,::openEntry,::toggleFavorite)
+    if(blockGuide) item(key="blocks") { BlockRow(lang,::openBlocks) }
     if(tqGuide) item(key="tq") { TourniquetRow(lang,::openTourniquet) }
    }else if(page=="history"){
     item {
@@ -1086,6 +1108,7 @@ private val sections=listOf(
       }
      }
     }
+    if(context is MainActivity && android.os.Build.VERSION.SDK_INT>=31) item { MotionSettings(lang=="uk",context.frameSample) }
     item { AccessSettings(lang=="uk") }
     item {
      var showVersion by rememberSaveable { mutableStateOf(false) }

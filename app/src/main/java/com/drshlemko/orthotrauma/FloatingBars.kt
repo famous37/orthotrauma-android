@@ -363,11 +363,25 @@ internal fun FloatingDock(
     ) {
         val pulse = LocalPulse.current
         val narrowDock = maxWidth < 306.dp
-        val topFraction by animateFloatAsState(if (showTop) 1f else 0f, tween(180), label = "scroll action")
-        val width = ((maxWidth + 24.dp) * .72f).coerceIn(262.dp + 44.dp * topFraction, 360.dp).coerceAtMost(maxWidth)
+        val separate = maxWidth >= 366.dp
+        val width = if (separate) (maxWidth-112.dp).coerceAtMost(360.dp)
+            else ((maxWidth + 24.dp)*.72f).coerceAtLeast(if(showTop) 306.dp else 262.dp).coerceAtMost(maxWidth)
+        val topAlpha = animateFloatAsState(if (showTop) 1f else 0f, tween(150), label = "scroll action")
+        val label = if (uk) "На початок" else "Back to top"
+        val side = if (LocalAccess.current.left) Alignment.CenterStart else Alignment.CenterEnd
         if (gone) {
             Spacer(Modifier.height(OrthoUi.DockHeight))
             return@BoxWithConstraints
+        }
+        if (separate && showTop) {
+            FloatingPanel(glass, Modifier.align(side).size(OrthoUi.TouchTarget).graphicsLayer {
+                alpha = topAlpha.value * progress.value
+                translationY = (1f - progress.value) * (size.height + 28.dp.toPx())
+            }) {
+                IconButton(onClick = { pulse(); toTop() }) {
+                    OrthoIcon(R.drawable.ic_top, label, tint = colors.primary)
+                }
+            }
         }
         FloatingPanel(glass, Modifier.width(width).height(OrthoUi.DockHeight).graphicsLayer {
             val position = progress.value
@@ -394,7 +408,7 @@ internal fun FloatingDock(
                 }
                 tab(R.drawable.nav_bottom_home, R.drawable.nav_selected_home,
                     if (uk) "Головна" else "Home",
-                    page in setOf("home", "articles", "reading", "duty", "exam", "atlas", "tourniquet"), home)
+                    page in setOf("home", "articles", "reading", "duty", "exam", "atlas", "tourniquet", "blocks"), home)
                 tab(R.drawable.nav_bottom_web, R.drawable.nav_selected_web,
                     if (uk) "Браузер" else "Browser",
                     page in setOf("browser", "web", "history"), browser)
@@ -405,9 +419,9 @@ internal fun FloatingDock(
                 tab(R.drawable.nav_bottom_calc, R.drawable.nav_selected_calc,
                     if (uk) "Шкали й калькулятори" else "Scores and calculators",
                     page == "calculators", tools)
-                if (topFraction > 0f) {
+                if (!separate && showTop) {
                     IconButton(onClick = { pulse(); toTop() }, enabled = showTop,
-                        modifier = Modifier.weight(topFraction).fillMaxHeight().graphicsLayer { alpha = topFraction }) {
+                        modifier = Modifier.weight(1f).fillMaxHeight().graphicsLayer { alpha = topAlpha.value }) {
                         OrthoIcon(R.drawable.ic_top, if (uk) "На початок" else "Back to top", tint = colors.primary)
                     }
                 }
