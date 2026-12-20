@@ -221,6 +221,19 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
       [...host.querySelectorAll('.rx,.rx-panel,.rx-row,.rx-primary,.rx-steps li,.rx-tile,.rx-options,.rx-links')].some(el=>el.scrollWidth>el.clientWidth+2))failures.push('layout '+route);
    }
    paint('ortho');fit('ortho');
+   const filters=[...host.querySelectorAll('.rx-sections button')];
+   if(filters.length!==8)failures.push('clinical groups');
+   for(const b of filters){
+    const r=document.createRange();
+    for(const word of b.textContent.matchAll(/\S+/gu)){
+     r.setStart(b.firstChild,word.index);
+     r.setEnd(b.firstChild,word.index+word[0].length);
+     if(r.getClientRects().length>1)failures.push('split filter '+word[0]);
+    }
+    if(b.clientWidth+1<b.scrollWidth||b.offsetHeight<44)failures.push('filter size '+b.textContent);
+   }
+   if(innerWidth>=800&&language==='en'&&new Set(filters.map(b=>b.offsetTop)).size>1)
+    failures.push('landscape filters should fit in one row');
    paint('diabetes');fit('diabetes');
    for(const d of drugs){
     paint('d/'+d.id);fit(d.id);
