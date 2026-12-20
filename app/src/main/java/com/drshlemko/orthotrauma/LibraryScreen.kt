@@ -295,7 +295,7 @@ internal data class LibraryItem(
     val icon get() = when {
         key == "meds/ortho" -> R.drawable.ic_bone
         key == "meds/diabetes" || key == "meds/t/dfi" -> R.drawable.ic_ankle
-        key == "meds/t/wells-dvt" || key == "meds/t/wells-pe" -> R.drawable.ic_vte
+        key == "meds/t/wells-dvt" || key == "meds/t/wells-pe" || key == "meds/t/trip-cast" -> R.drawable.ic_vte
         key.startsWith("meds/t/") -> R.drawable.ic_score
         isMedication -> R.drawable.nav_bottom_meds
         atlasId != null -> R.drawable.ic_atlas

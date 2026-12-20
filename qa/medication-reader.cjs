@@ -228,7 +228,7 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
     assert.equal(await q.inputValue(),keyword);
     assert.equal(await save.getAttribute('aria-pressed'),'false');
    }
-   for(const [term,path] of [['діабетична стопа','diabetes'],['glucagon','d/glucagon'],['DFO','p/dfo'],['Шарко','p/charcot'],['апфель','t/apfel'],['Wells DVT','t/wells-dvt'],['aprepitant','d/aprepitant'],['ортоПЕДІЯ','ortho'],['задишка','p/pe-workup'],['cold foot','p/arterial-injury'],['Wells PE','t/wells-pe']]){
+   for(const [term,path] of [['діабетична стопа','diabetes'],['glucagon','d/glucagon'],['DFO','p/dfo'],['Шарко','p/charcot'],['апфель','t/apfel'],['Wells DVT','t/wells-dvt'],['aprepitant','d/aprepitant'],['ортоПЕДІЯ','ortho'],['задишка','p/pe-workup'],['cold foot','p/arterial-injury'],['4Ts','t/four-ts'],['TRiP(cast)','t/trip-cast'],['залізо в/в','t/iv-iron'],['Wells PE','t/wells-pe']]){
     await q.fill(term);
     assert.ok(await l('.results a[href="#meds/'+path+'"]').isVisible(),term);
    }
@@ -365,6 +365,16 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
     if(!expected.test(out.textContent))failures.push(id+' result');
     form.querySelector('button[type=button]').click();
     if(out.textContent||form.querySelector(':checked'))failures.push(id+' reset');
+   }
+   for(const [drug,product] of [['ferric-carboxymaltose','fc'],['ferric-derisomaltose','fd']]){
+    paint('d/'+drug+'/iv-iron');
+    const move=host.querySelector('a[href="#meds/t/iv-iron/'+drug+'"]');
+    if(!move)failures.push(drug+' entry');
+    paint('t/iv-iron/'+drug);
+    const form=host.querySelector('form');
+    if(form.elements.namedItem('product').value!==product||form.elements.namedItem('course').value||
+       form.elements.namedItem('kg').value||form.elements.namedItem('hb').value||
+       !host.querySelector('.rx-back[href="#meds/d/'+drug+'/iv-iron"]'))failures.push(drug+' context');
    }
    paint('t/infusion');
    return failures;

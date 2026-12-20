@@ -478,6 +478,8 @@ async function audit(browser,lang,[width,height,font,theme]) {
     const runCheck=(...args)=>require('node:child_process').execFileSync(process.execPath,args,{stdio:'inherit'});
     runCheck('qa/medications.cjs');
     runCheck('qa/medication-index.cjs','--check');
+    runCheck('qa/pathway-index.cjs','--check');
+    runCheck('qa/dose-review.cjs','--check');
     runCheck('qa/dose-inputs.cjs');
     for(const lang of ['uk','en'])for(const size of screens)await audit(browser,lang,size);
     await require('./interface-quick.cjs')(browser);

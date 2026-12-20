@@ -96,6 +96,9 @@ class CatalogSearchTest {
         val queries = mapOf(
             "wells-dvt" to listOf("Wells DVT", "Веллса ТГВ", "тромбоз глибоких вен"),
             "wells-pe" to listOf("Wells PE", "Уеллс ТЕЛА", "pulmonary embolism"),
+            "trip-cast" to listOf("TRiP(cast)", "tripcast", "ґіпс ВТЕ", "brace risk"),
+            "four-ts" to listOf("4Ts", "4Т", "ГІТ", "heparin platelet", "PF4"),
+            "iv-iron" to listOf("IV iron", "залізо в/в", "Hb Monofer", "Ferinject", "Fe IV"),
             "apfel" to listOf("PONV", "Апфеля", "шкала ПОНБ", "postoperative nausea"),
             "dfi" to listOf("IWGDF/IDSA", "DFI grade", "ступінь інфекції"),
             "ulcer" to listOf("площа рани", "ulcer 4 weeks", "загоєння виразки")
@@ -105,7 +108,7 @@ class CatalogSearchTest {
         assertEquals(2, medicationSearchTools.matching("wells").size)
         queries.forEach { (id, terms) ->
             val expectedIcon = when (id) {
-                "wells-dvt", "wells-pe" -> R.drawable.ic_vte
+                "wells-dvt", "wells-pe", "trip-cast" -> R.drawable.ic_vte
                 "dfi" -> R.drawable.ic_ankle
                 else -> R.drawable.ic_score
             }
@@ -116,6 +119,20 @@ class CatalogSearchTest {
                 assertEquals(expectedIcon, tool.icon)
             }
         }
+    }
+
+    @Test fun newRiskToolsStayDistinctFromRelatedProtocolsAndMedicines() {
+        val all = listOf(
+            medicationEntry("hit", LibraryText("Підозра на ГІТ", "Suspected HIT"), true, "PF4 4Ts"),
+            medicationEntry("cast-vte", LibraryText("Іммобілізація", "Immobilisation"), true, "TRiP cast"),
+            medicationEntry("ferric-carboxymaltose", LibraryText("Карбоксимальтоза заліза", "Ferric carboxymaltose"),
+                false, "Ferinject IV iron")
+        ) + medicationSearchTools
+        assertEquals("meds/t/four-ts", all.matching("4Ts").first().key)
+        assertEquals("meds/t/trip-cast", all.matching("TRiP(cast)").first().key)
+        assertEquals("meds/t/iv-iron", all.matching("IV iron").first().key)
+        assertEquals("meds/d/ferric-carboxymaltose", all.matching("Ferric carboxymaltose").first().key)
+        assertEquals("meds/p/hit", all.matching("Suspected HIT").first().key)
     }
 
     @Test fun medicationBackLeavesAtEntryEvenAfterNestedLinksAndRestoresAfterRecreation() {

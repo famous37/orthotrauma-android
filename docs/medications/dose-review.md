@@ -2,16 +2,21 @@
 
 [Схеми й застереження / Regimens and precautions](sources.md) · [Протоколи для дорослих / Adult pathways](adult-pathways.md) · [Перевірені версії записів / Fingerprints](../../qa/dose-snapshot.json)
 
-**20.12.2026 · Українська й англійська версії · [b6df1be](https://github.com/famous37/orthotrauma-android/commit/b6df1bea48eec30e1448f694a7bfe9c7551c4d4b)**
+**20.12.2026 · [Клінічний каталог / Clinical data](https://github.com/famous37/orthotrauma-android/commit/e015c3d7451abf48ba8f1148c51cde3f2fad26b8)**
 
-Звірка охоплює схеми в каталозі медикаментів. Від вихідних 306 записів збережено 304, дві старі педіатричні схеми еноксапарину замінено чотирма. Додано 28 схем для нових показань. Для препаратів із кількома показаннями перевіряють конкретний шлях введення, форму, разову або добову дозу, знаменник, інтервал, межі й тривалість там, де вона визначена. Умови переходу та припинення терапії залишаються частиною протоколу.
+У каталозі 362 схеми для 152 препаратів. До попередніх 336 схем додано 24 записи за новими показаннями. Дві спільні схеми профілактики для апіксабану й ривароксабану розділено на чотири за видом суглоба. Перевірка нових записів охоплює форму, шлях, одиниці, разову чи добову дозу, інтервал, обмеження, тривалість і критерії переходу. Для схем з індивідуальним титруванням орієнтиром залишаються ефект і моніторинг.
 
-This review covers the medication catalogue. Of the initial 306 records, 304 indications were retained and the two paediatric enoxaparin schedules replaced by four. Another 28 regimens address new indications. The scope includes route, formulation, per-dose versus daily amounts, denominator, interval, limits and duration where specified. Step-down and stopping criteria belong to the pathway.
+The catalogue contains 362 regimens for 152 medicines. The preceding 336 records gained 24 new indication-specific schedules. Two combined prevention records for apixaban and rivaroxaban were split into four hip and knee schedules. Review of additions covers formulation, route, units, single or daily amount, interval, limits, duration and treatment transitions. Individually titrated therapy depends on response and monitoring.
 
 ## Рішення з найбільшим впливом на дозу / Key dosing decisions
 
 | Картка / Monograph | Що змінює тактику / Decision | Підстава / Evidence |
 |---|---|---|
+| Тромбопрофілактика / VTE prevention | Алгоритм NICE відокремлено від інструкцій США. Перелом стегна, планове ендопротезування й підтверджена ВТЕ відкривають різні схеми. / NICE pathways and US labels are distinct. Hip fracture, elective replacement and confirmed VTE have separate links. | [NICE NG89 § 1.11](https://www.nice.org.uk/guidance/ng89/chapter/Recommendations) · [Apixaban](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0) · [Rivaroxaban](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610) |
+| ГІТ / HIT | Вибрано варіант 4Ts із вікном 5–14 діб у пам’ятці ASH. Аргатробан вказано в мкг/кг/хв, бівалірудин у мг/кг/год. Поза ЧКВ бівалірудин у цій схемі застосовують поза інструкцією. / The ASH pocket guide timing window is days 5–14. The units differ. Both schedules are therapeutic infusions. Bivalirudin for HIT outside PCI is off-label. | [ASH 4Ts and dosing](https://www.hematology.org/-/media/hematology/files/education/clinicians/guidelines-quality/documents/ash_vte_hit_pocketguide.pdf#page=2) |
+| Залізо / Iron | Наведено вміст Fe у конкретних таблетках BSG. Розрахунок першої інфузії включає тільки Ferinject та Monofer, масу 50–300 кг і Hb 50–&lt;130 г/л. Це межі інструмента. Розрахунок не оцінює показання. / Oral salt weights and elemental Fe follow BSG examples. The first infusion planner is deliberately narrower than product labelling. It excludes iron sucrose, repeat doses and assessment of indication. | [BSG table 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC8515119/) · [Ferinject](https://www.medicines.org.uk/emc/medicine/24167) · [Monofer](https://www.medicines.org.uk/emc/product/5676/smpc) · [Venofer](https://www.medicines.org.uk/emc/product/5911/smpc) |
+| CDI | У нефульмінантній гілці пріоритет за SHEA/IDSA. Для фульмінантного перебігу наведено початковий 10-денний курс NICE з переглядом. Ентеральний ванкоміцин відокремлено від в/в лікування MRSA. / Nonfulminant choices follow SHEA/IDSA. NICE supplies the initial 10-day plan for life-threatening CDI. Enteral therapy is separate from IV MRSA treatment. | [SHEA/IDSA table 1](https://academic.oup.com/view-large/302949771) · [NICE NG199](https://www.nice.org.uk/guidance/ng199/chapter/Recommendations) |
+| MRSA | Короткі курси для шкіри не поширюються на інфекції кістки чи імплантата. Дози далбаванцину відповідають британській інструкції. / The acute skin schedules exclude bone and implant infection. Dalbavancin renal doses are specific to the UK label. | [Zinforo](https://www.medicines.org.uk/emc/product/4297/smpc) · [Sivextro](https://www.medicines.org.uk/emc/product/1921/smpc) · [Xydalba](https://www.medicines.org.uk/emc/product/2270/smpc) |
 | Еноксапарин / Enoxaparin | Лікування ВТЕ в дітей. Таблиця 7 окремо подає вік до 3 міс., від 3 міс. до 1 року, 1–5 років і старших дітей. Старий поділ за 2 міс. описано в обговоренні. Для діапазону треба ввести призначену дозу на кг. Результат до округлення. На межі 5 років показано спільне значення 1 мг/кг. Далі корекція за анти-Ха. / Paediatric treatment uses table 7, with a prescribed rate required for a range. Results precede rounding. At age 5 the shared value is 1 mg/kg. Adjust using anti-Xa and table 8. | [ASH/ISTH, tables 7–8](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12235321/pdf/#page=35>) |
 | Candida | Для нативного суглоба вказано розбіжність. ECMM 2025 пропонує індивідуальний загальний курс 6–12 міс. після санації з урахуванням індукції. IDSA 2016 описує 6 тижнів. Прямих порівнянь бракує. Ліпосомальний амфотерицин B у цьому модулі прив’язаний до кісткового алгоритму. / The 2025 global and 2016 IDSA recommendations for a native joint diverge. The joint course is individualised. The liposomal product here follows the bone pathway only. | [ECMM/ISHAM/ASM 2025, appendix figs. 29, 32](<https://doi.org/10.1016/S1473-3099(24)00749-7>) · [IDSA §§ 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>) |
 | Ванкоміцин / Vancomycin | Для трьох педіатричних режимів відображено умовну експозицію за добу. При перевищенні звичайної емпіричної межі 3600 мг/добу результат блокується. Корекція за AUC і функцією нирок. / Three paediatric schedules show a 24-hour projection. Above the usual empirical limit of 3600 mg/day the calculation is withheld. Subsequent dosing is AUC and renal function guided. | [Консенсус / Consensus](<https://www.ashp.org/-/media/assets/policy-guidelines/docs/therapeutic-guidelines/therapeutic-guidelines-monitoring-vancomycin-ASHP-IDSA-PIDS.ashx#page=10>) · [UCSF](<https://idmp.ucsf.edu/pediatric-antimicrobial-dosing-benioff-childrens-hospitals>) |
@@ -44,11 +49,11 @@ Each line groups records sharing one primary source URL. The identifiers combine
 
 | Основне джерело / Primary evidence | Адреси / URLs | Схеми / Regimens |
 |---|---:|---:|
-| Настанови, консенсуси й клінічні довідники / Guidance, consensus and clinical reference | 44 | 100 |
-| Інструкції для конкретних препаратів / Product information | 96 | 166 |
+| Настанови, консенсуси й клінічні довідники / Guidance, consensus and clinical reference | 49 | 112 |
+| Інструкції для конкретних препаратів / Product information | 104 | 180 |
 | Протоколи закладів і регіонів / Institutional and regional protocols | 23 | 67 |
 | Клінічні огляди / Clinical reviews | 2 | 3 |
-| **Разом / Total** | **165** | **336** |
+| **Разом / Total** | **178** | **362** |
 
 ### Настанови, консенсуси й клінічні довідники / Guidance, consensus and clinical reference
 
@@ -64,7 +69,10 @@ Each line groups records sharing one primary source URL. The identifiers combine
 | [NICE NG19 · Adult diabetic foot infection, antimicrobial choices and doses (2024)](<https://www.nice.org.uk/guidance/ng19/resources/visual-summary-pdf-6954030109>) | ceftriaxone/3 +, amoxicillin-clavulanate/4 +, piperacillin-tazobactam/4 +, metronidazole/3 +, linezolid/6 +, doxycycline/3, flucloxacillin/1, clarithromycin/1 + |
 | [CDC · Disseminated gonococcal infection](<https://www.cdc.gov/std/treatment-guidelines/gonorrhea-adults.htm>) | ceftriaxone/5, doxycycline/5 |
 | [IDSA · SSTI, tables 2 and 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>) | clindamycin/7, clindamycin/8, oxacillin/2, penicillin-g/2, penicillin-g/3 |
+| [SHEA/IDSA · CDI §§ VI–IX, XXVIII–XXXI](<https://www.idsociety.org/practice-guideline/clostridium-difficile>) | metronidazole/6 + |
+| [NICE NG199 · Table 1, life-threatening CDI](<https://www.nice.org.uk/guidance/ng199/chapter/Recommendations>) | metronidazole/7 +, vancomycin/12 + |
 | [ASHP/IDSA · Vancomycin, recommendations 9, 12, 13 and 18](<https://pmc.ncbi.nlm.nih.gov/articles/PMC7358040/>) | vancomycin/3 + |
+| [SHEA/IDSA · CDI 2021, table 1](<https://academic.oup.com/view-large/302949771>) | vancomycin/9 +, vancomycin/10 +, vancomycin/11 +, fidaxomicin/1 +, fidaxomicin/2 + |
 | [CDC · HAN 00497](<https://www.cdc.gov/han/2023/han00497.html>) | doxycycline/6, doxycycline/7 |
 | [RCUK 2025 · Special circumstances · Anaphylaxis](<https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/special-circumstances-guidelines>) | adrenaline/1 |
 | [ASCIA 2026 · Acute management of anaphylaxis · Initial management, p. 4](<https://allergy.org.au/wp-content/uploads/ASCIA_HP_Guidelines_Acute_Management_Anaphylaxis_2026.pdf>) | adrenaline/2 |
@@ -98,6 +106,8 @@ Each line groups records sharing one primary source URL. The identifiers combine
 | [NICE NG19 · Diabetic foot infection, table 2](<https://www.nice.org.uk/guidance/ng19/chapter/recommendations>) | teicoplanin/1 + |
 | [ECMM / ISHAM / ASM 2025 · Global guideline, appendix, tables 40–41 and figures 29, 32](<https://doi.org/10.1016/S1473-3099(24)00749-7>) | fluconazole/1 +, fluconazole/2 +, micafungin/1 +, micafungin/2 +, caspofungin/1 +, caspofungin/2 +, liposomal-amb/1 + |
 | [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>) | anidulafungin/1 +, anidulafungin/2 + |
+| [ASH · HIT pocket guide, 4Ts and dosing](<https://www.hematology.org/-/media/hematology/files/education/clinicians/guidelines-quality/documents/ash_vte_hit_pocketguide.pdf#page=2>) | bivalirudin/1 + |
+| [BSG · Iron deficiency in adults, table 3 and recommendations 18–21](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8515119/>) | ferrous-sulfate/1 +, ferrous-fumarate/1 +, ferrous-gluconate/1 + |
 
 ### Інструкції для конкретних препаратів / Product information
 
@@ -151,8 +161,8 @@ Each line groups records sharing one primary source URL. The identifiers combine
 | [FRAGMIN · DailyMed §§ 2.2, 2.4–2.5, Tables 2, 5, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23527b8b-9b28-4e6d-9751-33b143975ac7>) | dalteparin/1, dalteparin/2, dalteparin/3, dalteparin/4 |
 | [HEPARIN · DailyMed §§ 2.3–2.5, 2.7, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7014808d-cec9-4b2c-8eb5-940493e356ab>) | heparin/1, heparin/2 |
 | [ARIXTRA · DailyMed §§ 2.2, 2.4–2.5, Tables 1–3, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d3b30c68-cf45-4b46-8ba6-72090f7ba01a>) | fondaparinux/1, fondaparinux/2, fondaparinux/3 |
-| [XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>) | rivaroxaban/1, rivaroxaban/2, rivaroxaban/3, rivaroxaban/4 |
-| [ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>) | apixaban/1, apixaban/2, apixaban/3 |
+| [XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>) | rivaroxaban/1, rivaroxaban/2, rivaroxaban/3, rivaroxaban/4, rivaroxaban/5 |
+| [ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>) | apixaban/1, apixaban/2, apixaban/3, apixaban/4 |
 | [PRADAXA · DailyMed §§ 2.2–2.5, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ba74e3cd-b06f-4145-b284-5fd6b84ff3c9>) | dabigatran/1, dabigatran/2, dabigatran/3 |
 | [SAVAYSA · DailyMed §§ 2.2, 4–5, 7–8, 14.2](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e77d3400-56ad-11e3-949a-0800200c9a66>) | edoxaban/1 |
 | [JANTOVEN · DailyMed §§ 2.2–2.4, 2.8, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=19a69a72-ac5d-45d5-a94d-a5aaecbe4730>) | warfarin/1 |
@@ -163,7 +173,7 @@ Each line groups records sharing one primary source URL. The identifiers combine
 | [PRAXBIND · DailyMed §§ 2.1–2.4, 5, 12.3](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c7400f8a-dcf4-a6df-6d07-983081b1bf34>) | idarucizumab/1 |
 | [DESMOPRESSIN · DailyMed §§ 1, 2.1–2.3, 4–5, 8.4](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1052a869-b64d-655d-e063-6294a90ad0e2>) | desmopressin/1 |
 | [ACTIVASE · DailyMed §§ 2.3, 3, 4.2, 5.1](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c669f77c-fa48-478b-a14b-80b20a0139c2>) | alteplase/1 |
-| [ARGATROBAN · DailyMed §§ 2.1–2.2, 2.4–2.5, 4–5, 8.4, 12.3](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b0dedf95-8395-46bf-b94a-dcf2dd085942>) | argatroban/1 |
+| [ARGATROBAN · DailyMed §§ 2.1–2.2, 2.4–2.5, 4–5, 8.4, 12.3](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b0dedf95-8395-46bf-b94a-dcf2dd085942>) | argatroban/1 + |
 | [DailyMed · Alendronate sodium §§2, 4, 5, 8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2baf8516-4148-9007-e063-6394a90a8094>) | alendronate/1 |
 | [DailyMed · Alendronate § 2.5](<https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=14e931fd-2c5f-4d90-b7db-5980706f4a56>) | alendronate/2 |
 | [DailyMed · Actonel §§2, 4, 5, 8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=24ed00e0-25e2-49a8-97fc-66c1b417dc0b>) | risedronate/1, risedronate/2 |
@@ -199,6 +209,14 @@ Each line groups records sharing one primary source URL. The identifiers combine
 | [SmPC · Bonviva 3 mg IV §§ 4.1–4.5](<https://www.medicines.org.uk/emc/product/9384/smpc>) | ibandronate/2 |
 | [SmPC · Raloxifene 60 mg §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/10406/smpc>) | raloxifene/1 + |
 | [SmPC · Eladynos 80 µg §§ 4.1–4.5](<https://www.medicines.org.uk/emc/product/100022/smpc>) | abaloparatide/1 + |
+| [SmPC · Ferinject 50 mg/mL §§ 4.2–4.5](<https://www.medicines.org.uk/emc/medicine/24167>) | ferric-carboxymaltose/1 + |
+| [SmPC · Monofer 100 mg/mL §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/5676/smpc>) | ferric-derisomaltose/1 + |
+| [SmPC · Venofer 20 mg/mL §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/5911/smpc>) | iron-sucrose/1 + |
+| [EMA · Dificlir 200 mg §§ 4.2–4.5](<https://www.ema.europa.eu/en/documents/product-information/dificlir-epar-product-information_en.pdf#page=2>) | fidaxomicin/3 + |
+| [SmPC · Zinforo §§ 4.2–4.5, tables 1 and 3](<https://www.medicines.org.uk/emc/product/4297/smpc>) | ceftaroline/1, ceftaroline/2, ceftaroline/3, ceftaroline/4 |
+| [SmPC · Sivextro IV 200 mg §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/1921/smpc>) | tedizolid/1 |
+| [SmPC · Sivextro oral 200 mg §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/1922/smpc>) | tedizolid/2 |
+| [SmPC · Xydalba §§ 4.2–4.5, adult dosing](<https://www.medicines.org.uk/emc/product/2270/smpc>) | dalbavancin/1, dalbavancin/2 |
 
 ### Протоколи закладів і регіонів / Institutional and regional protocols
 
@@ -224,7 +242,7 @@ Each line groups records sharing one primary source URL. The identifiers combine
 | [Perth Children’s Hospital · Rifampicin, paediatric dosing](<https://www.health.wa.gov.au/~/media/Files/Hospitals/PCH/General%20documents/Health%20professionals/ChAMP%20Monographs/Rifampicin.pdf>) | rifampicin/2 |
 | [RCH Melbourne · Ketamine use for procedural sedation · Administration](<https://www.rch.org.au/clinicalguide/guideline_index/Ketamine_use_for_procedural_sedation/>) | ketamine/1, ketamine/2 |
 | [RCH Melbourne · Intranasal fentanyl · Treatment of opioid toxicity](<https://www.rch.org.au/clinicalguide/guideline_index/intranasal_fentanyl/>) | naloxone/7 |
-| [Royal Devon NHS · VTE prophylaxis, pp. 37–38](<https://www.royaldevon.nhs.uk/media/dsyind0e/foi-rdf2473-24-management-of-oral-anticoagulants-in-elective-surgery.pdf#page=37>) | aspirin/1, aspirin/2 |
+| [Royal Devon NHS · VTE prophylaxis, pp. 37–38](<https://www.royaldevon.nhs.uk/media/dsyind0e/foi-rdf2473-24-management-of-oral-anticoagulants-in-elective-surgery.pdf#page=37>) | aspirin/1 +, aspirin/2 + |
 | [North West Children’s Major Trauma ODN · pp. 22, 46](<https://nwchildrenstrauma.nhs.uk/_file/VlLdjsbyeY_318097.pdf#page=22>) | tranexamic-acid/2 |
 | [RCH Melbourne · Vitamin D deficiency, treatment table](<https://www.rch.org.au/clinicalguide/guideline_index/Vitamin_D_deficiency/>) | cholecalciferol/2, cholecalciferol/3, cholecalciferol/4, cholecalciferol/5, calcium-carbonate/2 |
 

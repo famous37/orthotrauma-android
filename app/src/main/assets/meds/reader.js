@@ -416,8 +416,15 @@ globalThis.MedicationReader=(()=>{
    const clear=btn(t('Очистити','Clear'),()=>{form.reset();progress();form.querySelector('.rx-incomplete')?.classList.remove('rx-incomplete');result.replaceChildren()});
    add(form,grid,add(E('div',null,'rx-line'),run,clear),result);
    progress();
+   // Resolve iron entry by the exact formulation. Never restore patient data across cards.
+   const fromIron=iron&&({'ferric-carboxymaltose':'fc','ferric-derisomaltose':'fd'})[via];
+   if(fromIron==='fc'||fromIron==='fd'){
+    const field=form.elements.namedItem('product');
+    const option=[...field.options].find(o=>o.value===fromIron);
+    option.defaultSelected=true;field.value=fromIron;
+   }
    const origin=(risk||iron||dmTools.includes(key))&&protocols.find(x=>x.id===via);
-   const returnLink=origin?back('p/'+via,t('До протоколу','Back to protocol')):via==='diabetes'?back('diabetes',dmTitle):via==='ortho'?back('ortho',orthoTitle):back('tools',toolsTab);
+   const returnLink=(fromIron==='fc'||fromIron==='fd')?back('d/'+via+'/iv-iron',t('До препарату','Back to medicine')):origin?back('p/'+via,t('До протоколу','Back to protocol')):via==='diabetes'?back('diabetes',dmTitle):via==='ortho'?back('ortho',orthoTitle):back('tools',toolsTab);
    add(root,returnLink,h1(name),dmTools.includes(key)||iron||risk&&key!=='apfel'?warn(scope):muted(scope),
     grading?block(p(formula),form):block(form,p(formula)),refs&&sources(refs));
    if(iron)relatedLinks(['iv-iron','preop-iron','postop-hb']);
@@ -713,7 +720,7 @@ globalThis.MedicationReader=(()=>{
      controls.push({q,box,tick,run,confirm,result,rate});panel.append(box);
     }
     if(id==='ferric-carboxymaltose'||id==='ferric-derisomaltose')
-     panel.append(row(t('Перша інфузія · розрахунок','First infusion calculator'),'t/iv-iron/iv-iron',t('Від 50 кг · Hb у г/л','From 50 kg · Hb in g/L')));
+     panel.append(row(t('Перша інфузія · розрахунок','First infusion calculator'),'t/iv-iron/'+id,t('Від 50 кг · Hb у г/л','From 50 kg · Hb in g/L')));
     if(q.manual){
      const tool=tools.find(a=>a[0]===q.manual.split('/')[0]);
      panel.append(row(t('Розрахунок дози або швидкости введення','Dose or infusion rate calculation'),'t/'+q.manual,tool[1]));
