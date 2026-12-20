@@ -1695,7 +1695,7 @@
 
 [↑ Зміст](#uk) · [EN](#en-candida-joint)
 
-Підтверджена інфекція без ендопротеза або суміжного остеомієліту. Рекомендації IDSA ґрунтуються переважно на серіях випадків.
+Без протеза й суміжного остеомієліту. ECMM/ISHAM/ASM 2025 орієнтує на 6–12 місяців загалом. IDSA 2016 наводить 6 тижнів для ізольованого артриту. Прямих порівнянь немає. Зафіксуйте обрану настанову й підстави тривалости.
 
 > **Адекватне дренування потрібне в усіх випадках. Для кульшового суглоба потрібна відкрита санація. Самі протигрибкові препарати не усувають закритого гнійного вогнища.**
 
@@ -1703,11 +1703,13 @@
 2. Виключіть дисемінацію. Візьміть посіви крові, з’ясуйте наявність катетера, недавньої абдомінальної операції чи імуносупресії. Кандидемія потребує паралельного системного протоколу.
 3. Визначте межі інфекції. При локальному болю в кістці, ерозіях або затяжному перебігу виконайте МРТ для пошуку остеомієліту й позасуглобових колекцій.
 4. Забезпечте відтік. При збереженні гною, новому випоті, гарячці чи погіршенні рухів повторно оцініть потребу в санації. Імплант змінює тактику на користь його видалення.
-5. Оберіть послідовність. У стабільного хворого з чутливим ізолятом можливий флуконазол. Альтернатива — один ехінокандин із переходом на флуконазол після відповіді, за чутливости та надійної абсорбції.
+5. За алгоритмом ECMM 2025 після дренування оберіть один препарат для індукції. Перехід на флуконазол можливий за клінічної відповіді, чутливости та надійної абсорбції. За стійкости до азолів перегляньте схему з інфекціоністом.
 6. Після контролю вогнища відновлюйте рухи за переносимістю та станом тканин. Контролюйте випіт, обсяг рухів, СРБ і токсичність. Повторний випіт після курсу потребує нової пункції й посівів.
 
 **Джерела протоколу**
 
+- [ECMM / ISHAM / ASM 2025 · Global guideline, appendix, tables 40–41 and figures 29, 32](<https://doi.org/10.1016/S1473-3099(24)00749-7>)
+- [Cornely et al. 2025 · Supplement, joint and bone algorithms, pp. 127–136](<https://www.researchgate.net/profile/Rosanne-Sprute/publication/389051456_Cornely_TLID_2025_Suppl_Global_guideline_for_the_diagnosis_and_management_of_candidiasis_an_initiapdf/data/67b300ef461fb56424dcc17f/Cornely-TLID-2025-Suppl-Global-guideline-for-the-diagnosis-and-management-of-candidiasis-an-initia.pdf#page=127>)
 - [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
 - [SmPC · Fluconazole, renal adjustment and interactions](<https://www.medicines.org.uk/emc/product/4719/smpc>)
 - [SmPC · Micafungin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/11959/smpc>)
@@ -1716,9 +1718,9 @@
 
 #### Флуконазол
 
-Підтверджений остеоартикулярний кандидоз, чутливий ізолят. Початкова пероральна терапія у відібраних стабільних хворих або перехід з ехінокандину.
+Candida-артрит нативного суглоба після дренування. Показана схема ECMM 2025 із переходом за чутливістю. При кандидемії паралельно потрібне системне лікування.
 
-Пероральна форма за надійної абсорбції. Еквівалент 400 мг на добу в IDSA подано також як 6 мг/кг. Не підсумовуйте обидві дози.
+Пероральна форма за надійної абсорбції. Наведено фіксовану дорослу дозу за алгоритмами ECMM 2025, окремо для кістки й нативного суглоба.
 
 **Протипоказання та застереження**
 
@@ -1734,20 +1736,22 @@
 
 **Суглоб · чутлива C. albicans, CrCl >50 мл/хв · перорально**
 
-400 мг перорально кожні 24 год протягом 6 тижнів від початку монотерапії. При переході після ехінокандину така сама доза ще щонайменше 4 тижні.
+Після дренування й індукції за ECMM 2025 перейдіть на 400 мг перорально кожні 24 год до загальної тривалости 6–12 місяців. Індивідуалізуйте строк за контролем вогнища та відповіддю. Розбіжність з IDSA описана в протоколі.
 
-[IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+[ECMM / ISHAM / ASM 2025 · Global guideline, appendix, tables 40–41 and figures 29, 32](<https://doi.org/10.1016/S1473-3099(24)00749-7>)
 
 <details><summary>Усі джерела картки</summary>
 
 - [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
 - [SmPC · Fluconazole, renal adjustment and interactions](<https://www.medicines.org.uk/emc/product/4719/smpc>)
+- [ECMM / ISHAM / ASM 2025 · Global guideline, appendix, tables 40–41 and figures 29, 32](<https://doi.org/10.1016/S1473-3099(24)00749-7>)
+- [Cornely et al. 2025 · Supplement, joint and bone algorithms, pp. 127–136](<https://www.researchgate.net/profile/Rosanne-Sprute/publication/389051456_Cornely_TLID_2025_Suppl_Global_guideline_for_the_diagnosis_and_management_of_candidiasis_an_initiapdf/data/67b300ef461fb56424dcc17f/Cornely-TLID-2025-Suppl-Global-guideline-for-the-diagnosis-and-management-of-candidiasis-an-initia.pdf#page=127>)
 
 </details>
 
 #### Мікафунгін
 
-Один із варіантів початкового лікування інвазивного кандидозу кістки або суглоба, коли інші протигрибкові препарати непридатні.
+Candida-артрит нативного суглоба після дренування. Показана схема ECMM 2025 із переходом за чутливістю. При кандидемії паралельно потрібне системне лікування.
 
 В/в інфузія приблизно за 60 хв. Швидке введення підвищує ризик гістамінових реакцій.
 
@@ -1765,20 +1769,22 @@
 
 **Суглоб · маса >40 кг · в/в**
 
-100 мг в/в за 60 хв кожні 24 год. Індукція 2 тижні, далі флуконазол за чутливістю.
+100 мг в/в за 60 хв кожні 24 год. Індукція 14 діб, далі флуконазол за чутливістю.
 
-[IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+[ECMM / ISHAM / ASM 2025 · Global guideline, appendix, tables 40–41 and figures 29, 32](<https://doi.org/10.1016/S1473-3099(24)00749-7>)
 
 <details><summary>Усі джерела картки</summary>
 
 - [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
 - [SmPC · Micafungin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/11959/smpc>)
+- [ECMM / ISHAM / ASM 2025 · Global guideline, appendix, tables 40–41 and figures 29, 32](<https://doi.org/10.1016/S1473-3099(24)00749-7>)
+- [Cornely et al. 2025 · Supplement, joint and bone algorithms, pp. 127–136](<https://www.researchgate.net/profile/Rosanne-Sprute/publication/389051456_Cornely_TLID_2025_Suppl_Global_guideline_for_the_diagnosis_and_management_of_candidiasis_an_initiapdf/data/67b300ef461fb56424dcc17f/Cornely-TLID-2025-Suppl-Global-guideline-for-the-diagnosis-and-management-of-candidiasis-an-initia.pdf#page=127>)
 
 </details>
 
 #### Каспофунгін
 
-Індукційне лікування інвазивного кандидозу кісток або суглобів за чутливістю та з урахуванням функції печінки.
+Candida-артрит нативного суглоба після дренування. Показана схема ECMM 2025 із переходом за чутливістю. При кандидемії паралельно потрібне системне лікування.
 
 В/в інфузія приблизно за 1 год. Не розводьте в глюкозі й не змішуйте з іншими препаратами.
 
@@ -1796,20 +1802,22 @@
 
 **Суглоб · збережена функція печінки · в/в**
 
-70 мг в/в у 1-шу добу, далі 50 мг кожні 24 год. При масі >80 кг підтримувальна доза 70 мг кожні 24 год. Кожну дозу вводьте за 1 год. Індукція 2 тижні, далі флуконазол за чутливістю.
+70 мг в/в у 1-шу добу, далі 50 мг кожні 24 год. При масі >80 кг підтримувальна доза 70 мг кожні 24 год. Кожну дозу вводьте за 1 год. Індукція 14 діб, далі флуконазол за чутливістю.
 
-[IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+[ECMM / ISHAM / ASM 2025 · Global guideline, appendix, tables 40–41 and figures 29, 32](<https://doi.org/10.1016/S1473-3099(24)00749-7>)
 
 <details><summary>Усі джерела картки</summary>
 
 - [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
 - [SmPC · Caspofungin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/726/smpc>)
+- [ECMM / ISHAM / ASM 2025 · Global guideline, appendix, tables 40–41 and figures 29, 32](<https://doi.org/10.1016/S1473-3099(24)00749-7>)
+- [Cornely et al. 2025 · Supplement, joint and bone algorithms, pp. 127–136](<https://www.researchgate.net/profile/Rosanne-Sprute/publication/389051456_Cornely_TLID_2025_Suppl_Global_guideline_for_the_diagnosis_and_management_of_candidiasis_an_initiapdf/data/67b300ef461fb56424dcc17f/Cornely-TLID-2025-Suppl-Global-guideline-for-the-diagnosis-and-management-of-candidiasis-an-initia.pdf#page=127>)
 
 </details>
 
 #### Анідулафунгін
 
-В/в індукція при інвазивному кандидозі кістки чи суглоба. Перехід на азол залежить від чутливости й контролю вогнища.
+Альтернатива за IDSA 2016 після дренування. В ECMM 2025 на рисунку 29 первинні дані щодо ехінокандинів обмежені двома іншими препаратами класу.
 
 В/в інфузія зі швидкістю ≤1,1 мг/хв. Перевірте кінцеву концентрацію та мінімальний час інфузії конкретної форми.
 
@@ -1825,9 +1833,9 @@
 
 Контролюйте трансамінази та реакції під час інфузії. При бронхоспазмі або гіпотензії зупиніть введення й оцініть анафілаксію.
 
-**Суглоб · навантаження й підтримка · в/в**
+**Суглоб · навантаження й підтримка · альтернатива IDSA 2016 · в/в**
 
-200 мг в/в у 1-шу добу, далі 100 мг кожні 24 год. Швидкість ≤1,1 мг/хв. Індукція 2 тижні, далі флуконазол за чутливістю.
+200 мг в/в у 1-шу добу, далі 100 мг кожні 24 год. Швидкість ≤1,1 мг/хв. Індукція 2 тижні, далі флуконазол за чутливістю. В алгоритмі ECMM 2025 для ехінокандинів прямі клінічні дані наведено лише для каспофунгіну й мікафунгіну.
 
 [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
 
@@ -1835,6 +1843,8 @@
 
 - [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
 - [SmPC · Anidulafungin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/14427/smpc>)
+- [ECMM / ISHAM / ASM 2025 · Global guideline, appendix, tables 40–41 and figures 29, 32](<https://doi.org/10.1016/S1473-3099(24)00749-7>)
+- [Cornely et al. 2025 · Supplement, joint and bone algorithms, pp. 127–136](<https://www.researchgate.net/profile/Rosanne-Sprute/publication/389051456_Cornely_TLID_2025_Suppl_Global_guideline_for_the_diagnosis_and_management_of_candidiasis_an_initiapdf/data/67b300ef461fb56424dcc17f/Cornely-TLID-2025-Suppl-Global-guideline-for-the-diagnosis-and-management-of-candidiasis-an-initia.pdf#page=127>)
 
 </details>
 
@@ -1854,11 +1864,13 @@
 2. Отримайте кісткову тканину. Скеруйте окремі зразки на гістологію, грибкові та бактеріальні посіви. Можлива коінфекція S. aureus. Мазок із нориці недостатній.
 3. Уточніть вид і чутливість до азолів. Врахуйте минулі ехінокандини, персистентну кандидемію та сторонній матеріал. Резистентний ізолят виключає автоматичний перехід на флуконазол.
 4. Визначте потребу в операції. Секвестр, великий абсцес, механічна нестабільність або погіршення попри активний препарат є підставами для хірургічної санації.
-5. При стабільній чутливій інфекції можливий азол від початку. Після індукції ехінокандином переходьте лише за клінічної відповіді та підтвердженої чутливости. Короткий суглобовий курс тут непридатний.
+5. За ECMM 2025 оберіть один варіант індукції або флуконазол при стабільному стані та доведеній чутливості. На азол переходьте після відповіді й контролю вогнища. Сумарну тривалість визначайте за перебігом і повнотою санації.
 6. Визначте безпечну опору за стабільністю кістки. На контролі оцініть біль, функцію, СРБ, печінкові проби й взаємодії. Погіршення потребує повторної візуалізації, перегляду посівів та оцінки санації.
 
 **Джерела протоколу**
 
+- [ECMM / ISHAM / ASM 2025 · Global guideline, appendix, tables 40–41 and figures 29, 32](<https://doi.org/10.1016/S1473-3099(24)00749-7>)
+- [Cornely et al. 2025 · Supplement, joint and bone algorithms, pp. 127–136](<https://www.researchgate.net/profile/Rosanne-Sprute/publication/389051456_Cornely_TLID_2025_Suppl_Global_guideline_for_the_diagnosis_and_management_of_candidiasis_an_initiapdf/data/67b300ef461fb56424dcc17f/Cornely-TLID-2025-Suppl-Global-guideline-for-the-diagnosis-and-management-of-candidiasis-an-initia.pdf#page=127>)
 - [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
 - [SmPC · Fluconazole, renal adjustment and interactions](<https://www.medicines.org.uk/emc/product/4719/smpc>)
 - [SmPC · Micafungin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/11959/smpc>)
@@ -1869,7 +1881,7 @@
 
 Підтверджений остеоартикулярний кандидоз, чутливий ізолят. Початкова пероральна терапія у відібраних стабільних хворих або перехід з ехінокандину.
 
-Пероральна форма за надійної абсорбції. Еквівалент 400 мг на добу в IDSA подано також як 6 мг/кг. Не підсумовуйте обидві дози.
+Пероральна форма за надійної абсорбції. Наведено фіксовану дорослу дозу за алгоритмами ECMM 2025, окремо для кістки й нативного суглоба.
 
 **Протипоказання та застереження**
 
@@ -1885,14 +1897,16 @@
 
 **Кістка · чутлива C. albicans, CrCl >50 мл/хв · перорально**
 
-400 мг перорально кожні 24 год протягом 6–12 місяців від початку монотерапії. При переході після ехінокандину така сама доза ще 6–12 місяців.
+400 мг перорально кожні 24 год. За ECMM 2025 загальний курс 6–12 місяців разом з індукцією. У стабільних випадках за доведеної чутливости можливе лікування флуконазолом від початку.
 
-[IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+[ECMM / ISHAM / ASM 2025 · Global guideline, appendix, tables 40–41 and figures 29, 32](<https://doi.org/10.1016/S1473-3099(24)00749-7>)
 
 <details><summary>Усі джерела картки</summary>
 
 - [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
 - [SmPC · Fluconazole, renal adjustment and interactions](<https://www.medicines.org.uk/emc/product/4719/smpc>)
+- [ECMM / ISHAM / ASM 2025 · Global guideline, appendix, tables 40–41 and figures 29, 32](<https://doi.org/10.1016/S1473-3099(24)00749-7>)
+- [Cornely et al. 2025 · Supplement, joint and bone algorithms, pp. 127–136](<https://www.researchgate.net/profile/Rosanne-Sprute/publication/389051456_Cornely_TLID_2025_Suppl_Global_guideline_for_the_diagnosis_and_management_of_candidiasis_an_initiapdf/data/67b300ef461fb56424dcc17f/Cornely-TLID-2025-Suppl-Global-guideline-for-the-diagnosis-and-management-of-candidiasis-an-initia.pdf#page=127>)
 
 </details>
 
@@ -1916,14 +1930,16 @@
 
 **Кістка · маса >40 кг · в/в**
 
-100 мг в/в за 60 хв кожні 24 год. Індукція щонайменше 2 тижні, далі флуконазол за чутливістю.
+100 мг в/в за 60 хв кожні 24 год. Індукція 14 діб, далі флуконазол за чутливістю.
 
-[IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+[ECMM / ISHAM / ASM 2025 · Global guideline, appendix, tables 40–41 and figures 29, 32](<https://doi.org/10.1016/S1473-3099(24)00749-7>)
 
 <details><summary>Усі джерела картки</summary>
 
 - [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
 - [SmPC · Micafungin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/11959/smpc>)
+- [ECMM / ISHAM / ASM 2025 · Global guideline, appendix, tables 40–41 and figures 29, 32](<https://doi.org/10.1016/S1473-3099(24)00749-7>)
+- [Cornely et al. 2025 · Supplement, joint and bone algorithms, pp. 127–136](<https://www.researchgate.net/profile/Rosanne-Sprute/publication/389051456_Cornely_TLID_2025_Suppl_Global_guideline_for_the_diagnosis_and_management_of_candidiasis_an_initiapdf/data/67b300ef461fb56424dcc17f/Cornely-TLID-2025-Suppl-Global-guideline-for-the-diagnosis-and-management-of-candidiasis-an-initia.pdf#page=127>)
 
 </details>
 
@@ -1947,14 +1963,16 @@
 
 **Кістка · збережена функція печінки · в/в**
 
-70 мг в/в у 1-шу добу, далі 50 мг кожні 24 год. При масі >80 кг підтримувальна доза 70 мг кожні 24 год. Кожну дозу вводьте за 1 год. Індукція щонайменше 2 тижні, далі флуконазол за чутливістю.
+70 мг в/в у 1-шу добу, далі 50 мг кожні 24 год. При масі >80 кг підтримувальна доза 70 мг кожні 24 год. Кожну дозу вводьте за 1 год. Індукція 14 діб, далі флуконазол за чутливістю.
 
-[IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+[ECMM / ISHAM / ASM 2025 · Global guideline, appendix, tables 40–41 and figures 29, 32](<https://doi.org/10.1016/S1473-3099(24)00749-7>)
 
 <details><summary>Усі джерела картки</summary>
 
 - [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
 - [SmPC · Caspofungin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/726/smpc>)
+- [ECMM / ISHAM / ASM 2025 · Global guideline, appendix, tables 40–41 and figures 29, 32](<https://doi.org/10.1016/S1473-3099(24)00749-7>)
+- [Cornely et al. 2025 · Supplement, joint and bone algorithms, pp. 127–136](<https://www.researchgate.net/profile/Rosanne-Sprute/publication/389051456_Cornely_TLID_2025_Suppl_Global_guideline_for_the_diagnosis_and_management_of_candidiasis_an_initiapdf/data/67b300ef461fb56424dcc17f/Cornely-TLID-2025-Suppl-Global-guideline-for-the-diagnosis-and-management-of-candidiasis-an-initia.pdf#page=127>)
 
 </details>
 
@@ -1976,9 +1994,9 @@
 
 Контролюйте трансамінази та реакції під час інфузії. При бронхоспазмі або гіпотензії зупиніть введення й оцініть анафілаксію.
 
-**Кістка · навантаження й підтримка · в/в**
+**Кістка · навантаження й підтримка · альтернатива IDSA 2016 · в/в**
 
-200 мг в/в у 1-шу добу, далі 100 мг кожні 24 год. Швидкість ≤1,1 мг/хв. Індукція щонайменше 2 тижні, далі флуконазол за чутливістю.
+200 мг в/в у 1-шу добу, далі 100 мг кожні 24 год. Швидкість ≤1,1 мг/хв. Індукція щонайменше 2 тижні, далі флуконазол за чутливістю. В алгоритмі ECMM 2025 для ехінокандинів прямі клінічні дані наведено лише для каспофунгіну й мікафунгіну.
 
 [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
 
@@ -1986,6 +2004,40 @@
 
 - [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
 - [SmPC · Anidulafungin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/14427/smpc>)
+- [ECMM / ISHAM / ASM 2025 · Global guideline, appendix, tables 40–41 and figures 29, 32](<https://doi.org/10.1016/S1473-3099(24)00749-7>)
+- [Cornely et al. 2025 · Supplement, joint and bone algorithms, pp. 127–136](<https://www.researchgate.net/profile/Rosanne-Sprute/publication/389051456_Cornely_TLID_2025_Suppl_Global_guideline_for_the_diagnosis_and_management_of_candidiasis_an_initiapdf/data/67b300ef461fb56424dcc17f/Cornely-TLID-2025-Suppl-Global-guideline-for-the-diagnosis-and-management-of-candidiasis-an-initia.pdf#page=127>)
+
+</details>
+
+#### Амфотерицин B ліпосомальний
+
+Альтернатива для індукції при Candida-остеомієліті за ECMM 2025. Перед переходом на азол потрібне підтвердження чутливости.
+
+Лише AmBisome. Відновити стерильною водою для ін’єкцій без консерванта, розвести у 5% глюкозі за інструкцією. Не використовуйте NaCl для приготування або промивання цієї лінії перед інфузією.
+
+**Протипоказання та застереження**
+
+Не замінюйте на дезоксихолат чи ліпідний комплекс у тій самій дозі. Звірте назву форми на флаконі. Перевірте анафілаксію в анамнезі й супутні нефротоксичні препарати.
+
+**Функція нирок і печінки**
+
+Контролюйте діурез, креатинін і печінкові проби. При наростанні азотемії чи значній втраті електролітів перегляньте наступне введення та вибір препарату.
+
+**Моніторинг**
+
+Перевірте K⁺, Mg²⁺, функцію нирок і гемограму до початку й серійно під час курсу. При гострій тяжкій реакції на інфузію негайно припиніть введення та оцініть анафілаксію.
+
+**Кістка · індукція AmBisome за ECMM, рис. 32 · в/в**
+
+3 мг/кг в/в кожні 24 год за приблизно 120 хв упродовж 4 тижнів. За чутливости та клінічної відповіді перейдіть на пероральний флуконазол. Загальний курс 6–12 місяців, включно з індукцією.
+
+[ECMM / ISHAM / ASM 2025 · Global guideline, appendix, tables 40–41 and figures 29, 32](<https://doi.org/10.1016/S1473-3099(24)00749-7>)
+
+<details><summary>Усі джерела картки</summary>
+
+- [ECMM / ISHAM / ASM 2025 · Global guideline, appendix, tables 40–41 and figures 29, 32](<https://doi.org/10.1016/S1473-3099(24)00749-7>)
+- [DailyMed · AmBisome, administration, incompatibilities and monitoring](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f7be6506-4d20-401e-a0ff-02ad7c33158a>)
+- [Cornely et al. 2025 · Supplement, joint and bone algorithms, pp. 127–136](<https://www.researchgate.net/profile/Rosanne-Sprute/publication/389051456_Cornely_TLID_2025_Suppl_Global_guideline_for_the_diagnosis_and_management_of_candidiasis_an_initiapdf/data/67b300ef461fb56424dcc17f/Cornely-TLID-2025-Suppl-Global-guideline-for-the-diagnosis-and-management-of-candidiasis-an-initia.pdf#page=127>)
 
 </details>
 
@@ -4048,7 +4100,7 @@ High risk of C. difficile colitis. Check inducible resistance by D-test when sta
 
 [↑ Contents](#en) · [УКР](#uk-candida-joint)
 
-Confirmed infection without prosthesis or adjacent osteomyelitis. IDSA treatment advice relies largely on case series.
+No prosthesis or adjacent osteomyelitis. ECMM/ISHAM/ASM 2025 suggests 6–12 months overall. IDSA 2016 describes 6 weeks for isolated arthritis. No head-to-head evidence. Document the chosen guideline and duration rationale.
 
 > **Drainage is required in all cases. Hip disease requires open surgical drainage. Antifungals alone cannot control an undrained purulent focus.**
 
@@ -4056,11 +4108,13 @@ Confirmed infection without prosthesis or adjacent osteomyelitis. IDSA treatment
 2. Exclude dissemination. Obtain blood cultures and review catheters, recent abdominal surgery and immunosuppression. Concurrent candidaemia needs a systemic pathway in parallel.
 3. Define extent. Focal bone pain, erosions or protracted disease warrants MRI for osteomyelitis and extra-articular collections.
 4. Establish drainage. Residual pus, recurrent effusion, fever or worsening motion warrants reassessment for repeat washout. An infected implant favours removal.
-5. Select a sequence. Fluconazole is an option for a stable patient with a susceptible isolate. Alternatively start one echinocandin and switch to fluconazole after response with susceptibility and reliable absorption.
+5. Under the ECMM 2025 pathway select one induction agent after drainage. Step down to fluconazole with clinical response, susceptibility and reliable absorption. Review azole resistance with infectious diseases.
 6. Once controlled restore motion as tolerated and permitted by tissue status. Track effusion, range, CRP and toxicity. Recurrent effusion after treatment requires repeat aspiration and culture.
 
 **Pathway references**
 
+- [ECMM / ISHAM / ASM 2025 · Global guideline, appendix, tables 40–41 and figures 29, 32](<https://doi.org/10.1016/S1473-3099(24)00749-7>)
+- [Cornely et al. 2025 · Supplement, joint and bone algorithms, pp. 127–136](<https://www.researchgate.net/profile/Rosanne-Sprute/publication/389051456_Cornely_TLID_2025_Suppl_Global_guideline_for_the_diagnosis_and_management_of_candidiasis_an_initiapdf/data/67b300ef461fb56424dcc17f/Cornely-TLID-2025-Suppl-Global-guideline-for-the-diagnosis-and-management-of-candidiasis-an-initia.pdf#page=127>)
 - [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
 - [SmPC · Fluconazole, renal adjustment and interactions](<https://www.medicines.org.uk/emc/product/4719/smpc>)
 - [SmPC · Micafungin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/11959/smpc>)
@@ -4069,9 +4123,9 @@ Confirmed infection without prosthesis or adjacent osteomyelitis. IDSA treatment
 
 #### Fluconazole
 
-Proven osteoarticular candidiasis with a susceptible isolate. Initial oral treatment in selected stable cases or step-down from an echinocandin.
+Native joint Candida arthritis after drainage. ECMM 2025 sequence with susceptibility-guided step-down. Concurrent candidaemia requires systemic management in parallel.
 
-Oral formulation with reliable absorption. IDSA also expresses the 400 mg daily dose as 6 mg/kg. Do not add these doses together.
+Oral formulation with reliable absorption. Fixed adult dose from the ECMM 2025 pathways for bone and native joint infection.
 
 **Contraindications and cautions**
 
@@ -4087,20 +4141,22 @@ Check species, susceptibility, transaminases, creatinine and interactions at eve
 
 **Joint · susceptible C. albicans, CrCl >50 mL/min · oral**
 
-400 mg orally every 24 h for 6 weeks if used from the outset. With step-down after an echinocandin use the same dose for at least 4 weeks thereafter.
+After drainage and induction under ECMM 2025 switch to 400 mg orally every 24 h for 6–12 months total. Individualise duration per source control and response. See the pathway for the difference from IDSA.
 
-[IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+[ECMM / ISHAM / ASM 2025 · Global guideline, appendix, tables 40–41 and figures 29, 32](<https://doi.org/10.1016/S1473-3099(24)00749-7>)
 
 <details><summary>All monograph references</summary>
 
 - [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
 - [SmPC · Fluconazole, renal adjustment and interactions](<https://www.medicines.org.uk/emc/product/4719/smpc>)
+- [ECMM / ISHAM / ASM 2025 · Global guideline, appendix, tables 40–41 and figures 29, 32](<https://doi.org/10.1016/S1473-3099(24)00749-7>)
+- [Cornely et al. 2025 · Supplement, joint and bone algorithms, pp. 127–136](<https://www.researchgate.net/profile/Rosanne-Sprute/publication/389051456_Cornely_TLID_2025_Suppl_Global_guideline_for_the_diagnosis_and_management_of_candidiasis_an_initiapdf/data/67b300ef461fb56424dcc17f/Cornely-TLID-2025-Suppl-Global-guideline-for-the-diagnosis-and-management-of-candidiasis-an-initia.pdf#page=127>)
 
 </details>
 
 #### Micafungin
 
-One induction option for invasive bone or joint candidiasis when other antifungals are unsuitable.
+Native joint Candida arthritis after drainage. ECMM 2025 sequence with susceptibility-guided step-down. Concurrent candidaemia requires systemic management in parallel.
 
 IV infusion over approximately 60 min. Faster infusion increases histamine-mediated reactions.
 
@@ -4118,20 +4174,22 @@ Monitor ALT, AST, bilirubin and blood count. Change therapy for significant pers
 
 **Joint · weight >40 kg · IV**
 
-100 mg IV over 60 min every 24 h. Induction for 2 weeks, then fluconazole if susceptible.
+100 mg IV over 60 min every 24 h. Induction for 14 days, then fluconazole if susceptible.
 
-[IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+[ECMM / ISHAM / ASM 2025 · Global guideline, appendix, tables 40–41 and figures 29, 32](<https://doi.org/10.1016/S1473-3099(24)00749-7>)
 
 <details><summary>All monograph references</summary>
 
 - [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
 - [SmPC · Micafungin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/11959/smpc>)
+- [ECMM / ISHAM / ASM 2025 · Global guideline, appendix, tables 40–41 and figures 29, 32](<https://doi.org/10.1016/S1473-3099(24)00749-7>)
+- [Cornely et al. 2025 · Supplement, joint and bone algorithms, pp. 127–136](<https://www.researchgate.net/profile/Rosanne-Sprute/publication/389051456_Cornely_TLID_2025_Suppl_Global_guideline_for_the_diagnosis_and_management_of_candidiasis_an_initiapdf/data/67b300ef461fb56424dcc17f/Cornely-TLID-2025-Suppl-Global-guideline-for-the-diagnosis-and-management-of-candidiasis-an-initia.pdf#page=127>)
 
 </details>
 
 #### Caspofungin
 
-Induction for invasive bone or joint candidiasis guided by susceptibility and liver function.
+Native joint Candida arthritis after drainage. ECMM 2025 sequence with susceptibility-guided step-down. Concurrent candidaemia requires systemic management in parallel.
 
 IV infusion over about 1 h. Avoid glucose diluents and admixture with other medications.
 
@@ -4149,20 +4207,22 @@ Monitor transaminases, potassium and infusion reactions. Check loading and the f
 
 **Joint · preserved liver function · IV**
 
-70 mg IV on day 1 then 50 mg every 24 h. For weight >80 kg maintain 70 mg every 24 h. Infuse each dose over 1 h. Induction for 2 weeks, then fluconazole if susceptible.
+70 mg IV on day 1 then 50 mg every 24 h. For weight >80 kg maintain 70 mg every 24 h. Infuse each dose over 1 h. Induction for 14 days, then fluconazole if susceptible.
 
-[IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+[ECMM / ISHAM / ASM 2025 · Global guideline, appendix, tables 40–41 and figures 29, 32](<https://doi.org/10.1016/S1473-3099(24)00749-7>)
 
 <details><summary>All monograph references</summary>
 
 - [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
 - [SmPC · Caspofungin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/726/smpc>)
+- [ECMM / ISHAM / ASM 2025 · Global guideline, appendix, tables 40–41 and figures 29, 32](<https://doi.org/10.1016/S1473-3099(24)00749-7>)
+- [Cornely et al. 2025 · Supplement, joint and bone algorithms, pp. 127–136](<https://www.researchgate.net/profile/Rosanne-Sprute/publication/389051456_Cornely_TLID_2025_Suppl_Global_guideline_for_the_diagnosis_and_management_of_candidiasis_an_initiapdf/data/67b300ef461fb56424dcc17f/Cornely-TLID-2025-Suppl-Global-guideline-for-the-diagnosis-and-management-of-candidiasis-an-initia.pdf#page=127>)
 
 </details>
 
 #### Anidulafungin
 
-IV induction for invasive bone or joint candidiasis. Azole step-down depends on susceptibility and source control.
+IDSA 2016 alternative following drainage. In ECMM 2025 figure 29 direct evidence for echinocandins is limited to two other agents in the class.
 
 IV infusion at ≤1.1 mg/min. Verify final concentration and minimum infusion time for the specific formulation.
 
@@ -4178,9 +4238,9 @@ No renal or hepatic adjustment. Administration is independent of haemodialysis t
 
 Monitor transaminases and infusion reactions. For bronchospasm or hypotension stop infusion and assess for anaphylaxis.
 
-**Joint · loading and maintenance · IV**
+**Joint · loading and maintenance · IDSA 2016 alternative · IV**
 
-200 mg IV on day 1 then 100 mg every 24 h. Rate ≤1.1 mg/min. Induction for 2 weeks, then fluconazole if susceptible.
+200 mg IV on day 1 then 100 mg every 24 h. Rate ≤1.1 mg/min. Induction for 2 weeks, then fluconazole if susceptible. In the ECMM 2025 pathway direct clinical evidence for echinocandins is limited to caspofungin and micafungin.
 
 [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
 
@@ -4188,6 +4248,8 @@ Monitor transaminases and infusion reactions. For bronchospasm or hypotension st
 
 - [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
 - [SmPC · Anidulafungin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/14427/smpc>)
+- [ECMM / ISHAM / ASM 2025 · Global guideline, appendix, tables 40–41 and figures 29, 32](<https://doi.org/10.1016/S1473-3099(24)00749-7>)
+- [Cornely et al. 2025 · Supplement, joint and bone algorithms, pp. 127–136](<https://www.researchgate.net/profile/Rosanne-Sprute/publication/389051456_Cornely_TLID_2025_Suppl_Global_guideline_for_the_diagnosis_and_management_of_candidiasis_an_initiapdf/data/67b300ef461fb56424dcc17f/Cornely-TLID-2025-Suppl-Global-guideline-for-the-diagnosis-and-management-of-candidiasis-an-initia.pdf#page=127>)
 
 </details>
 
@@ -4207,11 +4269,13 @@ Subacute focal pain after candidaemia, inoculation or surgery. Spinal disease is
 2. Obtain bone tissue. Send separate samples for histology and fungal and bacterial cultures. S. aureus coinfection is possible. A sinus swab is insufficient.
 3. Define species and azole susceptibility. Review prior echinocandins, persistent candidaemia and foreign material. Resistance precludes routine fluconazole step-down.
 4. Assess operative need. Sequestrum, large abscess, mechanical instability or deterioration despite active treatment favours surgical clearance.
-5. A stable susceptible infection may start with an azole. After echinocandin induction switch only with clinical response and documented susceptibility. The shorter joint course is inappropriate here.
+5. Under ECMM 2025 select one induction option or fluconazole for stable disease with proven susceptibility. Step down after response and source control. Tailor total duration to clinical course and adequacy of debridement.
 6. Set loading limits by structural stability. Follow pain, function, CRP, liver tests and interactions. With deterioration repeat imaging, review cultures and reassess source control.
 
 **Pathway references**
 
+- [ECMM / ISHAM / ASM 2025 · Global guideline, appendix, tables 40–41 and figures 29, 32](<https://doi.org/10.1016/S1473-3099(24)00749-7>)
+- [Cornely et al. 2025 · Supplement, joint and bone algorithms, pp. 127–136](<https://www.researchgate.net/profile/Rosanne-Sprute/publication/389051456_Cornely_TLID_2025_Suppl_Global_guideline_for_the_diagnosis_and_management_of_candidiasis_an_initiapdf/data/67b300ef461fb56424dcc17f/Cornely-TLID-2025-Suppl-Global-guideline-for-the-diagnosis-and-management-of-candidiasis-an-initia.pdf#page=127>)
 - [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
 - [SmPC · Fluconazole, renal adjustment and interactions](<https://www.medicines.org.uk/emc/product/4719/smpc>)
 - [SmPC · Micafungin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/11959/smpc>)
@@ -4222,7 +4286,7 @@ Subacute focal pain after candidaemia, inoculation or surgery. Spinal disease is
 
 Proven osteoarticular candidiasis with a susceptible isolate. Initial oral treatment in selected stable cases or step-down from an echinocandin.
 
-Oral formulation with reliable absorption. IDSA also expresses the 400 mg daily dose as 6 mg/kg. Do not add these doses together.
+Oral formulation with reliable absorption. Fixed adult dose from the ECMM 2025 pathways for bone and native joint infection.
 
 **Contraindications and cautions**
 
@@ -4238,14 +4302,16 @@ Check species, susceptibility, transaminases, creatinine and interactions at eve
 
 **Bone · susceptible C. albicans, CrCl >50 mL/min · oral**
 
-400 mg orally every 24 h for 6–12 months if used from the outset. With step-down after an echinocandin use the same dose for 6–12 months thereafter.
+400 mg orally every 24 h. ECMM 2025 suggests 6–12 months total including induction. In stable cases with proven susceptibility fluconazole may be used from the outset.
 
-[IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+[ECMM / ISHAM / ASM 2025 · Global guideline, appendix, tables 40–41 and figures 29, 32](<https://doi.org/10.1016/S1473-3099(24)00749-7>)
 
 <details><summary>All monograph references</summary>
 
 - [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
 - [SmPC · Fluconazole, renal adjustment and interactions](<https://www.medicines.org.uk/emc/product/4719/smpc>)
+- [ECMM / ISHAM / ASM 2025 · Global guideline, appendix, tables 40–41 and figures 29, 32](<https://doi.org/10.1016/S1473-3099(24)00749-7>)
+- [Cornely et al. 2025 · Supplement, joint and bone algorithms, pp. 127–136](<https://www.researchgate.net/profile/Rosanne-Sprute/publication/389051456_Cornely_TLID_2025_Suppl_Global_guideline_for_the_diagnosis_and_management_of_candidiasis_an_initiapdf/data/67b300ef461fb56424dcc17f/Cornely-TLID-2025-Suppl-Global-guideline-for-the-diagnosis-and-management-of-candidiasis-an-initia.pdf#page=127>)
 
 </details>
 
@@ -4269,14 +4335,16 @@ Monitor ALT, AST, bilirubin and blood count. Change therapy for significant pers
 
 **Bone · weight >40 kg · IV**
 
-100 mg IV over 60 min every 24 h. Induction for at least 2 weeks, then fluconazole if susceptible.
+100 mg IV over 60 min every 24 h. Induction for 14 days, then fluconazole if susceptible.
 
-[IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+[ECMM / ISHAM / ASM 2025 · Global guideline, appendix, tables 40–41 and figures 29, 32](<https://doi.org/10.1016/S1473-3099(24)00749-7>)
 
 <details><summary>All monograph references</summary>
 
 - [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
 - [SmPC · Micafungin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/11959/smpc>)
+- [ECMM / ISHAM / ASM 2025 · Global guideline, appendix, tables 40–41 and figures 29, 32](<https://doi.org/10.1016/S1473-3099(24)00749-7>)
+- [Cornely et al. 2025 · Supplement, joint and bone algorithms, pp. 127–136](<https://www.researchgate.net/profile/Rosanne-Sprute/publication/389051456_Cornely_TLID_2025_Suppl_Global_guideline_for_the_diagnosis_and_management_of_candidiasis_an_initiapdf/data/67b300ef461fb56424dcc17f/Cornely-TLID-2025-Suppl-Global-guideline-for-the-diagnosis-and-management-of-candidiasis-an-initia.pdf#page=127>)
 
 </details>
 
@@ -4300,14 +4368,16 @@ Monitor transaminases, potassium and infusion reactions. Check loading and the f
 
 **Bone · preserved liver function · IV**
 
-70 mg IV on day 1 then 50 mg every 24 h. For weight >80 kg maintain 70 mg every 24 h. Infuse each dose over 1 h. Induction for at least 2 weeks, then fluconazole if susceptible.
+70 mg IV on day 1 then 50 mg every 24 h. For weight >80 kg maintain 70 mg every 24 h. Infuse each dose over 1 h. Induction for 14 days, then fluconazole if susceptible.
 
-[IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+[ECMM / ISHAM / ASM 2025 · Global guideline, appendix, tables 40–41 and figures 29, 32](<https://doi.org/10.1016/S1473-3099(24)00749-7>)
 
 <details><summary>All monograph references</summary>
 
 - [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
 - [SmPC · Caspofungin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/726/smpc>)
+- [ECMM / ISHAM / ASM 2025 · Global guideline, appendix, tables 40–41 and figures 29, 32](<https://doi.org/10.1016/S1473-3099(24)00749-7>)
+- [Cornely et al. 2025 · Supplement, joint and bone algorithms, pp. 127–136](<https://www.researchgate.net/profile/Rosanne-Sprute/publication/389051456_Cornely_TLID_2025_Suppl_Global_guideline_for_the_diagnosis_and_management_of_candidiasis_an_initiapdf/data/67b300ef461fb56424dcc17f/Cornely-TLID-2025-Suppl-Global-guideline-for-the-diagnosis-and-management-of-candidiasis-an-initia.pdf#page=127>)
 
 </details>
 
@@ -4329,9 +4399,9 @@ No renal or hepatic adjustment. Administration is independent of haemodialysis t
 
 Monitor transaminases and infusion reactions. For bronchospasm or hypotension stop infusion and assess for anaphylaxis.
 
-**Bone · loading and maintenance · IV**
+**Bone · loading and maintenance · IDSA 2016 alternative · IV**
 
-200 mg IV on day 1 then 100 mg every 24 h. Rate ≤1.1 mg/min. Induction for at least 2 weeks, then fluconazole if susceptible.
+200 mg IV on day 1 then 100 mg every 24 h. Rate ≤1.1 mg/min. Induction for at least 2 weeks, then fluconazole if susceptible. In the ECMM 2025 pathway direct clinical evidence for echinocandins is limited to caspofungin and micafungin.
 
 [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
 
@@ -4339,6 +4409,40 @@ Monitor transaminases and infusion reactions. For bronchospasm or hypotension st
 
 - [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
 - [SmPC · Anidulafungin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/14427/smpc>)
+- [ECMM / ISHAM / ASM 2025 · Global guideline, appendix, tables 40–41 and figures 29, 32](<https://doi.org/10.1016/S1473-3099(24)00749-7>)
+- [Cornely et al. 2025 · Supplement, joint and bone algorithms, pp. 127–136](<https://www.researchgate.net/profile/Rosanne-Sprute/publication/389051456_Cornely_TLID_2025_Suppl_Global_guideline_for_the_diagnosis_and_management_of_candidiasis_an_initiapdf/data/67b300ef461fb56424dcc17f/Cornely-TLID-2025-Suppl-Global-guideline-for-the-diagnosis-and-management-of-candidiasis-an-initia.pdf#page=127>)
+
+</details>
+
+#### Liposomal amphotericin B
+
+Induction option for Candida osteomyelitis under ECMM 2025. Confirm susceptibility before step-down to an azole.
+
+AmBisome only. Reconstitute with preservative-free sterile water for injection and dilute in 5% dextrose per label. Do not use saline for preparation or pre-infusion line flushing.
+
+**Contraindications and cautions**
+
+Do not substitute deoxycholate or lipid complex at this dose. Verify the formulation on the vial. Check for prior anaphylaxis and concomitant nephrotoxins.
+
+**Renal and hepatic function**
+
+Monitor urine output, creatinine and hepatic indices. Reconsider the next infusion and agent selection with progressive azotaemia or major electrolyte loss.
+
+**Monitoring**
+
+Check K⁺, Mg²⁺, renal function and blood count at baseline and serially. Stop immediately for a severe acute infusion reaction and assess for anaphylaxis.
+
+**Bone · AmBisome induction per ECMM, fig. 32 · IV**
+
+3 mg/kg IV every 24 h over approximately 120 min for 4 weeks. With susceptibility and clinical response switch to oral fluconazole. Total treatment 6–12 months including induction.
+
+[ECMM / ISHAM / ASM 2025 · Global guideline, appendix, tables 40–41 and figures 29, 32](<https://doi.org/10.1016/S1473-3099(24)00749-7>)
+
+<details><summary>All monograph references</summary>
+
+- [ECMM / ISHAM / ASM 2025 · Global guideline, appendix, tables 40–41 and figures 29, 32](<https://doi.org/10.1016/S1473-3099(24)00749-7>)
+- [DailyMed · AmBisome, administration, incompatibilities and monitoring](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f7be6506-4d20-401e-a0ff-02ad7c33158a>)
+- [Cornely et al. 2025 · Supplement, joint and bone algorithms, pp. 127–136](<https://www.researchgate.net/profile/Rosanne-Sprute/publication/389051456_Cornely_TLID_2025_Suppl_Global_guideline_for_the_diagnosis_and_management_of_candidiasis_an_initiapdf/data/67b300ef461fb56424dcc17f/Cornely-TLID-2025-Suppl-Global-guideline-for-the-diagnosis-and-management-of-candidiasis-an-initia.pdf#page=127>)
 
 </details>
 

@@ -11,7 +11,7 @@ const textPair=pair=>{
  assert.deepEqual(digits(pair[0]),digits(pair[1]),JSON.stringify(pair));
 };
 const ids=new Set(drugs.map(d=>d.id)),routes=new Set(protocols.map(d=>d.id));
-assert.equal(ids.size,140);assert.equal(drugs.length,140);
+assert.equal(ids.size,141);assert.equal(drugs.length,141);
 assert.equal(routes.size,71);assert.equal(protocols.length,71);
 assert.equal(RxTools((u,e)=>e).length,15);
 const refs=new Set();
@@ -64,7 +64,7 @@ for(const drug of drugs){
    assert.match(q.dose[1],/0\.1 units\/kg\/h/);
    assert.match(q.dose[1],/0\.05 units\/kg\/h/);
   }else if(q.specialistSchedule){
-   assert.ok(['teicoplanin','daptomycin'].includes(drug.id)&&q.age==='adult'&&q.route==='IV'&&!q.calc&&!q.manual);
+   assert.ok(['teicoplanin','daptomycin','liposomal-amb'].includes(drug.id)&&q.age==='adult'&&q.route==='IV'&&!q.calc&&!q.manual);
    assert.ok(q.support.length>0);
   }else if(q.dose[1].includes('/kg'))assert.ok(c||q.manual,drug.id);
   if(q.manual)assert.ok(RxTools(()=>'',null).some(a=>a[0]===q.manual.split('/')[0]));
@@ -249,9 +249,9 @@ for(const key of ['foot',...groups]){
  }
 }
 console.log('PASS',measurements,'ulcer area comparisons and bidirectional regimen links');
-assert.equal(count,333);
+assert.equal(count,334);
 assert.equal(protocols.reduce((sum,p)=>sum+p.steps.length,0),428);
-assert.equal(protocols.reduce((sum,p)=>sum+p.drugs.length,0),158);
+assert.equal(protocols.reduce((sum,p)=>sum+p.drugs.length,0),159);
 assert.deepEqual(linked('dfi','flucloxacillin').map(q=>q.route),['PO']);
 assert.deepEqual(linked('dfo','flucloxacillin').map(q=>q.route),['IV']);
 assert.equal(linked('dfi','cefazolin').length,0);
@@ -302,7 +302,7 @@ assert.ok(drugs.find(d=>d.id==='colchicine').avoid[1].includes('14 days'));
 assert.equal(Object.keys(figures).length,12);
 assert.equal(articleLinks['acute-compartment-syndrome'],'compartment');
 for(const id of ['femoral-neck','trochanteric-fracture'])assert.equal(articleLinks[id],'hip-fracture');
-assert.equal(protocols.reduce((sum,p)=>sum+p.drugs.reduce((n,id)=>n+linked(p.id,id).length,0),0),185);
+assert.equal(protocols.reduce((sum,p)=>sum+p.drugs.reduce((n,id)=>n+linked(p.id,id).length,0),0),186);
 console.log('PASS 41 adult pathways, indication-specific dose separation and article shortcuts');
 
 // A change in indication must never select the right drug at the wrong dose.
@@ -387,8 +387,14 @@ assert.deepEqual(linked('lyme-joint','cefuroxime').map(q=>q.route),['PO']);
 assert.deepEqual(linked('bite-hand','cefuroxime').map(q=>q.route),['IV']);
 assert.match(course('lyme-joint','ceftriaxone'),/2 g IV every 24 h for 14–28 days/);
 assert.match(course('candida-bone','fluconazole'),/6–12 months/);
-assert.match(course('candida-joint','fluconazole'),/6 weeks.*at least 4 weeks/);
-assert.ok(!course('candida-joint','fluconazole').includes('months'));
+assert.match(course('candida-joint','fluconazole'),/ECMM 2025.*400 mg.*6–12 months total/);
+assert.match(details('candida-joint').scope[1],/IDSA 2016.*6 weeks/);
+assert.match(course('candida-bone','liposomal-amb'),/3 mg.kg.*120 min.*4 weeks/);
+assert.equal(linked('candida-joint','liposomal-amb').length,0);
+for(const p of ['candida-joint','candida-bone']){
+ for(const drug of ['caspofungin','micafungin'])assert.match(course(p,drug),/14 days/);
+ assert.ok(details(p).refs[0][0].startsWith('ECMM'));
+}
 assert.match(course('dfi-mrsa','teicoplanin'),/6 mg.kg.*12 h.*3 doses.*24 h/);
 assert.equal(linked('dfo','teicoplanin').length,0);
 assert.match(course('dair-acute','daptomycin'),/6 mg.kg.*30 min.*24 h/);
@@ -399,3 +405,24 @@ assert.match(course('denosumab-exit','zoledronic-acid'),/CTX/);
 assert.match(course('spine-fragility','abaloparatide'),/80 micrograms.*18 months/);
 assert.deepEqual(details('cast-vte').drugs,[]);
 console.log('PASS fixed age and weight filters, daily exposure, linked stages and indication-specific sources');
+
+assert.equal(patient(10,1,'years'),null);
+assert.deepEqual(matches('calcium-gluconate',3.5,18,'days'),[2]);
+assert.deepEqual(matches('calcium-gluconate',5,1,'months'),[]);
+assert.deepEqual(matches('calcium-gluconate',5,2,'months'),[1]);
+assert.deepEqual(matches('calcium-gluconate',56,17),[]);
+
+// An integrity check, not clinical sign-off. Re-baseline only regimens whose
+// indication, qualifiers, calculations, references and label changes were reviewed.
+const reviewed=require('./dose-snapshot.json');
+const {createHash}=require('node:crypto');
+const actual={};
+for(const d of drugs)for(const [i,q] of d.doses.entries()){
+ const refs=[q.ref,...(q.support||[])].map(ix=>d.refs[ix]);
+ const context=(q.protocols||[]).map(k=>[k,d.context?.[k]||null]);
+ const body=[d.name,d.forms,d.avoid,d.organ,d.watch,q,refs,context];
+ actual[d.id+'/'+(i+1)]=createHash('sha256').update(JSON.stringify(body)).digest('hex');
+}
+assert.equal(Object.keys(reviewed).length,count);
+for(const [key,value] of Object.entries(actual))assert.equal(value,reviewed[key],'Review regimen or monograph change: '+key);
+console.log('PASS',count,'regimen fingerprints including linked precautions, calculations and labels');

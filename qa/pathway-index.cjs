@@ -46,7 +46,7 @@ for(const [ix,lang,other] of [[0,'uk','en'],[1,'en','uk']]){
   }
   lines.push(jump,'');
  }
- assert.equal(count,53);
+ assert.equal(count,54);
 }
 const result=lines.join('\n');
 const anchors=new Set([...result.matchAll(/<a id="([^"]+)">/g)].map(m=>m[1]));
@@ -54,4 +54,4 @@ assert.equal(anchors.size,2*(1+ids.length));
 for(const [,id] of result.matchAll(/\]\(#([^)]+)\)/g))assert.ok(anchors.has(id),id);
 if(process.argv.includes('--check'))assert.ok(fs.readFileSync(dest,'utf8')===result,'Stale adult pathways');
 else fs.writeFileSync(dest,result);
-console.log('PASS 24 adult pathways, 53 indicated regimens per language and all internal links');
+console.log('PASS 24 adult pathways, 54 indicated regimens per language and all internal links');

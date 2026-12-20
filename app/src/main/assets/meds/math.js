@@ -11,7 +11,7 @@ globalThis.RxMath=(()=>{
   const kg=num(weight,.2,400,3);
   const n=num(age,0,{days:27,months:215,years:129}[scale],0);
   if(kg===null||n===null||!['days','months','years'].includes(scale))return null;
-  if(scale==='months'&&n===0||scale==='years'&&n===0)return null;
+  if(scale==='months'&&n===0||scale==='years'&&n<2)return null;
   const months=scale==='years'?12*n:scale==='days'?0:n;
   // Outlier gate for entry errors, not an indication or a growth reference.
   if((months===0&&kg>10)||(months<12&&kg>35)||(months<24&&kg>55)||
@@ -36,7 +36,7 @@ globalThis.RxMath=(()=>{
   if(q.calc)return eligible(q.calc,p);
   const l=q.limits||{};
   const age=q.age==='all'||q.age==='adult'&&p.months>=216||q.age==='neonate'&&p.days!=null||
-   q.age==='infant'&&p.months<12||q.age==='child'&&p.months<216;
+   q.age==='infant'&&p.months<12||q.age==='child'&&p.months>=1&&p.months<216;
   return age&&p.months>=(l.minMonths??0)&&p.months<(l.beforeMonths??1560)&&
    p.kg>=(l.minKg??0)&&p.kg>(l.overKg??0)&&p.kg<(l.underKg??Infinity);
  }

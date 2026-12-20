@@ -71,6 +71,7 @@ globalThis.MedicationReader=(()=>{
   const dmGroups=[
    [t('Огляд стопи','Foot assessment'),[
     ['dfu',t('Виразка стопи','Foot ulcer'),t('Огляд, обробка, розвантаження','Examination, wound care, offloading'),'foot'],
+    ['dfi-mrsa',t('MRSA','MRSA'),t('Додаткове покриття та контроль','Add-on coverage and monitoring'),'shield'],
     ['dfi',t('Інфекція','Infection'),t('Тяжкість, дренування, антибіотики','Severity, drainage, antibiotics'),'cross'],
     ['dfpad',t('Ішемія','Ischaemia'),t('Перфузія та реваскуляризація','Perfusion and revascularisation'),'pulse'],
     ['dfo',t('Остеомієліт','Osteomyelitis'),t('Кісткова біопсія, резекція, лікування','Bone biopsy, resection, treatment'),'bone'],
@@ -122,15 +123,12 @@ globalThis.MedicationReader=(()=>{
     ['delirium',t('Делірій','Delirium'),t('Гостра зміна поведінки, 4AT','Acute mental status change, 4AT'),'nerve'],
     ['opioid-constipation',t('Закреп при опіоїдах','Opioid constipation'),t('Виключення непрохідности, проносні','Exclude obstruction, review laxatives'),'clock']
    ]],
-   ['joint',t('Суглоби','Joints'),t('Суглоби й метаболічні хвороби кісток','Joints and metabolic bone disease'),[
+   ['joint',t('Суглоби','Joints'),t('Біль і запалення суглоба','Joint pain and inflammation'),[
     ['lyme-joint',t('Лайм-артрит','Lyme arthritis'),t('Випіт після перорального курсу','Effusion after oral therapy'),'joint'],
     ['candida-joint',t('Candida-артрит','Candida arthritis'),t('Дренування та зміна препарату','Drainage and step-down'),'heat'],
     ['septic-joint',t('Септичний артрит','Septic arthritis'),t('Пункція, посіви, санація','Aspiration, cultures, washout'),'heat'],
     ['gout-flare',t('Напад подагри','Gout flare'),t('Гострий моноартрит','Acute monoarthritis'),'joint'],
     ['gout-ult',t('Зниження уратів','Urate lowering'),t('Титрування й контроль','Titration and monitoring'),'drop'],
-    ['spine-fragility',t('Перелом хребця','Vertebral fracture'),t('Профілактика після менопаузи','Postmenopausal prevention'),'bone'],
-    ['denosumab-exit',t('Відміна деносумабу','Stopping denosumab'),t('Пропуск ін’єкції чи перехід','Missed injection or transition'),'clock'],
-    ['paget-bone',t('Хвороба Педжета','Paget disease'),t('Кістковий біль, ремоделювання','Bone pain and remodelling'),'bone'],
     ['hip-oa',t('Коксартроз','Hip osteoarthritis'),t('Функція й ендопротезування','Function and arthroplasty'),'joint'],
     ['knee-oa',t('Гонартроз','Knee osteoarthritis'),t('Вправи, знеболення, ендопротезування','Exercise, pain relief, arthroplasty'),'joint']
    ]],
@@ -153,6 +151,12 @@ globalThis.MedicationReader=(()=>{
     ['crush',t('Розчавлення','Crush injury'),t('Рабдоміоліз і діурез','Rhabdomyolysis and urine output'),'pressure'],
     ['crush-k',t('Гіперкаліємія','Hyperkalaemia'),t('ЕКГ, інсулін, контроль K⁺','ECG, insulin, K⁺ monitoring'),'pulse'],
     ['acute-soft-pain',t('Гострий біль','Acute pain'),t('Забій або розтягнення','Contusion or sprain'),'cross']
+   ]],
+   ['bone',t('Кістка','Bone'),t('Метаболічні хвороби кістки','Metabolic bone disease'),[
+    ['secondary-prevention',t('Повторний перелом','Repeat fracture'),t('Вторинна профілактика','Secondary prevention'),'shield'],
+    ['spine-fragility',t('Перелом хребця','Vertebral fracture'),t('Профілактика після менопаузи','Postmenopausal prevention'),'bone'],
+    ['denosumab-exit',t('Відміна деносумабу','Stopping denosumab'),t('Пропуск ін’єкції чи перехід','Missed injection or transition'),'clock'],
+    ['paget-bone',t('Хвороба Педжета','Paget disease'),t('Кістковий біль, ремоделювання','Bone pain and remodelling'),'bone']
    ]]
   ];
   const pathways=new Map(groups.flatMap(([,name,title,items])=>items.map(item=>[item[0],item])));
@@ -404,7 +408,7 @@ globalThis.MedicationReader=(()=>{
    if(a.drugs.length){
     const head=h2(t('Пов’язані схеми','Related regimens'));
     head.className='rx-regimens';head.tabIndex=-1;
-    const antifungal=t('Флуконазол від початку або один ехінокандин із наступним переходом на флуконазол за чутливістю. Тривалість залежить від локалізації.','Initial fluconazole or one echinocandin followed by fluconazole if susceptible. Duration depends on the infected site.');
+    const antifungal=t('За ECMM 2025 оберіть один початковий препарат. Перехід на флуконазол залежить від відповіді й чутливости. Загальну тривалість рахують від початку активної терапії.','Under ECMM 2025 choose one initial agent. Step down to fluconazole by response and susceptibility. Count total duration from the start of active therapy.');
     const advice={
      'candida-bone':antifungal,'candida-joint':antifungal,
      'dfi-mrsa':t('Оберіть один додатковий препарат з урахуванням посіву та можливости моніторингу. Базовий спектр забезпечте окремо.','Choose one add-on guided by cultures and monitoring capacity. Provide background coverage separately.'),
@@ -466,14 +470,14 @@ globalThis.MedicationReader=(()=>{
      oxacillin:'MSSA','penicillin-g':t('β-гемолітичні стрептококи','Beta-haemolytic streptococci'),
      cefepime:'Pseudomonas aeruginosa',ertapenem:'Enterobacterales'
     };
-    for(const key of a.drugs){
-     if(a.id==='native-spine'&&organisms[key])root.append(E('h3',organisms[key],'rx-group-title'));
-     const phases={
+    const phases={
       'dair-acute':{cefazolin:t('Початкова терапія за посівом','Culture-directed induction'),rifampicin:t('Пероральна комбінація','Oral combination')},
       'lyme-joint':{doxycycline:t('Перший курс · один препарат','Initial course · choose one'),ceftriaxone:t('Мінімальна відповідь','Minimal response')},
       'candida-joint':{fluconazole:t('Азол','Azole'),micafungin:t('Індукція · один препарат','Induction · choose one')},
-      'candida-bone':{fluconazole:t('Азол','Azole'),micafungin:t('Індукція · один препарат','Induction · choose one')}
+      'candida-bone':{fluconazole:t('Азол','Azole'),micafungin:t('Індукція · один препарат','Induction · choose one'),'liposomal-amb':t('Альтернативна індукція','Alternative induction')}
      };
+    for(const key of a.drugs){
+     if(a.id==='native-spine'&&organisms[key])root.append(E('h3',organisms[key],'rx-group-title'));
      if(phases[a.id]?.[key])root.append(E('h3',phases[a.id][key],'rx-group-title'));
      const d=drugs.find(x=>x.id===key);
      if(d){
@@ -540,7 +544,7 @@ globalThis.MedicationReader=(()=>{
    if(doses.length>=3||doses.length>1&&keys.length>1){
     if(doses.length>=3){
      search=E('input');search.type='search';search.autocomplete='off';
-     search.placeholder=t('Показання або вікова група','Indication or age group');
+     search.placeholder=t('Вік або показання','Age or indication');
      search.setAttribute('aria-label',search.placeholder);
      search.oninput=()=>{query=search.value;clearResults();recheck();repaint()};
      filter.append(search);
@@ -558,22 +562,27 @@ globalThis.MedicationReader=(()=>{
     root.append(filter);
    }
    if(auto||doses.some(q=>q.limits)){
-    const grid=add(E('div',null,'rx-fields'),input('scale',t('Вік у','Age in'),{days:t('днях · 0–27','days · 0–27'),months:t('місяцях · 1–215','months · 1–215'),years:t('роках · від 1','years · from 1')}),input('age',t('Повний вік','Completed age')),input('kg',t('Маса, кг','Weight, kg')));
+    const grid=add(E('div',null,'rx-fields'),input('scale',t('Вік у','Age in'),{days:t('днях · 0–27','days · 0–27'),months:t('місяцях · 1–215','months · 1–215'),years:t('роках · від 2','years · from 2')}),input('age',t('Повний вік','Completed age')),input('kg',t('Маса, кг','Weight, kg')));
     if(id==='pcc')grid.append(input('inr',t('МНВ до введення','Pre-treatment INR')));
     if(id==='apixaban')grid.append(input('day',t('День лікування апіксабаном','Apixaban treatment day')));
     const form=add(E('form'),grid);form.onsubmit=e=>e.preventDefault();
     const note=muted(t('Вкажіть вік і масу. Для дітей до 2 років використовуйте дні або місяці.','Enter age and weight. Under age 2 use days or months.'));
     note.setAttribute('aria-live','polite');
     const reset=btn(t('Очистити','Clear'),()=>{form.reset();resetFilters()});
+    const heading=h2(''),frame=block(add(E('div',null,'rx-line'),heading,reset),form,note);
     const refresh=()=>{
      const data=Object.fromEntries(new FormData(form));
      patient=M.patient(data.kg,data.age,data.scale,data.inr,data.day);
      const started=Object.values(data).some(v=>v!=='');
      partial=started&&!patient;
+     const subset=doses.filter(q=>fits(q,null));
+     // Keep the reset action available for entered data, even when no dose matches.
+     frame.hidden=!started&&!subset.some(q=>q.calc||q.limits);
+     heading.textContent=subset.some(q=>q.calc)?t('Розрахунок за масою','Weight-based calculation'):t('Відбір за віком і масою','Age and weight filter');
      repaint();clearResults();
      const visible=patient&&doses.some(q=>fits(q,patient));
      note.textContent=!started?t('Без фільтра показано довідкові схеми. До 2 років вводьте вік у днях чи місяцях.','Unfiltered schedules are for reference. Under 2 years enter age in days or months.'):
-      partial?t('Перевірте одиницю віку, вік і масу. До 1 місяця доступні лише дні 0–27.','Check age unit, age and weight. Before 1 month only days 0–27 are supported.'):
+      partial?t('Введіть масу та вік. До 2 років оберіть місяці, у перші 28 діб — дні.','Enter weight and age. Under 2 years select months, in the first 28 days select days.'):
       !visible?t('Немає схеми за введеними даними. Не екстраполюйте інші дози.','No regimen matches these inputs. Do not extrapolate.'):
       t('Відбір за віком і масою. Окремо звірте показання, функцію органів та інші обмеження.','Age and weight filter. Check indication, organ function and other restrictions separately.');
      for(const x of controls){
@@ -583,7 +592,7 @@ globalThis.MedicationReader=(()=>{
     };
     form.oninput=e=>{if(e.target.name==='scale')form.elements.namedItem('age').value='';refresh()};
     recheck=refresh;
-    root.append(block(add(E('div',null,'rx-line'),h2(auto?t('Розрахунок за масою','Weight-based calculation'):t('Відбір за віком і масою','Age and weight filter')),reset),form,note));
+    root.append(frame);
    }
    for(const q of doses){
     const route=routeName(q.route);
@@ -683,7 +692,7 @@ globalThis.MedicationReader=(()=>{
    infection:['dfi-mrsa','candida-bone','candida-joint','dair-acute','clostridial-muscle','lyme-joint','native-spine','gas-fasciitis','vibrio-wound','gonococcal-joint','pyomyositis','cellulitis-limb','cellulitis-prevention','bite-hand','flexor-sheath','decolonisation','open-fracture','surgical-prophylaxis','osteomyelitis','fri','pji','septic-joint','nsti','dfi','dfo'],
    urgent:['hip-reduction','clostridial-muscle','crush-k','gas-fasciitis','vibrio-wound','acute-soft-pain','ankle-fracture','distal-radius','compartment','arterial-injury','knee-dislocation','pe-workup','dvt-workup','delirium','flexor-sheath','haemorrhage','crush','nsti','anaphylaxis','last','opioid-overdose','reversal','hypo','dka'],
    surgery:['dair-acute','hip-reduction','distal-radius','ankle-fracture','scaphoid','decolonisation','ponv','hip-fracture','surgical-prophylaxis','multimodal-analgesia','sedation','vte','reversal','dmperi'],
-   bone:['secondary-prevention','spine-fragility','denosumab-exit','paget-bone'],prevention:['spine-fragility','denosumab-exit','cast-vte','cellulitis-prevention','decolonisation','tetanus','rabies','secondary-prevention','dfprevent','vte'],diabetes:[...cards.keys(),'dfi-mrsa']
+   bone:['secondary-prevention','spine-fragility','denosumab-exit','paget-bone'],prevention:['spine-fragility','denosumab-exit','cast-vte','cellulitis-prevention','decolonisation','tetanus','rabies','secondary-prevention','dfprevent','vte'],diabetes:[...cards.keys()]
   };
   const group=input('group','',protocolList?{
    ortho:orthoTitle,hand:t('Кисть','Hand'),clot:t('Тромбоз і ТЕЛА','DVT and PE'),ward:t('Відділення','Ward'),joint:t('Суглоби','Joints'),

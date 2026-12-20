@@ -32,7 +32,7 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   }
   const l=q=>page.locator(q);
   await l('.rx-row').first().waitFor();
-  assert.equal(await l('.rx-row').count(),140);
+  assert.equal(await l('.rx-row').count(),141);
   // Test actual deep links, radio labels, input reset, translated search and context isolation.
   const captureOrtho=async name=>{
    if(!native&&require('node:fs').existsSync('review'))
@@ -41,7 +41,7 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   await l('.rx-feature[href="#meds/ortho"]').tap();
   await l('.rx-ortho').waitFor();
   await captureOrtho('triage');
-  assert.equal(await l('.rx-ortho .rx-tile').count(),47);
+  assert.equal(await l('.rx-ortho .rx-tile').count(),48);
   await l('.rx-sections button').nth(6).tap();
   assert.equal(await l('.rx-ortho .rx-tile').count(),13);
   await l('.rx-ortho input').fill('Lokelma');
@@ -99,12 +99,19 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   await l('.rx-feature[href="#meds/diabetes"]').tap();
 
   await l('.rx-diabetes').waitFor();
-  assert.equal(await l('.rx-tiles a').count(),12);
+  assert.equal(await l('.rx-tiles a').count(),13);
   const capture=async name=>{
    if(!native&&require('node:fs').existsSync('review'))
     await page.screenshot({path:'review/diabetes-'+name+'-'+lang+'-'+theme+'.png'});
   };
   await capture('hub');
+  await l('a[href="#meds/p/dfi-mrsa/diabetes"]').tap();
+  await l('a[href="#meds/d/teicoplanin/dfi-mrsa"]').tap();
+  assert.match(await l('.rx-regimen').textContent(),/6 .*12 .*3 .*6 .*24/);
+  await l('.rx-back').tap();
+  await l('.rx-steps').waitFor();
+  await l('.rx-actions a[href="#meds/diabetes"]').tap();
+  await l('.rx-diabetes').waitFor();
   await l('a[href="#meds/p/dfi/diabetes"]').tap();
   await l('.rx-actions button').waitFor();
   await capture('infection');
@@ -216,6 +223,7 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   await l('.rx-tabs a[href="#meds"]').last().tap();
   await l('.rx-row[href="#meds/d/cefuroxime"]').tap();
   await l('.rx-route [data-route=PO]').tap();
+  assert.equal(await l('.rx form:visible').count(),0);
   await l('.rx-dose-start').evaluate(el=>el.scrollIntoView({block:'start'}));
   await captureOrtho('dose-filter');
   const faults=await page.evaluate(language=>{
@@ -228,7 +236,7 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
    }
    paint('ortho');fit('ortho');
    const filters=[...host.querySelectorAll('.rx-sections button')];
-   if(filters.length!==8)failures.push('clinical groups');
+   if(filters.length!==9)failures.push('clinical groups');
    for(const b of filters){
     const r=document.createRange();
     for(const word of b.textContent.matchAll(/\S+/gu)){
@@ -316,7 +324,7 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   await l('[name=stock]').fill('0');
   assert.equal(await l('.rx output:visible').count(),0);
   assert.deepEqual(errors,[]);
-  console.log('PASS',native?'Android assets in Chrome':'Offline browser',lang,theme,width,height,font+'%', '228 screens, linked doses and touch workflow');
+  console.log('PASS',native?'Android assets in Chrome':'Offline browser',lang,theme,width,height,font+'%', '229 screens, linked doses and touch workflow');
   await page.close();
  }
 }
