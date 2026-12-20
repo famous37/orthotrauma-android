@@ -199,15 +199,26 @@ def medication(theme,n):
         assert min(r-x,b-y)>=48*density-1, node
         left,_,right,bottom=camera
         assert r<=left or x>=right or y>=bottom, node
-        if os.getenv("FIXTURE")=="true":
-            assert y<=max(0,bottom-56*density)+12*density, (camera,node)
-        else:  # The archived 153 baseline predates the split toolbar.
-            assert bottom<=y<=bottom+16*density, node
+        assert y<=max(0,bottom-56*density)+12*density, (camera,node)
+        assert node["clickable"]=="true" and node["enabled"]=="true",node
     print("PASS",theme,"medication at top",camera,bounds(back),bounds(pin),flush=True)
+    saved=("Saved · "+titles[1],"Обране · "+titles[0])
+    tap(n,*saved)
+    n=snap(theme+"-medicine-starred-reading")
+    assert bounds(pick(n,*saved))==bounds(pin)
+    tap(n,*saved)
+    n=snap(theme+"-medicine-restored-reading")
+    assert bounds(pick(n,*saved))==bounds(pin)
     swipe(n,True)
     n=snap(theme+"-medicine-return")
     assert pick(n,*brand) and pick(n,*home)
-    adb("shell","input","keyevent","KEYCODE_BACK")
+    if theme=="light":
+        swipe(n)
+        n=snap(theme+"-medicine-second-collapse")
+        at_top(n,("Назад","Back"))
+        tap(n,"Назад","Back")
+    else:
+        adb("shell","input","keyevent","KEYCODE_BACK")
     n=snap(theme+"-medicine-exit")
     assert pick(n,*titles) and pick(n,*brand)
     print("PASS",theme,"search to medication, collapse, reverse and return to results",flush=True)
