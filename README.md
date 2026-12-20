@@ -2,7 +2,7 @@
 
 ## OrthoTrauma Test · 1.3.0-internal.18 (147)
 
-[Android](https://github.com/famous37/orthotrauma-android/actions/workflows/test-apk.yml) · [Браузер / Browser](https://github.com/famous37/orthotrauma-android/actions/workflows/interface-review.yml) · [Ілюстрації / Illustrations](docs/diagram-review-147.md) · [Медикаменти / Prescribing safety](docs/medications/rx-safety.md)
+[Збірка 147, перевірки та знімки екрана / Build 147, checks and screenshots](docs/internal-147.md) · [Android](https://github.com/famous37/orthotrauma-android/actions/workflows/test-apk.yml) · [Браузер / Browser](https://github.com/famous37/orthotrauma-android/actions/workflows/interface-review.yml) · [Ілюстрації / Illustrations](docs/diagram-review-147.md) · [Медикаменти / Prescribing safety](docs/medications/rx-safety.md)
 
 **27 статей українською й англійською.** У «Швидких діях» виберіть клінічну знахідку для переходу до відповідного розділу. Через «Зміст» шукайте терміни обома мовами або відкрийте «Ілюстрації», щоб збільшити схему чи порівняти знімки. Під розбором кожного клінічного випадку є посилання на першоджерела.
 
