@@ -93,14 +93,14 @@ jobs:
           TOOLS="$ANDROID_HOME/build-tools/36.0.0"
           CERT=5de203fe3edd88344108d5889698418a588648f87bb8379c301f4c29619b4c6e
           mkdir -p dist/apk
-          APK=dist/apk/OrthoTrauma-1.3.0-internal.27.apk
+          APK=dist/apk/OrthoTrauma-1.3.0-internal.28.apk
           "$TOOLS/apksigner" sign --ks "$KEY" --ks-type PKCS12 --ks-key-alias orthotrauma --ks-pass env:ORTHO_KEYSTORE_PASSWORD --key-pass env:ORTHO_KEYSTORE_PASSWORD --v4-signing-enabled false --out "$APK" app/build/outputs/apk/release/app-release-unsigned.apk
           "$TOOLS/apksigner" verify --verbose --print-certs "$APK" | tee dist/apk/certificate.txt
           grep -iq "certificate SHA-256 digest: $CERT" dist/apk/certificate.txt
           "$TOOLS/aapt" dump badging "$APK" > "$RUNNER_TEMP/apk-info"
           head -n1 "$RUNNER_TEMP/apk-info" | tee dist/apk/package.txt
           grep -Fq "name='com.drshlemko.orthotrauma.internal'" dist/apk/package.txt
-          grep -Fq "versionCode='156' versionName='1.3.0-internal.27'" dist/apk/package.txt
+          grep -Fq "versionCode='158' versionName='1.3.0-internal.28'" dist/apk/package.txt
           unzip -p "$APK" assets/atlas.json | cmp - app/src/main/assets/atlas.json
           unzip -p "$APK" assets/library.json | cmp - app/src/main/assets/library.json
           for source in app/src/main/assets/meds/*; do
@@ -109,13 +109,13 @@ jobs:
           (cd dist/apk && sha256sum *.apk | tee SHA256SUMS.txt)
       - uses: actions/upload-artifact@v7
         with:
-          name: OrthoTrauma-1.3.0-internal.27-signed-APK
+          name: OrthoTrauma-1.3.0-internal.28-signed-APK
           path: dist/apk/*
           if-no-files-found: error
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: Android-checks-internal.27
+          name: Android-checks-internal.28
           path: |
             app/build/reports/
             app/build/test-results/testDebugUnitTest/TEST-*.xml
@@ -132,14 +132,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: ${{ fromJSON(contains(github.event.head_commit.message, '[compare-154]') && '["clinical","frames","articles"]' || '["clinical","articles"]') }}
+        suite: ${{ fromJSON(contains(github.event.head_commit.message, '[compare-154]') && '["clinical","frames","articles","scroll","studies"]' || '["clinical","articles","scroll","studies"]') }}
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
-          name: OrthoTrauma-1.3.0-internal.27-signed-APK
+          name: OrthoTrauma-1.3.0-internal.28-signed-APK
           path: candidate
       - uses: actions/setup-java@v5
         with:
@@ -153,7 +153,7 @@ jobs:
           path: previous
           run-id: 50675836026
           github-token: ${{ github.token }}
-      - name: Fetch the previous signed build for the 154 to 156 upgrade check
+      - name: Fetch the previous signed build for the 154 to 158 upgrade check
         if: matrix.suite == 'clinical' && github.event_name == 'push' && contains(github.event.head_commit.message, '[upgrade-154]')
         uses: actions/download-artifact@v8
         with:
@@ -168,7 +168,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          APK=candidate/OrthoTrauma-1.3.0-internal.27.apk
+          APK=candidate/OrthoTrauma-1.3.0-internal.28.apk
           (cd candidate && sha256sum -c SHA256SUMS.txt)
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
           IMAGE='system-images;android-35;default;x86_64'
@@ -231,8 +231,8 @@ jobs:
               adb shell dumpsys package com.drshlemko.orthotrauma.internal | grep 'versionCode=154 '
             fi
             adb install -r "$APK"
-            adb shell dumpsys package com.drshlemko.orthotrauma.internal | grep 'versionCode=156 '
-            if [[ -d upgrade ]]; then echo 'PASS signed upgrade 154 to 156'; fi
+            adb shell dumpsys package com.drshlemko.orthotrauma.internal | grep 'versionCode=158 '
+            if [[ -d upgrade ]]; then echo 'PASS signed upgrade 154 to 158'; fi
           fi
           adb logcat -c
           adb logcat -s AndroidRuntime:E libc:F OpenGLRenderer:W HWUI:W ActivityTaskManager:I >clinical-screens/render.log &
@@ -243,6 +243,9 @@ jobs:
           adb shell cmd connectivity airplane-mode enable
           if [[ "$SUITE" == "frames" ]]; then
             python3 -u qa/frame_compare.py
+          elif [[ "$SUITE" == "scroll" || "$SUITE" == "studies" ]]; then
+            trap 'adb logcat -b crash -d | tee screen-check/crash.log || true; adb shell dumpsys activity exit-info com.drshlemko.orthotrauma.internal || true; adb emu kill || true' EXIT
+            python3 -u qa/reader_stress.py com.drshlemko.orthotrauma.internal "$SUITE"
           elif [[ "$SUITE" == "articles" ]]; then
             python3 -u qa/article_device.py
           else
@@ -251,19 +254,25 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always() && matrix.suite == 'frames'
         with:
-          name: Frame-comparison-154-156
+          name: Frame-comparison-154-158
           path: frames/
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v7
         if: always() && matrix.suite == 'clinical'
         with:
-          name: Clinical-reader-Android-156
+          name: Clinical-reader-Android-158
           path: clinical-screens/
           if-no-files-found: ignore
 
       - uses: actions/upload-artifact@v7
         if: always() && matrix.suite == 'articles'
         with:
-          name: Article-tools-Android-156
+          name: Article-tools-Android-158
+          path: screen-check/
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v7
+        if: always() && (matrix.suite == 'scroll' || matrix.suite == 'studies')
+        with:
+          name: Reader-${{ matrix.suite }}-Android-158
           path: screen-check/
           if-no-files-found: ignore

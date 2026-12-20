@@ -8,8 +8,15 @@ permissions:
   actions: read
 jobs:
   stress:
+    if: contains(github.event.head_commit.message, '[baseline-157]')
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [scroll, studies]
+    env:
+      SUITE: ${{ matrix.suite }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -75,10 +82,10 @@ jobs:
           adb shell cmd connectivity airplane-mode enable
           adb logcat -c
           trap 'adb logcat -b crash -d | tee screen-check/crash.log || true; adb shell dumpsys activity exit-info "$PACKAGE" || true; adb emu kill || true' EXIT
-          python3 -u qa/reader_stress.py "$PACKAGE" studies
+          python3 -u qa/reader_stress.py "$PACKAGE" "$SUITE"
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: article-diagnostics
+          name: article-diagnostics-${{ matrix.suite }}
           path: screen-check/
           retention-days: 7

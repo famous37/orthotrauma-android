@@ -41,7 +41,7 @@ def exercise():
     for i, title in enumerate(titles):
         tap(title)
         ns = ui.frame()
-        assert ui.find(ns, "Find an article") is None and ui.find(ns, title, prefix=True) is not None, title
+        assert ui.find(ns, "Find an article") is None and ui.find(ns, title, "Contents ·", prefix=True) is not None, title
         if i == 0:
             ui.snapshot("opened")
         x = max(ui.rect(n)[2] for n in ns) // 2

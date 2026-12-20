@@ -708,13 +708,18 @@ internal fun OfflineReader(
         val contents: @Composable RowScope.() -> Unit = {
             BoxWithConstraints(Modifier.weight(1f), contentAlignment = Alignment.Center) {
                 val name = if (uk) "Зміст" else "Contents"
+                // Resolve scroll state during composition only. The inline button can
+                // leave the lazy list while its pinned counterpart is already visible.
+                // Its semantics must never observe later scroll changes after detach.
+                val sectionIndex = current
+                val description = "$name · ${labels[sectionIndex]}"
                 val labelWidth = with(LocalDensity.current) { type.labelLarge.fontSize.toDp() } *
                     (if (uk) 3.4f else 4.8f)
                 val compact = maxWidth < labelWidth + 6.dp ||
                     with(LocalDensity.current) { type.labelLarge.lineHeight.toDp() + 15.sp.toDp() } > 44.dp
                 FilledTonalButton(onClick = { showIndex = true },
                     modifier = Modifier.fillMaxWidth().height(OrthoUi.TouchTarget).semantics {
-                        contentDescription = "$name · ${labels[current]}"
+                        contentDescription = description
                     },
                     shape = RoundedCornerShape(24.dp),
                     colors = ButtonDefaults.filledTonalButtonColors(containerColor = colors.primaryContainer,
@@ -725,15 +730,15 @@ internal fun OfflineReader(
                     } else {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             Text(name, style = type.labelLarge, maxLines = 1)
-                            if (current > 0) Text("$current / ${labels.lastIndex}", style = type.labelSmall.copy(
+                            if (sectionIndex > 0) Text("$sectionIndex / ${labels.lastIndex}", style = type.labelSmall.copy(
                                 fontSize = 12.sp, lineHeight = 15.sp), maxLines = 1, color = colors.onPrimaryContainer)
                         }
                     }
                 }
-                if (current > 0) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth()
+                if (sectionIndex > 0) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth()
                     .padding(horizontal = 14.dp).height(2.dp).clip(RoundedCornerShape(50))
                     .background(colors.primary.copy(alpha = .12f))) {
-                    Box(Modifier.fillMaxHeight().fillMaxWidth(current.toFloat() / labels.lastIndex)
+                    Box(Modifier.fillMaxHeight().fillMaxWidth(sectionIndex.toFloat() / labels.lastIndex)
                         .clip(RoundedCornerShape(50)).background(colors.primary))
                 }
             }
