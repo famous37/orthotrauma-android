@@ -10,11 +10,16 @@ def shell(*args):
 
 def bounds():
     layout = shell("dumpsys","window","displays")
-    display = next((line for line in layout.splitlines() if "mDisplayCutout=DisplayCutout{" in line), "")
-    rects = re.findall(r"Rect\((\d+), (\d+) - (\d+), (\d+)\)", display)
-    if len(rects)<5:
-        return (0,0,0,0)
-    return tuple(map(int,rects[2]))
+    for line in layout.splitlines():
+        if "DisplayCutout{" not in line or "boundingRect" not in line:
+            continue
+        rects = re.findall(r"Rect\((-?\d+),\s*(-?\d+)\s*-\s*(-?\d+),\s*(-?\d+)\)", line.split("boundingRect",1)[1])
+        # Android reports the bounds in left, top, right, bottom order.
+        if len(rects)>=4:
+            l,t,r,b=map(int,rects[1])
+            if r>l and b>0 and t==0:
+                return l,t,r,b
+    return (0,0,0,0)
 
 def profile():
     if os.getenv("BACKEND") != "swangle":
@@ -22,15 +27,24 @@ def profile():
     installed = shell("cmd","overlay","list")
     (Path("screen-check")/"overlays.txt").write_text(installed)
     prefix="com.android.internal.display.cutout.emulation."
-    for kind in ["device","tall","double","hole","corner"]:
+    for kind in ["device","emu01","hole","tall","double","corner"]:
         if kind != "device":
             if prefix+kind not in installed:
                 continue
             result=run(["adb","shell","cmd","overlay","enable-exclusive","--category",prefix+kind],timeout=15)
             if result.returncode:
                 continue
-            time.sleep(2)
-        l,t,r,b = bounds()
+        # Overlay activation, display resizing and SystemUI startup are asynchronous.
+        # Use actual stable coordinates, never a fabricated notch or a fixed delay.
+        l,t,r,b = (0,0,0,0)
+        for attempt in range(9):
+            time.sleep(.75)
+            current = bounds()
+            if current == (l,t,r,b) and b>0:
+                break
+            l,t,r,b = current
+        (Path("screen-check")/(kind+"-display.txt")).write_text("\n".join(
+            line for line in shell("dumpsys","window","displays").splitlines() if "utout" in line))
         print("Android display",kind,l,t,r,b,flush=True)
         if not r>l or b<=0:
             continue
