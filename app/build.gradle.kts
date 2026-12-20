@@ -5,7 +5,7 @@ val distribution = providers.gradleProperty("distribution").orNull ?: "github"
 val internalApk = distribution == "internal"
 android {
  namespace = "com.drshlemko.orthotrauma"
- compileSdk = 37
+ compileSdk { version = release(37) { minorApiLevel = 1 } }
  defaultConfig {
   applicationId = if (internalApk) "com.drshlemko.orthotrauma.internal" else "com.drshlemko.orthotrauma"
   minSdk = 26
