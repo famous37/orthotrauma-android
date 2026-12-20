@@ -22,6 +22,7 @@ for(const d of [...drugs,...protocols]){
  }
 }
 for(const p of protocols){
+ assert.equal(new Set(p.drugs).size,p.drugs.length,p.id);
  for(const pair of [p.title,p.scope,p.alert,...p.steps])textPair(pair);
  assert.ok(p.steps.length>=4);
  for(const id of p.drugs){
@@ -50,6 +51,9 @@ for(const drug of drugs){
  for(const q of drug.doses){
   count++;
   textPair(q.dose);textPair(q.for);
+  for(const id of q.protocols||[]){
+   assert.ok(protocols.find(p=>p.id===id)?.drugs.includes(drug.id),'Orphan regimen '+drug.id+'/'+id);
+  }
   assert.ok(Number.isInteger(q.ref)&&drug.refs[q.ref]&&q.route,drug.id);
   assert.ok(['neonate','infant','child','adult','all'].includes(q.age));
   const c=q.calc;
@@ -181,6 +185,26 @@ for(const [baseline,week4,change,excess] of [['2,5',1.25,50,false],[10,5.001,49.
  assert.equal(r.excess,excess);
  assert.equal(r.larger,change<0);
 }
+// Check the 50% decision against exact integer comparisons across the accepted range.
+// Use both decimal separators, no change, a closed wound and a one-unit difference.
+let measurements=0;
+for(let initial=1;initial<=100000000;initial+=12109){
+ const near=Math.floor(initial/2);
+ for(const current of new Set([0,initial,initial-1,near,Math.ceil(initial/2),near+1,Math.min(initial+1,100000000)])){
+  const result=compute('ulcer',{baseline:(initial/10000).toFixed(4).replace('.',','),week4:(current/10000).toFixed(4)});
+  assert.equal(result.excess,2n*BigInt(current)>BigInt(initial));
+  assert.equal(result.larger,current>initial);
+  assert.ok(Math.abs(result.change-(initial-current)/initial*100)<1e-10);
+  measurements++;
+ }
+}
+for(const key of ['foot',...groups]){
+ for(const bad of ['yesx',null,'','__proto__','constructor',123,undefined]){
+  const sample={foot:'deep',temperature:'no',pulse:'yes',breathing:'no',cells:'yes',[key]:bad};
+  assert.equal(compute('dfi',sample),null);
+ }
+}
+console.log('PASS',measurements,'ulcer area comparisons and bidirectional regimen links');
 assert.equal(count,257);
 assert.equal(protocols.reduce((sum,p)=>sum+p.steps.length,0),159);
 assert.equal(protocols.reduce((sum,p)=>sum+p.drugs.length,0),79);

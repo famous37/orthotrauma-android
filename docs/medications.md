@@ -53,6 +53,13 @@ This is an internal clinician reference. Use the capsule icon, search in either 
 
 ## Скриншоти браузера / Browser screenshots
 
+| Діабет і стопа / Diabetes & foot care | Інфекція / Foot infection |
+|---|---|
+| ![Вибір протоколу](medications/diabetes-hub-uk-light.png) | ![Невідкладні дії](medications/diabetes-infection-uk-light.png) |
+| ![Оцінка тяжкости](medications/diabetes-grade-uk-light.png) | ![Схеми за тяжкістю](medications/diabetes-regimens-uk-light.png) |
+
+[English · landscape · dark](medications/diabetes-hub-en-dark.png)
+
 The examples use fictional inputs. Captured offline from the application, with no device emulation claims for Android.
 
 | Світла / Light | Темна / Dark |
@@ -80,14 +87,13 @@ The data checks compare bilingual numeric tokens, routes, sources, article and p
 
 Regenerate the [review index](medications/sources.md) with `node qa/medication-index.cjs` after a reviewed change to the catalogue.
 
-## Попередня збірка / Earlier verified file
+## Перевірена версія / Verified build
 
-[5f8c3f1](https://github.com/famous37/orthotrauma-android/commit/5f8c3f172cb6a68dc2fc6864f10e4dcf52a52f72) · [Interface-Offline](https://github.com/famous37/orthotrauma-android/actions/runs/50604086503/artifacts/17357585691)
+[78d347e](https://github.com/famous37/orthotrauma-android/commit/78d347e808c6023191460420a4642c2a5f5d423b) · [Android + Chrome](https://github.com/famous37/orthotrauma-android/actions/runs/50609775637) · [Offline HTML](https://github.com/famous37/orthotrauma-android/actions/runs/50609775637/artifacts/17359686710) · [Screenshots](https://github.com/famous37/orthotrauma-android/actions/runs/50609775637/artifacts/17359776336)
 
-- Android compile, lint, 93 JVM tests passed. The job checked that no APK or AAB was produced. No physical Android device or emulator run for this change.
-- The browser job tested both languages, the existing 21 clinical forms, offline navigation and the new medication screens. The editorial check covered all 27 articles.
-- The downloaded HTML was retested with both reader and dose input suites. All ten medication tools passed form submission, numeric display and reset checks in both languages. All 110 dose input examples per language passed.
-- The downloaded file contains the exact Android catalogue, arithmetic, medication reader, tool definitions and shared medication stylesheet. Library, atlas, shortcuts, 71 diagrams and 55 clinical images also matched the repository.
-- That earlier catalogue and its protocols linked to 185 distinct source URLs. Some professional sites challenge direct automated access. Online full text may require opening a publisher or bibliographic record. Automated checks do not certify clinical content.
+- Android compiled and passed 95 JVM tests. Lint reported zero errors. The 119 warnings match the preceding 5f8c3f1 report after removing line numbers. No APK or AAB was produced. No Android emulator or physical phone was used for this revision.
+- Chrome checked 151 medication screens per configuration in six configurations. The suite exercised the infection grading form, 11 numerical tools and 110 dose examples per language. Both languages passed the main app checks, including 21 clinical calculators.
+- Separate local checks covered 49,551 pairs of ulcer measurements, 35 invalid infection inputs and the reverse links from regimens to protocols. Run `node qa/medications.cjs` to repeat them.
+- The downloaded standalone file matches the shared catalogue, arithmetic, tools, medication reader and CSS, and web application source. All 27 articles, the atlas, shortcuts, 78 icons, 71 diagrams and 55 clinical images matched the previous distribution. There are 221 distinct source URLs across protocols and drug entries. Full references may require an internet connection or institutional access.
 
-SHA-256 · `9d32302d049213cd0390fd293286d21de79726a8d60d93e9bcdb5b9e8ed6bc61`
+HTML SHA-256 · `d2d55d6f49c62f6245d1600cfc33e5ebbd7c573ec4b51c575a398a51afc952f7`
