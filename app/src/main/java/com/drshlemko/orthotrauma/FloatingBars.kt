@@ -234,7 +234,7 @@ internal fun Modifier.panelShade(
     val travel = readerTravel.toPx()
     val inset = if (reader) cutout.toPx() else 0f
     val tail = if (reader) 10.dp.toPx() else 15.dp.toPx()
-    val stops = listOf(outer, cool.copy(alpha = .95f), base.copy(alpha = .58f), base.copy(alpha = 0f))
+    val stops = listOf(outer, cool.copy(alpha = .82f), base.copy(alpha = .42f), base.copy(alpha = 0f))
     // Use one shader at the expanded height. Read the animation in the draw
     // callback so that this cache and its colour stops survive every frame.
     val full = Size(size.width, size.height + inset + travel + tail)
@@ -243,7 +243,7 @@ internal fun Modifier.panelShade(
         val alpha = progress?.value ?: 1f
         val extra = inset + travel * alpha
         val start = if (atTop) -extra else -tail
-        if (reader) drawRect(base, Offset(0f, start), Size(size.width, size.height + extra))
+        // Keep the same translucent shade above articles and calculator forms.
         if (alpha > 0f) {
             val ratio = (size.height + extra + tail) / full.height
             withTransform({

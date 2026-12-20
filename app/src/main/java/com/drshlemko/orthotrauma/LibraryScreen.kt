@@ -596,6 +596,7 @@ internal fun OfflineReader(
     val pictures = remember(guides, entry.key) { pictureOptions(guides, entry.key) }
     val count = 2 + guide.parts.size + guide.sources.size + (if (guide.example == null) 0 else 1)
     val scroll = rememberArticlePosition(entry.key, count)
+    TrackList(scroll)
     ObserveDockScroll(scroll, onDock)
     val scope = rememberCoroutineScope()
     // Header, sections interleaved with studies, optional case, then the references heading.

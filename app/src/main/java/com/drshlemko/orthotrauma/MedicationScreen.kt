@@ -26,9 +26,36 @@ internal fun medicationBack(entry: String, current: String, hasHistory: Boolean)
     else -> MedicationBack.ENTRY // The WebView may have been recreated after a theme or language change.
 }
 
+internal class MedicationNavigation {
+    private var active: WebView? = null
+    var showTop by mutableStateOf(false)
+        private set
+
+    fun attach(view: WebView) {
+        active = view
+        showTop = false
+        view.setOnScrollChangeListener { v, _, y, _, _ ->
+            if (active === v) showTop = y > v.height / 2
+        }
+    }
+
+    fun detach(view: WebView) {
+        view.setOnScrollChangeListener(null)
+        if (active === view) {
+            active = null
+            showTop = false
+        }
+    }
+
+    fun toTop() { active?.scrollTo(0, 0) }
+    fun openList() {
+        active?.evaluateJavascript("if(location.hash==='#meds'){scrollTo(0,0)}else{location.replace('#meds')}", null)
+    }
+}
+
 // An isolated, local-only reader. No JavaScript bridge, file access or remote scripts.
 @Composable
-internal fun MedicationScreen(lang: String, palette: String, font: Int, insets: PaddingValues,
+internal fun MedicationScreen(navigation: MedicationNavigation, lang: String, palette: String, font: Int, insets: PaddingValues,
                               start: String, fromArticle: Boolean, exit: () -> Unit, source: (String) -> Unit) {
     val leave by rememberUpdatedState(exit)
     val open by rememberUpdatedState(source)
@@ -59,6 +86,7 @@ internal fun MedicationScreen(lang: String, palette: String, font: Int, insets: 
                     .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(context)).build()
                 WebView(context).apply {
                     reader = this
+                    navigation.attach(this)
                     setBackgroundColor(android.graphics.Color.TRANSPARENT)
                     isVerticalScrollBarEnabled = false
                     isSaveEnabled = false
@@ -104,6 +132,7 @@ internal fun MedicationScreen(lang: String, palette: String, font: Int, insets: 
                     loadUrl("https://$MED_HOST${MED_PATH}index.html?lang=$lang&theme=$palette&entry=$entry&from=$origin&top=$top&bottom=$bottom#${safeMedicationRoute(route)}")
                 }
             }, onRelease = {
+                navigation.detach(it)
                 if (it === reader) reader = null
                 it.stopLoading()
                 it.destroy()

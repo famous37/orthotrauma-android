@@ -197,7 +197,7 @@ private val sections=listOf(
   initialSystem = id
   page = "atlas"
  }
- var medsVisit by rememberSaveable { mutableIntStateOf(0) }
+ val medsNavigation = remember { MedicationNavigation() }
  var medsStart by rememberSaveable { mutableStateOf("meds") }
  var articleKey by rememberSaveable { mutableStateOf("") }
  var directTool by rememberSaveable { mutableStateOf<String?>(null) }
@@ -384,7 +384,7 @@ private val sections=listOf(
   linkedFromArticle=false
   returnPage="home"
   medsStart="meds"
-  if(page=="meds") medsVisit++
+  if(page=="meds") medsNavigation.openList()
   page="meds"
  }
  fun calculatorList() { linkedFromArticle=false; directTool = null; keyboard?.hide(); page = "calculators" }
@@ -590,10 +590,11 @@ private val sections=listOf(
        currentList.firstVisibleItemScrollOffset > currentList.layoutInfo.viewportSize.height / 2)
     } }
     FloatingDock(page,lang,chrome,progress=bars,home=::goHome,
-       showTop=if(page=="web")webScrolled else pastStart,
+       showTop=when(page) { "web" -> webScrolled; "meds" -> medsNavigation.showTop; else -> pastStart },
        toTop={
         keyboard?.hide()
         if(page=="web")web?.scrollTo(0,0)
+        else if(page=="meds") medsNavigation.toTop()
         else currentList?.requestScrollToItem(0)
         dockVisible=true
        },
@@ -833,8 +834,8 @@ private val sections=listOf(
     }
    }
   } else if(page=="meds") {
-   key(medsVisit) { MedicationScreen(lang, if(theme=="amoled") theme else if(dark) "dark" else "light",
-       fontPercent, padding, medsStart, linkedFromArticle, ::back) { context.openExternal(it) } }
+   MedicationScreen(medsNavigation, lang, if(theme=="amoled") theme else if(dark) "dark" else "light",
+       fontPercent, padding, medsStart, linkedFromArticle, ::back) { context.openExternal(it) }
   } else if(page=="atlas") {
    AtlasScreen(references, lang, padding, ::back, atlasSearch, initialSystem, favoriteIds, ::toggleFavorite) {
     context.openExternal(it)
