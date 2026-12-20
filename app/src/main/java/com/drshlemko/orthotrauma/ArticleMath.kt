@@ -12,7 +12,12 @@ internal data class ArticleForm(
     val title: String, val note: String, val fields: List<ArticleField>,
     val confirm: String = "", val source: String = "", val url: String = ""
 )
-internal data class ArticleAnswer(val value: String, val detail: String, val valid: Boolean = true)
+internal data class OutputBand(val low:Double, val high:Double, val observed:Double) {
+    val scale = maxOf(high,observed)*1.08
+}
+internal data class ArticleAnswer(
+    val value: String, val detail: String, val valid: Boolean = true, val band:OutputBand?=null
+)
 
 internal fun articleForm(id: String, uk: Boolean): ArticleForm {
     fun t(a: String,b: String) = if (uk) a else b
@@ -85,8 +90,8 @@ internal fun articleForm(id: String, uk: Boolean): ArticleForm {
                 ArticleField(t("Діастолічний АТ, мм рт. ст.","Diastolic BP, mmHg"),10.0,200.0,true)),
             source="StatPearls · Mean arterial pressure",url="https://www.ncbi.nlm.nih.gov/books/NBK538226/")
         "polytrauma" -> ArticleForm(t("Транексамова кислота · інфузомат","Tranexamic acid · infusion pump"),
-            t("Дорослі з великою кровотечею або високим ризиком. Тільки друга фаза, 1 г в/в за 8 год. Введіть весь кінцевий об’єм разом із препаратом. Не застосовуйте при зміненій дозі чи для залишку інфузії.",
-              "Adults with major bleeding or high bleeding risk. Second phase only, 1 g IV over 8 h. Enter total prepared volume including drug. Excludes adjusted doses and partially infused bags."),
+            t("Дорослі з великою кровотечею або високим ризиком. Для підтримувальної інфузії введіть кінцевий об’єм разом із препаратом. Не застосовуйте при зміненій дозі чи для залишку інфузії.",
+              "Adults with major bleeding or high bleeding risk. Enter the final maintenance infusion volume including drug. Excludes adjusted doses and partially infused bags."),
             listOf(ArticleField(t("Кінцевий об’єм з 1 г, мл","Final volume containing 1 g, mL"),10.0,1000.0,true)),
             t("Перевірено протипоказання й функцію нирок. Першу дозу 1 г розпочато в межах 3 год від травми і завершено. Друга інфузія ще не розпочата.",
               "Contraindications and renal function checked. Loading dose of 1 g started within 3 h of injury and completed. Maintenance infusion not yet started."),
@@ -140,11 +145,12 @@ internal fun articleResult(id: String,uk: Boolean,raw: List<String>,confirmed: B
                   "No urine collected. Immediately check the catheter, perfusion and fluid overload. Avoid blind fluid escalation.")
                 rate<a -> t("Нижче орієнтира. Переоцініть перфузію та баланс рідини.","Below target. Reassess perfusion and fluid balance.")
                 rate>high -> t("Вище орієнтира. Перевірте баланс і втрати електролітів.","Above target. Review fluid balance and electrolyte losses.")
-                else -> t("У цільовому діяпазоні. Продовжуйте серійний контроль.","Within target. Continue serial assessment.")
+                else -> t("У цільовому діапазоні. Продовжуйте серійний контроль.","Within target. Continue serial assessment.")
             }
             ArticleAnswer("≈ "+f(rate)+" $ml/$hour · "+f(rate/a)+" $ml/$kg/$hour",
                 t("Цільовий діурез ","Urine target ")+f(a)+"–"+f(high)+" $ml/$hour. "+
-                t("Це діурез, не швидкість інфузії.","This is urine output, not the IV fluid rate.")+"\n"+feedback)
+                t("Швидкість інфузії визначайте окремо.","Set the IV fluid rate separately.")+"\n"+feedback,
+                band=OutputBand(a,high,rate))
         }
         "polytrauma" -> ArticleAnswer(f(a/8,3)+" $ml/$hour · 125 $mg/$hour",
             f(a)+" $ml ÷ 8 $hour\n"+t("Лише в/в. Не повторюйте навантажувальну дозу. Перевірте налаштування помпи вдвох.",
@@ -191,7 +197,6 @@ internal fun articleResult(id: String,uk: Boolean,raw: List<String>,confirmed: B
             val dose=values[1]*per
             val strength=values.last()
             val volume=dose/strength
-            val route=if(muscle) t("в/м","IM") else t("в/в","IV")
             val time=when(id) {
                 "pain" -> t("Об’єм для приготування інфузії за 15 хв. Не вводьте болюсно.","Volume to draw up for infusion over 15 min. No IV push.")
                 "adult-iv" -> t("Вводити за ≥60 с.","Administer over ≥60 s.")
@@ -201,10 +206,10 @@ internal fun articleResult(id: String,uk: Boolean,raw: List<String>,confirmed: B
             val result=f(values[1])+" $kg × "+f(per)+" $mg/$kg = "+f(dose,4)+" $mg"
             val micro=(volume*100).roundToInt()
             val display=if(micro<10 || kotlin.math.abs(volume*100-micro)>0.000001)
-                t("Об’єм потребує точности або розведення за локальним протоколом. Не округлюйте самостійно.",
-                  "Volume requires precision or protocol dilution. Do not round independently.")
+                t("Об’єм не можна надійно відобразити з точністю до 0,01 мл. Звірте розведення та шприц за протоколом.",
+                  "Volume requires greater precision or dilution. Verify preparation and syringe against protocol.")
             else f(dose,4)+" $mg ÷ "+f(strength)+" $mg/$ml = "+f(volume)+" $ml"
-            ArticleAnswer(t("Кетамін","Ketamine")+" · "+route+"\n"+result+"\n"+display,
+            ArticleAnswer(t("Кетамін","Ketamine")+" · "+form.title+"\n"+result+"\n"+display,
                 time+" "+t("Звірте дозу й час. Не використовуйте цей розрахунок для повторного введення.",
                   "Cross-check dose and time. Do not use this calculation to redose."))
         }
@@ -234,3 +239,11 @@ internal fun guideCalculation(article:String,section:String):String? = when(arti
     "polytrauma" to "Tranexamic acid in major trauma" -> "polytrauma"
     else -> null
 }
+
+internal fun txaPhases(uk:Boolean) = if(uk) listOf(
+    "Навантаження · 1 г в/в за 10 хв",
+    "Підтримувальна інфузія · 1 г в/в за 8 год"
+) else listOf(
+    "Loading · 1 g IV over 10 min",
+    "Maintenance · 1 g IV over 8 h"
+)

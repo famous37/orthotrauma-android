@@ -56,6 +56,23 @@ class ArticleMathTest {
         assertTrue(check("last","70.01").value.contains("≈100 mL"))
         assertTrue(check("last","80").detail.contains("960 mL"))
     }
+    @Test fun chartCoordinatesUseTheSameUnitsAsTheOutput(){
+        val a=check("crush","120","350","60").band!!
+        assertTrue(a.observed>a.high && a.scale>a.observed)
+        assertEquals(300.0,a.high,0.0)
+        val b=check("crush","70","35","30").band!!
+        assertEquals(b.low,b.observed,0.0)
+        for(uk in listOf(true,false)){
+            assertEquals(2,txaPhases(uk).size)
+            val charts=sedationCharts(uk)
+            assertEquals(2,charts.size)
+            for(chart in charts) for(row in chart.rows){
+                assertTrue(row.low>0 && row.low<=row.high && row.high<=chart.limit)
+            }
+        }
+        assertNull(guideCalculation("spine","Tranexamic acid in major trauma"))
+        assertEquals("crush",guideCalculation("article:crush","Urine output targets and fluid titration"))
+    }
     @Test fun haemodynamicsUrineAndPump(){
         assertTrue(check("spine","120","60").value.contains("80 mmHg"))
         assertFalse(check("spine","80","80").valid)

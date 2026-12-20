@@ -1010,3 +1010,12 @@ figure.sedation-bands{margin-inline:0}
  @keyframes calculation-entry{from{opacity:0;transform:translateY(8px)}}
 }
 @media print{.article-tool{display:none}}
+.txa-steps{display:grid;gap:8px;padding:0;counter-reset:step}
+.txa-steps li{display:flex;gap:12px;align-items:center;counter-increment:step;
+ padding:10px 12px;border-radius:14px;background:var(--panel);font-weight:600}
+.txa-steps li::before{content:counter(step);font-size:1.25rem;color:var(--accent)}
+.txa-steps li:last-child{background:var(--highlight)}
+.calculation-body output .urine-axis{position:relative;height:3px;background:var(--line);margin:20px 9px}
+.urine-axis i,.urine-axis b{position:absolute;top:-3px;height:9px;background:var(--accent)}
+.urine-axis b{width:16px;height:16px;top:-7px;margin-left:-8px;background:var(--text);border:3px solid var(--highlight);border-radius:50%}
+.urine-axis+small{display:block;margin-bottom:10px}

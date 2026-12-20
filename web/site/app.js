@@ -382,7 +382,7 @@ function relatedTools(text,id,fromDuty){
    if(c)links.append(append(link('',(fromDuty?'#duty/calc/':'#calc/')+key,'button'),image(iconMap[key]),c.title));
   }
  }
- if(['dislocations','distal-radius'].includes(id))
+ if(procedureGuide&&['dislocations','distal-radius'].includes(id))
   links.append(append(link('','#procedure/ketamine','button'),image('ic_exam'),t('Кетамін · седація при репозиції','Ketamine · sedation for reduction')));
  if(links.childElementCount)text.append(links);
 }
@@ -696,6 +696,11 @@ function articleTool(...ids){
    function clear(){
     out.replaceChildren();out.hidden=true;
    }
+   if(meta.phases){
+    const list=h('ol',null,'txa-steps');
+    for(const phase of meta.phases)list.append(h('li',phase));
+    form.append(list);
+   }
    form.append(h('p',meta.note,'calculation-note'));
    const fields=meta.fields.map(field=>{
     const input=h(field.options.length?'select':'input');
@@ -726,6 +731,15 @@ function articleTool(...ids){
     const result=api.articleResult(id,lang,fields.map(el=>el.value),confirm.checked);
     clear();out.hidden=false;out.classList.toggle('invalid',!result.valid);
     if(result.valid)out.append(h('strong',result.value));
+    if(result.band){
+     const band=result.band,track=h('span',null,'urine-axis'),target=h('i'),dot=h('b');
+     track.setAttribute('aria-hidden','true');
+     target.style.left=band.low*100+'%';target.style.width=(band.high-band.low)*100+'%';
+     dot.style.left=band.observed*100+'%';
+     append(out,append(track,target,dot),h('small',t(
+      'Смуга — цільовий діурез. Точка — виміряний, мл/год.',
+      'Band shows the urine target. Dot shows measured output in mL/h.')));
+    }
     out.append(h('span',result.detail));
     submit.focus({preventScroll:true});
     out.scrollIntoView({block:'nearest'});
@@ -1495,7 +1509,7 @@ function article(m,id,fromDuty=false){
     goToPart(heading);
    }));
   }
-  const calculation=api.guideCalculation(id,s.title.en);
+  const calculation=api?.guideCalculation?.(id,s.title.en);
   append(text,heading,calculation?articleTool(calculation):null,guideParagraph(s),guideSources(a,s.evidence));
   if(s.figure)appendGuidePlate(text,s.figure);
   if(s.step)for(const study of studies)if(study.afterStep===s.step)appendStudy(text,study);

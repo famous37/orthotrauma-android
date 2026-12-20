@@ -80,6 +80,7 @@ private fun ArticleInputs(id:String,uk:Boolean,source:(String)->Unit) {
     val bring=remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
     val colors=MaterialTheme.colorScheme
     fun clearResult(){ answer=null;confirmed=false }
+    if(id=="polytrauma") TxaPhases(uk)
     Text(form.note,style=MaterialTheme.typography.bodyMedium)
     form.fields.forEachIndexed { i,field ->
         fun change(value:String){
@@ -122,6 +123,7 @@ private fun ArticleInputs(id:String,uk:Boolean,source:(String)->Unit) {
             .background(if(result.valid)colors.primaryContainer else colors.errorContainer,RoundedCornerShape(14.dp))
             .padding(14.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
             if(result.valid)Text(result.value,style=MaterialTheme.typography.titleMedium,color=colors.onPrimaryContainer)
+            result.band?.let { OutputChart(it,uk) }
             Text(result.detail,style=MaterialTheme.typography.bodyMedium,
                 color=if(result.valid)colors.onPrimaryContainer else colors.onErrorContainer)
         }
@@ -159,4 +161,34 @@ internal fun SedationRanges(uk:Boolean) {
              else "RCH · approximate times. Reassess clinically before considering a further dose.",
             style=MaterialTheme.typography.bodySmall,color=palette.onSurfaceVariant)
     }
+}
+
+@Composable
+private fun TxaPhases(uk:Boolean) {
+    val c=MaterialTheme.colorScheme
+    txaPhases(uk).forEachIndexed { i,line ->
+        Row(Modifier.fillMaxWidth().background(if(i==0)c.surfaceVariant else c.primaryContainer,
+            RoundedCornerShape(14.dp)).padding(horizontal=12.dp,vertical=10.dp),
+            verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)){
+            Text((i+1).toString(),style=MaterialTheme.typography.titleLarge,color=c.primary)
+            Text(line,color=if(i==0)c.onSurfaceVariant else c.onPrimaryContainer,
+                style=MaterialTheme.typography.titleSmall)
+        }
+    }
+}
+
+@Composable
+private fun OutputChart(band:OutputBand,uk:Boolean) {
+    val c=MaterialTheme.colorScheme
+    androidx.compose.foundation.Canvas(Modifier.fillMaxWidth().height(30.dp).padding(horizontal=8.dp)){
+        val mid=size.height/2
+        fun point(n:Double)=androidx.compose.ui.geometry.Offset(size.width*(n/band.scale).toFloat(),mid)
+        drawLine(c.onPrimaryContainer.copy(alpha=.25f),point(0.0),point(band.scale),3.dp.toPx())
+        drawLine(c.primary,point(band.low),point(band.high),9.dp.toPx())
+        drawCircle(c.primaryContainer,8.dp.toPx(),point(band.observed))
+        drawCircle(c.onPrimaryContainer,5.dp.toPx(),point(band.observed))
+    }
+    Text(if(uk)"Смуга — цільовий діурез. Точка — виміряний, мл/год."
+         else "Band shows the urine target. Dot shows measured output in mL/h.",
+         style=MaterialTheme.typography.bodySmall,color=c.onPrimaryContainer)
 }

@@ -87,6 +87,8 @@ const html=pathToFileURL(process.argv[2]||'web/OrthoTrauma-1.3.0-offline.html').
     }
     await submit.click();
     assert.match(await out.innerText(),expected,id);
+    if(id==='crush')assert.equal(await out.locator('.urine-axis b').count(),1);
+    if(id==='polytrauma')assert.equal(await dialog.locator('.txa-steps li').count(),2);
     assert.ok(await dialog.locator('.calculation-body').evaluate(e=>e.scrollWidth<=e.clientWidth+1),id+' layout');
     if(capture){
      require('node:fs').mkdirSync('review',{recursive:true});
@@ -115,6 +117,7 @@ const html=pathToFileURL(process.argv[2]||'web/OrthoTrauma-1.3.0-offline.html').
    await run('pain',['36','70','0,2','10'],/14 (мг|mg).*1[.,]4 (мл|mL)/);
    await tabs.nth(2).click();
    assert.equal(await p.locator('.sedation-bands .time-axis').count(),4);
+   await p.locator('.sedation-bands').screenshot({path:'review/timing-'+lang+'-'+theme+'.png',animations:'disabled',style:'header,nav{visibility:hidden}'});
    await run('child-iv',['48','20','1.5','10'],/30 (мг|mg).*3 (мл|mL)/,true);
    await run('child-im',['48','20','50'],/80 (мг|mg).*1[.,]6 (мл|mL)/);
    await tabs.nth(3).click();

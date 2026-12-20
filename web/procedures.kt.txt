@@ -12,6 +12,7 @@ internal fun attachProcedures(api: dynamic) {
         val uk = lang == "uk"
         val form = articleForm(id,uk)
         val o = record()
+        if(id=="polytrauma") o.phases=txaPhases(uk).toTypedArray()
         o.title=form.title
         o.note=form.note
         o.confirm=form.confirm
@@ -30,6 +31,13 @@ internal fun attachProcedures(api: dynamic) {
     api.articleResult = { id: String, lang: String, values: Array<String>, confirmed: Boolean ->
         val result=articleResult(id,lang=="uk",values.toList(),confirmed)
         val o=record()
+        result.band?.let { band ->
+            val range=record()
+            range.low=band.low/band.scale
+            range.high=band.high/band.scale
+            range.observed=band.observed/band.scale
+            o.band=range
+        }
         o.value=result.value
         o.detail=result.detail
         o.valid=result.valid
