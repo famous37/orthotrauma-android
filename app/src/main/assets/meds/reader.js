@@ -99,6 +99,7 @@ globalThis.MedicationReader=(()=>{
     ['compartment',t('Компартмент-синдром','Compartment syndrome'),t('Повторний огляд, тиск, фасціотомія','Serial exams, pressure, fasciotomy'),'pressure'],
     ['arterial-injury',t('Ушкодження артерії','Arterial injury'),t('Кровотеча, ішемія, шунтування','Bleeding, ischaemia, shunting'),'pulse'],
     ['knee-dislocation',t('Вивих коліна','Knee dislocation'),t('Вправлення, судини, нагляд','Reduction, perfusion, observation'),'joint'],
+    ['hip-reduction',t('Вивих стегна','Hip dislocation'),t('Вправлення, КТ і сідничний нерв','Reduction, CT and sciatic nerve'),'joint'],
     ['hip-fracture',t('Перелом стегна','Hip fracture'),t('Проксимальний відділ, операція й ходьба','Proximal femur, surgery, mobilisation'),'bone']
    ]],
    ['hand',t('Кисть','Hand'),t('Травми та інфекції кисті','Hand trauma and infection'),[
@@ -112,6 +113,7 @@ globalThis.MedicationReader=(()=>{
     ['dvt-workup',t('Підозра на ТГВ','Suspected DVT'),t('Wells, D-димер, УЗД','Wells, D-dimer, ultrasound'),'drop'],
     ['pe-workup',t('Підозра на ТЕЛА','Suspected PE'),t('Стабільність і візуалізація','Stability and imaging'),'lung'],
     ['vte-treatment',t('Лікування ВТЕ','VTE treatment'),t('Підтверджений проксимальний ТГВ чи ТЕЛА','Confirmed proximal DVT or PE'),'shield'],
+    ['cast-vte',t('Іммобілізація','Immobilisation'),t('Гіпс, ортез і ризик ВТЕ','Cast, brace and VTE risk'),'shield'],
     ['vte',t('Профілактика ВТЕ','VTE prevention'),t('Травма й ендопротезування','Trauma and arthroplasty'),'clock']
    ]],
    ['ward',t('Відділення','Ward'),t('До та після операції','Perioperative care'),[
@@ -120,10 +122,15 @@ globalThis.MedicationReader=(()=>{
     ['delirium',t('Делірій','Delirium'),t('Гостра зміна поведінки, 4AT','Acute mental status change, 4AT'),'nerve'],
     ['opioid-constipation',t('Закреп при опіоїдах','Opioid constipation'),t('Виключення непрохідности, проносні','Exclude obstruction, review laxatives'),'clock']
    ]],
-   ['joint',t('Суглоби','Joints'),t('Біль і запалення суглоба','Joint pain and inflammation'),[
+   ['joint',t('Суглоби','Joints'),t('Суглоби й метаболічні хвороби кісток','Joints and metabolic bone disease'),[
+    ['lyme-joint',t('Лайм-артрит','Lyme arthritis'),t('Випіт після перорального курсу','Effusion after oral therapy'),'joint'],
+    ['candida-joint',t('Candida-артрит','Candida arthritis'),t('Дренування та зміна препарату','Drainage and step-down'),'heat'],
     ['septic-joint',t('Септичний артрит','Septic arthritis'),t('Пункція, посіви, санація','Aspiration, cultures, washout'),'heat'],
     ['gout-flare',t('Напад подагри','Gout flare'),t('Гострий моноартрит','Acute monoarthritis'),'joint'],
     ['gout-ult',t('Зниження уратів','Urate lowering'),t('Титрування й контроль','Titration and monitoring'),'drop'],
+    ['spine-fragility',t('Перелом хребця','Vertebral fracture'),t('Профілактика після менопаузи','Postmenopausal prevention'),'bone'],
+    ['denosumab-exit',t('Відміна деносумабу','Stopping denosumab'),t('Пропуск ін’єкції чи перехід','Missed injection or transition'),'clock'],
+    ['paget-bone',t('Хвороба Педжета','Paget disease'),t('Кістковий біль, ремоделювання','Bone pain and remodelling'),'bone'],
     ['hip-oa',t('Коксартроз','Hip osteoarthritis'),t('Функція й ендопротезування','Function and arthroplasty'),'joint'],
     ['knee-oa',t('Гонартроз','Knee osteoarthritis'),t('Вправи, знеболення, ендопротезування','Exercise, pain relief, arthroplasty'),'joint']
    ]],
@@ -135,6 +142,10 @@ globalThis.MedicationReader=(()=>{
     ['osteomyelitis',t('Остеомієліт','Osteomyelitis'),t('Збудник і лікування','Pathogen and therapy'),'bone'],
     ['native-spine',t('Спондилодисцит','Spondylodiscitis'),t('Біопсія, декомпресія, антибіотики','Biopsy, decompression, antibiotics'),'bone'],
     ['gonococcal-joint',t('Гонококовий артрит','Gonococcal arthritis'),t('Дисемінація та санація','Dissemination and drainage'),'joint'],
+    ['dair-acute',t('DAIR','DAIR'),t('Гостра інфекція ендопротеза','Acute prosthetic joint infection'),'joint'],
+    ['candida-bone',t('Candida у кістці','Candida in bone'),t('Біопсія, санація та тривалість','Biopsy, surgery and duration'),'bone'],
+    ['dfi-mrsa',t('Стопа · MRSA','Foot · MRSA'),t('Додаткове покриття, моніторинг','Add-on coverage and monitoring'),'foot'],
+    ['clostridial-muscle',t('Міонекроз','Myonecrosis'),t('Клостридії, невідкладна ревізія','Clostridia, immediate exploration'),'cross'],
     ['cellulitis-limb',t('Целюліт і бешиха','Cellulitis and erysipelas'),t('Негнійна інфекція кінцівки','Nonpurulent limb infection'),'heat'],
     ['cellulitis-prevention',t('Рецидиви бешихи','Recurrent cellulitis'),t('Лімфедема й профілактика','Lymphoedema and prevention'),'shield']
    ]],
@@ -232,6 +243,21 @@ globalThis.MedicationReader=(()=>{
    crush:['crush-k','compartment','arterial-injury'],haemorrhage:['arterial-injury','reversal'],
    'open-fracture':['compartment','arterial-injury','tetanus','fri'],reversal:['haemorrhage','vte-treatment']
   });
+  const extensions={
+   'dfi-mrsa':['dfi','dfo','dfpad','nsti'], 'lyme-joint':['septic-joint','gonococcal-joint','gout-flare'],
+   'candida-joint':['septic-joint','candida-bone','pji'], 'candida-bone':['osteomyelitis','native-spine'],
+   'clostridial-muscle':['nsti','gas-fasciitis','compartment'], 'dair-acute':['pji','fri','decolonisation'],
+   'cast-vte':['vte','ankle-fracture','dvt-workup','pe-workup'], 'hip-reduction':['hip-fracture','sedation','arterial-injury'],
+   'spine-fragility':['secondary-prevention','hip-fracture'], 'denosumab-exit':['secondary-prevention','spine-fragility'],
+   'paget-bone':['hip-oa','secondary-prevention']
+  };
+  // Keep each new decision linked in both directions, including from existing content.
+  for(const [key,others] of Object.entries(extensions))for(const other of others){
+   for(const [a,b] of [[key,other],[other,key]]){
+    if(!branches[a])branches[a]=[];
+    if(!branches[a].includes(b))branches[a].push(b);
+   }
+  }
   function icon(key){
    const paths={
     pressure:'M4 3v18M20 3v18M1 12h8l-3-3m3 3-3 3m17-3h-8l3-3m-3 3 3 3',
@@ -355,7 +381,7 @@ globalThis.MedicationReader=(()=>{
    const scale=measures[a.id];
    if(scale)actions.append(go(brief[scale],'t/'+scale+'/'+a.id));
    if(cards.has(a.id)&&via!=='diabetes')actions.append(go(dmTitle,'diabetes'));
-   if(['dfi','dfo'].includes(a.id))actions.append(go(t('Оцінити за IWGDF/IDSA','Grade by IWGDF/IDSA'),'t/dfi/'+a.id));
+   if(['dfi','dfo','dfi-mrsa'].includes(a.id))actions.append(go(t('Оцінити за IWGDF/IDSA','Grade by IWGDF/IDSA'),'t/dfi/'+a.id));
    if(['dfu','dfpad'].includes(a.id))actions.append(go(t('Зміна площі виразки','Ulcer area change'),'t/ulcer/'+a.id));
    if(a.drugs.length)actions.append(btn(t('До схем лікування','View regimens'),()=>{
     const section=root.querySelector('.rx-regimens');
@@ -378,7 +404,15 @@ globalThis.MedicationReader=(()=>{
    if(a.drugs.length){
     const head=h2(t('Пов’язані схеми','Related regimens'));
     head.className='rx-regimens';head.tabIndex=-1;
+    const antifungal=t('Флуконазол від початку або один ехінокандин із наступним переходом на флуконазол за чутливістю. Тривалість залежить від локалізації.','Initial fluconazole or one echinocandin followed by fluconazole if susceptible. Duration depends on the infected site.');
     const advice={
+     'candida-bone':antifungal,'candida-joint':antifungal,
+     'dfi-mrsa':t('Оберіть один додатковий препарат з урахуванням посіву та можливости моніторингу. Базовий спектр забезпечте окремо.','Choose one add-on guided by cultures and monitoring capacity. Provide background coverage separately.'),
+     'clostridial-muscle':t('Обидва препарати застосовують разом після підтвердження збудника.','Use both agents together after pathogen confirmation.'),
+     'lyme-joint':t('Спочатку оберіть один із трьох пероральних варіантів. В/в схема призначена для мінімальної відповіді.','Start with one of three oral options. Reserve the IV regimen for minimal response.'),
+     'dair-acute':t('Початковий в/в препарат обирають за чутливістю. Наступна пара — приклад комбінації проти чутливих стафілококів.','Select initial IV therapy by susceptibility. The second pair is an example combination for susceptible staphylococci.'),
+     'spine-fragility':t('Оцініть ризик перелому стегна, ВТЕ й можливість наступного антирезорбтивного лікування. Форми ібандронату взаємовиключні.','Assess hip fracture risk, VTE and follow-on antiresorptive options. Use only one ibandronate formulation.'),
+     'paget-bone':t('Один бісфосфонат на курс. Відокремлено від схем лікування остеопорозу.','Choose one bisphosphonate. These regimens are specific to Paget disease.'),
      'native-spine':t('Виберіть одну схему за збудником і чутливістю. Стандартні дози передбачають збережену функцію нирок. При MRSA або культуронегативній інфекції потрібен окремий режим.','Select one regimen by isolate and susceptibility. Standard doses assume preserved renal function. MRSA or culture-negative disease requires a separate regimen.'),
      'crush-k':t('Обидва засоби доповнюють невідкладне лікування. Дози кальцію й інсуліну з глюкозою наведено разом із моніторингом у кроках 2–4.','Both drugs are adjuncts. Steps 2–4 give calcium and insulin–glucose dosing with required monitoring.'),
      'gas-fasciitis':t('Обидва препарати разом при підтвердженому GAS. Перегляньте терапію за результатами всіх глибоких посівів.','Combine both for confirmed GAS. Review therapy against all deep cultures.'),
@@ -426,7 +460,7 @@ globalThis.MedicationReader=(()=>{
      flucloxacillin:t('Легка інфекція','Mild infection'),
      'amoxicillin-clavulanate':t('Помірна інфекція','Moderate infection'),
      ceftriaxone:t('Помірна або тяжка · комбінація','Moderate or severe · combination'),
-     'piperacillin-tazobactam':t('За ризику Pseudomonas або MRSA','Pseudomonas or MRSA risk')
+     'piperacillin-tazobactam':t('Ризик Pseudomonas','Pseudomonas risk'),linezolid:t('Додаткове покриття MRSA','Additional MRSA cover')
     };
     const organisms={
      oxacillin:'MSSA','penicillin-g':t('β-гемолітичні стрептококи','Beta-haemolytic streptococci'),
@@ -434,6 +468,13 @@ globalThis.MedicationReader=(()=>{
     };
     for(const key of a.drugs){
      if(a.id==='native-spine'&&organisms[key])root.append(E('h3',organisms[key],'rx-group-title'));
+     const phases={
+      'dair-acute':{cefazolin:t('Початкова терапія за посівом','Culture-directed induction'),rifampicin:t('Пероральна комбінація','Oral combination')},
+      'lyme-joint':{doxycycline:t('Перший курс · один препарат','Initial course · choose one'),ceftriaxone:t('Мінімальна відповідь','Minimal response')},
+      'candida-joint':{fluconazole:t('Азол','Azole'),micafungin:t('Індукція · один препарат','Induction · choose one')},
+      'candida-bone':{fluconazole:t('Азол','Azole'),micafungin:t('Індукція · один препарат','Induction · choose one')}
+     };
+     if(phases[a.id]?.[key])root.append(E('h3',phases[a.id][key],'rx-group-title'));
      const d=drugs.find(x=>x.id===key);
      if(d){
       if(a.id==='dfi'&&groupTitles[key])root.append(E('h3',groupTitles[key],'rx-group-title'));
@@ -464,45 +505,92 @@ globalThis.MedicationReader=(()=>{
    const ages={adult:t('Дорослі','Adults'),child:t('Діти','Children'),neonate:t('Новонароджені','Neonates'),infant:t('Немовлята','Infants'),all:t('За показанням','By indication')};
    const doseStart=h2(t('Дози за показаннями','Doses by indication'));
    doseStart.className='rx-dose-start';doseStart.tabIndex=-1;root.append(doseStart);
-   let patient=null;
-   const controls=[],panels=[];
-   const fits=(q,p)=>{
-    if(!p)return true;
-    if(q.age==='all'&&!q.calc&&id==='paracetamol'&&p.kg<=50)return false;
-    if(p.months<(previous?.minMonths??0)||p.months>=(previous?.maxMonths??1560))return false;
-    if(q.calc)return M.eligible(q.calc,p);
-    return q.age==='all'||(q.age==='adult'?p.months>=216:q.age==='neonate'?p.days!=null:q.age==='infant'?p.months<12:p.months<216);
+   const routeName=r=>uk?r.split('/').map(k=>routes[k]||k).join(' / '):r==='Neb'?'Nebulised':r;
+   let patient=null,partial=false,selected='',query='',recheck=()=>{};
+   const controls=[],panels=[],filterButtons=[];
+   const auto=doses.some(q=>q.calc);
+   const fits=(q,p)=>!partial&&(!p||M.fits(q,p,previous))&&
+    (!selected||q.route.split('/').includes(selected))&&match(query,q.for,q.route,routeName(q.route),ages[q.age]);
+   const summary=E('div',null,'rx-dose-count');
+   summary.setAttribute('role','status');
+   const clearResults=()=>{
+    for(const x of controls){
+     if(x.rate)x.rate.value='';
+     x.tick.checked=false;x.run.disabled=true;x.result.replaceChildren();
+    }
    };
-   if(doses.some(q=>q.calc)){
+   const repaint=()=>{
+    let visible=0;
+    for(const {q,panel} of panels){
+     panel.hidden=!fits(q,patient);
+     if(!panel.hidden)visible++;
+    }
+    for(const {q,box} of controls)box.hidden=!patient||!fits(q,patient);
+    for(const [button,key] of filterButtons)button.setAttribute('aria-pressed',String(key===selected));
+    summary.textContent=partial?t('Заповніть коректні дані або очистіть поля.','Complete valid inputs or clear the fields.'):
+     visible?t('Видимі схеми · ','Visible regimens · ')+visible+' / '+doses.length:
+     t('Збігів немає. Звірте вік, масу, додаткові поля й фільтри.','No matches. Review age, weight, required inputs and filters.');
+    summary.classList.toggle('rx-empty',!visible);
+   };
+   const filter=E('div',null,'rx-dose-filter'),keys=[...new Set(doses.flatMap(q=>q.route.split('/')))];
+   let search;
+   const resetFilters=()=>{
+    selected='';query='';if(search)search.value='';clearResults();recheck();repaint();
+   };
+   if(doses.length>=3||doses.length>1&&keys.length>1){
+    if(doses.length>=3){
+     search=E('input');search.type='search';search.autocomplete='off';
+     search.placeholder=t('Показання або вікова група','Indication or age group');
+     search.setAttribute('aria-label',search.placeholder);
+     search.oninput=()=>{query=search.value;clearResults();recheck();repaint()};
+     filter.append(search);
+    }
+    if(keys.length>1){
+     const strip=E('div',null,'rx-route');strip.setAttribute('role','group');
+     strip.setAttribute('aria-label',t('Шлях введення','Route'));
+     for(const key of ['',...keys]){
+      const b=btn(key?routeName(key):t('Усі','All'),()=>{selected=key;clearResults();recheck();repaint()});
+      b.dataset.route=key;strip.append(b);filterButtons.push([b,key]);
+     }
+     filter.append(strip);
+    }
+    add(filter,add(E('div',null,'rx-line'),summary,btn(t('Скинути фільтри','Reset filters'),resetFilters,'rx-reset')));
+    root.append(filter);
+   }
+   if(auto||doses.some(q=>q.limits)){
     const grid=add(E('div',null,'rx-fields'),input('scale',t('Вік у','Age in'),{days:t('днях · 0–27','days · 0–27'),months:t('місяцях · 1–215','months · 1–215'),years:t('роках · від 1','years · from 1')}),input('age',t('Повний вік','Completed age')),input('kg',t('Маса, кг','Weight, kg')));
     if(id==='pcc')grid.append(input('inr',t('МНВ до введення','Pre-treatment INR')));
     if(id==='apixaban')grid.append(input('day',t('День лікування апіксабаном','Apixaban treatment day')));
     const form=add(E('form'),grid);form.onsubmit=e=>e.preventDefault();
     const note=muted(t('Вкажіть вік і масу. Для дітей до 2 років використовуйте дні або місяці.','Enter age and weight. Under age 2 use days or months.'));
-    const reset=btn(t('Очистити','Clear'),()=>{form.reset();refresh()});
+    note.setAttribute('aria-live','polite');
+    const reset=btn(t('Очистити','Clear'),()=>{form.reset();resetFilters()});
     const refresh=()=>{
      const data=Object.fromEntries(new FormData(form));
      patient=M.patient(data.kg,data.age,data.scale,data.inr,data.day);
-     const ok=patient&&controls.some(x=>fits(x.q,patient));
-     for(const {q,panel} of panels)panel.hidden=!fits(q,patient);
-     note.textContent=ok?t('Відбір за віком і масою. Перед розрахунком звірте показання, протипоказання й потребу в корекції дози.','Filtered by age and weight. Verify indication, contraindications and dose adjustments before calculating.'):
-       patient?t('Немає автоматичної схеми для цього віку й маси. Не екстраполюйте інші дози.','No automated regimen for this age and weight. Do not extrapolate.'):
-       t('Перевірте вік і масу. До 1 місяця автоматичний розрахунок обмежений першими 28 днями.','Enter a valid age and weight. Before one month, calculations are limited to the first 28 days.');
+     const started=Object.values(data).some(v=>v!=='');
+     partial=started&&!patient;
+     repaint();clearResults();
+     const visible=patient&&doses.some(q=>fits(q,patient));
+     note.textContent=!started?t('Без фільтра показано довідкові схеми. До 2 років вводьте вік у днях чи місяцях.','Unfiltered schedules are for reference. Under 2 years enter age in days or months.'):
+      partial?t('Перевірте одиницю віку, вік і масу. До 1 місяця доступні лише дні 0–27.','Check age unit, age and weight. Before 1 month only days 0–27 are supported.'):
+      !visible?t('Немає схеми за введеними даними. Не екстраполюйте інші дози.','No regimen matches these inputs. Do not extrapolate.'):
+      t('Відбір за віком і масою. Окремо звірте показання, функцію органів та інші обмеження.','Age and weight filter. Check indication, organ function and other restrictions separately.');
      for(const x of controls){
-      x.box.hidden=!patient||!fits(x.q,patient);
-      if(x.rate)x.rate.value='';
-      x.tick.checked=false;x.run.disabled=true;x.result.replaceChildren();
       x.confirm.textContent=(patient?f(patient.kg)+t(' кг · ',' kg · ')+data.age+' '+({days:t('дн.','d'),months:t('міс.','mo'),years:t('р.','yr')})[data.scale]+' · ':'')+(patient?.days!=null?t('Доношений новонароджений. Перевірено вік, показання та обмеження.','Term newborn. Age, indication and restrictions verified.'):
        t('Звірено показання, вік, масу, функцію органів та обмеження схеми.','Indication, age, weight, organ function and regimen restrictions verified.'));
      }
     };
     form.oninput=e=>{if(e.target.name==='scale')form.elements.namedItem('age').value='';refresh()};
-    root.append(block(add(E('div',null,'rx-line'),h2(t('Розрахунок за масою','Weight-based calculation')),reset),form,note));
+    recheck=refresh;
+    root.append(block(add(E('div',null,'rx-line'),h2(auto?t('Розрахунок за масою','Weight-based calculation'):t('Відбір за віком і масою','Age and weight filter')),reset),form,note));
    }
    for(const q of doses){
-    const route=uk?q.route.split('/').map(r=>routes[r]||r).join(' / '):q.route==='Neb'?'Nebulised':q.route;
+    const route=routeName(q.route);
     const panel=block(E('small',[ages[q.age],route].join(' · '),'rx-kicker'),h2(L(q.for)),p(L(q.dose)));
+    panel.classList.add('rx-regimen');
     panels.push({panel,q});
+    if(q.specialistSchedule)panel.append(muted(t('Вагова схема під моніторингом. Перевірте масу для розрахунку, ниркову функцію та етап лікування.','Monitored weight-based regimen. Verify dosing weight, renal function and treatment phase.')));
     if(q.calc){
      const c=q.calc;
      const rateLabel=c.perMax?input('prescribed',t('Призначена початкова доза, ','Prescribed initial dose, ')+(c.unit==='mcg'?t('мкг/кг','mcg/kg'):t('мг/кг','mg/kg'))):null;
@@ -512,7 +600,7 @@ globalThis.MedicationReader=(()=>{
      const confirm=E('span');
      const result=E('output');result.setAttribute('aria-live','polite');
      const run=btn(t('Розрахувати дозу','Calculate dose'),()=>{
-      const dose=M.dose(c,patient,tick.checked,rate?.value);
+      const dose=M.dose(c,patient,tick.checked&&fits(q,patient),rate?.value);
       if(!dose){
        result.replaceChildren(warn(t('Доза поза межами схеми. Звірте одиниці та дозу на кг.','Dose outside regimen limits. Verify units and dose per kg.')));
        return;
@@ -526,6 +614,8 @@ globalThis.MedicationReader=(()=>{
       result.replaceChildren(E('strong',prefix+amount+' · '+route+volume+component),E('small',L(d.name)),
        E('small',equation+(c.roundToTenth?t(' · округлено до 0,1 мг',' · rounded to 0.1 mg'):'')+(dose.capped?t(' · застосовано максимальну дозу',' · capped at maximum'):'')+
        (!c.bands&&c.cap==null&&!c.totalPer&&!c.ceiling?t(' · окрему верхню межу не задано',' · no separate cap applied'):'') ));
+      if(dose.daily)result.append(E('small',t('За 24 год при незмінній схемі · ','In 24 h at this schedule · ')+f(dose.daily)+' '+unit+
+       t(' · звичайна емпірична межа ',' · usual empirical limit ')+f(c.usualDayMax)+' '+unit+t('. Корекція за AUC та функцією нирок.','. Adjust by AUC and renal function.')));
       if(dose.maintenance)result.append(E('small',t('Далі інфузія · ','Then infuse · ')+f(dose.maintenance)+t(' мг/год',' mg/h')));
       if(c.infusionPerMinute)result.append(E('small',t('Інфузія · ','Infusion · ')+f(patient.kg*c.infusionPerMinute)+t(' мл/хв. Загальна межа з болюсами · ',' mL/min. Total limit including boluses · ')+f(patient.kg*c.totalPer)+t(' мл',' mL')));
       result.scrollIntoView({block:'nearest'});
@@ -540,10 +630,16 @@ globalThis.MedicationReader=(()=>{
      const tool=tools.find(a=>a[0]===q.manual.split('/')[0]);
      panel.append(row(t('Розрахунок дози або швидкости введення','Dose or infusion rate calculation'),'t/'+q.manual,tool[1]));
     }
-    const source=E('a',t('Джерело ','Source ')+(q.ref+1),'rx-ref');
-    source.href=d.refs[q.ref][1];source.rel='noopener noreferrer';if(!window.rxNative)source.target='_blank';
-    panel.append(source);root.append(panel);
+    const evidence=E('div',null,'rx-evidence');
+    for(const ix of [q.ref,...(q.support||[])]){
+     const [label,url]=d.refs[ix];
+     const a=E('a',label,ix===q.ref?'rx-ref':'rx-support');
+     a.href=url;a.rel='noopener noreferrer';if(!window.rxNative)a.target='_blank';
+     evidence.append(a);
+    }
+    panel.append(evidence);root.append(panel);
    }
+   recheck();repaint();
    const related={lidocaine:'local',enoxaparin:'renal',cefazolin:'redose',clindamycin:'redose',rivaroxaban:'xa',edoxaban:'xa',apixaban:'xa',
     oxycodone:'mme',morphine:'mme',hydromorphone:'mme',dexamethasone:'steroid',methylprednisolone:'steroid',prednisolone:'steroid',hydrocortisone:'steroid'}[id];
    if(previous)root.append(row(t('Повна картка препарату','Full drug monograph'),'d/'+id));
@@ -583,17 +679,17 @@ globalThis.MedicationReader=(()=>{
   query.setAttribute('aria-label',query.placeholder);
   const prop=protocolList?'proto':'search';query.value=state[prop]||'';
   const categories={
-   ortho:[...pathways.keys()],hand:['scaphoid','distal-radius','bite-hand','flexor-sheath','flexor-tendon'],clot:['dvt-workup','pe-workup','vte-treatment','vte','reversal'],ward:['hip-fracture','delirium','opioid-constipation','ponv','multimodal-analgesia','dmperi'],joint:['hip-oa','gonococcal-joint','gout-flare','gout-ult','knee-oa','septic-joint','pji'],
-   infection:['native-spine','gas-fasciitis','vibrio-wound','gonococcal-joint','pyomyositis','cellulitis-limb','cellulitis-prevention','bite-hand','flexor-sheath','decolonisation','open-fracture','surgical-prophylaxis','osteomyelitis','fri','pji','septic-joint','nsti','dfi','dfo'],
-   urgent:['crush-k','gas-fasciitis','vibrio-wound','acute-soft-pain','ankle-fracture','distal-radius','compartment','arterial-injury','knee-dislocation','pe-workup','dvt-workup','delirium','flexor-sheath','haemorrhage','crush','nsti','anaphylaxis','last','opioid-overdose','reversal','hypo','dka'],
-   surgery:['distal-radius','ankle-fracture','scaphoid','decolonisation','ponv','hip-fracture','surgical-prophylaxis','multimodal-analgesia','sedation','vte','reversal','dmperi'],
-   prevention:['cellulitis-prevention','decolonisation','tetanus','rabies','secondary-prevention','dfprevent','vte'],diabetes:[...cards.keys()]
+   ortho:[...pathways.keys()],hand:['scaphoid','distal-radius','bite-hand','flexor-sheath','flexor-tendon'],clot:['cast-vte','dvt-workup','pe-workup','vte-treatment','vte','reversal'],ward:['hip-fracture','delirium','opioid-constipation','ponv','multimodal-analgesia','dmperi'],joint:['hip-reduction','lyme-joint','dair-acute','candida-joint','hip-oa','gonococcal-joint','gout-flare','gout-ult','knee-oa','septic-joint','pji'],
+   infection:['dfi-mrsa','candida-bone','candida-joint','dair-acute','clostridial-muscle','lyme-joint','native-spine','gas-fasciitis','vibrio-wound','gonococcal-joint','pyomyositis','cellulitis-limb','cellulitis-prevention','bite-hand','flexor-sheath','decolonisation','open-fracture','surgical-prophylaxis','osteomyelitis','fri','pji','septic-joint','nsti','dfi','dfo'],
+   urgent:['hip-reduction','clostridial-muscle','crush-k','gas-fasciitis','vibrio-wound','acute-soft-pain','ankle-fracture','distal-radius','compartment','arterial-injury','knee-dislocation','pe-workup','dvt-workup','delirium','flexor-sheath','haemorrhage','crush','nsti','anaphylaxis','last','opioid-overdose','reversal','hypo','dka'],
+   surgery:['dair-acute','hip-reduction','distal-radius','ankle-fracture','scaphoid','decolonisation','ponv','hip-fracture','surgical-prophylaxis','multimodal-analgesia','sedation','vte','reversal','dmperi'],
+   bone:['secondary-prevention','spine-fragility','denosumab-exit','paget-bone'],prevention:['spine-fragility','denosumab-exit','cast-vte','cellulitis-prevention','decolonisation','tetanus','rabies','secondary-prevention','dfprevent','vte'],diabetes:[...cards.keys(),'dfi-mrsa']
   };
   const group=input('group','',protocolList?{
    ortho:orthoTitle,hand:t('Кисть','Hand'),clot:t('Тромбоз і ТЕЛА','DVT and PE'),ward:t('Відділення','Ward'),joint:t('Суглоби','Joints'),
-   diabetes:dmTitle,urgent:t('Невідкладні стани','Emergencies'),infection:t('Інфекції','Infections'),
+   bone:t('Метаболізм кістки','Bone metabolism'),diabetes:dmTitle,urgent:t('Невідкладні стани','Emergencies'),infection:t('Інфекції','Infections'),
    surgery:t('Операційна','Perioperative care'),prevention:t('Профілактика','Prevention')
-  }:{ward:t('Кишківник','Bowel care'),diabetes:t('Глікемія й рідини','Glucose and fluids'),'pain':t('Біль','Pain'),antibiotics:t('Антибіотики','Antibiotics'),hemostasis:t('Гемостаз і тромбоз','Haemostasis and thrombosis'),emergency:t('Анестезія і невідкладна допомога','Anaesthesia and emergencies'),bone:t('Кістка та запалення','Bone and inflammation'),prevention:t('Профілактика','Prevention')}).lastChild;
+  }:{ward:t('Кишківник','Bowel care'),diabetes:t('Глікемія й рідини','Glucose and fluids'),'pain':t('Біль','Pain'),antibiotics:t('Протимікробні засоби','Antimicrobials'),hemostasis:t('Гемостаз і тромбоз','Haemostasis and thrombosis'),emergency:t('Анестезія і невідкладна допомога','Anaesthesia and emergencies'),bone:t('Кістка та запалення','Bone and inflammation'),prevention:t('Профілактика','Prevention')}).lastChild;
   const groupKey=protocolList?'clinicalGroup':'group',savedKey=protocolList?'savedProtocols':'saved';
   group.firstChild.textContent=t('Усі групи','All groups');group.value=state[groupKey]||'';
   group.setAttribute('aria-label',t('Група','Group'));

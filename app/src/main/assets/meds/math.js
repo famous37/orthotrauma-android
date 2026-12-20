@@ -28,6 +28,18 @@ globalThis.RxMath=(()=>{
    p.months>=c.minMonths && p.months<c.maxMonths && p.kg>=c.minKg && p.kg<=c.maxKg &&
    (p.days===null||c.neonatal===true&&p.days>=(c.minDays??0)&&p.days<=(c.maxDays??27));
  }
+ // Static schedules often have narrower age and weight limits than the tab label.
+ // Matching here never infers high-risk conditions (e.g. ASA status or CrCl).
+ function fits(q,p,scope){
+  if(!p||!q||!Number.isFinite(p.kg)||!Number.isFinite(p.months))return false;
+  if(p.months<(scope?.minMonths??0)||p.months>=(scope?.maxMonths??1560))return false;
+  if(q.calc)return eligible(q.calc,p);
+  const l=q.limits||{};
+  const age=q.age==='all'||q.age==='adult'&&p.months>=216||q.age==='neonate'&&p.days!=null||
+   q.age==='infant'&&p.months<12||q.age==='child'&&p.months<216;
+  return age&&p.months>=(l.minMonths??0)&&p.months<(l.beforeMonths??1560)&&
+   p.kg>=(l.minKg??0)&&p.kg>(l.overKg??0)&&p.kg<(l.underKg??Infinity);
+ }
  function dose(c,p,confirmed,rate){
   if(!confirmed||!eligible(c,p))return null;
   if(c.bands){
@@ -41,6 +53,11 @@ globalThis.RxMath=(()=>{
   const raw=per*p.kg, limited=Math.min(raw,c.cap??Infinity);
   const amount=c.roundToTenth?Math.round((limited+Number.EPSILON)*10)/10:limited;
   const maintenance=c.maintenancePerHour?Math.min(c.maintenanceLimit,c.maintenancePerHour*p.kg):null;
+  if(c.dayDoses){
+   const daily=amount*c.dayDoses;
+   if(!Number.isInteger(c.dayDoses)||c.dayDoses<=0||!(c.usualDayMax>0)||daily>c.usualDayMax)return null;
+   return {amount,per,capped:limited<raw,unit:c.unit,maintenance,daily};
+  }
   return {amount,per,capped:limited<raw,unit:c.unit,maintenance};
  }
  function time(start,hours){
@@ -142,5 +159,5 @@ globalThis.RxMath=(()=>{
    }
   }catch(e){if(e instanceof RangeError)return null;throw e}
  }
- return {num,patient,eligible,dose,time,compute};
+ return {num,patient,eligible,fits,dose,time,compute};
 })();

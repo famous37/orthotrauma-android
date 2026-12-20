@@ -32,7 +32,7 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   }
   const l=q=>page.locator(q);
   await l('.rx-row').first().waitFor();
-  assert.equal(await l('.rx-row').count(),130);
+  assert.equal(await l('.rx-row').count(),140);
   // Test actual deep links, radio labels, input reset, translated search and context isolation.
   const captureOrtho=async name=>{
    if(!native&&require('node:fs').existsSync('review'))
@@ -41,9 +41,9 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   await l('.rx-feature[href="#meds/ortho"]').tap();
   await l('.rx-ortho').waitFor();
   await captureOrtho('triage');
-  assert.equal(await l('.rx-ortho .rx-tile').count(),36);
+  assert.equal(await l('.rx-ortho .rx-tile').count(),47);
   await l('.rx-sections button').nth(6).tap();
-  assert.equal(await l('.rx-ortho .rx-tile').count(),9);
+  assert.equal(await l('.rx-ortho .rx-tile').count(),13);
   await l('.rx-ortho input').fill('Lokelma');
   assert.equal(await l('.rx-ortho .rx-tile').count(),1);
   await l('a[href="#meds/p/crush-k/ortho"]').tap();
@@ -148,11 +148,11 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   // Both tabs have a diabetes option. Wait for the protocol filter to replace the drug filter.
   await l('.rx-tabs a[aria-current=page][href="#meds/protocols"]').waitFor();
   await l('select[name=group]').selectOption('diabetes');
-  assert.equal(await l('.rx-row').count(),10);
+  assert.equal(await l('.rx-row').count(),11);
   await l('.rx input[type=search]').fill('шарко');
   assert.equal(await l('.rx-row').count(),1);
   await l('.rx-reset').tap();
-  assert.equal(await l('.rx-row').count(),60);
+  assert.equal(await l('.rx-row').count(),71);
   if(!native){
    await l('#nav a[href="#home"]').tap();
    const q=l('main[data-view=home] input[type=search]');
@@ -188,7 +188,7 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   await l('.rx input[type=search]').fill('');
   await l('a[href="#meds/protocols"]').tap();
   await l('a[href="#meds/p/open-fracture"]').waitFor();
-  assert.equal(await l('.rx-row').count(),60);
+  assert.equal(await l('.rx-row').count(),71);
   await l('a[href="#meds/p/open-fracture"]').tap();
   await l('.rx-legend button').nth(1).tap();
   assert.ok(await l('.rx-map i').isVisible());
@@ -212,6 +212,12 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   assert.doesNotMatch(await page.evaluate(()=>JSON.stringify(localStorage)),/24[,.]5/);
   await l('.rx-back').tap();
   await l('.rx-map').waitFor();
+  await l(".rx-back").tap();
+  await l('.rx-tabs a[href="#meds"]').last().tap();
+  await l('.rx-row[href="#meds/d/cefuroxime"]').tap();
+  await l('.rx-route [data-route=PO]').tap();
+  await l('.rx-dose-start').evaluate(el=>el.scrollIntoView({block:'start'}));
+  await captureOrtho('dose-filter');
   const faults=await page.evaluate(language=>{
    const failures=[],host=document.querySelector('.rx').parentElement;
    const {drugs,protocols}=medCatalog;
@@ -240,6 +246,33 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
     if(!host.querySelector('.rx-caution-label')||!host.querySelector('.rx-warn').textContent.includes(d.avoid[language==='uk'?0:1]))failures.push('precautions '+d.id);
     if(host.querySelectorAll('.rx-ref').length!==d.doses.length||host.querySelector('.rx-confirm')?.offsetWidth)failures.push(d.id);
    }
+   const field=(key,v)=>{
+    const i=host.querySelector('form [name='+key+']');
+    i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}));
+   };
+   const panelText=()=>[...host.querySelectorAll('.rx-regimen:not([hidden])')].map(el=>el.textContent).join(' ');
+   paint('d/fentanyl');
+   field('scale','years');field('age','65');field('kg','70');
+   if(!panelText().includes('≥65')||panelText().includes('18–64'))failures.push('fentanyl age');
+   field('age','64');
+   if(!panelText().includes('18–64')||panelText().includes('≥65'))failures.push('age correction');
+   field('kg','');
+   if(panelText())failures.push('incomplete data leaks dose');
+   paint('d/cefuroxime');
+   host.querySelector('[data-route=PO]').click();
+   if(host.querySelectorAll('.rx-regimen:not([hidden])').length!==1||!panelText().includes('500'))failures.push('oral axetil');
+   host.querySelector('[data-route=IV]').click();
+   if(/axetil|аксетил/i.test(panelText()))failures.push('IV formulation');
+   paint('d/cefazolin');
+   field('scale','years');field('age','8');field('kg','25');
+   const visible=host.querySelector('.rx-regimen:not([hidden])');
+   visible.querySelector('input[type=checkbox]').click();visible.querySelector('.rx-primary').click();
+   if(!visible.querySelector('output').textContent)failures.push('pre-filter calculation');
+   const filter=host.querySelector('.rx-dose-filter input');
+   filter.value='unmatched';filter.dispatchEvent(new Event('input',{bubbles:true}));
+   if(panelText()||visible.querySelector('output').textContent||visible.querySelector(':checked'))failures.push('stale filtered dose');
+   host.querySelector('.rx-dose-filter .rx-reset').click();
+   if(!panelText()||visible.querySelector('output').textContent)failures.push('filter restore');
    for(const p of protocols){
     paint('p/'+p.id);fit(p.id);
     if(p.id==='native-spine'&&host.querySelectorAll('.rx-group-title').length!==4)failures.push('NVO groups');
@@ -283,7 +316,7 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   await l('[name=stock]').fill('0');
   assert.equal(await l('.rx output:visible').count(),0);
   assert.deepEqual(errors,[]);
-  console.log('PASS',native?'Android assets in Chrome':'Offline browser',lang,theme,width,height,font+'%', '207 screens, linked doses and touch workflow');
+  console.log('PASS',native?'Android assets in Chrome':'Offline browser',lang,theme,width,height,font+'%', '228 screens, linked doses and touch workflow');
   await page.close();
  }
 }

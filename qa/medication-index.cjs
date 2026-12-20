@@ -20,14 +20,14 @@ for(const [i,[key,name,scope,fields,format,formula,refs]] of uk.entries()){
  out.push('### '+name+' / '+en[i][1],'',[scope,en[i][2]].map(clean).join('<br>'),'', [formula,en[i][5]].map(clean).join('<br>'),'');
  if(refs)out.push(...refs.map(r=>'- '+link(r)),'');
 }
-out.push('## Дозування / Dosing','');
+out.push('## Дозування / Dosing','','[Перевірка доз та винятки / Review scope and exceptions](dose-review.md)','');
 for(const d of drugs){
  out.push('### '+d.name.map(clean).join(' / '),'',d.avoid.map(clean).join('<br>'),'',
  '| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |',
  '|---|---|---|---|---|');
  for(const q of d.doses){
-  const calc=q.monitoredInfusion?'Під моніторингом / Monitored infusion':q.calc?q.calc.bands?'Таблиця / Band':q.calc.ceiling?'Межа / Limit':'За масою / Weight':q.manual?'Призначення / Prescription':'—';
-  out.push('| '+[q.for.map(clean).join('<br>'),q.route,q.dose.map(clean).join('<br>'),calc,link(d.refs[q.ref])].join(' | ')+' |');
+  const calc=q.specialistSchedule?'Моніторинг / Monitored':q.monitoredInfusion?'Під моніторингом / Monitored infusion':q.calc?q.calc.bands?'Таблиця / Band':q.calc.ceiling?'Межа / Limit':'За масою / Weight':q.manual?'Призначення / Prescription':'—';
+  out.push('| '+[q.for.map(clean).join('<br>'),q.route,q.dose.map(clean).join('<br>'),calc,[q.ref,...(q.support||[])].map(i=>link(d.refs[i])).join('<br>')].join(' | ')+' |');
  }
  out.push('');
 }

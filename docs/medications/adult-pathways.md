@@ -1,4 +1,4 @@
-# OrthoTrauma · 13 протоколів для дорослих / 13 adult pathways
+# OrthoTrauma · 24 протоколи для дорослих / 24 adult pathways
 
 [Українська](#uk) · [English](#en) · [Повний покажчик доз / All regimens](sources.md) · [Статті / Guides](../operative-checks.md)
 
@@ -21,6 +21,17 @@
 - [Рецидивний целюліт при лімфедемі](#uk-cellulitis-prevention)
 - [Коксартроз і показання до ендопротезування](#uk-hip-oa)
 - [Гострий біль після травми м’яких тканин](#uk-acute-soft-pain)
+- [Лайм-артрит великого суглоба](#uk-lyme-joint)
+- [Гостра інфекція ендопротеза · відбір на DAIR](#uk-dair-acute)
+- [Діабетична стопа · коли додати покриття MRSA](#uk-dfi-mrsa)
+- [Клостридійний міонекроз](#uk-clostridial-muscle)
+- [Candida-артрит нативного суглоба](#uk-candida-joint)
+- [Candida-остеомієліт](#uk-candida-bone)
+- [Перелом хребця після менопаузи · вибір лікування](#uk-spine-fragility)
+- [Деносумаб · планове завершення терапії](#uk-denosumab-exit)
+- [Хвороба Педжета · симптоматичне ураження кістки](#uk-paget-bone)
+- [Задній вивих стегна · нативний суглоб](#uk-hip-reduction)
+- [Іммобілізація нижньої кінцівки · профілактика ВТЕ](#uk-cast-vte)
 
 <a id="uk-distal-radius"></a>
 
@@ -278,6 +289,7 @@
 - [UCSF · Cefazolin, complicated Gram-positive infection by creatinine clearance](<https://idmp.ucsf.edu/content/cefazolin>)
 - [IDSA · Native vertebral osteomyelitis, table 2](<https://academic.oup.com/cid/article/61/6/e26/452579>)
 - [IDSA · SSTI, tables 2 and 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
+- [IDSA · Prosthetic joint infection, table 2](<https://academic.oup.com/cid/article/56/1/1/419472>)
 
 </details>
 
@@ -310,6 +322,7 @@
 - [DailyMed · Penicillin G sodium](<https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?name=PENICILLIN+G+SODIUM&setid=23b6d4a3-b273-4e10-9da9-1376933fdbdf>)
 - [IDSA · Native vertebral osteomyelitis, table 2](<https://academic.oup.com/cid/article/61/6/e26/452579>)
 - [IDSA · SSTI, tables 2 and 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
+- [IDSA · SSTI, table 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
 
 </details>
 
@@ -347,6 +360,7 @@
 - [IWGDF/IDSA 2023 · Diabetes-related foot infections, recommendations 1–23](<https://www.idsociety.org/practice-guideline/diabetic-foot-infections/>)
 - [IDSA · Native vertebral osteomyelitis, table 2](<https://academic.oup.com/cid/article/61/6/e26/452579>)
 - [CDC · Disseminated gonococcal infection](<https://www.cdc.gov/std/treatment-guidelines/gonorrhea-adults.htm>)
+- [CDC · Lyme arthritis, tables 1 and 2](<https://www.cdc.gov/lyme/hcp/clinical-care/lyme-arthritis.html>)
 
 </details>
 
@@ -502,6 +516,7 @@
 - [DailyMed · Penicillin G sodium](<https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?name=PENICILLIN+G+SODIUM&setid=23b6d4a3-b273-4e10-9da9-1376933fdbdf>)
 - [IDSA · Native vertebral osteomyelitis, table 2](<https://academic.oup.com/cid/article/61/6/e26/452579>)
 - [IDSA · SSTI, tables 2 and 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
+- [IDSA · SSTI, table 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
 
 </details>
 
@@ -540,6 +555,7 @@
 - [UCSF · Pediatric acute osteomyelitis](<https://idmp.ucsf.edu/content/osteomyelitis>)
 - [DailyMed · Clindamycin · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=44fa506b-90ac-42de-831b-5f3f1a500fc0>)
 - [IDSA · SSTI, tables 2 and 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
+- [IDSA · SSTI, table 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
 
 </details>
 
@@ -601,6 +617,7 @@
 - [IWGDF/IDSA 2023 · Diabetes-related foot infections, recommendations 1–23](<https://www.idsociety.org/practice-guideline/diabetic-foot-infections/>)
 - [IDSA · Native vertebral osteomyelitis, table 2](<https://academic.oup.com/cid/article/61/6/e26/452579>)
 - [CDC · Disseminated gonococcal infection](<https://www.cdc.gov/std/treatment-guidelines/gonorrhea-adults.htm>)
+- [CDC · Lyme arthritis, tables 1 and 2](<https://www.cdc.gov/lyme/hcp/clinical-care/lyme-arthritis.html>)
 
 </details>
 
@@ -640,6 +657,7 @@
 - [Doxycycline · UK SmPC §§4.2–4.5](<https://www.medicines.org.uk/emc/product/13082/smpc>)
 - [CDC · Disseminated gonococcal infection](<https://www.cdc.gov/std/treatment-guidelines/gonorrhea-adults.htm>)
 - [CDC · HAN 00497](<https://www.cdc.gov/han/2023/han00497.html>)
+- [CDC · Lyme arthritis, tables 1 and 2](<https://www.cdc.gov/lyme/hcp/clinical-care/lyme-arthritis.html>)
 
 </details>
 
@@ -742,6 +760,7 @@
 - [Doxycycline · UK SmPC §§4.2–4.5](<https://www.medicines.org.uk/emc/product/13082/smpc>)
 - [CDC · Disseminated gonococcal infection](<https://www.cdc.gov/std/treatment-guidelines/gonorrhea-adults.htm>)
 - [CDC · HAN 00497](<https://www.cdc.gov/han/2023/han00497.html>)
+- [CDC · Lyme arthritis, tables 1 and 2](<https://www.cdc.gov/lyme/hcp/clinical-care/lyme-arthritis.html>)
 
 </details>
 
@@ -842,6 +861,7 @@
 - [UCSF · Cefazolin, complicated Gram-positive infection by creatinine clearance](<https://idmp.ucsf.edu/content/cefazolin>)
 - [IDSA · Native vertebral osteomyelitis, table 2](<https://academic.oup.com/cid/article/61/6/e26/452579>)
 - [IDSA · SSTI, tables 2 and 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
+- [IDSA · Prosthetic joint infection, table 2](<https://academic.oup.com/cid/article/56/1/1/419472>)
 
 </details>
 
@@ -1145,6 +1165,1196 @@
 
 [↑ Зміст](#uk) · [EN](#en-acute-soft-pain)
 
+<a id="uk-lyme-joint"></a>
+
+### Лайм-артрит великого суглоба
+
+[↑ Зміст](#uk) · [EN](#en-lyme-joint)
+
+Великий випіт, часто в коліні, після перебування в ендемічному регіоні. Супутній кардит чи нейробореліоз змінює вибір схеми.
+
+> **Гарячка, токсикоз або різкий біль при пасивних рухах вимагають невідкладного виключення піогенного артриту. Серологія не повинна затримати пункцію.**
+
+1. Визначте ймовірність інфекції. Уточніть географію, давність набряку й перенесену мігруючу еритему. Відсутність відомого укусу кліща не виключає діягнозу.
+2. Пунктуйте при сумніві. Дослідіть цитоз і формулу, кристали, забарвлення за Грамом і посів. Діапазони цитозу піогенного й Лайм-артриту перекриваються.
+3. Замовте двоетапну серологію крові. Ізольований IgM без переконливого IgG ставить пізній артрит під сумнів. За позитивної серології й залишкової невизначености можлива ПЛР синовіяльної рідини до лікування.
+4. Перший епізод. Оберіть один пероральний препарат на 28 діб. Зафіксуйте обвід, випіт, розгинання й функцію чотириголового м’яза для порівняння після курсу.
+5. Оцініть залишковий синовіт. При незначному набряку з поліпшенням перевірте прихильність і альтернативи діягнозу. Спостереження або повторний пероральний курс до 1 місяця можливі, перевагу не встановлено.
+6. Якщо значний випіт майже не зменшився, перейдіть на цефтріаксон. Після адекватних перорального й в/в курсів персистування синовіту потребує ревматологічної тактики, іноді артроскопічної синовектомії. ПЛР не є тестом вилікування.
+
+**Джерела протоколу**
+
+- [CDC · Lyme arthritis, tables 1 and 2](<https://www.cdc.gov/lyme/hcp/clinical-care/lyme-arthritis.html>)
+- [AAN / ACR / IDSA · Lyme disease §§ XXI–XXV](<https://www.idsociety.org/practice-guideline/lyme-disease/>)
+- [SmPC · Cefuroxime axetil, administration and renal function](<https://www.medicines.org.uk/emc/medicine/22534/spc>)
+
+#### Доксициклін
+
+Лайм-артрит без неврологічних чи кардіальних ускладнень. Один із пероральних варіантів початкового курсу.
+
+Всередину або внутрішньовенно за наявності відповідної форми.
+
+**Протипоказання та застереження**
+
+Алергія на тетрацикліни. При вагітності й до 8 років оцініть ризик для зубів і кісток. Залізо й антациди знижують всмоктування.
+
+**Функція нирок і печінки**
+
+Ниркова корекція зазвичай не потрібна. За тяжкої хвороби печінки перегляньте супутні препарати.
+
+**Моніторинг**
+
+Для зменшення ризику езофагіту передбачте приймання у вертикальному положенні з достатнім об’ємом води. Врахуйте ризик фототоксичности при інтенсивній інсоляції.
+
+**Лайм-артрит · початковий курс, збережена ниркова функція · перорально**
+
+100 мг перорально кожні 12 год протягом 28 діб.
+
+[CDC · Lyme arthritis, tables 1 and 2](<https://www.cdc.gov/lyme/hcp/clinical-care/lyme-arthritis.html>)
+
+<details><summary>Усі джерела картки</summary>
+
+- [Brown University Health · Open fractures, tables 3–4](<https://www.brownhealth.org/sites/default/files/2026-03/Open-Fracture-Antibiotic-.pdf#page=5>)
+- [UCSF · Adult antimicrobial dosing, non-dialysis](<https://idmp.ucsf.edu/adult-antimicrobial-dosing-non-dialysis>)
+- [FRI Consensus Group · Systemic antimicrobial therapy, staphylococci and biofilm](<https://pmc.ncbi.nlm.nih.gov/articles/PMC6903362/>)
+- [DailyMed · Doxycycline · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2cffb084-2b25-4e1b-846b-8681de7ea666>)
+- [NICE NG19 · Adult diabetic foot infection, antimicrobial choices and doses (2024)](<https://www.nice.org.uk/guidance/ng19/resources/visual-summary-pdf-6954030109>)
+- [IWGDF/IDSA 2023 · Diabetes-related foot infections, recommendations 1–23](<https://www.idsociety.org/practice-guideline/diabetic-foot-infections/>)
+- [NICE NG184 · Bites, §§1.1–1.2 and adult Table 1](<https://www.nice.org.uk/guidance/ng184/resources/human-and-animal-bites-antimicrobial-prescribing-pdf-66142021681861#page=10>)
+- [Doxycycline · UK SmPC §§4.2–4.5](<https://www.medicines.org.uk/emc/product/13082/smpc>)
+- [CDC · Disseminated gonococcal infection](<https://www.cdc.gov/std/treatment-guidelines/gonorrhea-adults.htm>)
+- [CDC · HAN 00497](<https://www.cdc.gov/han/2023/han00497.html>)
+- [CDC · Lyme arthritis, tables 1 and 2](<https://www.cdc.gov/lyme/hcp/clinical-care/lyme-arthritis.html>)
+
+</details>
+
+#### Амоксицилін
+
+Лайм-артрит без неврологічних чи кардіальних ускладнень. Один із пероральних варіантів початкового курсу.
+
+Капсули для дорослих. Перевірте дозу однієї капсули.
+
+**Протипоказання та застереження**
+
+Тяжка реакція на β-лактами. Алопуринол збільшує ризик висипу. Уникайте при інфекційному мононуклеозі.
+
+**Функція нирок і печінки**
+
+За ШКФ &lt;30 мл/хв виключіть дозу 875 мг. У немовлят із порушенням функції нирок визначте індивідуальну дозу й інтервал за віком, масою та нирковим кліренсом.
+
+**Моніторинг**
+
+Для підтвердженої інфекції S. pyogenes в інструкції передбачено щонайменше 10 днів.
+
+**Лайм-артрит · початковий курс, збережена ниркова функція · перорально**
+
+500 мг перорально кожні 8 год протягом 28 діб.
+
+[CDC · Lyme arthritis, tables 1 and 2](<https://www.cdc.gov/lyme/hcp/clinical-care/lyme-arthritis.html>)
+
+<details><summary>Усі джерела картки</summary>
+
+- [DailyMed · Amoxicillin · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b07b5ac4-253e-4c83-91c3-3fdc46e91a0f>)
+- [CDC · Lyme arthritis, tables 1 and 2](<https://www.cdc.gov/lyme/hcp/clinical-care/lyme-arthritis.html>)
+
+</details>
+
+#### Цефуроксим
+
+Лайм-артрит без неврологічних чи кардіальних ускладнень. Один із пероральних варіантів початкового курсу.
+
+Цефуроксиму аксетил у таблетках після їди. Не замінювати суспензією мг за мг.
+
+**Протипоказання та застереження**
+
+Алергія на цефалоспорини. Пробенецид зменшує виведення.
+
+**Функція нирок і печінки**
+
+Схема для кліренсу креатиніну ≥30 мл/хв/1,73 м². Нижче цього рівня змінюють інтервал за інструкцією аксетилу.
+
+**Моніторинг**
+
+Оцініть діарею, висип та відповідь суглоба. Врахуйте зниження біодоступности при пригніченні кислотности.
+
+**Лайм-артрит · аксетил у таблетках, перший курс · перорально**
+
+500 мг перорально кожні 12 год протягом 28 діб.
+
+[CDC · Lyme arthritis, tables 1 and 2](<https://www.cdc.gov/lyme/hcp/clinical-care/lyme-arthritis.html>)
+
+<details><summary>Усі джерела картки</summary>
+
+- [ASHP/IDSA/SIS/SHEA · Antimicrobial prophylaxis in surgery, tables 1–2](<https://www.ashp.org/-/media/assets/policy-guidelines/docs/therapeutic-guidelines/therapeutic-guidelines-antimicrobial-prophylaxis-surgery.ashx#page=3>)
+- [DailyMed · Cefuroxime · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=07170ee3-1a24-424f-a2a2-00bc92e98f85&type=display>)
+- [NICE NG184 · Bites, §§1.1–1.2 and adult Table 1](<https://www.nice.org.uk/guidance/ng184/resources/human-and-animal-bites-antimicrobial-prescribing-pdf-66142021681861#page=10>)
+- [Cefuroxime · UK SmPC §§4.2–4.5](<https://www.medicines.org.uk/emc/product/149/smpc>)
+- [CDC · Lyme arthritis, tables 1 and 2](<https://www.cdc.gov/lyme/hcp/clinical-care/lyme-arthritis.html>)
+- [SmPC · Cefuroxime axetil, administration and renal function](<https://www.medicines.org.uk/emc/medicine/22534/spc>)
+
+</details>
+
+#### Цефтріаксон
+
+Виражений персистуючий випіт після повного перорального курсу при Лайм-артриті.
+
+Внутрішньовенно. Розчин із лідокаїном призначений лише для внутрішньом’язового введення.
+
+**Протипоказання та застереження**
+
+Уникайте при алергії на цефалоспорини. Протипоказаний недоношеним до постменструального віку 41 тиж., новонародженим із гіпербілірубінемією або потребою у внутрішньовенному кальції.
+
+**Функція нирок і печінки**
+
+Ізольована ниркова недостатність зазвичай не вимагає корекції до 2 г/добу. За поєднаної тяжкої дисфункції печінки й нирок не перевищуйте 2 г/добу.
+
+**Моніторинг**
+
+Не змішуйте з розчинами кальцію, зокрема Рінґера. Немає надійного покриття MRSA та Pseudomonas.
+
+**Лайм-артрит · мінімальна відповідь після перорального курсу · в/в**
+
+2 г в/в кожні 24 год протягом 14–28 діб. До призначення повторно виключіть піогенну інфекцію.
+
+[CDC · Lyme arthritis, tables 1 and 2](<https://www.cdc.gov/lyme/hcp/clinical-care/lyme-arthritis.html>)
+
+<details><summary>Усі джерела картки</summary>
+
+- [Brown University Health · Open fractures, tables 3–4](<https://www.brownhealth.org/sites/default/files/2026-03/Open-Fracture-Antibiotic-.pdf#page=5>)
+- [UCSF · Adult antimicrobial dosing, non-dialysis](<https://idmp.ucsf.edu/adult-antimicrobial-dosing-non-dialysis>)
+- [UCSF · Pediatric antimicrobial dosing, >1 month](<https://idmp.ucsf.edu/pediatric-antimicrobial-dosing-benioff-childrens-hospitals>)
+- [DailyMed · Ceftriaxone · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9c801096-ca61-4b29-a1e1-5f7e7813b191>)
+- [NICE NG19 · Adult diabetic foot infection, antimicrobial choices and doses (2024)](<https://www.nice.org.uk/guidance/ng19/resources/visual-summary-pdf-6954030109>)
+- [IWGDF/IDSA 2023 · Diabetes-related foot infections, recommendations 1–23](<https://www.idsociety.org/practice-guideline/diabetic-foot-infections/>)
+- [IDSA · Native vertebral osteomyelitis, table 2](<https://academic.oup.com/cid/article/61/6/e26/452579>)
+- [CDC · Disseminated gonococcal infection](<https://www.cdc.gov/std/treatment-guidelines/gonorrhea-adults.htm>)
+- [CDC · Lyme arthritis, tables 1 and 2](<https://www.cdc.gov/lyme/hcp/clinical-care/lyme-arthritis.html>)
+
+</details>
+
+[↑ Зміст](#uk) · [EN](#en-lyme-joint)
+
+<a id="uk-dair-acute"></a>
+
+### Гостра інфекція ендопротеза · відбір на DAIR
+
+[↑ Зміст](#uk) · [EN](#en-dair-acute)
+
+Кульшовий чи колінний суглоб. Відкрита санація зі збереженням стабільно фіксованих компонентів. Дози нижче стосуються стафілококів.
+
+> **Нестабільність компонентів, нориця, неможливість закрити рану або хронічний перебіг різко знижують шанс ерадикації. Плануйте ревізію із заміною імпланта.**
+
+1. Визначте обидва строки. Запишіть дату імплантації та перший день симптомів. Найкращі кандидати мають ранню гостру інфекцію в межах 4 тижнів або гострий гематогенний початок після безсимптомного періоду.
+2. Оцініть резерв тканин і фіксацію. Для ранньої післяопераційної інфекції на 4–12 тижні ризик невдачі зростає. При пізньому гематогенному епізоді шукайте віддалене джерело й бактеріємію.
+3. Дійте вчасно. За EBJIS виконайте втручання бажано у перші 7 діб і до 3 тижнів симптомів. При сепсисі візьміть посіви крові й негайно почніть терапію. Не чекайте результатів посіву для санації.
+4. Підготуйте змінні компоненти. У стабільному стані до антибіотиків візьміть 4–6 глибоких зразків окремими інструментами, матеріал на гістологію. Видаліть нежиттєздатні тканини, замініть мобільні компоненти, перевірте фіксацію.
+5. Звузьте покриття за посівами. За EBJIS орієнтир після DAIR становить 12 тижнів загалом, із початковим в/в етапом близько 1 тижня. Перехід залежить від контролю вогнища, бактеріємії, чутливости й абсорбції.
+6. Рифампіцин приєднуйте після санації й припинення виділень лише з активним партнером. Перевірте взаємодії з антикоагулянтами. Персистування виділень, повторна бактеріємія чи розхитування вимагають повторного рішення щодо заміни протеза.
+
+**Джерела протоколу**
+
+- [EBJIS 2025 · DAIR in acute hip and knee PJI](<https://jbji.copernicus.org/articles/10/139/2025/>)
+- [IDSA · Prosthetic joint infection, table 2](<https://academic.oup.com/cid/article/56/1/1/419472>)
+- [Nelson et al. · Periprosthetic joint infection, table 2 (CID)](<https://doi.org/10.1093/cid/ciad360>)
+
+#### Цефазолін
+
+Початкове цільове лікування MSSA після DAIR.
+
+Внутрішньовенно. Для малої дози доберіть форму, що дозволяє точне відмірювання.
+
+**Протипоказання та застереження**
+
+Алергія на цефазолін. Перевірте тяжкі сповільнені реакції на β-лактами. Уникайте пробенециду.
+
+**Функція нирок і печінки**
+
+При нирковій недостатності перегляньте повторні дози. Кумуляція може спричинити судоми.
+
+**Моніторинг**
+
+При відкритому переломі введіть негайно. Перед операцією звірте час останньої дози, щоб уникнути дублювання.
+
+**MSSA · початковий етап, нормальна функція нирок · в/в**
+
+2 г в/в кожні 8 год до переходу на активну пероральну комбінацію. Оцініть готовність до переходу на 7-му добу.
+
+[IDSA · Prosthetic joint infection, table 2](<https://academic.oup.com/cid/article/56/1/1/419472>)
+
+<details><summary>Усі джерела картки</summary>
+
+- [ASHP/IDSA/SIS/SHEA · Antimicrobial prophylaxis in surgery, tables 1–2](<https://www.ashp.org/-/media/assets/policy-guidelines/docs/therapeutic-guidelines/therapeutic-guidelines-antimicrobial-prophylaxis-surgery.ashx#page=3>)
+- [UTHealth Houston · Orthopedic trauma, open fracture types I–II](<https://med.uth.edu/ortho/orthopedic-trauma-guideline-repository/orthopedic-trauma-open-fracture-antibiotic-guidelines/>)
+- [Children’s Minnesota · Open fracture prophylaxis, p. 1](<https://www.childrensmn.org/references/CDS/recommendations-for-open-fracture-antibiotic-prophylaxis.pdf>)
+- [Children’s Minnesota · Surgical prophylaxis, tables 2–3](<https://www.childrensmn.org/references/CDS/comprehensive-surgical-prophylaxis-guideline-external.pdf#page=12>)
+- [UCSF · Pediatric antimicrobial dosing, >1 month](<https://idmp.ucsf.edu/pediatric-antimicrobial-dosing-benioff-childrens-hospitals>)
+- [UCSF · Adult antimicrobial dosing, non-dialysis](<https://idmp.ucsf.edu/adult-antimicrobial-dosing-non-dialysis>)
+- [UCSF · Pediatric acute osteomyelitis](<https://idmp.ucsf.edu/content/osteomyelitis>)
+- [PIDS/IDSA · Pediatric osteomyelitis, table 5 and recommendations IX–X](<https://www.idsociety.org/practice-guideline/bone-and-joint-infections---osteomyelitis/>)
+- [DailyMed · Cefazolin · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d91a8d13-99a0-4d87-88dc-71cbd37922b4>)
+- [UCSF · Non-vertebral osteomyelitis, targeted MSSA therapy and bone sampling](<https://idmp.ucsf.edu/content/non-vertebral-osteomyelitis>)
+- [IWGDF/IDSA · Table 5, duration by site and surgical findings](<https://academic.oup.com/view-large/461312701>)
+- [UCSF · Cefazolin, complicated Gram-positive infection by creatinine clearance](<https://idmp.ucsf.edu/content/cefazolin>)
+- [IDSA · Native vertebral osteomyelitis, table 2](<https://academic.oup.com/cid/article/61/6/e26/452579>)
+- [IDSA · SSTI, tables 2 and 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
+- [IDSA · Prosthetic joint infection, table 2](<https://academic.oup.com/cid/article/56/1/1/419472>)
+
+</details>
+
+#### Даптоміцин
+
+Альтернатива ванкоміцину при підтвердженій чутливій MRSA-інфекції ендопротеза після DAIR. Застосування при PJI поза зареєстрованими показаннями.
+
+Порошок для в/в інфузії. Перевірте відновлення конкретної форми й сумісність із розчинником. Не використовуйте глюкозу.
+
+**Протипоказання та застереження**
+
+Гіперчутливість. Не застосовують для лікування пневмонії. Перегляньте потребу в статині через ризик міопатії.
+
+**Функція нирок і печінки**
+
+При CrCl &lt;30 мл/хв або діалізі стандартний добовий інтервал непридатний. При тяжкій печінковій недостатності даних мало.
+
+**Моніторинг**
+
+КФК та креатинін до початку й щонайменше щотижня. За ризику міопатії контролюйте КФК кожні 2–3 доби на початку. Нові міалгії чи гіпоксемія вимагають оцінки міотоксичности або еозинофільної пневмонії.
+
+**MRSA · в/в альтернатива, CrCl ≥30 мл/хв · в/в**
+
+За схемою IDSA 6 мг/кг в/в за 30 хв кожні 24 год. На 7-му добу оцініть можливість переходу. При бактеріємії чи підозрі на ендокардит окремо визначте дозу та тривалість.
+
+[IDSA · Prosthetic joint infection, table 2](<https://academic.oup.com/cid/article/56/1/1/419472>)
+
+<details><summary>Усі джерела картки</summary>
+
+- [IDSA · Prosthetic joint infection, table 2](<https://academic.oup.com/cid/article/56/1/1/419472>)
+- [SmPC · Daptomycin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/14666/smpc>)
+- [EBJIS 2025 · DAIR in acute hip and knee PJI](<https://jbji.copernicus.org/articles/10/139/2025/>)
+
+</details>
+
+#### Рифампіцин
+
+Стафілококова інфекція зі збереженим імплантатом. Приєднуйте до активного антибіотика після санації, видалення дренажів і припинення ексудації з рани за підтвердженої чутливости.
+
+Пероральні капсули. Підтвердьте добову суму й дозу другого антибіотика.
+
+**Протипоказання та застереження**
+
+При інфекції імплантата обов’язковий активний препарат-партнер. Індукція ферментів послаблює дію варфарину та гормональної контрацепції. Перевірте всі взаємодії.
+
+**Функція нирок і печінки**
+
+За наведеної схеми в дорослих ниркова корекція зазвичай не потрібна. При хворобі печінки оцініть користь і ризик та визначте план контролю АЛТ, АСТ і білірубіну.
+
+**Моніторинг**
+
+Перевірте печінкові проби до початку й при появі симптомів гепатиту. Попередьте про оранжевий колір сечі та сліз.
+
+**Чутливі стафілококи · лише в комбінації · перорально**
+
+300 мг перорально кожні 12 год після контролю вогнища. З активним партнером до завершення загального 12-тижневого курсу за EBJIS. Не починайте як монотерапію.
+
+[Nelson et al. · Periprosthetic joint infection, table 2 (CID)](<https://doi.org/10.1093/cid/ciad360>)
+
+<details><summary>Усі джерела картки</summary>
+
+- [UCSF · Adult antimicrobial dosing, non-dialysis](<https://idmp.ucsf.edu/adult-antimicrobial-dosing-non-dialysis>)
+- [FRI Consensus Group · Systemic antimicrobial therapy, staphylococci and biofilm](<https://pmc.ncbi.nlm.nih.gov/articles/PMC6903362/>)
+- [Perth Children’s Hospital · Rifampicin, paediatric dosing](<https://www.health.wa.gov.au/~/media/Files/Hospitals/PCH/General%20documents/Health%20professionals/ChAMP%20Monographs/Rifampicin.pdf>)
+- [DailyMed · Rifampicin · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b389b1a3-672f-47e3-916c-4a9c044b211b>)
+- [Nelson et al. · Periprosthetic joint infection, table 2 (CID)](<https://doi.org/10.1093/cid/ciad360>)
+
+</details>
+
+#### Левофлоксацин
+
+Пероральний партнер рифампіцину при чутливій стафілококовій PJI після санації, якщо звичні безпечніші антибіотики непридатні. Схема поза інструкцією.
+
+Таблетки. Розділіть із залізом, цинком, антацидами магнію або алюмінію щонайменше на 2 год.
+
+**Протипоказання та застереження**
+
+Епілепсія, вагітність, лактація, алергія або тендинопатія після хінолонів. Уникайте одночасних системних стероїдів. Оцініть QT та ризик аневризми аорти.
+
+**Функція нирок і печінки**
+
+Подано лише для CrCl >50 мл/хв. При нижчому кліренсі перерахунок за відповідною лікарською формою. Ізольована печінкова дисфункція не потребує корекції.
+
+**Моніторинг**
+
+При болю або набряку сухожилка негайно припиніть препарат і розвантажте сегмент. При нейропатії також припиніть. Одночасно замініть партнера рифампіцину або перегляньте всю схему.
+
+**Пероральний партнер · обидва препарати активні, CrCl >50 мл/хв · перорально**
+
+750 мг перорально кожні 24 год із рифампіцином до завершення загалом 12 тижнів за EBJIS, включно з в/в етапом. Щотижня оцінюйте переносимість.
+
+[Nelson et al. · Periprosthetic joint infection, table 2 (CID)](<https://doi.org/10.1093/cid/ciad360>)
+
+<details><summary>Усі джерела картки</summary>
+
+- [Nelson et al. · Periprosthetic joint infection, table 2 (CID)](<https://doi.org/10.1093/cid/ciad360>)
+- [SmPC · Levofloxacin, contraindications and interactions](<https://www.medicines.org.uk/emc/product/12153/smpc>)
+- [EBJIS 2025 · DAIR in acute hip and knee PJI](<https://jbji.copernicus.org/articles/10/139/2025/>)
+
+</details>
+
+[↑ Зміст](#uk) · [EN](#en-dair-acute)
+
+<a id="uk-dfi-mrsa"></a>
+
+### Діабетична стопа · коли додати покриття MRSA
+
+[↑ Зміст](#uk) · [EN](#en-dfi-mrsa)
+
+Помірна або тяжка інфекція м’яких тканин. Для остеомієліту, бактеріємії або інфікованого імпланта потрібна окрема схема.
+
+> **Глибокий абсцес, некроз, компартмент-синдром або виражена ішемія вимагають негайного хірургічного рішення. Вибір антибіотика не повинен затримувати дренування.**
+
+1. Підтвердіть клінічну інфекцію. Позитивний поверхневий мазок без ознак запалення не є показанням для системної терапії. Класифікуйте тяжкість за IWGDF/IDSA.
+2. Візьміть тканину після очищення й дебридменту. При системних ознаках додайте посіви крові. Підозра на ураження кістки потребує зондування до кістки, рентгенографії, маркерів запалення та, за потреби, МРТ.
+3. Оцініть ризик MRSA. Найвагоміші попередні посіви MRSA та відома колонізація. Врахуйте місцеву резистентність, попередні антибіотики й тяжкість інфекції.
+4. Оберіть базову схему за спектром у розділі інфекції стопи. Додайте один засіб проти MRSA. Якщо потрібен ванкоміцин, плануйте контроль експозиції. При неможливості застосувати обидва глікопептиди оцініть лінезолід.
+5. Поєднайте санацію з оцінкою перфузії. При помірній чи тяжкій інфекції розгляньте раннє видалення некрозу за 24–48 год. За ішемії узгодьте послідовність дренування й реваскуляризації із судинною командою.
+6. Перегляньте в/в лікування до 48 год. Звузьте спектр за глибокими посівами. Для м’яких тканин зазвичай достатньо 1–2 тижнів. Прогресування вимагає пошуку недренованої порожнини, ішемії або ураження кістки.
+
+**Джерела протоколу**
+
+- [NICE NG19 · Diabetic foot infection, table 2](<https://www.nice.org.uk/guidance/ng19/chapter/recommendations>)
+- [IWGDF / IDSA 2023 · DFI recommendations 10–13, 18–20](<https://www.idsociety.org/practice-guideline/diabetic-foot-infections/>)
+- [SmPC · Targocid 200 mg, complicated SSTI and TDM](<https://www.medicines.org.uk/emc/medicine/27319>)
+
+#### Тейкопланін
+
+Додаткове покриття MRSA при помірній або тяжкій інфекції м’яких тканин діабетичної стопи. Для остеомієліту режим інший.
+
+Порошок для в/в інфузії. Не змішуйте з аміноглікозидами в одній системі.
+
+**Протипоказання та застереження**
+
+Гіперчутливість до тейкопланіну. Обережність при тяжкій реакції на ванкоміцин, спільному застосуванні ото- й нефротоксичних засобів.
+
+**Функція нирок і печінки**
+
+Навантаження не знижують через ізольовану ниркову дисфункцію. На 4-ту добу перегляньте підтримувальну дозу за CrCl і концентрацією. Перевірте печінкові проби.
+
+**Моніторинг**
+
+Залишкова концентрація після навантаження, далі щотижня при стабільній функції нирок. Мета для цієї схеми за FPIA >15 мг/л. Метод аналізу суттєвий. Контролюйте креатинін, тромбоцити й слух.
+
+**М’які тканини · додаткова схема при MRSA, CrCl >80 мл/хв · в/в**
+
+6 мг/кг в/в за 30 хв кожні 12 год для перших 3 доз. Далі 6 мг/кг кожні 24 год під контролем концентрації. Через 48 год перегляньте потребу. Загальний курс зазвичай 7–14 діб.
+
+[NICE NG19 · Diabetic foot infection, table 2](<https://www.nice.org.uk/guidance/ng19/chapter/recommendations>)
+
+<details><summary>Усі джерела картки</summary>
+
+- [NICE NG19 · Diabetic foot infection, table 2](<https://www.nice.org.uk/guidance/ng19/chapter/recommendations>)
+- [SmPC · Targocid 200 mg, complicated SSTI and TDM](<https://www.medicines.org.uk/emc/medicine/27319>)
+- [IWGDF / IDSA 2023 · DFI recommendations 10–13, 18–20](<https://www.idsociety.org/practice-guideline/diabetic-foot-infections/>)
+
+</details>
+
+#### Лінезолід
+
+Ускладнена інфекція м’яких тканин без остеомієліту, спричинена чутливими грампозитивними збудниками, зокрема MRSA. За підозри на грамнегативну коінфекцію додайте активний препарат.
+
+Інфузія за 30–120 хв. При переході на пероральну форму разову дозу зберігають.
+
+**Протипоказання та застереження**
+
+Протипоказаний під час лікування інгібіторами МАО й 2 тижні після них. Перевірте антидепресанти та серотонінергічні опіоїди через ризик серотонінового синдрому.
+
+**Функція нирок і печінки**
+
+Початкова ниркова корекція зазвичай не потрібна. При тяжкій нирковій недостатності вищий ризик тромбоцитопенії.
+
+**Моніторинг**
+
+Контролюйте загальний аналіз крові щотижня. Порушення зору або парестезії потребують негайної оцінки.
+
+**Інфекція діабетичної стопи без остеомієліту · додаткове покриття MRSA за планом інфекціоніста · в/в або перорально**
+
+Якщо ванкоміцин і тейкопланін непридатні, 600 мг кожні 12 год в/в або перорально, зазвичай 10–14 днів при підтвердженні MRSA. За тяжкої інфекції почніть в/в. Окремо забезпечте потрібне покриття інших збудників. Контролюйте глікемію.
+
+[NICE NG19 · Adult diabetic foot infection, antimicrobial choices and doses (2024)](<https://www.nice.org.uk/guidance/ng19/resources/visual-summary-pdf-6954030109>)
+
+<details><summary>Усі джерела картки</summary>
+
+- [DailyMed · Linezolid · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=217f3ee2-2534-4c32-8e9d-09b6d65df4af>)
+- [Perth Children’s Hospital · Linezolid, paediatric dosing](<https://www.health.wa.gov.au/~/media/Files/Hospitals/PCH/General-documents/Health-professionals/ChAMP-Monographs/Linezolid.pdf#page=3>)
+- [UCSF · Adult antimicrobial dosing, non-dialysis](<https://idmp.ucsf.edu/adult-antimicrobial-dosing-non-dialysis>)
+- [NICE NG19 · Adult diabetic foot infection, antimicrobial choices and doses (2024)](<https://www.nice.org.uk/guidance/ng19/resources/visual-summary-pdf-6954030109>)
+- [IWGDF/IDSA 2023 · Diabetes-related foot infections, recommendations 1–23](<https://www.idsociety.org/practice-guideline/diabetic-foot-infections/>)
+- [DailyMed · Linezolid §§1, 2, 5.10, complicated soft tissue infection and hypoglycaemia](<https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=374af2a7-d994-40bd-a86a-cd9038d0b72c>)
+
+</details>
+
+[↑ Зміст](#uk) · [EN](#en-dfi-mrsa)
+
+<a id="uk-clostridial-muscle"></a>
+
+### Клостридійний міонекроз
+
+[↑ Зміст](#uk) · [EN](#en-clostridial-muscle)
+
+Швидке наростання болю, набряку й системної токсичности після забрудненої травми або спонтанно при C. septicum.
+
+> **Крепітація й газ можуть з’явитися пізно. При високій підозрі негайно до операційної без очікування КТ, МРТ чи результатів посіву.**
+
+1. Реанімацію почніть паралельно з підготовкою операційної. Оцініть шок, діурез, калій, лактат, гемоглобін, коагуляцію та ознаки внутрішньосудинного гемолізу.
+2. До ідентифікації збудника дайте широке емпіричне покриття за алгоритмом некротизуючої інфекції. Газ трапляється і при полімікробній інфекції.
+3. Розкрийте уражені футляри. Візьміть м’яз і глибоку тканину на мікроскопію, аеробний та анаеробний посів. Оцініть колір, консистенцію, скоротливість і кровоточивість м’язів.
+4. Висічіть нежиттєздатні тканини до життєздатної межі. При неможливості контролю вогнища зі збереженням кінцівки виконайте ампутацію. Не затримуйте санацію для баротерапії.
+5. При підтвердженій клостридійній етіології перейдіть на пеніцилін G із кліндаміцином за чутливістю. При спонтанній інфекції C. septicum після стабілізації виключіть пухлину товстої кишки й гематологічне захворювання.
+6. Заплануйте повторну ревізію протягом доби або раніше при погіршенні. За відсутности інших вогнищ перегляньте припинення антибіотиків після завершення санацій, клінічного поліпшення й 48–72 год без гарячки.
+
+**Джерела протоколу**
+
+- [IDSA · Clostridial myonecrosis §§ 37–39](<https://www.idsociety.org/globalassets/idsa/practice-guidelines/practice-guidelines-for-the-diagnosis-and-management-of-skin-and-soft-tissue-infections-2014-update-by-the-infectious-diseases-society-of-america.pdf#page=20>)
+- [IDSA · SSTI, table 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
+
+#### Бензилпеніцилін натрію
+
+Підтверджений клостридійний міонекроз. Комбіноване лікування після невідкладної ревізії.
+
+Водорозчинна натрієва сіль для в/в введення. Бензатинові й прокаїнові форми непридатні для в/в введення.
+
+**Протипоказання та застереження**
+
+Гіперчутливість до пеніцилінів. Перевірте алергологічний анамнез і допустиме надходження натрію.
+
+**Функція нирок і печінки**
+
+Зменшіть підтримувальну дозу при тяжкій нирковій недостатності за інструкцією, особливо при супутній печінковій дисфункції. В 1 млн одиниць міститься 1,68 мЕкв натрію.
+
+**Моніторинг**
+
+Креатинін, натрій, калій, формула крові. При високих дозах і зниженому кліренсі оцініть ризик енцефалопатії та судом.
+
+**Клостридійний міонекроз · цільова комбінація · в/в**
+
+4 млн ОД в/в кожні 4 год, сумарно 24 млн ОД на добу при нормальній функції нирок. Поєднуйте з кліндаміцином. Щоденний перегляд після санації.
+
+[IDSA · SSTI, table 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
+
+<details><summary>Усі джерела картки</summary>
+
+- [DailyMed · Penicillin G sodium](<https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?name=PENICILLIN+G+SODIUM&setid=23b6d4a3-b273-4e10-9da9-1376933fdbdf>)
+- [IDSA · Native vertebral osteomyelitis, table 2](<https://academic.oup.com/cid/article/61/6/e26/452579>)
+- [IDSA · SSTI, tables 2 and 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
+- [IDSA · SSTI, table 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
+
+</details>
+
+#### Кліндаміцин
+
+Підтверджений клостридійний міонекроз. Комбіноване лікування після невідкладної ревізії.
+
+Внутрішньовенно, 900 мг щонайменше за 30 хв. Не вводьте болюсно.
+
+**Протипоказання та застереження**
+
+Алергія на лінкозаміди. Підсилює нервово-м’язову блокаду, поінформуйте анестезіолога.
+
+**Функція нирок і печінки**
+
+Рутинна ниркова корекція не потрібна. При тяжкій хворобі печінки перевіряйте трансамінази.
+
+**Моніторинг**
+
+Високий ризик коліту C. difficile. Перевірте індуковану стійкість D-тестом, якщо стафілокок стійкий до еритроміцину.
+
+**Клостридійний міонекроз · цільова комбінація · в/в**
+
+900 мг в/в за ≥30 хв кожні 8 год із пеніциліном G. Щодня оцінюйте потребу після санації за критеріями протоколу.
+
+[IDSA · SSTI, table 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
+
+<details><summary>Усі джерела картки</summary>
+
+- [ASHP/IDSA/SIS/SHEA · Antimicrobial prophylaxis in surgery, tables 1–2](<https://www.ashp.org/-/media/assets/policy-guidelines/docs/therapeutic-guidelines/therapeutic-guidelines-antimicrobial-prophylaxis-surgery.ashx#page=3>)
+- [Nebraska Medicine · Antibiotic prophylaxis in open fractures, types I–III](<https://www.unmc.edu/intmed/_documents/id/asp/surgical-antibiotic-prophylaxis-in-open-fractures-guideline.pdf>)
+- [UCSF · Adult antimicrobial dosing, non-dialysis](<https://idmp.ucsf.edu/adult-antimicrobial-dosing-non-dialysis>)
+- [UCSF · Pediatric antimicrobial dosing, >1 month](<https://idmp.ucsf.edu/pediatric-antimicrobial-dosing-benioff-childrens-hospitals>)
+- [UCSF · Pediatric skin and soft-tissue infections](<https://idmp.ucsf.edu/guidelines-empiric-therapy-categories/skin-and-soft-tissue-infections>)
+- [Children’s Minnesota · Surgical prophylaxis, tables 2–3](<https://www.childrensmn.org/references/CDS/comprehensive-surgical-prophylaxis-guideline-external.pdf#page=12>)
+- [UCSF · Pediatric acute osteomyelitis](<https://idmp.ucsf.edu/content/osteomyelitis>)
+- [DailyMed · Clindamycin · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=44fa506b-90ac-42de-831b-5f3f1a500fc0>)
+- [IDSA · SSTI, tables 2 and 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
+- [IDSA · SSTI, table 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
+
+</details>
+
+[↑ Зміст](#uk) · [EN](#en-clostridial-muscle)
+
+<a id="uk-candida-joint"></a>
+
+### Candida-артрит нативного суглоба
+
+[↑ Зміст](#uk) · [EN](#en-candida-joint)
+
+Підтверджена інфекція без ендопротеза або суміжного остеомієліту. Рекомендації IDSA ґрунтуються переважно на серіях випадків.
+
+> **Адекватне дренування потрібне в усіх випадках. Для кульшового суглоба потрібна відкрита санація. Самі протигрибкові препарати не усувають закритого гнійного вогнища.**
+
+1. Отримайте синовіяльну рідину. Замовте мікроскопію, бактеріальний і грибковий посіви, визначення виду та чутливости. При ревізії додайте тканину синовії на гістологію й посів.
+2. Виключіть дисемінацію. Візьміть посіви крові, з’ясуйте наявність катетера, недавньої абдомінальної операції чи імуносупресії. Кандидемія потребує паралельного системного протоколу.
+3. Визначте межі інфекції. При локальному болю в кістці, ерозіях або затяжному перебігу виконайте МРТ для пошуку остеомієліту й позасуглобових колекцій.
+4. Забезпечте відтік. При збереженні гною, новому випоті, гарячці чи погіршенні рухів повторно оцініть потребу в санації. Імплант змінює тактику на користь його видалення.
+5. Оберіть послідовність. У стабільного хворого з чутливим ізолятом можливий флуконазол. Альтернатива — один ехінокандин із переходом на флуконазол після відповіді, за чутливости та надійної абсорбції.
+6. Після контролю вогнища відновлюйте рухи за переносимістю та станом тканин. Контролюйте випіт, обсяг рухів, СРБ і токсичність. Повторний випіт після курсу потребує нової пункції й посівів.
+
+**Джерела протоколу**
+
+- [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+- [SmPC · Fluconazole, renal adjustment and interactions](<https://www.medicines.org.uk/emc/product/4719/smpc>)
+- [SmPC · Micafungin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/11959/smpc>)
+- [SmPC · Caspofungin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/726/smpc>)
+- [SmPC · Anidulafungin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/14427/smpc>)
+
+#### Флуконазол
+
+Підтверджений остеоартикулярний кандидоз, чутливий ізолят. Початкова пероральна терапія у відібраних стабільних хворих або перехід з ехінокандину.
+
+Пероральна форма за надійної абсорбції. Еквівалент 400 мг на добу в IDSA подано також як 6 мг/кг. Не підсумовуйте обидві дози.
+
+**Протипоказання та застереження**
+
+Алергія на азоли. Не поєднувати з еритроміцином, пімозидом чи хінідином. Перевірте QT, варфарин, препарати сульфонілсечовини та ризик вагітности.
+
+**Функція нирок і печінки**
+
+Для багаторазового введення при CrCl ≤50 мл/хв без діалізу після початкової дози застосовують 50% підтримувальної. Діаліз вимагає окремої синхронізації. При хворобах печінки потрібен лабораторний нагляд.
+
+**Моніторинг**
+
+Видова ідентифікація, чутливість, трансамінази, креатинін і взаємодії при кожній зміні лікування. Не переносити ці дози на C. krusei, C. auris або C. glabrata.
+
+**Суглоб · чутлива C. albicans, CrCl >50 мл/хв · перорально**
+
+400 мг перорально кожні 24 год протягом 6 тижнів від початку монотерапії. При переході після ехінокандину така сама доза ще щонайменше 4 тижні.
+
+[IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+
+<details><summary>Усі джерела картки</summary>
+
+- [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+- [SmPC · Fluconazole, renal adjustment and interactions](<https://www.medicines.org.uk/emc/product/4719/smpc>)
+
+</details>
+
+#### Мікафунгін
+
+Один із варіантів початкового лікування інвазивного кандидозу кістки або суглоба, коли інші протигрибкові препарати непридатні.
+
+В/в інфузія приблизно за 60 хв. Швидке введення підвищує ризик гістамінових реакцій.
+
+**Протипоказання та застереження**
+
+Гіперчутливість до ехінокандинів. Зважте ризик ураження печінки, особливо при тривалому лікуванні або фіброзі.
+
+**Функція нирок і печінки**
+
+Ниркової корекції не потрібно. При тяжкій печінковій недостатності застосування не рекомендоване. Ця фіксована доза лише при масі >40 кг.
+
+**Моніторинг**
+
+Контролюйте АЛТ, АСТ, білірубін і загальний аналіз крові. Стійке істотне підвищення трансаміназ потребує зміни препарату.
+
+**Суглоб · маса >40 кг · в/в**
+
+100 мг в/в за 60 хв кожні 24 год. Індукція 2 тижні, далі флуконазол за чутливістю.
+
+[IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+
+<details><summary>Усі джерела картки</summary>
+
+- [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+- [SmPC · Micafungin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/11959/smpc>)
+
+</details>
+
+#### Каспофунгін
+
+Індукційне лікування інвазивного кандидозу кісток або суглобів за чутливістю та з урахуванням функції печінки.
+
+В/в інфузія приблизно за 1 год. Не розводьте в глюкозі й не змішуйте з іншими препаратами.
+
+**Протипоказання та застереження**
+
+Гіперчутливість. Перевірте індуктори метаболізму, зокрема рифампіцин, і взаємодії з такролімусом та циклоспорином.
+
+**Функція нирок і печінки**
+
+Ниркової корекції не потрібно. При Child–Pugh 7–9 після 70 мг у першу добу за інструкцією підтримувальна доза 35 мг кожні 24 год. При тяжкій недостатності даних мало.
+
+**Моніторинг**
+
+Контролюйте трансамінази, калій та реакції на інфузію. Щодня перевіряйте, чи виконано навантаження і коли почато підтримувальну дозу.
+
+**Суглоб · збережена функція печінки · в/в**
+
+70 мг в/в у 1-шу добу, далі 50 мг кожні 24 год. При масі >80 кг підтримувальна доза 70 мг кожні 24 год. Кожну дозу вводьте за 1 год. Індукція 2 тижні, далі флуконазол за чутливістю.
+
+[IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+
+<details><summary>Усі джерела картки</summary>
+
+- [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+- [SmPC · Caspofungin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/726/smpc>)
+
+</details>
+
+#### Анідулафунгін
+
+В/в індукція при інвазивному кандидозі кістки чи суглоба. Перехід на азол залежить від чутливости й контролю вогнища.
+
+В/в інфузія зі швидкістю ≤1,1 мг/хв. Перевірте кінцеву концентрацію та мінімальний час інфузії конкретної форми.
+
+**Протипоказання та застереження**
+
+Гіперчутливість до ехінокандинів. Уникайте форм із фруктозою при спадковій непереносимості фруктози.
+
+**Функція нирок і печінки**
+
+Ниркової чи печінкової корекції не потрібно. Введення не залежить від часу гемодіалізу.
+
+**Моніторинг**
+
+Контролюйте трансамінази та реакції під час інфузії. При бронхоспазмі або гіпотензії зупиніть введення й оцініть анафілаксію.
+
+**Суглоб · навантаження й підтримка · в/в**
+
+200 мг в/в у 1-шу добу, далі 100 мг кожні 24 год. Швидкість ≤1,1 мг/хв. Індукція 2 тижні, далі флуконазол за чутливістю.
+
+[IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+
+<details><summary>Усі джерела картки</summary>
+
+- [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+- [SmPC · Anidulafungin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/14427/smpc>)
+
+</details>
+
+[↑ Зміст](#uk) · [EN](#en-candida-joint)
+
+<a id="uk-candida-bone"></a>
+
+### Candida-остеомієліт
+
+[↑ Зміст](#uk) · [EN](#en-candida-bone)
+
+Підгострий осередковий біль після кандидемії, інокуляції чи операції. У дорослих часто уражений хребет. Доказовість схем низька.
+
+> **Новий неврологічний дефіцит, нестабільність або значний епідуральний абсцес потребують термінового рішення щодо декомпресії й стабілізації.**
+
+1. Локалізуйте вогнище. МРТ визначає межі, абсцеси й компресію. При множинних больових точках шукайте інші вогнища. Візуалізація не визначає вид гриба.
+2. Отримайте кісткову тканину. Скеруйте окремі зразки на гістологію, грибкові та бактеріальні посіви. Можлива коінфекція S. aureus. Мазок із нориці недостатній.
+3. Уточніть вид і чутливість до азолів. Врахуйте минулі ехінокандини, персистентну кандидемію та сторонній матеріал. Резистентний ізолят виключає автоматичний перехід на флуконазол.
+4. Визначте потребу в операції. Секвестр, великий абсцес, механічна нестабільність або погіршення попри активний препарат є підставами для хірургічної санації.
+5. При стабільній чутливій інфекції можливий азол від початку. Після індукції ехінокандином переходьте лише за клінічної відповіді та підтвердженої чутливости. Короткий суглобовий курс тут непридатний.
+6. Визначте безпечну опору за стабільністю кістки. На контролі оцініть біль, функцію, СРБ, печінкові проби й взаємодії. Погіршення потребує повторної візуалізації, перегляду посівів та оцінки санації.
+
+**Джерела протоколу**
+
+- [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+- [SmPC · Fluconazole, renal adjustment and interactions](<https://www.medicines.org.uk/emc/product/4719/smpc>)
+- [SmPC · Micafungin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/11959/smpc>)
+- [SmPC · Caspofungin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/726/smpc>)
+- [SmPC · Anidulafungin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/14427/smpc>)
+
+#### Флуконазол
+
+Підтверджений остеоартикулярний кандидоз, чутливий ізолят. Початкова пероральна терапія у відібраних стабільних хворих або перехід з ехінокандину.
+
+Пероральна форма за надійної абсорбції. Еквівалент 400 мг на добу в IDSA подано також як 6 мг/кг. Не підсумовуйте обидві дози.
+
+**Протипоказання та застереження**
+
+Алергія на азоли. Не поєднувати з еритроміцином, пімозидом чи хінідином. Перевірте QT, варфарин, препарати сульфонілсечовини та ризик вагітности.
+
+**Функція нирок і печінки**
+
+Для багаторазового введення при CrCl ≤50 мл/хв без діалізу після початкової дози застосовують 50% підтримувальної. Діаліз вимагає окремої синхронізації. При хворобах печінки потрібен лабораторний нагляд.
+
+**Моніторинг**
+
+Видова ідентифікація, чутливість, трансамінази, креатинін і взаємодії при кожній зміні лікування. Не переносити ці дози на C. krusei, C. auris або C. glabrata.
+
+**Кістка · чутлива C. albicans, CrCl >50 мл/хв · перорально**
+
+400 мг перорально кожні 24 год протягом 6–12 місяців від початку монотерапії. При переході після ехінокандину така сама доза ще 6–12 місяців.
+
+[IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+
+<details><summary>Усі джерела картки</summary>
+
+- [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+- [SmPC · Fluconazole, renal adjustment and interactions](<https://www.medicines.org.uk/emc/product/4719/smpc>)
+
+</details>
+
+#### Мікафунгін
+
+Один із варіантів початкового лікування інвазивного кандидозу кістки або суглоба, коли інші протигрибкові препарати непридатні.
+
+В/в інфузія приблизно за 60 хв. Швидке введення підвищує ризик гістамінових реакцій.
+
+**Протипоказання та застереження**
+
+Гіперчутливість до ехінокандинів. Зважте ризик ураження печінки, особливо при тривалому лікуванні або фіброзі.
+
+**Функція нирок і печінки**
+
+Ниркової корекції не потрібно. При тяжкій печінковій недостатності застосування не рекомендоване. Ця фіксована доза лише при масі >40 кг.
+
+**Моніторинг**
+
+Контролюйте АЛТ, АСТ, білірубін і загальний аналіз крові. Стійке істотне підвищення трансаміназ потребує зміни препарату.
+
+**Кістка · маса >40 кг · в/в**
+
+100 мг в/в за 60 хв кожні 24 год. Індукція щонайменше 2 тижні, далі флуконазол за чутливістю.
+
+[IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+
+<details><summary>Усі джерела картки</summary>
+
+- [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+- [SmPC · Micafungin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/11959/smpc>)
+
+</details>
+
+#### Каспофунгін
+
+Індукційне лікування інвазивного кандидозу кісток або суглобів за чутливістю та з урахуванням функції печінки.
+
+В/в інфузія приблизно за 1 год. Не розводьте в глюкозі й не змішуйте з іншими препаратами.
+
+**Протипоказання та застереження**
+
+Гіперчутливість. Перевірте індуктори метаболізму, зокрема рифампіцин, і взаємодії з такролімусом та циклоспорином.
+
+**Функція нирок і печінки**
+
+Ниркової корекції не потрібно. При Child–Pugh 7–9 після 70 мг у першу добу за інструкцією підтримувальна доза 35 мг кожні 24 год. При тяжкій недостатності даних мало.
+
+**Моніторинг**
+
+Контролюйте трансамінази, калій та реакції на інфузію. Щодня перевіряйте, чи виконано навантаження і коли почато підтримувальну дозу.
+
+**Кістка · збережена функція печінки · в/в**
+
+70 мг в/в у 1-шу добу, далі 50 мг кожні 24 год. При масі >80 кг підтримувальна доза 70 мг кожні 24 год. Кожну дозу вводьте за 1 год. Індукція щонайменше 2 тижні, далі флуконазол за чутливістю.
+
+[IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+
+<details><summary>Усі джерела картки</summary>
+
+- [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+- [SmPC · Caspofungin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/726/smpc>)
+
+</details>
+
+#### Анідулафунгін
+
+В/в індукція при інвазивному кандидозі кістки чи суглоба. Перехід на азол залежить від чутливости й контролю вогнища.
+
+В/в інфузія зі швидкістю ≤1,1 мг/хв. Перевірте кінцеву концентрацію та мінімальний час інфузії конкретної форми.
+
+**Протипоказання та застереження**
+
+Гіперчутливість до ехінокандинів. Уникайте форм із фруктозою при спадковій непереносимості фруктози.
+
+**Функція нирок і печінки**
+
+Ниркової чи печінкової корекції не потрібно. Введення не залежить від часу гемодіалізу.
+
+**Моніторинг**
+
+Контролюйте трансамінази та реакції під час інфузії. При бронхоспазмі або гіпотензії зупиніть введення й оцініть анафілаксію.
+
+**Кістка · навантаження й підтримка · в/в**
+
+200 мг в/в у 1-шу добу, далі 100 мг кожні 24 год. Швидкість ≤1,1 мг/хв. Індукція щонайменше 2 тижні, далі флуконазол за чутливістю.
+
+[IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+
+<details><summary>Усі джерела картки</summary>
+
+- [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+- [SmPC · Anidulafungin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/14427/smpc>)
+
+</details>
+
+[↑ Зміст](#uk) · [EN](#en-candida-bone)
+
+<a id="uk-spine-fragility"></a>
+
+### Перелом хребця після менопаузи · вибір лікування
+
+[↑ Зміст](#uk) · [EN](#en-spine-fragility)
+
+Вторинна профілактика після низькоенергетичного перелому. Порівняйте ризик наступного перелому хребця й стегна, мобільність та можливість завершити курс.
+
+> **Новий парез, тазові розлади, підозра на інфекцію або пухлину вимагають термінової візуалізації та окремої тактики щодо компресії.**
+
+1. Встановіть механізм і давність. Зіставте біль із рівнем перелому, попередні знімки з поточними. За невизначеної давности й впливу на тактику виконайте МРТ із рідиночутливими послідовностями.
+2. Шукайте вторинні причини. Перевірте гемограму, кальцій з альбуміном, фосфат, лужну фосфатазу, функцію нирок, 25(OH)D. Анемія, гіперкальціємія або атипова деструкція потребують виключення мієломи.
+3. Оцініть наступний ризик. Недавній перелом хребця в межах 2 років, ≥2 переломи хребців або T-критерій ≤−3,5 за NOGG спонукають до розгляду анаболічної терапії. Уточніть ризик за локальним FRAX і DXA, коли доступні.
+4. За дуже високого ризику плануйте анаболічний курс і наступний антирезорбтивний препарат без перерви. При значному ризику перелому стегна оберіть засіб із доведеним захистом стегна за протоколом вторинної профілактики.
+5. При переважному ризику перелому хребців і непридатності стандартних засобів оцініть ібандронат. Ралоксифен залиште для мобільних хворих із низьким ризиком ВТЕ. Заздалегідь перевірте план операцій.
+6. Організуйте ранню мобілізацію після контролю болю. Додайте поступове тренування розгиначів спини й рівноваги. На контролі перевірте ходьбу, падіння, переносимість і дату наступного введення.
+
+**Джерела протоколу**
+
+- [NOGG · Treatment options § 6](<https://www.nogg.org.uk/full-guideline/section-6-pharmacological-treatment-options>)
+- [NOGG · Clinical guideline for osteoporosis](<https://www.nogg.org.uk/sites/nogg/download/NOGG-Guideline-2024.pdf>)
+- [SmPC · Eladynos 80 µg §§ 4.1–4.5](<https://www.medicines.org.uk/emc/product/100022/smpc>)
+- [SmPC · Bonviva 150 mg §§ 4.1–4.5](<https://www.medicines.org.uk/emc/product/9383/smpc>)
+- [SmPC · Bonviva 3 mg IV §§ 4.1–4.5](<https://www.medicines.org.uk/emc/product/9384/smpc>)
+- [SmPC · Raloxifene 60 mg §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/10406/smpc>)
+
+#### Абалопаратид
+
+Анаболічна терапія при дуже високому постменопаузальному ризику переломів, особливо множинних переломах хребців. Режим Eladynos за британською інструкцією.
+
+Шприц-ручка. Підшкірно в нижню частину живота з ротацією місця ін’єкції. Перші введення з можливістю сісти або лягти.
+
+**Протипоказання та застереження**
+
+Гіперкальціємія, нез’ясоване підвищення лужної фосфатази, променева терапія скелета, рак кістки чи метастази, вагітність або лактація. Виключіть підвищений ризик остеосаркоми.
+
+**Функція нирок і печінки**
+
+Тяжка ниркова недостатність протипоказана. Легка чи помірна не потребує зміни дози. Спеціальних досліджень при печінковій дисфункції немає.
+
+**Моніторинг**
+
+Оцініть серцево-судинний статус, артеріальний тиск, кальцій і ризик нефролітіазу. Після перших ін’єкцій стежте за ортостазом і тахікардією.
+
+**Дуже високий ризик · Eladynos · п/ш**
+
+80 мкг підшкірно кожні 24 год, не довше 18 місяців загалом. Після останньої ін’єкції без затримки перейдіть на антирезорбтивну терапію.
+
+[SmPC · Eladynos 80 µg §§ 4.1–4.5](<https://www.medicines.org.uk/emc/product/100022/smpc>)
+
+<details><summary>Усі джерела картки</summary>
+
+- [SmPC · Eladynos 80 µg §§ 4.1–4.5](<https://www.medicines.org.uk/emc/product/100022/smpc>)
+- [NOGG · Treatment options § 6](<https://www.nogg.org.uk/full-guideline/section-6-pharmacological-treatment-options>)
+
+</details>
+
+#### Ібандронат
+
+Постменопаузальний остеопороз із переважним ризиком перелому хребця. Зниження ризику перелому стегна не доведене.
+
+Таблетка 150 мг або заповнений шприц 3 мг для в/в введення. Обрати одну форму.
+
+**Протипоказання та застереження**
+
+Гіпокальціємія або гіперчутливість. Таблетки протипоказані при сповільненні проходження стравоходом або неможливості зберігати вертикальне положення 60 хв.
+
+**Функція нирок і печінки**
+
+Не рекомендовано при CrCl &lt;30 мл/хв. Для в/в форми також при креатиніні >200 мкмоль/л. Печінкової корекції не потрібно.
+
+**Моніторинг**
+
+До лікування скоригуйте дефіцит кальцію й вітаміну D, оцініть стан ротової порожнини. При дисфагії припиніть таблетки. Новий біль у стегні потребує виключення атипового перелому.
+
+**Пероральна альтернатива · один день місяця · перорально**
+
+150 мг раз на місяць після ≥6 год нічного голодування. Запити простою водою, їжа й інші ліки через ≥60 хв. Потребу переоцінити особливо після 5 років.
+
+[SmPC · Bonviva 150 mg §§ 4.1–4.5](<https://www.medicines.org.uk/emc/product/9383/smpc>)
+
+**В/в альтернатива · без паралельних таблеток · в/в**
+
+3 мг в/в за 15–30 секунд кожні 3 місяці. Перевіряйте ниркову функцію та кальцій. Періодично переглядайте доцільність, особливо після 5 років.
+
+[SmPC · Bonviva 3 mg IV §§ 4.1–4.5](<https://www.medicines.org.uk/emc/product/9384/smpc>)
+
+<details><summary>Усі джерела картки</summary>
+
+- [SmPC · Bonviva 150 mg §§ 4.1–4.5](<https://www.medicines.org.uk/emc/product/9383/smpc>)
+- [SmPC · Bonviva 3 mg IV §§ 4.1–4.5](<https://www.medicines.org.uk/emc/product/9384/smpc>)
+- [NOGG · Treatment options § 6](<https://www.nogg.org.uk/full-guideline/section-6-pharmacological-treatment-options>)
+
+</details>
+
+#### Ралоксифен
+
+Профілактика переломів хребців після менопаузи за низького тромботичного ризику. Захист стегна не доведений.
+
+Таблетки 60 мг, незалежно від їди.
+
+**Протипоказання та застереження**
+
+Протипоказаний при ВТЕ тепер або в анамнезі, нез’ясованій матковій кровотечі, ознаках раку ендометрія або збереженій фертильності. Оцініть ризик інсульту.
+
+**Функція нирок і печінки**
+
+Протипоказані тяжка ниркова й будь-яка печінкова недостатність, зокрема холестаз. При легкій і помірній нирковій дисфункції потрібна обережність.
+
+**Моніторинг**
+
+При новій травмі з тривалою нерухомістю припиніть одразу. При плановій іммобілізації припиніть за 3 доби. Відновлення лише після усунення причини й повної мобілізації.
+
+**Повністю мобільна хвора · низький ризик ВТЕ · перорально**
+
+60 мг перорально раз на добу тривало. Перегляньте при кожній зміні мобільности. Припиніть за 3 доби до планової тривалої іммобілізації.
+
+[SmPC · Raloxifene 60 mg §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/10406/smpc>)
+
+<details><summary>Усі джерела картки</summary>
+
+- [SmPC · Raloxifene 60 mg §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/10406/smpc>)
+- [NOGG · Treatment options § 6](<https://www.nogg.org.uk/full-guideline/section-6-pharmacological-treatment-options>)
+
+</details>
+
+[↑ Зміст](#uk) · [EN](#en-spine-fragility)
+
+<a id="uk-denosumab-exit"></a>
+
+### Деносумаб · планове завершення терапії
+
+[↑ Зміст](#uk) · [EN](#en-denosumab-exit)
+
+Остеопороз, остання ін’єкція Prolia відома. Окремо з’ясуйте, чи йдеться про пропущене введення з продовженням, чи про завершення лікування.
+
+> **Перерва без подальшого антирезорбтивного лікування підвищує ризик множинних переломів хребців. Онкологічні режими до цієї схеми не належать.**
+
+1. Перевірте дату фактичної ін’єкції. Врахуйте тривалість лікування, попередні переломи хребців, інші бісфосфонати та причину відміни.
+2. Якщо планується продовження, введіть пропущену дозу після перевірки безпеки якнайшвидше. Наступні 6 місяців відраховуйте від фактичної дати. Не подвоюйте дозу.
+3. Якщо лікування завершують, розгляньте золедронат через 6 місяців після останньої ін’єкції за NOGG. При вже простроченому переході терміново перегляньте ризик і план, не починайте нове відлічування.
+4. До інфузії виключіть гостре ураження нирок, розрахуйте CrCl за Cockcroft–Gault, перевірте кальцій і забезпеченість вітаміном D. При CrCl &lt;35 мл/хв розробіть інший план з урахуванням ХХН і мінерального обміну.
+5. Далі контролюйте сироватковий CTX для рішення про наступне введення. Коли CTX недоступний, повторна інфузія через 6 місяців після першої є умовною рекомендацією NOGG після повторної перевірки безпеки.
+6. Новий локальний біль у спині або зменшення зросту потребують пошуку перелому хребця. Запишіть відповідального за інфузію, контрольні аналізи й дати до виписки.
+
+**Джерела протоколу**
+
+- [NOGG · Treatment options § 6](<https://www.nogg.org.uk/full-guideline/section-6-pharmacological-treatment-options>)
+- [DailyMed · Prolia, discontinuation](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=49e5afe9-a0c7-40c4-af9f-f287a80c5c88>)
+- [DailyMed · Reclast, safety and infusion](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf>)
+
+#### Золедронова кислота
+
+Послідовна антирезорбтивна терапія. Перед кожною інфузією перевірте попередні введення золедронату, гідратацію й CrCl.
+
+Готовий розчин 5 мг/100 мл. Окрема інфузійна лінія, без розчинів кальцію.
+
+**Протипоказання та застереження**
+
+Гіпокальціємія або гостре ураження нирок. Не дублювати онкологічні форми золедронату. Переглянути нефротоксичні препарати.
+
+**Функція нирок і печінки**
+
+Перед кожною інфузією обчислити кліренс креатиніну за Кокрофтом–Ґолтом за фактичною масою. При &lt;35 мл/хв протипоказана.
+
+**Моніторинг**
+
+Спершу відновити гідратацію, скоригувати дефіцит вітаміну D та гіпокальціємію. Оглянути ротову порожнину. Після першої дози можливі гарячка й міалгія.
+
+**Після відміни деносумабу · окрема схема NOGG · в/в**
+
+5 мг в/в за ≥15 хв через 6 місяців після останнього деносумабу. Повтор залежить від CTX та ризику. Якщо CTX недоступний, ще 5 мг через 6 місяців після першої інфузії можна розглянути поза стандартною річною схемою.
+
+[NOGG · Treatment options § 6](<https://www.nogg.org.uk/full-guideline/section-6-pharmacological-treatment-options>)
+
+<details><summary>Усі джерела картки</summary>
+
+- [DailyMed · Reclast §§2–5, 7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf>)
+- [NOGG 2024 · §§6–7](<https://www.nogg.org.uk/sites/nogg/download/NOGG-Guideline-2024.pdf>)
+- [NOGG · Treatment options § 6](<https://www.nogg.org.uk/full-guideline/section-6-pharmacological-treatment-options>)
+- [DailyMed · Reclast §§ 2.3, 2.6 and 5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf>)
+- [DailyMed · Reclast, safety and infusion](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf>)
+
+</details>
+
+[↑ Зміст](#uk) · [EN](#en-denosumab-exit)
+
+<a id="uk-paget-bone"></a>
+
+### Хвороба Педжета · симптоматичне ураження кістки
+
+[↑ Зміст](#uk) · [EN](#en-paget-bone)
+
+Фокальний кістковий біль, деформація й характерна перебудова трабекул. Відмежуйте активний процес від механічного болю суміжного суглоба.
+
+> **Раптовий біль, набряк, деструкція кори або м’якотканинна маса вимагають виключення патологічного перелому й саркоми до антирезорбтивної терапії.**
+
+1. Виконайте прицільну рентгенографію та визначте загальну лужну фосфатазу разом із печінковими пробами. При локальному процесі нормальний загальний показник не виключає активність.
+2. Уточніть поширення. За доступности додайте сцинтиграфію кісток. При суперечливих даних визначте кісткову лужну фосфатазу або PINP. КТ чи МРТ потрібні для оцінки ускладнень.
+3. Лікуйте біль активного процесу. Перевагу має разова інфузія золедронату, якщо дозволяє ниркова функція. Пероральні курси є альтернативами. Не застосовуйте бісфосфонат лише для зменшення операційної крововтрати.
+4. Підготуйте інфузію. Виключіть гіпокальціємію, дефіцит вітаміну D, дегідратацію й ниркові протипоказання. Перевірте доступність добавок після введення.
+5. Перевірте відповідь. Оцініть біль і вихідний маркер обміну через 6–12 тижнів, за потреби ще раз через 6 місяців. Ізольоване підвищення маркера не є автоматичною підставою для повторення курсу.
+6. При вторинному тяжкому артрозі з функціональним дефіцитом попри консервативне лікування розгляньте ендопротезування. Сплануйте вісь, фіксацію й гемостаз з урахуванням деформації та гіперваскулярности.
+
+**Джерела протоколу**
+
+- [Ralston et al. · Paget disease, JBMR 2019](<https://academic.oup.com/jbmr/article/34/4/579/7606010>)
+- [Endocrine Society · Paget disease, biochemical follow-up](<https://academic.oup.com/jcem/article/99/12/4408/2833929>)
+- [DailyMed · Reclast §§ 2.3, 2.6 and 5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf>)
+- [DailyMed · Risedronate sodium § 2.5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f715718a-407d-4e2a-9834-74a8f1361d03>)
+- [DailyMed · Alendronate § 2.5](<https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=14e931fd-2c5f-4d90-b7db-5980706f4a56>)
+
+#### Золедронова кислота
+
+Хвороба Педжета з кістковим болем. Один бісфосфонат на курс. Виключіть одночасну терапію остеопорозу іншим бісфосфонатом.
+
+Готовий розчин 5 мг/100 мл. Окрема інфузійна лінія, без розчинів кальцію.
+
+**Протипоказання та застереження**
+
+Гіпокальціємія або гостре ураження нирок. Не дублювати онкологічні форми золедронату. Переглянути нефротоксичні препарати.
+
+**Функція нирок і печінки**
+
+Перед кожною інфузією обчислити кліренс креатиніну за Кокрофтом–Ґолтом за фактичною масою. При &lt;35 мл/хв протипоказана.
+
+**Моніторинг**
+
+Спершу відновити гідратацію, скоригувати дефіцит вітаміну D та гіпокальціємію. Оглянути ротову порожнину. Після першої дози можливі гарячка й міалгія.
+
+**Хвороба Педжета · симптоматичний активний процес · в/в**
+
+5 мг в/в одноразово за ≥15 хв. За інструкцією Reclast 1500 мг елементарного кальцію на добу у розділених дозах та 800 МО вітаміну D на добу, особливо перші 2 тижні. Не повторюйте автоматично щороку.
+
+[DailyMed · Reclast §§ 2.3, 2.6 and 5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf>)
+
+<details><summary>Усі джерела картки</summary>
+
+- [DailyMed · Reclast §§2–5, 7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf>)
+- [NOGG 2024 · §§6–7](<https://www.nogg.org.uk/sites/nogg/download/NOGG-Guideline-2024.pdf>)
+- [NOGG · Treatment options § 6](<https://www.nogg.org.uk/full-guideline/section-6-pharmacological-treatment-options>)
+- [DailyMed · Reclast §§ 2.3, 2.6 and 5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf>)
+- [DailyMed · Reclast, safety and infusion](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf>)
+
+</details>
+
+#### Ризедронат
+
+Хвороба Педжета з кістковим болем. Один бісфосфонат на курс. Виключіть одночасну терапію остеопорозу іншим бісфосфонатом.
+
+Таблетка негайного вивільнення 30 мг.
+
+**Протипоказання та застереження**
+
+Гіпокальціємія, ахалазія, стриктура стравоходу, нездатність сидіти або стояти 30 хв. Кальцій та антациди знижують всмоктування.
+
+**Функція нирок і печінки**
+
+Не рекомендований при кліренсі креатиніну &lt;30 мл/хв. При хворобі печінки корекції зазвичай не потрібно.
+
+**Моніторинг**
+
+Призначайте вранці натще зі склянкою звичайної води. Інтервал до їди й інших ліків ≥30 хв. Забезпечте вертикальне положення ≥30 хв і до завершення сніданку. При одинофагії скасуйте препарат і виключіть езофагіт.
+
+**Хвороба Педжета · симптоматичний активний процес · перорально**
+
+30 мг перорально раз на добу протягом 2 місяців. Натще з простою водою, до їди й у вертикальному положенні ≥30 хв.
+
+[DailyMed · Risedronate sodium § 2.5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f715718a-407d-4e2a-9834-74a8f1361d03>)
+
+<details><summary>Усі джерела картки</summary>
+
+- [DailyMed · Actonel §§2, 4, 5, 8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=24ed00e0-25e2-49a8-97fc-66c1b417dc0b>)
+- [NOGG 2024 · §§6–7](<https://www.nogg.org.uk/sites/nogg/download/NOGG-Guideline-2024.pdf>)
+- [DailyMed · Risedronate sodium § 2.5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f715718a-407d-4e2a-9834-74a8f1361d03>)
+
+</details>
+
+#### Алендронат
+
+Хвороба Педжета з кістковим болем. Один бісфосфонат на курс. Виключіть одночасну терапію остеопорозу іншим бісфосфонатом.
+
+Таблетка 40 мг за наявности відповідної форми.
+
+**Протипоказання та застереження**
+
+Гіпокальціємія, ахалазія, стриктура стравоходу, нездатність сидіти або стояти 30 хв. Кальцій та антациди знижують всмоктування.
+
+**Функція нирок і печінки**
+
+При кліренсі креатиніну &lt;35 мл/хв не рекомендований. Корекція за функцією печінки не потрібна.
+
+**Моніторинг**
+
+Призначайте вранці натще зі склянкою звичайної води. Інтервал до їди й інших ліків ≥30 хв. Забезпечте вертикальне положення ≥30 хв і до завершення сніданку. При одинофагії скасуйте препарат і виключіть езофагіт.
+
+**Хвороба Педжета · симптоматичний активний процес · перорально**
+
+40 мг перорально раз на добу протягом 6 місяців. Натще з простою водою, до їди й у вертикальному положенні ≥30 хв.
+
+[DailyMed · Alendronate § 2.5](<https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=14e931fd-2c5f-4d90-b7db-5980706f4a56>)
+
+<details><summary>Усі джерела картки</summary>
+
+- [DailyMed · Alendronate sodium §§2, 4, 5, 8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2baf8516-4148-9007-e063-6394a90a8094>)
+- [NOGG 2024 · §§6–7](<https://www.nogg.org.uk/sites/nogg/download/NOGG-Guideline-2024.pdf>)
+- [DailyMed · Alendronate § 2.5](<https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=14e931fd-2c5f-4d90-b7db-5980706f4a56>)
+
+</details>
+
+[↑ Зміст](#uk) · [EN](#en-paget-bone)
+
+<a id="uk-hip-reduction"></a>
+
+### Задній вивих стегна · нативний суглоб
+
+[↑ Зміст](#uk) · [EN](#en-hip-reduction)
+
+Високоенергетична травма дорослого. Первинний огляд, термінове вправлення та контроль конгруентности.
+
+> **Супутній перелом шийки стегнової кістки є протипоказанням до силового закритого вправлення. Потрібна невідкладна операційна тактика.**
+
+1. Стабілізуйте життєві функції. Встановіть час травми. Оцініть тазове кільце, стегно й іпсилатеральне коліно. Документуйте пульс, тильне й підошовне згинання стопи, розгинання великого пальця та чутливість тилу й підошви.
+2. Отримайте пряму проєкцію таза. Простежте шийку, контур головки й задню стінку западини. При очевидному простому вивиху не відкладайте вправлення заради планової КТ.
+3. Вправте якомога раніше, бажано до 6 год після травми. Потрібні адекватна анестезія, релаксація, стабілізація таза й контрольована тракція. При механічному блоці припиніть повторні силові спроби, переходьте до відкритого вправлення.
+4. Негайно повторіть невросудинне обстеження. Новий дефіцит сідничного нерва, відсутність пульсу чи повторний вивих потребують термінового з’ясування причини.
+5. Перевірте репозицію. Виконайте контрольну рентгенографію й КТ без контрасту для оцінки уламків, головки й задньої стінки. Асиметрична щілина або неконцентрична репозиція вказує на можливу інтерпозицію. Без КТ організуйте переведення до навантаження.
+6. За стабільної концентричної репозиції без перелому почніть захищену мобілізацію. Нестабільність, інтерпозиція чи перелом опорної поверхні потребують реконструктивного плану. Контролюйте пізній біль у пахвині, кульгавість і ознаки остеонекрозу.
+
+**Джерела протоколу**
+
+- [EFORT Open Reviews · Femoral head fractures, emergency treatment](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8631236/>)
+- [EFORT Open Reviews · Femoral head fracture-dislocation](<https://pmc.ncbi.nlm.nih.gov/articles/PMC9257734/>)
+- [ACR · Acute hip pain, variant 4](<https://acsearch.acr.org/list/TopicNarrativePdf?topicId=189#page=9>)
+- [MSD Manual Professional · Posterior hip dislocation](<https://www.msdmanuals.com/professional/injuries-poisoning/how-to-reduce-dislocations-and-subluxations/how-to-reduce-a-posterior-hip-dislocation>)
+- [AO Surgery Reference · Femoral head fractures with dislocation](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-femur/femoral-head-fracture-split/orif-mini-fragment-or-headless-screws>)
+
+[↑ Зміст](#uk) · [EN](#en-hip-reduction)
+
+<a id="uk-cast-vte"></a>
+
+### Іммобілізація нижньої кінцівки · профілактика ВТЕ
+
+[↑ Зміст](#uk) · [EN](#en-cast-vte)
+
+Амбулаторна травма, гіпс чи ортез із неможливістю звичайної опори. Після операції окремо врахуйте тип втручання та анестезії.
+
+> **Новий набряк гомілки, задишка, синкопе чи біль у грудях вимагають оцінки ТГВ або ТЕЛА. Профілактичне дозування не лікує сформований тромбоз.**
+
+1. Опишіть реальну мобільність. Запишіть тип травми, рівень фіксації, можливість опори, користування милицями та очікуваний строк обмеження.
+2. Оцініть ризики. Врахуйте попередню ВТЕ, тромбофілію, онкологічну хворобу, естрогени, вік і супутню нерухомість. Перевірте кровотечу, тромбоцити, CrCl, інші антикоагулянти та заплановані процедури.
+3. Для ізольованої травми без операції за наявности повної шкали TRiP(cast) результат &lt;7 підтримує відмову від рутинної антикоагуляції в популяції CASTING. Не прирівнюйте невідомі відповіді до нуля і не переносьте поріг на політравму.
+4. При переважанні тромботичного ризику над ризиком кровотечі розгляньте НМГ або фондапаринукс за місцевим протоколом іммобілізації. Не копіюйте дозу й тривалість після ендопротезування.
+5. Після операції на стопі чи гомілковостопному суглобі окремими підставами розглянути профілактику є іммобілізація, анестезія понад 90 хв або переважання ризику ВТЕ. Узгодьте час введення з нейроаксіальними маніпуляціями.
+6. Повторно оцініть ризик при зміні ортеза, режиму опори, кровотечі чи операції. За NICE при іммобілізації понад 42 доби розгляньте припинення профілактики. Це не обов’язкова тривалість для кожного.
+
+**Джерела протоколу**
+
+- [NICE NG89 §§ 1.11.1 and 1.11.14](<https://www.nice.org.uk/guidance/ng89/resources/venous-thromboembolism-in-over16s-reducing-the-risk-of-hospitalacquired-deep-vein-thrombosis-or-pulmonary-embolism-pdf-1837703092165#page=20>)
+- [CASTING · Lancet 2024, TRiP(cast) implementation trial](<https://pubmed.ncbi.nlm.nih.gov/38368901/>)
+- [BOASt · Management of ankle fractures](<https://www.boa.ac.uk/resource/boast-12-pdf.html>)
+
+[↑ Зміст](#uk) · [EN](#en-cast-vte)
+
 <a id="en"></a>
 
 ## English
@@ -1164,6 +2374,17 @@ Age 18 years and older. Use the pathway to select agents and decide when to swit
 - [Recurrent cellulitis with lymphoedema](#en-cellulitis-prevention)
 - [Hip osteoarthritis and arthroplasty indications](#en-hip-oa)
 - [Acute pain after soft tissue injury](#en-acute-soft-pain)
+- [Lyme arthritis of a large joint](#en-lyme-joint)
+- [Acute hip or knee PJI · selection for DAIR](#en-dair-acute)
+- [Diabetic foot · when to add MRSA cover](#en-dfi-mrsa)
+- [Clostridial myonecrosis](#en-clostridial-muscle)
+- [Candida arthritis of a native joint](#en-candida-joint)
+- [Candida osteomyelitis](#en-candida-bone)
+- [Postmenopausal vertebral fracture · treatment selection](#en-spine-fragility)
+- [Denosumab · planned discontinuation](#en-denosumab-exit)
+- [Paget disease · symptomatic bone involvement](#en-paget-bone)
+- [Posterior hip dislocation · native joint](#en-hip-reduction)
+- [Lower limb immobilisation · VTE prevention](#en-cast-vte)
 
 <a id="en-distal-radius"></a>
 
@@ -1421,6 +2642,7 @@ Follow blood counts, renal function and clearance of bacteraemia.
 - [UCSF · Cefazolin, complicated Gram-positive infection by creatinine clearance](<https://idmp.ucsf.edu/content/cefazolin>)
 - [IDSA · Native vertebral osteomyelitis, table 2](<https://academic.oup.com/cid/article/61/6/e26/452579>)
 - [IDSA · SSTI, tables 2 and 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
+- [IDSA · Prosthetic joint infection, table 2](<https://academic.oup.com/cid/article/56/1/1/419472>)
 
 </details>
 
@@ -1453,6 +2675,7 @@ Follow creatinine, sodium, potassium and differential count. Assess encephalopat
 - [DailyMed · Penicillin G sodium](<https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?name=PENICILLIN+G+SODIUM&setid=23b6d4a3-b273-4e10-9da9-1376933fdbdf>)
 - [IDSA · Native vertebral osteomyelitis, table 2](<https://academic.oup.com/cid/article/61/6/e26/452579>)
 - [IDSA · SSTI, tables 2 and 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
+- [IDSA · SSTI, table 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
 
 </details>
 
@@ -1490,6 +2713,7 @@ Never mix with calcium solutions including Ringer’s. No reliable MRSA or Pseud
 - [IWGDF/IDSA 2023 · Diabetes-related foot infections, recommendations 1–23](<https://www.idsociety.org/practice-guideline/diabetic-foot-infections/>)
 - [IDSA · Native vertebral osteomyelitis, table 2](<https://academic.oup.com/cid/article/61/6/e26/452579>)
 - [CDC · Disseminated gonococcal infection](<https://www.cdc.gov/std/treatment-guidelines/gonorrhea-adults.htm>)
+- [CDC · Lyme arthritis, tables 1 and 2](<https://www.cdc.gov/lyme/hcp/clinical-care/lyme-arthritis.html>)
 
 </details>
 
@@ -1645,6 +2869,7 @@ Follow creatinine, sodium, potassium and differential count. Assess encephalopat
 - [DailyMed · Penicillin G sodium](<https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?name=PENICILLIN+G+SODIUM&setid=23b6d4a3-b273-4e10-9da9-1376933fdbdf>)
 - [IDSA · Native vertebral osteomyelitis, table 2](<https://academic.oup.com/cid/article/61/6/e26/452579>)
 - [IDSA · SSTI, tables 2 and 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
+- [IDSA · SSTI, table 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
 
 </details>
 
@@ -1683,6 +2908,7 @@ High risk of C. difficile colitis. Check inducible resistance by D-test when sta
 - [UCSF · Pediatric acute osteomyelitis](<https://idmp.ucsf.edu/content/osteomyelitis>)
 - [DailyMed · Clindamycin · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=44fa506b-90ac-42de-831b-5f3f1a500fc0>)
 - [IDSA · SSTI, tables 2 and 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
+- [IDSA · SSTI, table 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
 
 </details>
 
@@ -1744,6 +2970,7 @@ Never mix with calcium solutions including Ringer’s. No reliable MRSA or Pseud
 - [IWGDF/IDSA 2023 · Diabetes-related foot infections, recommendations 1–23](<https://www.idsociety.org/practice-guideline/diabetic-foot-infections/>)
 - [IDSA · Native vertebral osteomyelitis, table 2](<https://academic.oup.com/cid/article/61/6/e26/452579>)
 - [CDC · Disseminated gonococcal infection](<https://www.cdc.gov/std/treatment-guidelines/gonorrhea-adults.htm>)
+- [CDC · Lyme arthritis, tables 1 and 2](<https://www.cdc.gov/lyme/hcp/clinical-care/lyme-arthritis.html>)
 
 </details>
 
@@ -1783,6 +3010,7 @@ Use upright administration with adequate water to reduce oesophagitis risk. Asse
 - [Doxycycline · UK SmPC §§4.2–4.5](<https://www.medicines.org.uk/emc/product/13082/smpc>)
 - [CDC · Disseminated gonococcal infection](<https://www.cdc.gov/std/treatment-guidelines/gonorrhea-adults.htm>)
 - [CDC · HAN 00497](<https://www.cdc.gov/han/2023/han00497.html>)
+- [CDC · Lyme arthritis, tables 1 and 2](<https://www.cdc.gov/lyme/hcp/clinical-care/lyme-arthritis.html>)
 
 </details>
 
@@ -1885,6 +3113,7 @@ Use upright administration with adequate water to reduce oesophagitis risk. Asse
 - [Doxycycline · UK SmPC §§4.2–4.5](<https://www.medicines.org.uk/emc/product/13082/smpc>)
 - [CDC · Disseminated gonococcal infection](<https://www.cdc.gov/std/treatment-guidelines/gonorrhea-adults.htm>)
 - [CDC · HAN 00497](<https://www.cdc.gov/han/2023/han00497.html>)
+- [CDC · Lyme arthritis, tables 1 and 2](<https://www.cdc.gov/lyme/hcp/clinical-care/lyme-arthritis.html>)
 
 </details>
 
@@ -1985,6 +3214,7 @@ Monitor blood counts, renal function, liver tests and clearance of bacteraemia.
 - [UCSF · Cefazolin, complicated Gram-positive infection by creatinine clearance](<https://idmp.ucsf.edu/content/cefazolin>)
 - [IDSA · Native vertebral osteomyelitis, table 2](<https://academic.oup.com/cid/article/61/6/e26/452579>)
 - [IDSA · SSTI, tables 2 and 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
+- [IDSA · Prosthetic joint infection, table 2](<https://academic.oup.com/cid/article/56/1/1/419472>)
 
 </details>
 
@@ -2287,3 +3517,1193 @@ Check bleeding, urine output, BP and interactions with anticoagulants, lithium a
 </details>
 
 [↑ Contents](#en) · [УКР](#uk-acute-soft-pain)
+
+<a id="en-lyme-joint"></a>
+
+### Lyme arthritis of a large joint
+
+[↑ Contents](#en) · [УКР](#uk-lyme-joint)
+
+Large effusion, often at the knee, after exposure in an endemic region. Concurrent carditis or neuroborreliosis changes regimen selection.
+
+> **Fever, toxicity or severe pain with passive movement demand immediate exclusion of pyogenic arthritis. Do not delay aspiration for serology.**
+
+1. Estimate infection probability. Establish geography, duration of swelling and past erythema migrans. A known tick bite is not required.
+2. Aspirate if uncertain. Obtain cell count and differential, crystals, Gram stain and culture. Cell counts overlap between Lyme and pyogenic arthritis.
+3. Request two-tier serum serology. Isolated IgM without convincing IgG casts doubt on late arthritis. With positive serology and residual uncertainty, consider synovial PCR before therapy.
+4. First episode. Choose one oral drug for 28 days. Document circumference, effusion, extension and quadriceps function for comparison after treatment.
+5. Reassess synovitis. With mild residual swelling and improvement, check adherence and alternatives. Observation or a second oral course of up to 1 month may be reasonable. Neither has proven superiority.
+6. Switch to ceftriaxone for little change in substantial effusion. Persistent synovitis after adequate oral and IV courses warrants rheumatologic management, sometimes arthroscopic synovectomy. PCR is not a test of cure.
+
+**Pathway references**
+
+- [CDC · Lyme arthritis, tables 1 and 2](<https://www.cdc.gov/lyme/hcp/clinical-care/lyme-arthritis.html>)
+- [AAN / ACR / IDSA · Lyme disease §§ XXI–XXV](<https://www.idsociety.org/practice-guideline/lyme-disease/>)
+- [SmPC · Cefuroxime axetil, administration and renal function](<https://www.medicines.org.uk/emc/medicine/22534/spc>)
+
+#### Doxycycline
+
+Lyme arthritis without neurologic or cardiac involvement. One oral option for the initial course.
+
+Oral or IV with the appropriate formulation.
+
+**Contraindications and cautions**
+
+Tetracycline allergy. Assess dental and skeletal risks in pregnancy and under 8 years. Iron and antacids reduce absorption.
+
+**Renal and hepatic function**
+
+No routine renal adjustment. Review concomitant drugs in severe liver disease.
+
+**Monitoring**
+
+Use upright administration with adequate water to reduce oesophagitis risk. Assess phototoxicity risk with intense sun exposure.
+
+**Lyme arthritis · initial course with preserved renal function · oral**
+
+100 mg orally every 12 h for 28 days.
+
+[CDC · Lyme arthritis, tables 1 and 2](<https://www.cdc.gov/lyme/hcp/clinical-care/lyme-arthritis.html>)
+
+<details><summary>All monograph references</summary>
+
+- [Brown University Health · Open fractures, tables 3–4](<https://www.brownhealth.org/sites/default/files/2026-03/Open-Fracture-Antibiotic-.pdf#page=5>)
+- [UCSF · Adult antimicrobial dosing, non-dialysis](<https://idmp.ucsf.edu/adult-antimicrobial-dosing-non-dialysis>)
+- [FRI Consensus Group · Systemic antimicrobial therapy, staphylococci and biofilm](<https://pmc.ncbi.nlm.nih.gov/articles/PMC6903362/>)
+- [DailyMed · Doxycycline · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2cffb084-2b25-4e1b-846b-8681de7ea666>)
+- [NICE NG19 · Adult diabetic foot infection, antimicrobial choices and doses (2024)](<https://www.nice.org.uk/guidance/ng19/resources/visual-summary-pdf-6954030109>)
+- [IWGDF/IDSA 2023 · Diabetes-related foot infections, recommendations 1–23](<https://www.idsociety.org/practice-guideline/diabetic-foot-infections/>)
+- [NICE NG184 · Bites, §§1.1–1.2 and adult Table 1](<https://www.nice.org.uk/guidance/ng184/resources/human-and-animal-bites-antimicrobial-prescribing-pdf-66142021681861#page=10>)
+- [Doxycycline · UK SmPC §§4.2–4.5](<https://www.medicines.org.uk/emc/product/13082/smpc>)
+- [CDC · Disseminated gonococcal infection](<https://www.cdc.gov/std/treatment-guidelines/gonorrhea-adults.htm>)
+- [CDC · HAN 00497](<https://www.cdc.gov/han/2023/han00497.html>)
+- [CDC · Lyme arthritis, tables 1 and 2](<https://www.cdc.gov/lyme/hcp/clinical-care/lyme-arthritis.html>)
+
+</details>
+
+#### Amoxicillin
+
+Lyme arthritis without neurologic or cardiac involvement. One oral option for the initial course.
+
+Adult capsules. Check the strength per capsule.
+
+**Contraindications and cautions**
+
+Severe β-lactam reaction. Allopurinol increases rash risk. Avoid in infectious mononucleosis.
+
+**Renal and hepatic function**
+
+At GFR &lt;30 mL/min exclude the 875 mg dose. For infants with renal impairment individualise dose and interval by age, weight and renal clearance.
+
+**Monitoring**
+
+For confirmed S. pyogenes infection the prescribing information specifies at least 10 days.
+
+**Lyme arthritis · initial course with preserved renal function · oral**
+
+500 mg orally every 8 h for 28 days.
+
+[CDC · Lyme arthritis, tables 1 and 2](<https://www.cdc.gov/lyme/hcp/clinical-care/lyme-arthritis.html>)
+
+<details><summary>All monograph references</summary>
+
+- [DailyMed · Amoxicillin · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b07b5ac4-253e-4c83-91c3-3fdc46e91a0f>)
+- [CDC · Lyme arthritis, tables 1 and 2](<https://www.cdc.gov/lyme/hcp/clinical-care/lyme-arthritis.html>)
+
+</details>
+
+#### Cefuroxime
+
+Lyme arthritis without neurologic or cardiac involvement. One oral option for the initial course.
+
+Cefuroxime axetil tablets after food. Do not substitute suspension on a mg-for-mg basis.
+
+**Contraindications and cautions**
+
+Cephalosporin allergy. Probenecid reduces clearance.
+
+**Renal and hepatic function**
+
+For creatinine clearance ≥30 mL/min/1.73 m². Below this threshold adjust the interval according to the axetil label.
+
+**Monitoring**
+
+Assess diarrhoea, rash and joint response. Acid suppression may reduce bioavailability.
+
+**Lyme arthritis · axetil tablets, first course · oral**
+
+500 mg orally every 12 h for 28 days.
+
+[CDC · Lyme arthritis, tables 1 and 2](<https://www.cdc.gov/lyme/hcp/clinical-care/lyme-arthritis.html>)
+
+<details><summary>All monograph references</summary>
+
+- [ASHP/IDSA/SIS/SHEA · Antimicrobial prophylaxis in surgery, tables 1–2](<https://www.ashp.org/-/media/assets/policy-guidelines/docs/therapeutic-guidelines/therapeutic-guidelines-antimicrobial-prophylaxis-surgery.ashx#page=3>)
+- [DailyMed · Cefuroxime · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=07170ee3-1a24-424f-a2a2-00bc92e98f85&type=display>)
+- [NICE NG184 · Bites, §§1.1–1.2 and adult Table 1](<https://www.nice.org.uk/guidance/ng184/resources/human-and-animal-bites-antimicrobial-prescribing-pdf-66142021681861#page=10>)
+- [Cefuroxime · UK SmPC §§4.2–4.5](<https://www.medicines.org.uk/emc/product/149/smpc>)
+- [CDC · Lyme arthritis, tables 1 and 2](<https://www.cdc.gov/lyme/hcp/clinical-care/lyme-arthritis.html>)
+- [SmPC · Cefuroxime axetil, administration and renal function](<https://www.medicines.org.uk/emc/medicine/22534/spc>)
+
+</details>
+
+#### Ceftriaxone
+
+Persistent substantial effusion after a full oral course for Lyme arthritis.
+
+IV. Lidocaine-containing solutions are for IM use only.
+
+**Contraindications and cautions**
+
+Avoid in cephalosporin allergy. Contraindicated in premature neonates up to 41 weeks postmenstrual age, and neonates with hyperbilirubinaemia or need for IV calcium.
+
+**Renal and hepatic function**
+
+Isolated renal dysfunction usually needs no adjustment up to 2 g/day. Do not exceed 2 g/day in significant combined hepatic and renal impairment.
+
+**Monitoring**
+
+Never mix with calcium solutions including Ringer’s. No reliable MRSA or Pseudomonas activity.
+
+**Lyme arthritis · minimal response after oral therapy · IV**
+
+2 g IV every 24 h for 14–28 days. Reassess for pyogenic infection before starting.
+
+[CDC · Lyme arthritis, tables 1 and 2](<https://www.cdc.gov/lyme/hcp/clinical-care/lyme-arthritis.html>)
+
+<details><summary>All monograph references</summary>
+
+- [Brown University Health · Open fractures, tables 3–4](<https://www.brownhealth.org/sites/default/files/2026-03/Open-Fracture-Antibiotic-.pdf#page=5>)
+- [UCSF · Adult antimicrobial dosing, non-dialysis](<https://idmp.ucsf.edu/adult-antimicrobial-dosing-non-dialysis>)
+- [UCSF · Pediatric antimicrobial dosing, >1 month](<https://idmp.ucsf.edu/pediatric-antimicrobial-dosing-benioff-childrens-hospitals>)
+- [DailyMed · Ceftriaxone · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9c801096-ca61-4b29-a1e1-5f7e7813b191>)
+- [NICE NG19 · Adult diabetic foot infection, antimicrobial choices and doses (2024)](<https://www.nice.org.uk/guidance/ng19/resources/visual-summary-pdf-6954030109>)
+- [IWGDF/IDSA 2023 · Diabetes-related foot infections, recommendations 1–23](<https://www.idsociety.org/practice-guideline/diabetic-foot-infections/>)
+- [IDSA · Native vertebral osteomyelitis, table 2](<https://academic.oup.com/cid/article/61/6/e26/452579>)
+- [CDC · Disseminated gonococcal infection](<https://www.cdc.gov/std/treatment-guidelines/gonorrhea-adults.htm>)
+- [CDC · Lyme arthritis, tables 1 and 2](<https://www.cdc.gov/lyme/hcp/clinical-care/lyme-arthritis.html>)
+
+</details>
+
+[↑ Contents](#en) · [УКР](#uk-lyme-joint)
+
+<a id="en-dair-acute"></a>
+
+### Acute hip or knee PJI · selection for DAIR
+
+[↑ Contents](#en) · [УКР](#uk-dair-acute)
+
+Hip or knee. Open debridement retaining well-fixed components. The regimens below address staphylococci.
+
+> **Loose components, a sinus, inability to close the wound or chronic infection sharply reduce eradication prospects. Plan revision with implant exchange.**
+
+1. Establish the timeline. Document implantation date and first day of symptoms. Favour early acute infection within 4 weeks or abrupt haematogenous onset after a symptom-free interval.
+2. Assess soft tissue and fixation. Early postoperative presentations at 4–12 weeks carry higher failure risk. In late haematogenous episodes look for bacteraemia and a distant source.
+3. Act promptly. EBJIS favours surgery in the first 7 days and within 3 weeks of symptoms. In sepsis obtain blood cultures and start therapy immediately. Do not await culture results for source control.
+4. Prepare exchange parts. If stable, take 4–6 deep samples with separate instruments before antibiotics and tissue for histology. Excise nonviable tissue, exchange mobile components and test fixation.
+5. Narrow to culture results. EBJIS proposes 12 weeks total after DAIR, including about 1 week of IV induction. Source control, bacteraemia, susceptibility and absorption govern step-down.
+6. Start rifampicin after source control and wound drying, only with an active companion. Review anticoagulant interactions. Persistent drainage, recurrent bacteraemia or loosening requires renewed consideration of implant exchange.
+
+**Pathway references**
+
+- [EBJIS 2025 · DAIR in acute hip and knee PJI](<https://jbji.copernicus.org/articles/10/139/2025/>)
+- [IDSA · Prosthetic joint infection, table 2](<https://academic.oup.com/cid/article/56/1/1/419472>)
+- [Nelson et al. · Periprosthetic joint infection, table 2 (CID)](<https://doi.org/10.1093/cid/ciad360>)
+
+#### Cefazolin
+
+Initial targeted MSSA therapy after DAIR.
+
+IV. Use a presentation allowing accurate measurement of small doses.
+
+**Contraindications and cautions**
+
+Cefazolin allergy. Check for severe delayed β-lactam reactions. Avoid probenecid.
+
+**Renal and hepatic function**
+
+Review repeat doses in renal impairment. Accumulation may precipitate seizures.
+
+**Monitoring**
+
+Give promptly in an open fracture. Verify the last dose before surgery to avoid duplication.
+
+**MSSA · induction, normal renal function · IV**
+
+2 g IV every 8 h until switch to an active oral combination. Assess readiness on day 7.
+
+[IDSA · Prosthetic joint infection, table 2](<https://academic.oup.com/cid/article/56/1/1/419472>)
+
+<details><summary>All monograph references</summary>
+
+- [ASHP/IDSA/SIS/SHEA · Antimicrobial prophylaxis in surgery, tables 1–2](<https://www.ashp.org/-/media/assets/policy-guidelines/docs/therapeutic-guidelines/therapeutic-guidelines-antimicrobial-prophylaxis-surgery.ashx#page=3>)
+- [UTHealth Houston · Orthopedic trauma, open fracture types I–II](<https://med.uth.edu/ortho/orthopedic-trauma-guideline-repository/orthopedic-trauma-open-fracture-antibiotic-guidelines/>)
+- [Children’s Minnesota · Open fracture prophylaxis, p. 1](<https://www.childrensmn.org/references/CDS/recommendations-for-open-fracture-antibiotic-prophylaxis.pdf>)
+- [Children’s Minnesota · Surgical prophylaxis, tables 2–3](<https://www.childrensmn.org/references/CDS/comprehensive-surgical-prophylaxis-guideline-external.pdf#page=12>)
+- [UCSF · Pediatric antimicrobial dosing, >1 month](<https://idmp.ucsf.edu/pediatric-antimicrobial-dosing-benioff-childrens-hospitals>)
+- [UCSF · Adult antimicrobial dosing, non-dialysis](<https://idmp.ucsf.edu/adult-antimicrobial-dosing-non-dialysis>)
+- [UCSF · Pediatric acute osteomyelitis](<https://idmp.ucsf.edu/content/osteomyelitis>)
+- [PIDS/IDSA · Pediatric osteomyelitis, table 5 and recommendations IX–X](<https://www.idsociety.org/practice-guideline/bone-and-joint-infections---osteomyelitis/>)
+- [DailyMed · Cefazolin · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d91a8d13-99a0-4d87-88dc-71cbd37922b4>)
+- [UCSF · Non-vertebral osteomyelitis, targeted MSSA therapy and bone sampling](<https://idmp.ucsf.edu/content/non-vertebral-osteomyelitis>)
+- [IWGDF/IDSA · Table 5, duration by site and surgical findings](<https://academic.oup.com/view-large/461312701>)
+- [UCSF · Cefazolin, complicated Gram-positive infection by creatinine clearance](<https://idmp.ucsf.edu/content/cefazolin>)
+- [IDSA · Native vertebral osteomyelitis, table 2](<https://academic.oup.com/cid/article/61/6/e26/452579>)
+- [IDSA · SSTI, tables 2 and 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
+- [IDSA · Prosthetic joint infection, table 2](<https://academic.oup.com/cid/article/56/1/1/419472>)
+
+</details>
+
+#### Daptomycin
+
+Alternative to vancomycin for confirmed susceptible MRSA prosthetic joint infection after DAIR. PJI use is off-label.
+
+Powder for IV infusion. Check product-specific reconstitution and diluent compatibility. Do not use glucose solutions.
+
+**Contraindications and cautions**
+
+Hypersensitivity. Unsuitable for pneumonia. Review statin exposure because of myopathy risk.
+
+**Renal and hepatic function**
+
+At CrCl &lt;30 mL/min or with dialysis, the standard daily interval does not apply. Data in severe hepatic impairment are limited.
+
+**Monitoring**
+
+Obtain CK and creatinine at baseline and at least weekly. Check CK every 2–3 days initially if at risk of myopathy. New myalgia or hypoxaemia warrants assessment for myotoxicity or eosinophilic pneumonia.
+
+**MRSA · IV alternative, CrCl ≥30 mL/min · IV**
+
+IDSA option of 6 mg/kg IV over 30 min every 24 h. Assess step-down on day 7. Bacteraemia or suspected endocarditis requires separate dose and duration planning.
+
+[IDSA · Prosthetic joint infection, table 2](<https://academic.oup.com/cid/article/56/1/1/419472>)
+
+<details><summary>All monograph references</summary>
+
+- [IDSA · Prosthetic joint infection, table 2](<https://academic.oup.com/cid/article/56/1/1/419472>)
+- [SmPC · Daptomycin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/14666/smpc>)
+- [EBJIS 2025 · DAIR in acute hip and knee PJI](<https://jbji.copernicus.org/articles/10/139/2025/>)
+
+</details>
+
+#### Rifampicin
+
+Staphylococcal infection with a retained implant. Add to an active companion after debridement, drain removal and wound sealing once susceptibility is confirmed.
+
+Oral capsules. Confirm the daily total and companion antibiotic dose.
+
+**Contraindications and cautions**
+
+An active companion is mandatory in implant infection. Enzyme induction reduces warfarin and hormonal contraceptive effects. Check all interactions.
+
+**Renal and hepatic function**
+
+Adults usually require no renal adjustment with this regimen. In liver disease weigh benefit against hepatotoxicity and define a monitoring plan for ALT, AST and bilirubin.
+
+**Monitoring**
+
+Check liver tests before treatment and with hepatitis symptoms. Explain orange discolouration of urine and tears.
+
+**Susceptible staphylococci · combination only · oral**
+
+300 mg orally every 12 h after source control. Continue with an active companion to complete the EBJIS 12-week total course. Never start alone.
+
+[Nelson et al. · Periprosthetic joint infection, table 2 (CID)](<https://doi.org/10.1093/cid/ciad360>)
+
+<details><summary>All monograph references</summary>
+
+- [UCSF · Adult antimicrobial dosing, non-dialysis](<https://idmp.ucsf.edu/adult-antimicrobial-dosing-non-dialysis>)
+- [FRI Consensus Group · Systemic antimicrobial therapy, staphylococci and biofilm](<https://pmc.ncbi.nlm.nih.gov/articles/PMC6903362/>)
+- [Perth Children’s Hospital · Rifampicin, paediatric dosing](<https://www.health.wa.gov.au/~/media/Files/Hospitals/PCH/General%20documents/Health%20professionals/ChAMP%20Monographs/Rifampicin.pdf>)
+- [DailyMed · Rifampicin · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b389b1a3-672f-47e3-916c-4a9c044b211b>)
+- [Nelson et al. · Periprosthetic joint infection, table 2 (CID)](<https://doi.org/10.1093/cid/ciad360>)
+
+</details>
+
+#### Levofloxacin
+
+Oral companion to rifampicin in susceptible staphylococcal PJI after source control when usual safer antibiotics are inappropriate. Off-label regimen.
+
+Tablets. Separate from iron, zinc, magnesium or aluminium antacids by at least 2 h.
+
+**Contraindications and cautions**
+
+Epilepsy, pregnancy, lactation, quinolone allergy or prior quinolone tendinopathy. Avoid concurrent systemic steroids. Assess QT and aortic aneurysm risk.
+
+**Renal and hepatic function**
+
+Shown only for CrCl >50 mL/min. At lower clearance adjust using the applicable formulation. Isolated hepatic dysfunction needs no dose change.
+
+**Monitoring**
+
+Stop immediately and unload the segment for tendon pain or swelling. Stop for neuropathy as well. Replace the rifampicin companion at once or revise the entire regimen.
+
+**Oral companion · both drugs active, CrCl >50 mL/min · oral**
+
+750 mg orally every 24 h with rifampicin to complete 12 weeks total under EBJIS, including IV induction. Review tolerance weekly.
+
+[Nelson et al. · Periprosthetic joint infection, table 2 (CID)](<https://doi.org/10.1093/cid/ciad360>)
+
+<details><summary>All monograph references</summary>
+
+- [Nelson et al. · Periprosthetic joint infection, table 2 (CID)](<https://doi.org/10.1093/cid/ciad360>)
+- [SmPC · Levofloxacin, contraindications and interactions](<https://www.medicines.org.uk/emc/product/12153/smpc>)
+- [EBJIS 2025 · DAIR in acute hip and knee PJI](<https://jbji.copernicus.org/articles/10/139/2025/>)
+
+</details>
+
+[↑ Contents](#en) · [УКР](#uk-dair-acute)
+
+<a id="en-dfi-mrsa"></a>
+
+### Diabetic foot · when to add MRSA cover
+
+[↑ Contents](#en) · [УКР](#uk-dfi-mrsa)
+
+Moderate or severe soft-tissue infection. Osteomyelitis, bacteraemia and infected hardware require separate regimens.
+
+> **Deep abscess, necrosis, compartment syndrome or severe ischaemia requires immediate surgical assessment. Antibiotic selection must not delay drainage.**
+
+1. Establish clinical infection. A positive superficial swab without inflammation is insufficient for systemic treatment. Assign IWGDF/IDSA severity.
+2. Sample tissue after cleansing and debridement. Add blood cultures for systemic illness. Suspected bone involvement warrants probe-to-bone, radiographs, inflammatory markers and MRI if still uncertain.
+3. Assess MRSA risk. Prior MRSA isolation and known carriage carry particular weight. Consider local resistance, prior antimicrobials and severity.
+4. Choose background coverage from the foot infection pathway. Add one anti-MRSA agent. Plan exposure monitoring for vancomycin. Consider linezolid if both glycopeptides are unsuitable.
+5. Combine source control with perfusion assessment. In moderate or severe infection consider early necrosis excision within 24–48 h. With ischaemia coordinate drainage and revascularisation with vascular surgery.
+6. Review IV treatment by 48 h. Narrow by deep cultures. Soft tissue usually requires 1–2 weeks. Progression warrants a search for an undrained collection, ischaemia or bone involvement.
+
+**Pathway references**
+
+- [NICE NG19 · Diabetic foot infection, table 2](<https://www.nice.org.uk/guidance/ng19/chapter/recommendations>)
+- [IWGDF / IDSA 2023 · DFI recommendations 10–13, 18–20](<https://www.idsociety.org/practice-guideline/diabetic-foot-infections/>)
+- [SmPC · Targocid 200 mg, complicated SSTI and TDM](<https://www.medicines.org.uk/emc/medicine/27319>)
+
+#### Teicoplanin
+
+Additional MRSA coverage for moderate or severe diabetic foot soft-tissue infection. Osteomyelitis requires a different regimen.
+
+Powder for IV infusion. Do not mix with aminoglycosides in the same line.
+
+**Contraindications and cautions**
+
+Teicoplanin hypersensitivity. Use caution with serious vancomycin reactions and concurrent ototoxic or nephrotoxic drugs.
+
+**Renal and hepatic function**
+
+Do not reduce loading solely for renal dysfunction. On day 4 reassess maintenance by CrCl and levels. Check liver tests.
+
+**Monitoring**
+
+Check trough after loading and weekly if renal function is stable. FPIA target for this regimen >15 mg/L. Assay method matters. Monitor creatinine, platelets and hearing.
+
+**Soft tissue · MRSA add-on, CrCl >80 mL/min · IV**
+
+6 mg/kg IV over 30 min every 12 h for the first 3 doses. Then 6 mg/kg every 24 h guided by levels. Review need at 48 h. Usual overall course 7–14 days.
+
+[NICE NG19 · Diabetic foot infection, table 2](<https://www.nice.org.uk/guidance/ng19/chapter/recommendations>)
+
+<details><summary>All monograph references</summary>
+
+- [NICE NG19 · Diabetic foot infection, table 2](<https://www.nice.org.uk/guidance/ng19/chapter/recommendations>)
+- [SmPC · Targocid 200 mg, complicated SSTI and TDM](<https://www.medicines.org.uk/emc/medicine/27319>)
+- [IWGDF / IDSA 2023 · DFI recommendations 10–13, 18–20](<https://www.idsociety.org/practice-guideline/diabetic-foot-infections/>)
+
+</details>
+
+#### Linezolid
+
+Complicated soft-tissue infection without osteomyelitis caused by susceptible Gram-positive pathogens including MRSA. Add active Gram-negative therapy for suspected coinfection.
+
+Infuse over 30–120 min. Retain the same dose when switching to oral treatment.
+
+**Contraindications and cautions**
+
+Contraindicated during MAOI therapy and for 2 weeks thereafter. Check antidepressants and serotonergic opioids for serotonin syndrome risk.
+
+**Renal and hepatic function**
+
+Routine initial renal adjustment is unnecessary. Severe renal impairment increases thrombocytopenia risk.
+
+**Monitoring**
+
+Check blood counts weekly. Visual changes or paraesthesia require prompt assessment.
+
+**Diabetic foot infection without osteomyelitis · adjunctive MRSA coverage in an infectious diseases treatment plan · IV or oral**
+
+When neither vancomycin nor teicoplanin is suitable, give 600 mg every 12 h IV or orally, usually 10–14 days for confirmed MRSA. Start IV for severe infection. Cover other likely organisms separately. Monitor glucose.
+
+[NICE NG19 · Adult diabetic foot infection, antimicrobial choices and doses (2024)](<https://www.nice.org.uk/guidance/ng19/resources/visual-summary-pdf-6954030109>)
+
+<details><summary>All monograph references</summary>
+
+- [DailyMed · Linezolid · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=217f3ee2-2534-4c32-8e9d-09b6d65df4af>)
+- [Perth Children’s Hospital · Linezolid, paediatric dosing](<https://www.health.wa.gov.au/~/media/Files/Hospitals/PCH/General-documents/Health-professionals/ChAMP-Monographs/Linezolid.pdf#page=3>)
+- [UCSF · Adult antimicrobial dosing, non-dialysis](<https://idmp.ucsf.edu/adult-antimicrobial-dosing-non-dialysis>)
+- [NICE NG19 · Adult diabetic foot infection, antimicrobial choices and doses (2024)](<https://www.nice.org.uk/guidance/ng19/resources/visual-summary-pdf-6954030109>)
+- [IWGDF/IDSA 2023 · Diabetes-related foot infections, recommendations 1–23](<https://www.idsociety.org/practice-guideline/diabetic-foot-infections/>)
+- [DailyMed · Linezolid §§1, 2, 5.10, complicated soft tissue infection and hypoglycaemia](<https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=374af2a7-d994-40bd-a86a-cd9038d0b72c>)
+
+</details>
+
+[↑ Contents](#en) · [УКР](#uk-dfi-mrsa)
+
+<a id="en-clostridial-muscle"></a>
+
+### Clostridial myonecrosis
+
+[↑ Contents](#en) · [УКР](#uk-clostridial-muscle)
+
+Rapidly escalating pain, swelling and systemic toxicity after contaminated trauma or spontaneously with C. septicum.
+
+> **Crepitus and gas may appear late. High suspicion warrants immediate exploration without waiting for CT, MRI or culture results.**
+
+1. Resuscitate while mobilising theatre. Assess shock, urine output, potassium, lactate, haemoglobin, coagulation and intravascular haemolysis.
+2. Before identification give broad empirical coverage using the necrotising infection pathway. Gas also occurs in polymicrobial infection.
+3. Open involved compartments. Send muscle and deep tissue for microscopy and aerobic and anaerobic cultures. Assess colour, consistency, contractility and bleeding.
+4. Excise nonviable tissue to viable margins. Amputate if source control with limb preservation is impossible. Do not delay debridement for hyperbaric treatment.
+5. For confirmed clostridial disease use penicillin G plus clindamycin according to susceptibility. After stabilisation of spontaneous C. septicum infection investigate colonic malignancy and haematologic disease.
+6. Plan a second look within a day or sooner with deterioration. Without another focus, reassess stopping antibiotics after debridement is complete, clinical improvement and 48–72 h without fever.
+
+**Pathway references**
+
+- [IDSA · Clostridial myonecrosis §§ 37–39](<https://www.idsociety.org/globalassets/idsa/practice-guidelines/practice-guidelines-for-the-diagnosis-and-management-of-skin-and-soft-tissue-infections-2014-update-by-the-infectious-diseases-society-of-america.pdf#page=20>)
+- [IDSA · SSTI, table 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
+
+#### Penicillin G sodium
+
+Confirmed clostridial myonecrosis. Combination treatment following emergency exploration.
+
+Aqueous sodium salt for IV use. Never administer benzathine or procaine formulations IV.
+
+**Contraindications and cautions**
+
+Penicillin hypersensitivity. Review allergic reactions and sodium allowance.
+
+**Renal and hepatic function**
+
+Reduce maintenance dosing per label for severe renal impairment, especially with concurrent hepatic dysfunction. Each 1 million units contains 1.68 mEq sodium.
+
+**Monitoring**
+
+Follow creatinine, sodium, potassium and differential count. Assess encephalopathy and seizure risk with high doses and reduced clearance.
+
+**Clostridial myonecrosis · directed combination · IV**
+
+4 million units IV every 4 h, total 24 million units daily with normal renal function. Combine with clindamycin. Review daily after source control.
+
+[IDSA · SSTI, table 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
+
+<details><summary>All monograph references</summary>
+
+- [DailyMed · Penicillin G sodium](<https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?name=PENICILLIN+G+SODIUM&setid=23b6d4a3-b273-4e10-9da9-1376933fdbdf>)
+- [IDSA · Native vertebral osteomyelitis, table 2](<https://academic.oup.com/cid/article/61/6/e26/452579>)
+- [IDSA · SSTI, tables 2 and 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
+- [IDSA · SSTI, table 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
+
+</details>
+
+#### Clindamycin
+
+Confirmed clostridial myonecrosis. Combination treatment following emergency exploration.
+
+IV, 900 mg over at least 30 min. Never give as a bolus.
+
+**Contraindications and cautions**
+
+Lincosamide allergy. May potentiate neuromuscular blockade, alert anaesthesia.
+
+**Renal and hepatic function**
+
+No routine renal adjustment. Check transaminases in severe liver disease.
+
+**Monitoring**
+
+High risk of C. difficile colitis. Check inducible resistance by D-test when staphylococci resist erythromycin.
+
+**Clostridial myonecrosis · directed combination · IV**
+
+900 mg IV over ≥30 min every 8 h with penicillin G. Review daily after source control using pathway criteria.
+
+[IDSA · SSTI, table 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
+
+<details><summary>All monograph references</summary>
+
+- [ASHP/IDSA/SIS/SHEA · Antimicrobial prophylaxis in surgery, tables 1–2](<https://www.ashp.org/-/media/assets/policy-guidelines/docs/therapeutic-guidelines/therapeutic-guidelines-antimicrobial-prophylaxis-surgery.ashx#page=3>)
+- [Nebraska Medicine · Antibiotic prophylaxis in open fractures, types I–III](<https://www.unmc.edu/intmed/_documents/id/asp/surgical-antibiotic-prophylaxis-in-open-fractures-guideline.pdf>)
+- [UCSF · Adult antimicrobial dosing, non-dialysis](<https://idmp.ucsf.edu/adult-antimicrobial-dosing-non-dialysis>)
+- [UCSF · Pediatric antimicrobial dosing, >1 month](<https://idmp.ucsf.edu/pediatric-antimicrobial-dosing-benioff-childrens-hospitals>)
+- [UCSF · Pediatric skin and soft-tissue infections](<https://idmp.ucsf.edu/guidelines-empiric-therapy-categories/skin-and-soft-tissue-infections>)
+- [Children’s Minnesota · Surgical prophylaxis, tables 2–3](<https://www.childrensmn.org/references/CDS/comprehensive-surgical-prophylaxis-guideline-external.pdf#page=12>)
+- [UCSF · Pediatric acute osteomyelitis](<https://idmp.ucsf.edu/content/osteomyelitis>)
+- [DailyMed · Clindamycin · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=44fa506b-90ac-42de-831b-5f3f1a500fc0>)
+- [IDSA · SSTI, tables 2 and 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
+- [IDSA · SSTI, table 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
+
+</details>
+
+[↑ Contents](#en) · [УКР](#uk-clostridial-muscle)
+
+<a id="en-candida-joint"></a>
+
+### Candida arthritis of a native joint
+
+[↑ Contents](#en) · [УКР](#uk-candida-joint)
+
+Confirmed infection without prosthesis or adjacent osteomyelitis. IDSA treatment advice relies largely on case series.
+
+> **Drainage is required in all cases. Hip disease requires open surgical drainage. Antifungals alone cannot control an undrained purulent focus.**
+
+1. Obtain synovial fluid. Request microscopy, bacterial and fungal cultures, speciation and susceptibility. At surgery add synovial tissue for histology and culture.
+2. Exclude dissemination. Obtain blood cultures and review catheters, recent abdominal surgery and immunosuppression. Concurrent candidaemia needs a systemic pathway in parallel.
+3. Define extent. Focal bone pain, erosions or protracted disease warrants MRI for osteomyelitis and extra-articular collections.
+4. Establish drainage. Residual pus, recurrent effusion, fever or worsening motion warrants reassessment for repeat washout. An infected implant favours removal.
+5. Select a sequence. Fluconazole is an option for a stable patient with a susceptible isolate. Alternatively start one echinocandin and switch to fluconazole after response with susceptibility and reliable absorption.
+6. Once controlled restore motion as tolerated and permitted by tissue status. Track effusion, range, CRP and toxicity. Recurrent effusion after treatment requires repeat aspiration and culture.
+
+**Pathway references**
+
+- [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+- [SmPC · Fluconazole, renal adjustment and interactions](<https://www.medicines.org.uk/emc/product/4719/smpc>)
+- [SmPC · Micafungin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/11959/smpc>)
+- [SmPC · Caspofungin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/726/smpc>)
+- [SmPC · Anidulafungin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/14427/smpc>)
+
+#### Fluconazole
+
+Proven osteoarticular candidiasis with a susceptible isolate. Initial oral treatment in selected stable cases or step-down from an echinocandin.
+
+Oral formulation with reliable absorption. IDSA also expresses the 400 mg daily dose as 6 mg/kg. Do not add these doses together.
+
+**Contraindications and cautions**
+
+Azole hypersensitivity. Do not combine with erythromycin, pimozide or quinidine. Review QT, warfarin, sulfonylureas and pregnancy risk.
+
+**Renal and hepatic function**
+
+For multiple dosing at CrCl ≤50 mL/min without dialysis use 50% maintenance after the initial dose. Dialysis requires separate timing. Monitor liver disease closely.
+
+**Monitoring**
+
+Check species, susceptibility, transaminases, creatinine and interactions at every treatment change. Do not extrapolate to C. krusei, C. auris or C. glabrata.
+
+**Joint · susceptible C. albicans, CrCl >50 mL/min · oral**
+
+400 mg orally every 24 h for 6 weeks if used from the outset. With step-down after an echinocandin use the same dose for at least 4 weeks thereafter.
+
+[IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+
+<details><summary>All monograph references</summary>
+
+- [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+- [SmPC · Fluconazole, renal adjustment and interactions](<https://www.medicines.org.uk/emc/product/4719/smpc>)
+
+</details>
+
+#### Micafungin
+
+One induction option for invasive bone or joint candidiasis when other antifungals are unsuitable.
+
+IV infusion over approximately 60 min. Faster infusion increases histamine-mediated reactions.
+
+**Contraindications and cautions**
+
+Echinocandin hypersensitivity. Weigh hepatic risk, especially with prolonged exposure or fibrosis.
+
+**Renal and hepatic function**
+
+No renal adjustment. Use in severe hepatic impairment is not recommended. This fixed dose is restricted to weight >40 kg.
+
+**Monitoring**
+
+Monitor ALT, AST, bilirubin and blood count. Change therapy for significant persistent transaminase elevation.
+
+**Joint · weight >40 kg · IV**
+
+100 mg IV over 60 min every 24 h. Induction for 2 weeks, then fluconazole if susceptible.
+
+[IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+
+<details><summary>All monograph references</summary>
+
+- [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+- [SmPC · Micafungin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/11959/smpc>)
+
+</details>
+
+#### Caspofungin
+
+Induction for invasive bone or joint candidiasis guided by susceptibility and liver function.
+
+IV infusion over about 1 h. Avoid glucose diluents and admixture with other medications.
+
+**Contraindications and cautions**
+
+Hypersensitivity. Review metabolic inducers including rifampicin, as well as tacrolimus and ciclosporin interactions.
+
+**Renal and hepatic function**
+
+No renal adjustment. For Child–Pugh 7–9 the label gives 70 mg on the first day then 35 mg every 24 h. Data in severe impairment are limited.
+
+**Monitoring**
+
+Monitor transaminases, potassium and infusion reactions. Check loading and the first maintenance dose against the administration record.
+
+**Joint · preserved liver function · IV**
+
+70 mg IV on day 1 then 50 mg every 24 h. For weight >80 kg maintain 70 mg every 24 h. Infuse each dose over 1 h. Induction for 2 weeks, then fluconazole if susceptible.
+
+[IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+
+<details><summary>All monograph references</summary>
+
+- [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+- [SmPC · Caspofungin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/726/smpc>)
+
+</details>
+
+#### Anidulafungin
+
+IV induction for invasive bone or joint candidiasis. Azole step-down depends on susceptibility and source control.
+
+IV infusion at ≤1.1 mg/min. Verify final concentration and minimum infusion time for the specific formulation.
+
+**Contraindications and cautions**
+
+Echinocandin hypersensitivity. Avoid fructose-containing formulations in hereditary fructose intolerance.
+
+**Renal and hepatic function**
+
+No renal or hepatic adjustment. Administration is independent of haemodialysis timing.
+
+**Monitoring**
+
+Monitor transaminases and infusion reactions. For bronchospasm or hypotension stop infusion and assess for anaphylaxis.
+
+**Joint · loading and maintenance · IV**
+
+200 mg IV on day 1 then 100 mg every 24 h. Rate ≤1.1 mg/min. Induction for 2 weeks, then fluconazole if susceptible.
+
+[IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+
+<details><summary>All monograph references</summary>
+
+- [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+- [SmPC · Anidulafungin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/14427/smpc>)
+
+</details>
+
+[↑ Contents](#en) · [УКР](#uk-candida-joint)
+
+<a id="en-candida-bone"></a>
+
+### Candida osteomyelitis
+
+[↑ Contents](#en) · [УКР](#uk-candida-bone)
+
+Subacute focal pain after candidaemia, inoculation or surgery. Spinal disease is common in adults. Evidence for regimens is low quality.
+
+> **New neurological deficit, instability or a substantial epidural abscess requires urgent consideration of decompression and stabilisation.**
+
+1. Localise disease. MRI defines extent, abscesses and compression. Evaluate other symptomatic sites. Imaging cannot establish fungal species.
+2. Obtain bone tissue. Send separate samples for histology and fungal and bacterial cultures. S. aureus coinfection is possible. A sinus swab is insufficient.
+3. Define species and azole susceptibility. Review prior echinocandins, persistent candidaemia and foreign material. Resistance precludes routine fluconazole step-down.
+4. Assess operative need. Sequestrum, large abscess, mechanical instability or deterioration despite active treatment favours surgical clearance.
+5. A stable susceptible infection may start with an azole. After echinocandin induction switch only with clinical response and documented susceptibility. The shorter joint course is inappropriate here.
+6. Set loading limits by structural stability. Follow pain, function, CRP, liver tests and interactions. With deterioration repeat imaging, review cultures and reassess source control.
+
+**Pathway references**
+
+- [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+- [SmPC · Fluconazole, renal adjustment and interactions](<https://www.medicines.org.uk/emc/product/4719/smpc>)
+- [SmPC · Micafungin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/11959/smpc>)
+- [SmPC · Caspofungin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/726/smpc>)
+- [SmPC · Anidulafungin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/14427/smpc>)
+
+#### Fluconazole
+
+Proven osteoarticular candidiasis with a susceptible isolate. Initial oral treatment in selected stable cases or step-down from an echinocandin.
+
+Oral formulation with reliable absorption. IDSA also expresses the 400 mg daily dose as 6 mg/kg. Do not add these doses together.
+
+**Contraindications and cautions**
+
+Azole hypersensitivity. Do not combine with erythromycin, pimozide or quinidine. Review QT, warfarin, sulfonylureas and pregnancy risk.
+
+**Renal and hepatic function**
+
+For multiple dosing at CrCl ≤50 mL/min without dialysis use 50% maintenance after the initial dose. Dialysis requires separate timing. Monitor liver disease closely.
+
+**Monitoring**
+
+Check species, susceptibility, transaminases, creatinine and interactions at every treatment change. Do not extrapolate to C. krusei, C. auris or C. glabrata.
+
+**Bone · susceptible C. albicans, CrCl >50 mL/min · oral**
+
+400 mg orally every 24 h for 6–12 months if used from the outset. With step-down after an echinocandin use the same dose for 6–12 months thereafter.
+
+[IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+
+<details><summary>All monograph references</summary>
+
+- [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+- [SmPC · Fluconazole, renal adjustment and interactions](<https://www.medicines.org.uk/emc/product/4719/smpc>)
+
+</details>
+
+#### Micafungin
+
+One induction option for invasive bone or joint candidiasis when other antifungals are unsuitable.
+
+IV infusion over approximately 60 min. Faster infusion increases histamine-mediated reactions.
+
+**Contraindications and cautions**
+
+Echinocandin hypersensitivity. Weigh hepatic risk, especially with prolonged exposure or fibrosis.
+
+**Renal and hepatic function**
+
+No renal adjustment. Use in severe hepatic impairment is not recommended. This fixed dose is restricted to weight >40 kg.
+
+**Monitoring**
+
+Monitor ALT, AST, bilirubin and blood count. Change therapy for significant persistent transaminase elevation.
+
+**Bone · weight >40 kg · IV**
+
+100 mg IV over 60 min every 24 h. Induction for at least 2 weeks, then fluconazole if susceptible.
+
+[IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+
+<details><summary>All monograph references</summary>
+
+- [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+- [SmPC · Micafungin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/11959/smpc>)
+
+</details>
+
+#### Caspofungin
+
+Induction for invasive bone or joint candidiasis guided by susceptibility and liver function.
+
+IV infusion over about 1 h. Avoid glucose diluents and admixture with other medications.
+
+**Contraindications and cautions**
+
+Hypersensitivity. Review metabolic inducers including rifampicin, as well as tacrolimus and ciclosporin interactions.
+
+**Renal and hepatic function**
+
+No renal adjustment. For Child–Pugh 7–9 the label gives 70 mg on the first day then 35 mg every 24 h. Data in severe impairment are limited.
+
+**Monitoring**
+
+Monitor transaminases, potassium and infusion reactions. Check loading and the first maintenance dose against the administration record.
+
+**Bone · preserved liver function · IV**
+
+70 mg IV on day 1 then 50 mg every 24 h. For weight >80 kg maintain 70 mg every 24 h. Infuse each dose over 1 h. Induction for at least 2 weeks, then fluconazole if susceptible.
+
+[IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+
+<details><summary>All monograph references</summary>
+
+- [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+- [SmPC · Caspofungin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/726/smpc>)
+
+</details>
+
+#### Anidulafungin
+
+IV induction for invasive bone or joint candidiasis. Azole step-down depends on susceptibility and source control.
+
+IV infusion at ≤1.1 mg/min. Verify final concentration and minimum infusion time for the specific formulation.
+
+**Contraindications and cautions**
+
+Echinocandin hypersensitivity. Avoid fructose-containing formulations in hereditary fructose intolerance.
+
+**Renal and hepatic function**
+
+No renal or hepatic adjustment. Administration is independent of haemodialysis timing.
+
+**Monitoring**
+
+Monitor transaminases and infusion reactions. For bronchospasm or hypotension stop infusion and assess for anaphylaxis.
+
+**Bone · loading and maintenance · IV**
+
+200 mg IV on day 1 then 100 mg every 24 h. Rate ≤1.1 mg/min. Induction for at least 2 weeks, then fluconazole if susceptible.
+
+[IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+
+<details><summary>All monograph references</summary>
+
+- [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>)
+- [SmPC · Anidulafungin §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/14427/smpc>)
+
+</details>
+
+[↑ Contents](#en) · [УКР](#uk-candida-bone)
+
+<a id="en-spine-fragility"></a>
+
+### Postmenopausal vertebral fracture · treatment selection
+
+[↑ Contents](#en) · [УКР](#uk-spine-fragility)
+
+Secondary prevention after low-energy fracture. Weigh subsequent vertebral and hip risk, mobility and ability to complete treatment.
+
+> **New paresis, sphincter disturbance, suspected infection or tumour requires urgent imaging and a separate compression pathway.**
+
+1. Establish mechanism and timing. Correlate pain with level and compare prior imaging. When acuity is uncertain and affects management obtain MRI with fluid-sensitive sequences.
+2. Seek secondary causes. Check blood count, calcium with albumin, phosphate, alkaline phosphatase, renal function and 25(OH)D. Anaemia, hypercalcaemia or atypical destruction warrants myeloma evaluation.
+3. Stratify future risk. A vertebral fracture in the last 2 years, ≥2 vertebral fractures or T-score ≤−3.5 prompts consideration of an anabolic strategy under NOGG. Refine with local FRAX and DXA where available.
+4. At very high risk plan an anabolic course followed immediately by an antiresorptive. At substantial hip risk choose an agent with proven hip benefit from the secondary prevention pathway.
+5. For predominant vertebral risk with unsuitable standard options consider ibandronate. Reserve raloxifene for mobile patients at low VTE risk. Review planned surgery first.
+6. Arrange early mobilisation once pain permits. Add graded back extensor and balance training. Review walking, falls, tolerance and the next administration date.
+
+**Pathway references**
+
+- [NOGG · Treatment options § 6](<https://www.nogg.org.uk/full-guideline/section-6-pharmacological-treatment-options>)
+- [NOGG · Clinical guideline for osteoporosis](<https://www.nogg.org.uk/sites/nogg/download/NOGG-Guideline-2024.pdf>)
+- [SmPC · Eladynos 80 µg §§ 4.1–4.5](<https://www.medicines.org.uk/emc/product/100022/smpc>)
+- [SmPC · Bonviva 150 mg §§ 4.1–4.5](<https://www.medicines.org.uk/emc/product/9383/smpc>)
+- [SmPC · Bonviva 3 mg IV §§ 4.1–4.5](<https://www.medicines.org.uk/emc/product/9384/smpc>)
+- [SmPC · Raloxifene 60 mg §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/10406/smpc>)
+
+#### Abaloparatide
+
+Anabolic option for very high postmenopausal fracture risk, particularly multiple vertebral fractures. UK Eladynos schedule.
+
+Pen. Inject subcutaneously into the lower abdomen, rotating sites. Give initial doses where sitting or lying down is possible.
+
+**Contraindications and cautions**
+
+Hypercalcaemia, unexplained alkaline phosphatase elevation, skeletal irradiation, bone malignancy or metastases, pregnancy or lactation. Exclude increased osteosarcoma risk.
+
+**Renal and hepatic function**
+
+Severe renal impairment is a contraindication. No dose change in mild or moderate impairment. No dedicated hepatic impairment studies.
+
+**Monitoring**
+
+Assess cardiovascular status, blood pressure, calcium and stone risk. Monitor orthostatic symptoms and tachycardia after initial injections.
+
+**Very high risk · Eladynos · SC**
+
+80 micrograms SC every 24 h for a maximum of 18 months in total. Follow the last injection without delay with antiresorptive therapy.
+
+[SmPC · Eladynos 80 µg §§ 4.1–4.5](<https://www.medicines.org.uk/emc/product/100022/smpc>)
+
+<details><summary>All monograph references</summary>
+
+- [SmPC · Eladynos 80 µg §§ 4.1–4.5](<https://www.medicines.org.uk/emc/product/100022/smpc>)
+- [NOGG · Treatment options § 6](<https://www.nogg.org.uk/full-guideline/section-6-pharmacological-treatment-options>)
+
+</details>
+
+#### Ibandronate
+
+Postmenopausal osteoporosis with predominantly vertebral risk. Hip fracture risk reduction is unproven.
+
+150 mg tablet or 3 mg prefilled IV syringe. Select one formulation.
+
+**Contraindications and cautions**
+
+Hypocalcaemia or hypersensitivity. Oral use is contraindicated with delayed oesophageal emptying or inability to remain upright for 60 min.
+
+**Renal and hepatic function**
+
+Not recommended at CrCl &lt;30 mL/min. IV use is also discouraged with creatinine >200 micromol/L. No liver adjustment.
+
+**Monitoring**
+
+Correct calcium and vitamin D deficits and assess oral health first. Stop tablets for dysphagia. New thigh pain warrants exclusion of atypical fracture.
+
+**Oral option · same calendar day each month · oral**
+
+150 mg monthly after ≥6 h overnight fasting. Use plain water and wait ≥60 min for food or other medicines. Reassess need especially after 5 years.
+
+[SmPC · Bonviva 150 mg §§ 4.1–4.5](<https://www.medicines.org.uk/emc/product/9383/smpc>)
+
+**IV option · no concurrent tablets · IV**
+
+3 mg IV over 15–30 seconds every 3 months. Check renal function and calcium. Reassess periodically, especially after 5 years.
+
+[SmPC · Bonviva 3 mg IV §§ 4.1–4.5](<https://www.medicines.org.uk/emc/product/9384/smpc>)
+
+<details><summary>All monograph references</summary>
+
+- [SmPC · Bonviva 150 mg §§ 4.1–4.5](<https://www.medicines.org.uk/emc/product/9383/smpc>)
+- [SmPC · Bonviva 3 mg IV §§ 4.1–4.5](<https://www.medicines.org.uk/emc/product/9384/smpc>)
+- [NOGG · Treatment options § 6](<https://www.nogg.org.uk/full-guideline/section-6-pharmacological-treatment-options>)
+
+</details>
+
+#### Raloxifene
+
+Postmenopausal vertebral fracture prevention with low thrombotic risk. Hip protection is unproven.
+
+60 mg tablets, with or without food.
+
+**Contraindications and cautions**
+
+Contraindicated with current or prior VTE, unexplained uterine bleeding, signs of endometrial cancer or childbearing potential. Assess stroke risk.
+
+**Renal and hepatic function**
+
+Contraindicated in severe renal impairment and any hepatic impairment including cholestasis. Exercise caution with mild to moderate renal dysfunction.
+
+**Monitoring**
+
+Stop promptly after injury causing prolonged immobility. Stop 3 days before planned immobilisation. Resume only after the cause resolves and full mobility returns.
+
+**Fully mobile · low VTE risk · oral**
+
+60 mg orally once daily long term. Reassess whenever mobility changes. Stop 3 days before planned prolonged immobilisation.
+
+[SmPC · Raloxifene 60 mg §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/10406/smpc>)
+
+<details><summary>All monograph references</summary>
+
+- [SmPC · Raloxifene 60 mg §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/10406/smpc>)
+- [NOGG · Treatment options § 6](<https://www.nogg.org.uk/full-guideline/section-6-pharmacological-treatment-options>)
+
+</details>
+
+[↑ Contents](#en) · [УКР](#uk-spine-fragility)
+
+<a id="en-denosumab-exit"></a>
+
+### Denosumab · planned discontinuation
+
+[↑ Contents](#en) · [УКР](#uk-denosumab-exit)
+
+Osteoporosis with known last Prolia injection. Distinguish a missed dose with planned continuation from treatment cessation.
+
+> **An interruption without follow-on antiresorptive therapy raises multiple vertebral fracture risk. Oncology schedules are excluded.**
+
+1. Confirm actual injection date. Review treatment duration, prior vertebral fractures, previous bisphosphonates and reason for stopping.
+2. If continuing, give the missed dose as soon as safety checks allow. Count the next 6 months from the actual injection. Do not double.
+3. If stopping, consider zoledronate 6 months after the last injection under NOGG. When already overdue review risk and the plan urgently rather than starting a new waiting interval.
+4. Before infusion exclude acute kidney injury, calculate Cockcroft–Gault CrCl, check calcium and vitamin D status. At CrCl &lt;35 mL/min plan an alternative considering CKD and mineral metabolism.
+5. Follow serum CTX to guide further dosing. Where CTX is unavailable a repeat infusion 6 months after the first is a conditional NOGG option after renewed safety checks.
+6. New local back pain or height loss warrants evaluation for vertebral fracture. Before discharge document who will coordinate infusion, laboratory follow-up and due dates.
+
+**Pathway references**
+
+- [NOGG · Treatment options § 6](<https://www.nogg.org.uk/full-guideline/section-6-pharmacological-treatment-options>)
+- [DailyMed · Prolia, discontinuation](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=49e5afe9-a0c7-40c4-af9f-f287a80c5c88>)
+- [DailyMed · Reclast, safety and infusion](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf>)
+
+#### Zoledronic acid
+
+Sequential antiresorptive therapy. Before each infusion verify prior zoledronate exposure, hydration and CrCl.
+
+Ready-to-infuse 5 mg/100 mL. Use a dedicated line without calcium solutions.
+
+**Contraindications and cautions**
+
+Hypocalcaemia or acute kidney injury. Avoid duplicate oncology formulations of zoledronate. Review nephrotoxic drugs.
+
+**Renal and hepatic function**
+
+Before every infusion calculate Cockcroft–Gault CrCl using actual body weight. Contraindicated below 35 mL/min.
+
+**Monitoring**
+
+Ensure hydration, correct vitamin D deficiency and hypocalcaemia, and examine the mouth first. Fever and myalgia can follow the first dose.
+
+**After stopping denosumab · separate NOGG schedule · IV**
+
+5 mg IV over ≥15 min at 6 months after the last denosumab dose. Reassessment depends on CTX and risk. If CTX is unavailable another 5 mg at 6 months after the first infusion may be considered outside standard annual dosing.
+
+[NOGG · Treatment options § 6](<https://www.nogg.org.uk/full-guideline/section-6-pharmacological-treatment-options>)
+
+<details><summary>All monograph references</summary>
+
+- [DailyMed · Reclast §§2–5, 7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf>)
+- [NOGG 2024 · §§6–7](<https://www.nogg.org.uk/sites/nogg/download/NOGG-Guideline-2024.pdf>)
+- [NOGG · Treatment options § 6](<https://www.nogg.org.uk/full-guideline/section-6-pharmacological-treatment-options>)
+- [DailyMed · Reclast §§ 2.3, 2.6 and 5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf>)
+- [DailyMed · Reclast, safety and infusion](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf>)
+
+</details>
+
+[↑ Contents](#en) · [УКР](#uk-denosumab-exit)
+
+<a id="en-paget-bone"></a>
+
+### Paget disease · symptomatic bone involvement
+
+[↑ Contents](#en) · [УКР](#uk-paget-bone)
+
+Focal bone pain, deformity and characteristic trabecular remodelling. Separate active disease from mechanical pain at an adjacent joint.
+
+> **Abrupt pain, swelling, cortical destruction or a soft-tissue mass warrants exclusion of pathological fracture and sarcoma before antiresorptive therapy.**
+
+1. Obtain targeted radiographs and total alkaline phosphatase with liver tests. A normal total value does not exclude active focal disease.
+2. Map extent. Add bone scintigraphy where available. For discordant findings check bone-specific alkaline phosphatase or PINP. Use CT or MRI for complications.
+3. Treat pain from active disease. Prefer one zoledronate infusion if renal function permits. Oral courses are alternatives. Do not give bisphosphonate solely to reduce operative blood loss.
+4. Prepare for infusion. Exclude hypocalcaemia, vitamin D deficiency, dehydration and renal contraindications. Ensure supplements are available afterwards.
+5. Check response. Reassess pain and the baseline turnover marker at 6–12 weeks and if needed at 6 months. Marker elevation alone does not automatically justify retreatment.
+6. For severe secondary arthritis with persistent disability despite conservative care consider arthroplasty. Plan alignment, fixation and haemostasis around deformity and hypervascularity.
+
+**Pathway references**
+
+- [Ralston et al. · Paget disease, JBMR 2019](<https://academic.oup.com/jbmr/article/34/4/579/7606010>)
+- [Endocrine Society · Paget disease, biochemical follow-up](<https://academic.oup.com/jcem/article/99/12/4408/2833929>)
+- [DailyMed · Reclast §§ 2.3, 2.6 and 5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf>)
+- [DailyMed · Risedronate sodium § 2.5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f715718a-407d-4e2a-9834-74a8f1361d03>)
+- [DailyMed · Alendronate § 2.5](<https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=14e931fd-2c5f-4d90-b7db-5980706f4a56>)
+
+#### Zoledronic acid
+
+Paget disease with bone pain. Choose one bisphosphonate per course. Exclude concurrent osteoporosis treatment with another bisphosphonate.
+
+Ready-to-infuse 5 mg/100 mL. Use a dedicated line without calcium solutions.
+
+**Contraindications and cautions**
+
+Hypocalcaemia or acute kidney injury. Avoid duplicate oncology formulations of zoledronate. Review nephrotoxic drugs.
+
+**Renal and hepatic function**
+
+Before every infusion calculate Cockcroft–Gault CrCl using actual body weight. Contraindicated below 35 mL/min.
+
+**Monitoring**
+
+Ensure hydration, correct vitamin D deficiency and hypocalcaemia, and examine the mouth first. Fever and myalgia can follow the first dose.
+
+**Paget disease · symptomatic active disease · IV**
+
+5 mg IV once over ≥15 min. Reclast specifies 1500 mg elemental calcium daily in divided doses and 800 IU vitamin D daily, particularly for the first 2 weeks. No automatic annual repeat.
+
+[DailyMed · Reclast §§ 2.3, 2.6 and 5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf>)
+
+<details><summary>All monograph references</summary>
+
+- [DailyMed · Reclast §§2–5, 7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf>)
+- [NOGG 2024 · §§6–7](<https://www.nogg.org.uk/sites/nogg/download/NOGG-Guideline-2024.pdf>)
+- [NOGG · Treatment options § 6](<https://www.nogg.org.uk/full-guideline/section-6-pharmacological-treatment-options>)
+- [DailyMed · Reclast §§ 2.3, 2.6 and 5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf>)
+- [DailyMed · Reclast, safety and infusion](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf>)
+
+</details>
+
+#### Risedronate
+
+Paget disease with bone pain. Choose one bisphosphonate per course. Exclude concurrent osteoporosis treatment with another bisphosphonate.
+
+Immediate-release 30 mg tablet.
+
+**Contraindications and cautions**
+
+Hypocalcaemia, achalasia, oesophageal stricture or inability to remain upright for 30 min. Calcium and antacids reduce absorption.
+
+**Renal and hepatic function**
+
+Not recommended at CrCl &lt;30 mL/min. Hepatic dose adjustment is generally unnecessary.
+
+**Monitoring**
+
+Schedule on waking with a full glass of plain water, ≥30 min before food or other drugs. Ensure upright positioning for ≥30 min and until after breakfast. Discontinue for odynophagia and assess for oesophagitis.
+
+**Paget disease · symptomatic active disease · oral**
+
+30 mg orally once daily for 2 months. Take fasting with plain water and stay upright for ≥30 min before food.
+
+[DailyMed · Risedronate sodium § 2.5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f715718a-407d-4e2a-9834-74a8f1361d03>)
+
+<details><summary>All monograph references</summary>
+
+- [DailyMed · Actonel §§2, 4, 5, 8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=24ed00e0-25e2-49a8-97fc-66c1b417dc0b>)
+- [NOGG 2024 · §§6–7](<https://www.nogg.org.uk/sites/nogg/download/NOGG-Guideline-2024.pdf>)
+- [DailyMed · Risedronate sodium § 2.5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f715718a-407d-4e2a-9834-74a8f1361d03>)
+
+</details>
+
+#### Alendronate
+
+Paget disease with bone pain. Choose one bisphosphonate per course. Exclude concurrent osteoporosis treatment with another bisphosphonate.
+
+40 mg tablet where this strength is available.
+
+**Contraindications and cautions**
+
+Hypocalcaemia, achalasia, oesophageal stricture or inability to remain upright for 30 min. Calcium and antacids reduce absorption.
+
+**Renal and hepatic function**
+
+Not recommended at CrCl &lt;35 mL/min. No hepatic dose adjustment.
+
+**Monitoring**
+
+Schedule on waking with a full glass of plain water, ≥30 min before food or other drugs. Ensure upright positioning for ≥30 min and until after breakfast. Discontinue for odynophagia and assess for oesophagitis.
+
+**Paget disease · symptomatic active disease · oral**
+
+40 mg orally once daily for 6 months. Take fasting with plain water and stay upright for ≥30 min before food.
+
+[DailyMed · Alendronate § 2.5](<https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=14e931fd-2c5f-4d90-b7db-5980706f4a56>)
+
+<details><summary>All monograph references</summary>
+
+- [DailyMed · Alendronate sodium §§2, 4, 5, 8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2baf8516-4148-9007-e063-6394a90a8094>)
+- [NOGG 2024 · §§6–7](<https://www.nogg.org.uk/sites/nogg/download/NOGG-Guideline-2024.pdf>)
+- [DailyMed · Alendronate § 2.5](<https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=14e931fd-2c5f-4d90-b7db-5980706f4a56>)
+
+</details>
+
+[↑ Contents](#en) · [УКР](#uk-paget-bone)
+
+<a id="en-hip-reduction"></a>
+
+### Posterior hip dislocation · native joint
+
+[↑ Contents](#en) · [УКР](#uk-hip-reduction)
+
+High-energy injury in an adult. Initial assessment, urgent reduction and verification of congruity.
+
+> **A concomitant femoral neck fracture precludes forceful closed reduction. Proceed to urgent operative management.**
+
+1. Stabilise vital functions. Record injury time. Assess the pelvic ring, femur and ipsilateral knee. Document pulses, ankle dorsiflexion and plantar flexion, hallux extension and dorsal and plantar sensation.
+2. Obtain an AP pelvic view. Trace the neck, head contour and posterior acetabular wall. For a clear simple dislocation do not defer reduction for routine CT.
+3. Reduce as soon as possible, preferably within 6 h of injury. Ensure adequate anaesthesia, relaxation, pelvic stabilisation and controlled traction. For mechanical block stop forceful attempts and proceed to open reduction.
+4. Repeat neurovascular examination immediately. New sciatic deficit, absent pulse or redislocation requires urgent investigation of the cause.
+5. Verify reduction. Obtain radiographs and noncontrast CT for loose bodies, head and posterior wall injury. Asymmetric joint space or nonconcentric reduction suggests interposition. Without CT arrange transfer before loading.
+6. For a stable concentric reduction without fracture begin protected mobilisation. Instability, interposition or weight-bearing surface fracture needs a reconstructive plan. Monitor for delayed groin pain, limp and osteonecrosis.
+
+**Pathway references**
+
+- [EFORT Open Reviews · Femoral head fractures, emergency treatment](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8631236/>)
+- [EFORT Open Reviews · Femoral head fracture-dislocation](<https://pmc.ncbi.nlm.nih.gov/articles/PMC9257734/>)
+- [ACR · Acute hip pain, variant 4](<https://acsearch.acr.org/list/TopicNarrativePdf?topicId=189#page=9>)
+- [MSD Manual Professional · Posterior hip dislocation](<https://www.msdmanuals.com/professional/injuries-poisoning/how-to-reduce-dislocations-and-subluxations/how-to-reduce-a-posterior-hip-dislocation>)
+- [AO Surgery Reference · Femoral head fractures with dislocation](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-femur/femoral-head-fracture-split/orif-mini-fragment-or-headless-screws>)
+
+[↑ Contents](#en) · [УКР](#uk-hip-reduction)
+
+<a id="en-cast-vte"></a>
+
+### Lower limb immobilisation · VTE prevention
+
+[↑ Contents](#en) · [УКР](#uk-cast-vte)
+
+Outpatient injury, cast or brace preventing usual weight bearing. After surgery consider procedure and anaesthesia separately.
+
+> **New calf swelling, dyspnoea, syncope or chest pain warrants DVT or PE assessment. Prophylactic dosing does not treat established thrombosis.**
+
+1. Document actual mobility. Record injury type, level of immobilisation, ability to bear weight, crutch use and expected restriction.
+2. Balance risks. Review prior VTE, thrombophilia, malignancy, oestrogens, age and concurrent immobility. Check bleeding, platelets, CrCl, other anticoagulants and planned procedures.
+3. For isolated nonoperative injury with a complete TRiP(cast) score, a result &lt;7 supports withholding routine anticoagulation in the CASTING population. Do not score unknown responses as zero or extrapolate to polytrauma.
+4. If thrombosis risk outweighs bleeding risk consider LMWH or fondaparinux under the local immobilisation protocol. Do not copy arthroplasty doses or duration.
+5. After foot or ankle surgery consider prophylaxis for immobilisation, anaesthetic time exceeding 90 min or excess VTE risk. Coordinate dosing with neuraxial procedures.
+6. Reassess at brace or loading changes, bleeding or surgery. NICE advises considering cessation if immobilisation extends beyond 42 days. This is not a fixed duration for all.
+
+**Pathway references**
+
+- [NICE NG89 §§ 1.11.1 and 1.11.14](<https://www.nice.org.uk/guidance/ng89/resources/venous-thromboembolism-in-over16s-reducing-the-risk-of-hospitalacquired-deep-vein-thrombosis-or-pulmonary-embolism-pdf-1837703092165#page=20>)
+- [CASTING · Lancet 2024, TRiP(cast) implementation trial](<https://pubmed.ncbi.nlm.nih.gov/38368901/>)
+- [BOASt · Management of ankle fractures](<https://www.boa.ac.uk/resource/boast-12-pdf.html>)
+
+[↑ Contents](#en) · [УКР](#uk-cast-vte)

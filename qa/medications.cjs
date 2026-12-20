@@ -11,8 +11,8 @@ const textPair=pair=>{
  assert.deepEqual(digits(pair[0]),digits(pair[1]),JSON.stringify(pair));
 };
 const ids=new Set(drugs.map(d=>d.id)),routes=new Set(protocols.map(d=>d.id));
-assert.equal(ids.size,130);assert.equal(drugs.length,130);
-assert.equal(routes.size,60);assert.equal(protocols.length,60);
+assert.equal(ids.size,140);assert.equal(drugs.length,140);
+assert.equal(routes.size,71);assert.equal(protocols.length,71);
 assert.equal(RxTools((u,e)=>e).length,15);
 const refs=new Set();
 for(const d of [...drugs,...protocols]){
@@ -63,6 +63,9 @@ for(const drug of drugs){
    assert.ok(!c&&!q.manual&&q.age==='adult'&&q.route==='IV');
    assert.match(q.dose[1],/0\.1 units\/kg\/h/);
    assert.match(q.dose[1],/0\.05 units\/kg\/h/);
+  }else if(q.specialistSchedule){
+   assert.ok(['teicoplanin','daptomycin'].includes(drug.id)&&q.age==='adult'&&q.route==='IV'&&!q.calc&&!q.manual);
+   assert.ok(q.support.length>0);
   }else if(q.dose[1].includes('/kg'))assert.ok(c||q.manual,drug.id);
   if(q.manual)assert.ok(RxTools(()=>'',null).some(a=>a[0]===q.manual.split('/')[0]));
   if(!c)continue;
@@ -246,9 +249,9 @@ for(const key of ['foot',...groups]){
  }
 }
 console.log('PASS',measurements,'ulcer area comparisons and bidirectional regimen links');
-assert.equal(count,306);
-assert.equal(protocols.reduce((sum,p)=>sum+p.steps.length,0),362);
-assert.equal(protocols.reduce((sum,p)=>sum+p.drugs.length,0),131);
+assert.equal(count,333);
+assert.equal(protocols.reduce((sum,p)=>sum+p.steps.length,0),428);
+assert.equal(protocols.reduce((sum,p)=>sum+p.drugs.length,0),158);
 assert.deepEqual(linked('dfi','flucloxacillin').map(q=>q.route),['PO']);
 assert.deepEqual(linked('dfo','flucloxacillin').map(q=>q.route),['IV']);
 assert.equal(linked('dfi','cefazolin').length,0);
@@ -263,7 +266,8 @@ console.log('PASS',drugs.length,'drugs',count,'regimens',rules,'weight rules',ca
 const adultPathways=['compartment','arterial-injury','knee-dislocation','hip-fracture','bite-hand','flexor-sheath',
  'flexor-tendon','delirium','opioid-constipation','dvt-workup','pe-workup','vte-treatment','gout-flare',
  'gout-ult','knee-oa','decolonisation','ponv','crush-k','native-spine','gas-fasciitis','gonococcal-joint','vibrio-wound',
- 'pyomyositis','cellulitis-limb','cellulitis-prevention','hip-oa','acute-soft-pain','distal-radius','ankle-fracture','scaphoid'];
+ 'pyomyositis','cellulitis-limb','cellulitis-prevention','hip-oa','acute-soft-pain','distal-radius','ankle-fracture','scaphoid',
+ 'lyme-joint','dair-acute','dfi-mrsa','clostridial-muscle','candida-joint','candida-bone','spine-fragility','denosumab-exit','paget-bone','hip-reduction','cast-vte'];
 for(const id of adultPathways){
  const p=protocols.find(p=>p.id===id);
  assert.equal(p.minMonths,216,id);
@@ -298,13 +302,13 @@ assert.ok(drugs.find(d=>d.id==='colchicine').avoid[1].includes('14 days'));
 assert.equal(Object.keys(figures).length,12);
 assert.equal(articleLinks['acute-compartment-syndrome'],'compartment');
 for(const id of ['femoral-neck','trochanteric-fracture'])assert.equal(articleLinks[id],'hip-fracture');
-assert.equal(protocols.reduce((sum,p)=>sum+p.drugs.reduce((n,id)=>n+linked(p.id,id).length,0),0),157);
-console.log('PASS 30 adult pathways, indication-specific dose separation and article shortcuts');
+assert.equal(protocols.reduce((sum,p)=>sum+p.drugs.reduce((n,id)=>n+linked(p.id,id).length,0),0),185);
+console.log('PASS 41 adult pathways, indication-specific dose separation and article shortcuts');
 
 // A change in indication must never select the right drug at the wrong dose.
 const course=(p,d)=>linked(p,d).map(q=>q.dose[1]).join(' ');
 const details=p=>protocols.find(a=>a.id===p);
-assert.equal(adultPathways.length,30);
+assert.equal(adultPathways.length,41);
 assert.deepEqual(details('crush-k').drugs,['salbutamol','szc']);
 const emergency=details('crush-k').steps.map(row=>row[1]).join(' ');
 for(const token of ['30 mL of 10% calcium gluconate IV over 10 min','10 mL of 10% calcium chloride IV over 5 min',
@@ -341,3 +345,57 @@ assert.equal(cfz.refs[deep.ref][1],'https://idmp.ucsf.edu/content/cefazolin');
 assert.match(deep.for[1],/CrCl >30 mL\/min off dialysis/);
 assert.match(deep.dose[1],/^2 g IV every 8 h/);
 assert.ok(details('pyomyositis').refs.some(r=>r[1]===cfz.refs[deep.ref][1]));
+
+// Fixed-dose bands and contraindication gates must work even without a calculator.
+const matches=(id,kg,age,scale='years')=>drugs.find(d=>d.id===id).doses.map((q,i)=>RxMath.fits(q,patient(kg,age,scale))?i:-1).filter(i=>i>=0);
+for(const id of ['fentanyl','oxycodone']){
+ assert.deepEqual(matches(id,70,64),[0]);
+ assert.deepEqual(matches(id,70,65),[1]);
+}
+assert.deepEqual(matches('oxycodone',10,12,'months'),[2]);
+assert.deepEqual(matches('oxycodone',10,13,'months'),[3]);
+assert.deepEqual(matches('midazolam',14,5,'months'),[]);
+assert.deepEqual(matches('midazolam',14,6,'months'),[2]);
+assert.deepEqual(matches('midazolam',25,6),[3]);
+assert.deepEqual(matches('midazolam',50,12),[]);
+assert.deepEqual(matches('micafungin',40,52),[]);
+assert.deepEqual(matches('micafungin','40,001',52),[0,1]);
+assert.deepEqual(matches('metamizole',53,16),[]);
+assert.deepEqual(matches('metamizole',54,14),[]);
+assert.deepEqual(matches('metamizole',55,15),[0]);
+assert.ok(!matches('cefazolin',120,65).includes(0));
+assert.ok(!matches('paracetamol',49,62).includes(2));
+assert.ok(!matches('ondansetron',39,12).includes(2));
+assert.ok(!matches('linezolid',24,7).includes(1));
+for(const d of drugs)for(const q of d.doses){
+ if(q.limits)for(const [key,value] of Object.entries(q.limits)){
+  assert.ok(['beforeMonths','minMonths','minKg','overKg','underKg'].includes(key)&&Number.isFinite(value)&&value>0,d.id);
+ }
+ const sources=[q.ref,...(q.support||[])];
+ assert.equal(sources.length,new Set(sources).size);
+ assert.ok(sources.every(i=>Number.isInteger(i)&&d.refs[i]));
+ if(q.calc?.dayDoses){
+  const c=q.calc;
+  const test={kg:c.maxKg,months:c.minMonths,days:null};
+  const result=dose(c,test,true);
+  assert.equal(result.daily,c.dayDoses*result.amount);
+  assert.ok(result.daily<=3600);
+  assert.equal(dose({...c,maxKg:120,dayDoses:4},{...test,kg:120},true),null);
+ }
+}
+assert.deepEqual(linked('lyme-joint','cefuroxime').map(q=>q.route),['PO']);
+assert.deepEqual(linked('bite-hand','cefuroxime').map(q=>q.route),['IV']);
+assert.match(course('lyme-joint','ceftriaxone'),/2 g IV every 24 h for 14–28 days/);
+assert.match(course('candida-bone','fluconazole'),/6–12 months/);
+assert.match(course('candida-joint','fluconazole'),/6 weeks.*at least 4 weeks/);
+assert.ok(!course('candida-joint','fluconazole').includes('months'));
+assert.match(course('dfi-mrsa','teicoplanin'),/6 mg.kg.*12 h.*3 doses.*24 h/);
+assert.equal(linked('dfo','teicoplanin').length,0);
+assert.match(course('dair-acute','daptomycin'),/6 mg.kg.*30 min.*24 h/);
+assert.deepEqual(details('clostridial-muscle').drugs,['penicillin-g','clindamycin']);
+assert.match(course('paget-bone','risedronate'),/30 mg.*2 months/);
+assert.match(course('paget-bone','alendronate'),/40 mg.*6 months/);
+assert.match(course('denosumab-exit','zoledronic-acid'),/CTX/);
+assert.match(course('spine-fragility','abaloparatide'),/80 micrograms.*18 months/);
+assert.deepEqual(details('cast-vte').drugs,[]);
+console.log('PASS fixed age and weight filters, daily exposure, linked stages and indication-specific sources');

@@ -104,7 +104,10 @@ globalThis.medCatalog={
      "ref": 1,
      "protocols": [
       "multimodal-analgesia"
-     ]
+     ],
+     "limits": {
+      "minKg": 50
+     }
     },
     {
      "for": [
@@ -197,7 +200,10 @@ globalThis.medCatalog={
      "ref": 0,
      "protocols": [
       "multimodal-analgesia"
-     ]
+     ],
+     "limits": {
+      "overKg": 50
+     }
     }
    ],
    "keywords": "acetaminophen ацетамінофен panadol панадол"
@@ -517,7 +523,11 @@ globalThis.medCatalog={
       "30 мг кожні 6 год, до 120 мг/добу, ≤5 днів.",
       "30 mg every 6 h, up to 120 mg/day for ≤5 days."
      ],
-     "ref": 0
+     "ref": 0,
+     "limits": {
+      "beforeMonths": 780,
+      "minKg": 50
+     }
     },
     {
      "for": [
@@ -802,7 +812,11 @@ globalThis.medCatalog={
       "500–1000 мг кожні 6–8 год за потреби. До 4 доз та не більше 4000 мг/добу.",
       "500–1000 mg every 6–8 h as needed. Up to 4 doses and no more than 4000 mg/day."
      ],
-     "ref": 0
+     "ref": 0,
+     "limits": {
+      "minMonths": 180,
+      "overKg": 53
+     }
     }
    ],
    "keywords": "dipyrone анальгін"
@@ -986,7 +1000,10 @@ globalThis.medCatalog={
       "50 мкг. За потреби через 5 хв можна повторити один раз. Сумарно до 100 мкг.",
       "50 mcg. May repeat once after 5 min if needed. Cumulative maximum 100 mcg."
      ],
-     "ref": 0
+     "ref": 0,
+     "limits": {
+      "beforeMonths": 780
+     }
     },
     {
      "for": [
@@ -999,7 +1016,10 @@ globalThis.medCatalog={
       "25 мкг. За потреби через 5 хв можна повторити один раз. Сумарно до 50 мкг.",
       "25 mcg. May repeat once after 5 min if needed. Cumulative maximum 50 mcg."
      ],
-     "ref": 0
+     "ref": 0,
+     "limits": {
+      "minMonths": 780
+     }
     },
     {
      "for": [
@@ -1009,8 +1029,8 @@ globalThis.medCatalog={
      "age": "child",
      "route": "IN",
      "dose": [
-      "1,5 мкг/кг одноразово, до 100 мкг. Повторна оцінка через 5–10 хв. Рішення про другу дозу окремо за протоколом RCH.",
-      "1.5 mcg/kg once, up to 100 mcg. Reassess after 5–10 min. Decide on a second dose separately using the RCH protocol."
+      "1,5 мкг/кг одноразово, до 100 мкг. Повторна оцінка через 5–10 хв. Рішення про другу дозу окремо за протоколом RCH. При концентрації 100 мкг/2 мл звичайна верхня межа 75 мкг через обмеження об’єму. Розрахунок об’єму нижче стосується лише 300 мкг/мл.",
+      "1.5 mcg/kg once, up to 100 mcg. Reassess after 5–10 min. Decide on a second dose separately using the RCH protocol. With 100 mcg/2 mL the usual limit is 75 mcg due to volume. The volume calculation below applies only to 300 mcg/mL."
      ],
      "ref": 1,
      "calc": {
@@ -1139,7 +1159,10 @@ globalThis.medCatalog={
      "ref": 0,
      "protocols": [
       "multimodal-analgesia"
-     ]
+     ],
+     "limits": {
+      "beforeMonths": 780
+     }
     },
     {
      "for": [
@@ -1155,21 +1178,28 @@ globalThis.medCatalog={
      "ref": 0,
      "protocols": [
       "multimodal-analgesia"
-     ]
+     ],
+     "limits": {
+      "minMonths": 780
+     }
     },
     {
      "for": [
       "Немовлята 1–12 місяців у стаціонарі, протокол RCH",
       "Hospitalised infants 1–12 months, RCH protocol"
      ],
-     "age": "infant",
+     "age": "child",
      "route": "PO",
      "dose": [
       "0,05–0,1 мг/кг кожні 4 год за потреби, максимум 0,6 мг/кг/добу. Короткий стаціонарний курс з оцінкою седації та дихання перед повторною дозою.",
       "0.05–0.1 mg/kg every 4 h as needed, maximum 0.6 mg/kg/day. Short inpatient course with reassessment of sedation and ventilation before redosing."
      ],
      "ref": 2,
-     "manual": "single"
+     "manual": "single",
+     "limits": {
+      "minMonths": 1,
+      "beforeMonths": 13
+     }
     },
     {
      "for": [
@@ -1179,11 +1209,14 @@ globalThis.medCatalog={
      "age": "child",
      "route": "PO",
      "dose": [
-      "0,1–0,2 мг/кг кожні 4 год за потреби, до 1,2 мг/кг/добу. Не перевищуйте відповідну дорослу дозу. Контроль педіатра.",
-      "0.1–0.2 mg/kg every 4 h as needed, up to 1.2 mg/kg/day. Do not exceed the appropriate adult dose. Paediatric supervision."
+      "0,1–0,2 мг/кг кожні 4 год за потреби, до 1,2 мг/кг/добу. Не перевищуйте відповідну дорослу дозу. Контроль педіатра. Орієнтир разової дози дорослого за RCH становить 5–10 мг.",
+      "0.1–0.2 mg/kg every 4 h as needed, up to 1.2 mg/kg/day. Do not exceed the appropriate adult dose. Paediatric supervision. The RCH adult dose reference is 5–10 mg per administration."
      ],
      "ref": 2,
-     "manual": "single"
+     "manual": "single",
+     "limits": {
+      "minMonths": 13
+     }
     }
    ]
   },
@@ -1295,7 +1328,11 @@ globalThis.medCatalog={
       "2–6 mcg/kg every 4–6 h if needed. Do not repeat after 30–60 min. Check units and ventilation before each dose."
      ],
      "ref": 0,
-     "manual": "single/mcg"
+     "manual": "single/mcg",
+     "limits": {
+      "minMonths": 24,
+      "beforeMonths": 156
+     }
     }
    ]
   },
@@ -1678,6 +1715,10 @@ globalThis.medCatalog={
     [
      "IDSA · SSTI, tables 2 and 4",
      "https://academic.oup.com/cid/article/59/2/e10/2895845"
+    ],
+    [
+     "IDSA · Prosthetic joint infection, table 2",
+     "https://academic.oup.com/cid/article/56/1/1/419472"
     ]
    ],
    "doses": [
@@ -1695,7 +1736,10 @@ globalThis.medCatalog={
      "ref": 1,
      "protocols": [
       "open-fracture"
-     ]
+     ],
+     "limits": {
+      "underKg": 120
+     }
     },
     {
      "age": "child",
@@ -1848,6 +1892,10 @@ globalThis.medCatalog={
      "ref": 9,
      "protocols": [
       "dfo"
+     ],
+     "support": [
+      11,
+      10
      ]
     },
     {
@@ -1880,6 +1928,22 @@ globalThis.medCatalog={
      "ref": 11,
      "protocols": [
       "pyomyositis"
+     ]
+    },
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "MSSA · початковий етап, нормальна функція нирок",
+      "MSSA · induction, normal renal function"
+     ],
+     "dose": [
+      "2 г в/в кожні 8 год до переходу на активну пероральну комбінацію. Оцініть готовність до переходу на 7-му добу.",
+      "2 g IV every 8 h until switch to an active oral combination. Assess readiness on day 7."
+     ],
+     "ref": 14,
+     "protocols": [
+      "dair-acute"
      ]
     }
    ],
@@ -1918,6 +1982,12 @@ globalThis.medCatalog={
       "Для ускладненої інфекції поза діалізом за UCSF при CrCl 10–29 мл/хв застосовують 2 г в/в кожні 12 год, при CrCl <10 мл/хв — 1 г в/в кожні 24 год. За нестабільного кліренсу переглядайте режим щодня.",
       "For complicated infection off dialysis at CrCl 10–29 mL/min UCSF uses 2 g IV every 12 h. At CrCl <10 mL/min use 1 g IV every 24 h. Review daily with unstable clearance."
      ]
+    },
+    "dair-acute": {
+     "use": [
+      "Початкове цільове лікування MSSA після DAIR.",
+      "Initial targeted MSSA therapy after DAIR."
+     ]
     }
    }
   },
@@ -1937,16 +2007,16 @@ globalThis.medCatalog={
     "Cephalosporin allergy. Probenecid reduces clearance."
    ],
    "organ": [
-    "Лікування дорослих при CrCl 10–20 мл/хв — 750 мг кожні 12 год, <10 мл/хв — 750 мг кожні 24 год. Діаліз потребує окремої схеми.",
-    "Adult treatment at CrCl 10–20 mL/min uses 750 mg every 12 h, below 10 mL/min 750 mg every 24 h. Use a separate dialysis regimen."
+    "Лікування дорослих при CrCl 10–20 мл/хв — 750 мг кожні 12 год, <10 мл/хв — 750 мг кожні 24 год. Діаліз потребує окремої схеми. Наведені парентеральні корекції не застосовують до аксетилу. Пероральну схему подано для кліренсу ≥30 мл/хв/1,73 м².",
+    "Adult treatment at CrCl 10–20 mL/min uses 750 mg every 12 h, below 10 mL/min 750 mg every 24 h. Use a separate dialysis regimen. These parenteral adjustments do not apply to axetil. The oral schedule requires clearance ≥30 mL/min/1.73 m²."
    ],
    "watch": [
     "Абсцес потребує дренування. При комбінуванні з аміноглікозидом стежте за функцією нирок.",
     "Drain abscesses. Monitor renal function when paired with an aminoglycoside."
    ],
    "forms": [
-    "Цефуроксим натрію внутрішньовенно. Аксетил для приймання всередину має інші дози.",
-    "IV cefuroxime sodium. Oral axetil requires separate dosing."
+    "Цефуроксим натрію внутрішньовенно. Аксетил для приймання всередину має інші дози. Окрема пероральна схема стосується лише таблеток аксетилу після їди.",
+    "IV cefuroxime sodium. Oral axetil requires separate dosing. The separate oral regimen is for axetil tablets after food only."
    ],
    "refs": [
     [
@@ -1964,6 +2034,14 @@ globalThis.medCatalog={
     [
      "Cefuroxime · UK SmPC §§4.2–4.5",
      "https://www.medicines.org.uk/emc/product/149/smpc"
+    ],
+    [
+     "CDC · Lyme arthritis, tables 1 and 2",
+     "https://www.cdc.gov/lyme/hcp/clinical-care/lyme-arthritis.html"
+    ],
+    [
+     "SmPC · Cefuroxime axetil, administration and renal function",
+     "https://www.medicines.org.uk/emc/medicine/22534/spc"
     ]
    ],
    "doses": [
@@ -2029,6 +2107,28 @@ globalThis.medCatalog={
      "ref": 2,
      "protocols": [
       "bite-hand"
+     ],
+     "limits": {
+      "minKg": 40
+     }
+    },
+    {
+     "age": "adult",
+     "route": "PO",
+     "for": [
+      "Лайм-артрит · аксетил у таблетках, перший курс",
+      "Lyme arthritis · axetil tablets, first course"
+     ],
+     "dose": [
+      "500 мг перорально кожні 12 год протягом 28 діб.",
+      "500 mg orally every 12 h for 28 days."
+     ],
+     "ref": 4,
+     "protocols": [
+      "lyme-joint"
+     ],
+     "support": [
+      5
      ]
     }
    ],
@@ -2042,6 +2142,24 @@ globalThis.medCatalog={
      "avoid": [
       "Алергія на цефалоспорини або тяжка гіперчутливість до іншого β-лактаму. Уточніть фенотип реакції на пеніциліни. При непридатності цефалоспоринів доберіть альтернативне покриття аеробної й анаеробної флори з інфекціоністом.",
       "Contraindicated in cephalosporin allergy or severe hypersensitivity to another β-lactam. Characterise penicillin reactions. If cephalosporins are unsuitable, select alternative aerobic and anaerobic coverage with infectious diseases input."
+     ]
+    },
+    "lyme-joint": {
+     "use": [
+      "Лайм-артрит без неврологічних чи кардіальних ускладнень. Один із пероральних варіантів початкового курсу.",
+      "Lyme arthritis without neurologic or cardiac involvement. One oral option for the initial course."
+     ],
+     "forms": [
+      "Цефуроксиму аксетил у таблетках після їди. Не замінювати суспензією мг за мг.",
+      "Cefuroxime axetil tablets after food. Do not substitute suspension on a mg-for-mg basis."
+     ],
+     "organ": [
+      "Схема для кліренсу креатиніну ≥30 мл/хв/1,73 м². Нижче цього рівня змінюють інтервал за інструкцією аксетилу.",
+      "For creatinine clearance ≥30 mL/min/1.73 m². Below this threshold adjust the interval according to the axetil label."
+     ],
+     "watch": [
+      "Оцініть діарею, висип та відповідь суглоба. Врахуйте зниження біодоступности при пригніченні кислотности.",
+      "Assess diarrhoea, rash and joint response. Acid suppression may reduce bioavailability."
      ]
     }
    }
@@ -2105,6 +2223,10 @@ globalThis.medCatalog={
     [
      "CDC · Disseminated gonococcal infection",
      "https://www.cdc.gov/std/treatment-guidelines/gonorrhea-adults.htm"
+    ],
+    [
+     "CDC · Lyme arthritis, tables 1 and 2",
+     "https://www.cdc.gov/lyme/hcp/clinical-care/lyme-arthritis.html"
     ]
    ],
    "doses": [
@@ -2160,6 +2282,9 @@ globalThis.medCatalog={
      "ref": 4,
      "protocols": [
       "dfi"
+     ],
+     "support": [
+      5
      ]
     },
     {
@@ -2193,6 +2318,22 @@ globalThis.medCatalog={
      "protocols": [
       "gonococcal-joint"
      ]
+    },
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Лайм-артрит · мінімальна відповідь після перорального курсу",
+      "Lyme arthritis · minimal response after oral therapy"
+     ],
+     "dose": [
+      "2 г в/в кожні 24 год протягом 14–28 діб. До призначення повторно виключіть піогенну інфекцію.",
+      "2 g IV every 24 h for 14–28 days. Reassess for pyogenic infection before starting."
+     ],
+     "ref": 8,
+     "protocols": [
+      "lyme-joint"
+     ]
     }
    ],
    "keywords": "діабетична стопа цукровий діабет інфекція діабетичної стопи diabetes diabetic foot infection DFI",
@@ -2213,6 +2354,12 @@ globalThis.medCatalog={
      "use": [
       "Артрит без ознак гонококового ендокардиту або менінгіту.",
       "Arthritis without evidence of gonococcal endocarditis or meningitis."
+     ]
+    },
+    "lyme-joint": {
+     "use": [
+      "Виражений персистуючий випіт після повного перорального курсу при Лайм-артриті.",
+      "Persistent substantial effusion after a full oral course for Lyme arthritis."
      ]
     }
    }
@@ -2301,7 +2448,12 @@ globalThis.medCatalog={
       "50–180 mg/kg PER DAY in 4–6 equal doses according to severity. At ≥50 kg use the adult regimen."
      ],
      "ref": 0,
-     "manual": "daily"
+     "manual": "daily",
+     "limits": {
+      "minMonths": 1,
+      "beforeMonths": 156,
+      "underKg": 50
+     }
     }
    ]
   },
@@ -2571,13 +2723,17 @@ globalThis.medCatalog={
     "For confirmed S. pyogenes infection the prescribing information specifies at least 10 days."
    ],
    "forms": [
-    "Пероральні суспензії 125, 200, 250 або 400 мг/5 мл. Відміряйте оральним шприцом.",
-    "Oral suspensions 125, 200, 250 or 400 mg/5 mL. Use an oral syringe."
+    "Пероральні суспензії 125, 200, 250 або 400 мг/5 мл. Відміряйте оральним шприцом. Для пероральної схеми при Лайм-артриті також капсули 500 мг.",
+    "Oral suspensions 125, 200, 250 or 400 mg/5 mL. Use an oral syringe. Also 500 mg capsules for the oral Lyme arthritis regimen."
    ],
    "refs": [
     [
      "DailyMed · Amoxicillin · prescribing information",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b07b5ac4-253e-4c83-91c3-3fdc46e91a0f"
+    ],
+    [
+     "CDC · Lyme arthritis, tables 1 and 2",
+     "https://www.cdc.gov/lyme/hcp/clinical-care/lyme-arthritis.html"
     ]
    ],
    "doses": [
@@ -2592,7 +2748,10 @@ globalThis.medCatalog={
       "500 мг кожні 12 год.",
       "500 mg every 12 h."
      ],
-     "ref": 0
+     "ref": 0,
+     "limits": {
+      "overKg": 40
+     }
     },
     {
      "age": "child",
@@ -2624,13 +2783,44 @@ globalThis.medCatalog={
       "Under 12 weeks · upper limit"
      ],
      "dose": [
-      "Максимум 30 мг/кг/добу у 2 рівних дозах кожні 12 год. За підозри на інвазивну інфекцію потрібна невідкладна оцінка в стаціонарі.",
-      "Maximum 30 mg/kg/day in 2 equal doses every 12 h. Suspected invasive infection needs urgent hospital assessment."
+      "Максимум 30 мг/кг/добу у 2 рівних дозах кожні 12 год. За підозри на інвазивну інфекцію потрібна невідкладна оцінка в стаціонарі. У віці 2 повних місяців звірте точний вік у тижнях. Від 12 тижнів ця схема непридатна.",
+      "Maximum 30 mg/kg/day in 2 equal doses every 12 h. Suspected invasive infection needs urgent hospital assessment. At 2 completed months verify exact age in weeks. This schedule excludes ages from 12 weeks."
      ],
      "ref": 0,
-     "manual": "daily"
+     "manual": "daily",
+     "limits": {
+      "beforeMonths": 3
+     }
+    },
+    {
+     "age": "adult",
+     "route": "PO",
+     "for": [
+      "Лайм-артрит · початковий курс, збережена ниркова функція",
+      "Lyme arthritis · initial course with preserved renal function"
+     ],
+     "dose": [
+      "500 мг перорально кожні 8 год протягом 28 діб.",
+      "500 mg orally every 8 h for 28 days."
+     ],
+     "ref": 1,
+     "protocols": [
+      "lyme-joint"
+     ]
     }
-   ]
+   ],
+   "context": {
+    "lyme-joint": {
+     "use": [
+      "Лайм-артрит без неврологічних чи кардіальних ускладнень. Один із пероральних варіантів початкового курсу.",
+      "Lyme arthritis without neurologic or cardiac involvement. One oral option for the initial course."
+     ],
+     "forms": [
+      "Капсули для дорослих. Перевірте дозу однієї капсули.",
+      "Adult capsules. Check the strength per capsule."
+     ]
+    }
+   }
   },
   {
    "id": "amoxicillin-clavulanate",
@@ -2781,6 +2971,14 @@ globalThis.medCatalog={
      "ref": 5,
      "protocols": [
       "dfi"
+     ],
+     "limits": {
+      "minKg": 40
+     },
+     "support": [
+      6,
+      7,
+      8
      ]
     },
     {
@@ -2797,7 +2995,10 @@ globalThis.medCatalog={
      "ref": 9,
      "protocols": [
       "bite-hand"
-     ]
+     ],
+     "limits": {
+      "minKg": 40
+     }
     },
     {
      "age": "adult",
@@ -2813,7 +3014,10 @@ globalThis.medCatalog={
      "ref": 9,
      "protocols": [
       "bite-hand"
-     ]
+     ],
+     "limits": {
+      "minKg": 40
+     }
     }
    ],
    "keywords": "діабетична стопа цукровий діабет інфекція діабетичної стопи diabetes diabetic foot infection DFI укушена рана укус кисті людини кота собаки зуб кулак human cat dog animal bite hand fight bite clenched fist Eikenella Pasteurella",
@@ -3075,6 +3279,10 @@ globalThis.medCatalog={
      "ref": 5,
      "protocols": [
       "dfi"
+     ],
+     "support": [
+      6,
+      7
      ]
     }
    ],
@@ -3142,6 +3350,10 @@ globalThis.medCatalog={
     ],
     [
      "IDSA · SSTI, tables 2 and 4",
+     "https://academic.oup.com/cid/article/59/2/e10/2895845"
+    ],
+    [
+     "IDSA · SSTI, table 4",
      "https://academic.oup.com/cid/article/59/2/e10/2895845"
     ]
    ],
@@ -3275,6 +3487,22 @@ globalThis.medCatalog={
      "protocols": [
       "gas-fasciitis"
      ]
+    },
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Клостридійний міонекроз · цільова комбінація",
+      "Clostridial myonecrosis · directed combination"
+     ],
+     "dose": [
+      "900 мг в/в за ≥30 хв кожні 8 год із пеніциліном G. Щодня оцінюйте потребу після санації за критеріями протоколу.",
+      "900 mg IV over ≥30 min every 8 h with penicillin G. Review daily after source control using pathway criteria."
+     ],
+     "ref": 9,
+     "protocols": [
+      "clostridial-muscle"
+     ]
     }
    ],
    "context": {
@@ -3282,6 +3510,12 @@ globalThis.medCatalog={
      "use": [
       "Додатковий антитоксиновий засіб при підтвердженій інфекції стрептококом групи A.",
       "Adjunct for toxin suppression in confirmed group A streptococcal infection."
+     ]
+    },
+    "clostridial-muscle": {
+     "use": [
+      "Підтверджений клостридійний міонекроз. Комбіноване лікування після невідкладної ревізії.",
+      "Confirmed clostridial myonecrosis. Combination treatment following emergency exploration."
      ]
     }
    }
@@ -3397,6 +3631,10 @@ globalThis.medCatalog={
      "ref": 4,
      "protocols": [
       "dfi"
+     ],
+     "support": [
+      5,
+      7
      ]
     },
     {
@@ -3429,7 +3667,10 @@ globalThis.medCatalog={
      "ref": 6,
      "protocols": [
       "bite-hand"
-     ]
+     ],
+     "limits": {
+      "minKg": 40
+     }
     }
    ],
    "keywords": "діабетична стопа цукровий діабет інфекція діабетичної стопи diabetes diabetic foot infection DFI укушена рана укус кисті людини кота собаки зуб кулак human cat dog animal bite hand fight bite clenched fist Eikenella Pasteurella",
@@ -3532,7 +3773,10 @@ globalThis.medCatalog={
       "7 mg/kg every 24 h, maximum 1000 mg per dose, for normal renal function. Monitor levels with pharmacy."
      ],
      "ref": 2,
-     "manual": "single"
+     "manual": "single",
+     "limits": {
+      "minMonths": 3
+     }
     },
     {
      "age": "neonate",
@@ -3605,6 +3849,10 @@ globalThis.medCatalog={
     [
      "DailyMed · Vancomycin · prescribing information",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=60bee69b-be70-412c-9e83-a24a0a8a5e7b"
+    ],
+    [
+     "ASHP / IDSA 2020 · Vancomycin, paediatric monitoring and dose limits",
+     "https://academic.oup.com/ajhp/article/77/11/835/5810200"
     ]
    ],
    "doses": [
@@ -3674,7 +3922,10 @@ globalThis.medCatalog={
       "septic-joint",
       "nsti"
      ],
-     "manual": "single"
+     "manual": "single",
+     "support": [
+      2
+     ]
     },
     {
      "age": "neonate",
@@ -3702,7 +3953,11 @@ globalThis.medCatalog={
       "15 mg/kg every 8 h. Only with normal renal and cardiac function. Confirm subsequent doses with therapeutic monitoring."
      ],
      "ref": 1,
-     "manual": "single"
+     "manual": "single",
+     "limits": {
+      "minMonths": 1,
+      "beforeMonths": 3
+     }
     },
     {
      "age": "child",
@@ -3723,8 +3978,13 @@ globalThis.medCatalog={
       "minKg": 3,
       "maxKg": 51,
       "minMonths": 3,
-      "maxMonths": 144
-     }
+      "maxMonths": 144,
+      "dayDoses": 4,
+      "usualDayMax": 3600
+     },
+     "support": [
+      7
+     ]
     },
     {
      "age": "child",
@@ -3745,8 +4005,13 @@ globalThis.medCatalog={
       "minKg": 20,
       "maxKg": 60,
       "minMonths": 144,
-      "maxMonths": 180
-     }
+      "maxMonths": 180,
+      "dayDoses": 4,
+      "usualDayMax": 3600
+     },
+     "support": [
+      7
+     ]
     },
     {
      "age": "child",
@@ -3767,8 +4032,13 @@ globalThis.medCatalog={
       "minKg": 20,
       "maxKg": 100,
       "minMonths": 180,
-      "maxMonths": 216
-     }
+      "maxMonths": 216,
+      "dayDoses": 3,
+      "usualDayMax": 3600
+     },
+     "support": [
+      7
+     ]
     }
    ]
   },
@@ -3946,7 +4216,10 @@ globalThis.medCatalog={
       "600 мг кожні 12 год протягом 10–14 днів.",
       "600 mg every 12 h for 10–14 days."
      ],
-     "ref": 0
+     "ref": 0,
+     "limits": {
+      "minMonths": 144
+     }
     },
     {
      "age": "child",
@@ -4022,7 +4295,12 @@ globalThis.medCatalog={
      ],
      "ref": 3,
      "protocols": [
-      "dfi"
+      "dfi",
+      "dfi-mrsa"
+     ],
+     "support": [
+      4,
+      5
      ]
     }
    ],
@@ -4181,6 +4459,10 @@ globalThis.medCatalog={
     [
      "CDC · HAN 00497",
      "https://www.cdc.gov/han/2023/han00497.html"
+    ],
+    [
+     "CDC · Lyme arthritis, tables 1 and 2",
+     "https://www.cdc.gov/lyme/hcp/clinical-care/lyme-arthritis.html"
     ]
    ],
    "doses": [
@@ -4298,6 +4580,22 @@ globalThis.medCatalog={
      "protocols": [
       "vibrio-wound"
      ]
+    },
+    {
+     "age": "adult",
+     "route": "PO",
+     "for": [
+      "Лайм-артрит · початковий курс, збережена ниркова функція",
+      "Lyme arthritis · initial course with preserved renal function"
+     ],
+     "dose": [
+      "100 мг перорально кожні 12 год протягом 28 діб.",
+      "100 mg orally every 12 h for 28 days."
+     ],
+     "ref": 10,
+     "protocols": [
+      "lyme-joint"
+     ]
     }
    ],
    "keywords": "діабетична стопа цукровий діабет інфекція діабетичної стопи diabetes diabetic foot infection DFI укушена рана укус кисті людини кота собаки зуб кулак human cat dog animal bite hand fight bite clenched fist Eikenella Pasteurella",
@@ -4332,6 +4630,12 @@ globalThis.medCatalog={
      "use": [
       "Лікування активної інфекції Vibrio. Застосовуйте один шлях введення за раз.",
       "Treatment of active Vibrio infection. Use one administration route at a time."
+     ]
+    },
+    "lyme-joint": {
+     "use": [
+      "Лайм-артрит без неврологічних чи кардіальних ускладнень. Один із пероральних варіантів початкового курсу.",
+      "Lyme arthritis without neurologic or cardiac involvement. One oral option for the initial course."
      ]
     }
    }
@@ -4379,6 +4683,10 @@ globalThis.medCatalog={
     [
      "DailyMed · Rifampicin · prescribing information",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b389b1a3-672f-47e3-916c-4a9c044b211b"
+    ],
+    [
+     "Nelson et al. · Periprosthetic joint infection, table 2 (CID)",
+     "https://doi.org/10.1093/cid/ciad360"
     ]
    ],
    "doses": [
@@ -4411,7 +4719,26 @@ globalThis.medCatalog={
       "10–20 mg/kg PER DAY in 1–2 doses, maximum 600 mg/day. Confirm with paediatric infectious diseases."
      ],
      "ref": 2,
-     "manual": "daily"
+     "manual": "daily",
+     "limits": {
+      "minMonths": 1
+     }
+    },
+    {
+     "age": "adult",
+     "route": "PO",
+     "for": [
+      "Чутливі стафілококи · лише в комбінації",
+      "Susceptible staphylococci · combination only"
+     ],
+     "dose": [
+      "300 мг перорально кожні 12 год після контролю вогнища. З активним партнером до завершення загального 12-тижневого курсу за EBJIS. Не починайте як монотерапію.",
+      "300 mg orally every 12 h after source control. Continue with an active companion to complete the EBJIS 12-week total course. Never start alone."
+     ],
+     "ref": 4,
+     "protocols": [
+      "dair-acute"
+     ]
     }
    ]
   },
@@ -4670,7 +4997,11 @@ globalThis.medCatalog={
       "0.5–2 mg/kg once. Base dosing on ideal weight if overweight. This schedule excludes major nerve blocks."
      ],
      "ref": 1,
-     "manual": "single"
+     "manual": "single",
+     "limits": {
+      "minMonths": 12,
+      "beforeMonths": 156
+     }
     }
    ]
   },
@@ -4737,7 +5068,11 @@ globalThis.medCatalog={
       "1–1.5 mg/kg (0.5–0.75 mL/kg of 2 mg/mL). Consider ideal weight if overweight. Reduce in severe illness."
      ],
      "ref": 1,
-     "manual": "single"
+     "manual": "single",
+     "limits": {
+      "minMonths": 12,
+      "beforeMonths": 156
+     }
     }
    ]
   },
@@ -4958,7 +5293,10 @@ globalThis.medCatalog={
       "2–2.5 mg/kg titrated to induction with airway control."
      ],
      "ref": 0,
-     "manual": "single"
+     "manual": "single",
+     "limits": {
+      "beforeMonths": 780
+     }
     },
     {
      "for": [
@@ -4986,7 +5324,11 @@ globalThis.medCatalog={
       "2.5–3.5 mg/kg titrated to induction. Do not use this schedule for paediatric ICU sedation."
      ],
      "ref": 0,
-     "manual": "single"
+     "manual": "single",
+     "limits": {
+      "minMonths": 36,
+      "beforeMonths": 204
+     }
     }
    ]
   },
@@ -5035,7 +5377,10 @@ globalThis.medCatalog={
       "Почніть з 1 мг, первинно не більше 2,5 мг за щонайменше 2 хв. Оцініть через щонайменше 2 хв перед кожним додаванням малої дози. Зазвичай достатньо сумарно до 5 мг.",
       "Start at 1 mg, initially no more than 2.5 mg over at least 2 min. Wait at least 2 min before each small increment. Usually no more than 5 mg total is needed."
      ],
-     "ref": 0
+     "ref": 0,
+     "limits": {
+      "beforeMonths": 720
+     }
     },
     {
      "for": [
@@ -5062,7 +5407,11 @@ globalThis.medCatalog={
       "Initially 0.05–0.1 mg/kg over 2–3 min. After another 2–3 min titrate in small increments if needed. Total up to 0.6 mg/kg, usually no more than 6 mg."
      ],
      "ref": 0,
-     "manual": "single"
+     "manual": "single",
+     "limits": {
+      "minMonths": 6,
+      "beforeMonths": 72
+     }
     },
     {
      "for": [
@@ -5076,7 +5425,11 @@ globalThis.medCatalog={
       "Initially 0.025–0.05 mg/kg over 2–3 min. After another 2–3 min titrate in small increments if needed. Total up to 0.4 mg/kg, usually no more than 10 mg."
      ],
      "ref": 0,
-     "manual": "single"
+     "manual": "single",
+     "limits": {
+      "minMonths": 72,
+      "beforeMonths": 144
+     }
     }
    ]
   },
@@ -5140,7 +5493,10 @@ globalThis.medCatalog={
       "From 1 month to under 2 years load 1.5 mcg/kg, from age 2 load 2 mcg/kg. Infuse over 10 min. Then 1.5 mcg/kg/h titrated within 0.5–1.5 mcg/kg/h during the procedure."
      ],
      "ref": 0,
-     "manual": "single/mcg"
+     "manual": "single/mcg",
+     "limits": {
+      "minMonths": 1
+     }
     }
    ]
   },
@@ -5190,7 +5546,10 @@ globalThis.medCatalog={
       "Usually 0.3 mg/kg once over 30–60 s. The anaesthetist selects a dose within 0.2–0.6 mg/kg. Older adults often need less."
      ],
      "ref": 0,
-     "manual": "single"
+     "manual": "single",
+     "limits": {
+      "minMonths": 132
+     }
     }
    ]
   },
@@ -5664,7 +6023,10 @@ globalThis.medCatalog={
       "За цією інструкцією вводьте по 5–10 мкг за раз кожні 2–3 хв до відновлення вентиляції. Це фіксована порція без множення на масу.",
       "This label specifies fixed increments of 5–10 mcg every 2–3 min to restore ventilation. Do not multiply these increments by weight."
      ],
-     "ref": 0
+     "ref": 0,
+     "limits": {
+      "minMonths": 1
+     }
     },
     {
      "for": [
@@ -5874,6 +6236,10 @@ globalThis.medCatalog={
     [
      "RCUK 2025 · Special circumstances · Local anaesthetic systemic toxicity, weight-based dose",
      "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/special-circumstances-guidelines"
+    ],
+    [
+     "RCUK 2025 · Local anaesthetic systemic toxicity",
+     "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/special-circumstances-guidelines"
     ]
    ],
    "doses": [
@@ -5903,6 +6269,9 @@ globalThis.medCatalog={
      },
      "protocols": [
       "last"
+     ],
+     "support": [
+      2
      ]
     },
     {
@@ -6175,7 +6544,10 @@ globalThis.medCatalog={
       "4 мг одноразово безпосередньо перед індукцією за щонайменше 30 с, бажано 2–5 хв.",
       "4 mg once immediately before induction over at least 30 s, preferably 2–5 min."
      ],
-     "ref": 0
+     "ref": 0,
+     "limits": {
+      "minMonths": 156
+     }
     },
     {
      "age": "adult",
@@ -6215,8 +6587,8 @@ globalThis.medCatalog={
     "Adults require adjustment at CrCl <30 mL/min. Hepatic data are limited."
    ],
    "watch": [
-    "Перевіряйте тромбоцити, гемоглобін і час нейроаксіальної пункції або видалення катетера. Для немовлят лише без консерванта.",
-    "Check platelets, haemoglobin and timing of neuraxial puncture or catheter removal. Preservative-free only for infants."
+    "Перевіряйте тромбоцити, гемоглобін і час нейроаксіальної пункції або видалення катетера. Для немовлят лише без консерванта. У віці 2 повних місяців на межі вікових груп автоматичний вибір заблоковано. Зіставте точний вік із педіатричним протоколом.",
+    "Check platelets, haemoglobin and timing of neuraxial puncture or catheter removal. Preservative-free only for infants. At 2 completed months automatic selection is disabled at the band transition. Match exact age to the paediatric protocol."
    ],
    "forms": [
     "Підшкірно. Перевірте концентрацію шприца, 100 або 150 мг/мл.",
@@ -6549,7 +6921,10 @@ globalThis.medCatalog={
      "ref": 0,
      "protocols": [
       "vte"
-     ]
+     ],
+     "limits": {
+      "minKg": 50
+     }
     },
     {
      "for": [
@@ -7378,6 +7753,10 @@ globalThis.medCatalog={
     [
      "CYKLOKAPRON · DailyMed §§ 2.2–2.3, 4–5",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6e89a7d9-4da4-42aa-b7f8-c602c24eefe5"
+    ],
+    [
+     "European trauma bleeding guideline 6e · recommendations 23 and 33",
+     "https://link.springer.com/article/10.1186/s13054-023-04327-7"
     ]
    ],
    "doses": [
@@ -7392,7 +7771,7 @@ globalThis.medCatalog={
      ],
      "age": "adult",
      "route": "IV",
-     "ref": 0,
+     "ref": 3,
      "protocols": [
       "haemorrhage"
      ]
@@ -7745,6 +8124,10 @@ globalThis.medCatalog={
     [
      "PHYTONADIONE · DailyMed §§ 2.1–2.2, 4–5",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3d571642-3d3a-41ae-855e-304ae4fff459"
+    ],
+    [
+     "European trauma bleeding guideline 6e · recommendations 23 and 33",
+     "https://link.springer.com/article/10.1186/s13054-023-04327-7"
     ]
    ],
    "doses": [
@@ -7759,9 +8142,12 @@ globalThis.medCatalog={
      ],
      "age": "adult",
      "route": "IV",
-     "ref": 0,
+     "ref": 2,
      "protocols": [
       "reversal"
+     ],
+     "support": [
+      1
      ]
     }
    ],
@@ -7988,8 +8374,8 @@ globalThis.medCatalog={
    ],
    "group": "bone",
    "use": [
-    "Вторинна профілактика переломів при остеопорозі після низькоенергетичного перелому. Перед пероральною терапією оцініть ковтання, можливість вертикалізації та CrCl.",
-    "Secondary fracture prevention in osteoporosis after a fragility fracture. Assess swallowing, ability to sit upright and CrCl before oral therapy."
+    "Вторинна профілактика переломів при остеопорозі після низькоенергетичного перелому. Перед пероральною терапією оцініть ковтання, можливість вертикалізації та CrCl. Окремо подано лікування хвороби Педжета.",
+    "Secondary fracture prevention in osteoporosis after a fragility fracture. Assess swallowing, ability to sit upright and CrCl before oral therapy. Paget disease is a separate indication below."
    ],
    "avoid": [
     "Гіпокальціємія, ахалазія, стриктура стравоходу, нездатність сидіти або стояти 30 хв. Кальцій та антациди знижують всмоктування.",
@@ -8004,8 +8390,8 @@ globalThis.medCatalog={
     "Schedule on waking with a full glass of plain water, ≥30 min before food or other drugs. Ensure upright positioning for ≥30 min and until after breakfast. Discontinue for odynophagia and assess for oesophagitis."
    ],
    "forms": [
-    "Таблетка 70 мг. Після перелому перевірте здатність сидіти.",
-    "70 mg tablet. Check ability to sit upright after fracture."
+    "Таблетка 70 мг. Після перелому перевірте здатність сидіти. Таблетка 40 мг за наявности відповідної форми.",
+    "70 mg tablet. Check ability to sit upright after fracture. 40 mg tablet where this strength is available."
    ],
    "refs": [
     [
@@ -8015,6 +8401,10 @@ globalThis.medCatalog={
     [
      "NOGG 2024 · §§6–7",
      "https://www.nogg.org.uk/sites/nogg/download/NOGG-Guideline-2024.pdf"
+    ],
+    [
+     "DailyMed · Alendronate § 2.5",
+     "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=14e931fd-2c5f-4d90-b7db-5980706f4a56"
     ]
    ],
    "doses": [
@@ -8033,8 +8423,36 @@ globalThis.medCatalog={
      "protocols": [
       "secondary-prevention"
      ]
+    },
+    {
+     "age": "adult",
+     "route": "PO",
+     "for": [
+      "Хвороба Педжета · симптоматичний активний процес",
+      "Paget disease · symptomatic active disease"
+     ],
+     "dose": [
+      "40 мг перорально раз на добу протягом 6 місяців. Натще з простою водою, до їди й у вертикальному положенні ≥30 хв.",
+      "40 mg orally once daily for 6 months. Take fasting with plain water and stay upright for ≥30 min before food."
+     ],
+     "ref": 2,
+     "protocols": [
+      "paget-bone"
+     ]
     }
-   ]
+   ],
+   "context": {
+    "paget-bone": {
+     "use": [
+      "Хвороба Педжета з кістковим болем. Один бісфосфонат на курс. Виключіть одночасну терапію остеопорозу іншим бісфосфонатом.",
+      "Paget disease with bone pain. Choose one bisphosphonate per course. Exclude concurrent osteoporosis treatment with another bisphosphonate."
+     ],
+     "forms": [
+      "Таблетка 40 мг за наявности відповідної форми.",
+      "40 mg tablet where this strength is available."
+     ]
+    }
+   }
   },
   {
    "id": "risedronate",
@@ -8044,8 +8462,8 @@ globalThis.medCatalog={
    ],
    "group": "bone",
    "use": [
-    "Пероральна антирезорбтивна терапія остеопорозу. Схему при глюкокортикоїдному остеопорозі обирайте окремо з урахуванням тривалости експозиції стероїдів.",
-    "Oral antiresorptive therapy for osteoporosis. Select the glucocorticoid-induced osteoporosis regimen separately according to steroid exposure."
+    "Пероральна антирезорбтивна терапія остеопорозу. Схему при глюкокортикоїдному остеопорозі обирайте окремо з урахуванням тривалости експозиції стероїдів. Окремо подано лікування хвороби Педжета.",
+    "Oral antiresorptive therapy for osteoporosis. Select the glucocorticoid-induced osteoporosis regimen separately according to steroid exposure. Paget disease is a separate indication below."
    ],
    "avoid": [
     "Гіпокальціємія, ахалазія, стриктура стравоходу, нездатність сидіти або стояти 30 хв. Кальцій та антациди знижують всмоктування.",
@@ -8060,8 +8478,8 @@ globalThis.medCatalog={
     "Schedule on waking with a full glass of plain water, ≥30 min before food or other drugs. Ensure upright positioning for ≥30 min and until after breakfast. Discontinue for odynophagia and assess for oesophagitis."
    ],
    "forms": [
-    "Звичайні таблетки 5 або 35 мг. Інструкція для форми негайного вивільнення.",
-    "Immediate-release tablets, 5 or 35 mg. Instructions apply to this formulation only."
+    "Звичайні таблетки 5 або 35 мг. Інструкція для форми негайного вивільнення. Таблетка негайного вивільнення 30 мг.",
+    "Immediate-release tablets, 5 or 35 mg. Instructions apply to this formulation only. Immediate-release 30 mg tablet."
    ],
    "refs": [
     [
@@ -8071,6 +8489,10 @@ globalThis.medCatalog={
     [
      "NOGG 2024 · §§6–7",
      "https://www.nogg.org.uk/sites/nogg/download/NOGG-Guideline-2024.pdf"
+    ],
+    [
+     "DailyMed · Risedronate sodium § 2.5",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f715718a-407d-4e2a-9834-74a8f1361d03"
     ]
    ],
    "doses": [
@@ -8102,8 +8524,36 @@ globalThis.medCatalog={
       "5 mg daily. Review duration against fracture risk and steroid exposure. Do not combine with weekly dosing."
      ],
      "ref": 0
+    },
+    {
+     "age": "adult",
+     "route": "PO",
+     "for": [
+      "Хвороба Педжета · симптоматичний активний процес",
+      "Paget disease · symptomatic active disease"
+     ],
+     "dose": [
+      "30 мг перорально раз на добу протягом 2 місяців. Натще з простою водою, до їди й у вертикальному положенні ≥30 хв.",
+      "30 mg orally once daily for 2 months. Take fasting with plain water and stay upright for ≥30 min before food."
+     ],
+     "ref": 2,
+     "protocols": [
+      "paget-bone"
+     ]
     }
-   ]
+   ],
+   "context": {
+    "paget-bone": {
+     "use": [
+      "Хвороба Педжета з кістковим болем. Один бісфосфонат на курс. Виключіть одночасну терапію остеопорозу іншим бісфосфонатом.",
+      "Paget disease with bone pain. Choose one bisphosphonate per course. Exclude concurrent osteoporosis treatment with another bisphosphonate."
+     ],
+     "forms": [
+      "Таблетка негайного вивільнення 30 мг.",
+      "Immediate-release 30 mg tablet."
+     ]
+    }
+   }
   },
   {
    "id": "zoledronic-acid",
@@ -8113,8 +8563,8 @@ globalThis.medCatalog={
    ],
    "group": "bone",
    "use": [
-    "В/в антирезорбтивна терапія остеопорозу, зокрема після низькоенергетичного перелому проксимального відділу стегна. До інфузії виключіть гіпокальціємію та оцініть нирковий кліренс.",
-    "IV antiresorptive treatment of osteoporosis including after a fragility hip fracture. Exclude hypocalcaemia and assess renal clearance before infusion."
+    "В/в антирезорбтивна терапія остеопорозу, зокрема після низькоенергетичного перелому проксимального відділу стегна. До інфузії виключіть гіпокальціємію та оцініть нирковий кліренс. Окремо подано лікування хвороби Педжета.",
+    "IV antiresorptive treatment of osteoporosis including after a fragility hip fracture. Exclude hypocalcaemia and assess renal clearance before infusion. Paget disease is a separate indication below."
    ],
    "avoid": [
     "Гіпокальціємія або гостре ураження нирок. Не дублювати онкологічні форми золедронату. Переглянути нефротоксичні препарати.",
@@ -8140,6 +8590,18 @@ globalThis.medCatalog={
     [
      "NOGG 2024 · §§6–7",
      "https://www.nogg.org.uk/sites/nogg/download/NOGG-Guideline-2024.pdf"
+    ],
+    [
+     "NOGG · Treatment options § 6",
+     "https://www.nogg.org.uk/full-guideline/section-6-pharmacological-treatment-options"
+    ],
+    [
+     "DailyMed · Reclast §§ 2.3, 2.6 and 5",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf"
+    ],
+    [
+     "DailyMed · Reclast, safety and infusion",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf"
     ]
    ],
    "doses": [
@@ -8158,8 +8620,57 @@ globalThis.medCatalog={
      "protocols": [
       "secondary-prevention"
      ]
+    },
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Після відміни деносумабу · окрема схема NOGG",
+      "After stopping denosumab · separate NOGG schedule"
+     ],
+     "dose": [
+      "5 мг в/в за ≥15 хв через 6 місяців після останнього деносумабу. Повтор залежить від CTX та ризику. Якщо CTX недоступний, ще 5 мг через 6 місяців після першої інфузії можна розглянути поза стандартною річною схемою.",
+      "5 mg IV over ≥15 min at 6 months after the last denosumab dose. Reassessment depends on CTX and risk. If CTX is unavailable another 5 mg at 6 months after the first infusion may be considered outside standard annual dosing."
+     ],
+     "ref": 2,
+     "protocols": [
+      "denosumab-exit"
+     ],
+     "support": [
+      4
+     ]
+    },
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Хвороба Педжета · симптоматичний активний процес",
+      "Paget disease · symptomatic active disease"
+     ],
+     "dose": [
+      "5 мг в/в одноразово за ≥15 хв. За інструкцією Reclast 1500 мг елементарного кальцію на добу у розділених дозах та 800 МО вітаміну D на добу, особливо перші 2 тижні. Не повторюйте автоматично щороку.",
+      "5 mg IV once over ≥15 min. Reclast specifies 1500 mg elemental calcium daily in divided doses and 800 IU vitamin D daily, particularly for the first 2 weeks. No automatic annual repeat."
+     ],
+     "ref": 3,
+     "protocols": [
+      "paget-bone"
+     ]
     }
-   ]
+   ],
+   "context": {
+    "denosumab-exit": {
+     "use": [
+      "Послідовна антирезорбтивна терапія. Перед кожною інфузією перевірте попередні введення золедронату, гідратацію й CrCl.",
+      "Sequential antiresorptive therapy. Before each infusion verify prior zoledronate exposure, hydration and CrCl."
+     ]
+    },
+    "paget-bone": {
+     "use": [
+      "Хвороба Педжета з кістковим болем. Один бісфосфонат на курс. Виключіть одночасну терапію остеопорозу іншим бісфосфонатом.",
+      "Paget disease with bone pain. Choose one bisphosphonate per course. Exclude concurrent osteoporosis treatment with another bisphosphonate."
+     ]
+    }
+   }
   },
   {
    "id": "denosumab",
@@ -8475,7 +8986,10 @@ globalThis.medCatalog={
       "1000–2000 МО щодня 3 місяці. За постійного ризику підтримувальна доза 400–600 МО щодня.",
       "1000–2000 IU daily for 3 months. Maintenance 400–600 IU daily if risk persists."
      ],
-     "ref": 1
+     "ref": 1,
+     "limits": {
+      "minMonths": 12
+     }
     },
     {
      "for": [
@@ -8488,7 +9002,10 @@ globalThis.medCatalog={
       "1000–2000 МО щодня 6 місяців. При клінічному рахіті застосуйте окремий педіатричний протокол із визначенням кальцію, фосфату, лужної фосфатази й паратгормону.",
       "1000–2000 IU daily for 6 months. Clinical rickets requires a separate paediatric pathway with calcium, phosphate, alkaline phosphatase and parathyroid hormone assessment."
      ],
-     "ref": 1
+     "ref": 1,
+     "limits": {
+      "minMonths": 12
+     }
     }
    ]
   },
@@ -8544,7 +9061,10 @@ globalThis.medCatalog={
      "ref": 0,
      "protocols": [
       "secondary-prevention"
-     ]
+     ],
+     "limits": {
+      "minMonths": 228
+     }
     },
     {
      "for": [
@@ -9101,8 +9621,8 @@ globalThis.medCatalog={
     "Select product by age. With severe immunodeficiency or HIV and a dirty wound, also give tetanus immune globulin."
    ],
    "watch": [
-    "Очистити рану, видалити сторонні тіла й нежиттєздатні тканини. Задокументувати дозу та призначити наступні щеплення за календарем. При показаннях до імуноглобуліну використати іншу ділянку та шприц.",
-    "Clean the wound and remove debris and nonviable tissue. Record the dose and arrange catch-up. When immune globulin is indicated, use a separate site and syringe."
+    "Очистити рану, видалити сторонні тіла й нежиттєздатні тканини. Задокументувати дозу та призначити наступні щеплення за календарем. При показаннях до імуноглобуліну використати іншу ділянку та шприц. Починаючи з 6 тижнів, але до 2 повних місяців звіряйте календар за точним віком у тижнях без фільтра.",
+    "Clean the wound and remove debris and nonviable tissue. Record the dose and arrange catch-up. When immune globulin is indicated, use a separate site and syringe. From 6 weeks to under 2 completed months check the unfiltered schedule using exact age in weeks."
    ],
    "forms": [
     "DTaP від 6 тижнів до 7 років. Tdap або Td від 7 років за схемою CDC.",
@@ -9124,6 +9644,10 @@ globalThis.medCatalog={
     [
      "CDC Pink Book · Chapter 2, contraindications and precautions",
      "https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-2-general-best-practice-guidance.html"
+    ],
+    [
+     "CDC · Immunization schedule notes",
+     "https://www.cdc.gov/vaccines/hcp/imz-schedules/child-adolescent-notes.html"
     ]
    ],
    "doses": [
@@ -9142,6 +9666,13 @@ globalThis.medCatalog={
      "protocols": [
       "open-fracture",
       "tetanus"
+     ],
+     "limits": {
+      "minMonths": 2,
+      "beforeMonths": 84
+     },
+     "support": [
+      4
      ]
     },
     {
@@ -9159,6 +9690,12 @@ globalThis.medCatalog={
      "protocols": [
       "open-fracture",
       "tetanus"
+     ],
+     "limits": {
+      "minMonths": 84
+     },
+     "support": [
+      4
      ]
     }
    ]
@@ -9501,6 +10038,9 @@ globalThis.medCatalog={
      "ref": 2,
      "protocols": [
       "dfo"
+     ],
+     "support": [
+      4
      ]
     },
     {
@@ -9606,6 +10146,9 @@ globalThis.medCatalog={
      "ref": 0,
      "protocols": [
       "dfi"
+     ],
+     "support": [
+      1
      ]
     }
    ],
@@ -10352,7 +10895,10 @@ globalThis.medCatalog={
      "ref": 0,
      "protocols": [
       "gout-flare"
-     ]
+     ],
+     "limits": {
+      "beforeMonths": 780
+     }
     }
    ]
   },
@@ -11024,6 +11570,10 @@ globalThis.medCatalog={
     [
      "IDSA · SSTI, tables 2 and 4",
      "https://academic.oup.com/cid/article/59/2/e10/2895845"
+    ],
+    [
+     "IDSA · SSTI, table 4",
+     "https://academic.oup.com/cid/article/59/2/e10/2895845"
     ]
    ],
    "doses": [
@@ -11058,6 +11608,22 @@ globalThis.medCatalog={
      "protocols": [
       "gas-fasciitis"
      ]
+    },
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Клостридійний міонекроз · цільова комбінація",
+      "Clostridial myonecrosis · directed combination"
+     ],
+     "dose": [
+      "4 млн ОД в/в кожні 4 год, сумарно 24 млн ОД на добу при нормальній функції нирок. Поєднуйте з кліндаміцином. Щоденний перегляд після санації.",
+      "4 million units IV every 4 h, total 24 million units daily with normal renal function. Combine with clindamycin. Review daily after source control."
+     ],
+     "ref": 3,
+     "protocols": [
+      "clostridial-muscle"
+     ]
     }
    ],
    "name": [
@@ -11083,7 +11649,15 @@ globalThis.medCatalog={
    "watch": [
     "Креатинін, натрій, калій, формула крові. При високих дозах і зниженому кліренсі оцініть ризик енцефалопатії та судом.",
     "Follow creatinine, sodium, potassium and differential count. Assess encephalopathy and seizure risk with high doses and reduced clearance."
-   ]
+   ],
+   "context": {
+    "clostridial-muscle": {
+     "use": [
+      "Підтверджений клостридійний міонекроз. Комбіноване лікування після невідкладної ревізії.",
+      "Confirmed clostridial myonecrosis. Combination treatment following emergency exploration."
+     ]
+    }
+   }
   },
   {
    "id": "ertapenem",
@@ -11396,6 +11970,719 @@ globalThis.medCatalog={
    "watch": [
     "Оцініть кровотечу, діурез, АТ і взаємодії з антикоагулянтами, літієм та метотрексатом. Не поєднуйте з іншими НПЗП.",
     "Check bleeding, urine output, BP and interactions with anticoagulants, lithium and methotrexate. Avoid concomitant NSAIDs."
+   ]
+  },
+  {
+   "id": "daptomycin",
+   "group": "antibiotics",
+   "keywords": "Cubicin MRSA PJI КФК CPK DAIR ендопротез",
+   "refs": [
+    [
+     "IDSA · Prosthetic joint infection, table 2",
+     "https://academic.oup.com/cid/article/56/1/1/419472"
+    ],
+    [
+     "SmPC · Daptomycin §§ 4.2–4.5",
+     "https://www.medicines.org.uk/emc/product/14666/smpc"
+    ],
+    [
+     "EBJIS 2025 · DAIR in acute hip and knee PJI",
+     "https://jbji.copernicus.org/articles/10/139/2025/"
+    ]
+   ],
+   "doses": [
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "MRSA · в/в альтернатива, CrCl ≥30 мл/хв",
+      "MRSA · IV alternative, CrCl ≥30 mL/min"
+     ],
+     "dose": [
+      "За схемою IDSA 6 мг/кг в/в за 30 хв кожні 24 год. На 7-му добу оцініть можливість переходу. При бактеріємії чи підозрі на ендокардит окремо визначте дозу та тривалість.",
+      "IDSA option of 6 mg/kg IV over 30 min every 24 h. Assess step-down on day 7. Bacteraemia or suspected endocarditis requires separate dose and duration planning."
+     ],
+     "ref": 0,
+     "protocols": [
+      "dair-acute"
+     ],
+     "specialistSchedule": true,
+     "support": [
+      1
+     ]
+    }
+   ],
+   "name": [
+    "Даптоміцин",
+    "Daptomycin"
+   ],
+   "use": [
+    "Альтернатива ванкоміцину при підтвердженій чутливій MRSA-інфекції ендопротеза після DAIR. Застосування при PJI поза зареєстрованими показаннями.",
+    "Alternative to vancomycin for confirmed susceptible MRSA prosthetic joint infection after DAIR. PJI use is off-label."
+   ],
+   "forms": [
+    "Порошок для в/в інфузії. Перевірте відновлення конкретної форми й сумісність із розчинником. Не використовуйте глюкозу.",
+    "Powder for IV infusion. Check product-specific reconstitution and diluent compatibility. Do not use glucose solutions."
+   ],
+   "avoid": [
+    "Гіперчутливість. Не застосовують для лікування пневмонії. Перегляньте потребу в статині через ризик міопатії.",
+    "Hypersensitivity. Unsuitable for pneumonia. Review statin exposure because of myopathy risk."
+   ],
+   "organ": [
+    "При CrCl <30 мл/хв або діалізі стандартний добовий інтервал непридатний. При тяжкій печінковій недостатності даних мало.",
+    "At CrCl <30 mL/min or with dialysis, the standard daily interval does not apply. Data in severe hepatic impairment are limited."
+   ],
+   "watch": [
+    "КФК та креатинін до початку й щонайменше щотижня. За ризику міопатії контролюйте КФК кожні 2–3 доби на початку. Нові міалгії чи гіпоксемія вимагають оцінки міотоксичности або еозинофільної пневмонії.",
+    "Obtain CK and creatinine at baseline and at least weekly. Check CK every 2–3 days initially if at risk of myopathy. New myalgia or hypoxaemia warrants assessment for myotoxicity or eosinophilic pneumonia."
+   ]
+  },
+  {
+   "id": "levofloxacin",
+   "group": "antibiotics",
+   "keywords": "levo Tavanic PJI DAIR фторхінолон рифампіцин",
+   "refs": [
+    [
+     "Nelson et al. · Periprosthetic joint infection, table 2 (CID)",
+     "https://doi.org/10.1093/cid/ciad360"
+    ],
+    [
+     "SmPC · Levofloxacin, contraindications and interactions",
+     "https://www.medicines.org.uk/emc/product/12153/smpc"
+    ],
+    [
+     "EBJIS 2025 · DAIR in acute hip and knee PJI",
+     "https://jbji.copernicus.org/articles/10/139/2025/"
+    ]
+   ],
+   "doses": [
+    {
+     "age": "adult",
+     "route": "PO",
+     "for": [
+      "Пероральний партнер · обидва препарати активні, CrCl >50 мл/хв",
+      "Oral companion · both drugs active, CrCl >50 mL/min"
+     ],
+     "dose": [
+      "750 мг перорально кожні 24 год із рифампіцином до завершення загалом 12 тижнів за EBJIS, включно з в/в етапом. Щотижня оцінюйте переносимість.",
+      "750 mg orally every 24 h with rifampicin to complete 12 weeks total under EBJIS, including IV induction. Review tolerance weekly."
+     ],
+     "ref": 0,
+     "protocols": [
+      "dair-acute"
+     ],
+     "support": [
+      1
+     ]
+    }
+   ],
+   "name": [
+    "Левофлоксацин",
+    "Levofloxacin"
+   ],
+   "use": [
+    "Пероральний партнер рифампіцину при чутливій стафілококовій PJI після санації, якщо звичні безпечніші антибіотики непридатні. Схема поза інструкцією.",
+    "Oral companion to rifampicin in susceptible staphylococcal PJI after source control when usual safer antibiotics are inappropriate. Off-label regimen."
+   ],
+   "forms": [
+    "Таблетки. Розділіть із залізом, цинком, антацидами магнію або алюмінію щонайменше на 2 год.",
+    "Tablets. Separate from iron, zinc, magnesium or aluminium antacids by at least 2 h."
+   ],
+   "avoid": [
+    "Епілепсія, вагітність, лактація, алергія або тендинопатія після хінолонів. Уникайте одночасних системних стероїдів. Оцініть QT та ризик аневризми аорти.",
+    "Epilepsy, pregnancy, lactation, quinolone allergy or prior quinolone tendinopathy. Avoid concurrent systemic steroids. Assess QT and aortic aneurysm risk."
+   ],
+   "organ": [
+    "Подано лише для CrCl >50 мл/хв. При нижчому кліренсі перерахунок за відповідною лікарською формою. Ізольована печінкова дисфункція не потребує корекції.",
+    "Shown only for CrCl >50 mL/min. At lower clearance adjust using the applicable formulation. Isolated hepatic dysfunction needs no dose change."
+   ],
+   "watch": [
+    "При болю або набряку сухожилка негайно припиніть препарат і розвантажте сегмент. При нейропатії також припиніть. Одночасно замініть партнера рифампіцину або перегляньте всю схему.",
+    "Stop immediately and unload the segment for tendon pain or swelling. Stop for neuropathy as well. Replace the rifampicin companion at once or revise the entire regimen."
+   ]
+  },
+  {
+   "id": "teicoplanin",
+   "group": "antibiotics",
+   "keywords": "Targocid MRSA teico глікопептид DFI",
+   "refs": [
+    [
+     "NICE NG19 · Diabetic foot infection, table 2",
+     "https://www.nice.org.uk/guidance/ng19/chapter/recommendations"
+    ],
+    [
+     "SmPC · Targocid 200 mg, complicated SSTI and TDM",
+     "https://www.medicines.org.uk/emc/medicine/27319"
+    ],
+    [
+     "IWGDF / IDSA 2023 · DFI recommendations 10–13, 18–20",
+     "https://www.idsociety.org/practice-guideline/diabetic-foot-infections/"
+    ]
+   ],
+   "doses": [
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "М’які тканини · додаткова схема при MRSA, CrCl >80 мл/хв",
+      "Soft tissue · MRSA add-on, CrCl >80 mL/min"
+     ],
+     "dose": [
+      "6 мг/кг в/в за 30 хв кожні 12 год для перших 3 доз. Далі 6 мг/кг кожні 24 год під контролем концентрації. Через 48 год перегляньте потребу. Загальний курс зазвичай 7–14 діб.",
+      "6 mg/kg IV over 30 min every 12 h for the first 3 doses. Then 6 mg/kg every 24 h guided by levels. Review need at 48 h. Usual overall course 7–14 days."
+     ],
+     "ref": 0,
+     "protocols": [
+      "dfi-mrsa"
+     ],
+     "specialistSchedule": true,
+     "support": [
+      1
+     ]
+    }
+   ],
+   "name": [
+    "Тейкопланін",
+    "Teicoplanin"
+   ],
+   "use": [
+    "Додаткове покриття MRSA при помірній або тяжкій інфекції м’яких тканин діабетичної стопи. Для остеомієліту режим інший.",
+    "Additional MRSA coverage for moderate or severe diabetic foot soft-tissue infection. Osteomyelitis requires a different regimen."
+   ],
+   "forms": [
+    "Порошок для в/в інфузії. Не змішуйте з аміноглікозидами в одній системі.",
+    "Powder for IV infusion. Do not mix with aminoglycosides in the same line."
+   ],
+   "avoid": [
+    "Гіперчутливість до тейкопланіну. Обережність при тяжкій реакції на ванкоміцин, спільному застосуванні ото- й нефротоксичних засобів.",
+    "Teicoplanin hypersensitivity. Use caution with serious vancomycin reactions and concurrent ototoxic or nephrotoxic drugs."
+   ],
+   "organ": [
+    "Навантаження не знижують через ізольовану ниркову дисфункцію. На 4-ту добу перегляньте підтримувальну дозу за CrCl і концентрацією. Перевірте печінкові проби.",
+    "Do not reduce loading solely for renal dysfunction. On day 4 reassess maintenance by CrCl and levels. Check liver tests."
+   ],
+   "watch": [
+    "Залишкова концентрація після навантаження, далі щотижня при стабільній функції нирок. Мета для цієї схеми за FPIA >15 мг/л. Метод аналізу суттєвий. Контролюйте креатинін, тромбоцити й слух.",
+    "Check trough after loading and weekly if renal function is stable. FPIA target for this regimen >15 mg/L. Assay method matters. Monitor creatinine, platelets and hearing."
+   ]
+  },
+  {
+   "id": "fluconazole",
+   "group": "antibiotics",
+   "keywords": "fluconazole Candida Diflucan кандидоз азол",
+   "refs": [
+    [
+     "IDSA · Candidiasis §§ XI, 74–81",
+     "https://www.idsociety.org/practice-guideline/candidiasis/"
+    ],
+    [
+     "SmPC · Fluconazole, renal adjustment and interactions",
+     "https://www.medicines.org.uk/emc/product/4719/smpc"
+    ]
+   ],
+   "doses": [
+    {
+     "age": "adult",
+     "route": "PO",
+     "for": [
+      "Суглоб · чутлива C. albicans, CrCl >50 мл/хв",
+      "Joint · susceptible C. albicans, CrCl >50 mL/min"
+     ],
+     "dose": [
+      "400 мг перорально кожні 24 год протягом 6 тижнів від початку монотерапії. При переході після ехінокандину така сама доза ще щонайменше 4 тижні.",
+      "400 mg orally every 24 h for 6 weeks if used from the outset. With step-down after an echinocandin use the same dose for at least 4 weeks thereafter."
+     ],
+     "ref": 0,
+     "protocols": [
+      "candida-joint"
+     ],
+     "support": [
+      1
+     ]
+    },
+    {
+     "age": "adult",
+     "route": "PO",
+     "for": [
+      "Кістка · чутлива C. albicans, CrCl >50 мл/хв",
+      "Bone · susceptible C. albicans, CrCl >50 mL/min"
+     ],
+     "dose": [
+      "400 мг перорально кожні 24 год протягом 6–12 місяців від початку монотерапії. При переході після ехінокандину така сама доза ще 6–12 місяців.",
+      "400 mg orally every 24 h for 6–12 months if used from the outset. With step-down after an echinocandin use the same dose for 6–12 months thereafter."
+     ],
+     "ref": 0,
+     "protocols": [
+      "candida-bone"
+     ],
+     "support": [
+      1
+     ]
+    }
+   ],
+   "name": [
+    "Флуконазол",
+    "Fluconazole"
+   ],
+   "use": [
+    "Підтверджений остеоартикулярний кандидоз, чутливий ізолят. Початкова пероральна терапія у відібраних стабільних хворих або перехід з ехінокандину.",
+    "Proven osteoarticular candidiasis with a susceptible isolate. Initial oral treatment in selected stable cases or step-down from an echinocandin."
+   ],
+   "forms": [
+    "Пероральна форма за надійної абсорбції. Еквівалент 400 мг на добу в IDSA подано також як 6 мг/кг. Не підсумовуйте обидві дози.",
+    "Oral formulation with reliable absorption. IDSA also expresses the 400 mg daily dose as 6 mg/kg. Do not add these doses together."
+   ],
+   "avoid": [
+    "Алергія на азоли. Не поєднувати з еритроміцином, пімозидом чи хінідином. Перевірте QT, варфарин, препарати сульфонілсечовини та ризик вагітности.",
+    "Azole hypersensitivity. Do not combine with erythromycin, pimozide or quinidine. Review QT, warfarin, sulfonylureas and pregnancy risk."
+   ],
+   "organ": [
+    "Для багаторазового введення при CrCl ≤50 мл/хв без діалізу після початкової дози застосовують 50% підтримувальної. Діаліз вимагає окремої синхронізації. При хворобах печінки потрібен лабораторний нагляд.",
+    "For multiple dosing at CrCl ≤50 mL/min without dialysis use 50% maintenance after the initial dose. Dialysis requires separate timing. Monitor liver disease closely."
+   ],
+   "watch": [
+    "Видова ідентифікація, чутливість, трансамінази, креатинін і взаємодії при кожній зміні лікування. Не переносити ці дози на C. krusei, C. auris або C. glabrata.",
+    "Check species, susceptibility, transaminases, creatinine and interactions at every treatment change. Do not extrapolate to C. krusei, C. auris or C. glabrata."
+   ]
+  },
+  {
+   "id": "micafungin",
+   "group": "antibiotics",
+   "keywords": "Mycamine Candida ехінокандин мікоз",
+   "refs": [
+    [
+     "IDSA · Candidiasis §§ XI, 74–81",
+     "https://www.idsociety.org/practice-guideline/candidiasis/"
+    ],
+    [
+     "SmPC · Micafungin §§ 4.2–4.5",
+     "https://www.medicines.org.uk/emc/product/11959/smpc"
+    ]
+   ],
+   "doses": [
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Суглоб · маса >40 кг",
+      "Joint · weight >40 kg"
+     ],
+     "dose": [
+      "100 мг в/в за 60 хв кожні 24 год. Індукція 2 тижні, далі флуконазол за чутливістю.",
+      "100 mg IV over 60 min every 24 h. Induction for 2 weeks, then fluconazole if susceptible."
+     ],
+     "ref": 0,
+     "protocols": [
+      "candida-joint"
+     ],
+     "limits": {
+      "overKg": 40
+     },
+     "support": [
+      1
+     ]
+    },
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Кістка · маса >40 кг",
+      "Bone · weight >40 kg"
+     ],
+     "dose": [
+      "100 мг в/в за 60 хв кожні 24 год. Індукція щонайменше 2 тижні, далі флуконазол за чутливістю.",
+      "100 mg IV over 60 min every 24 h. Induction for at least 2 weeks, then fluconazole if susceptible."
+     ],
+     "ref": 0,
+     "protocols": [
+      "candida-bone"
+     ],
+     "limits": {
+      "overKg": 40
+     },
+     "support": [
+      1
+     ]
+    }
+   ],
+   "name": [
+    "Мікафунгін",
+    "Micafungin"
+   ],
+   "use": [
+    "Один із варіантів початкового лікування інвазивного кандидозу кістки або суглоба, коли інші протигрибкові препарати непридатні.",
+    "One induction option for invasive bone or joint candidiasis when other antifungals are unsuitable."
+   ],
+   "forms": [
+    "В/в інфузія приблизно за 60 хв. Швидке введення підвищує ризик гістамінових реакцій.",
+    "IV infusion over approximately 60 min. Faster infusion increases histamine-mediated reactions."
+   ],
+   "avoid": [
+    "Гіперчутливість до ехінокандинів. Зважте ризик ураження печінки, особливо при тривалому лікуванні або фіброзі.",
+    "Echinocandin hypersensitivity. Weigh hepatic risk, especially with prolonged exposure or fibrosis."
+   ],
+   "organ": [
+    "Ниркової корекції не потрібно. При тяжкій печінковій недостатності застосування не рекомендоване. Ця фіксована доза лише при масі >40 кг.",
+    "No renal adjustment. Use in severe hepatic impairment is not recommended. This fixed dose is restricted to weight >40 kg."
+   ],
+   "watch": [
+    "Контролюйте АЛТ, АСТ, білірубін і загальний аналіз крові. Стійке істотне підвищення трансаміназ потребує зміни препарату.",
+    "Monitor ALT, AST, bilirubin and blood count. Change therapy for significant persistent transaminase elevation."
+   ]
+  },
+  {
+   "id": "caspofungin",
+   "group": "antibiotics",
+   "keywords": "Cancidas Candida ехінокандин мікоз",
+   "refs": [
+    [
+     "IDSA · Candidiasis §§ XI, 74–81",
+     "https://www.idsociety.org/practice-guideline/candidiasis/"
+    ],
+    [
+     "SmPC · Caspofungin §§ 4.2–4.5",
+     "https://www.medicines.org.uk/emc/product/726/smpc"
+    ]
+   ],
+   "doses": [
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Суглоб · збережена функція печінки",
+      "Joint · preserved liver function"
+     ],
+     "dose": [
+      "70 мг в/в у 1-шу добу, далі 50 мг кожні 24 год. При масі >80 кг підтримувальна доза 70 мг кожні 24 год. Кожну дозу вводьте за 1 год. Індукція 2 тижні, далі флуконазол за чутливістю.",
+      "70 mg IV on day 1 then 50 mg every 24 h. For weight >80 kg maintain 70 mg every 24 h. Infuse each dose over 1 h. Induction for 2 weeks, then fluconazole if susceptible."
+     ],
+     "ref": 0,
+     "protocols": [
+      "candida-joint"
+     ],
+     "support": [
+      1
+     ]
+    },
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Кістка · збережена функція печінки",
+      "Bone · preserved liver function"
+     ],
+     "dose": [
+      "70 мг в/в у 1-шу добу, далі 50 мг кожні 24 год. При масі >80 кг підтримувальна доза 70 мг кожні 24 год. Кожну дозу вводьте за 1 год. Індукція щонайменше 2 тижні, далі флуконазол за чутливістю.",
+      "70 mg IV on day 1 then 50 mg every 24 h. For weight >80 kg maintain 70 mg every 24 h. Infuse each dose over 1 h. Induction for at least 2 weeks, then fluconazole if susceptible."
+     ],
+     "ref": 0,
+     "protocols": [
+      "candida-bone"
+     ],
+     "support": [
+      1
+     ]
+    }
+   ],
+   "name": [
+    "Каспофунгін",
+    "Caspofungin"
+   ],
+   "use": [
+    "Індукційне лікування інвазивного кандидозу кісток або суглобів за чутливістю та з урахуванням функції печінки.",
+    "Induction for invasive bone or joint candidiasis guided by susceptibility and liver function."
+   ],
+   "forms": [
+    "В/в інфузія приблизно за 1 год. Не розводьте в глюкозі й не змішуйте з іншими препаратами.",
+    "IV infusion over about 1 h. Avoid glucose diluents and admixture with other medications."
+   ],
+   "avoid": [
+    "Гіперчутливість. Перевірте індуктори метаболізму, зокрема рифампіцин, і взаємодії з такролімусом та циклоспорином.",
+    "Hypersensitivity. Review metabolic inducers including rifampicin, as well as tacrolimus and ciclosporin interactions."
+   ],
+   "organ": [
+    "Ниркової корекції не потрібно. При Child–Pugh 7–9 після 70 мг у першу добу за інструкцією підтримувальна доза 35 мг кожні 24 год. При тяжкій недостатності даних мало.",
+    "No renal adjustment. For Child–Pugh 7–9 the label gives 70 mg on the first day then 35 mg every 24 h. Data in severe impairment are limited."
+   ],
+   "watch": [
+    "Контролюйте трансамінази, калій та реакції на інфузію. Щодня перевіряйте, чи виконано навантаження і коли почато підтримувальну дозу.",
+    "Monitor transaminases, potassium and infusion reactions. Check loading and the first maintenance dose against the administration record."
+   ]
+  },
+  {
+   "id": "anidulafungin",
+   "group": "antibiotics",
+   "keywords": "Ecalta Candida ехінокандин мікоз",
+   "refs": [
+    [
+     "IDSA · Candidiasis §§ XI, 74–81",
+     "https://www.idsociety.org/practice-guideline/candidiasis/"
+    ],
+    [
+     "SmPC · Anidulafungin §§ 4.2–4.5",
+     "https://www.medicines.org.uk/emc/product/14427/smpc"
+    ]
+   ],
+   "doses": [
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Суглоб · навантаження й підтримка",
+      "Joint · loading and maintenance"
+     ],
+     "dose": [
+      "200 мг в/в у 1-шу добу, далі 100 мг кожні 24 год. Швидкість ≤1,1 мг/хв. Індукція 2 тижні, далі флуконазол за чутливістю.",
+      "200 mg IV on day 1 then 100 mg every 24 h. Rate ≤1.1 mg/min. Induction for 2 weeks, then fluconazole if susceptible."
+     ],
+     "ref": 0,
+     "protocols": [
+      "candida-joint"
+     ],
+     "support": [
+      1
+     ]
+    },
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Кістка · навантаження й підтримка",
+      "Bone · loading and maintenance"
+     ],
+     "dose": [
+      "200 мг в/в у 1-шу добу, далі 100 мг кожні 24 год. Швидкість ≤1,1 мг/хв. Індукція щонайменше 2 тижні, далі флуконазол за чутливістю.",
+      "200 mg IV on day 1 then 100 mg every 24 h. Rate ≤1.1 mg/min. Induction for at least 2 weeks, then fluconazole if susceptible."
+     ],
+     "ref": 0,
+     "protocols": [
+      "candida-bone"
+     ],
+     "support": [
+      1
+     ]
+    }
+   ],
+   "name": [
+    "Анідулафунгін",
+    "Anidulafungin"
+   ],
+   "use": [
+    "В/в індукція при інвазивному кандидозі кістки чи суглоба. Перехід на азол залежить від чутливости й контролю вогнища.",
+    "IV induction for invasive bone or joint candidiasis. Azole step-down depends on susceptibility and source control."
+   ],
+   "forms": [
+    "В/в інфузія зі швидкістю ≤1,1 мг/хв. Перевірте кінцеву концентрацію та мінімальний час інфузії конкретної форми.",
+    "IV infusion at ≤1.1 mg/min. Verify final concentration and minimum infusion time for the specific formulation."
+   ],
+   "avoid": [
+    "Гіперчутливість до ехінокандинів. Уникайте форм із фруктозою при спадковій непереносимості фруктози.",
+    "Echinocandin hypersensitivity. Avoid fructose-containing formulations in hereditary fructose intolerance."
+   ],
+   "organ": [
+    "Ниркової чи печінкової корекції не потрібно. Введення не залежить від часу гемодіалізу.",
+    "No renal or hepatic adjustment. Administration is independent of haemodialysis timing."
+   ],
+   "watch": [
+    "Контролюйте трансамінази та реакції під час інфузії. При бронхоспазмі або гіпотензії зупиніть введення й оцініть анафілаксію.",
+    "Monitor transaminases and infusion reactions. For bronchospasm or hypotension stop infusion and assess for anaphylaxis."
+   ]
+  },
+  {
+   "id": "ibandronate",
+   "group": "bone",
+   "keywords": "Bonviva Boniva ібандронова кислота vertebral fracture",
+   "refs": [
+    [
+     "SmPC · Bonviva 150 mg §§ 4.1–4.5",
+     "https://www.medicines.org.uk/emc/product/9383/smpc"
+    ],
+    [
+     "SmPC · Bonviva 3 mg IV §§ 4.1–4.5",
+     "https://www.medicines.org.uk/emc/product/9384/smpc"
+    ],
+    [
+     "NOGG · Treatment options § 6",
+     "https://www.nogg.org.uk/full-guideline/section-6-pharmacological-treatment-options"
+    ]
+   ],
+   "doses": [
+    {
+     "age": "adult",
+     "route": "PO",
+     "for": [
+      "Пероральна альтернатива · один день місяця",
+      "Oral option · same calendar day each month"
+     ],
+     "dose": [
+      "150 мг раз на місяць після ≥6 год нічного голодування. Запити простою водою, їжа й інші ліки через ≥60 хв. Потребу переоцінити особливо після 5 років.",
+      "150 mg monthly after ≥6 h overnight fasting. Use plain water and wait ≥60 min for food or other medicines. Reassess need especially after 5 years."
+     ],
+     "ref": 0,
+     "protocols": [
+      "spine-fragility"
+     ]
+    },
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "В/в альтернатива · без паралельних таблеток",
+      "IV option · no concurrent tablets"
+     ],
+     "dose": [
+      "3 мг в/в за 15–30 секунд кожні 3 місяці. Перевіряйте ниркову функцію та кальцій. Періодично переглядайте доцільність, особливо після 5 років.",
+      "3 mg IV over 15–30 seconds every 3 months. Check renal function and calcium. Reassess periodically, especially after 5 years."
+     ],
+     "ref": 1,
+     "protocols": [
+      "spine-fragility"
+     ]
+    }
+   ],
+   "name": [
+    "Ібандронат",
+    "Ibandronate"
+   ],
+   "use": [
+    "Постменопаузальний остеопороз із переважним ризиком перелому хребця. Зниження ризику перелому стегна не доведене.",
+    "Postmenopausal osteoporosis with predominantly vertebral risk. Hip fracture risk reduction is unproven."
+   ],
+   "forms": [
+    "Таблетка 150 мг або заповнений шприц 3 мг для в/в введення. Обрати одну форму.",
+    "150 mg tablet or 3 mg prefilled IV syringe. Select one formulation."
+   ],
+   "avoid": [
+    "Гіпокальціємія або гіперчутливість. Таблетки протипоказані при сповільненні проходження стравоходом або неможливості зберігати вертикальне положення 60 хв.",
+    "Hypocalcaemia or hypersensitivity. Oral use is contraindicated with delayed oesophageal emptying or inability to remain upright for 60 min."
+   ],
+   "organ": [
+    "Не рекомендовано при CrCl <30 мл/хв. Для в/в форми також при креатиніні >200 мкмоль/л. Печінкової корекції не потрібно.",
+    "Not recommended at CrCl <30 mL/min. IV use is also discouraged with creatinine >200 micromol/L. No liver adjustment."
+   ],
+   "watch": [
+    "До лікування скоригуйте дефіцит кальцію й вітаміну D, оцініть стан ротової порожнини. При дисфагії припиніть таблетки. Новий біль у стегні потребує виключення атипового перелому.",
+    "Correct calcium and vitamin D deficits and assess oral health first. Stop tablets for dysphagia. New thigh pain warrants exclusion of atypical fracture."
+   ]
+  },
+  {
+   "id": "raloxifene",
+   "group": "bone",
+   "keywords": "Evista SERM vertebral VTE естроген",
+   "refs": [
+    [
+     "SmPC · Raloxifene 60 mg §§ 4.2–4.5",
+     "https://www.medicines.org.uk/emc/product/10406/smpc"
+    ],
+    [
+     "NOGG · Treatment options § 6",
+     "https://www.nogg.org.uk/full-guideline/section-6-pharmacological-treatment-options"
+    ]
+   ],
+   "doses": [
+    {
+     "age": "adult",
+     "route": "PO",
+     "for": [
+      "Повністю мобільна хвора · низький ризик ВТЕ",
+      "Fully mobile · low VTE risk"
+     ],
+     "dose": [
+      "60 мг перорально раз на добу тривало. Перегляньте при кожній зміні мобільности. Припиніть за 3 доби до планової тривалої іммобілізації.",
+      "60 mg orally once daily long term. Reassess whenever mobility changes. Stop 3 days before planned prolonged immobilisation."
+     ],
+     "ref": 0,
+     "protocols": [
+      "spine-fragility"
+     ],
+     "support": [
+      1
+     ]
+    }
+   ],
+   "name": [
+    "Ралоксифен",
+    "Raloxifene"
+   ],
+   "use": [
+    "Профілактика переломів хребців після менопаузи за низького тромботичного ризику. Захист стегна не доведений.",
+    "Postmenopausal vertebral fracture prevention with low thrombotic risk. Hip protection is unproven."
+   ],
+   "forms": [
+    "Таблетки 60 мг, незалежно від їди.",
+    "60 mg tablets, with or without food."
+   ],
+   "avoid": [
+    "Протипоказаний при ВТЕ тепер або в анамнезі, нез’ясованій матковій кровотечі, ознаках раку ендометрія або збереженій фертильності. Оцініть ризик інсульту.",
+    "Contraindicated with current or prior VTE, unexplained uterine bleeding, signs of endometrial cancer or childbearing potential. Assess stroke risk."
+   ],
+   "organ": [
+    "Протипоказані тяжка ниркова й будь-яка печінкова недостатність, зокрема холестаз. При легкій і помірній нирковій дисфункції потрібна обережність.",
+    "Contraindicated in severe renal impairment and any hepatic impairment including cholestasis. Exercise caution with mild to moderate renal dysfunction."
+   ],
+   "watch": [
+    "При новій травмі з тривалою нерухомістю припиніть одразу. При плановій іммобілізації припиніть за 3 доби. Відновлення лише після усунення причини й повної мобілізації.",
+    "Stop promptly after injury causing prolonged immobility. Stop 3 days before planned immobilisation. Resume only after the cause resolves and full mobility returns."
+   ]
+  },
+  {
+   "id": "abaloparatide",
+   "group": "bone",
+   "keywords": "Eladynos Tymlos PTHrP anabolic анаболічна терапія",
+   "refs": [
+    [
+     "SmPC · Eladynos 80 µg §§ 4.1–4.5",
+     "https://www.medicines.org.uk/emc/product/100022/smpc"
+    ],
+    [
+     "NOGG · Treatment options § 6",
+     "https://www.nogg.org.uk/full-guideline/section-6-pharmacological-treatment-options"
+    ]
+   ],
+   "doses": [
+    {
+     "age": "adult",
+     "route": "SC",
+     "for": [
+      "Дуже високий ризик · Eladynos",
+      "Very high risk · Eladynos"
+     ],
+     "dose": [
+      "80 мкг підшкірно кожні 24 год, не довше 18 місяців загалом. Після останньої ін’єкції без затримки перейдіть на антирезорбтивну терапію.",
+      "80 micrograms SC every 24 h for a maximum of 18 months in total. Follow the last injection without delay with antiresorptive therapy."
+     ],
+     "ref": 0,
+     "protocols": [
+      "spine-fragility"
+     ],
+     "support": [
+      1
+     ]
+    }
+   ],
+   "name": [
+    "Абалопаратид",
+    "Abaloparatide"
+   ],
+   "use": [
+    "Анаболічна терапія при дуже високому постменопаузальному ризику переломів, особливо множинних переломах хребців. Режим Eladynos за британською інструкцією.",
+    "Anabolic option for very high postmenopausal fracture risk, particularly multiple vertebral fractures. UK Eladynos schedule."
+   ],
+   "forms": [
+    "Шприц-ручка. Підшкірно в нижню частину живота з ротацією місця ін’єкції. Перші введення з можливістю сісти або лягти.",
+    "Pen. Inject subcutaneously into the lower abdomen, rotating sites. Give initial doses where sitting or lying down is possible."
+   ],
+   "avoid": [
+    "Гіперкальціємія, нез’ясоване підвищення лужної фосфатази, променева терапія скелета, рак кістки чи метастази, вагітність або лактація. Виключіть підвищений ризик остеосаркоми.",
+    "Hypercalcaemia, unexplained alkaline phosphatase elevation, skeletal irradiation, bone malignancy or metastases, pregnancy or lactation. Exclude increased osteosarcoma risk."
+   ],
+   "organ": [
+    "Тяжка ниркова недостатність протипоказана. Легка чи помірна не потребує зміни дози. Спеціальних досліджень при печінковій дисфункції немає.",
+    "Severe renal impairment is a contraindication. No dose change in mild or moderate impairment. No dedicated hepatic impairment studies."
+   ],
+   "watch": [
+    "Оцініть серцево-судинний статус, артеріальний тиск, кальцій і ризик нефролітіазу. Після перших ін’єкцій стежте за ортостазом і тахікардією.",
+    "Assess cardiovascular status, blood pressure, calcium and stone risk. Monitor orthostatic symptoms and tachycardia after initial injections."
    ]
   }
  ],
@@ -13673,7 +14960,7 @@ globalThis.medCatalog={
      "Reorient with family support. For agitation use verbal and non-verbal de-escalation and reduce sensory overload. Avoid routine antipsychotics and benzodiazepines. Manage withdrawal syndromes separately."
     ],
     [
-     "При стійкому тяжкому дистресі чи ризику травмування попри деескалацію невідкладно переоцініть причину та показання до короткочасної медикаментозної корекції з урахуванням кардіяльних і неврологічних ризиків. За персистенції делірію повторіть пошук тригерів і заплануйте когнітивну оцінку. Відобразіть перебіг у виписці.",
+     "При стійкому тяжкому дистресі чи ризику травмування попри деескалацію невідкладно переоцініть причину та показання до короткочасної медикаментозної корекції з урахуванням кардіальних і неврологічних ризиків. За персистенції делірію повторіть пошук тригерів і заплануйте когнітивну оцінку. Відобразіть перебіг у виписці.",
      "For persistent severe distress or risk of injury despite de-escalation, urgently reassess causes and the indication for short-term drug therapy, accounting for cardiac and neurological risks. For persistent delirium reassess triggers and arrange cognitive follow-up. Document the course at discharge."
     ]
    ],
@@ -15160,6 +16447,720 @@ globalThis.medCatalog={
     ]
    ],
    "keywords": "човноподібна кістка анатомічна табакерка прихований перелом wrist occult fracture scaphoid snuffbox",
+   "minMonths": 216
+  },
+  {
+   "id": "lyme-joint",
+   "title": [
+    "Лайм-артрит великого суглоба",
+    "Lyme arthritis of a large joint"
+   ],
+   "scope": [
+    "Великий випіт, часто в коліні, після перебування в ендемічному регіоні. Супутній кардит чи нейробореліоз змінює вибір схеми.",
+    "Large effusion, often at the knee, after exposure in an endemic region. Concurrent carditis or neuroborreliosis changes regimen selection."
+   ],
+   "alert": [
+    "Гарячка, токсикоз або різкий біль при пасивних рухах вимагають невідкладного виключення піогенного артриту. Серологія не повинна затримати пункцію.",
+    "Fever, toxicity or severe pain with passive movement demand immediate exclusion of pyogenic arthritis. Do not delay aspiration for serology."
+   ],
+   "steps": [
+    [
+     "Визначте ймовірність інфекції. Уточніть географію, давність набряку й перенесену мігруючу еритему. Відсутність відомого укусу кліща не виключає діягнозу.",
+     "Estimate infection probability. Establish geography, duration of swelling and past erythema migrans. A known tick bite is not required."
+    ],
+    [
+     "Пунктуйте при сумніві. Дослідіть цитоз і формулу, кристали, забарвлення за Грамом і посів. Діапазони цитозу піогенного й Лайм-артриту перекриваються.",
+     "Aspirate if uncertain. Obtain cell count and differential, crystals, Gram stain and culture. Cell counts overlap between Lyme and pyogenic arthritis."
+    ],
+    [
+     "Замовте двоетапну серологію крові. Ізольований IgM без переконливого IgG ставить пізній артрит під сумнів. За позитивної серології й залишкової невизначености можлива ПЛР синовіяльної рідини до лікування.",
+     "Request two-tier serum serology. Isolated IgM without convincing IgG casts doubt on late arthritis. With positive serology and residual uncertainty, consider synovial PCR before therapy."
+    ],
+    [
+     "Перший епізод. Оберіть один пероральний препарат на 28 діб. Зафіксуйте обвід, випіт, розгинання й функцію чотириголового м’яза для порівняння після курсу.",
+     "First episode. Choose one oral drug for 28 days. Document circumference, effusion, extension and quadriceps function for comparison after treatment."
+    ],
+    [
+     "Оцініть залишковий синовіт. При незначному набряку з поліпшенням перевірте прихильність і альтернативи діягнозу. Спостереження або повторний пероральний курс до 1 місяця можливі, перевагу не встановлено.",
+     "Reassess synovitis. With mild residual swelling and improvement, check adherence and alternatives. Observation or a second oral course of up to 1 month may be reasonable. Neither has proven superiority."
+    ],
+    [
+     "Якщо значний випіт майже не зменшився, перейдіть на цефтріаксон. Після адекватних перорального й в/в курсів персистування синовіту потребує ревматологічної тактики, іноді артроскопічної синовектомії. ПЛР не є тестом вилікування.",
+     "Switch to ceftriaxone for little change in substantial effusion. Persistent synovitis after adequate oral and IV courses warrants rheumatologic management, sometimes arthroscopic synovectomy. PCR is not a test of cure."
+    ]
+   ],
+   "drugs": [
+    "doxycycline",
+    "amoxicillin",
+    "cefuroxime",
+    "ceftriaxone"
+   ],
+   "refs": [
+    [
+     "CDC · Lyme arthritis, tables 1 and 2",
+     "https://www.cdc.gov/lyme/hcp/clinical-care/lyme-arthritis.html"
+    ],
+    [
+     "AAN / ACR / IDSA · Lyme disease §§ XXI–XXV",
+     "https://www.idsociety.org/practice-guideline/lyme-disease/"
+    ],
+    [
+     "SmPC · Cefuroxime axetil, administration and renal function",
+     "https://www.medicines.org.uk/emc/medicine/22534/spc"
+    ]
+   ],
+   "keywords": "бореліоз Лайм Borrelia Lyme tick knee коліно synovitis",
+   "minMonths": 216
+  },
+  {
+   "id": "dair-acute",
+   "title": [
+    "Гостра інфекція ендопротеза · відбір на DAIR",
+    "Acute hip or knee PJI · selection for DAIR"
+   ],
+   "scope": [
+    "Кульшовий чи колінний суглоб. Відкрита санація зі збереженням стабільно фіксованих компонентів. Дози нижче стосуються стафілококів.",
+    "Hip or knee. Open debridement retaining well-fixed components. The regimens below address staphylococci."
+   ],
+   "alert": [
+    "Нестабільність компонентів, нориця, неможливість закрити рану або хронічний перебіг різко знижують шанс ерадикації. Плануйте ревізію із заміною імпланта.",
+    "Loose components, a sinus, inability to close the wound or chronic infection sharply reduce eradication prospects. Plan revision with implant exchange."
+   ],
+   "steps": [
+    [
+     "Визначте обидва строки. Запишіть дату імплантації та перший день симптомів. Найкращі кандидати мають ранню гостру інфекцію в межах 4 тижнів або гострий гематогенний початок після безсимптомного періоду.",
+     "Establish the timeline. Document implantation date and first day of symptoms. Favour early acute infection within 4 weeks or abrupt haematogenous onset after a symptom-free interval."
+    ],
+    [
+     "Оцініть резерв тканин і фіксацію. Для ранньої післяопераційної інфекції на 4–12 тижні ризик невдачі зростає. При пізньому гематогенному епізоді шукайте віддалене джерело й бактеріємію.",
+     "Assess soft tissue and fixation. Early postoperative presentations at 4–12 weeks carry higher failure risk. In late haematogenous episodes look for bacteraemia and a distant source."
+    ],
+    [
+     "Дійте вчасно. За EBJIS виконайте втручання бажано у перші 7 діб і до 3 тижнів симптомів. При сепсисі візьміть посіви крові й негайно почніть терапію. Не чекайте результатів посіву для санації.",
+     "Act promptly. EBJIS favours surgery in the first 7 days and within 3 weeks of symptoms. In sepsis obtain blood cultures and start therapy immediately. Do not await culture results for source control."
+    ],
+    [
+     "Підготуйте змінні компоненти. У стабільному стані до антибіотиків візьміть 4–6 глибоких зразків окремими інструментами, матеріал на гістологію. Видаліть нежиттєздатні тканини, замініть мобільні компоненти, перевірте фіксацію.",
+     "Prepare exchange parts. If stable, take 4–6 deep samples with separate instruments before antibiotics and tissue for histology. Excise nonviable tissue, exchange mobile components and test fixation."
+    ],
+    [
+     "Звузьте покриття за посівами. За EBJIS орієнтир після DAIR становить 12 тижнів загалом, із початковим в/в етапом близько 1 тижня. Перехід залежить від контролю вогнища, бактеріємії, чутливости й абсорбції.",
+     "Narrow to culture results. EBJIS proposes 12 weeks total after DAIR, including about 1 week of IV induction. Source control, bacteraemia, susceptibility and absorption govern step-down."
+    ],
+    [
+     "Рифампіцин приєднуйте після санації й припинення виділень лише з активним партнером. Перевірте взаємодії з антикоагулянтами. Персистування виділень, повторна бактеріємія чи розхитування вимагають повторного рішення щодо заміни протеза.",
+     "Start rifampicin after source control and wound drying, only with an active companion. Review anticoagulant interactions. Persistent drainage, recurrent bacteraemia or loosening requires renewed consideration of implant exchange."
+    ]
+   ],
+   "drugs": [
+    "cefazolin",
+    "daptomycin",
+    "rifampicin",
+    "levofloxacin"
+   ],
+   "refs": [
+    [
+     "EBJIS 2025 · DAIR in acute hip and knee PJI",
+     "https://jbji.copernicus.org/articles/10/139/2025/"
+    ],
+    [
+     "IDSA · Prosthetic joint infection, table 2",
+     "https://academic.oup.com/cid/article/56/1/1/419472"
+    ],
+    [
+     "Nelson et al. · Periprosthetic joint infection, table 2 (CID)",
+     "https://doi.org/10.1093/cid/ciad360"
+    ]
+   ],
+   "keywords": "DAIR PJI MRSA MSSA EBJIS санація імплант liner exchange протез",
+   "minMonths": 216
+  },
+  {
+   "id": "dfi-mrsa",
+   "title": [
+    "Діабетична стопа · коли додати покриття MRSA",
+    "Diabetic foot · when to add MRSA cover"
+   ],
+   "scope": [
+    "Помірна або тяжка інфекція м’яких тканин. Для остеомієліту, бактеріємії або інфікованого імпланта потрібна окрема схема.",
+    "Moderate or severe soft-tissue infection. Osteomyelitis, bacteraemia and infected hardware require separate regimens."
+   ],
+   "alert": [
+    "Глибокий абсцес, некроз, компартмент-синдром або виражена ішемія вимагають негайного хірургічного рішення. Вибір антибіотика не повинен затримувати дренування.",
+    "Deep abscess, necrosis, compartment syndrome or severe ischaemia requires immediate surgical assessment. Antibiotic selection must not delay drainage."
+   ],
+   "steps": [
+    [
+     "Підтвердіть клінічну інфекцію. Позитивний поверхневий мазок без ознак запалення не є показанням для системної терапії. Класифікуйте тяжкість за IWGDF/IDSA.",
+     "Establish clinical infection. A positive superficial swab without inflammation is insufficient for systemic treatment. Assign IWGDF/IDSA severity."
+    ],
+    [
+     "Візьміть тканину після очищення й дебридменту. При системних ознаках додайте посіви крові. Підозра на ураження кістки потребує зондування до кістки, рентгенографії, маркерів запалення та, за потреби, МРТ.",
+     "Sample tissue after cleansing and debridement. Add blood cultures for systemic illness. Suspected bone involvement warrants probe-to-bone, radiographs, inflammatory markers and MRI if still uncertain."
+    ],
+    [
+     "Оцініть ризик MRSA. Найвагоміші попередні посіви MRSA та відома колонізація. Врахуйте місцеву резистентність, попередні антибіотики й тяжкість інфекції.",
+     "Assess MRSA risk. Prior MRSA isolation and known carriage carry particular weight. Consider local resistance, prior antimicrobials and severity."
+    ],
+    [
+     "Оберіть базову схему за спектром у розділі інфекції стопи. Додайте один засіб проти MRSA. Якщо потрібен ванкоміцин, плануйте контроль експозиції. При неможливості застосувати обидва глікопептиди оцініть лінезолід.",
+     "Choose background coverage from the foot infection pathway. Add one anti-MRSA agent. Plan exposure monitoring for vancomycin. Consider linezolid if both glycopeptides are unsuitable."
+    ],
+    [
+     "Поєднайте санацію з оцінкою перфузії. При помірній чи тяжкій інфекції розгляньте раннє видалення некрозу за 24–48 год. За ішемії узгодьте послідовність дренування й реваскуляризації із судинною командою.",
+     "Combine source control with perfusion assessment. In moderate or severe infection consider early necrosis excision within 24–48 h. With ischaemia coordinate drainage and revascularisation with vascular surgery."
+    ],
+    [
+     "Перегляньте в/в лікування до 48 год. Звузьте спектр за глибокими посівами. Для м’яких тканин зазвичай достатньо 1–2 тижнів. Прогресування вимагає пошуку недренованої порожнини, ішемії або ураження кістки.",
+     "Review IV treatment by 48 h. Narrow by deep cultures. Soft tissue usually requires 1–2 weeks. Progression warrants a search for an undrained collection, ischaemia or bone involvement."
+    ]
+   ],
+   "drugs": [
+    "teicoplanin",
+    "linezolid"
+   ],
+   "refs": [
+    [
+     "NICE NG19 · Diabetic foot infection, table 2",
+     "https://www.nice.org.uk/guidance/ng19/chapter/recommendations"
+    ],
+    [
+     "IWGDF / IDSA 2023 · DFI recommendations 10–13, 18–20",
+     "https://www.idsociety.org/practice-guideline/diabetic-foot-infections/"
+    ],
+    [
+     "SmPC · Targocid 200 mg, complicated SSTI and TDM",
+     "https://www.medicines.org.uk/emc/medicine/27319"
+    ]
+   ],
+   "keywords": "MRSA DFI Charcot діабетична стопа метицилін TDM абсцес",
+   "minMonths": 216
+  },
+  {
+   "id": "clostridial-muscle",
+   "title": [
+    "Клостридійний міонекроз",
+    "Clostridial myonecrosis"
+   ],
+   "scope": [
+    "Швидке наростання болю, набряку й системної токсичности після забрудненої травми або спонтанно при C. septicum.",
+    "Rapidly escalating pain, swelling and systemic toxicity after contaminated trauma or spontaneously with C. septicum."
+   ],
+   "alert": [
+    "Крепітація й газ можуть з’явитися пізно. При високій підозрі негайно до операційної без очікування КТ, МРТ чи результатів посіву.",
+    "Crepitus and gas may appear late. High suspicion warrants immediate exploration without waiting for CT, MRI or culture results."
+   ],
+   "steps": [
+    [
+     "Реанімацію почніть паралельно з підготовкою операційної. Оцініть шок, діурез, калій, лактат, гемоглобін, коагуляцію та ознаки внутрішньосудинного гемолізу.",
+     "Resuscitate while mobilising theatre. Assess shock, urine output, potassium, lactate, haemoglobin, coagulation and intravascular haemolysis."
+    ],
+    [
+     "До ідентифікації збудника дайте широке емпіричне покриття за алгоритмом некротизуючої інфекції. Газ трапляється і при полімікробній інфекції.",
+     "Before identification give broad empirical coverage using the necrotising infection pathway. Gas also occurs in polymicrobial infection."
+    ],
+    [
+     "Розкрийте уражені футляри. Візьміть м’яз і глибоку тканину на мікроскопію, аеробний та анаеробний посів. Оцініть колір, консистенцію, скоротливість і кровоточивість м’язів.",
+     "Open involved compartments. Send muscle and deep tissue for microscopy and aerobic and anaerobic cultures. Assess colour, consistency, contractility and bleeding."
+    ],
+    [
+     "Висічіть нежиттєздатні тканини до життєздатної межі. При неможливості контролю вогнища зі збереженням кінцівки виконайте ампутацію. Не затримуйте санацію для баротерапії.",
+     "Excise nonviable tissue to viable margins. Amputate if source control with limb preservation is impossible. Do not delay debridement for hyperbaric treatment."
+    ],
+    [
+     "При підтвердженій клостридійній етіології перейдіть на пеніцилін G із кліндаміцином за чутливістю. При спонтанній інфекції C. septicum після стабілізації виключіть пухлину товстої кишки й гематологічне захворювання.",
+     "For confirmed clostridial disease use penicillin G plus clindamycin according to susceptibility. After stabilisation of spontaneous C. septicum infection investigate colonic malignancy and haematologic disease."
+    ],
+    [
+     "Заплануйте повторну ревізію протягом доби або раніше при погіршенні. За відсутности інших вогнищ перегляньте припинення антибіотиків після завершення санацій, клінічного поліпшення й 48–72 год без гарячки.",
+     "Plan a second look within a day or sooner with deterioration. Without another focus, reassess stopping antibiotics after debridement is complete, clinical improvement and 48–72 h without fever."
+    ]
+   ],
+   "drugs": [
+    "penicillin-g",
+    "clindamycin"
+   ],
+   "refs": [
+    [
+     "IDSA · Clostridial myonecrosis §§ 37–39",
+     "https://www.idsociety.org/globalassets/idsa/practice-guidelines/practice-guidelines-for-the-diagnosis-and-management-of-skin-and-soft-tissue-infections-2014-update-by-the-infectious-diseases-society-of-america.pdf#page=20"
+    ],
+    [
+     "IDSA · SSTI, table 4",
+     "https://academic.oup.com/cid/article/59/2/e10/2895845"
+    ]
+   ],
+   "keywords": "газова гангрена клостридії Clostridium perfringens septicum myonecrosis gas gangrene",
+   "minMonths": 216
+  },
+  {
+   "id": "candida-joint",
+   "title": [
+    "Candida-артрит нативного суглоба",
+    "Candida arthritis of a native joint"
+   ],
+   "scope": [
+    "Підтверджена інфекція без ендопротеза або суміжного остеомієліту. Рекомендації IDSA ґрунтуються переважно на серіях випадків.",
+    "Confirmed infection without prosthesis or adjacent osteomyelitis. IDSA treatment advice relies largely on case series."
+   ],
+   "alert": [
+    "Адекватне дренування потрібне в усіх випадках. Для кульшового суглоба потрібна відкрита санація. Самі протигрибкові препарати не усувають закритого гнійного вогнища.",
+    "Drainage is required in all cases. Hip disease requires open surgical drainage. Antifungals alone cannot control an undrained purulent focus."
+   ],
+   "steps": [
+    [
+     "Отримайте синовіяльну рідину. Замовте мікроскопію, бактеріальний і грибковий посіви, визначення виду та чутливости. При ревізії додайте тканину синовії на гістологію й посів.",
+     "Obtain synovial fluid. Request microscopy, bacterial and fungal cultures, speciation and susceptibility. At surgery add synovial tissue for histology and culture."
+    ],
+    [
+     "Виключіть дисемінацію. Візьміть посіви крові, з’ясуйте наявність катетера, недавньої абдомінальної операції чи імуносупресії. Кандидемія потребує паралельного системного протоколу.",
+     "Exclude dissemination. Obtain blood cultures and review catheters, recent abdominal surgery and immunosuppression. Concurrent candidaemia needs a systemic pathway in parallel."
+    ],
+    [
+     "Визначте межі інфекції. При локальному болю в кістці, ерозіях або затяжному перебігу виконайте МРТ для пошуку остеомієліту й позасуглобових колекцій.",
+     "Define extent. Focal bone pain, erosions or protracted disease warrants MRI for osteomyelitis and extra-articular collections."
+    ],
+    [
+     "Забезпечте відтік. При збереженні гною, новому випоті, гарячці чи погіршенні рухів повторно оцініть потребу в санації. Імплант змінює тактику на користь його видалення.",
+     "Establish drainage. Residual pus, recurrent effusion, fever or worsening motion warrants reassessment for repeat washout. An infected implant favours removal."
+    ],
+    [
+     "Оберіть послідовність. У стабільного хворого з чутливим ізолятом можливий флуконазол. Альтернатива — один ехінокандин із переходом на флуконазол після відповіді, за чутливости та надійної абсорбції.",
+     "Select a sequence. Fluconazole is an option for a stable patient with a susceptible isolate. Alternatively start one echinocandin and switch to fluconazole after response with susceptibility and reliable absorption."
+    ],
+    [
+     "Після контролю вогнища відновлюйте рухи за переносимістю та станом тканин. Контролюйте випіт, обсяг рухів, СРБ і токсичність. Повторний випіт після курсу потребує нової пункції й посівів.",
+     "Once controlled restore motion as tolerated and permitted by tissue status. Track effusion, range, CRP and toxicity. Recurrent effusion after treatment requires repeat aspiration and culture."
+    ]
+   ],
+   "drugs": [
+    "fluconazole",
+    "micafungin",
+    "caspofungin",
+    "anidulafungin"
+   ],
+   "refs": [
+    [
+     "IDSA · Candidiasis §§ XI, 74–81",
+     "https://www.idsociety.org/practice-guideline/candidiasis/"
+    ],
+    [
+     "SmPC · Fluconazole, renal adjustment and interactions",
+     "https://www.medicines.org.uk/emc/product/4719/smpc"
+    ],
+    [
+     "SmPC · Micafungin §§ 4.2–4.5",
+     "https://www.medicines.org.uk/emc/product/11959/smpc"
+    ],
+    [
+     "SmPC · Caspofungin §§ 4.2–4.5",
+     "https://www.medicines.org.uk/emc/product/726/smpc"
+    ],
+    [
+     "SmPC · Anidulafungin §§ 4.2–4.5",
+     "https://www.medicines.org.uk/emc/product/14427/smpc"
+    ]
+   ],
+   "keywords": "Candida грибковий артрит Candida arthritis native knee hip дріжджі",
+   "minMonths": 216
+  },
+  {
+   "id": "candida-bone",
+   "title": [
+    "Candida-остеомієліт",
+    "Candida osteomyelitis"
+   ],
+   "scope": [
+    "Підгострий осередковий біль після кандидемії, інокуляції чи операції. У дорослих часто уражений хребет. Доказовість схем низька.",
+    "Subacute focal pain after candidaemia, inoculation or surgery. Spinal disease is common in adults. Evidence for regimens is low quality."
+   ],
+   "alert": [
+    "Новий неврологічний дефіцит, нестабільність або значний епідуральний абсцес потребують термінового рішення щодо декомпресії й стабілізації.",
+    "New neurological deficit, instability or a substantial epidural abscess requires urgent consideration of decompression and stabilisation."
+   ],
+   "steps": [
+    [
+     "Локалізуйте вогнище. МРТ визначає межі, абсцеси й компресію. При множинних больових точках шукайте інші вогнища. Візуалізація не визначає вид гриба.",
+     "Localise disease. MRI defines extent, abscesses and compression. Evaluate other symptomatic sites. Imaging cannot establish fungal species."
+    ],
+    [
+     "Отримайте кісткову тканину. Скеруйте окремі зразки на гістологію, грибкові та бактеріальні посіви. Можлива коінфекція S. aureus. Мазок із нориці недостатній.",
+     "Obtain bone tissue. Send separate samples for histology and fungal and bacterial cultures. S. aureus coinfection is possible. A sinus swab is insufficient."
+    ],
+    [
+     "Уточніть вид і чутливість до азолів. Врахуйте минулі ехінокандини, персистентну кандидемію та сторонній матеріал. Резистентний ізолят виключає автоматичний перехід на флуконазол.",
+     "Define species and azole susceptibility. Review prior echinocandins, persistent candidaemia and foreign material. Resistance precludes routine fluconazole step-down."
+    ],
+    [
+     "Визначте потребу в операції. Секвестр, великий абсцес, механічна нестабільність або погіршення попри активний препарат є підставами для хірургічної санації.",
+     "Assess operative need. Sequestrum, large abscess, mechanical instability or deterioration despite active treatment favours surgical clearance."
+    ],
+    [
+     "При стабільній чутливій інфекції можливий азол від початку. Після індукції ехінокандином переходьте лише за клінічної відповіді та підтвердженої чутливости. Короткий суглобовий курс тут непридатний.",
+     "A stable susceptible infection may start with an azole. After echinocandin induction switch only with clinical response and documented susceptibility. The shorter joint course is inappropriate here."
+    ],
+    [
+     "Визначте безпечну опору за стабільністю кістки. На контролі оцініть біль, функцію, СРБ, печінкові проби й взаємодії. Погіршення потребує повторної візуалізації, перегляду посівів та оцінки санації.",
+     "Set loading limits by structural stability. Follow pain, function, CRP, liver tests and interactions. With deterioration repeat imaging, review cultures and reassess source control."
+    ]
+   ],
+   "drugs": [
+    "fluconazole",
+    "micafungin",
+    "caspofungin",
+    "anidulafungin"
+   ],
+   "refs": [
+    [
+     "IDSA · Candidiasis §§ XI, 74–81",
+     "https://www.idsociety.org/practice-guideline/candidiasis/"
+    ],
+    [
+     "SmPC · Fluconazole, renal adjustment and interactions",
+     "https://www.medicines.org.uk/emc/product/4719/smpc"
+    ],
+    [
+     "SmPC · Micafungin §§ 4.2–4.5",
+     "https://www.medicines.org.uk/emc/product/11959/smpc"
+    ],
+    [
+     "SmPC · Caspofungin §§ 4.2–4.5",
+     "https://www.medicines.org.uk/emc/product/726/smpc"
+    ],
+    [
+     "SmPC · Anidulafungin §§ 4.2–4.5",
+     "https://www.medicines.org.uk/emc/product/14427/smpc"
+    ]
+   ],
+   "keywords": "Candida osteomyelitis fungal vertebral грибковий остеомієліт спондилодисцит",
+   "minMonths": 216
+  },
+  {
+   "id": "spine-fragility",
+   "title": [
+    "Перелом хребця після менопаузи · вибір лікування",
+    "Postmenopausal vertebral fracture · treatment selection"
+   ],
+   "scope": [
+    "Вторинна профілактика після низькоенергетичного перелому. Порівняйте ризик наступного перелому хребця й стегна, мобільність та можливість завершити курс.",
+    "Secondary prevention after low-energy fracture. Weigh subsequent vertebral and hip risk, mobility and ability to complete treatment."
+   ],
+   "alert": [
+    "Новий парез, тазові розлади, підозра на інфекцію або пухлину вимагають термінової візуалізації та окремої тактики щодо компресії.",
+    "New paresis, sphincter disturbance, suspected infection or tumour requires urgent imaging and a separate compression pathway."
+   ],
+   "steps": [
+    [
+     "Встановіть механізм і давність. Зіставте біль із рівнем перелому, попередні знімки з поточними. За невизначеної давности й впливу на тактику виконайте МРТ із рідиночутливими послідовностями.",
+     "Establish mechanism and timing. Correlate pain with level and compare prior imaging. When acuity is uncertain and affects management obtain MRI with fluid-sensitive sequences."
+    ],
+    [
+     "Шукайте вторинні причини. Перевірте гемограму, кальцій з альбуміном, фосфат, лужну фосфатазу, функцію нирок, 25(OH)D. Анемія, гіперкальціємія або атипова деструкція потребують виключення мієломи.",
+     "Seek secondary causes. Check blood count, calcium with albumin, phosphate, alkaline phosphatase, renal function and 25(OH)D. Anaemia, hypercalcaemia or atypical destruction warrants myeloma evaluation."
+    ],
+    [
+     "Оцініть наступний ризик. Недавній перелом хребця в межах 2 років, ≥2 переломи хребців або T-критерій ≤−3,5 за NOGG спонукають до розгляду анаболічної терапії. Уточніть ризик за локальним FRAX і DXA, коли доступні.",
+     "Stratify future risk. A vertebral fracture in the last 2 years, ≥2 vertebral fractures or T-score ≤−3.5 prompts consideration of an anabolic strategy under NOGG. Refine with local FRAX and DXA where available."
+    ],
+    [
+     "За дуже високого ризику плануйте анаболічний курс і наступний антирезорбтивний препарат без перерви. При значному ризику перелому стегна оберіть засіб із доведеним захистом стегна за протоколом вторинної профілактики.",
+     "At very high risk plan an anabolic course followed immediately by an antiresorptive. At substantial hip risk choose an agent with proven hip benefit from the secondary prevention pathway."
+    ],
+    [
+     "При переважному ризику перелому хребців і непридатності стандартних засобів оцініть ібандронат. Ралоксифен залиште для мобільних хворих із низьким ризиком ВТЕ. Заздалегідь перевірте план операцій.",
+     "For predominant vertebral risk with unsuitable standard options consider ibandronate. Reserve raloxifene for mobile patients at low VTE risk. Review planned surgery first."
+    ],
+    [
+     "Організуйте ранню мобілізацію після контролю болю. Додайте поступове тренування розгиначів спини й рівноваги. На контролі перевірте ходьбу, падіння, переносимість і дату наступного введення.",
+     "Arrange early mobilisation once pain permits. Add graded back extensor and balance training. Review walking, falls, tolerance and the next administration date."
+    ]
+   ],
+   "drugs": [
+    "abaloparatide",
+    "ibandronate",
+    "raloxifene"
+   ],
+   "refs": [
+    [
+     "NOGG · Treatment options § 6",
+     "https://www.nogg.org.uk/full-guideline/section-6-pharmacological-treatment-options"
+    ],
+    [
+     "NOGG · Clinical guideline for osteoporosis",
+     "https://www.nogg.org.uk/sites/nogg/download/NOGG-Guideline-2024.pdf"
+    ],
+    [
+     "SmPC · Eladynos 80 µg §§ 4.1–4.5",
+     "https://www.medicines.org.uk/emc/product/100022/smpc"
+    ],
+    [
+     "SmPC · Bonviva 150 mg §§ 4.1–4.5",
+     "https://www.medicines.org.uk/emc/product/9383/smpc"
+    ],
+    [
+     "SmPC · Bonviva 3 mg IV §§ 4.1–4.5",
+     "https://www.medicines.org.uk/emc/product/9384/smpc"
+    ],
+    [
+     "SmPC · Raloxifene 60 mg §§ 4.2–4.5",
+     "https://www.medicines.org.uk/emc/product/10406/smpc"
+    ]
+   ],
+   "keywords": "NOGG DXA FRAX SERM vertebral fragility menopause хребець остеопороз",
+   "minMonths": 216
+  },
+  {
+   "id": "denosumab-exit",
+   "title": [
+    "Деносумаб · планове завершення терапії",
+    "Denosumab · planned discontinuation"
+   ],
+   "scope": [
+    "Остеопороз, остання ін’єкція Prolia відома. Окремо з’ясуйте, чи йдеться про пропущене введення з продовженням, чи про завершення лікування.",
+    "Osteoporosis with known last Prolia injection. Distinguish a missed dose with planned continuation from treatment cessation."
+   ],
+   "alert": [
+    "Перерва без подальшого антирезорбтивного лікування підвищує ризик множинних переломів хребців. Онкологічні режими до цієї схеми не належать.",
+    "An interruption without follow-on antiresorptive therapy raises multiple vertebral fracture risk. Oncology schedules are excluded."
+   ],
+   "steps": [
+    [
+     "Перевірте дату фактичної ін’єкції. Врахуйте тривалість лікування, попередні переломи хребців, інші бісфосфонати та причину відміни.",
+     "Confirm actual injection date. Review treatment duration, prior vertebral fractures, previous bisphosphonates and reason for stopping."
+    ],
+    [
+     "Якщо планується продовження, введіть пропущену дозу після перевірки безпеки якнайшвидше. Наступні 6 місяців відраховуйте від фактичної дати. Не подвоюйте дозу.",
+     "If continuing, give the missed dose as soon as safety checks allow. Count the next 6 months from the actual injection. Do not double."
+    ],
+    [
+     "Якщо лікування завершують, розгляньте золедронат через 6 місяців після останньої ін’єкції за NOGG. При вже простроченому переході терміново перегляньте ризик і план, не починайте нове відлічування.",
+     "If stopping, consider zoledronate 6 months after the last injection under NOGG. When already overdue review risk and the plan urgently rather than starting a new waiting interval."
+    ],
+    [
+     "До інфузії виключіть гостре ураження нирок, розрахуйте CrCl за Cockcroft–Gault, перевірте кальцій і забезпеченість вітаміном D. При CrCl <35 мл/хв розробіть інший план з урахуванням ХХН і мінерального обміну.",
+     "Before infusion exclude acute kidney injury, calculate Cockcroft–Gault CrCl, check calcium and vitamin D status. At CrCl <35 mL/min plan an alternative considering CKD and mineral metabolism."
+    ],
+    [
+     "Далі контролюйте сироватковий CTX для рішення про наступне введення. Коли CTX недоступний, повторна інфузія через 6 місяців після першої є умовною рекомендацією NOGG після повторної перевірки безпеки.",
+     "Follow serum CTX to guide further dosing. Where CTX is unavailable a repeat infusion 6 months after the first is a conditional NOGG option after renewed safety checks."
+    ],
+    [
+     "Новий локальний біль у спині або зменшення зросту потребують пошуку перелому хребця. Запишіть відповідального за інфузію, контрольні аналізи й дати до виписки.",
+     "New local back pain or height loss warrants evaluation for vertebral fracture. Before discharge document who will coordinate infusion, laboratory follow-up and due dates."
+    ]
+   ],
+   "drugs": [
+    "zoledronic-acid"
+   ],
+   "refs": [
+    [
+     "NOGG · Treatment options § 6",
+     "https://www.nogg.org.uk/full-guideline/section-6-pharmacological-treatment-options"
+    ],
+    [
+     "DailyMed · Prolia, discontinuation",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=49e5afe9-a0c7-40c4-af9f-f287a80c5c88"
+    ],
+    [
+     "DailyMed · Reclast, safety and infusion",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf"
+    ]
+   ],
+   "keywords": "Prolia деносумаб rebound CTX β-CTX zoledronate пропуск доза",
+   "minMonths": 216
+  },
+  {
+   "id": "paget-bone",
+   "title": [
+    "Хвороба Педжета · симптоматичне ураження кістки",
+    "Paget disease · symptomatic bone involvement"
+   ],
+   "scope": [
+    "Фокальний кістковий біль, деформація й характерна перебудова трабекул. Відмежуйте активний процес від механічного болю суміжного суглоба.",
+    "Focal bone pain, deformity and characteristic trabecular remodelling. Separate active disease from mechanical pain at an adjacent joint."
+   ],
+   "alert": [
+    "Раптовий біль, набряк, деструкція кори або м’якотканинна маса вимагають виключення патологічного перелому й саркоми до антирезорбтивної терапії.",
+    "Abrupt pain, swelling, cortical destruction or a soft-tissue mass warrants exclusion of pathological fracture and sarcoma before antiresorptive therapy."
+   ],
+   "steps": [
+    [
+     "Виконайте прицільну рентгенографію та визначте загальну лужну фосфатазу разом із печінковими пробами. При локальному процесі нормальний загальний показник не виключає активність.",
+     "Obtain targeted radiographs and total alkaline phosphatase with liver tests. A normal total value does not exclude active focal disease."
+    ],
+    [
+     "Уточніть поширення. За доступности додайте сцинтиграфію кісток. При суперечливих даних визначте кісткову лужну фосфатазу або PINP. КТ чи МРТ потрібні для оцінки ускладнень.",
+     "Map extent. Add bone scintigraphy where available. For discordant findings check bone-specific alkaline phosphatase or PINP. Use CT or MRI for complications."
+    ],
+    [
+     "Лікуйте біль активного процесу. Перевагу має разова інфузія золедронату, якщо дозволяє ниркова функція. Пероральні курси є альтернативами. Не застосовуйте бісфосфонат лише для зменшення операційної крововтрати.",
+     "Treat pain from active disease. Prefer one zoledronate infusion if renal function permits. Oral courses are alternatives. Do not give bisphosphonate solely to reduce operative blood loss."
+    ],
+    [
+     "Підготуйте інфузію. Виключіть гіпокальціємію, дефіцит вітаміну D, дегідратацію й ниркові протипоказання. Перевірте доступність добавок після введення.",
+     "Prepare for infusion. Exclude hypocalcaemia, vitamin D deficiency, dehydration and renal contraindications. Ensure supplements are available afterwards."
+    ],
+    [
+     "Перевірте відповідь. Оцініть біль і вихідний маркер обміну через 6–12 тижнів, за потреби ще раз через 6 місяців. Ізольоване підвищення маркера не є автоматичною підставою для повторення курсу.",
+     "Check response. Reassess pain and the baseline turnover marker at 6–12 weeks and if needed at 6 months. Marker elevation alone does not automatically justify retreatment."
+    ],
+    [
+     "При вторинному тяжкому артрозі з функціональним дефіцитом попри консервативне лікування розгляньте ендопротезування. Сплануйте вісь, фіксацію й гемостаз з урахуванням деформації та гіперваскулярности.",
+     "For severe secondary arthritis with persistent disability despite conservative care consider arthroplasty. Plan alignment, fixation and haemostasis around deformity and hypervascularity."
+    ]
+   ],
+   "drugs": [
+    "zoledronic-acid",
+    "risedronate",
+    "alendronate"
+   ],
+   "refs": [
+    [
+     "Ralston et al. · Paget disease, JBMR 2019",
+     "https://academic.oup.com/jbmr/article/34/4/579/7606010"
+    ],
+    [
+     "Endocrine Society · Paget disease, biochemical follow-up",
+     "https://academic.oup.com/jcem/article/99/12/4408/2833929"
+    ],
+    [
+     "DailyMed · Reclast §§ 2.3, 2.6 and 5",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf"
+    ],
+    [
+     "DailyMed · Risedronate sodium § 2.5",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f715718a-407d-4e2a-9834-74a8f1361d03"
+    ],
+    [
+     "DailyMed · Alendronate § 2.5",
+     "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=14e931fd-2c5f-4d90-b7db-5980706f4a56"
+    ]
+   ],
+   "keywords": "Paget Педжет деформівний остеїт ALP bone turnover",
+   "minMonths": 216
+  },
+  {
+   "id": "hip-reduction",
+   "title": [
+    "Задній вивих стегна · нативний суглоб",
+    "Posterior hip dislocation · native joint"
+   ],
+   "scope": [
+    "Високоенергетична травма дорослого. Первинний огляд, термінове вправлення та контроль конгруентности.",
+    "High-energy injury in an adult. Initial assessment, urgent reduction and verification of congruity."
+   ],
+   "alert": [
+    "Супутній перелом шийки стегнової кістки є протипоказанням до силового закритого вправлення. Потрібна невідкладна операційна тактика.",
+    "A concomitant femoral neck fracture precludes forceful closed reduction. Proceed to urgent operative management."
+   ],
+   "steps": [
+    [
+     "Стабілізуйте життєві функції. Встановіть час травми. Оцініть тазове кільце, стегно й іпсилатеральне коліно. Документуйте пульс, тильне й підошовне згинання стопи, розгинання великого пальця та чутливість тилу й підошви.",
+     "Stabilise vital functions. Record injury time. Assess the pelvic ring, femur and ipsilateral knee. Document pulses, ankle dorsiflexion and plantar flexion, hallux extension and dorsal and plantar sensation."
+    ],
+    [
+     "Отримайте пряму проєкцію таза. Простежте шийку, контур головки й задню стінку западини. При очевидному простому вивиху не відкладайте вправлення заради планової КТ.",
+     "Obtain an AP pelvic view. Trace the neck, head contour and posterior acetabular wall. For a clear simple dislocation do not defer reduction for routine CT."
+    ],
+    [
+     "Вправте якомога раніше, бажано до 6 год після травми. Потрібні адекватна анестезія, релаксація, стабілізація таза й контрольована тракція. При механічному блоці припиніть повторні силові спроби, переходьте до відкритого вправлення.",
+     "Reduce as soon as possible, preferably within 6 h of injury. Ensure adequate anaesthesia, relaxation, pelvic stabilisation and controlled traction. For mechanical block stop forceful attempts and proceed to open reduction."
+    ],
+    [
+     "Негайно повторіть невросудинне обстеження. Новий дефіцит сідничного нерва, відсутність пульсу чи повторний вивих потребують термінового з’ясування причини.",
+     "Repeat neurovascular examination immediately. New sciatic deficit, absent pulse or redislocation requires urgent investigation of the cause."
+    ],
+    [
+     "Перевірте репозицію. Виконайте контрольну рентгенографію й КТ без контрасту для оцінки уламків, головки й задньої стінки. Асиметрична щілина або неконцентрична репозиція вказує на можливу інтерпозицію. Без КТ організуйте переведення до навантаження.",
+     "Verify reduction. Obtain radiographs and noncontrast CT for loose bodies, head and posterior wall injury. Asymmetric joint space or nonconcentric reduction suggests interposition. Without CT arrange transfer before loading."
+    ],
+    [
+     "За стабільної концентричної репозиції без перелому почніть захищену мобілізацію. Нестабільність, інтерпозиція чи перелом опорної поверхні потребують реконструктивного плану. Контролюйте пізній біль у пахвині, кульгавість і ознаки остеонекрозу.",
+     "For a stable concentric reduction without fracture begin protected mobilisation. Instability, interposition or weight-bearing surface fracture needs a reconstructive plan. Monitor for delayed groin pain, limp and osteonecrosis."
+    ]
+   ],
+   "drugs": [],
+   "refs": [
+    [
+     "EFORT Open Reviews · Femoral head fractures, emergency treatment",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC8631236/"
+    ],
+    [
+     "EFORT Open Reviews · Femoral head fracture-dislocation",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC9257734/"
+    ],
+    [
+     "ACR · Acute hip pain, variant 4",
+     "https://acsearch.acr.org/list/TopicNarrativePdf?topicId=189#page=9"
+    ],
+    [
+     "MSD Manual Professional · Posterior hip dislocation",
+     "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-reduce-dislocations-and-subluxations/how-to-reduce-a-posterior-hip-dislocation"
+    ],
+    [
+     "AO Surgery Reference · Femoral head fractures with dislocation",
+     "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-femur/femoral-head-fracture-split/orif-mini-fragment-or-headless-screws"
+    ]
+   ],
+   "keywords": "вивих стегна кульшовий posterior hip dislocation Pipkin sciatic AVN сідничний",
+   "minMonths": 216
+  },
+  {
+   "id": "cast-vte",
+   "title": [
+    "Іммобілізація нижньої кінцівки · профілактика ВТЕ",
+    "Lower limb immobilisation · VTE prevention"
+   ],
+   "scope": [
+    "Амбулаторна травма, гіпс чи ортез із неможливістю звичайної опори. Після операції окремо врахуйте тип втручання та анестезії.",
+    "Outpatient injury, cast or brace preventing usual weight bearing. After surgery consider procedure and anaesthesia separately."
+   ],
+   "alert": [
+    "Новий набряк гомілки, задишка, синкопе чи біль у грудях вимагають оцінки ТГВ або ТЕЛА. Профілактичне дозування не лікує сформований тромбоз.",
+    "New calf swelling, dyspnoea, syncope or chest pain warrants DVT or PE assessment. Prophylactic dosing does not treat established thrombosis."
+   ],
+   "steps": [
+    [
+     "Опишіть реальну мобільність. Запишіть тип травми, рівень фіксації, можливість опори, користування милицями та очікуваний строк обмеження.",
+     "Document actual mobility. Record injury type, level of immobilisation, ability to bear weight, crutch use and expected restriction."
+    ],
+    [
+     "Оцініть ризики. Врахуйте попередню ВТЕ, тромбофілію, онкологічну хворобу, естрогени, вік і супутню нерухомість. Перевірте кровотечу, тромбоцити, CrCl, інші антикоагулянти та заплановані процедури.",
+     "Balance risks. Review prior VTE, thrombophilia, malignancy, oestrogens, age and concurrent immobility. Check bleeding, platelets, CrCl, other anticoagulants and planned procedures."
+    ],
+    [
+     "Для ізольованої травми без операції за наявности повної шкали TRiP(cast) результат <7 підтримує відмову від рутинної антикоагуляції в популяції CASTING. Не прирівнюйте невідомі відповіді до нуля і не переносьте поріг на політравму.",
+     "For isolated nonoperative injury with a complete TRiP(cast) score, a result <7 supports withholding routine anticoagulation in the CASTING population. Do not score unknown responses as zero or extrapolate to polytrauma."
+    ],
+    [
+     "При переважанні тромботичного ризику над ризиком кровотечі розгляньте НМГ або фондапаринукс за місцевим протоколом іммобілізації. Не копіюйте дозу й тривалість після ендопротезування.",
+     "If thrombosis risk outweighs bleeding risk consider LMWH or fondaparinux under the local immobilisation protocol. Do not copy arthroplasty doses or duration."
+    ],
+    [
+     "Після операції на стопі чи гомілковостопному суглобі окремими підставами розглянути профілактику є іммобілізація, анестезія понад 90 хв або переважання ризику ВТЕ. Узгодьте час введення з нейроаксіальними маніпуляціями.",
+     "After foot or ankle surgery consider prophylaxis for immobilisation, anaesthetic time exceeding 90 min or excess VTE risk. Coordinate dosing with neuraxial procedures."
+    ],
+    [
+     "Повторно оцініть ризик при зміні ортеза, режиму опори, кровотечі чи операції. За NICE при іммобілізації понад 42 доби розгляньте припинення профілактики. Це не обов’язкова тривалість для кожного.",
+     "Reassess at brace or loading changes, bleeding or surgery. NICE advises considering cessation if immobilisation extends beyond 42 days. This is not a fixed duration for all."
+    ]
+   ],
+   "drugs": [],
+   "refs": [
+    [
+     "NICE NG89 §§ 1.11.1 and 1.11.14",
+     "https://www.nice.org.uk/guidance/ng89/resources/venous-thromboembolism-in-over16s-reducing-the-risk-of-hospitalacquired-deep-vein-thrombosis-or-pulmonary-embolism-pdf-1837703092165#page=20"
+    ],
+    [
+     "CASTING · Lancet 2024, TRiP(cast) implementation trial",
+     "https://pubmed.ncbi.nlm.nih.gov/38368901/"
+    ],
+    [
+     "BOASt · Management of ankle fractures",
+     "https://www.boa.ac.uk/resource/boast-12-pdf.html"
+    ]
+   ],
+   "keywords": "гіпс ортез TRiP cast immobilisation LMWH НМГ ВТЕ ankle Achilles",
    "minMonths": 216
   }
  ],
