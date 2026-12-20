@@ -1213,6 +1213,27 @@ window.addEventListener('scroll',()=>{
 for(const region of [$('nav'),document.querySelector('header')]){
  region.addEventListener('focusin',()=>resetDock(readingScroll));
 }
+// A mobile keyboard can shrink the layout viewport or just the visible portion.
+// Correct obscured text fields on focus or resize, never while the user scrolls.
+let fieldFrame=0;
+function protectField(){
+ if(fieldFrame||!document.activeElement?.matches('main input:is([type=search],[type=text],[type=date])'))return;
+ fieldFrame=requestAnimationFrame(()=>{
+  fieldFrame=0;
+  const field=document.activeElement,view=window.visualViewport;
+  if(!field?.matches('main input') || (view?.scale||1)>1.01)return;
+  const top=Math.max(view?.offsetTop||0,document.querySelector('header').getBoundingClientRect().bottom)+8;
+  const bottom=Math.min($('nav').getBoundingClientRect().top,
+    (view?.offsetTop||0)+(view?.height||innerHeight))-8;
+  const rect=field.getBoundingClientRect();
+  if(bottom-top<rect.height)return;
+  if(rect.top<top || rect.bottom>bottom)window.scrollBy(0,rect.top+rect.height/2-(top+bottom)/2);
+ });
+}
+document.addEventListener('focusin',protectField);
+window.addEventListener('resize',protectField);
+window.visualViewport?.addEventListener('resize',protectField);
+
 // Retain only the referring resource and list offset, never form values or search text.
 let returnTo=null;
 document.addEventListener('click',e=>{

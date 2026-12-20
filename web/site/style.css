@@ -21,6 +21,7 @@ html[data-theme=dark],html[data-theme=amoled]{
 html[data-theme=amoled]{
  --bg:#000;--surface:#0b1315;--card-edge:#263c39;--tint:#122322;--glass:rgba(17,29,31,.9);
 }
+html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--text)}
 /* Insets belong outside the floating surfaces, including in landscape. */
 header,nav{position:fixed;z-index:4;display:flex;align-items:center}
@@ -54,7 +55,7 @@ nav a:focus-visible{outline-offset:-2px}
 @media(max-width:355px){.brand{gap:4px;padding-right:10px}.brand img{width:32px;height:32px}}
 @media(max-width:295px){.brand img{display:none}.brand{padding-inline:9px}}
 footer{padding-bottom:var(--bottom-clear);font-size:.84rem;color:var(--muted);line-height:1.45}
-footer p{margin:0 0 4px;padding-top:14px;border-top:1px solid var(--card-edge)}
+footer p{text-wrap:balance;margin:0 0 4px;padding-top:14px;border-top:1px solid var(--card-edge)}
 h1{font-size:1.65rem;line-height:1.2;margin:0 0 8px}
 h2{font-size:1.1rem;color:var(--accent);margin:26px 0 8px}
 p{margin:8px 0 14px}

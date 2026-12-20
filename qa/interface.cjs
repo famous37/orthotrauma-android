@@ -9,6 +9,165 @@ const screens = [
   [320,640,130,'dark'], [390,844,100,'light'], [390,844,100,'dark'],
   [844,390,130,'amoled'], [768,1024,130,'light'], [1280,820,85,'dark']
 ];
+// Drive two touch points in the portrait phone viewport (390 × 844 CSS pixels).
+async function pinchAndPan(page){
+  const cdp=await page.context().newCDPSession(page);
+  const touch=(type,xs)=>cdp.send('Input.dispatchTouchEvent',{
+    type,touchPoints:xs.map((x,i)=>({id:i+1,x,y:442}))
+  });
+  const dimensions=()=>page.locator('.study-scroll').evaluate(p=>({
+    width:p.scrollWidth,visible:p.clientWidth,left:p.scrollLeft
+  }));
+  await touch('touchStart',[141,240]);
+  for(let i=1;i<9;i++)await touch('touchMove',[141-i*12,240+i*12]);
+  await touch('touchEnd',[]);
+  const zoomed=await dimensions();
+  assert.ok(zoomed.width>2*zoomed.visible,'Pinch did not magnify');
+  await touch('touchStart',[240]);
+  for(let i=1;i<8;i++)await touch('touchMove',[240-i*15]);
+  await touch('touchEnd',[]);
+  assert.ok((await dimensions()).left>zoomed.left+60,'Pan did not move the image');
+  await cdp.detach();
+  await page.keyboard.press('0');
+  const fit=await dimensions();
+  assert.equal(fit.width,fit.visible);
+}
+
+// Collect live DOM and JS counters after GC. This is a regression probe, not a device benchmark.
+async function measureViewer(page){
+  const cdp=await page.context().newCDPSession(page);
+  async function counts(){
+    await cdp.send('HeapProfiler.collectGarbage');
+    const {nodes,jsEventListeners}=await cdp.send('Memory.getDOMCounters');
+    const {usedSize}=await cdp.send('Runtime.getHeapUsage');
+    return {nodes,jsEventListeners,usedSize};
+  }
+  const before=await counts();
+  await page.evaluate(async()=>{
+    for(let i=0;i<20;i++){
+      document.querySelector('.plate-open').click();
+      const viewer=document.querySelector('dialog.study-viewer');
+      await viewer.querySelector('img').decode();
+      viewer.querySelector('button').click();
+      const closed=new Promise(r=>viewer.addEventListener('close',r,{once:true}));
+      viewer.close();
+      await closed;
+    }
+    await new Promise(requestAnimationFrame);
+  });
+  assert.equal(await page.locator('dialog.study-viewer').count(),0);
+  const after=await counts();
+  console.log('20 viewer cycles, after GC',JSON.stringify({before,after}));
+  await cdp.detach();
+}
+
+async function exercise(page,width,height,capture) {
+  const go=async(route,selector)=>{
+    await page.evaluate(r=>{location.hash=r},route);
+    await page.waitForSelector(selector);
+  };
+  const settle=()=>page.evaluate(async()=>{
+    await new Promise(requestAnimationFrame);
+    await Promise.all(document.getAnimations().filter(a=>a.effect.getTiming().iterations!==Infinity)
+      .map(a=>a.finished.catch(()=>{})));
+    await new Promise(requestAnimationFrame);
+  });
+  await go('calc/shock','form fieldset input');
+  const inputs=page.locator('form fieldset input'),jump=page.locator('.score-progress button');
+  const top=()=>inputs.last().evaluate(e=>e.getBoundingClientRect().top+scrollY);
+  assert.equal(await jump.isDisabled(),true);
+  const before=await top();
+  await inputs.first().fill('120');
+  await inputs.last().fill('100');
+  assert.equal(await jump.isEnabled(),true);
+  assert.ok(Math.abs(await top()-before)<1,'Completion shifted the input field');
+  if(width===390){
+    await page.setViewportSize({width,height:344});
+    await page.waitForFunction(()=>{
+      const rect=document.activeElement.getBoundingClientRect();
+      return document.activeElement.matches('form input') &&
+        rect.top>=document.querySelector('header').getBoundingClientRect().bottom &&
+        rect.bottom<=document.querySelector('#nav').getBoundingClientRect().top;
+    });
+    await page.setViewportSize({width,height});
+    await settle();
+  }
+  await jump.click();
+  await page.waitForSelector('.result.ready:focus');
+  await settle();
+  assert.ok(await page.evaluate(()=>{
+    const result=document.querySelector('.result strong').getBoundingClientRect();
+    return result.top>=document.querySelector('header .actions').getBoundingClientRect().bottom &&
+           result.bottom<=document.querySelector('#nav').getBoundingClientRect().top;
+  }),'Result behind app chrome');
+  await capture('result');
+  await go('library','a[href="#article/distal-radius"]');
+  const row=page.locator('a[href="#article/distal-radius"]').first();
+  await row.evaluate(e=>e.scrollIntoView({block:'center'}));
+  await settle();
+  const listY=await page.evaluate(()=>scrollY);
+  await row.click();
+  await page.waitForSelector('.reader-tools');
+  await page.evaluate(()=>scrollBy(0,document.querySelector('.guide-plate').getBoundingClientRect().top-76));
+  await page.waitForSelector('body.dock-away');
+  await settle();
+  await capture('reading');
+  const plate=page.locator('.plate-open').first();
+  for(let run=0;run<2;run++){
+    await plate.click();
+    await page.locator('.study-viewer img').evaluate(img=>img.decode());
+    await page.locator('.study-scroll').dblclick();
+    await page.waitForSelector('.study-scroll[data-zoomed]');
+    assert.ok(await page.locator('.study-scroll').evaluate(p=>
+      p.scrollWidth>p.clientWidth || p.scrollHeight>p.clientHeight),'Zoom must magnify the diagram');
+    await page.keyboard.press('0');
+    await page.waitForSelector('.study-scroll:not([data-zoomed])');
+    if(width===390 && run===1)await pinchAndPan(page);
+    await page.locator('[aria-controls="viewer-key"]').click();
+    await settle();
+    assert.ok(await page.evaluate(()=>{
+      const label=document.querySelector('.viewer-key').getBoundingClientRect();
+      const pane=document.querySelector('.study-scroll').getBoundingClientRect();
+      return label.width>0 && label.height>0 && label.bottom<=innerHeight+1 &&
+        label.right<=innerWidth+1 && (label.left>=pane.right-1||label.top>=pane.bottom-1);
+    }),'Illustration key overlaps the viewing area');
+    if(!run)await capture('labels');
+    await page.keyboard.press('Escape');
+    await page.waitForSelector('.study-viewer',{state:'detached'});
+  }
+  if(width===390 && await page.evaluate(()=>document.documentElement.dataset.theme==='light'))await measureViewer(page);
+  await page.locator('.reader-tools .back-link').click();
+  await page.waitForSelector('main[data-view="library"]');
+  await settle();
+  assert.ok(Math.abs(await page.evaluate(()=>scrollY)-listY)<2,'Lost list position');
+  await page.locator('#actions').click();
+  await capture('menu');
+  await page.locator('#actions').click();
+
+  // Test inset geometry separately. The phone captures above use the original production CSS.
+  const [left,right,topInset,bottom]=width>height?[48,24,0,14]:[0,0,36,22];
+  await page.addStyleTag({content:'html{--safe-left:'+left+'px;--safe-right:'+right+
+    'px;--safe-top:'+topInset+'px;--safe-bottom:'+bottom+'px}'});
+  const safe=async selector=>{
+    const rect=await page.locator(selector).boundingBox();
+    assert.ok(rect && rect.x>=left-1 && rect.x+rect.width<=width-right+1 &&
+      rect.y>=topInset-1 && rect.y+rect.height<=height-bottom+1, selector+' '+JSON.stringify(rect));
+  };
+  await page.locator('#actions').click();
+  for(const selector of ['.brand','.actions','#options','#nav'])await safe(selector);
+  await page.locator('#actions').click();
+  await go('article/distal-radius','.reader-tools');
+  await page.evaluate(()=>scrollTo(0,540));
+  await page.waitForSelector('body.dock-away');
+  await settle();
+  await safe('.reader-tools');
+  await page.evaluate(()=>scrollBy(0,-80));
+  await page.waitForSelector('body:not(.dock-away)');
+  await settle();
+  await safe('.reader-tools');
+  await safe('#nav');
+}
+
 async function audit(browser,lang,[width,height,font,theme]) {
   const phone = width===390;
   const page = await browser.newPage({viewport:{width,height},offline:true,isMobile:width<900,
@@ -62,6 +221,7 @@ async function audit(browser,lang,[width,height,font,theme]) {
       await page.waitForSelector('dialog[open]',{state:'detached'});
     }
   }
+  await exercise(page,width,height,capture);
   assert.deepEqual(errors,[]);
   console.log('PASS',lang,width,height,font,theme,routes.length,'routes');
   await page.close();
