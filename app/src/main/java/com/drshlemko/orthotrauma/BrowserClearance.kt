@@ -50,12 +50,10 @@ internal class BrowserLoadState {
     private var script: ScriptHandler? = null
 
     fun install(view: WebView, next: BrowserClearance) {
-        if (!WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
-            clearance = next
-            return
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+            script?.remove()
+            script = WebViewCompat.addDocumentStartJavaScript(view, next.script(), ownOrigins)
         }
-        script?.remove()
-        script = WebViewCompat.addDocumentStartJavaScript(view, next.script(), ownOrigins)
         clearance = next
     }
 
