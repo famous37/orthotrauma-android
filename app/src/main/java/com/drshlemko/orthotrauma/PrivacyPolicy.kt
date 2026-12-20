@@ -9,7 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 
-internal const val PRIVACY_POLICY_URL = "https://github.com/famous37/orthotrauma-android/blob/test/1.3-internal/PRIVACY_POLICY.md"
+internal const val PRIVACY_POLICY_URL = "https://github.com/famous37/orthotrauma-android/blob/editorial/1.3-illustrated-guides/PRIVACY_POLICY.md"
 
 @Composable
 internal fun PrivacyPolicyDialog(lang: String, onDismiss: () -> Unit, onOnline: () -> Unit) {
@@ -19,7 +19,7 @@ internal fun PrivacyPolicyDialog(lang: String, onDismiss: () -> Unit, onOnline: 
         val text = context.assets.open("privacy_policy.md").bufferedReader(Charsets.UTF_8).use { it.readText() }
         val heading = if (lang == "uk") "## Українська" else "## English"
         val section = text.substringAfter(heading).substringBefore("\n## Українська").trim()
-        val header = if (lang == "uk") "Чинна з: 19 грудня 2026 року.\nД-р Василь Шлемко · OrthoTrauma\n" else "Effective: 19 December 2026.\nDr. Vasyl Shlemko · OrthoTrauma\n"
+        val header = if (lang == "uk") "Чинна з: 20 грудня 2026 року.\nД-р Василь Шлемко · OrthoTrauma\n" else "Effective: 20 December 2026.\nDr. Vasyl Shlemko · OrthoTrauma\n"
         header + "\n" + section
     }
     AlertDialog(

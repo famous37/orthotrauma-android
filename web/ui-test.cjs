@@ -369,8 +369,16 @@ async function exercise(browser,url,standalone){
       await page.reload();
       await page.waitForSelector('article .prose');
       const keys=await page.evaluate(()=>Object.keys(localStorage));
-      assert.ok(keys.every(k=>['ortho.lang','ortho.theme','ortho.font','ortho.saved'].includes(k)));
+      assert.ok(keys.every(k=>['ortho.lang','ortho.theme','ortho.font','ortho.saved','ortho.recent','ortho.reading'].includes(k)));
       assert.ok(!await page.evaluate(()=>JSON.stringify(localStorage).includes('144,976')));
+      assert.ok(await page.evaluate(()=>{
+        const keys=new Set([...orthoLibrary.articles.map(a=>'article:'+a.id),
+          ...orthoAtlas.systems.map(a=>'atlas:'+a.id),...orthoClinical.catalog.flatMap(g=>g.items.map(c=>c.id))]);
+        const recent=JSON.parse(localStorage.getItem('ortho.recent'));
+        const marks=JSON.parse(localStorage.getItem('ortho.reading')||'[]');
+        return recent.length<=12&&recent.every(id=>keys.has(id))&&new Set(recent).size===recent.length&&
+          marks.every(m=>m.length===4&&keys.has('article:'+m[0])&&m.slice(1).every(Number.isInteger));
+      }));
     }
     assert.deepEqual(errors,[]);
     assert.deepEqual(externalRequests,[]);

@@ -776,36 +776,39 @@ private fun ComparisonPane(item: PictureOption, lang: String, modifier: Modifier
 @Composable
 private fun ZoomPane(painter: Painter, description: String, modifier: Modifier, scale: Float, shift: Offset,
                      onChange: (Float, Offset) -> Unit) {
-        val zoom by androidx.compose.runtime.rememberUpdatedState(scale)
-        val pan by androidx.compose.runtime.rememberUpdatedState(shift)
-        val change by androidx.compose.runtime.rememberUpdatedState(onChange)
-        val image = painter.intrinsicSize
-        fun transform(centre: Offset, movement: Offset, factor: Float, width: Int, height: Int) {
-            if (width <= 0 || height <= 0 || image.width <= 0 || image.height <= 0) return
-            val next = (zoom * factor).coerceIn(1f, 5f)
-            val anchor = centre - Offset(width / 2f, height / 2f)
-            val requested = anchor + (pan - anchor) * (next / zoom) + movement
-            val fit = minOf(width / image.width, height / image.height)
-            val x = ((image.width * fit * next - width) / 2f).coerceAtLeast(0f)
-            val y = ((image.height * fit * next - height) / 2f).coerceAtLeast(0f)
-            change(next, Offset(requested.x.coerceIn(-x, x), requested.y.coerceIn(-y, y)))
+    val zoom = remember { mutableFloatStateOf(scale) }
+    val pan = remember { mutableStateOf(shift) }
+    androidx.compose.runtime.SideEffect { zoom.floatValue = scale; pan.value = shift }
+    val change by androidx.compose.runtime.rememberUpdatedState(onChange)
+    val image = painter.intrinsicSize
+    fun transform(centre: Offset, movement: Offset, factor: Float, width: Int, height: Int) {
+        if (width <= 0 || height <= 0 || image.width <= 0 || image.height <= 0) return
+        val next = (zoom.floatValue * factor).coerceIn(1f, 5f)
+        val anchor = centre - Offset(width / 2f, height / 2f)
+        val requested = anchor + (pan.value - anchor) * (next / zoom.floatValue) + movement
+        val fit = minOf(width / image.width, height / image.height)
+        val x = ((image.width * fit * next - width) / 2f).coerceAtLeast(0f)
+        val y = ((image.height * fit * next - height) / 2f).coerceAtLeast(0f)
+        zoom.floatValue = next
+        pan.value = Offset(requested.x.coerceIn(-x, x), requested.y.coerceIn(-y, y))
+        change(next, pan.value)
+    }
+    Box(modifier.background(Color.Black).clipToBounds()
+        .pointerInput(painter) {
+            detectTapGestures(onDoubleTap = { point ->
+                transform(point, Offset.Zero, if (zoom.floatValue > 1f) 1f / zoom.floatValue else 2f, size.width, size.height)
+            })
         }
-            Box(modifier.background(Color.Black).clipToBounds()
-                .pointerInput(painter) {
-                    detectTapGestures(onDoubleTap = { point ->
-                        transform(point, Offset.Zero, if (zoom > 1f) 1f / zoom else 2f, size.width, size.height)
-                    })
-                }
-                .pointerInput(painter) {
-                    detectTransformGestures { centre, movement, factor, _ ->
-                        transform(centre, movement, factor, size.width, size.height)
-                    }
-                }) {
-                Image(painter, description, Modifier.fillMaxSize().graphicsLayer {
-                    scaleX = zoom
-                    scaleY = zoom
-                    translationX = pan.x
-                    translationY = pan.y
-                })
+        .pointerInput(painter) {
+            detectTransformGestures { centre, movement, factor, _ ->
+                transform(centre, movement, factor, size.width, size.height)
             }
+        }) {
+        Image(painter, description, Modifier.fillMaxSize().graphicsLayer {
+            scaleX = zoom.floatValue
+            scaleY = zoom.floatValue
+            translationX = pan.value.x
+            translationY = pan.value.y
+        })
+    }
 }

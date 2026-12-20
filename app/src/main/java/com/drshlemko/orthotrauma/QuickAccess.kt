@@ -2,7 +2,7 @@ package com.drshlemko.orthotrauma
 
 import android.content.ClipData
 import android.content.ClipboardManager
-import android.content.Context
+import androidx.core.content.edit
 import android.content.SharedPreferences
 import android.os.PersistableBundle
 import android.widget.Toast
@@ -53,39 +53,44 @@ internal class QuickAccess(private val prefs: SharedPreferences) {
         private set
     var last by mutableStateOf(prefs.getString("last_read", null))
         private set
-    fun changeLeft(on: Boolean) { left = on; prefs.edit().putBoolean("left_hand", on).apply() }
-    fun changeFeedback(on: Boolean) { feedback = on; prefs.edit().putBoolean("touch_feedback", on).apply() }
+    fun changeLeft(on: Boolean) { left = on; prefs.edit { putBoolean("left_hand", on) } }
+    fun changeFeedback(on: Boolean) { feedback = on; prefs.edit { putBoolean("touch_feedback", on) } }
     fun changeTrack(on: Boolean) {
         track = on
-        prefs.edit().putBoolean("recent_enabled", on).apply()
+        prefs.edit { putBoolean("recent_enabled", on) }
         if (!on) clear()
     }
     fun visit(id: String) {
         if (!track || recent.firstOrNull() == id) return
         recent = recentOrder(recent, id)
-        prefs.edit().putString("recent_ids", JSONArray(recent).toString()).apply()
+        prefs.edit { putString("recent_ids", JSONArray(recent).toString()) }
     }
     fun pin(id: String) {
         tools = if (id in tools) tools - id else listOf(id) + tools
-        prefs.edit().putString("pinned_scores", JSONArray(tools).toString()).apply()
+        prefs.edit { putString("pinned_scores", JSONArray(tools).toString()) }
     }
     fun mark(key: String, count: Int) = if (track)
         ReadingMark.decode(prefs.getString("position/$key", null), count) else null
     fun save(key: String, value: ReadingMark) {
-        if (!track) return
+        if (!track || !key.startsWith("article:")) return
         val name = "position/$key"
         val raw = value.takeUnless { it.index == 0 && it.offset == 0 }?.encode()
         if (raw == null && last != key && !prefs.contains(name)) return
         if (raw != null && last == key && raw == prefs.getString(name, null)) return
-        if (raw != null) last = key else if (last == key) last = null
-        prefs.edit().putString(name, raw).putString("last_read", last).apply()
+        if (raw != null) last = key
+        else if (last == key) last = recent.firstOrNull {
+            it != key && it.startsWith("article:") && prefs.contains("position/$it")
+        }
+        prefs.edit { putString(name, raw); putString("last_read", last) }
     }
     fun clear() {
         recent = emptyList()
         last = null
-        val edit = prefs.edit().remove("recent_ids").remove("last_read")
-        prefs.all.keys.filter { it.startsWith("position/") }.forEach { edit.remove(it) }
-        edit.apply()
+        prefs.edit {
+            remove("recent_ids")
+            remove("last_read")
+            prefs.all.keys.filter { it.startsWith("position/") }.forEach { remove(it) }
+        }
     }
 }
 
@@ -111,9 +116,11 @@ internal fun rememberArticlePosition(key: String, count: Int): LazyListState {
     fun position() = ReadingMark(list.firstVisibleItemIndex, list.firstVisibleItemScrollOffset)
     // Save after scrolling stops and flush the exact position when leaving the reader.
     LaunchedEffect(key, list) {
-        snapshotFlow { position() }.collectLatest {
-            delay(350)
-            access.save(key, it)
+        snapshotFlow { if (list.isScrollInProgress) null else position() }.collectLatest {
+            if (it != null) {
+                delay(250)
+                access.save(key, it)
+            }
         }
     }
     DisposableEffect(key, list) {

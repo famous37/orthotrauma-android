@@ -208,6 +208,205 @@ const directory=[
  ...atlas.systems.map(s=>catalogEntry('atlas','atlas:'+s.id,[s.name],atlasIndex.get(s.id)))
 ];
 const byResource=new Map(directory.map(item=>[item.key,item]));
+// Persist only known resource keys and article geometry. Never serialize a visit,
+// a URL, free text, input values, classification answers or examination state.
+function knownList(name,allowed){
+ const list=get(name,[]);
+ return Array.isArray(list)?[...new Set(list.filter(key=>allowed.has(key)))]:[];
+}
+let track=get('remember',true)!==false;
+let recent=track?knownList('recent',byResource).slice(0,12):[];
+let pins=knownList('pins',scoreIndex);
+const marks=new Map();
+const rawMarks=get('reading',[]);
+if(track&&Array.isArray(rawMarks))for(const mark of rawMarks){
+ if(!Array.isArray(mark)||mark.length!==4)continue;
+ const [id,index,ratio,y]=mark;
+ if(articleIndex.has(id)&&Number.isInteger(index)&&index>=0&&index<256&&
+   Number.isInteger(ratio)&&ratio>=0&&ratio<=1000&&Number.isInteger(y)&&y>0&&y<=1000000)
+  marks.set(id,mark);
+}
+let leftHand=get('left',false)===true,feedback=get('feedback',true)===true;
+const canPulse=typeof navigator.vibrate==='function';
+function pulse(){
+ if(feedback&&canPulse&&document.visibilityState==='visible'){
+  try{navigator.vibrate(9)}catch{}
+ }
+}
+document.addEventListener('click',event=>{
+ if(event.isTrusted&&event.target.closest('#nav a,#language,.pin,.pin-tool,.score-reset,.score-progress button,.toolbar button[aria-pressed]'))pulse();
+},true);
+function applyHand(){document.body.classList.toggle('left-hand',leftHand)}
+function visitResource(key){
+ if(!track||!byResource.has(key)||recent[0]===key)return;
+ recent=[key,...recent.filter(id=>id!==key)].slice(0,12);
+ put('recent',recent);
+}
+let readingTimer=0;
+function recordPosition(){
+ clearTimeout(readingTimer);
+ const text=document.querySelector('article[data-guide]');
+ if(!track||!text)return;
+ const id=text.dataset.guide;
+ if(scrollY<2){
+  if(!marks.delete(id))return;
+ }else{
+  const edge=document.querySelector('.reader-tools').getBoundingClientRect().bottom+12;
+  const blocks=Array.from(text.children);
+  let index=blocks.findIndex(child=>child.getBoundingClientRect().bottom>edge);
+  if(index<0)index=blocks.length-1;
+  const rect=blocks[index].getBoundingClientRect();
+  const ratio=Math.round(1000*Math.max(0,Math.min(1,(edge-rect.top)/Math.max(1,rect.height))));
+  marks.delete(id);
+  marks.set(id,[id,index,ratio,Math.round(scrollY)]);
+ }
+ put('reading',[...marks.values()]);
+}
+function restoreReading(){
+ const text=document.querySelector('article[data-guide]');
+ const mark=text&&marks.get(text.dataset.guide);
+ if(!mark||!track)return false;
+ const node=text.children[mark[1]];
+ if(!node)return false;
+ const edge=document.querySelector('.reader-tools').getBoundingClientRect().bottom+12;
+ const rect=node.getBoundingClientRect();
+ const y=scrollY+rect.top+rect.height*mark[2]/1000-edge;
+ window.scrollTo(0,Math.max(0,mark[2]===0?Math.min(y,mark[3]):y));
+ lastY=scrollY;travel=0;
+ updateReader();
+ return true;
+}
+window.addEventListener('pagehide',recordPosition);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)recordPosition()});
+function clearRecent(){
+ clearTimeout(readingTimer);
+ marks.clear();recent=[];
+ for(const key of ['recent','reading'])try{localStorage.removeItem('ortho.'+key)}catch{}
+}
+let expandRecent=false;
+function quickHome(body){
+ const resume=track?[...marks.keys()].pop():null;
+ if(resume){
+  const guide=articles.find(a=>a.id===resume);
+  const link=row(t('Продовжити читання','Continue reading'),l(guide.title),'#article/'+resume,'ic_library');
+  link.classList.add('continue-guide');
+  body.append(link);
+ }
+ if(pins.length){
+  const quick=h('div',null,'pinned-tools links');
+  for(const id of pins){
+   const item=all.find(c=>c.id===id);
+   quick.append(link(item.title,'#calc/'+id,'button'));
+  }
+  append(body,h('h2',t('Закріплені інструменти','Pinned tools')),quick);
+ }
+ const items=recent.filter(key=>key!=='article:'+resume&&!pins.includes(key));
+ if(items.length){
+  const group=h('section',null,'recent-items');
+  const title=h('h2',t('Нещодавно відкриті','Recently opened'),'shortcut-heading');
+  function show(){
+   group.replaceChildren(title,...items.slice(0,expandRecent?items.length:3).map(resource));
+   if(items.length>3){
+    more.textContent=expandRecent?t('Згорнути','Show less'):t('Усі','View all');
+    more.setAttribute('aria-expanded',String(expandRecent));
+   }
+  }
+  const more=button(null,()=>{expandRecent=!expandRecent;show();more.focus({preventScroll:true})});
+  if(items.length>3)title.append(more);
+  show();
+  body.append(group);
+ }
+}
+function quickSettings(){
+ const section=append(h('section',null,'settings-card quick-settings'),h('h2',t('Керування','Controls')));
+ function option(name,title,value,apply,disabled=false){
+  const input=h('input');input.type='checkbox';input.id=name;
+  input.checked=value;input.disabled=disabled;
+  input.setAttribute('role','switch');
+  input.onchange=()=>apply(input.checked);
+  section.append(append(h('label',null,'quick-switch'),h('span',title),input));
+ }
+ option('left-hand',t('Режим лівої руки','Left-handed mode'),leftHand,on=>{
+  leftHand=on;put('left',on);applyHand();
+ });
+ option('feedback',t('Тактильний відгук','Haptic feedback'),feedback&&canPulse,on=>{
+  feedback=on;put('feedback',on);if(on)pulse();
+ },!canPulse);
+ section.append(h('small',canPulse?t('Вібрація залежить від пристрою та браузера.','Vibration depends on your device and browser.'):
+  t('Цей браузер не підтримує вібрацію.','This browser does not support vibration.'),'muted'));
+ const clear=button(t('Очистити недавні матеріали','Clear recent items'),()=>{
+  if(confirm(t('Очистити історію матеріалів і позиції читання?','Clear recent items and reading positions?'))){
+   clearRecent();clear.disabled=true;
+  }
+ });
+ clear.id='clear-recent';
+ clear.disabled=!recent.length&&!marks.size;
+ option('remember-recent',t('Недавні матеріали й позиція читання','Recent items and reading position'),track,on=>{
+  track=on;put('remember',on);
+  if(!on){clearRecent();clear.disabled=true}
+ });
+ return append(section,h('small',t('Лише на цьому пристрої. Вимкнення очистить історію матеріалів і позиції читання. Закладки та закріплені шкали залишаться.',
+  'Only on this device. Turning this off clears recent items and reading positions. Bookmarks and pinned tools stay.'),'muted'),clear);
+}
+function toolRow(c){
+ const item=pinRow(scoreRow(c),c.id);
+ const pinned=pins.includes(c.id);
+ const name=(pinned?t('Відкріпити','Unpin'):t('Закріпити','Pin'))+' · '+c.title;
+ const pin=iconButton('ic_pin',name,()=>{
+  pins=pinned?pins.filter(id=>id!==c.id):[c.id,...pins];
+  put('pins',pins);
+  const y=scrollY;
+  const input=document.querySelector('main input[type=search]');
+  input.dispatchEvent(new Event('input'));
+  window.scrollTo(0,y);
+  const next=document.querySelector('[data-tool-pin="'+c.id+'"]');
+  next?.focus({preventScroll:true});
+  if(next?.matches(':focus-visible'))next.scrollIntoView({block:'nearest'});
+ });
+ pin.classList.add('pin-tool');pin.dataset.toolPin=c.id;
+ pin.setAttribute('aria-pressed',String(pinned));
+ item.lastElementChild.before(pin);
+ return item;
+}
+function relatedTools(text,id,fromDuty){
+ const links=h('div',null,'links related-tools');
+ for(const key of globalThis.orthoShortcuts?.[id]||[]){
+  if(key==='exam')links.append(append(link('','#exam','button'),image('ic_exam'),t('Нейроваскулярний огляд','Neurovascular exam')));
+  else if(key.startsWith('atlas:')){
+   const s=atlas.systems.find(s=>'atlas:'+s.id===key);
+   if(s)links.append(append(link('','#atlas/'+s.id,'button'),image('ic_atlas'),s.name));
+  }else{
+   const c=all.find(c=>c.id===key);
+   if(c)links.append(append(link('',(fromDuty?'#duty/calc/':'#calc/')+key,'button'),image(iconMap[key]),c.title));
+  }
+ }
+ if(links.childElementCount)text.append(links);
+}
+function scoreCopy(c,r){
+ const title=t('Копіювати результат','Copy result');
+ const caution=c.id==='traction'?t('Контроль: вісь, довжина, шкіра, нейроваскулярний статус.','Monitor alignment, length, skin and neurovascular status.'):r.safety;
+ const text=[...new Set([c.title,r.result,r.meaning,caution].filter(Boolean))].join('\n');
+ const copy=button('',async()=>{
+  if(!copy.isConnected)return;
+  let ok=false;
+  try{await navigator.clipboard.writeText(text);ok=true}catch{
+   if(!copy.isConnected)return;
+   const area=h('textarea');area.value=text;area.readOnly=true;
+   area.className='copy-fallback';area.setAttribute('aria-label',title);
+   copy.after(area);area.select();
+   try{ok=document.execCommand('copy')}catch{}
+   if(ok){area.remove();copy.focus({preventScroll:true})}
+   else{copy.disabled=true;area.focus();area.select()}
+  }
+  if(!copy.isConnected)return;
+  if(ok)pulse();
+  copy.replaceChildren(image('ic_copy'),ok?t('Скопійовано','Copied'):t('Скопіюйте виділений текст','Copy the selected text'));
+  if(ok)setTimeout(()=>{if(copy.isConnected)copy.replaceChildren(image('ic_copy'),title)},1800);
+ });
+ copy.className='copy-score';
+ return append(copy,image('ic_copy'),title);
+}
+
 const atlasTitle=()=>t('Атлас класифікацій','Classification atlas');
 const filters={region:'all',population:'all'};
 let branch=null;
@@ -274,6 +473,7 @@ function atlasList(m){
 function atlasDetail(m,id){
  const s=atlas.systems.find(item=>item.id===id);
  if(!s){branch=null;return atlasList(m)}
+ visitResource('atlas:'+id);
  if(branch?.id!==id)branch={id,path:[]};
  const path=branch.path;
  const area=h('section',null,'atlas-surface');
@@ -373,6 +573,7 @@ function home(m){
    primaryRow(atlasTitle(),t('Переломи в дорослих і дітей','Adult and paediatric fractures'),'#atlas','ic_atlas'),
    primaryRow(t('Клінічні калькулятори','Clinical calculators'),t('Шкали, індекси й розрахунки','Scores, indices and calculations'),'#calculators','nav_calc'),
    primaryRow(t('Статті','Articles'),t('Техніка операцій і реабілітація','Surgical techniques and rehabilitation'),'#library','ic_library')));
+  quickHome(body);
   const shortcuts=saved.filter(key=>byResource.has(key));
   if(shortcuts.length){
    const title=h('h2',t('Обране','Saved'),'shortcut-heading');
@@ -411,21 +612,17 @@ function guideParagraph(section){
  p.append(raw.slice(cursor));
  return p;
 }
-function openIllustration(box,img,title,legend){
- const viewer=h('dialog',null,'study-viewer');
- viewer.setAttribute('aria-label',title);
+function zoomPane(img,title){
  const picture=img.cloneNode();
  picture.loading='eager';
  picture.draggable=false;
- if(legend)picture.alt=title;
+ picture.alt=title;
  const pane=append(h('div',null,'study-scroll'),picture);
  pane.tabIndex=0;
  pane.setAttribute('aria-label',title);
  let zoom=1;
  const fit=t('Умістити','Fit'),enlarge=t('Збільшити 2×','Zoom 2×');
  const resize=iconButton('ic_zoom_in',enlarge,()=>setZoom(zoom>1?1:2));
- const close=iconButton('ic_close',t('Закрити','Close'),()=>viewer.close());
- const controls=append(h('div',null,'study-controls'),resize);
  // Coordinates refer to the visible image, excluding the letterbox area.
  function setZoom(value,x=pane.clientWidth/2,y=pane.clientHeight/2){
   const w=pane.clientWidth,h=pane.clientHeight;
@@ -488,7 +685,7 @@ function openIllustration(box,img,title,legend){
    tap=null;
   }else tap={...p,time:e.timeStamp};
  };
- viewer.onkeydown=e=>{
+ const keydown=e=>{
   if(e.ctrlKey||e.metaKey||e.altKey)return;
   if(e.key==='+'||e.key==='=')setZoom(zoom*1.3);
   else if(e.key==='-')setZoom(zoom/1.3);
@@ -496,6 +693,23 @@ function openIllustration(box,img,title,legend){
   else return;
   e.preventDefault();
  };
+ const observer=new ResizeObserver(()=>setZoom(zoom));
+ picture.addEventListener('load',()=>setZoom(zoom),{once:true});
+ observer.observe(pane);
+ return {pane,resize,keydown,reset:()=>setZoom(1),dispose:()=>observer.disconnect()};
+}
+function openIllustration(box,img,title,legend){
+ const viewer=h('dialog',null,'study-viewer');
+ viewer.setAttribute('aria-label',title);
+ const first=zoomPane(img,title),{pane,resize}=first;
+ let second=null;
+ viewer.onkeydown=e=>{
+  if(e.target.closest('select'))return;
+  const active=second?.pane.contains(e.target)?second:first;
+  active.keydown(e);
+ };
+ const close=iconButton('ic_close',t('Закрити','Close'),()=>viewer.close());
+ const controls=append(h('div',null,'study-controls'),resize);
  if(legend){
   const key=legend.cloneNode(true);
   key.hidden=true;
@@ -512,20 +726,67 @@ function openIllustration(box,img,title,legend){
   controls.append(labels);
   viewer.append(key);
  }
- controls.append(close);
+ const compare=iconButton('ic_compare',t('Порівняти','Compare'),toggleComparison);
+ compare.setAttribute('aria-pressed','false');compare.classList.add('compare-images');
+ controls.append(compare,close);
  viewer.prepend(controls,pane);
- const observer=new ResizeObserver(()=>setZoom(zoom));
- picture.addEventListener('load',()=>setZoom(zoom),{once:true});
- viewer.addEventListener('close',()=>{observer.disconnect();viewer.remove()},{once:true});
+ const key=viewer.querySelector('.viewer-key'),labels=controls.querySelector('[aria-controls]');
+ function toggleComparison(){
+  if(second){
+   second.dispose();second=null;
+   viewer.classList.remove('comparing');
+   viewer.querySelector('.paired').replaceWith(pane);
+   compare.setAttribute('aria-pressed','false');
+   compare.title=t('Порівняти','Compare');
+   if(labels)labels.hidden=false;
+  }else{
+   if(key){key.hidden=true;labels.hidden=true;labels.setAttribute('aria-expanded','false')}
+   const list=h('select',null,'image-choice');
+   list.setAttribute('aria-label',t('Друге зображення','Second image'));
+   const sorted=[...articles].sort((a,b)=>Number(b.id===img.dataset.guide)-Number(a.id===img.dataset.guide));
+   for(const a of sorted){
+    const group=h('optgroup');group.label=l(a.title);
+    for(const item of [...a.sections.map(s=>s.figure),a.imaging].filter(Boolean)){
+     if(item.id===img.dataset.image)continue;
+     if(!globalThis.orthoFigures?.[item.id]&&!globalThis.orthoStudies?.[item.id])continue;
+     group.append(new Option(l(item.title),item.id));
+    }
+    if(group.childElementCount)list.append(group);
+   }
+   if(!list.options.length)return;
+   const pair=h('div',null,'paired');
+   const right=append(h('div'),list);
+   pane.replaceWith(pair);
+   append(pair,append(h('div'),h('span',title),pane),right);
+   function change(){
+    second?.dispose();second?.pane.remove();second?.resize.remove();
+    const next=h('img');
+    next.src=globalThis.orthoStudies?.[list.value]||'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(globalThis.orthoFigures[list.value]);
+    list.title=list.selectedOptions[0].textContent;
+    second=zoomPane(next,list.title);
+    second.resize.classList.add('second-zoom');
+    second.resize.setAttribute('aria-description',list.title);
+    controls.insertBefore(second.resize,compare);
+    right.append(second.pane);
+   }
+   viewer.classList.add('comparing');
+   list.onchange=change;change();
+   compare.setAttribute('aria-pressed','true');
+   compare.title=t('Одне зображення','Single image');
+  }
+  first.reset();
+  compare.setAttribute('aria-label',compare.title);
+ }
+ viewer.addEventListener('close',()=>{first.dispose();second?.dispose();viewer.remove()},{once:true});
  box.append(viewer);
  viewer.showModal();
- observer.observe(pane);
- setZoom(1);
+ first.reset();
 }
 function appendGuidePlate(root,plate){
  const svg=globalThis.orthoFigures?.[plate.id];
  if(!svg)return;
  const img=h('img');
+ img.dataset.image=plate.id;img.dataset.guide=location.hash.split('/').pop();
  img.decoding='async';
  // The adjacent visible description and numbered key carry the accessible text.
  img.alt='';
@@ -568,6 +829,7 @@ function appendStudy(root,study){
   img.loading='lazy';
  }
  img.decoding='async';
+ img.dataset.image=study.id;img.dataset.guide=location.hash.split('/').pop();
  img.src=uri;
  img.alt=l(study.technique);
  const zoomLabel=t('Збільшити знімок','Enlarge image');
@@ -694,24 +956,9 @@ function article(m,id,fromDuty=false){
  const toolbar=append(h('div',null,'toolbar'),fromDuty?dutyBack():backLink(t('Офлайн-статті','Offline articles'),'#library'),star('article:'+id));
  const text=append(h('article'),h('h1',l(a.title)),
   h('p',t('Переглянуто ','Reviewed ')+new Intl.DateTimeFormat(lang==='uk'?'uk-UA':'en-GB',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(a.reviewed)),'muted'));
- if(fromDuty){
-  const tools={
-   'polytrauma':['shock','rts','gcs'],'limb-arterial-injury':['exam','api'],
-   'acute-compartment-syndrome':['exam','delta'],'open-fracture':['exam'],
-   'dislocations':['exam'],'child-supracondylar-fracture':['exam']
-  }[a.id];
-  if(tools){
-   const links=h('div',null,'links');
-   for(const key of tools){
-    if(key==='exam')links.append(link(t('Нейроваскулярний огляд','Neurovascular exam'),'#exam','button'));
-    else{
-     const c=all.find(item=>item.id===key);
-     if(c)links.append(link(c.title,'#duty/calc/'+key,'button'));
-    }
-   }
-   text.append(links);
-  }
- }
+ text.dataset.guide=id;
+ visitResource('article:'+id);
+ relatedTools(text,id,fromDuty);
  const jumps=h('div',null,'links guide-jumps');
  text.append(jumps);
  for(const s of a.sections){
@@ -996,6 +1243,15 @@ function nav(page){
   };
   n.append(a);
  }
+ const top=iconButton('ic_top',t('На початок','Back to top'),()=>{
+  window.scrollTo(0,0);resetDock(readingScroll);
+  $('main').focus({preventScroll:true});
+ });
+ top.id='to-top';top.hidden=true;n.append(top);
+}
+function topShortcut(){
+ const top=$('to-top');
+ if(top)top.hidden=scrollY<Math.min(180,innerHeight/3);
 }
 function website(m){
  sectionHeading(m,t('Браузер','Browser'));
@@ -1118,9 +1374,12 @@ function calculators(m){
  searchView(m,'calculators',t('Знайти шкалу','Find a score'),(body,q)=>{
   let n=0;
   const search=catalogSearch(q);
-  for(const g of catalog){
+  const groups=q||!pins.length?catalog:[
+   {name:{uk:'Закріплені інструменти',en:'Pinned tools'},items:pins.map(id=>all.find(c=>c.id===id))},
+   ...catalog.map(g=>({...g,items:g.items.filter(c=>!pins.includes(c.id))}))];
+  for(const g of groups){
    const found=g.items.filter(c=>search.test(scoreIndex.get(c.id)));
-   if(found.length)append(body,h('h2',l(g.name)),...found.map(c=>pinRow(scoreRow(c),c.id)));
+   if(found.length)append(body,h('h2',l(g.name)),...found.map(toolRow));
    n+=found.length;
   }
   if(!n)body.append(h('p',t('Нічого не знайдено','No matches'),'muted'));
@@ -1212,6 +1471,7 @@ const scoreSize=typeof ResizeObserver==='function'
 function calculator(m,id,fromDuty=false){
  const c=all.find(x=>x.id===id);
  if(!c){resetCalculator();calculators(m);return}
+ visitResource(id);
  if(active!==id)resetCalculator(c);
  const form=h('form',null,'score-form'),out=h('section',null,'result'),progress=h('progress',null,'progress'),status=h('span',null,'score-count');
  out.tabIndex=-1;
@@ -1223,7 +1483,18 @@ function calculator(m,id,fromDuty=false){
  progress.setAttribute('aria-label',t('Заповнення','Completion'));
  out.setAttribute('aria-live','polite');
  const controls=[];
- form.onsubmit=e=>{e.preventDefault();if(!jump.disabled)jump.click()};
+ // A valid prefix (e.g. 1 in 120) never dismisses the keyboard.
+ function finishInput(input){
+  const next=controls.includes(input)&&controls.slice(controls.indexOf(input)+1).find(el=>el&&!el.disabled);
+  if(next)next.focus();
+  else{input?.blur();if(!jump.disabled)jump.click()}
+ }
+ form.addEventListener('keydown',e=>{
+  if(!e.isComposing&&e.key==='Enter'&&controls.includes(e.target)){
+   e.preventDefault();finishInput(e.target);
+  }
+ });
+ form.onsubmit=e=>{e.preventDefault();finishInput(document.activeElement)};
  const reset=iconButton('ic_reload',t('Скинути','Reset'),()=>{
   resetCalculator(c);render();
   window.scrollTo(0,0);
@@ -1267,6 +1538,7 @@ function calculator(m,id,fromDuty=false){
   if(ready)append(out,h('strong',r.result),h('p',r.meaning),r.safety?h('p',r.safety,'warning'):null);
   else append(out,h('p',message,'muted'));
   if(id==='rust')rustComparison(out,c,ready);
+  if(ready)out.append(scoreCopy(c,r));
  }
  c.fields.forEach((f,i)=>{
   const box=h('fieldset'),u=unit(id,i);
@@ -1298,6 +1570,7 @@ function calculator(m,id,fromDuty=false){
   }else{
    const inp=h('input');controls[i]=inp;inp.type=f.date?'date':'text';
    inp.inputMode=f.whole?'numeric':'decimal';inp.value=draft[i];inp.placeholder=t('Введіть значення','Enter value');
+   inp.enterKeyHint=c.fields.slice(i+1).some(f=>!f.choices.length)?'next':'done';
    inp.setAttribute('aria-label',label);inp.autocomplete='off';
    if(u)laboratoryInput(box,inp,i,u,set);
    else{
@@ -1372,7 +1645,7 @@ function settings(m){
  append(m,
   append(card(),legend,choices),
   append(card(),append(h('h2'),t('Розмір тексту','Text size'),percent),scale,
-   h('p',t('Оцінка стану пацієнта','Patient assessment'),'text-preview'),reset),about);
+   h('p',t('Оцінка стану пацієнта','Patient assessment'),'text-preview'),reset),quickSettings(),about);
 }
 
 // Keep the document height independent of the dock. Small reversals are ignored.
@@ -1401,7 +1674,11 @@ function followScroll(){
  }
 }
 window.addEventListener('scroll',()=>{
+ topShortcut();
  if(!readingScroll)return;
+ if(track&&$('main').dataset.view==='reader'){
+  clearTimeout(readingTimer);readingTimer=setTimeout(recordPosition,350);
+ }
  followScroll();
  scheduleReader();
 },{passive:true});
@@ -1464,17 +1741,21 @@ function resumeVisit(visit){
 }
 
 // Retain only the referring resource and list offset, never form values or search text.
-let returnTo=null;
+let returnTo=null,relatedVisit=null;
 document.addEventListener('click',e=>{
  const link=e.target.closest('main a[href^="#"]');
  if(!link || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)return;
  const source=location.hash||'#home';
+ if(link.closest('.related-tools')){
+  relatedVisit={source,detail:link.hash,visit:captureVisit(source)};
+  return;
+ }
  if(!['#atlas','#calculators','#home','#saved','#library','#duty'].includes(source))return;
  if(!/^#(?:duty\/)?(?:atlas|article|calc)\//.test(link.hash))return;
  returnTo={source,detail:link.hash,offset:scrollY};
 });
 function render(){
- appearance();
+ applyHand();appearance();
  const hash=location.hash.slice(1)||'home',m=$('main');
  scoreSize?.disconnect();
  const fromDuty=hash.startsWith('duty/');
@@ -1504,7 +1785,16 @@ function render(){
   case 'settings':settings(m);break;
   default:home(m);
  }
- if(returnTo?.detail===location.hash){
+ topShortcut();
+ if(relatedVisit?.detail===location.hash){
+  const back=m.querySelector('.toolbar .back-link,.section-heading .back-link');
+  if(back){
+   const label=t('До статті','Back to article');
+   back.href=relatedVisit.source;
+   back.setAttribute('aria-label',label);
+   if(back.lastChild?.nodeType===Node.TEXT_NODE)back.lastChild.textContent=label;
+  }
+ }else if(returnTo?.detail===location.hash){
   const back=m.querySelector('.toolbar .back-link');
   if(back && back.hash!==returnTo.source){
    const title=returnTo.source==='#saved'?t('Обране','Saved'):t('Головна','Home');
@@ -1531,6 +1821,7 @@ $('language').onclick=()=>{
 };
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 window.addEventListener('hashchange',event=>{
+ recordPosition();
  const from=new URL(event.oldURL).hash||'#home',to=location.hash||'#home';
  if(to==='#settings'){
   // Forward navigation can also re-enter settings without clicking its menu link.
@@ -1544,15 +1835,21 @@ window.addEventListener('hashchange',event=>{
   if(visit&&!resuming){resetCalculator();branch=null}
   const restoring=returnTo && (visit?.source||from)===returnTo.detail && to===returnTo.source;
   const offset=restoring?returnTo.offset:0;
-  if(returnTo?.detail!==to)returnTo=null;
+  const linked=relatedVisit?.detail===to;
+  const returning=relatedVisit?.source===to&&(visit?.source||from)===relatedVisit.detail;
+  if(!linked&&returnTo?.detail!==to)returnTo=null;
+  const readerVisit=returning?relatedVisit.visit:null;
+  if(!linked)relatedVisit=null;
   render();
   if(resuming)resumeVisit(visit);
-  else window.scrollTo(0,offset);
+  else if(readerVisit)resumeVisit(readerVisit);
+  else if(!restoreReading())window.scrollTo(0,offset);
+  topShortcut();
  }
  $('main').focus({preventScroll:true});
 });
 document.querySelector('.skip').onclick=e=>{e.preventDefault();$('main').focus()};
-render();
+render();restoreReading();topShortcut();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 

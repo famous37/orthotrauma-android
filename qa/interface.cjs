@@ -329,7 +329,8 @@ async function exercise(page,width,height,capture) {
   for(const selector of ['.brand','.actions','#options','#nav'])await safe(selector);
   await page.locator('#actions').click();
   await go('article/distal-radius','.reader-tools');
-  await page.evaluate(()=>scrollTo(0,540));
+  // This article now reopens at its last reading position. Simulate a downward gesture from there.
+  await page.evaluate(()=>scrollBy(0,540));
   await page.waitForSelector('body.dock-away');
   await settle();
   await safe('.reader-tools');

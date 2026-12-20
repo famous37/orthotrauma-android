@@ -17,7 +17,7 @@ module.exports=async function testAllForms(page){
     const catalog=orthoClinical.catalog.flatMap(g=>g.items);
     const q=s=>document.querySelector(s);
     const stored=()=>JSON.stringify([localStorage,sessionStorage]);
-    const before=stored();
+    let clean=true;
     let total=0,inputs=0;
     for(const c of catalog){
       const id=c.id,hash='#calc/'+id;
@@ -26,6 +26,9 @@ module.exports=async function testAllForms(page){
         window.addEventListener('hashchange',resolve,{once:true});
         location.hash=hash;
       });
+      const before=stored();
+      const recent=JSON.parse(localStorage.getItem('ortho.recent'));
+      check(recent[0]===id&&recent.length<=12&&new Set(recent).size===recent.length,'recent catalogue keys');
       const values=samples[id]?.map(String);
       check(values?.length===c.fields.length,'invalid test sample');
       const engine=orthoClinical.calculate(id,values,lang);
@@ -61,9 +64,10 @@ module.exports=async function testAllForms(page){
       check(![...document.querySelectorAll('.score-form input:not([type=radio])')].some(n=>n.value),
         'input survived reset');
       check(!q('.score-meter progress').value,'stale progress');
+      clean=clean && before===stored();
       total++;
     }
-    return {total,inputs,clean:before===stored(),lang};
+    return {total,inputs,clean,lang};
   },samples);
   assert.equal(report.total,Object.keys(samples).length);
   assert.equal(report.clean,true);

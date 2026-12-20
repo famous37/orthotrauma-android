@@ -31,7 +31,8 @@ async function verify(browser,locale,width,height,scheme){
     await shot('duty');
     const db=await page.evaluate(()=>globalThis.orthoAtlas);
     assert.equal(db.systems.length,17);
-    const storageBefore=await page.evaluate(()=>JSON.stringify([localStorage,sessionStorage]));
+    const snapshot=()=>page.evaluate(()=>JSON.stringify([localStorage,sessionStorage]));
+    const storageBefore=await page.evaluate(()=>[Object.keys(localStorage),Object.keys(sessionStorage)]);
     await page.evaluate(()=>location.hash='atlas');
     await page.waitForSelector('.atlas-list');
     await shot('atlas');
@@ -42,6 +43,7 @@ async function verify(browser,locale,width,height,scheme){
       await page.waitForFunction(name=>document.querySelector('.atlas-heading h1')?.textContent===name,s.name);
       assert.deepEqual(await page.locator('main details a').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href'))),s.sources.map(x=>x.url));
       await noOverflow(s.name);
+      const beforeDecisions=await snapshot();
       const checked=await page.evaluate(({s,lang})=>{
         const query=q=>document.querySelector(q);
         const click=q=>query(q).click();
@@ -77,6 +79,7 @@ async function verify(browser,locale,width,height,scheme){
         walk('start',0);
         return {terminal,unsure};
       },{s,lang});
+      assert.equal(await snapshot(),beforeDecisions);
       total+=checked.terminal;
       unknown+=checked.unsure;
       if(s.id==='garden'||s.id==='gartland'){
@@ -93,7 +96,9 @@ async function verify(browser,locale,width,height,scheme){
       }
     }
     assert.equal(total,75);assert.equal(unknown,51);
-    assert.equal(await page.evaluate(()=>JSON.stringify([localStorage,sessionStorage])),storageBefore);
+    assert.deepEqual(await page.evaluate(()=>[Object.keys(localStorage).filter(k=>k!=='ortho.recent'),Object.keys(sessionStorage)]),storageBefore);
+    assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('ortho.recent'))),
+      db.systems.slice(-12).reverse().map(s=>'atlas:'+s.id));
     console.log('PASS',lang,width,total,'outcome paths and',unknown,'uncertainty paths with revision, references, width, privacy');
     await page.evaluate(()=>location.hash='duty');
     await page.waitForSelector('.quick-tools');
@@ -150,7 +155,7 @@ async function verify(browser,locale,width,height,scheme){
   }finally{await context.close()}
 }
 (async()=>{
-  const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true});
+  const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',headless:true});
   try{
     for(const locale of ['uk-UA','en-US']){
       await verify(browser,locale,360,800,'light');

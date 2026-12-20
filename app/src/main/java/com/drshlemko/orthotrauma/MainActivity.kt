@@ -197,6 +197,7 @@ private val sections=listOf(
  val homeState = rememberLazyListState()
  val browserState = rememberLazyListState()
  val articlesState = rememberLazyListState()
+ var expandRecent by rememberSaveable { mutableStateOf(false) }
  var guideQuery by rememberSaveable { mutableStateOf("") }
  val filteredGuides = remember(guides,guideQuery) {
   if(guideQuery.isBlank())guides else guides.matching(guideQuery)
@@ -926,8 +927,15 @@ private val sections=listOf(
     }
     val recent=if(access.track)access.recent.mapNotNull(entriesByKey::get).filter { it.key!=resume?.key && it !in quickTools } else emptyList()
     if(recent.isNotEmpty()){
-     item { Text(t("Нещодавно відкриті","Recently opened"),style=typography.labelLarge,color=colors.primary) }
-     items(recent,key={"recent:"+it.key}){entry->
+     item {
+      Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
+       Text(t("Нещодавно відкриті","Recently opened"),Modifier.weight(1f),style=typography.labelLarge,color=colors.primary)
+       if(recent.size>3) TextButton(onClick={ expandRecent=!expandRecent }) {
+        Text(if(expandRecent)t("Згорнути","Show less") else t("Усі","View all"))
+       }
+      }
+     }
+     items(if(expandRecent)recent else recent.take(3),key={"recent:"+it.key}){entry->
       OrthoListRow(entry.icon,entry.title.get(lang),entry.rowSubtitle(lang)){openEntry(entry)}
      }
     }
