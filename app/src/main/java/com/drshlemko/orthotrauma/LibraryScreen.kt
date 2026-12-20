@@ -20,6 +20,9 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.painter.Painter
@@ -770,9 +773,9 @@ private fun StudyViewer(painter: Painter, description: String, uk: Boolean, draw
         val secondZoom = remember(comparison?.drawable) { PictureZoom() }
         var active by rememberSaveable(drawable) { mutableStateOf(initialMarker) }
         var showLabels by rememberSaveable(drawable) { mutableStateOf(initialMarker >= 0) }
+        val selectedPoint = if (showLabels && comparison == null) figure?.markers?.getOrNull(active) else null
         val picture: @Composable (Modifier) -> Unit = { modifier ->
-            ZoomPane(painter, description, modifier, firstZoom,
-                if (showLabels && comparison == null) figure?.markers?.getOrNull(active) else null)
+            ZoomPane(painter, description, modifier, firstZoom, selectedPoint)
         }
         val labelsPane: @Composable (Modifier) -> Unit = { modifier ->
             if (showLabels && figure != null) {
@@ -818,7 +821,7 @@ private fun StudyViewer(painter: Painter, description: String, uk: Boolean, draw
             Column(Modifier.safeDrawingPadding()) {
                 HandedRow(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
                     Arrangement.SpaceBetween) {
-                    ZoomButton(firstZoom, uk, description)
+                    ZoomButton(firstZoom, uk, description, selectedPoint)
                     if (choices.isNotEmpty()) IconToggleButton(checked = comparison != null, onCheckedChange = {
                         if (it) choosing = true else second = null
                         firstZoom.reset()
@@ -898,14 +901,30 @@ private fun PictureTitle(text: String, change: (() -> Unit)? = null) {
 private class PictureZoom {
     var scale by mutableFloatStateOf(1f)
     var pan by mutableStateOf(Offset.Zero)
+    var viewport = IntSize.Zero
+    var fitted = Size.Zero
     fun reset() { scale = 1f; pan = Offset.Zero }
 }
 
+// Centre the chosen number at 2×, clamping at image edges and ignoring letterboxing.
+internal fun landmarkPan(point: Offset, fitted: Size, viewport: IntSize): Offset {
+    fun axis(fraction: Float, extent: Float, window: Int): Float {
+        val limit = (extent - window / 2f).coerceAtLeast(0f)
+        return ((.5f - fraction) * 2f * extent).coerceIn(-limit, limit)
+    }
+    return Offset(axis(point.x, fitted.width, viewport.width), axis(point.y, fitted.height, viewport.height))
+}
+
 @Composable
-private fun ZoomButton(state: PictureZoom, uk: Boolean, title: String) {
+private fun ZoomButton(state: PictureZoom, uk: Boolean, title: String, marker: Offset? = null) {
     val enlarged by remember(state) { derivedStateOf { state.scale > 1f } }
     val action = if (enlarged) (if (uk) "Умістити" else "Fit") else (if (uk) "Збільшити 2×" else "Zoom 2×")
-    IconButton(onClick = { state.scale = if (enlarged) 1f else 2f; state.pan = Offset.Zero }) {
+    IconButton(onClick = {
+        if (enlarged) state.reset() else {
+            state.scale = 2f
+            state.pan = marker?.let { landmarkPan(it, state.fitted, state.viewport) } ?: Offset.Zero
+        }
+    }) {
         OrthoIcon(if (enlarged) R.drawable.ic_exit_fullscreen else R.drawable.ic_zoom_in, "$action · $title")
     }
 }
@@ -925,6 +944,11 @@ private fun ZoomPane(painter: Painter, description: String, modifier: Modifier, 
         state.pan = Offset(requested.x.coerceIn(-x, x), requested.y.coerceIn(-y, y))
     }
     Box(modifier.background(Color.Black).clipToBounds()
+        .onSizeChanged { bounds ->
+            if (bounds != state.viewport) state.reset()
+            state.viewport = bounds
+            state.fitted = image * minOf(bounds.width / image.width, bounds.height / image.height)
+        }
         .pointerInput(painter, state) {
             detectTapGestures(onDoubleTap = { point ->
                 transform(point, Offset.Zero, if (state.scale > 1f) 1f / state.scale else 2f, size.width, size.height)

@@ -622,16 +622,22 @@ function zoomPane(img,title){
  pane.tabIndex=0;
  pane.setAttribute('aria-label',title);
  let zoom=1;
+ let focus=null;
  const fit=t('Умістити','Fit'),enlarge=t('Збільшити 2×','Zoom 2×');
  const resize=iconButton('ic_zoom_in',enlarge,()=>setZoom(zoom>1?1:2));
  // Coordinates refer to the visible image, excluding the letterbox area.
- function setZoom(value,x=pane.clientWidth/2,y=pane.clientHeight/2){
+ function setZoom(value,x,y){
   const w=pane.clientWidth,h=pane.clientHeight;
   if(!picture.naturalWidth||!w||!h)return;
   const scale=Math.min(w/picture.naturalWidth,h/picture.naturalHeight);
   const width=picture.naturalWidth*scale,height=picture.naturalHeight*scale;
-  const px=(pane.scrollLeft+x-Math.max(0,w-width*zoom)/2)/zoom;
-  const py=(pane.scrollTop+y-Math.max(0,h-height*zoom)/2)/zoom;
+  // Button and keyboard zoom keep the selected number in view. Touch gestures
+  // keep their own focal point, even if a landmark is selected.
+  const target=x===undefined && focus;
+  x??=w/2;
+  y??=h/2;
+  const px=target?width*focus[0]:(pane.scrollLeft+x-Math.max(0,w-width*zoom)/2)/zoom;
+  const py=target?height*focus[1]:(pane.scrollTop+y-Math.max(0,h-height*zoom)/2)/zoom;
   zoom=Math.max(1,Math.min(5,value));
   picture.style.width=width*zoom+'px';
   picture.style.height=height*zoom+'px';
@@ -697,7 +703,7 @@ function zoomPane(img,title){
  const observer=new ResizeObserver(()=>setZoom(zoom));
  picture.addEventListener('load',()=>setZoom(zoom),{once:true});
  observer.observe(pane);
- return {pane,resize,keydown,reset:()=>setZoom(1),dispose:()=>observer.disconnect()};
+ return {pane,resize,keydown,reset:(point=null)=>{focus=point;setZoom(1)},dispose:()=>observer.disconnect()};
 }
 function openIllustration(box,img,title,legend,markers,initial=-1){
  const viewer=h('dialog',null,'study-viewer');
@@ -735,14 +741,14 @@ function openIllustration(box,img,title,legend,markers,initial=-1){
     ring.style.left=x*100+'%';
     ring.style.top=y*100+'%';
    }
-   first.reset();
+   first.reset(ring.hidden?null:markers[active]);
   }
   choices.forEach((b,i)=>b.onclick=()=>select(i));
   const labels=button(t('Підписи','Labels'),()=>{
    key.hidden=!key.hidden;
    ring.hidden=key.hidden||active<0;
    labels.setAttribute('aria-expanded',String(!key.hidden));
-   first.reset();
+   first.reset(ring.hidden?null:markers[active]);
   });
   labels.setAttribute('aria-controls',key.id);
   key.hidden=initial<0;
