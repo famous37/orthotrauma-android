@@ -255,6 +255,10 @@ async function exercise(page,width,height,capture) {
   const listY=await page.evaluate(()=>scrollY);
   await row.click();
   await page.waitForSelector('.reader-tools');
+  // The screenshot pass may already have left this guide at its first diagram.
+  await page.evaluate(()=>scrollTo(0,0));
+  await settle();
+  assert.equal(await page.evaluate(()=>scrollY),0);
   await page.evaluate(()=>scrollBy(0,document.querySelector('.guide-plate').getBoundingClientRect().top-76));
   await page.waitForSelector('body.dock-away');
   await settle();
@@ -449,6 +453,9 @@ async function audit(browser,lang,[width,height,font,theme]) {
 (async()=>{
   fs.mkdirSync('review',{recursive:true});
   const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome'});
-  try{for(const lang of ['uk','en'])for(const size of screens)await audit(browser,lang,size)}
+  try{
+    for(const lang of ['uk','en'])for(const size of screens)await audit(browser,lang,size);
+    await require('./interface-quick.cjs')(browser);
+  }
   finally{await browser.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});

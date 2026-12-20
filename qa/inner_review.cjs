@@ -17,7 +17,12 @@ async function review(page,width,locale,check){
  const go=async (id,selector)=>{
   await page.evaluate(id=>{location.hash=id},id);
   await page.waitForFunction(([hash,selector])=>location.hash==='#'+hash&&!!document.querySelector(selector),[id,selector]);
-  await page.evaluate(()=>window.scrollTo(0,0));
+  await page.evaluate(async()=>{
+   window.scrollTo(0,0);
+   // Flush the restored reading offset before dispatching a new gesture.
+   await new Promise(requestAnimationFrame);
+   await new Promise(requestAnimationFrame);
+  });
  };
  const snap=async name=>{
   await check(name+' '+width+' '+locale);

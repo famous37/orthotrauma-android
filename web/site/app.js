@@ -755,18 +755,20 @@ function openIllustration(box,img,title,legend){
    }
    if(!list.options.length)return;
    const pair=h('div',null,'paired');
-   const right=append(h('div'),list);
+   const display=h('span');
+   const chooser=append(h('label',null,'paired-choice'),display,image('ic_down'),list);
+   const right=append(h('div'),chooser);
    pane.replaceWith(pair);
-   append(pair,append(h('div'),h('span',title),pane),right);
+   append(pair,append(h('div'),append(h('div',null,'paired-title'),h('span',title)),pane),right);
    function change(){
     second?.dispose();second?.pane.remove();second?.resize.remove();
     const next=h('img');
     next.src=globalThis.orthoStudies?.[list.value]||'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(globalThis.orthoFigures[list.value]);
-    list.title=list.selectedOptions[0].textContent;
+    display.textContent=list.title=list.selectedOptions[0].textContent;
     second=zoomPane(next,list.title);
     second.resize.classList.add('second-zoom');
     second.resize.setAttribute('aria-description',list.title);
-    controls.insertBefore(second.resize,compare);
+    controls.insertBefore(second.resize,close);
     right.append(second.pane);
    }
    viewer.classList.add('comparing');
@@ -786,7 +788,7 @@ function appendGuidePlate(root,plate){
  const svg=globalThis.orthoFigures?.[plate.id];
  if(!svg)return;
  const img=h('img');
- img.dataset.image=plate.id;img.dataset.guide=location.hash.split('/').pop();
+ img.dataset.image=plate.id;
  img.decoding='async';
  // The adjacent visible description and numbered key carry the accessible text.
  img.alt='';
@@ -829,7 +831,7 @@ function appendStudy(root,study){
   img.loading='lazy';
  }
  img.decoding='async';
- img.dataset.image=study.id;img.dataset.guide=location.hash.split('/').pop();
+ img.dataset.image=study.id;
  img.src=uri;
  img.alt=l(study.technique);
  const zoomLabel=t('Збільшити знімок','Enlarge image');
@@ -978,6 +980,7 @@ function article(m,id,fromDuty=false){
  if(a.case)appendGuideCase(text,a.case);
  text.append(h('h2',t('Першоджерела','References')));
  for(const s of a.sources)if(/^https:\/\//.test(s.url))text.append(append(h('p'),link(s.label,s.url)));
+ for(const img of text.querySelectorAll('[data-image]'))img.dataset.guide=id;
  append(m,toolbar,text);
  toolbar.updatePart=readerControls(toolbar,text);
 }
@@ -1251,7 +1254,10 @@ function nav(page){
 }
 function topShortcut(){
  const top=$('to-top');
- if(top)top.hidden=scrollY<Math.min(180,innerHeight/3);
+ if(top){
+  const hidden=scrollY<Math.min(180,innerHeight/3);
+  if(top.hidden!==hidden)top.hidden=hidden;
+ }
 }
 function website(m){
  sectionHeading(m,t('Браузер','Browser'));

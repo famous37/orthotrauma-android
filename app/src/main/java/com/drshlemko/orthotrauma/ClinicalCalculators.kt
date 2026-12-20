@@ -335,6 +335,9 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
    calc.id in dutyTools || calc.id in setOf("gcs","mess","lrinec","renal","rust","caprini","infant") -> resultSafety(calc.id,lang)
    else -> ""
   }
+  val interpretation=remember(calc,result,values,lang) {
+   if(result!=null)resultMeaning(calc.id,values,lang) else ""
+  }
   val resultIndex=2+calc.fields.size+extraCount
   val count="$answered / $required"
   val titleStyle=MaterialTheme.typography.titleMedium
@@ -456,9 +459,8 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
     if(functional)item{Text(t("Враховано відповідей: ","Responses counted: ")+values.count{it.isNotBlank()&&it!="skip"}+" / "+calc.fields.size,style=MaterialTheme.typography.bodyMedium,color=colors.primary)}
     item{Surface(color=if(result!=null)colors.primaryContainer else colors.surfaceVariant,shape=RoundedCornerShape(18.dp),contentColor=colors.onSurface){Column(Modifier.fillMaxWidth().padding(16.dp),verticalArrangement=Arrangement.spacedBy(7.dp)){
      Text(t("Результат","Result"),style=MaterialTheme.typography.titleMedium)
-     if(result!=null){Text(result.substringBefore("\n"),style=MaterialTheme.typography.headlineSmall,color=colors.primary);val extra=result.substringAfter("\n","");if(extra.isNotBlank())Text(extra,style=MaterialTheme.typography.bodyMedium);val meaning=resultMeaning(calc.id,values,lang);if(meaning.isNotBlank())Text(meaning,style=MaterialTheme.typography.bodyMedium,color=if(calc.id=="traction"&&values[2].replace(',' , '.').toDoubleOrNull()?.let{ClinicalMath.tractionReference(d(values,1))>it}==true)colors.error else colors.onSurface)}
+     if(result!=null){Text(result.substringBefore("\n"),style=MaterialTheme.typography.headlineSmall,color=colors.primary);val extra=result.substringAfter("\n","");if(extra.isNotBlank())Text(extra,style=MaterialTheme.typography.bodyMedium);if(interpretation.isNotBlank())Text(interpretation,style=MaterialTheme.typography.bodyMedium,color=if(calc.id=="traction"&&values[2].replace(',' , '.').toDoubleOrNull()?.let{ClinicalMath.tractionReference(d(values,1))>it}==true)colors.error else colors.onSurface)}
      else Text(when{complete->t("Перевірте введені значення","Check entered values");valid->t("Недостатньо відповідей","Not enough responses");else->t("Введіть дані","Enter data")},style=MaterialTheme.typography.bodyMedium)
-      if(result!=null) CopyScore(lang=="uk",scoreText(calc.title,result,resultMeaning(calc.id,values,lang),caution))
       if(calc.id=="rust") {
        val previous=rustBaseline
        if(previous!=null && previous[0]==values[0]){
@@ -481,6 +483,7 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
         }
        }
       }
+      if(result!=null) CopyScore(lang=="uk",scoreText(calc.title,result,interpretation,caution))
     }}}
     item{if(caution.isNotEmpty())Text(caution,style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)}
     item{TextButton(onClick={details=!details}){Text(t("Формула та першоджерела","Formula and references"));Spacer(Modifier.width(8.dp));OrthoIcon(if(details)R.drawable.ic_up else R.drawable.ic_down,null,size=OrthoUi.SmallIcon)}}

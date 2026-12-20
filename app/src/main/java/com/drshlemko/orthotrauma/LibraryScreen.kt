@@ -644,11 +644,11 @@ private fun StudyViewer(painter: Painter, description: String, uk: Boolean, draw
         var choosing by rememberSaveable(drawable) { mutableStateOf(false) }
         val comparison = choices.firstOrNull { it.drawable == second }
         val compare = if (uk) "Порівняти" else "Compare"
-        var zoom by remember { mutableFloatStateOf(1f) }
-        var pan by remember { mutableStateOf(Offset.Zero) }
+        val firstZoom = remember(drawable) { PictureZoom() }
+        val secondZoom = remember(comparison?.drawable) { PictureZoom() }
         var showLabels by rememberSaveable { mutableStateOf(false) }
         val picture: @Composable (Modifier) -> Unit = { modifier ->
-            ZoomPane(painter, description, modifier, zoom, pan) { scale, shift -> zoom = scale; pan = shift }
+            ZoomPane(painter, description, modifier, firstZoom)
         }
         val labelsPane: @Composable (Modifier) -> Unit = { modifier ->
             if (showLabels && figure != null) {
@@ -674,8 +674,7 @@ private fun StudyViewer(painter: Painter, description: String, uk: Boolean, draw
                                 second = option.drawable
                                 showLabels = false
                                 choosing = false
-                                zoom = 1f
-                                pan = Offset.Zero
+                                firstZoom.reset()
                             }, modifier = Modifier.fillMaxWidth()) {
                                 Column(Modifier.fillMaxWidth()) {
                                     Text(option.title.get(lang))
@@ -692,24 +691,18 @@ private fun StudyViewer(painter: Painter, description: String, uk: Boolean, draw
             Column(Modifier.safeDrawingPadding()) {
                 HandedRow(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
                     Arrangement.SpaceBetween) {
-                    IconButton(onClick = {
-                        zoom = if (zoom > 1f) 1f else 2f
-                        pan = Offset.Zero
-                    }) {
-                        if (zoom > 1f) OrthoIcon(R.drawable.ic_exit_fullscreen, if (uk) "Умістити" else "Fit")
-                        else OrthoIcon(R.drawable.ic_zoom_in, if (uk) "Збільшити 2×" else "Zoom 2×")
-                    }
+                    ZoomButton(firstZoom, uk, description)
                     if (choices.isNotEmpty()) IconToggleButton(checked = comparison != null, onCheckedChange = {
                         if (it) choosing = true else second = null
-                        zoom = 1f
-                        pan = Offset.Zero
+                        firstZoom.reset()
                     }) {
                         OrthoIcon(R.drawable.ic_compare, if (comparison == null) compare
                             else if (uk) "Одне зображення" else "Single image")
                     }
+                    if (comparison != null) ZoomButton(secondZoom, uk, comparison.title.get(lang))
                     if (figure != null && comparison == null) FilledTonalButton(onClick = {
                         showLabels = !showLabels
-                        pan = Offset.Zero
+                        firstZoom.pan = Offset.Zero
                     }, modifier = Modifier.weight(1f, fill = false).semantics { selected = showLabels }) {
                         Text(if (uk) "Підписи" else "Labels")
                     }
@@ -726,7 +719,10 @@ private fun StudyViewer(painter: Painter, description: String, uk: Boolean, draw
                             }
                             Column(Modifier.weight(1f).fillMaxHeight()) {
                                 PictureTitle(comparison.title.get(lang)) { choosing = true }
-                                key(comparison.drawable) { ComparisonPane(comparison, lang, Modifier.weight(1f).fillMaxWidth()) }
+                                key(comparison.drawable) {
+                                    ZoomPane(painterResource(comparison.drawable), comparison.title.get(lang),
+                                        Modifier.weight(1f).fillMaxWidth(), secondZoom)
+                                }
                             }
                         }
                     } else if (maxWidth > maxHeight && maxWidth >= 540.dp) {
@@ -766,49 +762,53 @@ private fun PictureTitle(text: String, change: (() -> Unit)? = null) {
     }
 }
 
-@Composable
-private fun ComparisonPane(item: PictureOption, lang: String, modifier: Modifier) {
-    var zoom by remember { mutableFloatStateOf(1f) }
-    var pan by remember { mutableStateOf(Offset.Zero) }
-    ZoomPane(painterResource(item.drawable), item.title.get(lang), modifier, zoom, pan) { a, b -> zoom = a; pan = b }
+// Gesture updates go straight to the graphics layer. Keep both transformations
+// independent and avoid invalidating the rest of the dialog on every pan.
+private class PictureZoom {
+    var scale by mutableFloatStateOf(1f)
+    var pan by mutableStateOf(Offset.Zero)
+    fun reset() { scale = 1f; pan = Offset.Zero }
 }
 
 @Composable
-private fun ZoomPane(painter: Painter, description: String, modifier: Modifier, scale: Float, shift: Offset,
-                     onChange: (Float, Offset) -> Unit) {
-    val zoom = remember { mutableFloatStateOf(scale) }
-    val pan = remember { mutableStateOf(shift) }
-    androidx.compose.runtime.SideEffect { zoom.floatValue = scale; pan.value = shift }
-    val change by androidx.compose.runtime.rememberUpdatedState(onChange)
+private fun ZoomButton(state: PictureZoom, uk: Boolean, title: String) {
+    val enlarged by remember(state) { derivedStateOf { state.scale > 1f } }
+    val action = if (enlarged) (if (uk) "Умістити" else "Fit") else (if (uk) "Збільшити 2×" else "Zoom 2×")
+    IconButton(onClick = { state.scale = if (enlarged) 1f else 2f; state.pan = Offset.Zero }) {
+        OrthoIcon(if (enlarged) R.drawable.ic_exit_fullscreen else R.drawable.ic_zoom_in, "$action · $title")
+    }
+}
+
+@Composable
+private fun ZoomPane(painter: Painter, description: String, modifier: Modifier, state: PictureZoom) {
     val image = painter.intrinsicSize
     fun transform(centre: Offset, movement: Offset, factor: Float, width: Int, height: Int) {
         if (width <= 0 || height <= 0 || image.width <= 0 || image.height <= 0) return
-        val next = (zoom.floatValue * factor).coerceIn(1f, 5f)
+        val next = (state.scale * factor).coerceIn(1f, 5f)
         val anchor = centre - Offset(width / 2f, height / 2f)
-        val requested = anchor + (pan.value - anchor) * (next / zoom.floatValue) + movement
+        val requested = anchor + (state.pan - anchor) * (next / state.scale) + movement
         val fit = minOf(width / image.width, height / image.height)
         val x = ((image.width * fit * next - width) / 2f).coerceAtLeast(0f)
         val y = ((image.height * fit * next - height) / 2f).coerceAtLeast(0f)
-        zoom.floatValue = next
-        pan.value = Offset(requested.x.coerceIn(-x, x), requested.y.coerceIn(-y, y))
-        change(next, pan.value)
+        state.scale = next
+        state.pan = Offset(requested.x.coerceIn(-x, x), requested.y.coerceIn(-y, y))
     }
     Box(modifier.background(Color.Black).clipToBounds()
-        .pointerInput(painter) {
+        .pointerInput(painter, state) {
             detectTapGestures(onDoubleTap = { point ->
-                transform(point, Offset.Zero, if (zoom.floatValue > 1f) 1f / zoom.floatValue else 2f, size.width, size.height)
+                transform(point, Offset.Zero, if (state.scale > 1f) 1f / state.scale else 2f, size.width, size.height)
             })
         }
-        .pointerInput(painter) {
+        .pointerInput(painter, state) {
             detectTransformGestures { centre, movement, factor, _ ->
                 transform(centre, movement, factor, size.width, size.height)
             }
         }) {
         Image(painter, description, Modifier.fillMaxSize().graphicsLayer {
-            scaleX = zoom.floatValue
-            scaleY = zoom.floatValue
-            translationX = pan.value.x
-            translationY = pan.value.y
+            scaleX = state.scale
+            scaleY = state.scale
+            translationX = state.pan.x
+            translationY = state.pan.y
         })
     }
 }
