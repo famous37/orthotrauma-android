@@ -699,7 +699,7 @@ function zoomPane(img,title){
  observer.observe(pane);
  return {pane,resize,keydown,reset:()=>setZoom(1),dispose:()=>observer.disconnect()};
 }
-function openIllustration(box,img,title,legend){
+function openIllustration(box,img,title,legend,markers,initial=-1){
  const viewer=h('dialog',null,'study-viewer');
  viewer.setAttribute('aria-label',title);
  const first=zoomPane(img,title),{pane,resize}=first;
@@ -718,12 +718,39 @@ function openIllustration(box,img,title,legend){
   key.className='viewer-key';
   key.tabIndex=0;
   key.prepend(h('strong',title));
+  const picture=pane.querySelector('img');
+  // The ring shares the diagram's coordinate system during zoom and pan.
+  const layer=h('div',null,'marker-canvas'),ring=h('span',null,'landmark-ring');
+  picture.replaceWith(layer);
+  ring.hidden=true;
+  append(layer,picture,ring);
+  let active=-1;
+  const choices=[...key.querySelectorAll('button')];
+  function select(index){
+   active=index===active?-1:index;
+   choices.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===active)));
+   ring.hidden=key.hidden||active<0;
+   if(active>=0){
+    const [x,y]=markers[active];
+    ring.style.left=x*100+'%';
+    ring.style.top=y*100+'%';
+   }
+   first.reset();
+  }
+  choices.forEach((b,i)=>b.onclick=()=>select(i));
   const labels=button(t('Підписи','Labels'),()=>{
    key.hidden=!key.hidden;
+   ring.hidden=key.hidden||active<0;
    labels.setAttribute('aria-expanded',String(!key.hidden));
+   first.reset();
   });
   labels.setAttribute('aria-controls',key.id);
-  labels.setAttribute('aria-expanded','false');
+  key.hidden=initial<0;
+  labels.setAttribute('aria-expanded',String(!key.hidden));
+  if(initial>=0){
+   select(initial);
+   requestAnimationFrame(()=>choices[initial]?.scrollIntoView({block:'nearest'}));
+  }
   controls.append(labels);
   viewer.append(key);
  }
@@ -741,13 +768,15 @@ function openIllustration(box,img,title,legend){
    compare.title=t('Порівняти','Compare');
    if(labels)labels.hidden=false;
   }else{
-   if(key){key.hidden=true;labels.hidden=true;labels.setAttribute('aria-expanded','false')}
+   if(key){if(!key.hidden)labels.click();labels.hidden=true}
    const list=h('select',null,'image-choice');
    list.setAttribute('aria-label',t('Друге зображення','Second image'));
    const sorted=[...articles].sort((a,b)=>Number(b.id===img.dataset.guide)-Number(a.id===img.dataset.guide));
    for(const a of sorted){
     const group=h('optgroup');group.label=l(a.title);
-    for(const item of [...a.sections.map(s=>s.figure),...guideStudies(a)].filter(Boolean)){
+    const studies=guideStudies(a);
+    const ordered=a.sections.flatMap(s=>[s.figure,...(s.step?studies.filter(m=>m.afterStep===s.step):[])]);
+    for(const item of [...ordered,...studies.filter(m=>!m.afterStep)].filter(Boolean)){
      if(item.id===img.dataset.image)continue;
      if(!globalThis.orthoFigures?.[item.id]&&!globalThis.orthoStudies?.[item.id])continue;
      group.append(new Option(l(item.title),item.id));
@@ -795,18 +824,22 @@ function appendGuidePlate(root,plate){
  img.alt='';
  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
  const entries=h('ol');
- for(const label of plate.legend)entries.append(h('li',l(label)));
+ for(const [i,label] of plate.legend.entries()){
+  const pick=button(l(label),()=>openIllustration(panel,img,l(plate.title),caption,plate.markers,i));
+  pick.setAttribute('aria-label',(i+1)+' · '+l(label));
+  entries.append(append(h('li'),pick));
+ }
  const caption=append(h('figcaption'),entries,h('p',l(plate.alt),'muted'));
  const panel=h('figure',null,'guide-plate');
  img.width=Number(svg.match(/width="(\d+)"/)?.[1]||360);
  img.height=Number(svg.match(/height="(\d+)"/)?.[1]||233);
- const open=button(null,()=>openIllustration(panel,img,l(plate.title),caption));
+ const open=button(null,()=>openIllustration(panel,img,l(plate.title),caption,plate.markers));
  open.className='plate-open';
  open.setAttribute('aria-label',t('Збільшити схему','Enlarge diagram')+' · '+l(plate.title));
  const badge=image('ic_zoom_in');
  badge.classList.add('plate-zoom');
  badge.setAttribute('aria-hidden','true');
- const zoom=button(l(plate.title),()=>openIllustration(panel,img,l(plate.title),caption));
+ const zoom=button(l(plate.title),()=>openIllustration(panel,img,l(plate.title),caption,plate.markers));
  zoom.className='plate-title';
  zoom.setAttribute('aria-label',open.getAttribute('aria-label'));
  zoom.append(append(h('span',null,'zoom-well'),badge));
@@ -848,8 +881,10 @@ function appendStudy(root,study){
   const label=labels[index];
   box.append(append(h('p'),h('strong',label+' '),l(study[key])));
  }
- box.append(append(h('p',null,'muted'),link(study.author,study.url),' · ',
-  link(study.license,study.licenseUrl),' · '+l(study.changes)));
+ const credits=h('details',null,'image-credit');
+ append(credits,h('summary',t('Джерело ілюстрації','Image source')),
+  link(study.author,study.url),link(study.license,study.licenseUrl),h('p',l(study.changes),'muted'));
+ box.append(credits);
  root.append(box);
 }
 // One index drives the reader controls, contents sheet and language switch.
@@ -961,8 +996,7 @@ function article(m,id,fromDuty=false){
  const a=articles.find(a=>a.id===id);
  if(!a)return articleList(m);
  const toolbar=append(h('div',null,'toolbar'),fromDuty?dutyBack():backLink(t('Офлайн-статті','Offline articles'),'#library'),star('article:'+id));
- const text=append(h('article'),h('h1',l(a.title)),
-  h('p',t('Переглянуто ','Reviewed ')+new Intl.DateTimeFormat(lang==='uk'?'uk-UA':'en-GB',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(a.reviewed)),'muted'));
+ const text=append(h('article'),h('h1',l(a.title)));
  text.dataset.guide=id;
  visitResource('article:'+id);
  relatedTools(text,id,fromDuty);
@@ -992,7 +1026,8 @@ function article(m,id,fromDuty=false){
   jumps.prepend(images);
  }
  if(a.case)appendGuideCase(text,a.case);
- text.append(h('h2',t('Першоджерела','References')));
+ append(text,h('h2',t('Першоджерела','References')),
+  h('p',t('Переглянуто ','Reviewed ')+new Intl.DateTimeFormat(lang==='uk'?'uk-UA':'en-GB',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(a.reviewed)),'muted'));
  for(const s of a.sources)if(/^https:\/\//.test(s.url))text.append(append(h('p'),link(s.label,s.url)));
  for(const img of text.querySelectorAll('[data-image]'))img.dataset.guide=id;
  append(m,toolbar,text);

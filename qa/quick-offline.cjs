@@ -71,11 +71,12 @@ async function exercise(browser,lang,origin){
     verify(options.length===100&&!options.includes(own)&&new Set(options).size===100,'alternative images');
     verify(viewer.querySelectorAll('.paired img').length===2,'pair');
     if(guide.studies){
-     const siblings=guide.studies.map(im=>im.id).filter(id=>id!==own);
+     const siblings=images.map(im=>im.dataset.image).filter(id=>id!==own);
      verify(options.slice(0,siblings.length).join()===siblings.join(),'local series first');
      await Promise.all(Array.from(viewer.querySelectorAll('.paired img'),image=>image.decode()));
-     verify(viewer.querySelector('.paired img').src===orthoStudies[own],'original study');
-     verify(viewer.querySelectorAll('.paired img')[1].src===orthoStudies[siblings[0]],'paired study');
+     const url=id=>images.find(img=>img.dataset.image===id).src;
+     verify(viewer.querySelector('.paired img').src===url(own),'original image');
+     verify(viewer.querySelectorAll('.paired img')[1].src===url(siblings[0]),'paired image');
     }
     viewer.querySelector('.compare-images').click();
     await new Promise(r=>{viewer.addEventListener('close',r,{once:true});viewer.close()});

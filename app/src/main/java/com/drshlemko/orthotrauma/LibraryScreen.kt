@@ -17,6 +17,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -62,7 +64,8 @@ internal data class LibraryText(val uk: String, val en: String) {
     fun get(lang: String) = if (lang == "uk") uk else en
     fun both() = "$uk $en"
 }
-internal data class GuidePlate(val drawable: Int, val title: LibraryText, val alt: LibraryText, val legend: List<LibraryText>)
+internal data class GuidePlate(val drawable: Int, val title: LibraryText, val alt: LibraryText, val legend: List<LibraryText>,
+                               val markers: List<Offset> = emptyList())
 internal sealed interface GuidePart { val title: LibraryText }
 
 internal data class GuideStudy(
@@ -121,7 +124,8 @@ private fun JSONObject.study(): GuideStudy? {
     val source = getString("url").takeIf {
         it.startsWith("https://commons.wikimedia.org/wiki/File:") ||
             it.startsWith("https://link.springer.com/article/") ||
-            it.startsWith("https://www.frontiersin.org/journals/surgery/articles/")
+            it.startsWith("https://www.frontiersin.org/journals/surgery/articles/") ||
+            it.startsWith("https://www.frontiersin.org/journals/bioengineering-and-biotechnology/articles/")
     } ?: return null
     val licence = getString("licenseUrl").takeIf { it.startsWith("https://creativecommons.org/") } ?: return null
     return GuideStudy(drawable, localized("title"), localized("technique"), localized("findings"),
@@ -217,7 +221,13 @@ private fun JSONObject.plate(): GuidePlate? {
         else -> return null
     }
     return GuidePlate(resource, localized("title"), localized("alt"),
-        getJSONArray("legend").mapObjects { LibraryText(it.getString("uk"), it.getString("en")) })
+        getJSONArray("legend").mapObjects { LibraryText(it.getString("uk"), it.getString("en")) },
+        optJSONArray("markers")?.let { points ->
+            List(points.length()) { i ->
+                val p = points.getJSONArray(i)
+                Offset(p.getDouble(0).toFloat(), p.getDouble(1).toFloat())
+            }
+        }.orEmpty())
 }
 internal data class GuideSource(val label: String, val url: String)
 internal data class Guide(
@@ -410,7 +420,7 @@ internal fun OfflineReader(
             add(if (uk) "На початок" else "Back to top")
             guide.parts.forEach { add(it.title.get(lang)) }
             if (guide.example != null) add(if (uk) "Клінічний випадок" else "Clinical case")
-            add(if (uk) "Джерела онлайн" else "Online references")
+            add(if (uk) "Першоджерела" else "References")
         }
     }
     val current by remember(scroll, labels) {
@@ -499,9 +509,6 @@ internal fun OfflineReader(
             item {
                 Spacer(Modifier.height(travel))
                 Text(title, style = type.headlineSmall)
-                Spacer(Modifier.height(6.dp))
-                Text((if (uk) "Офлайн · Переглянуто " else "Offline · Reviewed ") + date,
-                    style = type.bodySmall, color = colors.onSurfaceVariant)
                 if (shortcuts.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     shortcuts.forEach { id ->
                         val label = if (id == "exam") (if (uk) "Нейроваскулярний огляд" else "Neurovascular exam")
@@ -553,10 +560,11 @@ internal fun OfflineReader(
                     section.figure?.let { figure ->
                         OrthoCard {
                         val illustration = painterResource(figure.drawable)
-                        var open by rememberSaveable(figure.drawable) { mutableStateOf(false) }
+                        // Null closes the viewer. A negative index opens the unmarked overview.
+                        var selection by rememberSaveable(figure.drawable) { mutableStateOf<Int?>(null) }
                         val enlarge = if (uk) "Збільшити схему" else "Enlarge diagram"
                         Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp))
-                            .clickable(onClickLabel = enlarge) { open = true },
+                            .clickable(onClickLabel = enlarge) { selection = -1 },
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             Text(figure.title.get(lang), Modifier.weight(1f), style = type.titleSmall)
@@ -570,9 +578,12 @@ internal fun OfflineReader(
                                 .widthIn(max = 480.dp).fillMaxWidth()
                                 .aspectRatio(illustration.intrinsicSize.width / illustration.intrinsicSize.height)
                                 .clip(MaterialTheme.shapes.medium)
-                                .clickable(onClickLabel = enlarge) { open = true })
-                        PlateKey(figure, lang)
-                        if (open) StudyViewer(illustration, figure.title.get(lang), uk, figure.drawable, pictures, figure) { open = false }
+                                .clickable(onClickLabel = enlarge) { selection = -1 })
+                        PlateKey(figure, lang) { selection = it }
+                        selection?.let { start ->
+                            StudyViewer(illustration, figure.title.get(lang), uk, figure.drawable, pictures,
+                                figure, start) { selection = null }
+                        }
                         }
                     }
                 }
@@ -596,7 +607,9 @@ internal fun OfflineReader(
             item {
                 HorizontalDivider()
                 Spacer(Modifier.height(12.dp))
-                Text(if (uk) "Джерела онлайн" else "Online references", style = type.titleMedium)
+                Text(if (uk) "Першоджерела" else "References", style = type.titleMedium)
+                Text((if (uk) "Переглянуто " else "Reviewed ") + date,
+                    style = type.bodySmall, color = colors.onSurfaceVariant)
             }
             items(guide.sources) { source ->
                 TextButton(onClick = { onSource(source.url) }) {
@@ -649,16 +662,29 @@ private fun ReaderIndex(labels: List<String>, current: Int, uk: Boolean,
 }
 
 @Composable
-private fun PlateKey(figure: GuidePlate, lang: String) {
+private fun PlateKey(figure: GuidePlate, lang: String, active: Int = -1, choose: (Int) -> Unit) {
     val type = MaterialTheme.typography
     val colors = MaterialTheme.colorScheme
     figure.legend.forEachIndexed { i, label ->
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text((i + 1).toString(), color = colors.primary, style = type.titleSmall)
-            Text(label.get(lang), style = type.bodyMedium)
+        val current = active == i
+        val action = if (lang == "uk") "Показати на схемі" else "Show on diagram"
+        Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
+            .background(if (current) colors.primaryContainer else Color.Transparent)
+            .clickable(onClickLabel = action) { choose(i) }.semantics { selected = current }
+            .heightIn(min = 48.dp).padding(horizontal = 8.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Box(Modifier.sizeIn(minWidth = 30.dp, minHeight = 30.dp)
+                .background(if (current) colors.primary else colors.surfaceVariant, RoundedCornerShape(50))
+                .padding(horizontal = 4.dp), contentAlignment = Alignment.Center) {
+                Text((i + 1).toString(), color = if (current) colors.onPrimary else colors.primary,
+                    style = type.titleSmall)
+            }
+            Text(label.get(lang), Modifier.weight(1f), style = type.bodyMedium,
+                color = if (current) colors.onPrimaryContainer else colors.onSurface)
         }
     }
-    Text(figure.alt.get(lang), color = colors.onSurfaceVariant, style = type.bodySmall)
+    Text(figure.alt.get(lang), color = colors.onSurfaceVariant, style = type.bodyMedium)
 }
 
 @Composable
@@ -689,16 +715,25 @@ private fun StudyPanel(study: GuideStudy, lang: String, pictures: List<PictureOp
                 Text(study.impression.get(lang), style = type.bodyLarge)
             }
         }
-        Text(study.changes.get(lang), style = type.bodySmall)
-        TextButton(onClick = { onSource(study.source.url) }) { Text(study.source.label) }
-        TextButton(onClick = { onSource(study.licence.url) }) { Text(study.licence.label) }
+        var credits by rememberSaveable(study.drawable) { mutableStateOf(false) }
+        TextButton(onClick = { credits = !credits },
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).semantics { selected = credits }) {
+            Text(if (uk) "Джерело ілюстрації" else "Image source",
+                modifier = Modifier.weight(1f), style = type.labelLarge)
+            OrthoIcon(R.drawable.ic_down, null, modifier = Modifier.rotate(if (credits) 180f else 0f))
+        }
+        if (credits) {
+            TextButton(onClick = { onSource(study.source.url) }) { Text(study.source.label) }
+            TextButton(onClick = { onSource(study.licence.url) }) { Text(study.licence.label) }
+            Text(study.changes.get(lang), style = type.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
     }
     if (open) StudyViewer(painter, study.title.get(lang), uk, study.drawable, pictures) { open = false }
 }
 
 @Composable
 private fun StudyViewer(painter: Painter, description: String, uk: Boolean, drawable: Int,
-                        pictures: List<PictureOption>, figure: GuidePlate? = null, dismiss: () -> Unit) {
+                        pictures: List<PictureOption>, figure: GuidePlate? = null, initialMarker: Int = -1, dismiss: () -> Unit) {
     Dialog(onDismissRequest = dismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         val lang = if (uk) "uk" else "en"
         val choices = remember(pictures, drawable) { pictures.filter { it.drawable != drawable } }
@@ -708,16 +743,21 @@ private fun StudyViewer(painter: Painter, description: String, uk: Boolean, draw
         val compare = if (uk) "Порівняти" else "Compare"
         val firstZoom = remember(drawable) { PictureZoom() }
         val secondZoom = remember(comparison?.drawable) { PictureZoom() }
-        var showLabels by rememberSaveable { mutableStateOf(false) }
+        var active by rememberSaveable(drawable) { mutableStateOf(initialMarker) }
+        var showLabels by rememberSaveable(drawable) { mutableStateOf(initialMarker >= 0) }
         val picture: @Composable (Modifier) -> Unit = { modifier ->
-            ZoomPane(painter, description, modifier, firstZoom)
+            ZoomPane(painter, description, modifier, firstZoom,
+                if (showLabels && comparison == null) figure?.markers?.getOrNull(active) else null)
         }
         val labelsPane: @Composable (Modifier) -> Unit = { modifier ->
             if (showLabels && figure != null) {
                 Column(modifier.verticalScroll(rememberScrollState()).padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(description, style = MaterialTheme.typography.titleSmall)
-                    PlateKey(figure, if (uk) "uk" else "en")
+                    PlateKey(figure, lang, active) { index ->
+                        active = if (active == index) -1 else index
+                        firstZoom.reset()
+                    }
                 }
             }
         }
@@ -764,7 +804,7 @@ private fun StudyViewer(painter: Painter, description: String, uk: Boolean, draw
                     if (comparison != null) ZoomButton(secondZoom, uk, comparison.title.get(lang))
                     if (figure != null && comparison == null) FilledTonalButton(onClick = {
                         showLabels = !showLabels
-                        firstZoom.pan = Offset.Zero
+                        firstZoom.reset()
                     }, modifier = Modifier.weight(1f, fill = false).semantics { selected = showLabels }) {
                         Text(if (uk) "Підписи" else "Labels")
                     }
@@ -809,8 +849,12 @@ private data class PictureOption(val drawable: Int, val title: LibraryText, val 
 private fun pictureOptions(guides: List<LibraryItem>, current: String) =
     guides.sortedBy { it.key != current }.flatMap { entry ->
         val guide = entry.guide ?: return@flatMap emptyList()
-        guide.sections.mapNotNull { it.figure?.let { fig -> PictureOption(fig.drawable, fig.title, entry.title) } } +
-            guide.studies.map { PictureOption(it.drawable, it.title, entry.title) }
+        guide.parts.mapNotNull { part ->
+            when (part) {
+                is GuideStudy -> PictureOption(part.drawable, part.title, entry.title)
+                is GuideSection -> part.figure?.let { PictureOption(it.drawable, it.title, entry.title) }
+            }
+        }
     }.distinctBy { it.drawable }
 
 @Composable
@@ -842,7 +886,7 @@ private fun ZoomButton(state: PictureZoom, uk: Boolean, title: String) {
 }
 
 @Composable
-private fun ZoomPane(painter: Painter, description: String, modifier: Modifier, state: PictureZoom) {
+private fun ZoomPane(painter: Painter, description: String, modifier: Modifier, state: PictureZoom, marker: Offset? = null) {
     val image = painter.intrinsicSize
     fun transform(centre: Offset, movement: Offset, factor: Float, width: Int, height: Int) {
         if (width <= 0 || height <= 0 || image.width <= 0 || image.height <= 0) return
@@ -871,6 +915,17 @@ private fun ZoomPane(painter: Painter, description: String, modifier: Modifier, 
             scaleY = state.scale
             translationX = state.pan.x
             translationY = state.pan.y
+        }.drawWithContent {
+            drawContent()
+            // ContentScale.Fit letterboxes the vector. Draw inside the transformed layer.
+            if (marker != null) {
+                val fit = minOf(size.width / image.width, size.height / image.height)
+                val width = image.width * fit
+                val height = image.height * fit
+                val point = center + Offset((marker.x - .5f) * width, (marker.y - .5f) * height)
+                drawCircle(Color(0xFF0B3242), width * .047f, point, style = Stroke(width * .014f))
+                drawCircle(Color(0xFFFFB940), width * .047f, point, style = Stroke(width * .009f))
+            }
         })
     }
 }

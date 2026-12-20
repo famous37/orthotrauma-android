@@ -785,3 +785,23 @@ main[data-view=tool] .result{border-radius:var(--radius);padding:16px 18px;scrol
  .study-controls button:not(.icon-action){padding-inline:8px}
 }
 .recent-items .shortcut-heading button{padding:6px 10px;min-height:48px;box-shadow:none;background:transparent;border:0}
+
+/* Keep clinical text together and disclose image provenance on demand. */
+.reader-tools+article .study h2{margin:0 0 12px;line-height:1.32}
+.study .image-credit{border-top:1px solid var(--card-edge);margin-top:12px}
+.image-credit summary{padding-block:12px;min-height:46px;cursor:pointer;color:var(--accent);font-size:.94rem;font-weight:600}
+.image-credit a{display:block;max-width:100%;overflow-wrap:anywhere}
+.image-credit p{font-size:.92rem;margin-bottom:0}
+.guide-plate :is(figcaption,.viewer-key) ol{list-style:none;counter-reset:landmark;padding:0}
+.guide-plate :is(figcaption,.viewer-key) li{counter-increment:landmark;padding:0;margin:2px 0}
+.guide-plate li button{background:none;border:none;display:flex;align-items:center;text-align:start;gap:10px;
+ width:100%;padding:7px 8px;min-height:46px;line-height:1.4;color:var(--text);border-radius:12px;
+ font-size:.96rem;font-weight:450;overflow-wrap:anywhere}
+.guide-plate li button::before{content:counter(landmark);color:var(--accent);background:var(--tint);border-radius:50%;
+ min-width:30px;min-height:30px;display:grid;place-items:center;font-size:.9rem;font-weight:700;flex:none}
+.guide-plate li button[aria-pressed=true]{background:var(--highlight);color:var(--accent);font-weight:600}
+.guide-plate li button[aria-pressed=true]::before{background:var(--accent);color:var(--surface)}
+@media(hover:hover){.guide-plate li button:hover{background:var(--highlight)}}
+.marker-canvas{flex:none;position:relative;margin:auto;line-height:0}
+.marker-canvas .landmark-ring{pointer-events:none;position:absolute;transform:translate(-50%,-50%);
+ width:9.4%;aspect-ratio:1;border-radius:50%;border:3px solid #ffb940;box-shadow:0 0 0 1.5px #0b3242,inset 0 0 0 1.5px #0b3242}

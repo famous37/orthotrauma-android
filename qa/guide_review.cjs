@@ -250,7 +250,7 @@ fs.mkdirSync('review',{recursive:true});
         assert.equal(await panel.locator('h3').textContent(),f.title[locale]);
         assert.deepEqual(await panel.locator('li').allTextContents(),f.legend.map(x=>x[locale]));
         assert.ok(await page.evaluate(q=>catalogSearch(q.word).test(articleIndex.get(q.id)),{id:a.id,word:f.legend[1][locale]}));
-        if(width===390 || width===320 || width===768)await panel.screenshot({scale:'css',style:"body > nav{visibility:hidden}",path:'review/'+width+'-'+locale+'-'+f.id+'.png'});
+        if(width===390 || width===320 || width===768)await panel.screenshot({timeout:15000,scale:'css',style:"body > nav{visibility:hidden}",path:'review/'+width+'-'+locale+'-'+f.id+'.png'});
       }
       for(const [i,section] of a.sections.filter(s=>s.target).entries()){
         await page.locator('.guide-jumps button:not(.study-jump)').nth(i).click();
@@ -261,7 +261,7 @@ fs.mkdirSync('review',{recursive:true});
       {
         const answer=page.locator('.guide-case details p');
         assert.equal(await answer.isVisible(),false);
-        await page.locator('summary').click();
+        await page.locator('.guide-case summary').click();
         assert.equal(await answer.textContent(),a.case.answer[locale]);
         assert.ok(await answer.isVisible());
       }
@@ -285,12 +285,14 @@ fs.mkdirSync('review',{recursive:true});
         await panel.locator('img').evaluate(img=>img.decode());
         assert.equal(await panel.locator('img').getAttribute('alt'),im.technique[locale]);
         assert.deepEqual(await panel.locator('a').evaluateAll(ns=>ns.map(n=>n.href)),[im.url,im.licenseUrl]);
+        assert.equal(await panel.locator('details.image-credit[open]').count(),0);
+        assert.ok(!await panel.locator('.image-credit a').first().isVisible());
         for(const key of ['title','findings','impression','changes']){
           assert.ok((await panel.textContent()).includes(im[key][locale]));
         }
         assert.ok(await page.evaluate(q=>catalogSearch(q.word).test(articleIndex.get(q.id)),{id:a.id,word:im.findings[locale]}));
         if((width===320 && locale==='uk')||(width===768 && locale==='en'))
-          await panel.screenshot({scale:'css',style:'body > nav{visibility:hidden}',path:'review/'+width+'-'+locale+'-'+im.id+'.png'});
+          await panel.screenshot({timeout:15000,scale:'css',style:'body > nav{visibility:hidden}',path:'review/'+width+'-'+locale+'-'+im.id+'.png'});
         await panel.locator('.study-open').click();
         const dialog=page.locator('dialog[open]');
         await dialog.locator('img').evaluate(img=>img.decode());
@@ -338,7 +340,7 @@ fs.mkdirSync('review',{recursive:true});
         await plate.locator('.plate-open').click();
         const modal=page.locator('.study-viewer[open]');
         await modal.locator('img').evaluate(img=>img.decode());
-        const action=modal.locator('button');
+        const action=modal.locator('.study-controls button');
         await action.first().click();
         await action.nth(1).click();
         assert.deepEqual(await modal.locator('.viewer-key li').allTextContents(),a.sections[target].figure.legend.map(k=>k[locale]));
