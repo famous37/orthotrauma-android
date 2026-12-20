@@ -27,7 +27,7 @@ jobs:
         run: |
           set -euo pipefail
           # Fixed run IDs and file hashes. Do not check out or execute repository
-          # code in this job. Existing drafts, releases and tags are never edited.
+          # code in this job. Only the known unfinished checksum upload may be retried.
           tag=v1.3.0-internal.21
           check_run() {
             gh api "repos/$GH_REPO/actions/runs/$1" | jq -e --arg sha "$BUILD" --arg path ".github/workflows/$2.yml" '
@@ -42,7 +42,7 @@ jobs:
             any(.jobs[]; .name=="browser" and .conclusion=="success")'
           gh api --paginate "repos/$GH_REPO/releases?per_page=100" --jq '.[].tag_name' > releases
           gh api --paginate "repos/$GH_REPO/tags?per_page=100" --jq '.[].name' > tags
-          if grep -Fxq "$tag" releases tags; then echo 'Archive already exists'; exit 1; fi
+          if grep -Fxq "$tag" tags; then echo 'Tag already exists'; exit 1; fi
           gh run download "$APK_RUN" --name OrthoTrauma-1.3.0-internal.21-signed-APK --dir android
           gh run download "$WEB_RUN" --name Interface-Offline --dir web
           apk=OrthoTrauma-1.3.0-internal.21.apk
@@ -53,7 +53,31 @@ jobs:
           sha256sum --check SHA256SUMS.txt
           report="https://github.com/$GH_REPO/blob/$GITHUB_SHA/docs/internal-150.md"
           printf '%s\n\n%s\n\n%s\n' 'Внутрішнє тестування. Потрібна незалежна клінічна перевірка.' 'For internal testing, pending independent clinical validation.' "[Аудит, підпис і перевірки / Review and verification]($report)" > notes.md
-          gh release create "$tag" "$apk" "$html" SHA256SUMS.txt --target "$BUILD" --draft --prerelease --title 'OrthoTrauma Test 1.3.0 · internal.21 (150) · UA/EN' --notes-file notes.md
-          gh api "repos/$GH_REPO/releases?per_page=100" | jq -e --arg tag "$tag" --arg sha "$BUILD" --arg apk "$apk" --arg html "$html" --arg a "sha256:$APK_SHA" --arg b "sha256:$WEB_SHA" '
+          sums=9f3fb6c3343fc1d82a9821592f41b4e86e628d88f045481d5b00b02969737f42
+          printf '%s  SHA256SUMS.txt\n' "$sums" | sha256sum --check -
+          if grep -Fxq "$tag" releases; then
+            # Serialised after the original job. Verify the existing draft and
+            # both binaries. Never replace any uploaded file or a different draft.
+            draft="repos/$GH_REPO/releases/490268553"
+            gh api "$draft" | jq -e --arg tag "$tag" --arg sha "$BUILD" --arg a "sha256:$APK_SHA" --arg b "sha256:$WEB_SHA" '
+              .draft and .prerelease and .tag_name==$tag and .target_commitish==$sha and
+              any(.assets[]; .id==911887483 and .state=="uploaded" and .digest==$a) and
+              any(.assets[]; .id==911887489 and .state=="uploaded" and .digest==$b)'
+            gh api "$draft/assets" > assets.json
+            if jq -e 'any(.[]; .name=="SHA256SUMS.txt" and .id==911887479 and .state=="starter" and .digest==null)' assets.json; then
+              gh api "repos/$GH_REPO/actions/runs/50660367398" | jq -e '.status=="completed" and .conclusion!="success"'
+              slot="repos/$GH_REPO/releases/assets/911887479"
+              gh api "$slot" | jq -e '.name=="SHA256SUMS.txt" and .state=="starter" and .digest==null'
+              gh api --method DELETE "$slot"
+            fi
+            gh api "$draft/assets" > assets.json
+            if ! jq -e 'any(.[]; .name=="SHA256SUMS.txt")' assets.json; then
+              gh release upload "$tag" SHA256SUMS.txt
+            fi
+          else
+            gh release create "$tag" "$apk" "$html" SHA256SUMS.txt --target "$BUILD" --draft --prerelease --title 'OrthoTrauma Test 1.3.0 · internal.21 (150) · UA/EN' --notes-file notes.md
+          fi
+          gh api "repos/$GH_REPO/releases?per_page=100" | jq -e --arg sums "sha256:$sums" --arg tag "$tag" --arg sha "$BUILD" --arg apk "$apk" --arg html "$html" --arg a "sha256:$APK_SHA" --arg b "sha256:$WEB_SHA" '
             any(.[]; .tag_name==$tag and .draft and .prerelease and .target_commitish==$sha and (.assets|length)==3 and
+              any(.assets[]; .name=="SHA256SUMS.txt" and .digest==$sums) and
               any(.assets[]; .name==$apk and .digest==$a) and any(.assets[]; .name==$html and .digest==$b))'
