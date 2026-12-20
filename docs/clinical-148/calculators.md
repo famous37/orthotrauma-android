@@ -113,3 +113,11 @@ One-based dose row after each drug ID. The groups below cover 80 per-kg rules an
 - [Medication checks](../../qa/medications.cjs) cover combinatorial score inputs and dose boundaries. [Dose forms](../../qa/dose-inputs.cjs) and [medicine tools](../../qa/med-tools.cjs) examine localised forms, input read-back, alerts and reset.
 - Day-based newborn entry ends at 27 completed days. Do not round up to a month. At one completed month check [the 6-week DTaP threshold](https://www.cdc.gov/vaccines/hcp/imz-schedules/child-adolescent-notes.html) against the birth date and local immunisation schedule.
 - Some references were available through indexed publisher text or equivalent tables only. These include MSF oral paracetamol and IV morphine, ASCIA, the paediatric trauma TXA PDF, calcitonin, paediatric PONV, BSPED and selected antimicrobial and anticoagulation tables. Additional in-app links are provided for context. The review does not certify every linked document, regulatory jurisdiction, individual patient decision or clinical outcome.
+
+## Додаткова перевірка доз / Additional dose verification
+
+`node qa/calc-dose-audit.cjs --all-weights`
+
+Для 87 правил перевірено кожне значення маси в межах відповідного калькулятора з кроком 1 г. У разі змінної дози взято обидві межі коефіцієнта. Для апіксабану окремо перевірено 7-й і 8-й дні. Очікувані дози обчислено в цілих мільйонних частках відповідної одиниці за окремою контрольною таблицею. Проведено 8 915 186 перевірок, з них 7 884 079 розрахунків за коефіцієнтом, 1 030 216 за ваговими діапазонами й 891 очікувана відмова в проміжках між діапазонами. Щоб ізолювати арифметику, у тесті підставлено дозволений для правила вік. Частина пар маси та віку фізіологічно неможлива. Це синтетичні дані.
+
+The optional sweep covers each gram in each calculator's weight domain. Variable rates use both endpoints. Apixaban includes treatment days 7 and 8. Expected doses come from the separate test table using integer millionths of a unit. The 8,915,186 checks comprise 7,884,079 rate-based results, 1,030,216 banded results and 891 expected rejections in band gaps. Permitted ages are injected to isolate arithmetic. Some combinations are physiologically impossible. The weight sweep establishes arithmetic coverage only. Form eligibility and clinical exclusions need separate tests.

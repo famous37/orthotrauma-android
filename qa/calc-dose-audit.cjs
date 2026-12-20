@@ -183,3 +183,64 @@ for(const [v,i] of [[15,24],['29,999',24],[30,12],[75,12]]){
 assert.equal(M.compute('local',{kg:80,pct:'2',used:100}),null);
 assert.equal(M.compute('local',{kg:80,pct:'0.5',used:100}).volume,40);
 console.log('PASS adult DVT CrCl and percutaneous infiltration concentration limits');
+
+// Optional full sweep of arithmetic in the supported weight domains. Inject
+// a permitted age for each rule so these tests isolate the maths from triage.
+// This is synthetic data, including biologically implausible combinations.
+// Eligibility, the form's plausibility filter and units are tested separately.
+if (process.argv.includes('--all-weights')) {
+ let linear=0, fixed=0, blocked=0;
+ const milli=x=>{
+  const n=Math.round(x*1000);
+  assert.equal(n/1000,x);
+  return n;
+ };
+ function context(c){
+  return {kg:0,months:c.minMonths,days:c.minMonths===0?12:null,
+   day:1,inr:[2,4,6.01][c.inrBand],crcl:60};
+ }
+ for(const line of rates){
+  const [id,,,,,per,cap,top]=line.split(' ');
+  const c=rules.get(id).calc,p=context(c);
+  const upper=cap&&Number(cap)>0?milli(Number(cap))*1000:Infinity;
+  const lo=milli(c.minKg),hi=milli(c.maxKg);
+  for(const r of top&&Number(top)>0?[Number(per),Number(top)]:[Number(per)]){
+   const multiplier=milli(r);
+   for(let grams=lo;grams<=hi;grams++){
+    p.kg=grams/1000;
+    const calc=M.dose(c,p,true,r);
+    // Integer millionths in the prescribed unit avoid rounding kg × rate.
+    const raw=grams*multiplier;
+    const units=id==='fondaparinux/2'?Math.floor((grams+500)/1000)*100000:Math.min(raw,upper);
+    if(!calc || Math.abs(calc.amount*1e6-units)>0.0001 || calc.capped!==(raw>upper))
+     assert.fail(JSON.stringify({id,grams,r,units,calc}));
+    if(id==='tranexamic-acid/2')assert.equal(calc.maintenance,Math.min(2*grams,125000)/1000);
+    if(id==='enoxaparin/2')assert.equal(calc.interval,12);
+    linear++;
+   }
+  }
+ }
+ for(const [id,[,,,bands]] of Object.entries(banded)){
+  const c=rules.get(id).calc,p=context(c);
+  const table=bands.map(([a,b,...rest])=>[milli(a),milli(b),...rest]);
+  const lo=milli(c.minKg),hi=milli(c.maxKg);
+  for(const day of id==='apixaban/3'?[7,8]:[1]){
+   p.day=day;
+   for(let grams=lo;grams<=hi;grams++){
+    p.kg=grams/1000;
+    const calc=M.dose(c,p,true);
+    const row=table.find(([a,b])=>grams>=a&&grams<=b);
+    if(!row){
+     assert.equal(calc,null,id);
+     blocked++;
+    }else{
+     assert.equal(calc?.amount,row[day===8?4:2],id);
+     assert.equal(calc.interval,row[3],id);
+     fixed++;
+    }
+   }
+  }
+ }
+ assert.deepEqual({linear,fixed,blocked},{linear:7884079,fixed:1030216,blocked:891});
+ console.log('PASS 87 rules in 1 g increments', {linear,fixed,blocked,total:linear+fixed+blocked});
+}

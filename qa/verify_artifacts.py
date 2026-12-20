@@ -23,22 +23,37 @@ for ext,prefix in [('apk',''),('aab','base/')]:
    manifest=z.read('base/manifest/AndroidManifest.xml')
    assert b'com.drshlemko.orthotrauma' in manifest and b'com.drshlemko.orthotrauma.internal' not in manifest
    assert b'1.3.0-internal.1' in manifest
-with open(root/'browser/dist/library.js') as f:
- j=json.loads(f.readline().strip().partition('=')[2].rstrip(';'))
- assert j==json.loads(lib)
- assert json.loads(f.readline().strip().partition("=")[2].rstrip(";"))==json.loads(atlas)
- icons=json.loads(f.readline().strip().partition("=")[2].rstrip(";"))
+web=root/'browser'
+# Read named assignments instead of depending on the order of data blocks.
+assignments={}
+wanted={'Library', 'Shortcuts', 'Atlas', 'Icons'}
+with (web/'dist/library.js').open(encoding='utf-8') as f:
+ for row in f:
+  name,sep,value=row.partition('=')
+  key=name.removeprefix('globalThis.ortho')
+  if name.startswith('globalThis.ortho') and key in wanted:
+   assert sep and key not in assignments, key
+   assignments[key]=json.loads(value.strip().removesuffix(';'))
+assert assignments.keys()==wanted
+assert assignments['Library']==json.loads(lib)
+assert assignments['Shortcuts']==json.loads(Path('app/src/main/assets/shortcuts.json').read_bytes())
+assert assignments['Atlas']==json.loads(atlas)
+icons=assignments['Icons']
 android="{http://schemas.android.com/apk/res/android}"
 resources={p.stem:p for p in Path('app/src/main/res/drawable').glob('*.xml')
            if p.stem.startswith(('ic_', 'nav_')) and p.stem != 'ic_launcher'}
-assert len(resources)==74 and resources.keys() <= icons.keys()
+assert len(resources)==74 and resources.keys()==icons.keys()
 for key,resource in resources.items():
  xml=ET.parse(resource).getroot()
  svg=ET.fromstring(icons[key])
  assert [node.get(android+'pathData') for node in xml]==[node.get('d') for node in svg],key
- assert [node.get(android+'strokeWidth') for node in xml]==[node.get('stroke-width') for node in svg],key
+ for source,mask in zip(xml,svg):
+  if source.get(android+'strokeColor') is None:
+   assert mask.get('stroke')=='none' and mask.get('fill') not in (None,'none'),key
+  else:
+   assert mask.get('stroke') not in (None,'none') and mask.get('fill')=='none',key
+   assert source.get(android+'strokeWidth')==mask.get('stroke-width'),key
 print('Matched paths and stroke widths for all 74 vector resources')
-web=(root/'browser')
 standalone=next(web.glob('*.html')).read_bytes()
 assert (web/'dist/library.js').read_bytes() in standalone
 assert (web/'dist/app.js').read_bytes() in standalone
