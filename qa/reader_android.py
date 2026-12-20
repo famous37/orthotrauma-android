@@ -24,6 +24,7 @@ def adb(*args):
 errors = []
 density = int(shell("wm","density").split()[-1])/160
 camera = camera_bounds()
+print("Measured top cutout",camera,"density",density,flush=True)
 def at_top(nodes, labels):
     x,y,r,b = bounds(pick(nodes,*labels))
     left,top,right,bottom = camera
@@ -240,3 +241,5 @@ for theme in ["light","dark"]:
         check(theme)
 
 assert not errors, errors
+if os.getenv("BACKEND")=="swangle":
+    assert camera[3]>0, "Gesture tests passed but cutout coverage is missing"
