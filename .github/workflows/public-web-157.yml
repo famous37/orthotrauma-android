@@ -13,7 +13,7 @@ jobs:
         run: |
           failed=0
           for path in '' 'about/index.html' 'about/' 'info/' 'about/home-uk.png' 'sw.js' 'library.js' 'clinical.js'; do
-            curl -fLsS --max-time 25 -w "route=$path %{http_code} %{content_type} %{size_download} %{url_effective}\n" "https://orthotrauma.leftolm5.chatgpt.site/$path" -o /tmp/response || failed=1
+            curl -fLsS --max-time 25 -w "route=$path %{http_code} %{content_type} %{size_download} %{url_effective}\n" "https://famous37.github.io/orthotrauma-android/$path" -o /tmp/response || failed=1
             case "$path" in
               about/index.html|about/|info/) grep -q 'class="primary"' /tmp/response || failed=1 ;;
               '') grep -q 'clinical.js' /tmp/response || failed=1 ;;
