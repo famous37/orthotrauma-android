@@ -1,4 +1,4 @@
-name: Review OrthoTrauma releases
+name: Remove four confirmed internal drafts
 on:
   push:
     branches: [editorial/1.3-illustrated-guides]
@@ -9,10 +9,23 @@ jobs:
   inventory:
     runs-on: ubuntu-latest
     steps:
-      - name: List release IDs, channels and file names
+      - name: Verify draft identity and preserve stable downloads
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
+          base="repos/$GITHUB_REPOSITORY/releases"
+          stable() { gh api --paginate "$base?per_page=100" --jq '.[]|select(.draft==false)|[.id,.tag_name,.assets[].id]|@tsv' | sort; }
+          stable > "$RUNNER_TEMP/stable"
+          for pair in 490268553:v1.3.0-internal.21 489340324:v1.3.0-internal.1 489309562:v1.2.0-internal.1 489290767:v1.1.0-internal.1; do
+            id=${pair%:*}
+            tag=${pair#*:}
+            gh api "$base/$id" | jq -e --arg tag "$tag" --argjson id "$id" '.id==$id and .tag_name==$tag and .draft==true and .prerelease==true and .published_at==null'
+            gh api -X DELETE "$base/$id"
+            echo "VERIFIED removed $tag"
+          done
+          stable > "$RUNNER_TEMP/after"
+          diff "$RUNNER_TEMP/stable" "$RUNNER_TEMP/after"
           gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | ["RELEASE",.id,.tag_name,.prerelease,.draft,.name,([.assets[].name]|join(","))] | @tsv'
           gh api --paginate "repos/$GITHUB_REPOSITORY/tags?per_page=100" --jq '.[]|["TAG",.name,.commit.sha]|@tsv'
           gh api "repos/$GITHUB_REPOSITORY" --jq '["DEFAULT",.default_branch,.permissions.push]|@tsv'
