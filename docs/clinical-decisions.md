@@ -68,7 +68,7 @@
 
 § 6 · Екстрена імунопрофілактика правця за CDC
 
-[CDC · Tetanus prophylaxis (2026)](<https://www.cdc.gov/tetanus/hcp/clinical-guidance/>)
+[CDC · Tetanus prophylaxis (2026)](<https://www.cdc.gov/tetanus/hcp/clinical-guidance/>) · [CDC · Vaccine administration, simultaneous immune globulin](<https://www.cdc.gov/vaccines/hcp/imz-best-practices/vaccine-administration.html>)
 
 Пов’язаний протокол — Відкритий перелом · антибіотикопрофілактика
 
@@ -81,6 +81,7 @@
 - [BOAST · Supracondylar fractures in children (2020)](<https://www.boa.ac.uk/resource/boast-11-pdf.html>)
 - [AO · Principles of open fracture management](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/tibial-shaft/further-reading/principles-of-management-of-open-fractures>)
 - [NICE NG211 · Rehabilitation after traumatic injury](<https://www.nice.org.uk/guidance/ng211/chapter/Recommendations>)
+- [CDC · Vaccine administration, simultaneous immune globulin](<https://www.cdc.gov/vaccines/hcp/imz-best-practices/vaccine-administration.html>)
 
 </details>
 
@@ -92,7 +93,7 @@
 
 **Первинна оцінка**
 
-Біль, непропорційний травмі, та біль при пасивному розтягненні вимагають негайної оцінки лож навіть за збереженого пульсу.
+Біль, непропорційний травмі, або біль при пасивному розтягненні вимагає негайної оцінки лож навіть за збереженого пульсу.
 
 **Тактика**
 
@@ -146,7 +147,7 @@
 
 **Тактика**
 
-Після репозиції відсутність пульсу, активна кровотеча або збільшення гематоми вимагають негайної ревізії. При асиметрії збереженого пульсу у стабільного пацієнта — термінова КТ-ангіографія.
+У дорослого після репозиції відсутність пульсу, активна кровотеча або збільшення гематоми вимагають негайної ревізії. У дитини з надвиростковим переломом і добре перфузованою кистю дійте за дитячим алгоритмом. При асиметрії збереженого пульсу у стабільного пацієнта — термінова КТ-ангіографія.
 
 **Контроль**
 
@@ -194,7 +195,7 @@
 
 **Тактика**
 
-Відсутність пульсу, гіпоперфузія, відкрита рана чи загроза некрозу шкіри вимагають невідкладної репозиції та фіксації.
+Відсутність пульсу, гіпоперфузія, відкритий перелом чи загроза некрозу шкіри вимагають невідкладної репозиції та фіксації.
 
 **Контроль**
 
@@ -528,7 +529,7 @@
 
 § 3 · Супутні урогенітальні та аноректальні ушкодження
 
-[EAU Guidelines on Urological Trauma · Bladder trauma and retrograde cystography](<https://uroweb.org/guidelines/urological-trauma/chapter/urogenital-trauma-guidelines>) · [BOASt · Urological trauma with pelvic fractures](<https://www.boa.ac.uk/static/86c72eff-26aa-4cec-98d1e85cda3dac6c/bcdaeccf-0cff-4da8-bca1b9519b3a542d/the%20management%20of%20urological%20trauma%20associated%20with%20pelvic%20fractures.pdf>)
+[EAU Guidelines on Urological Trauma · Bladder and urethral trauma](<https://uroweb.org/guidelines/urological-trauma/chapter/urogenital-trauma-guidelines>) · [BOASt · Urological trauma with pelvic fractures](<https://www.boa.ac.uk/static/86c72eff-26aa-4cec-98d1e85cda3dac6c/bcdaeccf-0cff-4da8-bca1b9519b3a542d/the%20management%20of%20urological%20trauma%20associated%20with%20pelvic%20fractures.pdf>)
 
 **Триває тазова кровотеча й шок, ангіографія недоступна**
 
@@ -550,7 +551,7 @@
 - [AO · Symphyseal plating and aftercare](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/pelvic-ring/pubic-symphysis/orif-pubic-symphysis-plate>)
 - [NICE NG211 · Rehabilitation after traumatic injury](<https://www.nice.org.uk/guidance/ng211/chapter/Recommendations>)
 - [BOASt · Urological trauma with pelvic fractures](<https://www.boa.ac.uk/static/86c72eff-26aa-4cec-98d1e85cda3dac6c/bcdaeccf-0cff-4da8-bca1b9519b3a542d/the%20management%20of%20urological%20trauma%20associated%20with%20pelvic%20fractures.pdf>)
-- [EAU Guidelines on Urological Trauma · Bladder trauma and retrograde cystography](<https://uroweb.org/guidelines/urological-trauma/chapter/urogenital-trauma-guidelines>)
+- [EAU Guidelines on Urological Trauma · Bladder and urethral trauma](<https://uroweb.org/guidelines/urological-trauma/chapter/urogenital-trauma-guidelines>)
 - [WSES · Pelvic trauma, preperitoneal packing and mechanical stabilisation](<https://pmc.ncbi.nlm.nih.gov/articles/PMC5241998/>)
 
 </details>
@@ -615,7 +616,7 @@
 
 **Первинна оцінка**
 
-Після звільнення розпочати моніторинг ритму, негайно визначити K⁺, глікемію, кислотно-основний стан, КК і креатинін. Контролювати погодинний діурез.
+За можливости розпочати моніторинг ритму до звільнення без затримки рятувальних дій. Після звільнення негайно визначити K⁺, глікемію, кислотно-основний стан, КК і креатинін. Контролювати погодинний діурез.
 
 **Тактика**
 
@@ -755,7 +756,7 @@
 - [IDSA · Adult doses, Table 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
 - [CDC · Type II necrotizing fasciitis](<https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/necrotizing-fasciitis.html>)
 - [Piperacillin/tazobactam · Prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2cd82553-79dc-45f0-9755-2c08df524ed5>)
-- [Linezolid · Contraindications and interactions](<https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3d630d3d-510d-43a4-8703-8b6234831564>)
+- [Linezolid · Contraindications and interactions](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3d630d3d-510d-43a4-8703-8b6234831564>)
 - [Clindamycin IV · Prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7a6967b3-5563-4bed-9eee-d400f800e799>)
 - [Practical review of necrotizing fasciitis](<https://pmc.ncbi.nlm.nih.gov/articles/PMC10798703/>)
 - [Functional limitation after necrotizing soft tissue infection](<https://pmc.ncbi.nlm.nih.gov/articles/PMC3042352/>)
@@ -932,6 +933,7 @@
 - [Injury · Occult femoral neck fractures and CT sensitivity](<https://pubmed.ncbi.nlm.nih.gov/27771042/>)
 - [Posterior tilt and fixation failure in Garden I–II fractures · Cohort meta-analysis (2023)](<https://pubmed.ncbi.nlm.nih.gov/36947312/>)
 - [Association of Anaesthetists, BOA and BGS · Cemented hemiarthroplasty safety guideline](<https://pmc.ncbi.nlm.nih.gov/articles/PMC6681143/>)
+- [Pauyo et al. · Femoral neck fractures in the young patient, critical review](<https://pmc.ncbi.nlm.nih.gov/articles/PMC4095012/>)
 
 </details>
 
@@ -1179,6 +1181,7 @@
 - [Li et al. · Radial nerve localisation, Figs. 1–3](<https://link.springer.com/article/10.1186/s12891-021-04954-7>)
 - [AO · Distal third humeral shaft plating, aftercare and radial nerve considerations](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/humeral-shaft/multifragmentary-fracture-fragmentary-segment/orif-plate-fixation-distal-1-3>)
 - [AO Surgery Reference · Neurovascular injuries of the humeral shaft](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/humeral-shaft/further-reading/neurovascular-injuries>)
+- [BOASt · Peripheral nerve injury, standards 5–7 (2021)](<https://www.boa.ac.uk/resource/boast-peripheral-nerve-injury.html>)
 
 </details>
 
@@ -1275,6 +1278,7 @@
 - [AO Surgery Reference · Anterolateral and extended approach](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-tibia/approach/anterolateral-and-extended-anterolateral-approach-to-proximal-tibia>)
 - [EFORT Open Reviews · Complications of tibial plateau fracture surgery](<https://pmc.ncbi.nlm.nih.gov/articles/PMC9458943/>)
 - [Frosch et al. · Stepwise extension of exposure, Figs. 1 and 4](<https://link.springer.com/article/10.1007/s00068-020-01422-0>)
+- [BOASt · Diagnosis and management of compartment syndrome of the extremities](<https://www.boa.ac.uk/resource/boast-10-pdf.html>)
 
 </details>
 
@@ -1379,6 +1383,7 @@
 - [Feng et al. · Sinus tarsi plate fixation, Fig. 2](<https://link.springer.com/article/10.1186/s12891-016-1122-8>)
 - [Eltabbaa et al. · Elevation of the posterior facet, Fig. 2](<https://link.springer.com/article/10.1186/s10195-022-00680-5>)
 - [Bahaeddini et al. · Subchondral lag screws, Fig. 1](<https://link.springer.com/article/10.1186/s12891-024-07873-5>)
+- [BOASt · Open fractures, hindfoot injuries](<https://www.boa.ac.uk/resource/boast-4-pdf.html>)
 
 </details>
 
@@ -1430,6 +1435,7 @@
 - [Wong et al. · Bennett fracture, Fig. 7](<https://link.springer.com/article/10.1186/s12245-015-0075-2>)
 - [Yin et al. · Accuracy of fluoroscopy in Bennett fractures, Fig. 2](<https://link.springer.com/article/10.1186/s12891-020-03867-1>)
 - [Wang et al. · K-wire fixation of first metacarpal base fractures, Fig. 1](<https://link.springer.com/article/10.1186/s13018-021-02600-5>)
+- [J Hand Surg Am · Bennett fractures, biomechanical model and ligamentous anatomy](<https://pubmed.ncbi.nlm.nih.gov/29891266/>)
 
 </details>
 
@@ -1501,7 +1507,7 @@ Give an age-appropriate tetanus-containing vaccine and a single 250 IU IM dose o
 
 § 6 · Post-exposure tetanus prophylaxis under CDC guidance
 
-[CDC · Tetanus prophylaxis (2026)](<https://www.cdc.gov/tetanus/hcp/clinical-guidance/>)
+[CDC · Tetanus prophylaxis (2026)](<https://www.cdc.gov/tetanus/hcp/clinical-guidance/>) · [CDC · Vaccine administration, simultaneous immune globulin](<https://www.cdc.gov/vaccines/hcp/imz-best-practices/vaccine-administration.html>)
 
 Related protocol — Open fracture · antibiotic prophylaxis
 
@@ -1514,6 +1520,7 @@ Related protocol — Open fracture · antibiotic prophylaxis
 - [BOAST · Supracondylar fractures in children (2020)](<https://www.boa.ac.uk/resource/boast-11-pdf.html>)
 - [AO · Principles of open fracture management](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/tibial-shaft/further-reading/principles-of-management-of-open-fractures>)
 - [NICE NG211 · Rehabilitation after traumatic injury](<https://www.nice.org.uk/guidance/ng211/chapter/Recommendations>)
+- [CDC · Vaccine administration, simultaneous immune globulin](<https://www.cdc.gov/vaccines/hcp/imz-best-practices/vaccine-administration.html>)
 
 </details>
 
@@ -1525,7 +1532,7 @@ Related protocol — Open fracture · antibiotic prophylaxis
 
 **Initial assessment**
 
-Disproportionate pain and pain on passive stretch demand immediate compartment assessment even with palpable pulses.
+Disproportionate pain or pain on passive stretch demands immediate compartment assessment even with palpable pulses.
 
 **Management**
 
@@ -1579,7 +1586,7 @@ Control haemorrhage. Immediately realign and splint a deformed pulseless limb, t
 
 **Management**
 
-An absent pulse, ongoing bleeding or expanding haematoma after reduction requires immediate exploration. Obtain urgent CTA for unequal palpable pulses in a stable patient.
+In adults, an absent pulse, ongoing bleeding or expanding haematoma after reduction requires immediate exploration. For a child with a supracondylar fracture and a well-perfused hand use the paediatric pathway. Obtain urgent CTA for unequal palpable pulses in a stable patient.
 
 **Reassessment**
 
@@ -1961,7 +1968,7 @@ Once safe bladder access is established, perform retrograde cystography. Passive
 
 § 3 · Associated genitourinary and anorectal injuries
 
-[EAU Guidelines on Urological Trauma · Bladder trauma and retrograde cystography](<https://uroweb.org/guidelines/urological-trauma/chapter/urogenital-trauma-guidelines>) · [BOASt · Urological trauma with pelvic fractures](<https://www.boa.ac.uk/static/86c72eff-26aa-4cec-98d1e85cda3dac6c/bcdaeccf-0cff-4da8-bca1b9519b3a542d/the%20management%20of%20urological%20trauma%20associated%20with%20pelvic%20fractures.pdf>)
+[EAU Guidelines on Urological Trauma · Bladder and urethral trauma](<https://uroweb.org/guidelines/urological-trauma/chapter/urogenital-trauma-guidelines>) · [BOASt · Urological trauma with pelvic fractures](<https://www.boa.ac.uk/static/86c72eff-26aa-4cec-98d1e85cda3dac6c/bcdaeccf-0cff-4da8-bca1b9519b3a542d/the%20management%20of%20urological%20trauma%20associated%20with%20pelvic%20fractures.pdf>)
 
 **Persistent pelvic haemorrhage and shock without angiography**
 
@@ -1983,7 +1990,7 @@ Related protocol — Major traumatic haemorrhage
 - [AO · Symphyseal plating and aftercare](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/pelvic-ring/pubic-symphysis/orif-pubic-symphysis-plate>)
 - [NICE NG211 · Rehabilitation after traumatic injury](<https://www.nice.org.uk/guidance/ng211/chapter/Recommendations>)
 - [BOASt · Urological trauma with pelvic fractures](<https://www.boa.ac.uk/static/86c72eff-26aa-4cec-98d1e85cda3dac6c/bcdaeccf-0cff-4da8-bca1b9519b3a542d/the%20management%20of%20urological%20trauma%20associated%20with%20pelvic%20fractures.pdf>)
-- [EAU Guidelines on Urological Trauma · Bladder trauma and retrograde cystography](<https://uroweb.org/guidelines/urological-trauma/chapter/urogenital-trauma-guidelines>)
+- [EAU Guidelines on Urological Trauma · Bladder and urethral trauma](<https://uroweb.org/guidelines/urological-trauma/chapter/urogenital-trauma-guidelines>)
 - [WSES · Pelvic trauma, preperitoneal packing and mechanical stabilisation](<https://pmc.ncbi.nlm.nih.gov/articles/PMC5241998/>)
 
 </details>
@@ -2048,7 +2055,7 @@ Related protocol — Multimodal postoperative analgesia
 
 **Initial assessment**
 
-After release start rhythm monitoring. Check K⁺, glucose, acid–base status, CK and creatinine immediately and measure urine output hourly.
+If feasible start rhythm monitoring before release without delaying rescue. After release check K⁺, glucose, acid–base status, CK and creatinine immediately and measure urine output hourly.
 
 **Management**
 
@@ -2188,7 +2195,7 @@ Related protocol — Necrotising soft-tissue infection
 - [IDSA · Adult doses, Table 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
 - [CDC · Type II necrotizing fasciitis](<https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/necrotizing-fasciitis.html>)
 - [Piperacillin/tazobactam · Prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2cd82553-79dc-45f0-9755-2c08df524ed5>)
-- [Linezolid · Contraindications and interactions](<https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3d630d3d-510d-43a4-8703-8b6234831564>)
+- [Linezolid · Contraindications and interactions](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3d630d3d-510d-43a4-8703-8b6234831564>)
 - [Clindamycin IV · Prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7a6967b3-5563-4bed-9eee-d400f800e799>)
 - [Practical review of necrotizing fasciitis](<https://pmc.ncbi.nlm.nih.gov/articles/PMC10798703/>)
 - [Functional limitation after necrotizing soft tissue infection](<https://pmc.ncbi.nlm.nih.gov/articles/PMC3042352/>)
@@ -2365,6 +2372,7 @@ Related protocol — Hip fracture · older adults
 - [Injury · Occult femoral neck fractures and CT sensitivity](<https://pubmed.ncbi.nlm.nih.gov/27771042/>)
 - [Posterior tilt and fixation failure in Garden I–II fractures · Cohort meta-analysis (2023)](<https://pubmed.ncbi.nlm.nih.gov/36947312/>)
 - [Association of Anaesthetists, BOA and BGS · Cemented hemiarthroplasty safety guideline](<https://pmc.ncbi.nlm.nih.gov/articles/PMC6681143/>)
+- [Pauyo et al. · Femoral neck fractures in the young patient, critical review](<https://pmc.ncbi.nlm.nih.gov/articles/PMC4095012/>)
 
 </details>
 
@@ -2612,6 +2620,7 @@ Related protocol — Multimodal postoperative analgesia
 - [Li et al. · Radial nerve localisation, Figs. 1–3](<https://link.springer.com/article/10.1186/s12891-021-04954-7>)
 - [AO · Distal third humeral shaft plating, aftercare and radial nerve considerations](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/humeral-shaft/multifragmentary-fracture-fragmentary-segment/orif-plate-fixation-distal-1-3>)
 - [AO Surgery Reference · Neurovascular injuries of the humeral shaft](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/humeral-shaft/further-reading/neurovascular-injuries>)
+- [BOASt · Peripheral nerve injury, standards 5–7 (2021)](<https://www.boa.ac.uk/resource/boast-peripheral-nerve-injury.html>)
 
 </details>
 
@@ -2708,6 +2717,7 @@ Related protocol — Multimodal postoperative analgesia
 - [AO Surgery Reference · Anterolateral and extended approach](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-tibia/approach/anterolateral-and-extended-anterolateral-approach-to-proximal-tibia>)
 - [EFORT Open Reviews · Complications of tibial plateau fracture surgery](<https://pmc.ncbi.nlm.nih.gov/articles/PMC9458943/>)
 - [Frosch et al. · Stepwise extension of exposure, Figs. 1 and 4](<https://link.springer.com/article/10.1007/s00068-020-01422-0>)
+- [BOASt · Diagnosis and management of compartment syndrome of the extremities](<https://www.boa.ac.uk/resource/boast-10-pdf.html>)
 
 </details>
 
@@ -2812,6 +2822,7 @@ Related protocol — Multimodal postoperative analgesia
 - [Feng et al. · Sinus tarsi plate fixation, Fig. 2](<https://link.springer.com/article/10.1186/s12891-016-1122-8>)
 - [Eltabbaa et al. · Elevation of the posterior facet, Fig. 2](<https://link.springer.com/article/10.1186/s10195-022-00680-5>)
 - [Bahaeddini et al. · Subchondral lag screws, Fig. 1](<https://link.springer.com/article/10.1186/s12891-024-07873-5>)
+- [BOASt · Open fractures, hindfoot injuries](<https://www.boa.ac.uk/resource/boast-4-pdf.html>)
 
 </details>
 
@@ -2863,6 +2874,7 @@ Related protocol — Multimodal postoperative analgesia
 - [Wong et al. · Bennett fracture, Fig. 7](<https://link.springer.com/article/10.1186/s12245-015-0075-2>)
 - [Yin et al. · Accuracy of fluoroscopy in Bennett fractures, Fig. 2](<https://link.springer.com/article/10.1186/s12891-020-03867-1>)
 - [Wang et al. · K-wire fixation of first metacarpal base fractures, Fig. 1](<https://link.springer.com/article/10.1186/s13018-021-02600-5>)
+- [J Hand Surg Am · Bennett fractures, biomechanical model and ligamentous anatomy](<https://pubmed.ncbi.nlm.nih.gov/29891266/>)
 
 </details>
 

@@ -292,7 +292,7 @@
 
 #### § 5 · Деескалація, тривалість і супресивна терапія
 
-За збереженого імплантата й чутливого стафілокока вводьте рифампіцин до комбінованої схеми лише після закриття рани, припинення виділень і видалення дренажів. Перевірте взаємодії, зокрема з антикоагулянтами.
+За збереженого імплантата й чутливого стафілокока вводьте рифампіцин до комбінованої схеми лише після закриття рани, припинення виділень і видалення дренажів. Монотерапія рифампіцином швидко зумовлює резистентність. Перевірте взаємодії, зокрема з антикоагулянтами, і вихідні печінкові проби.
 
 [FRI Consensus Group · Systemic antimicrobial therapy](<https://pmc.ncbi.nlm.nih.gov/articles/PMC6903362/>) · [BOAST · Fracture-related infections](<https://www.boa.ac.uk/resource/boast-fracture-related-infections.html>) · [Duration of antibiotic therapy in FRI · Comparison of 6, 12 and 24 weeks](<https://pubmed.ncbi.nlm.nih.gov/39249520/>) · [EN](#en-fri-5)
 
@@ -522,9 +522,9 @@
 
 #### § 3 · Супутні урогенітальні та аноректальні ушкодження
 
-Кров із зовнішнього отвору сечівника, промежинна гематома або затримка сечі потребують оцінки уретри. Уникайте повторних сліпих спроб катетеризації. При опорі припиніть маніпуляцію й терміново узгодьте уретрографію та спосіб відведення сечі з урологом.
+Кров із зовнішнього отвору сечівника, промежинна гематома або затримка сечі потребують оцінки уретри. Уникайте повторних сліпих спроб катетеризації. Якщо катетер не проходить або з нього виділяється лише кров, не роздувайте балон. Негайно залучіть уролога й узгодьте відведення сечі. Після стабілізації в чоловіків виконайте ретроґрадну уретрографію або гнучку цистоуретроскопію. У жінок за підозри на травму уретри показані цистоуретроскопія та вагіноскопія.
 
-[BOAST · Management of patients with pelvic fractures](<https://www.boa.ac.uk/resource/boast-3-pdf.html>) · [BOASt · Urological trauma with pelvic fractures](<https://www.boa.ac.uk/static/86c72eff-26aa-4cec-98d1e85cda3dac6c/bcdaeccf-0cff-4da8-bca1b9519b3a542d/the%20management%20of%20urological%20trauma%20associated%20with%20pelvic%20fractures.pdf>) · [NICE NG37 · Complex fractures, § 1.2](<https://www.nice.org.uk/guidance/ng37/chapter/recommendations>) · [EAU Guidelines on Urological Trauma · Bladder trauma and retrograde cystography](<https://uroweb.org/guidelines/urological-trauma/chapter/urogenital-trauma-guidelines>) · [EN](#en-pelvis-3)
+[BOAST · Management of patients with pelvic fractures](<https://www.boa.ac.uk/resource/boast-3-pdf.html>) · [BOASt · Urological trauma with pelvic fractures](<https://www.boa.ac.uk/static/86c72eff-26aa-4cec-98d1e85cda3dac6c/bcdaeccf-0cff-4da8-bca1b9519b3a542d/the%20management%20of%20urological%20trauma%20associated%20with%20pelvic%20fractures.pdf>) · [NICE NG37 · Complex fractures, § 1.2](<https://www.nice.org.uk/guidance/ng37/chapter/recommendations>) · [EAU Guidelines on Urological Trauma · Bladder and urethral trauma](<https://uroweb.org/guidelines/urological-trauma/chapter/urogenital-trauma-guidelines>) · [EN](#en-pelvis-3)
 
 <a id="uk-pelvis-5"></a>
 
@@ -636,7 +636,7 @@
 
 #### § 5 · Емпірична схема, деескалація та пероральна терапія
 
-За високої клінічної ймовірности й негативного посіву на 7-му добу узгодьте з лабораторією продовження інкубації до 10–14 діб. Після попередньої антибіотикотерапії розгляньте ПЛР синовіяльної рідини.
+За високої клінічної ймовірности й негативного посіву на 7-му добу узгодьте з лабораторією продовження інкубації до 10–14 діб. За попередньої антибіотикотерапії, підозри на збудника, який складно культивувати, або негативного посіву при високій клінічній підозрі скеруйте синовіяльну рідину на ПЛР.
 
 [EBJIS · SANJO guideline (2023)](<https://jbji.copernicus.org/articles/8/29/2023/>) · [Co-amoxiclav IV · SmPC §§ 4.1–4.3](<https://www.medicines.org.uk/emc/product/11108/smpc>) · [EN](#en-septic-joint-5)
 
@@ -716,7 +716,7 @@
 
 До першої дози візьміть гемокультури, якщо це не затримує терапії. З операційної передайте глибоку тканину з активного краю для мікроскопії й посіву. Поверхневий мазок непридатний для звуження спектра лікування фасціїту.
 
-[IDSA · Skin and soft tissue infections (2014)](<https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/>) · [WSES and partner societies · Global pathways, p. 18](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8761341/>) · [CDC · Type II necrotizing fasciitis](<https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/necrotizing-fasciitis.html>) · [EN](#en-nsti-3)
+[IDSA · Skin and soft tissue infections (2014)](<https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/>) · [WSES and partner societies · Global pathways, p. 18](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8761341/>) · [CDC · Type II necrotizing fasciitis](<https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/necrotizing-fasciitis.html>) · [Piperacillin/tazobactam · Prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2cd82553-79dc-45f0-9755-2c08df524ed5>) · [Linezolid · Contraindications and interactions](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3d630d3d-510d-43a4-8703-8b6234831564>) · [EN](#en-nsti-3)
 
 <a id="uk-nsti-5"></a>
 
@@ -732,7 +732,7 @@
 
 Перед деескалацією перевірте всі глибокі зразки на змішану флору. Кліндаміцин пригнічує синтез токсинів. Через можливу резистентність стрептокока збережіть активний β-лактам у цільовій комбінації.
 
-[IDSA · Skin and soft tissue infections (2014)](<https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/>) · [CDC · Type II necrotizing fasciitis](<https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/necrotizing-fasciitis.html>) · [EN](#en-nsti-6)
+[IDSA · Skin and soft tissue infections (2014)](<https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/>) · [IDSA · Adult doses, Table 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>) · [CDC · Type II necrotizing fasciitis](<https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/necrotizing-fasciitis.html>) · [Clindamycin IV · Prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7a6967b3-5563-4bed-9eee-d400f800e799>) · [EN](#en-nsti-6)
 
 <a id="uk-nsti-7"></a>
 
@@ -822,9 +822,9 @@
 
 #### § 1 · Гіпотензія після спінальної травми. Крововтрата й нейрогенний шок
 
-Нейрогенний шок зумовлений втратою симпатичного тонусу. Спінальний шок проявляється пригніченням рефлексів нижче рівня ушкодження. Арефлексія сама по собі не пояснює гіпотензії. Фіксуйте динаміку гемодинаміки й неврологічного статусу окремо.
+За NICE NG41 не застосовуйте метилпреднізолон для нейропротекції в гострому періоді травми спинного мозку.
 
-[BOASt · Traumatic spinal cord injury (2022)](<https://www.boa.ac.uk/resource/boast-the-management-of-traumatic-spinal-cord-injury.html>) · [Critical care after spinal cord injury (2021)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8074850/>) · [ISNCSCI · International Standards, revised 2019](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8152171/>) · [EN](#en-spine-1)
+[NICE · NG41, sections 1.1 and 1.5–1.6](<https://www.nice.org.uk/guidance/ng41/chapter/Recommendations>) · [BOASt · Traumatic spinal cord injury (2022)](<https://www.boa.ac.uk/resource/boast-the-management-of-traumatic-spinal-cord-injury.html>) · [Critical care after spinal cord injury (2021)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8074850/>) · [ISNCSCI · International Standards, revised 2019](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8152171/>) · [EN](#en-spine-1)
 
 <a id="uk-spine-4"></a>
 
@@ -1362,7 +1362,7 @@
 
 Оцініть не лише положення долонно-ліктьового фраґмента, а й центрування основи діяфізарного фраґмента на кістці-трапеції. Звуження першого міжпальцевого проміжку обмежує захоплення навіть за малого видимого суглобового дефекту.
 
-[AO Surgery Reference · Bennett fracture, closed reduction and splinting](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/thumb/metacarpal-proximal-partial-articular/closed-reduction-splinting>) · [Base of thumb fractures · Anatomy, classification and management](<https://pmc.ncbi.nlm.nih.gov/articles/PMC11785513/>) · [EN](#en-bennett-1)
+[AO Surgery Reference · Bennett fracture, closed reduction and splinting](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/thumb/metacarpal-proximal-partial-articular/closed-reduction-splinting>) · [Base of thumb fractures · Anatomy, classification and management](<https://pmc.ncbi.nlm.nih.gov/articles/PMC11785513/>) · [J Hand Surg Am · Bennett fractures, biomechanical model and ligamentous anatomy](<https://pubmed.ncbi.nlm.nih.gov/29891266/>) · [EN](#en-bennett-1)
 
 <a id="uk-bennett-3"></a>
 
@@ -1712,7 +1712,7 @@ Compare specimen sites, species and susceptibility phenotypes. Multiple aliquots
 
 #### § 5 · De-escalation, treatment duration and suppression
 
-For susceptible staphylococci with retained hardware, add rifampicin to an active companion agent only once the wound has sealed, drainage has stopped and drains are out. Check interactions, particularly with anticoagulants.
+For susceptible staphylococci with retained hardware, add rifampicin to an active companion agent only once the wound has sealed, drainage has stopped and drains are out. Avoid rifampicin monotherapy because resistance develops rapidly. Check interactions, particularly with anticoagulants, and obtain baseline liver tests.
 
 [FRI Consensus Group · Systemic antimicrobial therapy](<https://pmc.ncbi.nlm.nih.gov/articles/PMC6903362/>) · [BOAST · Fracture-related infections](<https://www.boa.ac.uk/resource/boast-fracture-related-infections.html>) · [Duration of antibiotic therapy in FRI · Comparison of 6, 12 and 24 weeks](<https://pubmed.ncbi.nlm.nih.gov/39249520/>) · [УКР](#uk-fri-5)
 
@@ -1942,9 +1942,9 @@ After transfer to the stretcher verify that the binder has not migrated onto the
 
 #### § 3 · Associated genitourinary and anorectal injuries
 
-Blood at the urethral meatus, perineal haematoma or retention warrants assessment for urethral injury. Avoid repeated blind catheter attempts. Stop at resistance and urgently plan urethrography and urinary diversion with urology.
+Blood at the urethral meatus, perineal haematoma or retention warrants assessment for urethral injury. Avoid repeated blind catheter attempts. If the catheter will not pass or drains only blood, do not inflate the balloon. Involve urology immediately and agree on urinary drainage. Once stable, investigate men with retrograde urethrography or flexible cystourethroscopy. In women with suspected urethral injury use cystourethroscopy and vaginoscopy.
 
-[BOAST · Management of patients with pelvic fractures](<https://www.boa.ac.uk/resource/boast-3-pdf.html>) · [BOASt · Urological trauma with pelvic fractures](<https://www.boa.ac.uk/static/86c72eff-26aa-4cec-98d1e85cda3dac6c/bcdaeccf-0cff-4da8-bca1b9519b3a542d/the%20management%20of%20urological%20trauma%20associated%20with%20pelvic%20fractures.pdf>) · [NICE NG37 · Complex fractures, § 1.2](<https://www.nice.org.uk/guidance/ng37/chapter/recommendations>) · [EAU Guidelines on Urological Trauma · Bladder trauma and retrograde cystography](<https://uroweb.org/guidelines/urological-trauma/chapter/urogenital-trauma-guidelines>) · [УКР](#uk-pelvis-3)
+[BOAST · Management of patients with pelvic fractures](<https://www.boa.ac.uk/resource/boast-3-pdf.html>) · [BOASt · Urological trauma with pelvic fractures](<https://www.boa.ac.uk/static/86c72eff-26aa-4cec-98d1e85cda3dac6c/bcdaeccf-0cff-4da8-bca1b9519b3a542d/the%20management%20of%20urological%20trauma%20associated%20with%20pelvic%20fractures.pdf>) · [NICE NG37 · Complex fractures, § 1.2](<https://www.nice.org.uk/guidance/ng37/chapter/recommendations>) · [EAU Guidelines on Urological Trauma · Bladder and urethral trauma](<https://uroweb.org/guidelines/urological-trauma/chapter/urogenital-trauma-guidelines>) · [УКР](#uk-pelvis-3)
 
 <a id="en-pelvis-5"></a>
 
@@ -2056,7 +2056,7 @@ If the tip is intra-articular, check whether the bevel abuts synovium. Repositio
 
 #### § 5 · Empirical treatment, de-escalation and oral switch
 
-With strong suspicion and negative cultures at day 7, request prolonged incubation for up to 10–14 days. Consider synovial fluid PCR after prior antibiotic exposure.
+With strong suspicion and negative cultures at day 7, request prolonged incubation for up to 10–14 days. Request synovial fluid PCR after prior antibiotic exposure, for suspected fastidious pathogens or when cultures are negative despite strong clinical suspicion.
 
 [EBJIS · SANJO guideline (2023)](<https://jbji.copernicus.org/articles/8/29/2023/>) · [Co-amoxiclav IV · SmPC §§ 4.1–4.3](<https://www.medicines.org.uk/emc/product/11108/smpc>) · [УКР](#uk-septic-joint-5)
 
@@ -2136,7 +2136,7 @@ Palpate along the fascial compartment beyond the erythema. Woody induration obsc
 
 Obtain blood cultures before the first dose if this causes no delay. Send deep tissue from the advancing edge for microscopy and culture at operation. Superficial swabs are unreliable for narrowing treatment of fasciitis.
 
-[IDSA · Skin and soft tissue infections (2014)](<https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/>) · [WSES and partner societies · Global pathways, p. 18](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8761341/>) · [CDC · Type II necrotizing fasciitis](<https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/necrotizing-fasciitis.html>) · [УКР](#uk-nsti-3)
+[IDSA · Skin and soft tissue infections (2014)](<https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/>) · [WSES and partner societies · Global pathways, p. 18](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8761341/>) · [CDC · Type II necrotizing fasciitis](<https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/necrotizing-fasciitis.html>) · [Piperacillin/tazobactam · Prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2cd82553-79dc-45f0-9755-2c08df524ed5>) · [Linezolid · Contraindications and interactions](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3d630d3d-510d-43a4-8703-8b6234831564>) · [УКР](#uk-nsti-3)
 
 <a id="en-nsti-5"></a>
 
@@ -2152,7 +2152,7 @@ After excision trend vasopressor requirements, perfusion and spread beyond the i
 
 Review all deep samples for mixed growth before narrowing therapy. Clindamycin suppresses toxin production. Retain an active beta-lactam in the directed combination because streptococcal clindamycin resistance can occur.
 
-[IDSA · Skin and soft tissue infections (2014)](<https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/>) · [CDC · Type II necrotizing fasciitis](<https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/necrotizing-fasciitis.html>) · [УКР](#uk-nsti-6)
+[IDSA · Skin and soft tissue infections (2014)](<https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/>) · [IDSA · Adult doses, Table 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>) · [CDC · Type II necrotizing fasciitis](<https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/necrotizing-fasciitis.html>) · [Clindamycin IV · Prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7a6967b3-5563-4bed-9eee-d400f800e799>) · [УКР](#uk-nsti-6)
 
 <a id="en-nsti-7"></a>
 
@@ -2242,9 +2242,9 @@ Record the passive rotation arc within which the head stays centred and the bloc
 
 #### § 1 · Hypotension after spinal trauma. Haemorrhage and neurogenic shock
 
-Loss of sympathetic tone underlies neurogenic shock. Spinal shock suppresses reflexes below the lesion. Areflexia alone does not explain hypotension. Track haemodynamic and neurological changes separately.
+NICE NG41 advises against methylprednisolone for neuroprotection in acute traumatic spinal cord injury.
 
-[BOASt · Traumatic spinal cord injury (2022)](<https://www.boa.ac.uk/resource/boast-the-management-of-traumatic-spinal-cord-injury.html>) · [Critical care after spinal cord injury (2021)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8074850/>) · [ISNCSCI · International Standards, revised 2019](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8152171/>) · [УКР](#uk-spine-1)
+[NICE · NG41, sections 1.1 and 1.5–1.6](<https://www.nice.org.uk/guidance/ng41/chapter/Recommendations>) · [BOASt · Traumatic spinal cord injury (2022)](<https://www.boa.ac.uk/resource/boast-the-management-of-traumatic-spinal-cord-injury.html>) · [Critical care after spinal cord injury (2021)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8074850/>) · [ISNCSCI · International Standards, revised 2019](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8152171/>) · [УКР](#uk-spine-1)
 
 <a id="en-spine-4"></a>
 
@@ -2782,7 +2782,7 @@ After removing retractors reassess wound edges with the ankle in its splinted po
 
 Assess centring of the shaft-bearing fragment on the trapezium as well as the small palmar fragment. First web narrowing compromises grasp even with a small apparent articular defect.
 
-[AO Surgery Reference · Bennett fracture, closed reduction and splinting](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/thumb/metacarpal-proximal-partial-articular/closed-reduction-splinting>) · [Base of thumb fractures · Anatomy, classification and management](<https://pmc.ncbi.nlm.nih.gov/articles/PMC11785513/>) · [УКР](#uk-bennett-1)
+[AO Surgery Reference · Bennett fracture, closed reduction and splinting](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/thumb/metacarpal-proximal-partial-articular/closed-reduction-splinting>) · [Base of thumb fractures · Anatomy, classification and management](<https://pmc.ncbi.nlm.nih.gov/articles/PMC11785513/>) · [J Hand Surg Am · Bennett fractures, biomechanical model and ligamentous anatomy](<https://pubmed.ncbi.nlm.nih.gov/29891266/>) · [УКР](#uk-bennett-1)
 
 <a id="en-bennett-3"></a>
 
