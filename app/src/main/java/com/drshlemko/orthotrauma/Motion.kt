@@ -11,6 +11,46 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
+// Never change the dock targets in the middle of a WebView fling. Schedule
+// only on threshold crossings and reuse the same Runnable across frames.
+internal class SettledAction {
+    private var last = 0L
+    private var current = false
+    private var target = false
+    private var pending = false
+    fun move(visible: Boolean, now: Long): Boolean {
+        last = now
+        target = visible
+        if (pending || current == visible) return false
+        pending = true
+        return true
+    }
+    fun remaining(now: Long): Long {
+        if (target == current || now - last >= 120L) {
+            pending = false
+            return 0L
+        }
+        return 120L - (now - last)
+    }
+    fun commit(): Boolean {
+        current = target
+        return current
+    }
+}
+
+internal class WebScrollAction(private val owner: android.view.View, private val show: (Boolean) -> Unit) : Runnable {
+    private val state = SettledAction()
+    fun moved(y: Int) {
+        if (state.move(y > owner.height / 2, android.os.SystemClock.uptimeMillis()))
+            owner.postDelayed(this, 120L)
+    }
+    override fun run() {
+        if (!owner.isAttachedToWindow) return
+        val delay = state.remaining(android.os.SystemClock.uptimeMillis())
+        if (delay > 0L) owner.postDelayed(this, delay) else show(state.commit())
+    }
+}
+
 internal fun preferredHz(rates: List<Float>): Float =
     rates.filter { it.isFinite() && it in 60f..120.5f }.maxOrNull()?.takeIf { it > 61f } ?: 0f
 
@@ -143,7 +183,9 @@ internal fun MotionSettings(uk: Boolean, sample: FrameSample) {
                  else if (uk) "Виміряти кадри" else "Measure frames")
         }
         if (sample.result.isNotEmpty()) {
-            Text(sample.result, style = MaterialTheme.typography.titleMedium)
+            androidx.compose.foundation.text.selection.SelectionContainer {
+                Text(sample.result, style = MaterialTheme.typography.titleMedium)
+            }
             Text(if (uk) "Запізнілі кадри / виміряні · найдовший кадр · Δ пропущені звіти. p95 — час для 95% кадрів. Частка до 8,33 мс показує запас часу для 120 Гц. UI — підготовка кадру. Render — синхронізація, команди малювання й обмін буферів. Значення не підсумовують."
                  else "Late / measured frames · longest frame · Δ missed reports. p95 is the 95th percentile. The share within 8.33 ms reflects the 120 Hz time budget. UI covers input through drawing. Render covers sync, commands and buffer swap. These percentiles are not additive.",
                  style = MaterialTheme.typography.bodySmall)

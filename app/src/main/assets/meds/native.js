@@ -100,8 +100,10 @@ function paintMeds(change){
  const row=anchor && [...host.querySelectorAll('.native-results > .rx-row')].find(a=>a.hash===anchor.row);
  window.scrollTo(0,row?scrollY+row.getBoundingClientRect().top-anchor.top:offset);
  if(change && allowMotion()){
-  host.firstElementChild.animate([{opacity:.72,transform:'translateY(6px)'},{opacity:1,transform:'none'}],
-   {duration:180,easing:'cubic-bezier(0,0,.2,1)'});
+  // Keep document tiles opaque. Translating the viewport avoids an alpha
+  // surface for the full result list, even when a deep item is restored.
+  host.animate([{transform:'translateY(9px)'},{transform:'none'}],
+   {duration:160,easing:'cubic-bezier(0,0,.2,1)'});
  }
 }
 window.addEventListener('hashchange',paintMeds);

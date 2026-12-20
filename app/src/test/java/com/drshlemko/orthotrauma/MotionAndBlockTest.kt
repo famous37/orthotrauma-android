@@ -4,6 +4,23 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class MotionAndBlockTest {
+    @Test fun keepWebDockStableDuringFling() {
+        val action = SettledAction()
+        assertFalse(action.move(false, 0))
+        assertTrue(action.move(true, 5))
+        assertFalse(action.move(true, 118))
+        assertEquals(113L, action.remaining(125))
+        assertEquals(0L, action.remaining(238))
+        assertTrue(action.commit())
+        assertTrue(action.move(false, 300))
+        assertFalse(action.move(true, 340))
+        assertEquals(0L, action.remaining(420))
+        assertTrue(action.commit())
+        assertTrue(action.move(false, 450))
+        assertEquals(0L, action.remaining(571))
+        assertFalse(action.commit())
+    }
+
     @Test fun supportedDisplayRates() {
         assertEquals(120f,preferredHz(listOf(60f,90f,120f,144f)),0f)
         assertEquals(119.88f,preferredHz(listOf(59.94f,119.88f)),0f)

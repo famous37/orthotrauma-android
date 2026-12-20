@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.webkit.WebViewAssetLoader
 
@@ -34,9 +35,10 @@ internal class MedicationNavigation {
     fun attach(view: WebView) {
         active = view
         showTop = false
-        view.setOnScrollChangeListener { v, _, y, _, _ ->
-            if (active === v) showTop = y > v.height / 2
+        val action = WebScrollAction(view) { visible ->
+            if (active === view) showTop = visible
         }
+        view.setOnScrollChangeListener { _, _, y, _, _ -> action.moved(y) }
     }
 
     fun detach(view: WebView) {
@@ -78,6 +80,9 @@ internal fun MedicationScreen(navigation: MedicationNavigation, lang: String, pa
     LaunchedEffect(reader, top, bottom) {
         reader?.evaluateJavascript(applyInsets, null)
     }
+    // The document is opaque. Only the floating Compose controls above it
+    // are translucent. Keep the same colour while the first tile loads.
+    val sheetColor = androidx.compose.material3.MaterialTheme.colorScheme.background.toArgb()
     key(lang, palette, entry, origin) {
         AndroidView(modifier = Modifier.fillMaxSize().padding(
             start = insets.calculateStartPadding(direction), end = insets.calculateEndPadding(direction)).imePadding(),
@@ -88,7 +93,7 @@ internal fun MedicationScreen(navigation: MedicationNavigation, lang: String, pa
                     preferSmoothMotion()
                     reader = this
                     navigation.attach(this)
-                    setBackgroundColor(android.graphics.Color.TRANSPARENT)
+                    setBackgroundColor(sheetColor)
                     isVerticalScrollBarEnabled = false
                     isSaveEnabled = false
                     settings.apply {

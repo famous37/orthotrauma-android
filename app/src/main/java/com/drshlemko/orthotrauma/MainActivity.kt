@@ -712,8 +712,11 @@ private val sections=listOf(
       }
       false
      }
+     val scrollAction = WebScrollAction(this) { visible ->
+      if (web === this) webScrolled = visible
+     }
      setOnScrollChangeListener{v,_,y,_,_->
-      if (web === v) webScrolled=y > v.height/2
+      scrollAction.moved(y)
       if(articlePage && web === v && !full && !moreMenu) motion.scrolled(y)?.let { dockVisible=it }
      }
      CookieManager.getInstance().setAcceptThirdPartyCookies(this,false)

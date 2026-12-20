@@ -27,6 +27,8 @@ def assess(label,raw):
     data = {'samples':len(rows)}
     match = re.search(r'^Janky frames: (\d+)',raw,re.M)
     if match: data['janky']=int(match[1])
+    total = re.search(r'^Total frames rendered: (\d+)',raw,re.M)
+    if total: data['rendered']=int(total[1])  # histogram and detail buffer need not match
     for name,start,end in [
         ('ui','HandleInputStart','SyncQueued'),
         ('sync_wait','SyncQueued','SyncStart'),
@@ -99,13 +101,13 @@ def compare():
     shell('cmd','uimode','night','no')
     (OUT/'graphics.txt').write_text('\n'.join(x for x in shell('dumpsys','SurfaceFlinger').splitlines()
                                      if any(k in x for k in ['GLES:', 'SwiftShader','refreshRate=']))[:4000])
-    for label,folder in [('144','previous'),('145','candidate')]:
+    for label,folder in [('144','previous'),('146','candidate')]:
         apk,=Path(folder).glob('*.apk')
         print(adb('install','-r',str(apk)))
         launch()
         nodes=tourniquet()
         profile(label+'-tq',nodes)
-        if label=='145':
+        if label=='146':
             trace(nodes)
         tap('Шкали й калькулятори','content-desc')
         nodes=wait_for('calculator list',lambda n:find(n,'Клінічні калькулятори') is not None)
@@ -121,7 +123,7 @@ def compare():
     shell('wm','density','216')
     time.sleep(2)
     launch()
-    profile('145-tq-quarter-pixels',tourniquet())
+    profile('146-tq-quarter-pixels',tourniquet())
     print('PASS paired scroll comparison and pixel workload control',flush=True)
 
 if __name__=='__main__':

@@ -17,7 +17,7 @@ html[data-theme=amoled] {
   --bg:#000;--surface:#0a1219;--panel:#13242e;--tint:#11272b;
   --card-edge:#263942;--highlight:#103731
 }
-body{margin:0;padding:12px clamp(12px,4.1vw,18px);color:var(--text);background:var(--bg)}
+body{margin:0;padding:12px clamp(12px,4.1vw,18px);color:var(--text)}
 @media(max-width:360px){body{padding-inline:12px}}
 
 /* Insets belong to the scrollable document. Keep focus and deep links clear. */
