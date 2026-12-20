@@ -319,7 +319,17 @@ async function exercise(browser,url,standalone){
     assert.equal(await page.locator('.comparison').count(),0);
     await nav('settings');
     await page.locator('input[type=range]').press('End');
-    await page.selectOption('main select','amoled');
+    assert.equal(await page.locator('.theme-choices input').count(),4);
+    assert.equal(await page.locator('.text-scale button').last().isDisabled(),true);
+    await click('.text-scale button:first-child');
+    assert.equal(await page.textContent('main output'),'125%');
+    await click('.text-scale button:last-child');
+    assert.equal(await page.textContent('main output'),'130%');
+    for(const theme of ['dark','light','system','amoled']){
+      await page.check('.theme-choices input[value="'+theme+'"]');
+      assert.equal(await page.locator('.theme-choices input:checked').count(),1);
+      if(theme!=='system')assert.equal(await page.getAttribute('html','data-theme'),theme);
+    }
     await width();
     await nav('home');await search('');await width();
     await page.waitForSelector('a[href="#article/open-fracture"]');

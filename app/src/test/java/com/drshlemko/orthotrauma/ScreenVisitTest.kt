@@ -38,7 +38,8 @@ class ScreenVisitTest {
     }
     @Test fun themeSamplesRespondToTextScaleAndWindowWidth() {
         assertEquals(1,appearanceColumns(258f,19.5f))
-        assertEquals(2,appearanceColumns(326f,15f))
+        assertEquals(2,appearanceColumns(326f,19.5f))
+        assertEquals(1,appearanceColumns(326f,26f))
         assertEquals(4,appearanceColumns(706f,19.5f))
     }
     @Test fun textStepsReachBothEndsAndStayInBounds() {

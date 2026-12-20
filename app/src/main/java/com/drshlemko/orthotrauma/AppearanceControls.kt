@@ -24,7 +24,7 @@ import androidx.compose.ui.unit.sp
 import kotlin.math.roundToInt
 
 internal fun appearanceColumns(width: Float, labelSize: Float): Int {
-    val cell = 64f + labelSize * 5.25f
+    val cell = 45f + labelSize * 4.85f
     return when {
         width >= cell * 4 + 24 -> 4
         width >= cell * 2 + 8 -> 2
@@ -63,12 +63,14 @@ internal fun ThemeChoices(uk: Boolean, current: String, dark: Boolean, onChange:
         "amoled" to "AMOLED"
     )
     OrthoCard {
-        Row(verticalAlignment=Alignment.CenterVertically, horizontalArrangement=Arrangement.spacedBy(10.dp)) {
+        Row(Modifier.heightIn(min=30.dp), verticalAlignment=Alignment.CenterVertically, horizontalArrangement=Arrangement.spacedBy(10.dp)) {
             OrthoIcon(if (dark) R.drawable.ic_moon else R.drawable.ic_sun, null, tint=colors.primary)
             Text(if (uk) "Оформлення" else "Appearance", style=type.titleMedium, color=colors.primary)
         }
         BoxWithConstraints(Modifier.fillMaxWidth()) {
-            val size = with(LocalDensity.current) { type.labelLarge.fontSize.toDp().value }
+            // Budget for the highest in-app size so dragging the slider never adds a row.
+            // System font scaling still changes the column count.
+            val size = with(LocalDensity.current) { 19.5.sp.toDp().value }
             val count = appearanceColumns(maxWidth.value, size)
             Column(Modifier.selectableGroup(), verticalArrangement=Arrangement.spacedBy(8.dp)) {
                 choices.chunked(count).forEach { options ->
@@ -82,9 +84,9 @@ internal fun ThemeChoices(uk: Boolean, current: String, dark: Boolean, onChange:
                                 .border(if (active) 2.dp else 1.dp,
                                     if (active) colors.primary else colors.outline.copy(alpha=.45f), shape)
                                 .selectable(active, role=Role.RadioButton) { onChange(id) }
-                                .padding(horizontal=12.dp, vertical=9.dp),
+                                .padding(horizontal=8.dp, vertical=9.dp),
                                 verticalAlignment=Alignment.CenterVertically,
-                                horizontalArrangement=Arrangement.spacedBy(9.dp)) {
+                                horizontalArrangement=Arrangement.spacedBy(7.dp)) {
                                 ThemeSample(id)
                                 Text(title, style=type.labelLarge,
                                     color=if (active) colors.primary else colors.onSurface,
@@ -115,7 +117,7 @@ internal fun TextScaleControls(uk: Boolean, percent: Int, onChange: (Int) -> Uni
         }
     }
     OrthoCard {
-        Row(Modifier.fillMaxWidth(), verticalAlignment=Alignment.CenterVertically,
+        Row(Modifier.fillMaxWidth().heightIn(min=30.dp), verticalAlignment=Alignment.CenterVertically,
             horizontalArrangement=Arrangement.spacedBy(10.dp)) {
             Text(label, Modifier.weight(1f), style=type.titleMedium, color=colors.primary)
             Text("$percent%", color=colors.primary, style=type.titleMedium)

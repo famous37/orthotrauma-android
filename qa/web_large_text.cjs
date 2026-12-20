@@ -15,7 +15,8 @@ const url=pathToFileURL(path.resolve('browser/OrthoTrauma-1.3.0-offline.html')).
    await page.evaluate(()=>{location.hash='settings'});
    await page.waitForSelector('input[type=range]');
    await page.locator('input[type=range]').press('End');
-   await page.selectOption('main select',width===412?'amoled':width===844?'dark':'light');
+   const theme=width===412?'amoled':width===844?'dark':'light';
+   await page.check('.theme-choices input[value="'+theme+'"]');
    assert.equal(await page.locator('input[type=range]').inputValue(),'130');
    for (const route of ['home','atlas','atlas/garden','atlas/gartland','duty','exam','calculators','library','saved','settings']){
     await page.evaluate(route=>new Promise(resolve=>{addEventListener('hashchange',()=>requestAnimationFrame(()=>resolve()),{once:true});location.hash=route}),route);

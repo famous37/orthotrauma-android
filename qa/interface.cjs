@@ -112,6 +112,29 @@ async function exercise(page,width,height,capture) {
   await page.waitForSelector('body.dock-away');
   await settle();
   await capture('reading');
+  if(width===390){
+    // Open Settings after a short reverse scroll and resize the text. Restore
+    // the same diagram below the expanded controls, independent of pixel offset.
+    await page.evaluate(()=>scrollBy(0,-80));
+    await page.waitForSelector('body:not(.dock-away)');
+    await settle();
+    const size=await page.evaluate(()=>document.documentElement.style.fontSize);
+    await page.click('#actions');await page.click('#options a');
+    await page.locator('.text-scale input').press('End');
+    await page.click('.section-heading .back-link');
+    await page.waitForSelector('.reader-tools');
+    await settle();
+    assert.equal(await page.evaluate(()=>document.documentElement.style.fontSize),'130%');
+    const gap=await page.evaluate(()=>document.querySelector('.guide-plate').getBoundingClientRect().top-
+      document.querySelector('.reader-tools').getBoundingClientRect().bottom);
+    assert.ok(gap>=0 && gap<90,'Diagram obscured or lost after reflow: '+gap);
+    await page.click('#actions');await page.click('#options a');
+    await page.locator('.text-scale + .text-preview + button').click();
+    await page.click('.section-heading .back-link');
+    await page.waitForSelector('.reader-tools');
+    await settle();
+    assert.equal(await page.evaluate(()=>document.documentElement.style.fontSize),size);
+  }
   const plate=page.locator('.plate-open').first();
   for(let run=0;run<2;run++){
     await plate.click();
@@ -168,6 +191,27 @@ async function exercise(page,width,height,capture) {
   await safe('#nav');
 }
 
+async function scaleSweep(page){
+  const report=await page.evaluate(()=>{
+    const range=document.querySelector('.text-scale input');
+    const initial=range.value;
+    const top=[], widths=new Set();
+    const set=value=>{
+      range.value=value;
+      range.dispatchEvent(new Event('input'));
+    };
+    for(let i=85;i<=130;i++){
+      set(i);
+      top.push(range.getBoundingClientRect().top+scrollY);
+      widths.add(getComputedStyle(document.querySelector('.theme-choices')).gridTemplateColumns);
+      if(document.querySelector('output').value!==i+'%')throw new Error('Percentage not updated');
+    }
+    set(initial);
+    return {drift:Math.max(...top)-Math.min(...top),grids:widths.size};
+  });
+  assert.ok(report.drift<=1 && report.grids===1,'Text-size control moved '+JSON.stringify(report));
+}
+
 async function audit(browser,lang,[width,height,font,theme]) {
   const phone = width===390;
   const page = await browser.newPage({viewport:{width,height},offline:true,isMobile:width<900,
@@ -185,7 +229,11 @@ async function audit(browser,lang,[width,height,font,theme]) {
     ...orthoAtlas.systems.map(i=>'atlas/'+i.id), ...orthoLibrary.articles.map(i=>'article/'+i.id)
   ]);
   const capture=async name=>{
-    if(phone)await page.screenshot({path:'review/'+lang+'-'+theme+'-'+name+'.png',animations:'disabled'});
+    const extra=(name==='settings' && [320,768].includes(width)) ||
+      (name==='labels' && width===844) || (name==='atlas' && width===1280);
+    if(phone||extra)await page.screenshot({
+      path:'review/'+lang+'-'+theme+'-'+name+(phone?'':'-'+width)+'.png',animations:'disabled'
+    });
   };
   for(const route of routes){
     const report=await page.evaluate(async route=>{
@@ -212,6 +260,7 @@ async function audit(browser,lang,[width,height,font,theme]) {
     assert.ok(!report.clips.length && report.overflow<=1 && !report.covered && !report.outside,info);
     if(['home','library','website','atlas','calc/gcs','atlas/garden','settings','duty','exam','saved','calculators'].includes(route))
       await capture(route.replace('/','-'));
+    if(route==='settings')await scaleSweep(page);
     if(route==='article/distal-radius'){
       await capture('reader');
       await page.locator('.plate-open').first().click();
@@ -223,7 +272,7 @@ async function audit(browser,lang,[width,height,font,theme]) {
   }
   await exercise(page,width,height,capture);
   assert.deepEqual(errors,[]);
-  console.log('PASS',lang,width,height,font,theme,routes.length,'routes');
+  console.log('PASS',lang,width,height,font,theme,routes.length,'routes, 46 text sizes');
   await page.close();
 }
 (async()=>{

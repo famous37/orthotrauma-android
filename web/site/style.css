@@ -451,11 +451,51 @@ main[data-view=settings] output{margin-left:auto;font-variant-numeric:tabular-nu
 main[data-view=settings] input[type=range]{padding:0;accent-color:var(--accent)}
 main[data-view=settings] .settings-card:last-child button{color:var(--danger)}
 .settings-card{border-radius:var(--radius);background:var(--surface);padding:16px;border:1px solid var(--card-edge);box-shadow:var(--shadow);margin-bottom:12px}
-main[data-view=settings] .settings-card h2{margin:0 0 12px}
+main[data-view=settings] .settings-card h2{margin:0 0 12px;min-height:30px}
 .settings-card p{margin-top:0}
 .settings-card :is(select,button){background:var(--bg)}
 .settings-card button{border-radius:24px;padding-inline:16px}
 .settings-card output{font-weight:700}
+/* The swatches also act as a native keyboard-accessible radio group. */
+/* Base columns on the available width, independent of the live text-size slider. */
+.settings-card{container-type:inline-size}
+.theme-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@container (width < 288px){.theme-choices{grid-template-columns:minmax(0,1fr)}}
+@container (width >= 600px){.theme-choices{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.theme-choices label{
+ display:flex;gap:7px;align-items:center;min-height:var(--target);padding:9px 8px;
+ margin:0;border-radius:16px;background:var(--bg);border:1px solid var(--line);
+ font-size:.94rem;line-height:1.3;font-weight:500;cursor:pointer
+}
+.theme-choices input{
+ flex:none;appearance:none;-webkit-appearance:none;margin:0;padding:0;
+ border:1px solid var(--line);border-radius:50%;width:22px;height:22px;min-height:0;cursor:pointer;
+ background:linear-gradient(to right,#f5f9f8 50%,#101c20 50%)
+}
+.theme-choices input[value=light]{background:linear-gradient(to right,#f5f9f8 50%,#d6ebe5 50%)}
+.theme-choices input[value=dark]{background:linear-gradient(to right,#101c20 50%,#325754 50%)}
+.theme-choices input[value=amoled]{background:#000}
+.theme-choices label:has(:checked){
+ border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);
+ color:var(--accent);font-weight:700;background:var(--highlight)
+}
+.theme-choices label:has(:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.theme-choices input:focus-visible{outline:none}
+@media(forced-colors:active){.theme-choices input{appearance:auto}}
+.text-scale{display:grid;grid-template-columns:var(--target) minmax(0,1fr) var(--target);align-items:center;gap:10px}
+.text-scale button{font-weight:650;font-size:clamp(16px,1.07rem,21px);padding:0;
+ background:var(--highlight);border:0;border-radius:50%;line-height:1}
+.text-scale input{min-width:0;margin:0;cursor:pointer}
+.settings-card button:disabled{opacity:.55;cursor:default}
+.settings-card p.text-preview{margin:12px 0;padding:12px;border-radius:12px;background:var(--panel);line-height:1.5}
+.settings-card .version{color:var(--muted);font-size:.91rem;line-height:1.5}
+.settings-card details{padding:0;margin:0}
+.settings-card summary{display:list-item;padding:12px 0;min-height:var(--target);font-weight:600}
+.settings-card details p{margin:4px 0 14px}
+.settings-card .privacy-link{display:flex;align-items:center;gap:10px;min-height:var(--target);padding:10px 0;text-decoration:none}
+.settings-card .privacy-link span{flex:none}
+.settings-card .clear-saved{border-color:color-mix(in srgb,var(--danger),transparent 54%);margin-top:8px}
+
 main[data-view=duty]>.primary-row{background:var(--highlight);border:0;border-radius:var(--radius)}
 .quick-tools a{padding:13px;overflow-wrap:anywhere;min-width:0}
 .quick-tools small{line-height:1.35}

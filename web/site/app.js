@@ -8,6 +8,8 @@ const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('ortho.'+k))??d}cat
 const put=(k,v)=>{try{localStorage.setItem('ortho.'+k,JSON.stringify(v))}catch{}};
 let lang=get('lang',navigator.language.startsWith('uk')?'uk':'en'),theme=get('theme','system'),font=get('font',100),saved=get('saved',[]),icons=globalThis.orthoIcons||{},active='',draft=[];
 if(!Array.isArray(saved))saved=[];
+if(!['system','light','dark','amoled'].includes(theme))theme='system';
+font=Number.isFinite(font)?Math.max(85,Math.min(130,font)):100;
 if(!['uk','en'].includes(lang))lang='en';
 const t=(uk,en)=>lang==='uk'?uk:en;
 const l=o=>o?.[lang]||'';
@@ -1167,26 +1169,56 @@ function settings(m){
   history.back();
  };
  const card=()=>h('section',null,'settings-card');
- const themeSelect=h('select');
- themeSelect.setAttribute('aria-label',t('Тема','Theme'));
+ const choices=h('div',null,'theme-choices');
+ choices.setAttribute('role','radiogroup');
+ choices.setAttribute('aria-label',t('Тема','Theme'));
+ const themeIcon=()=>image(document.documentElement.dataset.theme==='light'?'ic_sun':'ic_moon');
+ const legend=append(h('h2'),themeIcon(),t('Оформлення','Appearance'));
  for(const [value,label] of [['system',t('Системна','System')],['light',t('Світла','Light')],['dark',t('Темна','Dark')],['amoled','AMOLED']]){
-  const o=h('option',label);
-  o.value=value;o.selected=theme===value;themeSelect.append(o);
+  const choice=h('input');
+  choice.type='radio';choice.name='appearance';choice.value=value;
+  choice.checked=theme===value;
+  choice.onchange=()=>{
+   if(!choice.checked)return;
+   theme=value;put('theme',value);appearance();
+   legend.firstChild.replaceWith(themeIcon());
+  };
+  choices.append(append(h('label'),choice,h('span',label)));
  }
- themeSelect.onchange=()=>{theme=themeSelect.value;put('theme',theme);appearance()};
  const percent=h('output',font+'%');
  const range=h('input');range.type='range';range.min='85';range.max='130';range.value=font;
  range.setAttribute('aria-label',t('Розмір тексту','Text size'));
- range.oninput=()=>{
-  font=Number(range.value);percent.value=font+'%';put('font',font);appearance();
- };
- const reset=button(t('Стандартний розмір','Default size'),()=>{range.value='100';range.oninput()});
+ function setSize(size){
+  font=Math.min(130,Math.max(85,size));
+  put('font',font);appearance();syncSize();
+ }
+ function syncSize(){
+  percent.value=font+'%';range.value=font;
+  range.setAttribute('aria-valuetext',percent.value);
+  smaller.disabled=font<=85;larger.disabled=font>=130;reset.disabled=font===100;
+ }
+ range.oninput=()=>setSize(Number(range.value));
+ const smaller=button('A−',()=>setSize(font-5));
+ const larger=button('A+',()=>setSize(font+5));
+ smaller.setAttribute('aria-label',t('Зменшити текст','Decrease text size'));
+ larger.setAttribute('aria-label',t('Збільшити текст','Increase text size'));
+ const scale=append(h('div',null,'text-scale'),smaller,range,larger);
+ const reset=button(t('Стандартний розмір','Default size'),()=>setSize(100));
+ syncSize();
+ const clear=button(t('Очистити локальні закладки','Clear local bookmarks'),()=>{if(confirm(t('Видалити всі закладки?','Remove all bookmarks?'))){saved=[];put('saved',saved);render()}});
+ clear.className='clear-saved';
+ clear.disabled=saved.length===0;
  const about=append(card(),append(h('h2'),image('ic_info'),t('Про застосунок','About')),
-  h('p','OrthoTrauma 1.3 · '+t('Внутрішнє тестування','Internal testing')+' · Dr. Vasyl Shlemko'),h('p',t('Встановлення: у меню браузера оберіть «Додати на головний екран» або «Встановити застосунок», якщо доступно.','Installation: choose Add to Home Screen or Install App in your browser menu, when available.')),link(t('Політика конфіденційності Android','Android privacy policy'),repo+'/blob/editorial/1.3-illustrated-guides/PRIVACY_POLICY.md'),h('p',t('Налаштування й закладки зберігаються на пристрої. Браузер може кешувати застосунок, калькулятори та статті для роботи без мережі. Дані обчислень і порівняння RUST існують тільки в пам’яті відкритого модуля. Нейроваскулярні огляди зберігаються лише в пам’яті цієї вкладки до очищення або перезавантаження. Відповіді в атласі очищаються при виході з класифікації. Пошук на пристрої працює локально. Кнопка пошуку на drshlemko.com надсилає запит на сайт. Не вводьте ідентифікаційних даних пацієнтів. Зовнішні сайти мають власні політики.','Settings and bookmarks are stored on this device. The browser may cache the app, calculators and articles for offline use. Calculations and RUST comparisons stay in memory only while the tool is open. Neurovascular findings stay in memory in this tab until reset or reload. Atlas answers clear when you leave a classification. Local search runs on the device. Selecting Search drshlemko.com sends your query to the website. Do not enter patient identifiers. External sites have their own policies.')),button(t('Очистити локальні закладки','Clear local bookmarks'),()=>{if(confirm(t('Видалити всі закладки?','Remove all bookmarks?'))){saved=[];put('saved',saved);render()}}));
+  h('p','OrthoTrauma 1.3 · '+t('Внутрішнє тестування','Internal testing'),'version'),
+  h('p','Dr. Vasyl Shlemko','version'),
+  append(h('details'),h('summary',t('Як встановити','Installation')),h('p',t('Встановлення: у меню браузера оберіть «Додати на головний екран» або «Встановити застосунок», якщо доступно.','Installation: choose Add to Home Screen or Install App in your browser menu, when available.'))),
+  append(h('details'),h('summary',t('Зберігання даних','Data storage')),h('p',t('Налаштування й закладки зберігаються на пристрої. Браузер може кешувати застосунок, калькулятори та статті для роботи без мережі. Дані обчислень і порівняння RUST існують тільки в пам’яті відкритого модуля. Нейроваскулярні огляди зберігаються лише в пам’яті цієї вкладки до очищення або перезавантаження. Відповіді в атласі очищаються при виході з класифікації. Пошук на пристрої працює локально. Кнопка пошуку на drshlemko.com надсилає запит на сайт. Не вводьте ідентифікаційних даних пацієнтів. Зовнішні сайти мають власні політики.','Settings and bookmarks are stored on this device. The browser may cache the app, calculators and articles for offline use. Calculations and RUST comparisons stay in memory only while the tool is open. Neurovascular findings stay in memory in this tab until reset or reload. Atlas answers clear when you leave a classification. Local search runs on the device. Selecting Search drshlemko.com sends your query to the website. Do not enter patient identifiers. External sites have their own policies.'))),
+  append(link(t('Політика конфіденційності Android','Android privacy policy'),repo+'/blob/editorial/1.3-illustrated-guides/PRIVACY_POLICY.md','privacy-link'),image('ic_external')),
+  clear);
  append(m,
-  append(card(),append(h('h2'),image('nav_bottom_settings'),t('Оформлення','Appearance')),themeSelect),
-  append(card(),append(h('h2'),t('Розмір тексту','Text size'),percent),range,
-   h('p',t('Оцінка стану пацієнта','Patient assessment')),reset),about);
+  append(card(),legend,choices),
+  append(card(),append(h('h2'),t('Розмір тексту','Text size'),percent),scale,
+   h('p',t('Оцінка стану пацієнта','Patient assessment'),'text-preview'),reset),about);
 }
 
 // Keep the document height independent of the dock. Small reversals are ignored.
