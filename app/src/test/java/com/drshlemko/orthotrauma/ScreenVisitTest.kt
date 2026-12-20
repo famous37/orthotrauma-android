@@ -2,6 +2,7 @@ package com.drshlemko.orthotrauma
 
 import org.junit.Assert.*
 import org.junit.Test
+import androidx.compose.ui.unit.dp
 
 class ScreenVisitTest {
     private fun visit(page: String, from: String = "home", guide: String = "distal-radius",
@@ -25,10 +26,21 @@ class ScreenVisitTest {
         assertEquals(visit("reading"),visit("reading", "web", tool="rust"))
     }
     @Test fun toolActionsKeepTheirTargetSize() {
-        assertFalse(stackedToolTitle(358f,17f,1f,3))
-        assertTrue(stackedToolTitle(230f,17f,1f,3))
-        assertTrue(stackedToolTitle(288f,17f,1f,18))
-        assertTrue(stackedToolTitle(358f,22f,1.4f,4))
+        assertEquals(166.dp, toolLabelSpace(374.dp,0.dp))
+        assertEquals(96.dp, toolLabelSpace(304.dp,0.dp))
+        assertEquals(0.dp, toolLabelSpace(170.dp,0.dp))
+    }
+    @Test fun splitToolKeepsTheCountAndThreeButtonsClearOfTheCamera() {
+        val edge = readerEdge(400.dp,58.dp,184.dp,216.dp)
+        assertEquals(106.dp, toolLabelSpace(384.dp,edge.gap))
+        assertTrue((384.dp-edge.gap)/2f >= 48.dp*3 + 4.dp)
+    }
+    @Test fun cameraFallbackKeepsBothSideAndWideNotchButtonsReachable() {
+        val left = readerEdge(390.dp,40.dp,24.dp,56.dp)
+        assertEquals(104.dp, toolLabelSpace(390.dp-16.dp-left.start,left.gap))
+        val wide = readerEdge(360.dp,44.dp,90.dp,270.dp)
+        assertEquals(44.dp, wide.top)
+        assertEquals(136.dp, toolLabelSpace(344.dp,wide.gap))
     }
     @Test fun newExaminationLeavesReviewMode() {
         val session = DutySession()

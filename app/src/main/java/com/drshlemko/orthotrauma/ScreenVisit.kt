@@ -1,5 +1,8 @@
 package com.drshlemko.orthotrauma
 
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+
 /**
  * Opening settings is a detour inside a single visit. A different tab or target
  * starts a new visit. The key contains only internal screen and catalogue IDs.
@@ -14,10 +17,11 @@ internal fun screenVisit(
     else -> active
 }
 
-// Width inside the form, after the horizontal safe area and the page gutters.
-// Keep space for all three action targets before allowing an inline title.
-internal fun stackedToolTitle(widthDp: Float, titleSp: Float, fontScale: Float, letters: Int): Boolean {
-    val room = widthDp - 3 * 48f - 18f
-    val size = titleSp * fontScale
-    return room < 94f || size > 24f || room < size * letters * .63f
+// Two 2 dp glass insets, 6 dp on either side of the readout, and 48 dp per action.
+// On split displays only Back shares the leading panel with the readout.
+internal fun toolLabelSpace(panelWidth: Dp, cameraGap: Dp): Dp {
+    val split = cameraGap > 0.dp
+    val width = if (split) (panelWidth - cameraGap) / 2f else panelWidth
+    val actions = if (split) 1 else 4
+    return (width - 16.dp - OrthoUi.TouchTarget * actions).coerceAtLeast(0.dp)
 }

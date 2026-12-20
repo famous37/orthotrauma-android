@@ -25,8 +25,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.State
-import androidx.compose.ui.zIndex
-import androidx.compose.ui.unit.IntOffset
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.ui.unit.sp
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -372,107 +371,69 @@ internal fun OfflineReader(
             jump(index)
         }
     }
-    // Only the toolbar moves. The initial brand space belongs to the title item,
-    // so hiding the bars never moves a paragraph or resizes the scroll viewport.
-    val cutout = edge.top
-    val travel = (insets.calculateTopPadding() - cutout).coerceAtLeast(OrthoUi.HeaderHeight)
-    val left = insets.calculateLeftPadding(androidx.compose.ui.unit.LayoutDirection.Ltr)
-    val right = insets.calculateRightPadding(androidx.compose.ui.unit.LayoutDirection.Ltr)
-    val bottom = WindowInsets.navigationBars.union(WindowInsets.displayCutout)
-        .asPaddingValues().calculateBottomPadding()
-    Column(Modifier.fillMaxSize().padding(top = cutout, bottom = bottom),
-        horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(Modifier.fillMaxWidth().zIndex(1f).offset {
-            IntOffset(0, (travel.toPx() * bars.value).toInt())
-        }.panelShade(colors.background, atTop = true, progress = bars,
-            readerTravel = travel, cutout = cutout)
-            .padding(start = left + edge.start + 8.dp, end = right + edge.end + 8.dp,
-                top = 4.dp, bottom = 5.dp), contentAlignment = Alignment.Center) {
-            val glass = colors.surface.copy(alpha = .95f)
-            val backButton: @Composable () -> Unit = {
-                IconButton(onClick = onBack) {
-                    OrthoIcon(R.drawable.ic_back, if (uk) "Назад" else "Back")
-                }
+    ReadingLayout(insets, bars, edge, toolbar = {
+        val backButton: @Composable () -> Unit = {
+            IconButton(onClick = onBack) {
+                OrthoIcon(R.drawable.ic_back, if (uk) "Назад" else "Back")
             }
-            val previous: @Composable () -> Unit = {
-                IconButton(onClick = { jump(current - 1) }, enabled = current > 0) {
-                    OrthoIcon(R.drawable.ic_chevron, if (uk) "Попередній розділ" else "Previous section",
-                        modifier = Modifier.rotate(180f))
-                }
+        }
+        val previous: @Composable () -> Unit = {
+            IconButton(onClick = { jump(current - 1) }, enabled = current > 0) {
+                OrthoIcon(R.drawable.ic_chevron, if (uk) "Попередній розділ" else "Previous section",
+                    modifier = Modifier.rotate(180f))
             }
-            val nextAndSave: @Composable () -> Unit = {
-                IconButton(onClick = { jump(current + 1) }, enabled = current < labels.lastIndex) {
-                    OrthoIcon(R.drawable.ic_chevron, if (uk) "Наступний розділ" else "Next section")
-                }
-                FavoriteButton(title, favorite, lang, onToggle)
+        }
+        val nextAndSave: @Composable () -> Unit = {
+            IconButton(onClick = { jump(current + 1) }, enabled = current < labels.lastIndex) {
+                OrthoIcon(R.drawable.ic_chevron, if (uk) "Наступний розділ" else "Next section")
             }
-            val contents: @Composable RowScope.() -> Unit = {
-                BoxWithConstraints(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                    val name = if (uk) "Зміст" else "Contents"
-                    val labelWidth = with(LocalDensity.current) { type.labelLarge.fontSize.toDp() } *
-                        (if (uk) 3.4f else 4.8f)
-                    val compact = maxWidth < labelWidth + 6.dp ||
-                        with(LocalDensity.current) { type.labelLarge.lineHeight.toDp() + 15.sp.toDp() } > 44.dp
-                    FilledTonalButton(onClick = { showIndex = true },
-                        modifier = Modifier.fillMaxWidth().height(OrthoUi.TouchTarget).semantics {
-                            contentDescription = "$name · ${labels[current]}"
-                        },
-                        shape = RoundedCornerShape(24.dp),
-                        colors = ButtonDefaults.filledTonalButtonColors(containerColor = colors.primaryContainer,
-                            contentColor = colors.onPrimaryContainer),
-                        contentPadding = PaddingValues(horizontal = 3.dp, vertical = 2.dp)) {
-                        if (compact) {
-                            OrthoIcon(R.drawable.ic_library, null)
-                        } else {
-                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                Text(name, style = type.labelLarge, maxLines = 1)
-                                if (current > 0) Text("$current / ${labels.lastIndex}", style = type.labelSmall.copy(
-                                    fontSize = 12.sp, lineHeight = 15.sp), maxLines = 1, color = colors.onPrimaryContainer)
-                            }
-                        }
-                    }
-                    if (current > 0) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth()
-                        .padding(horizontal = 14.dp).height(2.dp).clip(RoundedCornerShape(50))
-                        .background(colors.primary.copy(alpha = .12f))) {
-                        Box(Modifier.fillMaxHeight().fillMaxWidth(current.toFloat() / labels.lastIndex)
-                            .clip(RoundedCornerShape(50)).background(colors.primary))
-                    }
-                }
-            }
-            val panel = Modifier.widthIn(max = 560.dp).fillMaxWidth()
-            if (edge.gap > 0.dp) {
-                // Both groups retain their order and touch targets throughout the slide.
-                Row(panel, verticalAlignment = Alignment.CenterVertically) {
-                    FloatingPanel(glass, Modifier.weight(1f)) {
-                        Row(Modifier.fillMaxWidth().padding(2.dp), verticalAlignment = Alignment.CenterVertically) {
-                            backButton()
-                            contents()
-                        }
-                    }
-                    Spacer(Modifier.width(edge.gap))
-                    FloatingPanel(glass, Modifier.weight(1f)) {
-                        Row(Modifier.fillMaxWidth().padding(2.dp), horizontalArrangement = Arrangement.SpaceEvenly,
-                            verticalAlignment = Alignment.CenterVertically) {
-                            previous()
-                            nextAndSave()
+            FavoriteButton(title, favorite, lang, onToggle)
+        }
+        val contents: @Composable RowScope.() -> Unit = {
+            BoxWithConstraints(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                val name = if (uk) "Зміст" else "Contents"
+                val labelWidth = with(LocalDensity.current) { type.labelLarge.fontSize.toDp() } *
+                    (if (uk) 3.4f else 4.8f)
+                val compact = maxWidth < labelWidth + 6.dp ||
+                    with(LocalDensity.current) { type.labelLarge.lineHeight.toDp() + 15.sp.toDp() } > 44.dp
+                FilledTonalButton(onClick = { showIndex = true },
+                    modifier = Modifier.fillMaxWidth().height(OrthoUi.TouchTarget).semantics {
+                        contentDescription = "$name · ${labels[current]}"
+                    },
+                    shape = RoundedCornerShape(24.dp),
+                    colors = ButtonDefaults.filledTonalButtonColors(containerColor = colors.primaryContainer,
+                        contentColor = colors.onPrimaryContainer),
+                    contentPadding = PaddingValues(horizontal = 3.dp, vertical = 2.dp)) {
+                    if (compact) {
+                        OrthoIcon(R.drawable.ic_library, null)
+                    } else {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(name, style = type.labelLarge, maxLines = 1)
+                            if (current > 0) Text("$current / ${labels.lastIndex}", style = type.labelSmall.copy(
+                                fontSize = 12.sp, lineHeight = 15.sp), maxLines = 1, color = colors.onPrimaryContainer)
                         }
                     }
                 }
-            } else {
-                FloatingPanel(glass, panel) {
-                    Row(Modifier.fillMaxWidth().padding(2.dp), verticalAlignment = Alignment.CenterVertically) {
-                        backButton()
-                        previous()
-                        contents()
-                        nextAndSave()
-                    }
+                if (current > 0) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth()
+                    .padding(horizontal = 14.dp).height(2.dp).clip(RoundedCornerShape(50))
+                    .background(colors.primary.copy(alpha = .12f))) {
+                    Box(Modifier.fillMaxHeight().fillMaxWidth(current.toFloat() / labels.lastIndex)
+                        .clip(RoundedCornerShape(50)).background(colors.primary))
                 }
             }
         }
-        LazyColumn(Modifier.weight(1f).padding(start = left, end = right).widthIn(max = 760.dp).fillMaxWidth(),
+        ReadingPanels(edge, leading = {
+            backButton()
+            if (edge.gap == 0.dp) previous()
+            contents()
+        }, trailing = {
+            if (edge.gap > 0.dp) previous()
+            nextAndSave()
+        })
+    }) { travel, safe ->
+        LazyColumn(Modifier.weight(1f).widthIn(max = 760.dp).fillMaxWidth(),
             state = scroll,
-            contentPadding = OrthoScrollPadding(PaddingValues(
-                bottom = (insets.calculateBottomPadding() - bottom).coerceAtLeast(0.dp))),
+            contentPadding = OrthoScrollPadding(safe),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item {
                 Spacer(Modifier.height(travel))
@@ -653,7 +614,7 @@ private fun StudyPanel(study: GuideStudy, lang: String, onSource: (String) -> Un
 @Composable
 private fun StudyViewer(painter: Painter, description: String, uk: Boolean, figure: GuidePlate? = null, dismiss: () -> Unit) {
     Dialog(onDismissRequest = dismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        var zoom by remember { mutableStateOf(1f) }
+        var zoom by remember { mutableFloatStateOf(1f) }
         var pan by remember { mutableStateOf(Offset.Zero) }
         var showLabels by rememberSaveable { mutableStateOf(false) }
         val image = painter.intrinsicSize

@@ -21,6 +21,8 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.zIndex
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
@@ -267,6 +269,70 @@ internal fun FloatingPanel(
     Surface(modifier = modifier, shape = RoundedCornerShape(50), color = glass,
         contentColor = colors.onSurface, border = BorderStroke(1.dp, rim), shadowElevation = 2.dp) {
         Box(Modifier.background(film), propagateMinConstraints = true) { content() }
+    }
+}
+
+/** The measured toolbar and the list have stable slots. Only the toolbar's
+ * placement follows the app chrome. Reserve its travel once in the first item.
+ */
+@Composable
+internal fun ReadingLayout(
+    insets: PaddingValues, bars: State<Float>, edge: ReaderEdge,
+    toolbar: @Composable () -> Unit,
+    content: @Composable ColumnScope.(travel: Dp, safe: PaddingValues) -> Unit
+) {
+    val cutout = edge.top
+    val travel = (insets.calculateTopPadding() - cutout).coerceAtLeast(OrthoUi.HeaderHeight)
+    val direction = androidx.compose.ui.platform.LocalLayoutDirection.current
+    val left = insets.calculateStartPadding(direction)
+    val right = insets.calculateEndPadding(direction)
+    val bottom = WindowInsets.navigationBars.union(WindowInsets.displayCutout)
+        .asPaddingValues().calculateBottomPadding()
+    Column(Modifier.fillMaxSize().padding(top = cutout, bottom = bottom)
+        .consumeWindowInsets(PaddingValues(bottom = bottom)),
+        horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(Modifier.fillMaxWidth().zIndex(1f).offset {
+            IntOffset(0, (travel.toPx() * bars.value).toInt())
+        }.panelShade(MaterialTheme.colorScheme.background, atTop = true, progress = bars,
+            readerTravel = travel, cutout = cutout)
+            .padding(start = left + edge.start + 8.dp, end = right + edge.end + 8.dp,
+                top = 4.dp, bottom = 5.dp), contentAlignment = Alignment.Center) {
+            toolbar()
+        }
+        Column(Modifier.weight(1f).padding(start = left, end = right).fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally) {
+            content(travel, PaddingValues(bottom = (insets.calculateBottomPadding() - bottom).coerceAtLeast(0.dp)))
+        }
+    }
+}
+
+/** Split around a centred camera without changing the order of the controls. */
+@Composable
+internal fun ReadingPanels(
+    edge: ReaderEdge, leading: @Composable RowScope.() -> Unit,
+    trailing: @Composable RowScope.() -> Unit
+) {
+    val glass = MaterialTheme.colorScheme.surface.copy(alpha = .91f)
+    val panel = Modifier.widthIn(max = 560.dp).fillMaxWidth()
+    val row = Modifier.fillMaxWidth().padding(2.dp)
+    if (edge.gap > 0.dp) {
+        Row(panel, verticalAlignment = Alignment.CenterVertically) {
+            FloatingPanel(glass, Modifier.weight(1f)) {
+                Row(row, verticalAlignment = Alignment.CenterVertically, content = leading)
+            }
+            Spacer(Modifier.width(edge.gap))
+            FloatingPanel(glass, Modifier.weight(1f)) {
+                Row(row, horizontalArrangement = Arrangement.SpaceEvenly,
+                    verticalAlignment = Alignment.CenterVertically, content = trailing)
+            }
+        }
+    } else {
+        FloatingPanel(glass, panel) {
+            Row(row, verticalAlignment = Alignment.CenterVertically) {
+                leading()
+                trailing()
+            }
+        }
     }
 }
 

@@ -195,6 +195,7 @@ private val sections=listOf(
  val savedState = rememberLazyListState()
  val savedFilters = remember { SavedFilters() }
  val calculatorState = rememberLazyListState()
+ var calculatorQuery by rememberSaveable { mutableStateOf("") }
  fun storeFavorites(keys: List<String>) {
   favorites = keys
   prefs.edit().putString("clinical_favorites_v1", JSONArray(favorites).toString()).apply()
@@ -224,15 +225,16 @@ private val sections=listOf(
   else -> Color.White.copy(alpha=OrthoUi.LightChromeAlpha)
  }
  val earlyWebInsets=remember { runCatching { WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT) }.getOrDefault(false) }
- var dockVisible by remember{mutableStateOf(true)}
+ val activeTool = directTool.takeIf { page == "calculators" }
+ val readingLayout = page == "reading" || activeTool != null
+ var dockVisible by remember(page, immersive, activeTool) { mutableStateOf(true) }
  val webUri = remember(currentUrl) { Uri.parse(currentUrl) }
  val webArticle = remember(webUri) { isReadingPath(webUri.path.orEmpty()) }
- val canCollapse = page=="reading" || (page=="web" && webArticle && browserError==null)
+ val canCollapse = readingLayout || (page=="web" && webArticle && browserError==null)
  val barMode = barMode(immersive, canCollapse, dockVisible, moreMenu)
- val bars = key(page,immersive) { rememberBarPosition(barMode != BarMode.READING) }
+ val bars = key(page, immersive, activeTool) { rememberBarPosition(barMode != BarMode.READING) }
  val brandVisible by remember(bars){derivedStateOf{bars.value > 0f}}
  val webControls by remember(bars){derivedStateOf{bars.value < .625f}}
- LaunchedEffect(page,immersive){dockVisible=true}
  var saved by remember{mutableStateOf(decodeSaved(prefs.getString("web_bookmarks",null)))}
  var history by remember{mutableStateOf(decodeSaved(prefs.getString("web_history",null)))}
  var clearHistoryDialog by rememberSaveable{mutableStateOf(false)}
@@ -349,7 +351,12 @@ private val sections=listOf(
    page == "history" -> page = "browser"
    page == "articles" && guideQuery.isNotEmpty() -> guideQuery=""
    page == "browser" && webQuery.isNotEmpty() -> webQuery = ""
-   page == "reading" || (page == "calculators" && directTool != null) -> page = returnPage
+   page == "calculators" && directTool != null -> {
+    keyboard?.hide()
+    directTool = null
+    page = returnPage
+   }
+   page == "reading" -> page = returnPage
    page == "atlas" -> page = atlasOrigin
    page == "exam" -> page = "duty"
    page == "home" -> query = ""
@@ -414,7 +421,7 @@ private val sections=listOf(
   topBar={
    if(!immersive) {
     Box(Modifier.fillMaxWidth()
-      .then(if(page=="reading") Modifier else Modifier.panelShade(bg,atTop=true,progress=bars))) {
+      .then(if(readingLayout) Modifier else Modifier.panelShade(bg,atTop=true,progress=bars))) {
      val webPage=page=="web"
      val favoritePage=saved.any{it.url==currentUrl}
      val bookmarkIcon=if(favoritePage) R.drawable.ic_bookmark_on else R.drawable.ic_bookmark
@@ -527,7 +534,7 @@ private val sections=listOf(
     FloatingDock(page,lang,chrome,progress=bars,home=::goHome,
        browser={keyboard?.hide();if(page=="browser")scope.launch{browserState.animateScrollToItem(0)};page="browser"},
        saved={keyboard?.hide();if(page=="saved")scope.launch{savedState.animateScrollToItem(0)};page="saved"},
-       tools={if(page!="calculators")calculatorList()})
+       tools={if(page!="calculators" || directTool!=null)calculatorList() else scope.launch { calculatorState.animateScrollToItem(0) }})
    }
   }
  ){padding->
@@ -799,10 +806,15 @@ private val sections=listOf(
      else if(saved.none { it.url==item.page.url }) storeBookmarks(saved.restoreAt(item.page,item.position))
     })
   } else if(page=="calculators") {
-   Box(Modifier.fillMaxSize(),contentAlignment=Alignment.TopCenter){
-   ClinicalCalculators(lang,Modifier.widthIn(max=OrthoUi.ContentWidth).fillMaxSize(),padding,initialId=directTool,
-    favoriteIds=favoriteIds,onFavorite=::toggleFavorite,onDirectBack=::back,libraryItems=calculatorItems,directoryState=calculatorState,comparison=comparison)
-   }
+   ClinicalCalculators(lang, insets=padding, selected=activeTool, bars=bars, edge=edge,
+    query=calculatorQuery, onQuery={ calculatorQuery=it }, onDock={ dockVisible=it },
+    onSelect={ id ->
+     keyboard?.hide()
+     returnPage="calculators"
+     directTool=id
+    },
+    favoriteIds=favoriteIds, onFavorite=::toggleFavorite, onDirectBack=::back,
+    libraryItems=calculatorItems, directoryState=calculatorState, comparison=comparison)
   } else if (page == "reading" && article != null) {
    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
     OfflineReader(article, lang, padding, article.key in favorites, bars, edge,
