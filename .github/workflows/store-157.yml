@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [upgrade,uk,en]
+        suite: ${{ contains(github.event.head_commit.message, '[screens-only]') && fromJSON('["uk","en"]') || fromJSON('["upgrade","uk","en"]') }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -105,7 +105,7 @@ jobs:
             adb shell dumpsys package com.drshlemko.orthotrauma | grep 'versionCode=103 '
           else
             adb shell wm size 1080x1920
-            adb shell wm density 360
+            adb shell wm density 316
           fi
           adb install -r "$APK"
           adb shell dumpsys package com.drshlemko.orthotrauma | grep 'versionCode=157 '

@@ -43,6 +43,8 @@ for name,ua,en in [
  ('07-trauma','Ортопедія і травма','Orthopaedics & trauma'),
  ('08-diabetes','Діабет і стопа','Diabetes & foot care')]:
     home()
+    if name=='08-diabetes':
+        tap(loc('Медикаменти','Medications'))
     tap(loc(ua,en))
     save(name)
     if name=='04-articles':
@@ -50,6 +52,11 @@ for name,ua,en in [
         save('09-analgesia')
         tap(loc('Кетамін','Ketamine'))
         save('10-ketamine')
+        home()
+        tap(loc('Статті','Articles'))
+        tap(loc('Знеболення при репозиції','Analgesia for reduction'))
+        tap(loc('Палець','Digit'))
+        save('12-digit')
     if name=='06-medicines':
         tap(loc('Протоколи','Protocols'))
         save('11-protocols')
