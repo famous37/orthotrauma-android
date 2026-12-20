@@ -3528,8 +3528,8 @@ globalThis.medCatalog={
    ],
    "group": "antibiotics",
    "use": [
-    "Додаткове покриття анаеробів при забрудненні ґрунтом або фекаліями, укусах та інфекціях діабетичної стопи. Перевірте спектр супутнього антибіотика, щоб уникнути дублювання.",
-    "Adjunctive anaerobic coverage for soil or faecal contamination, bite wounds and diabetic foot infection. Check companion drug spectrum to avoid duplicate coverage."
+    "Додаткове покриття анаеробів при забрудненні ґрунтом або фекаліями, укусах та інфекціях діабетичної стопи. Перевірте спектр супутнього антибіотика, щоб уникнути дублювання. При CDI застосування залежить від тяжкости та доступности інших засобів.",
+    "Adjunctive anaerobic coverage for soil or faecal contamination, bite wounds and diabetic foot infection. Check companion drug spectrum to avoid duplicate coverage. In CDI use depends on severity and availability of alternatives."
    ],
    "avoid": [
     "Уникайте протягом 2 тижнів після дисульфіраму. З варфарином перевіряйте МНВ. За інструкцією уникайте алкоголю під час курсу й 3 дні після нього.",
@@ -3579,6 +3579,18 @@ globalThis.medCatalog={
     [
      "Metronidazole · UK SmPC §§4.2–4.5",
      "https://www.medicines.org.uk/emc/product/12817/smpc"
+    ],
+    [
+     "SHEA/IDSA · CDI §§ VI–IX, XXVIII–XXXI",
+     "https://www.idsociety.org/practice-guideline/clostridium-difficile"
+    ],
+    [
+     "SHEA/IDSA · CDI 2021, table 1",
+     "https://academic.oup.com/view-large/302949771"
+    ],
+    [
+     "NICE NG199 · Table 1, life-threatening CDI",
+     "https://www.nice.org.uk/guidance/ng199/chapter/Recommendations"
     ]
    ],
    "doses": [
@@ -3671,6 +3683,45 @@ globalThis.medCatalog={
      "limits": {
       "minKg": 40
      }
+    },
+    {
+     "age": "adult",
+     "route": "PO",
+     "for": [
+      "Перший нетяжкий епізод · обидві основні альтернативи недоступні",
+      "First nonsevere episode · both preferred agents unavailable"
+     ],
+     "dose": [
+      "500 мг перорально 3 рази на добу 10 діб. Не повторюйте через ризик кумулятивної нейротоксичности.",
+      "500 mg orally 3 times daily for 10 days. Avoid repeat courses due to cumulative neurotoxicity."
+     ],
+     "ref": 8,
+     "protocols": [
+      "cdi-first"
+     ],
+     "support": [
+      9
+     ]
+    },
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Фульмінантна CDI · додаток до ентерального ванкоміцину",
+      "Fulminant CDI · adjunct to enteral vancomycin"
+     ],
+     "dose": [
+      "500 мг в/в кожні 8 год у комбінації з ентеральним ванкоміцином. Початковий план 10 діб із щоденним переглядом.",
+      "500 mg IV every 8 h combined with enteral vancomycin. Initial plan 10 days with daily review."
+     ],
+     "ref": 10,
+     "protocols": [
+      "cdi-shock"
+     ],
+     "support": [
+      9,
+      8
+     ]
     }
    ],
    "keywords": "діабетична стопа цукровий діабет інфекція діабетичної стопи diabetes diabetic foot infection DFI укушена рана укус кисті людини кота собаки зуб кулак human cat dog animal bite hand fight bite clenched fist Eikenella Pasteurella",
@@ -3693,6 +3744,26 @@ globalThis.medCatalog={
      "watch": [
       "Звірте протипоказання обох препаратів. При вагітності або лактації оцініть безпечність другого компонента разом з інфекціоністом і доберіть альтернативу. Нова атаксія або парестезії потребують негайної оцінки нейротоксичности.",
       "Check exclusions for both drugs. In pregnancy or lactation review companion drug safety and select an alternative with infectious diseases input. New ataxia or paraesthesia warrants immediate assessment for neurotoxicity."
+     ]
+    },
+    "cdi-first": {
+     "use": [
+      "Тільки за показанням і шляхом введення, наведеними для цього епізоду CDI.",
+      "Use only the indication and route shown for this CDI episode."
+     ],
+     "forms": [
+      "Перорально. Цей варіант не застосовуйте при ілеусі.",
+      "Oral. Exclude ileus before using this option."
+     ]
+    },
+    "cdi-shock": {
+     "use": [
+      "Тільки за показанням і шляхом введення, наведеними для цього епізоду CDI.",
+      "Use only the indication and route shown for this CDI episode."
+     ],
+     "forms": [
+      "В/в у комбінації з ентеральним ванкоміцином.",
+      "IV in combination with enteral vancomycin."
      ]
     }
    }
@@ -3802,8 +3873,8 @@ globalThis.medCatalog={
    ],
    "group": "antibiotics",
    "use": [
-    "Інвазивна MRSA-інфекція. При носійстві MRSA додайте ванкоміцин до стандартної періопераційної профілактики за локальним протоколом. Розмежовуйте профілактичну дозу та лікувальне титрування за AUC.",
-    "Invasive MRSA infection. In MRSA carriers add vancomycin to standard surgical prophylaxis according to protocol. Distinguish prophylactic dosing from AUC-guided treatment."
+    "Інвазивна MRSA-інфекція. При носійстві MRSA додайте ванкоміцин до стандартної періопераційної профілактики за локальним протоколом. Розмежовуйте профілактичну дозу та лікувальне титрування за AUC. Ентеральне застосування — при інфекції C. difficile.",
+    "Invasive MRSA infection. In MRSA carriers add vancomycin to standard surgical prophylaxis according to protocol. Distinguish prophylactic dosing from AUC-guided treatment. Enteral use is for C. difficile infection."
    ],
    "avoid": [
     "Алергія на ванкоміцин. Поєднання з іншими нефротоксичними засобами збільшує ризик ураження нирок.",
@@ -3818,8 +3889,8 @@ globalThis.medCatalog={
     "For invasive MRSA with MIC 1 mg/L target AUC₍₂₄₎ 400–600 mg·h/L in the first 24–48 h. Oral therapy does not treat bone infection."
    ],
    "forms": [
-    "Внутрішньовенно щонайменше за 60 хв, бажано не швидше 10 мг/хв. При почервонінні або гіпотензії зупиніть інфузію й оцініть анафілаксію.",
-    "IV over at least 60 min, preferably no faster than 10 mg/min. Stop for flushing or hypotension and assess for anaphylaxis."
+    "Внутрішньовенно щонайменше за 60 хв, бажано не швидше 10 мг/хв. При почервонінні або гіпотензії зупиніть інфузію й оцініть анафілаксію. Для CDI використайте ентеральну форму. Інфузійні швидкості стосуються лише в/в введення.",
+    "IV over at least 60 min, preferably no faster than 10 mg/min. Stop for flushing or hypotension and assess for anaphylaxis. Use an enteral preparation for CDI. Infusion rates apply only to IV administration."
    ],
    "refs": [
     [
@@ -3853,6 +3924,26 @@ globalThis.medCatalog={
     [
      "ASHP / IDSA 2020 · Vancomycin, paediatric monitoring and dose limits",
      "https://academic.oup.com/ajhp/article/77/11/835/5810200"
+    ],
+    [
+     "SHEA/IDSA · CDI 2021, table 1",
+     "https://academic.oup.com/view-large/302949771"
+    ],
+    [
+     "SmPC · Vancomycin 125 mg capsules §§ 4.2–4.5",
+     "https://www.medicines.org.uk/emc/product/100603/smpc"
+    ],
+    [
+     "SHEA/IDSA · CDI 2021, recommendations I–II",
+     "https://www.idsociety.org/practice-guideline/clostridioides-difficile-2021-focused-update/"
+    ],
+    [
+     "NICE NG199 · Table 1, life-threatening CDI",
+     "https://www.nice.org.uk/guidance/ng199/chapter/Recommendations"
+    ],
+    [
+     "SHEA/IDSA · CDI §§ VI–IX, XXVIII–XXXI",
+     "https://www.idsociety.org/practice-guideline/clostridium-difficile"
     ]
    ],
    "doses": [
@@ -4039,8 +4130,144 @@ globalThis.medCatalog={
      "support": [
       7
      ]
+    },
+    {
+     "age": "adult",
+     "route": "PO",
+     "for": [
+      "Перший епізод",
+      "Initial episode"
+     ],
+     "dose": [
+      "125 мг перорально кожні 6 год протягом 10 діб. Лише для нефульмінантної CDI.",
+      "125 mg orally every 6 h for 10 days. Nonfulminant CDI only."
+     ],
+     "ref": 8,
+     "protocols": [
+      "cdi-first"
+     ],
+     "support": [
+      9,
+      10
+     ]
+    },
+    {
+     "age": "adult",
+     "route": "PO",
+     "for": [
+      "Перший рецидив після метронідазолу",
+      "First recurrence after metronidazole"
+     ],
+     "dose": [
+      "125 мг перорально кожні 6 год протягом 10 діб. Лише для нефульмінантної CDI.",
+      "125 mg orally every 6 h for 10 days. Nonfulminant CDI only."
+     ],
+     "ref": 8,
+     "protocols": [
+      "cdi-recur"
+     ],
+     "support": [
+      9,
+      10
+     ]
+    },
+    {
+     "age": "adult",
+     "route": "PO",
+     "for": [
+      "Перший рецидив · зниження частоти й пульсовий етап",
+      "First recurrence · tapered and pulsed option"
+     ],
+     "dose": [
+      "По 125 мг перорально 4 рази на добу 10–14 діб, потім 125 мг двічі на добу 7 діб, 125 мг раз на добу 7 діб, далі 125 мг кожні 2–3 доби ще 2–8 тижнів. Заздалегідь визначте дати переходів.",
+      "125 mg orally 4 times daily for 10–14 days, then 125 mg twice daily for 7 days, 125 mg once daily for 7 days, then 125 mg every 2–3 days for a further 2–8 weeks. Specify transition dates in advance."
+     ],
+     "ref": 8,
+     "protocols": [
+      "cdi-recur"
+     ],
+     "support": [
+      10,
+      9
+     ]
+    },
+    {
+     "age": "adult",
+     "route": "PO",
+     "for": [
+      "Фульмінантна CDI · перорально або через зонд",
+      "Fulminant CDI · oral or nasogastric"
+     ],
+     "dose": [
+      "500 мг ентерально кожні 6 год разом з в/в метронідазолом. Початковий план NICE — 10 діб із щоденною переоцінкою. За ілеусу розгляньте додатковий ректальний шлях у ВІТ.",
+      "500 mg enterally every 6 h with IV metronidazole. NICE initial plan 10 days with daily review. In ileus consider adding the rectal route in ICU."
+     ],
+     "ref": 11,
+     "protocols": [
+      "cdi-shock"
+     ],
+     "support": [
+      8,
+      12
+     ]
     }
-   ]
+   ],
+   "context": {
+    "cdi-first": {
+     "use": [
+      "Ентеральна терапія CDI. В/в введення не замінює ентерального.",
+      "Enteral CDI therapy. IV administration cannot substitute for enteral treatment."
+     ],
+     "forms": [
+      "Капсули 125 мг для ковтання або належно підготовлений ентеральний розчин для зонда.",
+      "Swallow 125 mg capsules or use an appropriately prepared enteral solution for tube administration."
+     ],
+     "organ": [
+      "Зазвичай корекція не потрібна через низьку абсорбцію. При тяжкому коліті та нирковій недостатності можливе накопичення.",
+      "Low absorption usually obviates adjustment. Severe colitis and renal impairment may allow accumulation."
+     ],
+     "watch": [
+      "За вираженого коліту, високих доз чи дисфункції нирок контролюйте креатинін та розгляньте вимірювання концентрації ванкоміцину в крові.",
+      "With severe colitis, high doses or renal dysfunction monitor creatinine and consider measuring serum vancomycin."
+     ]
+    },
+    "cdi-recur": {
+     "use": [
+      "Ентеральна терапія CDI. В/в введення не замінює ентерального.",
+      "Enteral CDI therapy. IV administration cannot substitute for enteral treatment."
+     ],
+     "forms": [
+      "Капсули 125 мг для ковтання або належно підготовлений ентеральний розчин для зонда.",
+      "Swallow 125 mg capsules or use an appropriately prepared enteral solution for tube administration."
+     ],
+     "organ": [
+      "Зазвичай корекція не потрібна через низьку абсорбцію. При тяжкому коліті та нирковій недостатності можливе накопичення.",
+      "Low absorption usually obviates adjustment. Severe colitis and renal impairment may allow accumulation."
+     ],
+     "watch": [
+      "За вираженого коліту, високих доз чи дисфункції нирок контролюйте креатинін та розгляньте вимірювання концентрації ванкоміцину в крові.",
+      "With severe colitis, high doses or renal dysfunction monitor creatinine and consider measuring serum vancomycin."
+     ]
+    },
+    "cdi-shock": {
+     "use": [
+      "Ентеральна терапія CDI. В/в введення не замінює ентерального.",
+      "Enteral CDI therapy. IV administration cannot substitute for enteral treatment."
+     ],
+     "forms": [
+      "Капсули 125 мг для ковтання або належно підготовлений ентеральний розчин для зонда.",
+      "Swallow 125 mg capsules or use an appropriately prepared enteral solution for tube administration."
+     ],
+     "organ": [
+      "Зазвичай корекція не потрібна через низьку абсорбцію. При тяжкому коліті та нирковій недостатності можливе накопичення.",
+      "Low absorption usually obviates adjustment. Severe colitis and renal impairment may allow accumulation."
+     ],
+     "watch": [
+      "За вираженого коліту, високих доз чи дисфункції нирок контролюйте креатинін та розгляньте вимірювання концентрації ванкоміцину в крові.",
+      "With severe colitis, high doses or renal dysfunction monitor creatinine and consider measuring serum vancomycin."
+     ]
+    }
+   }
   },
   {
    "id": "meropenem",
@@ -6991,7 +7218,8 @@ globalThis.medCatalog={
      "route": "SC",
      "ref": 0,
      "protocols": [
-      "vte"
+      "vte",
+      "fragility-vte"
      ],
      "limits": {
       "minKg": 50
@@ -7108,18 +7336,19 @@ globalThis.medCatalog={
    "doses": [
     {
      "for": [
-      "Профілактика після ендопротезування, лише після гемостазу",
-      "Arthroplasty prophylaxis, only after haemostasis"
+      "Профілактика після ендопротезування кульшового суглоба · США",
+      "Prevention after hip replacement · US label"
      ],
      "dose": [
-      "Почніть через 6–10 год після операції. 10 мг раз на добу протягом 35 днів для кульшового суглоба або 12 днів для колінного.",
-      "Start 6–10 h after surgery. Give 10 mg daily for 35 days after hip or 12 days after knee replacement."
+      "За надійного гемостазу розпочніть через 6–10 год після операції. По 10 мг перорально раз на добу протягом 35 діб.",
+      "After haemostasis start 6–10 h postoperatively. Give 10 mg orally once daily for 35 days."
      ],
      "age": "adult",
      "route": "PO",
      "ref": 0,
      "protocols": [
-      "vte"
+      "vte",
+      "tha-vte"
      ]
     },
     {
@@ -7243,6 +7472,23 @@ globalThis.medCatalog={
       "Дні 1–21 — по 15 мг перорально двічі на добу з їжею. З дня 22 — по 20 мг раз на добу з їжею. Загальний курс щонайменше 3 місяці. Якщо хворий не може їсти, узгодьте інший варіант.",
       "Days 1–21, give 15 mg orally twice daily with food. From day 22, give 20 mg once daily with food. Treat for at least 3 months in total. Arrange an alternative if oral feeding is impossible."
      ]
+    },
+    {
+     "for": [
+      "Профілактика після ендопротезування колінного суглоба · США",
+      "Prevention after knee replacement · US label"
+     ],
+     "dose": [
+      "За надійного гемостазу розпочніть через 6–10 год після операції. По 10 мг перорально раз на добу протягом 12 діб.",
+      "After haemostasis start 6–10 h postoperatively. Give 10 mg orally once daily for 12 days."
+     ],
+     "age": "adult",
+     "route": "PO",
+     "ref": 0,
+     "protocols": [
+      "vte",
+      "tka-vte"
+     ]
     }
    ],
    "keywords": "xarelto ксарелто ВТЕ ТГВ ТЕЛА венозний тромбоз тромбоемболія антикоагуляція VTE DVT PE venous thrombosis pulmonary embolism anticoagulation",
@@ -7319,18 +7565,19 @@ globalThis.medCatalog={
    "doses": [
     {
      "for": [
-      "Профілактика після ендопротезування, лише після гемостазу",
-      "Arthroplasty prophylaxis, only after haemostasis"
+      "Профілактика після ендопротезування кульшового суглоба · США",
+      "Prevention after hip replacement · US label"
      ],
      "dose": [
-      "2,5 мг двічі на добу з 12–24 год після втручання. Курс 35 днів після операції на кульшовому суглобі, 12 днів на колінному.",
-      "2.5 mg twice daily starting 12–24 h postoperatively. Continue for 35 days after hip or 12 days after knee replacement."
+      "За надійного гемостазу розпочніть через 12–24 год після операції. По 2,5 мг перорально двічі на добу протягом 35 діб.",
+      "After haemostasis start 12–24 h postoperatively. Give 2.5 mg orally twice daily for 35 days."
      ],
      "age": "adult",
      "route": "PO",
      "ref": 0,
      "protocols": [
-      "vte"
+      "vte",
+      "tha-vte"
      ]
     },
     {
@@ -7420,6 +7667,23 @@ globalThis.medCatalog={
       "interval": 12,
       "neonatal": true
      }
+    },
+    {
+     "for": [
+      "Профілактика після ендопротезування колінного суглоба · США",
+      "Prevention after knee replacement · US label"
+     ],
+     "dose": [
+      "За надійного гемостазу розпочніть через 12–24 год після операції. По 2,5 мг перорально двічі на добу протягом 12 діб.",
+      "After haemostasis start 12–24 h postoperatively. Give 2.5 mg orally twice daily for 12 days."
+     ],
+     "age": "adult",
+     "route": "PO",
+     "ref": 0,
+     "protocols": [
+      "vte",
+      "tka-vte"
+     ]
     }
    ],
    "keywords": "eliquis еліквіс ВТЕ ТГВ ТЕЛА венозний тромбоз тромбоемболія антикоагуляція VTE DVT PE venous thrombosis pulmonary embolism anticoagulation",
@@ -7704,6 +7968,10 @@ globalThis.medCatalog={
     [
      "Aspirin 75 mg · SmPC §§ 4.2–4.6",
      "https://www.medicines.org.uk/emc/product/2614/smpc"
+    ],
+    [
+     "NICE NG89 §§ 1.11.2–1.11.10",
+     "https://www.nice.org.uk/guidance/ng89/resources/venous-thromboembolism-in-over16s-reducing-the-risk-of-hospitalacquired-deep-vein-thrombosis-or-pulmonary-embolism-pdf-1837703092165#page=20"
     ]
    ],
    "doses": [
@@ -7718,7 +7986,13 @@ globalThis.medCatalog={
      ],
      "age": "adult",
      "route": "PO",
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "tha-vte"
+     ],
+     "support": [
+      3
+     ]
     },
     {
      "for": [
@@ -7731,7 +8005,13 @@ globalThis.medCatalog={
      ],
      "age": "adult",
      "route": "PO",
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "tka-vte"
+     ],
+     "support": [
+      3
+     ]
     }
    ],
    "keywords": "acetylsalicylic acid ацетилсаліцилова кислота"
@@ -8418,6 +8698,10 @@ globalThis.medCatalog={
     [
      "ARGATROBAN · DailyMed §§ 2.1–2.2, 2.4–2.5, 4–5, 8.4, 12.3",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b0dedf95-8395-46bf-b94a-dcf2dd085942"
+    ],
+    [
+     "ASH · HIT pocket guide, 4Ts and dosing",
+     "https://www.hematology.org/-/media/hematology/files/education/clinicians/guidelines-quality/documents/ash_vte_hit_pocketguide.pdf#page=2"
     ]
    ],
    "doses": [
@@ -8433,7 +8717,13 @@ globalThis.medCatalog={
      "age": "adult",
      "route": "IV",
      "ref": 0,
-     "manual": "infusion"
+     "protocols": [
+      "hit"
+     ],
+     "specialistSchedule": true,
+     "support": [
+      1
+     ]
     }
    ]
   },
@@ -12899,6 +13189,821 @@ globalThis.medCatalog={
     "Перевірте K⁺, Mg²⁺, функцію нирок і гемограму до початку й серійно під час курсу. При гострій тяжкій реакції на інфузію негайно припиніть введення та оцініть анафілаксію.",
     "Check K⁺, Mg²⁺, renal function and blood count at baseline and serially. Stop immediately for a severe acute infusion reaction and assess for anaphylaxis."
    ]
+  },
+  {
+   "id": "bivalirudin",
+   "group": "hemostasis",
+   "keywords": "бівалірудин HIT ГІТ Angiomax DTI",
+   "refs": [
+    [
+     "ASH · HIT pocket guide, 4Ts and dosing",
+     "https://www.hematology.org/-/media/hematology/files/education/clinicians/guidelines-quality/documents/ash_vte_hit_pocketguide.pdf#page=2"
+    ],
+    [
+     "DailyMed · Bivalirudin injection 5 mg/mL, safety",
+     "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=91cf9d00-29e0-4357-a184-f70026c47edb"
+    ],
+    [
+     "ASH · HIT recommendations 2–3",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC6258919/"
+    ]
+   ],
+   "doses": [
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Гостра ГІТ · збережена функція органів, поза ЧКВ",
+      "Acute HIT · normal organ function, outside PCI"
+     ],
+     "dose": [
+      "Без болюса. Почніть з 0,15 мг/кг/год безперервно в/в. Титруйте до АЧТЧ у 1,5–2,5 раза вище вихідного. Продовжуйте до запланованого переходу або перегляду діягнозу.",
+      "No bolus. Start at 0.15 mg/kg/h by continuous IV infusion. Titrate to aPTT 1.5–2.5 times baseline. Continue to planned transition or diagnostic reassessment."
+     ],
+     "ref": 0,
+     "protocols": [
+      "hit"
+     ],
+     "support": [
+      2,
+      1
+     ],
+     "specialistSchedule": true
+    }
+   ],
+   "name": [
+    "Бівалірудин",
+    "Bivalirudin"
+   ],
+   "use": [
+    "Гостра імунна ГІТ, короткодійна альтернатива при можливому терміновому втручанні. Поза інструкцією для лікування ГІТ без ЧКВ.",
+    "Acute immune HIT when a short-acting agent is needed for possible urgent surgery. Off-label for HIT treatment outside PCI."
+   ],
+   "forms": [
+    "В/в помпою. Готовий розчин 250 мг/50 мл містить 5 мг/мл. Порошок має іншу підготовку. Перевірте кінцеву концентрацію.",
+    "IV pump. The ready-to-use 250 mg/50 mL solution contains 5 mg/mL. Powder requires separate preparation. Verify final concentration."
+   ],
+   "avoid": [
+    "Значна активна кровотеча або гіперчутливість. Не використовуйте болюс і швидкість для ЧКВ. Специфічного антидоту немає.",
+    "Significant active bleeding or hypersensitivity. Avoid PCI bolus and infusion rates. No specific antidote."
+   ],
+   "organ": [
+    "При нирковій недостатності кліренс знижується. За дисфункції нирок чи печінки стартову швидкість підбирають окремо.",
+    "Renal impairment reduces clearance. Individualise the initial rate in kidney or liver dysfunction."
+   ],
+   "watch": [
+    "Вихідний і серійний АЧТЧ, Hb, тромбоцити, креатинін і кровоточивість рани. Після зміни швидкости повторіть АЧТЧ за локальним протоколом.",
+    "Baseline and serial aPTT, Hb, platelets, creatinine and wound bleeding. Recheck aPTT after rate changes per institutional protocol."
+   ]
+  },
+  {
+   "id": "ferrous-sulfate",
+   "group": "ward",
+   "keywords": "залізо Fe iron sulphate",
+   "refs": [
+    [
+     "BSG · Iron deficiency in adults, table 3 and recommendations 18–21",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC8515119/"
+    ],
+    [
+     "NICE QS138 · Preoperative iron",
+     "https://www.nice.org.uk/guidance/qs138/resources/blood-transfusion-pdf-75545425760965#page=6"
+    ],
+    [
+     "SmPC · Ferrous sulfate §§ 4.3–4.5",
+     "https://www.medicines.org.uk/emc/product/2623/smpc"
+    ]
+   ],
+   "doses": [
+    {
+     "age": "adult",
+     "route": "PO",
+     "for": [
+      "Дефіцит заліза · сіль 200 мг",
+      "Iron deficiency · 200 mg salt"
+     ],
+     "dose": [
+      "По 1 таблетці (200 мг солі, близько 65 мг Fe) перорально раз на добу натще. За нестерпности спробуйте 1 таблетку через день. Продовжуйте приблизно 3 міс. після нормалізації Hb з контролем відповіді.",
+      "Give 1 tablet (200 mg salt, about 65 mg Fe) orally once daily fasting. If poorly tolerated try 1 tablet on alternate days. Continue about 3 months after Hb normalises, monitoring response."
+     ],
+     "ref": 0,
+     "protocols": [
+      "preop-iron"
+     ],
+     "support": [
+      1,
+      2
+     ]
+    }
+   ],
+   "name": [
+    "Заліза(II) сульфат",
+    "Ferrous sulfate"
+   ],
+   "use": [
+    "Пероральна корекція доведеного дефіциту заліза за достатнього часу до операції. Склад відповідає прикладу з таблиці 3 BSG.",
+    "Oral replacement for confirmed iron deficiency when time permits before surgery. Formulation based on BSG table 3."
+   ],
+   "forms": [
+    "Таблетка швидкого вивільнення. 200 мг солі відповідають приблизно 65 мг елементарного заліза в наведеному препараті. Звірте етикетку конкретної форми.",
+    "Immediate release tablet. 200 mg of this salt provides about 65 mg of elemental iron in the cited product. Confirm actual iron content on the pack."
+   ],
+   "avoid": [
+    "Не застосовуйте при перевантаженні залізом або анемії без дефіциту. Обережно при дисфагії. Розділіть у часі з тетрациклінами, хінолонами та бісфосфонатами за інструкцією кожного засобу.",
+    "Avoid in iron overload or anaemia without deficiency. Assess dysphagia. Separate from tetracyclines, quinolones and bisphosphonates according to each product label."
+   ],
+   "organ": [
+    "При ХХН чи хворобі печінки зіставте феритин із TSAT і запаленням. Не збільшуйте дозу лише за рівнем Hb.",
+    "In CKD or liver disease interpret ferritin with TSAT and inflammation. Do not escalate solely on Hb."
+   ],
+   "watch": [
+    "Контроль Hb за 2–4 тижні, переносимости та закрепу. Потемніння калу не виключає кровотечі.",
+    "Review Hb in 2–4 weeks, tolerance and constipation. Dark stools do not exclude bleeding."
+   ]
+  },
+  {
+   "id": "ferrous-fumarate",
+   "group": "ward",
+   "keywords": "залізо Fe iron ",
+   "refs": [
+    [
+     "BSG · Iron deficiency in adults, table 3 and recommendations 18–21",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC8515119/"
+    ],
+    [
+     "NICE QS138 · Preoperative iron",
+     "https://www.nice.org.uk/guidance/qs138/resources/blood-transfusion-pdf-75545425760965#page=6"
+    ],
+    [
+     "SmPC · Ferrous fumarate §§ 4.3–4.5",
+     "https://www.medicines.org.uk/emc/product/2821/smpc"
+    ]
+   ],
+   "doses": [
+    {
+     "age": "adult",
+     "route": "PO",
+     "for": [
+      "Дефіцит заліза · сіль 210 мг",
+      "Iron deficiency · 210 mg salt"
+     ],
+     "dose": [
+      "По 1 таблетці (210 мг солі, близько 69 мг Fe) перорально раз на добу натще. За нестерпности спробуйте 1 таблетку через день. Продовжуйте приблизно 3 міс. після нормалізації Hb з контролем відповіді.",
+      "Give 1 tablet (210 mg salt, about 69 mg Fe) orally once daily fasting. If poorly tolerated try 1 tablet on alternate days. Continue about 3 months after Hb normalises, monitoring response."
+     ],
+     "ref": 0,
+     "protocols": [
+      "preop-iron"
+     ],
+     "support": [
+      1,
+      2
+     ]
+    }
+   ],
+   "name": [
+    "Заліза(II) фумарат",
+    "Ferrous fumarate"
+   ],
+   "use": [
+    "Пероральна корекція доведеного дефіциту заліза за достатнього часу до операції. Склад відповідає прикладу з таблиці 3 BSG.",
+    "Oral replacement for confirmed iron deficiency when time permits before surgery. Formulation based on BSG table 3."
+   ],
+   "forms": [
+    "Таблетка швидкого вивільнення. 210 мг солі відповідають приблизно 69 мг елементарного заліза в наведеному препараті. Звірте етикетку конкретної форми.",
+    "Immediate release tablet. 210 mg of this salt provides about 69 mg of elemental iron in the cited product. Confirm actual iron content on the pack."
+   ],
+   "avoid": [
+    "Не застосовуйте при перевантаженні залізом або анемії без дефіциту. Обережно при дисфагії. Розділіть у часі з тетрациклінами, хінолонами та бісфосфонатами за інструкцією кожного засобу.",
+    "Avoid in iron overload or anaemia without deficiency. Assess dysphagia. Separate from tetracyclines, quinolones and bisphosphonates according to each product label."
+   ],
+   "organ": [
+    "При ХХН чи хворобі печінки зіставте феритин із TSAT і запаленням. Не збільшуйте дозу лише за рівнем Hb.",
+    "In CKD or liver disease interpret ferritin with TSAT and inflammation. Do not escalate solely on Hb."
+   ],
+   "watch": [
+    "Контроль Hb за 2–4 тижні, переносимости та закрепу. Потемніння калу не виключає кровотечі.",
+    "Review Hb in 2–4 weeks, tolerance and constipation. Dark stools do not exclude bleeding."
+   ]
+  },
+  {
+   "id": "ferrous-gluconate",
+   "group": "ward",
+   "keywords": "залізо Fe iron ",
+   "refs": [
+    [
+     "BSG · Iron deficiency in adults, table 3 and recommendations 18–21",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC8515119/"
+    ],
+    [
+     "NICE QS138 · Preoperative iron",
+     "https://www.nice.org.uk/guidance/qs138/resources/blood-transfusion-pdf-75545425760965#page=6"
+    ]
+   ],
+   "doses": [
+    {
+     "age": "adult",
+     "route": "PO",
+     "for": [
+      "Дефіцит заліза · сіль 300 мг",
+      "Iron deficiency · 300 mg salt"
+     ],
+     "dose": [
+      "По 1 таблетці (300 мг солі, близько 37 мг Fe) перорально раз на добу натще. За нестерпности спробуйте 1 таблетку через день. Продовжуйте приблизно 3 міс. після нормалізації Hb з контролем відповіді.",
+      "Give 1 tablet (300 mg salt, about 37 mg Fe) orally once daily fasting. If poorly tolerated try 1 tablet on alternate days. Continue about 3 months after Hb normalises, monitoring response."
+     ],
+     "ref": 0,
+     "protocols": [
+      "preop-iron"
+     ],
+     "support": [
+      1
+     ]
+    }
+   ],
+   "name": [
+    "Заліза(II) глюконат",
+    "Ferrous gluconate"
+   ],
+   "use": [
+    "Пероральна корекція доведеного дефіциту заліза за достатнього часу до операції. Склад відповідає прикладу з таблиці 3 BSG.",
+    "Oral replacement for confirmed iron deficiency when time permits before surgery. Formulation based on BSG table 3."
+   ],
+   "forms": [
+    "Таблетка швидкого вивільнення. 300 мг солі відповідають приблизно 37 мг елементарного заліза в наведеному препараті. Звірте етикетку конкретної форми.",
+    "Immediate release tablet. 300 mg of this salt provides about 37 mg of elemental iron in the cited product. Confirm actual iron content on the pack."
+   ],
+   "avoid": [
+    "Не застосовуйте при перевантаженні залізом або анемії без дефіциту. Обережно при дисфагії. Розділіть у часі з тетрациклінами, хінолонами та бісфосфонатами за інструкцією кожного засобу.",
+    "Avoid in iron overload or anaemia without deficiency. Assess dysphagia. Separate from tetracyclines, quinolones and bisphosphonates according to each product label."
+   ],
+   "organ": [
+    "При ХХН чи хворобі печінки зіставте феритин із TSAT і запаленням. Не збільшуйте дозу лише за рівнем Hb.",
+    "In CKD or liver disease interpret ferritin with TSAT and inflammation. Do not escalate solely on Hb."
+   ],
+   "watch": [
+    "Контроль Hb за 2–4 тижні, переносимости та закрепу. Потемніння калу не виключає кровотечі.",
+    "Review Hb in 2–4 weeks, tolerance and constipation. Dark stools do not exclude bleeding."
+   ]
+  },
+  {
+   "id": "ferric-carboxymaltose",
+   "group": "ward",
+   "keywords": "Ferinject Феринжект залізо в/в Fe anaemia iron",
+   "refs": [
+    [
+     "SmPC · Ferinject 50 mg/mL §§ 4.2–4.5",
+     "https://www.medicines.org.uk/emc/medicine/24167"
+    ],
+    [
+     "ICCAMS · Surgical anaemia and iron deficiency",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC9994846/"
+    ],
+    [
+     "NICE NG24 §§ 1.1, 1.5–1.6",
+     "https://www.nice.org.uk/guidance/ng24/resources/blood-transfusion-1837331897029#page=11"
+    ]
+   ],
+   "doses": [
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Інфузія · ≥35 кг, без гемодіалізу",
+      "Infusion · ≥35 kg, no haemodialysis"
+     ],
+     "dose": [
+      "Курс для 35–<70 кг / ≥70 кг за Hb у г/л. При <100 потрібно 1500 / 2000 мг, при 100–<140 потрібно 1000 / 1500 мг, при ≥140 по 500 мг. За 1 інфузію не більше 20 мг/кг та 1000 мг, за тиждень ≤1000 мг. Залишок через ≥7 діб. Для >200–500 мг інфузія ≥6 хв, для >500–1000 мг ≥15 хв.",
+      "Total for 35–<70 kg / ≥70 kg by Hb in g/L. At <100 give 1500 / 2000 mg total, at 100–<140 give 1000 / 1500 mg, at ≥140 give 500 mg in both bands. Limit 1 infusion to 20 mg/kg and 1000 mg, weekly ≤1000 mg. Give the balance after ≥7 days. Infuse >200–500 mg over ≥6 min or >500–1000 mg over ≥15 min."
+     ],
+     "ref": 0,
+     "protocols": [
+      "iv-iron"
+     ],
+     "support": [
+      1,
+      2
+     ],
+     "specialistSchedule": true,
+     "limits": {
+      "minKg": 35
+     }
+    }
+   ],
+   "name": [
+    "Карбоксимальтоза заліза",
+    "Ferric carboxymaltose"
+   ],
+   "use": [
+    "Внутрішньовенне поповнення заліза при лабораторно підтвердженому дефіциті. Від сумарної потреби відніміть уже отриману кількість Fe.",
+    "IV replacement for laboratory-confirmed deficiency. Subtract iron already administered from the total requirement."
+   ],
+   "forms": [
+    "Ferinject 50 мг Fe/мл. Для інфузії розводьте лише 0,9% NaCl, не нижче 2 мг Fe/мл за інструкцією. Межа для ін’єкції відрізняється.",
+    "Ferinject 50 mg Fe/mL. For infusion dilute only with 0.9% saline, no lower than 2 mg Fe/mL per label. Injection limits differ."
+   ],
+   "avoid": [
+    "Гіперчутливість, тяжка реакція на інше парентеральне залізо, перевантаження залізом чи інша причина анемії без підтвердженого дефіциту. Відкладіть при бактеріємії.",
+    "Hypersensitivity, severe reaction to another parenteral iron product, iron overload or anaemia without proven deficiency. Defer in bacteraemia."
+   ],
+   "organ": [
+    "На гемодіалізі межа 200 мг за добу, ця таблиця інфузій не застосовується. За ураження печінки виключіть перевантаження Fe.",
+    "Haemodialysis limit 200 mg daily, outside this infusion table. With liver disease exclude iron overload."
+   ],
+   "watch": [
+    "Спостерігайте ≥30 хв. При повторних високих дозах або ризику гіпофосфатемії перевіряйте фосфат. Стійке зниження, біль у кістках чи переломи потребують оцінки остеомаляції.",
+    "Observe ≥30 min. With repeated high doses or hypophosphataemia risk monitor phosphate. Persistent depletion, bone pain or fracture warrants evaluation for osteomalacia."
+   ]
+  },
+  {
+   "id": "ferric-derisomaltose",
+   "group": "ward",
+   "keywords": "Monofer Монофер залізо в/в Fe anaemia iron",
+   "refs": [
+    [
+     "SmPC · Monofer 100 mg/mL §§ 4.2–4.5",
+     "https://www.medicines.org.uk/emc/product/5676/smpc"
+    ],
+    [
+     "ICCAMS · Surgical anaemia and iron deficiency",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC9994846/"
+    ],
+    [
+     "NICE NG24 §§ 1.1, 1.5–1.6",
+     "https://www.nice.org.uk/guidance/ng24/resources/blood-transfusion-1837331897029#page=11"
+    ]
+   ],
+   "doses": [
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Інфузія · спрощена таблиця Monofer",
+      "Infusion · simplified Monofer table"
+     ],
+     "dose": [
+      "Для маси <50 / 50–<70 / ≥70 кг при Hb <100 г/л курс 500 / 1500 / 2000 мг Fe відповідно, при Hb ≥100 г/л курс 500 / 1000 / 1500 мг. Межа за інфузію і за тиждень 20 мг/кг. Якщо потреба більша, розділіть з інтервалом ≥7 діб. Вводьте ≤1000 мг понад 15 хв, >1000 мг щонайменше 30 хв.",
+      "For <50 / 50–<70 / ≥70 kg and Hb <100 g/L the respective course is 500 / 1500 / 2000 mg Fe, with Hb ≥100 g/L give 500 / 1000 / 1500 mg. Limit per infusion and per week 20 mg/kg. Split larger requirements by ≥7 days. Infuse ≤1000 mg over more than 15 min, >1000 mg over at least 30 min."
+     ],
+     "ref": 0,
+     "protocols": [
+      "iv-iron"
+     ],
+     "support": [
+      1,
+      2
+     ],
+     "specialistSchedule": true
+    }
+   ],
+   "name": [
+    "Деризомальтоза заліза",
+    "Ferric derisomaltose"
+   ],
+   "use": [
+    "Внутрішньовенне поповнення заліза при лабораторно підтвердженому дефіциті. Від сумарної потреби відніміть уже отриману кількість Fe.",
+    "IV replacement for laboratory-confirmed deficiency. Subtract iron already administered from the total requirement."
+   ],
+   "forms": [
+    "Monofer 100 мг Fe/мл. Інфузія без розведення або в 0,9% NaCl, ≤500 мл розчинника, концентрація ≥1 мг Fe/мл за інструкцією.",
+    "Monofer 100 mg Fe/mL. Infuse undiluted or in 0.9% saline, ≤500 mL diluent and ≥1 mg Fe/mL per label."
+   ],
+   "avoid": [
+    "Гіперчутливість, тяжка реакція на інше парентеральне залізо, перевантаження залізом чи інша причина анемії без підтвердженого дефіциту. Відкладіть при бактеріємії.",
+    "Hypersensitivity, severe reaction to another parenteral iron product, iron overload or anaemia without proven deficiency. Defer in bacteraemia."
+   ],
+   "organ": [
+    "Декомпенсована хвороба печінки є протипоказанням. За ХХН врахуйте попереднє поповнення Fe та діалізну схему.",
+    "Contraindicated in decompensated liver disease. In CKD review previous iron and dialysis schedules."
+   ],
+   "watch": [
+    "Спостерігайте ≥30 хв після кожної інфузії. Контроль Hb для оцінки ефекту через ≥4 тижні від завершення.",
+    "Observe ≥30 min after each infusion. Assess Hb response ≥4 weeks after completion."
+   ]
+  },
+  {
+   "id": "iron-sucrose",
+   "group": "ward",
+   "keywords": "Venofer Венофер залізо в/в Fe anaemia iron",
+   "refs": [
+    [
+     "SmPC · Venofer 20 mg/mL §§ 4.2–4.5",
+     "https://www.medicines.org.uk/emc/product/5911/smpc"
+    ],
+    [
+     "ICCAMS · Surgical anaemia and iron deficiency",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC9994846/"
+    ],
+    [
+     "NICE NG24 §§ 1.1, 1.5–1.6",
+     "https://www.nice.org.uk/guidance/ng24/resources/blood-transfusion-1837331897029#page=11"
+    ]
+   ],
+   "doses": [
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Фракційне введення · ≥35 кг, анемія",
+      "Fractionated replacement · ≥35 kg, anaemia"
+     ],
+     "dose": [
+      "Для маси ≥35 кг дефіцит Fe у мг = маса в кг × (15 − Hb у г/дл) × 2,4 + 500. Вводьте по 100–200 мг в/в 1–3 рази на тиждень до поповнення розрахованого дефіциту. Інфузія 100 мг ≥15 хв або 200 мг ≥30 хв. Не перевищуйте залишкову потребу.",
+      "For weight ≥35 kg the deficit in mg Fe = weight in kg × (15 − Hb in g/dL) × 2.4 + 500. Give 100–200 mg IV 1–3 times per week until the calculated deficit is replaced. Infuse 100 mg over ≥15 min or 200 mg over ≥30 min. Never exceed the remaining requirement."
+     ],
+     "ref": 0,
+     "protocols": [
+      "iv-iron"
+     ],
+     "support": [
+      1,
+      2
+     ],
+     "specialistSchedule": true,
+     "limits": {
+      "minKg": 35
+     }
+    }
+   ],
+   "name": [
+    "Сахарозний комплекс заліза",
+    "Iron sucrose"
+   ],
+   "use": [
+    "Внутрішньовенне поповнення заліза при лабораторно підтвердженому дефіциті. Від сумарної потреби відніміть уже отриману кількість Fe.",
+    "IV replacement for laboratory-confirmed deficiency. Subtract iron already administered from the total requirement."
+   ],
+   "forms": [
+    "Venofer 20 мг Fe/мл. 100 мг у 5 мл, 200 мг у 10 мл. Для інфузії розведіть у 0,9% NaCl об’ємом до 100 або 200 мл відповідно.",
+    "Venofer 20 mg Fe/mL. 100 mg in 5 mL, 200 mg in 10 mL. For infusion use 0.9% saline, up to 100 or 200 mL respectively."
+   ],
+   "avoid": [
+    "Гіперчутливість, тяжка реакція на інше парентеральне залізо, перевантаження залізом чи інша причина анемії без підтвердженого дефіциту. Відкладіть при бактеріємії.",
+    "Hypersensitivity, severe reaction to another parenteral iron product, iron overload or anaemia without proven deficiency. Defer in bacteraemia."
+   ],
+   "organ": [
+    "За ХХН звірте діалізний протокол. При ураженні печінки оцініть ризик перевантаження залізом.",
+    "In CKD review the dialysis protocol. With liver disease assess iron overload risk."
+   ],
+   "watch": [
+    "Контроль реакції під час інфузії й ≥30 хв після. Після кожної дози віднімайте введені мг від залишкової потреби.",
+    "Monitor reactions during infusion and for ≥30 min afterwards. Subtract each administered dose from the outstanding deficit."
+   ]
+  },
+  {
+   "id": "fidaxomicin",
+   "group": "antibiotics",
+   "keywords": "Dificlir Dificid CDI C diff фідаксоміцин коліт",
+   "refs": [
+    [
+     "EMA · Dificlir 200 mg §§ 4.2–4.5",
+     "https://www.ema.europa.eu/en/documents/product-information/dificlir-epar-product-information_en.pdf#page=2"
+    ],
+    [
+     "SHEA/IDSA · CDI 2021, table 1",
+     "https://academic.oup.com/view-large/302949771"
+    ],
+    [
+     "SHEA/IDSA · CDI 2021, recommendations I–II",
+     "https://www.idsociety.org/practice-guideline/clostridioides-difficile-2021-focused-update/"
+    ]
+   ],
+   "doses": [
+    {
+     "age": "adult",
+     "route": "PO",
+     "for": [
+      "Перший епізод",
+      "Initial episode"
+     ],
+     "dose": [
+      "200 мг перорально двічі на добу 10 діб.",
+      "200 mg orally twice daily for 10 days."
+     ],
+     "ref": 1,
+     "protocols": [
+      "cdi-first"
+     ],
+     "support": [
+      0,
+      2
+     ]
+    },
+    {
+     "age": "adult",
+     "route": "PO",
+     "for": [
+      "Перший рецидив · стандартний курс",
+      "First recurrence · standard course"
+     ],
+     "dose": [
+      "200 мг перорально двічі на добу 10 діб.",
+      "200 mg orally twice daily for 10 days."
+     ],
+     "ref": 1,
+     "protocols": [
+      "cdi-recur"
+     ],
+     "support": [
+      0,
+      2
+     ]
+    },
+    {
+     "age": "adult",
+     "route": "PO",
+     "for": [
+      "Перший рецидив · подовжена пульсова схема",
+      "First recurrence · extended pulsed option"
+     ],
+     "dose": [
+      "200 мг перорально двічі на добу в дні 1–5. На 6-й день пропуск. Від 7-го до 25-го дня включно по 200 мг через день (непарні дні).",
+      "200 mg orally twice daily on days 1–5. Omit day 6. From day 7 through day 25 give 200 mg every other day (odd days)."
+     ],
+     "ref": 0,
+     "protocols": [
+      "cdi-recur"
+     ],
+     "support": [
+      1
+     ]
+    }
+   ],
+   "name": [
+    "Фідаксоміцин",
+    "Fidaxomicin"
+   ],
+   "use": [
+    "Перший нефульмінантний епізод або перший рецидив CDI. Даних для фульмінантного перебігу недостатньо.",
+    "Initial nonfulminant CDI or first recurrence. Insufficient evidence for fulminant disease."
+   ],
+   "forms": [
+    "Таблетки по 200 мг перорально незалежно від їжі. Для подовженого курсу позначте дні приймання в листку призначень.",
+    "Oral 200 mg tablets with or without food. Mark dosing days on the chart for an extended course."
+   ],
+   "avoid": [
+    "Гіперчутливість. Обережно за алергії на макроліди. Уникайте потужних інгібіторів P-gp, зокрема кларитроміцину, циклоспорину чи аміодарону.",
+    "Hypersensitivity. Use caution with macrolide allergy. Avoid potent P-gp inhibitors including clarithromycin, ciclosporin or amiodarone."
+   ],
+   "organ": [
+    "Стандартної корекції не потрібно. За тяжкої ниркової або помірної чи тяжкої печінкової недостатности клінічні дані обмежені.",
+    "No routine adjustment. Limited clinical data in severe renal or moderate to severe hepatic impairment."
+   ],
+   "watch": [
+    "Частота випорожнень, гемодинаміка, здуття й біль. За ангіоневротичного набряку негайно припиніть введення.",
+    "Monitor stool frequency, haemodynamics, distension and pain. Stop immediately for angioedema."
+   ]
+  },
+  {
+   "id": "ceftaroline",
+   "group": "antibiotics",
+   "keywords": "Zinforo Teflaro MRSA цефтаролін",
+   "refs": [
+    [
+     "SmPC · Zinforo §§ 4.2–4.5, tables 1 and 3",
+     "https://www.medicines.org.uk/emc/product/4297/smpc"
+    ],
+    [
+     "IDSA · Skin and soft tissue infections, § VII",
+     "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
+    ]
+   ],
+   "doses": [
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "МІК ≤1 мг/л · CrCl >50 мл/хв",
+      "MIC ≤1 mg/L · CrCl >50 mL/min"
+     ],
+     "dose": [
+      "600 мг в/в протягом 60 хв кожні 12 год. Курс 5–14 діб за клінічною динамікою.",
+      "600 mg IV over 60 min every 12 h. Treat for 5–14 days according to response."
+     ],
+     "ref": 0,
+     "protocols": [
+      "mrsa-skin"
+     ]
+    },
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "МІК ≤1 мг/л · CrCl >30–50 мл/хв",
+      "MIC ≤1 mg/L · CrCl >30–50 mL/min"
+     ],
+     "dose": [
+      "400 мг в/в протягом 60 хв кожні 12 год. Курс 5–14 діб за клінічною динамікою.",
+      "400 mg IV over 60 min every 12 h. Treat for 5–14 days according to response."
+     ],
+     "ref": 0,
+     "protocols": [
+      "mrsa-skin"
+     ]
+    },
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "МІК ≤1 мг/л · CrCl 15–30 мл/хв",
+      "MIC ≤1 mg/L · CrCl 15–30 mL/min"
+     ],
+     "dose": [
+      "300 мг в/в протягом 60 хв кожні 12 год. Курс 5–14 діб за клінічною динамікою.",
+      "300 mg IV over 60 min every 12 h. Treat for 5–14 days according to response."
+     ],
+     "ref": 0,
+     "protocols": [
+      "mrsa-skin"
+     ]
+    },
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "МІК ≤1 мг/л · термінальна ниркова недостатність, включно з гемодіалізом",
+      "MIC ≤1 mg/L · end-stage renal disease including haemodialysis"
+     ],
+     "dose": [
+      "200 мг в/в протягом 60 хв кожні 12 год, 5–14 діб. У день гемодіалізу заплановану дозу введіть після процедури.",
+      "200 mg IV over 60 min every 12 h for 5–14 days. On dialysis days administer the scheduled dose after haemodialysis."
+     ],
+     "ref": 0,
+     "protocols": [
+      "mrsa-skin"
+     ]
+    }
+   ],
+   "name": [
+    "Цефтароліну фосаміл",
+    "Ceftaroline fosamil"
+   ],
+   "use": [
+    "Ускладнена інфекція шкіри й м’яких тканин. Стандартний режим для S. aureus з МІК ≤1 мг/л.",
+    "Complicated skin and soft tissue infection. Standard regimen for S. aureus MIC ≤1 mg/L."
+   ],
+   "forms": [
+    "Zinforo 600 мг, порошок. Наведено інфузію за 60 хв. За зниженої дози відберіть відповідну частину відновленого розчину.",
+    "Zinforo 600 mg powder. A 60 min infusion is shown. Withdraw the appropriate fraction of reconstituted solution for reduced doses."
+   ],
+   "avoid": [
+    "Алергія на цефалоспорини або попередня тяжка негайна реакція на інший β-лактам. Для вищої МІК стандартну схему не екстраполюйте.",
+    "Cephalosporin allergy or prior severe immediate reaction to another beta-lactam. Avoid extrapolation to higher MICs."
+   ],
+   "organ": [
+    "CrCl за Кокрофтом–Ґолтом. За змін функції нирок перегляньте дозу до наступного введення. Печінкової корекції зазвичай не потрібно.",
+    "Use Cockcroft–Gault CrCl. Reassess before the next dose if renal function changes. No routine hepatic adjustment."
+   ],
+   "watch": [
+    "Контроль гемограми та креатиніну. За нової анемії виключіть гемоліз, за енцефалопатії чи міоклонусу — накопичення препарату.",
+    "Check CBC and creatinine. Investigate new anaemia for haemolysis and encephalopathy or myoclonus for drug accumulation."
+   ]
+  },
+  {
+   "id": "tedizolid",
+   "group": "antibiotics",
+   "keywords": "Sivextro MRSA oxazolidinone тедизолід",
+   "refs": [
+    [
+     "SmPC · Sivextro IV 200 mg §§ 4.2–4.5",
+     "https://www.medicines.org.uk/emc/product/1921/smpc"
+    ],
+    [
+     "SmPC · Sivextro oral 200 mg §§ 4.2–4.5",
+     "https://www.medicines.org.uk/emc/product/1922/smpc"
+    ]
+   ],
+   "doses": [
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "ABSSSI · в/в етап",
+      "ABSSSI · IV phase"
+     ],
+     "dose": [
+      "200 мг в/в за 60 хв кожні 24 год. Загалом 6 діб включно з таблетками.",
+      "200 mg IV over 60 min every 24 h. Total 6 days including oral doses."
+     ],
+     "ref": 0,
+     "protocols": [
+      "mrsa-skin"
+     ]
+    },
+    {
+     "age": "adult",
+     "route": "PO",
+     "for": [
+      "ABSSSI · початок або перехід на таблетки",
+      "ABSSSI · oral start or switch"
+     ],
+     "dose": [
+      "200 мг перорально кожні 24 год. Загалом 6 діб із урахуванням попередніх в/в доз.",
+      "200 mg orally every 24 h. Total 6 days including prior IV doses."
+     ],
+     "ref": 1,
+     "protocols": [
+      "mrsa-skin"
+     ]
+    }
+   ],
+   "name": [
+    "Тедизоліду фосфат",
+    "Tedizolid phosphate"
+   ],
+   "use": [
+    "Гострі бактерійні інфекції шкіри та прилеглих тканин, зокрема чутливий MRSA. Однакова доза при переході на таблетки.",
+    "Acute bacterial skin and skin structure infections including susceptible MRSA. Same dose when switching to tablets."
+   ],
+   "forms": [
+    "Таблетка 200 мг або флакон 200 мг. Загальна тривалість обох етапів 6 діб.",
+    "200 mg tablet or 200 mg vial. Combined treatment duration 6 days."
+   ],
+   "avoid": [
+    "Гіперчутливість. При нейтрофілах <1000/мкл розгляньте альтернативу. Перевірте серотонінергічні засоби, зокрема трамадол і антидепресанти.",
+    "Hypersensitivity. Consider alternatives at neutrophils <1000/µL. Review serotonergic agents including tramadol and antidepressants."
+   ],
+   "organ": [
+    "Стандартної ниркової чи печінкової корекції не потрібно. Перевірте супутню мієлотоксичну терапію.",
+    "No routine renal or hepatic adjustment. Review concurrent marrow suppressants."
+   ],
+   "watch": [
+    "Гемограма за ризику цитопеній. При клонусі, ажитації та гіпертермії негайно оцініть серотоніновий синдром.",
+    "CBC if at risk of cytopenia. Clonus, agitation and hyperthermia require immediate assessment for serotonin syndrome."
+   ]
+  },
+  {
+   "id": "dalbavancin",
+   "group": "antibiotics",
+   "keywords": "Xydalba Dalvance MRSA далбаванцин",
+   "refs": [
+    [
+     "SmPC · Xydalba §§ 4.2–4.5, adult dosing",
+     "https://www.medicines.org.uk/emc/product/2270/smpc"
+    ],
+    [
+     "IDSA · OPAT monitoring and follow-up",
+     "https://www.idsociety.org/globalassets/idsa/practice-guidelines/2018-opat-ciy745.pdf#page=3"
+    ]
+   ],
+   "doses": [
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "CrCl ≥30 мл/хв або регулярний гемодіаліз",
+      "CrCl ≥30 mL/min or regular haemodialysis"
+     ],
+     "dose": [
+      "Оберіть одну схему. 1500 мг в/в одноразово або 1000 мг в/в у день 1 і 500 мг в/в у день 8. Кожна інфузія 30 хв. Не додавайте другу дозу до одноразового курсу.",
+      "Choose one schedule. 1500 mg IV once or 1000 mg IV on day 1 and 500 mg IV on day 8. Each infusion takes 30 min. No second dose after a single-dose course."
+     ],
+     "ref": 0,
+     "protocols": [
+      "mrsa-skin"
+     ]
+    },
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Стабільний CrCl <30 мл/хв без регулярного гемодіалізу",
+      "Stable CrCl <30 mL/min without regular haemodialysis"
+     ],
+     "dose": [
+      "Оберіть одну схему. 1000 мг в/в одноразово або 750 мг в/в у день 1 і 375 мг в/в у день 8. Кожна інфузія 30 хв. Не додавайте другу дозу до одноразового курсу.",
+      "Choose one schedule. 1000 mg IV once or 750 mg IV on day 1 and 375 mg IV on day 8. Each infusion takes 30 min. No second dose after a single-dose course."
+     ],
+     "ref": 0,
+     "protocols": [
+      "mrsa-skin"
+     ]
+    }
+   ],
+   "name": [
+    "Далбаванцин",
+    "Dalbavancin"
+   ],
+   "use": [
+    "Вибрані випадки гострої інфекції шкіри, спричиненої чутливою грампозитивною флорою. Тривала експозиція після першого введення.",
+    "Selected acute skin infections due to susceptible Gram-positive bacteria. Prolonged exposure after the first dose."
+   ],
+   "forms": [
+    "Xydalba 500 мг, флакон. Відновіть водою для ін’єкцій, кінцеве розведення в 5% глюкозі. Розчини NaCl можуть спричинити преципітацію.",
+    "Xydalba 500 mg vial. Reconstitute with water for injection and dilute in 5% glucose. Saline can cause precipitation."
+   ],
+   "avoid": [
+    "Гіперчутливість. Оцініть попередні реакції на глікопептиди. За підозри на змішану флору монотерапія може бути недостатньою.",
+    "Hypersensitivity. Assess previous glycopeptide reactions. Monotherapy may be inadequate for mixed flora."
+   ],
+   "organ": [
+    "За CrCl <30 мл/хв без регулярного гемодіалізу скоригуйте дозу. При регулярному гемодіалізі 3 рази на тиждень стандартна схема незалежно від часу сеансу. Обережно за Child–Pugh B/C.",
+    "Adjust at CrCl <30 mL/min without regular haemodialysis. For scheduled haemodialysis 3 times weekly use the standard regimen regardless of session time. Caution in Child–Pugh B/C."
+   ],
+   "watch": [
+    "Контролюйте інфузійну реакцію, динаміку рани, ниркові та печінкові показники. Зафіксуйте дату введення до переведення.",
+    "Monitor infusion reactions, wound course, renal and liver tests. Record the administration date before transfer."
+   ]
   }
  ],
  "protocols": [
@@ -17361,8 +18466,12 @@ globalThis.medCatalog={
      "Balance risks. Review prior VTE, thrombophilia, malignancy, oestrogens, age and concurrent immobility. Check bleeding, platelets, CrCl, other anticoagulants and planned procedures."
     ],
     [
-     "Для ізольованої травми без операції за наявности повної шкали TRiP(cast) результат <7 підтримує відмову від рутинної антикоагуляції в популяції CASTING. Не прирівнюйте невідомі відповіді до нуля і не переносьте поріг на політравму.",
-     "For isolated nonoperative injury with a complete TRiP(cast) score, a result <7 supports withholding routine anticoagulation in the CASTING population. Do not score unknown responses as zero or extrapolate to polytrauma."
+     "Рахуйте TRiP(cast) при ізольованій травмі ноги з іммобілізацією ≥7 діб без операції. Виберіть найтяжчу травму. У CASTING при <7 балах без профілактики частота симптомної ВТЕ за 3 міс. становила 0,7%. За ≥7 балів окремо оцініть кровотечу й показання до профілактики.",
+     "Use TRiP(cast) for isolated nonoperative leg injury with ≥7 days of immobilisation. Select the most severe injury. In CASTING at <7 points without prophylaxis, the 3-month rate of symptomatic VTE was 0.7%. At ≥7 assess bleeding and the indication for prophylaxis separately."
+    ],
+    [
+     "Межі застосування. За антикоагуляції до травми, тривалої госпіталізації чи іншої причини стаціонарного лікування застосуйте окремий алгоритм. За вагітности, після пологів, попередньої ВТЕ чи тяжкої тромбофілії не відмовляйте в профілактиці лише за сумою балів.",
+     "Applicability. Current anticoagulation, prolonged admission or medical need for inpatient care require a separate assessment. In pregnancy, puerperium, prior VTE or major thrombophilia do not withhold prophylaxis solely on the score."
     ],
     [
      "При переважанні тромботичного ризику над ризиком кровотечі розгляньте НМГ або фондапаринукс за місцевим протоколом іммобілізації. Не копіюйте дозу й тривалість після ендопротезування.",
@@ -17390,9 +18499,970 @@ globalThis.medCatalog={
     [
      "BOASt · Management of ankle fractures",
      "https://www.boa.ac.uk/resource/boast-12-pdf.html"
+    ],
+    [
+     "Nemeth et al. · TRiP(cast), table 1",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC7152815/"
+    ],
+    [
+     "CASTING · Eligibility and exclusions",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC8240567/"
     ]
    ],
    "keywords": "гіпс ортез TRiP cast immobilisation LMWH НМГ ВТЕ ankle Achilles",
+   "minMonths": 216
+  },
+  {
+   "id": "hit",
+   "title": [
+    "Підозра на гепарин-індуковану тромбоцитопенію",
+    "Suspected heparin-induced thrombocytopenia"
+   ],
+   "scope": [
+    "Після НФГ або НМГ, включно з промиванням катетерів. Потрібні динаміка тромбоцитів і дати введення.",
+    "After UFH or LMWH including catheter flushes. Establish the platelet trend and dates of exposure."
+   ],
+   "alert": [
+    "Новий тромбоз, некроз шкіри або ішемія на тлі падіння тромбоцитів потребують негайної оцінки. Заміна НФГ на НМГ небезпечна.",
+    "New thrombosis, skin necrosis or ischaemia with falling platelets requires immediate assessment. Switching UFH to LMWH is unsafe."
+   ],
+   "steps": [
+    [
+     "Відтворіть перебіг. Порівняйте мінімум з піком після початку гепарину. Уточніть перший день стійкого зниження, усі експозиції за 100 днів, крововтрату, сепсис, ДВЗ і нові ліки. Перевірте мазок на агрегати.",
+     "Reconstruct the course. Compare nadir with the peak after starting heparin. Identify the first sustained fall, exposures within 100 days, bleeding, sepsis, DIC and new drugs. Check the smear for clumps."
+    ],
+    [
+     "Розрахуйте 4Ts. За 0–3 балів і надійних даних рутинний тест на ГІТ і емпірична заміна гепарину не показані. За пропусків терміново відновіть дані, врахуйте вищу можливу категорію і перерахуйте при змінах.",
+     "Score 4Ts. At 0–3 with reliable data, avoid routine HIT testing and empirical switching. For incomplete records retrieve missing counts urgently, consider the higher plausible category and recalculate if the picture changes."
+    ],
+    [
+     "За 4–8 балів припиніть усі джерела гепарину й замовте імуноаналіз антитіл до комплексу PF4–гепарин. Не чекайте результату для вибору негепаринового антикоагулянта. При активній значній кровотечі негайно узгодьте гемостаз і тактику з гематологом.",
+     "At 4–8 stop all heparin sources and request a PF4–heparin immunoassay. Choose non-heparin anticoagulation without waiting for results. Major active bleeding needs immediate haemostasis and haematology input."
+    ],
+    [
+     "Визначте інтенсивність. За 6–8 балів або іншого показання до повної антикоагуляції застосуйте лікувальну дозу. За 4–5 без такого показання профілактична інтенсивність прийнятна тільки при високому ризику кровотечі, інакше лікувальна. Нижче лише лікувальні інфузії.",
+     "Choose intensity. At 6–8 or with another therapeutic indication use therapeutic dosing. At 4–5 without another indication use prophylactic intensity only if bleeding risk is high, otherwise therapeutic. Only therapeutic infusions are listed below."
+    ],
+    [
+     "Позитивний тест. Продовжуйте без гепарину в лікувальній дозі, за можливости виконайте функціональний тест. Негативний імуноаналіз зазвичай дозволяє скасувати альтернативу й відновити гепарин за показаннями. За різкої невідповідности повторіть оцінку й аналіз іншим методом.",
+     "Positive immunoassay. Maintain therapeutic non-heparin anticoagulation and obtain functional testing if available. A negative immunoassay generally permits stopping empirical therapy and resuming heparin if indicated. If discordant reassess and repeat with a different assay."
+    ],
+    [
+     "Шукайте прихований тромбоз. При гострій ізольованій ГІТ виконайте компресійне УЗД вен обох ніг і руки з центральним катетером. До відновлення тромбоцитів не починайте варфарин. Уникайте рутинної трансфузії тромбоцитів без кровотечі.",
+     "Screen for silent thrombosis. In acute isolated HIT obtain bilateral lower limb compression ultrasound and scan the arm with a central line. Defer warfarin until platelet recovery. Avoid routine platelet transfusion without bleeding."
+    ],
+    [
+     "Тривалість. При ізольованій ГІТ без тромбозу лікуйте щонайменше до відновлення тромбоцитів, зазвичай ≥150 × 10⁹/л. Без персистенції ГІТ уникайте курсу ≥3 міс. За ГІТ із тромбозом звичайний загальний курс 3–6 міс. з переходом на інший препарат після стабілізації.",
+     "Duration. In isolated HIT without thrombosis continue at least to platelet recovery, usually ≥150 × 10⁹/L. Avoid ≥3 months unless HIT persists. For HIT with thrombosis a typical total course is 3–6 months, transitioning once stable."
+    ]
+   ],
+   "drugs": [
+    "argatroban",
+    "bivalirudin"
+   ],
+   "refs": [
+    [
+     "ASH · HIT pocket guide, 4Ts and dosing",
+     "https://www.hematology.org/-/media/hematology/files/education/clinicians/guidelines-quality/documents/ash_vte_hit_pocketguide.pdf#page=2"
+    ],
+    [
+     "ASH · HIT recommendations 2–3",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC6258919/"
+    ],
+    [
+     "ARGATROBAN · DailyMed §§ 2.1–2.2, 2.4–2.5, 4–5, 8.4, 12.3",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b0dedf95-8395-46bf-b94a-dcf2dd085942"
+    ],
+    [
+     "DailyMed · Bivalirudin injection 5 mg/mL, safety",
+     "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=91cf9d00-29e0-4357-a184-f70026c47edb"
+    ]
+   ],
+   "keywords": "ГІТ HIT 4Т 4Ts 4T PF4 падіння тромбоцитів гепарин НМГ thrombocytopenia platelets",
+   "minMonths": 216
+  },
+  {
+   "id": "tha-vte",
+   "title": [
+    "Профілактика ВТЕ · планове ендопротезування кульшового суглоба",
+    "VTE prevention · elective hip replacement"
+   ],
+   "scope": [
+    "Первинне планове ендопротезування в дорослих, коли ризик ВТЕ переважає ризик кровотечі. Окремий план потрібен при постійній лікувальній антикоагуляції.",
+    "Primary elective replacement in adults when VTE risk outweighs bleeding. Chronic therapeutic anticoagulation needs a separate plan."
+   ],
+   "alert": [
+    "Активна кровотеча, незабезпечений гемостаз або невідомий час видалення епідурального катетера виключають автоматичний старт за годинником.",
+    "Active bleeding, inadequate haemostasis or unknown epidural catheter removal time preclude a clock-based start."
+   ],
+   "steps": [
+    [
+     "До операції. Запишіть анамнез ВТЕ, ГІТ, кровотеч, антитромботичні препарати й час останньої дози. Визначте Hb, тромбоцити й CrCl. З анестезіологом погодьте пункцію, катетер і першу дозу.",
+     "Before surgery. Document prior VTE, HIT, bleeding, antithrombotics and last dose. Check Hb, platelets and CrCl. Coordinate puncture, catheter and first dose with anaesthesia."
+    ],
+    [
+     "Варіанти NICE. НМГ 10 діб, потім ацетилсаліцилова кислота 75 або 150 мг раз на добу ще 28 діб. Альтернатива — НМГ 28 діб і протиемболічні панчохи до виписки за відсутности протипоказань. Ривароксабан є окремою можливістю.",
+     "NICE options. LMWH for 10 days followed by aspirin 75 or 150 mg once daily for 28 more days. Alternatively LMWH for 28 days with stockings until discharge if suitable. Rivaroxaban is a separate option."
+    ],
+    [
+     "За протипоказань до ліків розгляньте панчохи до виписки після огляду шкіри, чутливости та перфузії. За підозри на артеріальну недостатність чи нейропатію уникайте панчіх.",
+     "When medication is contraindicated consider stockings until discharge after assessing skin, sensation and perfusion. Avoid stockings in suspected arterial insufficiency or neuropathy."
+    ],
+    [
+     "Пероральний антикоагулянт. Якщо основні варіанти NICE не підходять, розгляньте апіксабан. Тривалість у прикладах для інгібіторів Xa за інструкціями США становить 35 діб. Не додавайте другу схему профілактики.",
+     "Oral anticoagulant. If first-line NICE options are unsuitable consider apixaban. US factor Xa inhibitor examples below last 35 days. Avoid overlapping prophylaxis regimens."
+    ],
+    [
+     "Перед кожною зміною. Оцініть виділення з рани, гематому, падіння Hb та динаміку функції нирок. За наростання болю в спині з парезом після нейроаксіальної процедури невідкладно виключіть компресію.",
+     "At each transition. Reassess wound drainage, haematoma, Hb decline and renal trend. Increasing back pain with weakness after neuraxial intervention requires immediate assessment for compression."
+    ],
+    [
+     "Виписка. Звірте фактично введені дози, час наступної й дату завершення. Організуйте ранню мобілізацію. Новий асиметричний набряк чи задишка потребують окремої діягностики ВТЕ.",
+     "At discharge. Reconcile administered doses, next dose time and stop date. Arrange early mobilisation. New asymmetric swelling or breathlessness warrants a diagnostic VTE pathway."
+    ]
+   ],
+   "drugs": [
+    "aspirin",
+    "rivaroxaban",
+    "apixaban"
+   ],
+   "refs": [
+    [
+     "NICE NG89 §§ 1.11.2–1.11.10",
+     "https://www.nice.org.uk/guidance/ng89/resources/venous-thromboembolism-in-over16s-reducing-the-risk-of-hospitalacquired-deep-vein-thrombosis-or-pulmonary-embolism-pdf-1837703092165#page=20"
+    ],
+    [
+     "XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610"
+    ],
+    [
+     "ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0"
+    ]
+   ],
+   "keywords": "THA TEP ВТЕ ендопротезування hip arthroplasty prophylaxis тромбопрофілактика",
+   "minMonths": 216
+  },
+  {
+   "id": "tka-vte",
+   "title": [
+    "Профілактика ВТЕ · планове ендопротезування колінного суглоба",
+    "VTE prevention · elective knee replacement"
+   ],
+   "scope": [
+    "Первинне планове ендопротезування в дорослих, коли ризик ВТЕ переважає ризик кровотечі. Окремий план потрібен при постійній лікувальній антикоагуляції.",
+    "Primary elective replacement in adults when VTE risk outweighs bleeding. Chronic therapeutic anticoagulation needs a separate plan."
+   ],
+   "alert": [
+    "Активна кровотеча, незабезпечений гемостаз або невідомий час видалення епідурального катетера виключають автоматичний старт за годинником.",
+    "Active bleeding, inadequate haemostasis or unknown epidural catheter removal time preclude a clock-based start."
+   ],
+   "steps": [
+    [
+     "До операції. Запишіть анамнез ВТЕ, ГІТ, кровотеч, антитромботичні препарати й час останньої дози. Визначте Hb, тромбоцити й CrCl. З анестезіологом погодьте пункцію, катетер і першу дозу.",
+     "Before surgery. Document prior VTE, HIT, bleeding, antithrombotics and last dose. Check Hb, platelets and CrCl. Coordinate puncture, catheter and first dose with anaesthesia."
+    ],
+    [
+     "Варіанти NICE. Ацетилсаліцилова кислота 75 або 150 мг раз на добу протягом 14 діб, або НМГ 14 діб із протиемболічними панчохами до виписки за відсутности протипоказань, або ривароксабан. Не переносіть послідовну схему з кульшового суглоба.",
+     "NICE options. Aspirin 75 or 150 mg once daily for 14 days, or LMWH for 14 days with stockings until discharge if suitable, or rivaroxaban. Avoid importing the sequential hip regimen."
+    ],
+    [
+     "Коли ліки протипоказані, розгляньте переміжну пневмокомпресію до відновлення мобільности. Контролюйте шкіру й переносимість. Щодня переглядайте ризик кровотечі.",
+     "When drugs are contraindicated consider intermittent pneumatic compression until mobile. Check skin and tolerance. Reassess bleeding daily."
+    ],
+    [
+     "Пероральний антикоагулянт. Якщо основні варіанти NICE не підходять, розгляньте апіксабан. Тривалість у прикладах для інгібіторів Xa за інструкціями США становить 12 діб. Не додавайте другу схему профілактики.",
+     "Oral anticoagulant. If first-line NICE options are unsuitable consider apixaban. US factor Xa inhibitor examples below last 12 days. Avoid overlapping prophylaxis regimens."
+    ],
+    [
+     "Перед кожною зміною. Оцініть виділення з рани, гематому, падіння Hb та динаміку функції нирок. За наростання болю в спині з парезом після нейроаксіальної процедури невідкладно виключіть компресію.",
+     "At each transition. Reassess wound drainage, haematoma, Hb decline and renal trend. Increasing back pain with weakness after neuraxial intervention requires immediate assessment for compression."
+    ],
+    [
+     "Виписка. Звірте фактично введені дози, час наступної й дату завершення. Організуйте ранню мобілізацію. Новий асиметричний набряк чи задишка потребують окремої діягностики ВТЕ.",
+     "At discharge. Reconcile administered doses, next dose time and stop date. Arrange early mobilisation. New asymmetric swelling or breathlessness warrants a diagnostic VTE pathway."
+    ]
+   ],
+   "drugs": [
+    "aspirin",
+    "rivaroxaban",
+    "apixaban"
+   ],
+   "refs": [
+    [
+     "NICE NG89 §§ 1.11.2–1.11.10",
+     "https://www.nice.org.uk/guidance/ng89/resources/venous-thromboembolism-in-over16s-reducing-the-risk-of-hospitalacquired-deep-vein-thrombosis-or-pulmonary-embolism-pdf-1837703092165#page=20"
+    ],
+    [
+     "XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610"
+    ],
+    [
+     "ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0"
+    ]
+   ],
+   "keywords": "TKA TEP ВТЕ ендопротезування knee arthroplasty prophylaxis тромбопрофілактика",
+   "minMonths": 216
+  },
+  {
+   "id": "fragility-vte",
+   "title": [
+    "Профілактика ВТЕ · операція при низькоенергетичному переломі стегна",
+    "VTE prevention · fragility hip fracture surgery"
+   ],
+   "scope": [
+    "Перелом проксимального відділу стегнової кістки. Включає остеосинтез і протезування після перелому.",
+    "Proximal femoral fracture. Includes internal fixation and replacement for fracture."
+   ],
+   "alert": [
+    "Не переносіть планову схему аспірину чи інгібітора Xa на ургентну операцію після перелому. Лікувальну антикоагуляцію узгоджуйте окремо.",
+    "Do not extrapolate elective aspirin or factor Xa schedules to urgent fracture surgery. Manage therapeutic anticoagulation separately."
+   ],
+   "steps": [
+    [
+     "При надходженні. Визначте Hb, тромбоцити, CrCl, масу тіла, анамнез ГІТ і час останнього антикоагулянта. Перевірте приховану кровотечу. Орієнтир для операції — день надходження або наступний.",
+     "At admission. Check Hb, platelets, CrCl, weight, HIT history and last anticoagulant. Evaluate occult blood loss. Aim for surgery on admission day or the following day."
+    ],
+    [
+     "При затримці довше наступного дня розгляньте доопераційну профілактику. Остання доза НМГ щонайменше за 12 год, фондапаринуксу за 24 год до втручання за NICE. Для нейроаксіальних процедур потрібна окрема перевірка.",
+     "If delayed beyond the following day consider preoperative prophylaxis. NICE requires at least 12 h from the last prophylactic LMWH or 24 h from fondaparinux to surgery. Assess neuraxial timing separately."
+    ],
+    [
+     "Коли ризик кровотечі переважає, розгляньте переміжну пневмокомпресію від госпіталізації до повернення близької до звичної рухливости. Перевіряйте шкіру й щодня переглядайте протипоказання.",
+     "When bleeding risk predominates consider intermittent pneumatic compression from admission until mobility approaches baseline. Check the skin and review contraindications daily."
+    ],
+    [
+     "За забезпеченого гемостазу і переважання ризику ВТЕ NICE пропонує НМГ через 6–12 год або фондапаринукс через 6 год за низького ризику кровотечі. Загальний орієнтир — 1 місяць. Перевірте місцеву інструкцію щодо старту.",
+     "Once haemostasis is secure and VTE risk predominates, NICE offers LMWH at 6–12 h or fondaparinux at 6 h if bleeding risk is low. Aim for 1 month in total. Verify local starting requirements."
+    ],
+    [
+     "Фондапаринукс. У наведеній схемі США маса <50 кг або CrCl <30 мл/хв виключають застосування. При гострій зміні функції нирок перегляньте вибір до наступної ін’єкції.",
+     "Fondaparinux. The US prevention schedule below excludes weight <50 kg or CrCl <30 mL/min. Acute renal deterioration requires review before the next injection."
+    ],
+    [
+     "На наступну добу організуйте мобілізацію, якщо немає протипоказань. Перед переведенням передайте час останньої ін’єкції, наступну дозу, дату зупинки й план контролю при кровотечі, тромбоцитопенії або симптомах ВТЕ.",
+     "Mobilise on the following day unless contraindicated. At transfer hand over the last injection, next dose, stop date and review plan for bleeding, thrombocytopenia or VTE symptoms."
+    ]
+   ],
+   "drugs": [
+    "fondaparinux"
+   ],
+   "refs": [
+    [
+     "NICE NG89 §§ 1.11.2–1.11.10",
+     "https://www.nice.org.uk/guidance/ng89/resources/venous-thromboembolism-in-over16s-reducing-the-risk-of-hospitalacquired-deep-vein-thrombosis-or-pulmonary-embolism-pdf-1837703092165#page=20"
+    ],
+    [
+     "NICE CG124 §§ 1.1–1.2",
+     "https://www.nice.org.uk/guidance/CG124/chapter/recommendations"
+    ],
+    [
+     "ARIXTRA · DailyMed §§ 2.2, 2.4–2.5, Tables 1–3, 4–5",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d3b30c68-cf45-4b46-8ba6-72090f7ba01a"
+    ]
+   ],
+   "keywords": "перелом шийки стегнової кістки проксимальний стегно остеопороз НМГ гепарин thromboprophylaxis hip fixation",
+   "minMonths": 216
+  },
+  {
+   "id": "preop-iron",
+   "title": [
+    "Анемія перед великою ортопедичною операцією",
+    "Anaemia before major orthopaedic surgery"
+   ],
+   "scope": [
+    "Первинне й ревізійне ендопротезування, реконструкції та складний остеосинтез. Перший крок — встановити причину зниження Hb.",
+    "Primary or revision arthroplasty, reconstruction and complex fixation. Determine why Hb is low."
+   ],
+   "alert": [
+    "Нестабільність або активна кровотеча потребують негайного гемостазу. При переломі стегна коригуйте анемію паралельно з підготовкою до операції.",
+    "Instability or active bleeding requires immediate haemorrhage control. In hip fracture correct anaemia alongside surgical preparation."
+   ],
+   "steps": [
+    [
+     "Скринінг. Перед плановим втручанням оцініть Hb бажано за ≥4 тижні. Поріг ICCAMS для обох статей <130 г/л запускає обстеження, але сам по собі не визначає потребу в трансфузії.",
+     "Screening. Check Hb ideally ≥4 weeks before elective surgery. The ICCAMS threshold <130 g/L for either sex prompts evaluation and alone does not determine transfusion."
+    ],
+    [
+     "Мінімум обстежень. Загальний аналіз крові з індексами, феритин, насичення трансферину залізом (TSAT), СРБ і креатинін. За макроцитозу чи змішаної картини перевірте B12, фолат і ретикулоцити. З’ясуйте джерело крововтрати.",
+     "Minimum work-up. CBC with indices, ferritin, transferrin saturation (TSAT), CRP and creatinine. With macrocytosis or a mixed pattern check B12, folate and reticulocytes. Investigate the source of blood loss."
+    ],
+    [
+     "Інтерпретація. Феритин <30 мкг/л або TSAT <20% підтримують дефіцит заліза. На тлі запалення дефіцит можливий і при феритині <100 мкг/л. Низький TSAT при високому СРБ потребує оцінки функціонального дефіциту.",
+     "Interpretation. Ferritin <30 µg/L or TSAT <20% supports deficiency. In inflammation a ferritin <100 µg/L may still indicate deficiency. Low TSAT with high CRP requires assessment for functional deficiency."
+    ],
+    [
+     "Вибір шляху. За достатнього часу й збереженого всмоктування почніть одну пероральну сіль. Якщо операція невдовзі, є мальабсорбція, нестерпність чи функціональний дефіцит, розгляньте в/в поповнення після оцінки інфекції.",
+     "Choose the route. With time and adequate absorption start one oral salt. If surgery is near, absorption is impaired, oral iron is intolerable or deficiency is functional consider IV replacement after assessing infection."
+    ],
+    [
+     "Обмежені ресурси. Якщо феритин недоступний, при ймовірному дефіциті в стабільного хворого оцініть відповідь на щоденне пероральне лікування. Приріст Hb ≥10 г/л за 2 тижні підтримує діягноз. Пошук прихованої крововтрати продовжуйте.",
+     "Limited resources. If ferritin is unavailable in a stable patient with likely deficiency assess a daily oral trial. A rise ≥10 g/L in Hb over 2 weeks supports the diagnosis. Continue investigating occult loss."
+    ],
+    [
+     "Перегляд. За слабкої відповіді перевірте приймання, взаємодії, триваючу кровотечу, запалення й ХХН. Перед операцією звірте Hb та очікувану крововтрату з анестезіологом. За неясної анемії не повторюйте курси заліза автоматично.",
+     "Reassess. With poor response review adherence, interactions, ongoing loss, inflammation and CKD. Review Hb and expected blood loss with anaesthesia before surgery. Avoid repeated empirical iron for unexplained anaemia."
+    ]
+   ],
+   "drugs": [
+    "ferrous-sulfate",
+    "ferrous-fumarate",
+    "ferrous-gluconate"
+   ],
+   "refs": [
+    [
+     "ICCAMS · Surgical anaemia and iron deficiency",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC9994846/"
+    ],
+    [
+     "BSG · Iron deficiency in adults, table 3 and recommendations 18–21",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC8515119/"
+    ],
+    [
+     "NICE QS138 · Preoperative iron",
+     "https://www.nice.org.uk/guidance/qs138/resources/blood-transfusion-pdf-75545425760965#page=6"
+    ],
+    [
+     "NICE NG24 §§ 1.1, 1.5–1.6",
+     "https://www.nice.org.uk/guidance/ng24/resources/blood-transfusion-1837331897029#page=11"
+    ],
+    [
+     "NICE CG124 §§ 1.1–1.2",
+     "https://www.nice.org.uk/guidance/CG124/chapter/recommendations"
+    ]
+   ],
+   "keywords": "залізодефіцит анемія феритин гемоглобін IDA iron deficiency TSAT PBM ORIF THA TKA",
+   "minMonths": 216
+  },
+  {
+   "id": "iv-iron",
+   "title": [
+    "Внутрішньовенне залізо · вибір препарату й курсу",
+    "Intravenous iron · formulation and course"
+   ],
+   "scope": [
+    "Дорослі з підтвердженим дефіцитом, коли потрібне швидке поповнення або пероральний шлях неефективний. Дози в мг елементарного Fe.",
+    "Adults with confirmed deficiency requiring rapid repletion or when oral treatment fails. Amounts are mg of elemental Fe."
+   ],
+   "alert": [
+    "Сумарна потреба і разова доза відрізняються. До введення перевірте вже отриману дозу, масу, концентрацію, алергію та відсутність бактеріємії.",
+    "Course requirement and single dose differ. Verify prior iron, weight, concentration, allergy and absence of bacteraemia before dosing."
+   ],
+   "steps": [
+    [
+     "Підтвердьте показання. Перевірте Hb, феритин, TSAT і СРБ. При активній інфекції оцініть ризик, за бактеріємії відкладіть інфузію. Виключіть перевантаження залізом.",
+     "Confirm indication. Review Hb, ferritin, TSAT and CRP. Assess risk with active infection and defer infusion in bacteraemia. Exclude iron overload."
+    ],
+    [
+     "Оберіть одну форму. Для карбоксимальтози й деризомальтози застосуйте окремі таблиці потреби за масою та Hb. Сахарозний комплекс потребує розподілу дефіциту на малі дози.",
+     "Select one formulation. Use distinct weight and Hb tables for carboxymaltose and derisomaltose. Iron sucrose requires fractionated replacement."
+    ],
+    [
+     "Звірте одиниці. Hb у г/л діліть на 10 для переходу до г/дл. Вкажіть назву, мг Fe, об’єм препарату в мл, розчинник, час інфузії та залишкову потребу. Не переносьте концентрацію між флаконами.",
+     "Check units. Divide Hb in g/L by 10 to obtain g/dL. Record product, mg Fe, product volume in mL, diluent, infusion time and residual requirement. Check each vial concentration independently."
+    ],
+    [
+     "Безпека інфузії. Потрібні персонал і оснащення для лікування анафілаксії. Перевірте прохідність катетера. При екстравазації, задишці чи гіпотензії негайно припиніть введення й оцініть стан.",
+     "Infusion safety. Ensure personnel and equipment for anaphylaxis. Confirm line patency. Stop and assess immediately for extravasation, dyspnoea or hypotension."
+    ],
+    [
+     "Після кожного введення спостерігайте ≥30 хв. Перед повторенням звірте суму за тиждень. За повторних великих доз карбоксимальтози або чинників ризику контролюйте фосфат, особливо за нового кісткового болю.",
+     "Observe ≥30 min after each administration. Check the weekly cumulative amount before redosing. With repeated high-dose carboxymaltose or risk factors monitor phosphate, especially with new bone pain."
+    ],
+    [
+     "Оцініть результат. Для карбоксимальтози й деризомальтози ефект за Hb оцінюйте не раніше 4 тижнів після останньої дози. Підозра на кровотечу потребує негайного аналізу незалежно від цього строку.",
+     "Assess response. For carboxymaltose and derisomaltose assess the Hb response no earlier than 4 weeks after the last dose. Suspected bleeding needs immediate testing regardless of this interval."
+    ]
+   ],
+   "drugs": [
+    "ferric-carboxymaltose",
+    "ferric-derisomaltose",
+    "iron-sucrose"
+   ],
+   "refs": [
+    [
+     "NICE NG24 §§ 1.1, 1.5–1.6",
+     "https://www.nice.org.uk/guidance/ng24/resources/blood-transfusion-1837331897029#page=11"
+    ],
+    [
+     "ICCAMS · Surgical anaemia and iron deficiency",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC9994846/"
+    ],
+    [
+     "SmPC · Ferinject 50 mg/mL §§ 4.2–4.5",
+     "https://www.medicines.org.uk/emc/medicine/24167"
+    ],
+    [
+     "SmPC · Monofer 100 mg/mL §§ 4.2–4.5",
+     "https://www.medicines.org.uk/emc/product/5676/smpc"
+    ],
+    [
+     "SmPC · Venofer 20 mg/mL §§ 4.2–4.5",
+     "https://www.medicines.org.uk/emc/product/5911/smpc"
+    ]
+   ],
+   "keywords": "залізо в/в феритин гемоглобін IDA Fe IV anaemia anemia ferric iron replacement PBM",
+   "minMonths": 216
+  },
+  {
+   "id": "postop-hb",
+   "title": [
+    "Післяопераційна анемія · рішення про трансфузію",
+    "Postoperative anaemia · transfusion decision"
+   ],
+   "scope": [
+    "Стабільний дорослий після великого ортопедичного втручання. Оцініть окремо гіповолемію, гемодилюцію і недостатню доставку кисню.",
+    "Stable adult after major orthopaedic surgery. Distinguish hypovolaemia, haemodilution and inadequate oxygen delivery."
+   ],
+   "alert": [
+    "За шоку, триваючої кровотечі чи гострої коронарної ішемії ці пороги не застосовуйте. Початковий Hb може залишатися нормальним.",
+    "These thresholds exclude shock, ongoing haemorrhage and acute coronary ischaemia. Initial Hb can remain normal."
+   ],
+   "steps": [
+    [
+     "Шукайте джерело. Перевірте дренажі й рану, напруження стегна, живіт, ретроперитонеальну кровотечу та антикоагулянти. Наростання болю чи дефіциту нерва потребує невідкладного виключення компресії гематомою.",
+     "Look for blood loss. Check drains, wound, thigh tension, abdomen, retroperitoneum and anticoagulants. Increasing pain or nerve deficit requires urgent assessment for haematoma compression."
+    ],
+    [
+     "Відстежуйте Hb. Після операції понад 2 год або втрати понад 500 мл, особливо при попередній анемії, перевіряйте щодня щонайменше до 3-ї доби. При погіршенні повторюйте раніше.",
+     "Trend Hb. After procedures lasting over 2 h or blood loss over 500 mL, especially with pre-existing anaemia, measure daily at least through day 3. Repeat sooner with deterioration."
+    ],
+    [
+     "Оцініть симптоми й резерв. Для стабільного дорослого AABB пропонує розглядати трансфузію при Hb <70 г/л. В ортопедії або за наявної серцево-судинної хвороби можна обрати поріг 80 г/л. Врахуйте ішемію, гіпоксію та динаміку.",
+     "Assess symptoms and reserve. For stable adults AABB advises considering transfusion at Hb <70 g/L. In orthopaedics or pre-existing cardiovascular disease an 80 g/L threshold can be selected. Consider ischaemia, hypoxia and trends."
+    ],
+    [
+     "Без активної кровотечі розгляньте 1 дозу еритроцитів, за малої маси тіла розрахуйте об’єм за масою. До наступної дози повторно оцініть клініку, Hb та ризик перевантаження об’ємом.",
+     "Without active bleeding consider 1 red cell unit, adjusting volume to weight in low body mass. Reassess clinical response, Hb and volume overload risk before another unit."
+    ],
+    [
+     "Оцініть запаси. Після великої операції феритин <100 мкг/л або 100–300 мкг/л із TSAT <20% підтримують дефіцит. Альтернатива — Hb ретикулоцитів <28 пг. Врахуйте гострофазову відповідь.",
+     "Assess stores. After major surgery ferritin <100 µg/L or 100–300 µg/L with TSAT <20% supports deficiency. Reticulocyte Hb <28 pg is an alternative. Account for the acute phase response."
+    ],
+    [
+     "До виписки. Документуйте мінімальний і поточний Hb, кількість перелитих доз, поповнення заліза та план контролю. Персистенція тахікардії чи ортостазу після корекції потребує повторного пошуку причини.",
+     "Before discharge. Document nadir and current Hb, units transfused, iron replacement and follow-up. Persistent tachycardia or orthostasis after correction warrants renewed investigation."
+    ]
+   ],
+   "drugs": [],
+   "refs": [
+    [
+     "Muñoz et al. · Postoperative anaemia",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC6686161/"
+    ],
+    [
+     "AABB · Red cell transfusion, 2023",
+     "https://pubmed.ncbi.nlm.nih.gov/37824153/"
+    ],
+    [
+     "NICE NG24 §§ 1.1, 1.5–1.6",
+     "https://www.nice.org.uk/guidance/ng24/resources/blood-transfusion-1837331897029#page=11"
+    ]
+   ],
+   "keywords": "PBM переливання крові еритроцити гемоглобін Hb anaemia anemia postoperative transfusion blood loss",
+   "minMonths": 216
+  },
+  {
+   "id": "cdi-first",
+   "title": [
+    "Діарея після антибіотиків · перший епізод CDI",
+    "Antibiotic-associated diarrhoea · initial CDI"
+   ],
+   "scope": [
+    "Дорослі після антибіотикопрофілактики чи тривалого лікування кістково-суглобової інфекції. Схеми першого епізоду за SHEA/IDSA.",
+    "Adults following prophylaxis or prolonged antibiotics for bone or joint infection. First episode regimens follow SHEA/IDSA."
+   ],
+   "alert": [
+    "Гіпотензія, шок, ілеус чи мегаколон вказують на фульмінантний перебіг. При ілеусі діареї може не бути.",
+    "Hypotension, shock, ileus or megacolon suggests fulminant disease. Diarrhoea may be absent with ileus."
+   ],
+   "steps": [
+    [
+     "Визначте показання до тесту. За ≥3 нових неоформлених випорожнень за 24 год без іншого пояснення перевірте недавні проносні та ентеральне харчування. Запровадьте контактні запобіжні заходи при підозрі.",
+     "Select for testing. With ≥3 new unexplained unformed stools in 24 h review recent laxatives and enteral feeds. Institute contact precautions on suspicion."
+    ],
+    [
+     "Дослідіть неоформлений кал. За відсутности чітких критеріїв відбору використайте багатоступеневу схему з токсином та GDH або NAAT. Позитивний NAAT із негативним токсином потребує зіставлення з клінікою через можливе носійство.",
+     "Test unformed stool. Without strict submission criteria use multistep toxin testing with GDH or NAAT. A positive NAAT with negative toxin requires clinical correlation because of colonisation."
+    ],
+    [
+     "Оцініть тяжкість. За таблицею SHEA/IDSA 2021 нетяжкий перебіг підтримують лейкоцити ≤15 × 10⁹/л і креатинін <1,5 мг/дл за відсутности фульмінантних ознак. Окремо оцініть вихідну ХХН, імуносупресію, дегідратацію та живіт.",
+     "Assess severity. SHEA/IDSA 2021 table criteria supporting nonsevere CDI are WBC ≤15 × 10⁹/L and creatinine <1.5 mg/dL without fulminant signs. Consider baseline CKD, immunosuppression, dehydration and abdominal examination."
+    ],
+    [
+     "Перегляньте антибіотики. Скасуйте непотрібну профілактику. За активної FRI чи PJI разом з інфекціоністом звузьте необхідне лікування за посівами. Поповніть рідину й електроліти. Уникайте лопераміду.",
+     "Review antibiotics. Stop unnecessary prophylaxis. With active FRI or PJI narrow essential treatment with infectious diseases input and culture results. Replace fluid and electrolytes. Avoid loperamide."
+    ],
+    [
+     "Виберіть один курс. За SHEA/IDSA перевага фідаксоміцину за доступности, прийнятна альтернатива — пероральний ванкоміцин. Метронідазол залиште для першого нетяжкого епізоду лише за недоступности обох.",
+     "Choose one course. SHEA/IDSA favours fidaxomicin if available. Oral vancomycin is an acceptable alternative. Reserve metronidazole for an initial nonsevere episode only if neither is accessible."
+    ],
+    [
+     "Щодня оцінюйте випорожнення, живіт, діурез, лейкоцити й креатинін. За погіршення негайно перегляньте тяжкість. Після зникнення симптомів контрольний тест на ерадикацію не потрібний.",
+     "Review stools, abdomen, urine output, WBC and creatinine daily. Deterioration mandates immediate severity reassessment. Avoid testing for cure after symptom resolution."
+    ]
+   ],
+   "drugs": [
+    "fidaxomicin",
+    "vancomycin",
+    "metronidazole"
+   ],
+   "refs": [
+    [
+     "SHEA/IDSA · CDI 2021, recommendations I–II",
+     "https://www.idsociety.org/practice-guideline/clostridioides-difficile-2021-focused-update/"
+    ],
+    [
+     "SHEA/IDSA · CDI 2021, table 1",
+     "https://academic.oup.com/view-large/302949771"
+    ],
+    [
+     "SHEA/IDSA · CDI §§ VI–IX, XXVIII–XXXI",
+     "https://www.idsociety.org/practice-guideline/clostridium-difficile"
+    ],
+    [
+     "NICE NG199 · Table 1, life-threatening CDI",
+     "https://www.nice.org.uk/guidance/ng199/chapter/Recommendations"
+    ]
+   ],
+   "keywords": "C diff CDI Clostridioides difficile коліт діарея антибіотик стілець diarrhoea diarrhea C. difficile",
+   "minMonths": 216
+  },
+  {
+   "id": "cdi-recur",
+   "title": [
+    "Перший рецидив інфекції C. difficile",
+    "First recurrence of C. difficile infection"
+   ],
+   "scope": [
+    "Повернення діареї після клінічної відповіді. Виключіть фульмінантний перебіг перед застосуванням цих схем.",
+    "Recurrent diarrhoea following clinical response. Exclude fulminant disease before using these schedules."
+   ],
+   "alert": [
+    "Позитивний тест без симптомів не підтверджує рецидиву. Постійна діарея без періоду поліпшення потребує перегляду первинного діягнозу.",
+    "An asymptomatic positive test does not establish recurrence. Persistent diarrhoea without improvement calls for reassessment of the initial diagnosis."
+   ],
+   "steps": [
+    [
+     "Уточніть перебіг. Запишіть дати попередньої терапії, повне чи неповне зникнення симптомів, нові антибіотики й проносні.",
+     "Reconstruct the timeline. Record prior treatment dates, completeness of resolution, new antibiotics and laxatives."
+    ],
+    [
+     "Підтвердьте епізод. При відновленні симптомів дослідіть неоформлений кал, бажано з визначенням токсину. Перевірте живіт, гемодинаміку, лейкоцити, креатинін та електроліти.",
+     "Confirm the episode. Retest unformed stool with recurrent symptoms, preferably including toxin. Check abdomen, haemodynamics, WBC, creatinine and electrolytes."
+    ],
+    [
+     "Виберіть схему. Для першого нефульмінантного рецидиву за SHEA/IDSA перевага стандартному або подовженому пульсовому курсу фідаксоміцину. Не поєднуйте обидва курси.",
+     "Select a schedule. For a first nonfulminant recurrence SHEA/IDSA favours standard or extended pulsed fidaxomicin. Do not combine schedules."
+    ],
+    [
+     "Як альтернатива придатна поступова відміна ванкоміцину з пульсовим етапом. Після первинного метронідазолу можливий стандартний курс перорального ванкоміцину.",
+     "An alternative is tapering and pulsed vancomycin. After initial metronidazole a standard oral vancomycin course is also an option."
+    ],
+    [
+     "Перед переведенням у реабілітацію вкажіть дати кожної зміни частоти та дні без препарату. Звірте наявність форми для приймання всередину й потребу в супутньому антибіотику.",
+     "At rehabilitation transfer document dates of each frequency change and drug-free days. Confirm enteral formulation availability and the need for concomitant antibiotics."
+    ],
+    [
+     "За наступного рецидиву залучіть команду гастроентерології та інфекційних хвороб для стратегії вторинної профілактики. При ілеусі чи гіпотензії негайно перейдіть до фульмінантного алгоритму.",
+     "For further recurrences engage gastroenterology and infectious diseases for secondary prevention. Escalate immediately to the fulminant pathway with ileus or hypotension."
+    ]
+   ],
+   "drugs": [
+    "fidaxomicin",
+    "vancomycin"
+   ],
+   "refs": [
+    [
+     "SHEA/IDSA · CDI 2021, recommendations I–II",
+     "https://www.idsociety.org/practice-guideline/clostridioides-difficile-2021-focused-update/"
+    ],
+    [
+     "SHEA/IDSA · CDI 2021, table 1",
+     "https://academic.oup.com/view-large/302949771"
+    ],
+    [
+     "SHEA/IDSA · CDI §§ VI–IX, XXVIII–XXXI",
+     "https://www.idsociety.org/practice-guideline/clostridium-difficile"
+    ],
+    [
+     "EMA · Dificlir 200 mg §§ 4.2–4.5",
+     "https://www.ema.europa.eu/en/documents/product-information/dificlir-epar-product-information_en.pdf#page=2"
+    ]
+   ],
+   "keywords": "CDI C diff коліт рецидив антибіотик recurrence recurrent diarrhoea",
+   "minMonths": 216
+  },
+  {
+   "id": "cdi-shock",
+   "title": [
+    "Фульмінантний коліт C. difficile",
+    "Fulminant C. difficile colitis"
+   ],
+   "scope": [
+    "Гіпотензія або шок, ілеус чи мегаколон при підозрі на CDI. Лікування у відділенні інтенсивної терапії.",
+    "Hypotension or shock, ileus or megacolon with suspected CDI. Manage in critical care."
+   ],
+   "alert": [
+    "Терміново залучіть абдомінального хірурга. Зникнення діареї на тлі здуття може відображати ілеус. В/в ванкоміцин не забезпечує лікування просвіту кишки.",
+    "Involve the abdominal surgeon immediately. Diarrhoea resolving as distension increases may signify ileus. IV vancomycin does not provide luminal therapy."
+   ],
+   "steps": [
+    [
+     "Негайно. Оцініть перфузію, свідомість, діурез і ознаки перитоніту. Розпочніть стабілізацію, визначте лактат, гази крові, електроліти, креатинін і лейкоцити. Не відкладайте лікування до лабораторного підтвердження.",
+     "Immediate care. Assess perfusion, mentation, urine output and peritonism. Start resuscitation and obtain lactate, blood gas, electrolytes, creatinine and WBC. Treat without waiting for laboratory confirmation."
+    ],
+    [
+     "Оцініть живіт. За достатньої стабільности виконайте візуалізацію для виявлення дилатації, перфорації та іншого джерела сепсису. Не затримуйте операцію при перитоніті.",
+     "Abdominal assessment. If sufficiently stable obtain imaging for dilatation, perforation or another source of sepsis. Avoid delaying surgery in peritonitis."
+    ],
+    [
+     "Негайно розпочніть ентеральний ванкоміцин разом із в/в метронідазолом. При неможливості ковтання використайте назогастральний доступ і відповідну форму препарату.",
+     "Start enteral vancomycin together with IV metronidazole immediately. If unable to swallow use nasogastric access and an appropriate formulation."
+    ],
+    [
+     "При ілеусі розгляньте додаткове ректальне введення ванкоміцину за протоколом ВІТ після хірургічної оцінки. Контролюйте можливу системну абсорбцію при нирковій недостатності чи тяжкому ураженні слизової.",
+     "With ileus consider adjunct rectal vancomycin under the ICU protocol after surgical assessment. Monitor possible systemic absorption with renal failure or severe mucosal injury."
+    ],
+    [
+     "Серійно оцінюйте лактат, потребу у вазопресорах, лейкоцитоз і функцію органів. Прогресування шоку, перитоніт, перфорація або мегаколон потребують невідкладного рішення щодо операції.",
+     "Trend lactate, vasopressor requirement, leukocytosis and organ function. Progressive shock, peritonitis, perforation or megacolon require an immediate operative decision."
+    ],
+    [
+     "При показаннях до операції стандартна стратегія — субтотальна колектомія зі збереженням прямої кишки. Відібраним хворим у спеціалізованому центрі можливе відведення пасажу петлевою ілеостомою з лаважем.",
+     "When surgery is indicated a standard option is subtotal colectomy preserving the rectum. Selected cases in experienced centres may undergo diverting loop ileostomy with lavage."
+    ]
+   ],
+   "drugs": [
+    "vancomycin",
+    "metronidazole"
+   ],
+   "refs": [
+    [
+     "SHEA/IDSA · CDI 2021, table 1",
+     "https://academic.oup.com/view-large/302949771"
+    ],
+    [
+     "SHEA/IDSA · CDI §§ VI–IX, XXVIII–XXXI",
+     "https://www.idsociety.org/practice-guideline/clostridium-difficile"
+    ],
+    [
+     "NICE NG199 · Table 1, life-threatening CDI",
+     "https://www.nice.org.uk/guidance/ng199/chapter/Recommendations"
+    ]
+   ],
+   "keywords": "CDI C diff ілеус мегаколон токсичний коліт шок ileus megacolon shock",
+   "minMonths": 216
+  },
+  {
+   "id": "incision",
+   "title": [
+    "Інфекція операційної рани кінцівки · оцінка глибини",
+    "Limb surgical site infection · determining depth"
+   ],
+   "scope": [
+    "Після чистої операції на кінцівці. Розмежуйте інфекцію шкіри й підшкірної клітковини, глибоких тканин, кістки або суглоба.",
+    "After clean limb surgery. Distinguish superficial incisional infection from deep tissue, bone and joint involvement."
+   ],
+   "alert": [
+    "Шок, біль непропорційний огляду, крепітація чи швидке поширення некрозу вимагають негайної ревізії. Не очікуйте результатів візуалізації.",
+    "Shock, pain out of proportion, crepitus or rapidly spreading necrosis warrant immediate exploration. Do not wait for imaging."
+   ],
+   "steps": [
+    [
+     "Оцініть рану. Зіставте день після операції, динаміку болю та виділень, флуктуацію, стан країв і життєздатність клаптя. Документуйте площу еритеми й ознаки системної відповіді.",
+     "Examine the wound. Relate postoperative day to pain trajectory, drainage, fluctuance, wound edges and flap viability. Record erythema extent and systemic response."
+    ],
+    [
+     "Перевірте зв’язок з імплантатом. Нориця або розходження рани зі сполученням із кісткою чи фіксатором підтверджує FRI. Нові або наростаючі виділення після перших днів потребують пошуку глибокої інфекції.",
+     "Assess implant communication. A sinus or wound breakdown communicating with bone or fixation confirms FRI. New or increasing drainage beyond the first days requires investigation for deep infection."
+    ],
+    [
+     "Поверхневе нагноєння. Розкрийте уражену частину рани, видаліть відповідні шви, евакуюйте гній і нежиттєздатні тканини. Отримайте матеріал для посіву. Не зондуйте наосліп до імплантата.",
+     "Superficial pus. Open the involved incision, remove affected sutures, evacuate pus and remove nonviable tissue. Obtain material for culture. Avoid blind probing towards the implant."
+    ],
+    [
+     "Якщо підозрюєте FRI, плануйте ревізію з оцінкою стабільности й покриття. До першої дози за стабільного стану візьміть ≥5 глибоких зразків окремими інструментами й матеріал для гістології. При сепсисі не затримуйте антибіотики.",
+     "With suspected FRI plan exploration assessing stability and cover. If stable obtain ≥5 deep samples with separate instruments before antibiotics, plus tissue for histology. In sepsis do not delay antibiotics."
+    ],
+    [
+     "Після достатнього дренування поверхневого вогнища без системної реакції антибіотик не завжди потрібний. Підстави для системного лікування включають поширення еритеми й індурації >5 см, температуру >38,5 °C, ЧСС >110/хв або лейкоцити >12 × 10⁹/л.",
+     "After adequate drainage of a superficial focus without systemic response antibiotics may be unnecessary. Features favouring systemic therapy include erythema and induration >5 cm, temperature >38.5 °C, pulse >110/min or WBC >12 × 10⁹/L."
+    ],
+    [
+     "Після чистого втручання врахуйте стафілококи й ризик MRSA. За виділень, що тривають, болю при пасивному русі або втрати фіксації перегляньте глибину й потребу в повторній санації до продовження курсу.",
+     "After clean surgery consider staphylococci and MRSA risk. Persistent drainage, pain on passive movement or fixation failure mandates reassessment of depth and source control before extending antibiotics."
+    ]
+   ],
+   "drugs": [],
+   "refs": [
+    [
+     "IDSA · Skin and soft tissue infections, § VII",
+     "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
+    ],
+    [
+     "FRI Consensus Group · diagnosis and deep tissue sampling",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC6903359/"
+    ],
+    [
+     "FRI Consensus Group · General treatment principles",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC7351827/"
+    ]
+   ],
+   "keywords": "SSI surgical site infection післяопераційна рана дренування шов ранова інфекція імплантат виділення FRI PJI",
+   "minMonths": 216
+  },
+  {
+   "id": "mrsa-skin",
+   "title": [
+    "MRSA · гостра інфекція шкіри та м’яких тканин",
+    "MRSA · acute bacterial skin and soft tissue infection"
+   ],
+   "scope": [
+    "Вибрані резервні варіанти для дорослих із чутливим грампозитивним збудником після контролю джерела. Для наведених схем виключіть ураження кістки, суглоба й імплантата.",
+    "Selected reserve options for susceptible Gram-positive infection in adults after source control. Exclude bone, joint and implant involvement before using these schedules."
+   ],
+   "alert": [
+    "Ці короткі курси не поширюються на бактеріємію, FRI, PJI, некротизувальну інфекцію чи діабетичну стопу. При шоку потрібна невідкладна емпірична терапія.",
+    "Short courses here exclude bacteraemia, FRI, PJI, necrotising infection and diabetic foot infection. Shock warrants immediate empirical treatment."
+   ],
+   "steps": [
+    [
+     "Верифікуйте вогнище. Огляньте фасції та глибокі структури за показаннями, дренуйте абсцес, отримайте гній чи тканину. За системної токсичности візьміть гемокультури й оцініть сепсис.",
+     "Verify the focus. Assess fascia and deeper structures as indicated, drain abscesses and sample pus or tissue. With systemic toxicity obtain blood cultures and evaluate for sepsis."
+    ],
+    [
+     "Визначте потребу. Не кожен дренований абсцес потребує системного препарату. Оцініть системну реакцію, швидкість прогресування, імуносупресію та невдачу попереднього лікування.",
+     "Establish need. Not every drained abscess requires systemic therapy. Consider systemic response, rapid progression, immunosuppression and prior treatment failure."
+    ],
+    [
+     "Звузьте спектр. За MSSA віддайте перевагу відповідному вузькоспектральному препарату. При MRSA зіставте чутливість із попередніми реакціями, CrCl, гемограмою та взаємодіями. Не комбінуйте наведені альтернативи рутинно.",
+     "Narrow treatment. For MSSA prefer an appropriate narrow-spectrum drug. For MRSA reconcile susceptibility with prior reactions, CrCl, blood count and interactions. Avoid routine combination of these alternatives."
+    ],
+    [
+     "Виберіть форму. Цефтаролін потребує корекції за CrCl. Тедизолід дозволяє перехід з в/в форми на таблетки без поновлення відліку. Перед далбаванцином виключіть невирішене глибоке вогнище.",
+     "Select formulation. Ceftaroline requires CrCl adjustment. Tedizolid permits IV to oral switch without restarting the clock. Exclude unresolved deep infection before dalbavancin."
+    ],
+    [
+     "Моніторинг. Позначте межу еритеми. При в/в лікуванні целюліту перегляньте можливість переходу на таблетки за 48 год. Організуйте контроль амбулаторного лікування до виписки.",
+     "Monitor. Mark the erythema border. For IV treatment of cellulitis assess oral switch by 48 h. Arrange outpatient monitoring before discharge."
+    ],
+    [
+     "При погіршенні негайно або без початкового поліпшення за 2–3 доби повторно шукайте абсцес, ішемію, тромбоз чи глибоку інфекцію. Перевірте мікробіологію до заміни препарату.",
+     "If deteriorating reassess immediately. If no improvement in 2–3 days reconsider abscess, ischaemia, thrombosis or deep infection. Review microbiology before changing treatment."
+    ]
+   ],
+   "drugs": [
+    "ceftaroline",
+    "tedizolid",
+    "dalbavancin"
+   ],
+   "refs": [
+    [
+     "IDSA · Skin and soft tissue infections, § VII",
+     "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
+    ],
+    [
+     "NICE NG141 · Cellulitis, review and reassessment",
+     "https://www.nice.org.uk/guidance/NG141/chapter/recommendations"
+    ],
+    [
+     "SmPC · Zinforo §§ 4.2–4.5, tables 1 and 3",
+     "https://www.medicines.org.uk/emc/product/4297/smpc"
+    ],
+    [
+     "SmPC · Sivextro IV 200 mg §§ 4.2–4.5",
+     "https://www.medicines.org.uk/emc/product/1921/smpc"
+    ],
+    [
+     "SmPC · Sivextro oral 200 mg §§ 4.2–4.5",
+     "https://www.medicines.org.uk/emc/product/1922/smpc"
+    ],
+    [
+     "SmPC · Xydalba §§ 4.2–4.5, adult dosing",
+     "https://www.medicines.org.uk/emc/product/2270/smpc"
+    ],
+    [
+     "IDSA · OPAT monitoring and follow-up",
+     "https://www.idsociety.org/globalassets/idsa/practice-guidelines/2018-opat-ciy745.pdf#page=3"
+    ]
+   ],
+   "keywords": "MRSA ABSSSI cSSTI skin soft tissue infection резистентний стафілокок целюліт абсцес м’які тканини",
+   "minMonths": 216
+  },
+  {
+   "id": "occult-hip",
+   "title": [
+    "Прихований перелом проксимального відділу стегна",
+    "Occult proximal femoral fracture"
+   ],
+   "scope": [
+    "Падіння, стійкий пахвинний біль або неможливість відновити звичну опору за негативних чи сумнівних первинних знімків.",
+    "Fall with persistent groin pain or failure to regain baseline weight bearing despite negative or indeterminate initial films."
+   ],
+   "alert": [
+    "Не проводьте провокаційної проби з повним навантаженням. Можливість зробити кілька кроків не виключає вклиненого перелому.",
+    "Avoid a forced full loading test. Taking a few steps does not exclude an impacted fracture."
+   ],
+   "steps": [
+    [
+     "Локалізуйте біль. Визначте попередню рухливість, болючість пахвини й великого вертлюга, реакцію на обережну пасивну ротацію. Оцініть тазове кільце, коліно та невроваскулярний статус.",
+     "Localise pain. Record baseline mobility, groin and greater trochanter tenderness and response to gentle passive rotation. Examine the pelvic ring, knee and neurovascular status."
+    ],
+    [
+     "Техніка. Перевірте якість прямої проєкції таза та аксіальної проєкції кульшового суглоба горизонтальним променем. Уникайте форсованого відведення. Зіставте з попередніми знімками.",
+     "Technique. Check adequacy of AP pelvis and cross-table lateral hip views. Avoid forced abduction. Compare previous imaging."
+    ],
+    [
+     "Знахідки. Простежте кортикальний контур шийки, трабекули й лінію Шентона. Оцініть вертлюги, лобкові гілки та кульшову западину. За ізольованого перелому великого вертлюга виключіть міжвертлюгове поширення.",
+     "Findings. Trace the femoral neck cortex, trabeculae and Shenton line. Inspect trochanters, pubic rami and acetabulum. In an apparently isolated greater trochanter fracture assess for intertrochanteric extension."
+    ],
+    [
+     "Висновок. Вкажіть невідповідність клініки знімкам. За NICE оберіть МРТ без контрасту. За протипоказань або недоступности МРТ протягом 24 год розгляньте КТ без контрасту.",
+     "Impression. Document clinical and imaging discordance. NICE favours MRI without contrast. If contraindicated or unavailable within 24 h consider noncontrast CT."
+    ],
+    [
+     "Після негативної КТ за стійкої підозри організуйте МРТ. Якщо томографії немає, обмежте опору, забезпечте знеболення, профілактику пролежнів і переведення з передаванням знімків.",
+     "Persistent concern after negative CT warrants MRI. Where advanced imaging is unavailable protect weight bearing, provide analgesia and pressure care and transfer with imaging."
+    ],
+    [
+     "За підтвердження перелому негайно уточніть локалізацію й зміщення та активуйте хірургічний маршрут. За негативної МРТ перегляньте альтернативи, зокрема недостатнісні переломи таза й ушкодження сухожилків.",
+     "If confirmed establish site and displacement promptly and activate the fracture pathway. If MRI is negative review alternatives including pelvic insufficiency injury and tendon disruption."
+    ]
+   ],
+   "drugs": [],
+   "refs": [
+    [
+     "NICE CG124 §§ 1.1–1.2",
+     "https://www.nice.org.uk/guidance/CG124/chapter/recommendations"
+    ],
+    [
+     "ACR Appropriateness Criteria · Acute Hip Pain, variant 2",
+     "https://acsearch.acr.org/list/TopicNarrativePdf?topicId=189#page=12"
+    ]
+   ],
+   "keywords": "падіння негативний знімок пахвина біль опора шийка стегна occult hip fracture normal XR MRI CT МРТ КТ",
+   "minMonths": 216
+  },
+  {
+   "id": "elbow-reduction",
+   "title": [
+    "Простий вивих ліктя · стабільність після вправлення",
+    "Simple elbow dislocation · post-reduction stability"
+   ],
+   "scope": [
+    "Закритий вивих без значущого перелому. Окремо виключіть поєднане ушкодження головки променевої кістки й вінцевого відростка.",
+    "Closed dislocation without substantial fracture. Specifically exclude combined radial head and coronoid injury."
+   ],
+   "alert": [
+    "Ішемія, відкрита рана, невправність або новий дефіцит нерва після репозиції вимагають невідкладної хірургічної оцінки.",
+    "Ischaemia, an open wound, failed reduction or new nerve deficit after reduction requires urgent surgical assessment."
+   ],
+   "steps": [
+    [
+     "До репозиції. Запишіть пульс і перфузію, функцію серединного, переднього міжкісткового, ліктьового й променевого нервів. Огляньте зап’ясток і передпліччя. За збереженої перфузії зробіть пряму й бічну проєкції.",
+     "Before reduction. Document pulses, perfusion and median, anterior interosseous, ulnar and radial nerve function. Examine wrist and forearm. If perfused obtain AP and lateral views."
+    ],
+    [
+     "Після закритого вправлення під належним знеболенням повторіть нервово-судинний огляд. Перевірте концентричність плечоліктьового й плечопроменевого суглобів у двох проєкціях. За блоком чи неконгруентністю потрібна КТ.",
+     "After closed reduction with adequate analgesia repeat the neurovascular exam. Confirm concentric ulnohumeral and radiocapitellar alignment on both views. A block or incongruity warrants CT."
+    ],
+    [
+     "Стабільність. Лише за простого вивиху перевірте контрольовану дугу згинання й розгинання. Запишіть кут втрати стабільности, повторіть оцінку в пронації. При переломовивиху уникайте цієї проби.",
+     "Stability. Only in a simple dislocation assess the controlled flexion-extension arc. Record the angle at loss of stability and reassess in pronation. Avoid this test in fracture-dislocation."
+    ],
+    [
+     "За стабільної репозиції підтримуйте руку косинкою чи шиною 3–7 діб для комфорту. Рано починайте активні рухи в стабільній дузі без варусного навантаження. Тривала жорстка фіксація підвищує ризик контрактури.",
+     "After stable reduction use a sling or splint for 3–7 days for comfort. Start early active motion within the stable arc avoiding varus stress. Prolonged rigid immobilisation favours stiffness."
+    ],
+    [
+     "За нестабільности наприкінці розгинання застосуйте шарнірний ортез із блоком розгинання. Збереження нестабільности в пронації навіть при згинанні понад 45° є підставою для ранньої оперативної стабілізації.",
+     "For terminal extension instability use a hinged brace with an extension block. Persistent instability in pronation even above 45° flexion supports early operative stabilisation."
+    ],
+    [
+     "Контроль при переході до рухів. Перевірте конгруентність, неврологію й активну дугу. Розширюйте її за відсутности підвивиху. Повторне зміщення або механічний блок потребують повторної візуалізації та перегляду тактики.",
+     "Review at mobilisation. Recheck congruity, nerve function and active arc. Enlarge the arc if no subluxation. Recurrent displacement or mechanical block warrants new imaging and review."
+    ]
+   ],
+   "drugs": [],
+   "refs": [
+    [
+     "AO Surgery Reference · Assessment of elbow stability",
+     "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-forearm/further-reading/assessment-of-elbow-stability"
+    ],
+    [
+     "Assessment and Management of Simple Elbow Dislocations",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC5721315/"
+    ],
+    [
+     "FuncSiE · Early mobilisation and simple dislocation",
+     "https://pubmed.ncbi.nlm.nih.gov/26175020/"
+    ]
+   ],
+   "keywords": "вивих ліктьового суглоба лікоть нестабільність простий simple posterior elbow dislocation hinged orthosis instability",
+   "minMonths": 216
+  },
+  {
+   "id": "achilles",
+   "title": [
+    "Гострий розрив ахіллового сухожилка",
+    "Acute Achilles tendon rupture"
+   ],
+   "scope": [
+    "Закритий свіжий розрив середньої частини. Авульсія з фраґментом, відкрита рана, повторний і застарілий розрив потребують іншої тактики.",
+    "Acute closed midsubstance rupture. Bony avulsion, open injury, rerupture and delayed presentation require a separate plan."
+   ],
+   "alert": [
+    "Збережене активне підошовне згинання не виключає повного розриву. При натягу шкіри над відривним фраґментом оцініть загрозу некрозу негайно.",
+    "Active plantarflexion does not exclude complete rupture. Immediately assess threatened skin over a displaced avulsion fragment."
+   ],
+   "steps": [
+    [
+     "Огляд лежачи на животі. Порівняйте кут спокою обох стоп, відповідь на стискання литки за Сіммондсом–Томпсоном та пальпований дефект. Перевірте шкіру й чутливість у зоні литкового нерва.",
+     "Prone examination. Compare resting angles and the Simmonds–Thompson calf squeeze bilaterally. Palpate for a gap. Assess skin and sural sensation."
+    ],
+    [
+     "Уточнення. За підозри на авульсію виконайте бічний знімок. При непевній клініці використайте УЗД для визначення рівня й контакту кінців у підошовному згинанні. Не приймайте рішення лише за шириною діастазу.",
+     "Clarify anatomy. Obtain a lateral film if avulsion is suspected. If findings are uncertain use ultrasound to localise the tear and assess apposition in plantarflexion. Avoid basing treatment solely on gap size."
+    ],
+    [
+     "Одразу зафіксуйте в підошовному згинанні, перевірте відсутність тиску на п’яту й оцініть ризик ВТЕ. За браку ортеза використайте добре вистелену шину з раннім контролем шкіри.",
+     "Immobilise immediately in plantarflexion, offload the heel and assess VTE risk. If a boot is unavailable use a padded splint with early skin review."
+    ],
+    [
+     "Вибір лікування. Обговоріть функціональну реабілітацію та шов з урахуванням вимог до сили, ризику ранових ускладнень і доступности контрольованого відновлення. У дослідженні Myhrvold повторний розрив стався у 6,2% після консервативного лікування та у 0,6% в обох оперативних групах.",
+     "Treatment choice. Compare functional rehabilitation and repair considering strength demands, wound risk and access to supervised recovery. Myhrvold reported rerupture in 6.2% after nonoperative treatment and 0.6% in each operative arm."
+    ],
+    [
+     "Приклад BOFAS без операції. Перші 2 тижні фіксація в еквінусі без опори, потім опора в регульованому ортезі. Зменшуйте підошовне згинання на 15° кожні 2 тижні до нейтрального положення. Останні 2 тижні ортез у нейтралі.",
+     "BOFAS nonoperative example. For 2 weeks protect in equinus without loading, then bear weight in an adjustable boot. Reduce plantarflexion by 15° every 2 weeks towards neutral. Spend the final 2 weeks in the boot at neutral."
+    ],
+    [
+     "Перехід у взуття з підп’ятником на 4 тижні. Поступово відновлюйте симетрію ходи й силу від двобічних до однобічних підйомів на носки. Оцінюйте висоту підйому й витривалість відносно іншої ноги. При новому провалі функції повторіть тести на розрив.",
+     "Transition to shoes with heel lifts for 4 weeks. Restore gait symmetry and strength from double to single leg heel raises. Compare height and endurance with the opposite limb. Repeat rupture tests after sudden functional loss."
+    ]
+   ],
+   "drugs": [],
+   "refs": [
+    [
+     "BOFAS · Acute Achilles tendon rupture",
+     "https://www.bofas.org.uk/hyperbook/trauma/achilles-tendon-acute-rupture"
+    ],
+    [
+     "Myhrvold et al. · NEJM 2022, acute rupture",
+     "https://www.nejm.org/doi/full/10.1056/NEJMoa2108447"
+    ],
+    [
+     "Treatment of Acute Achilles Tendon Rupture · Clinical Orthopaedics and Surgery",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC7031433/"
+    ],
+    [
+     "Nemeth et al. · TRiP(cast), table 1",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC7152815/"
+    ]
+   ],
+   "keywords": "ахілл ахіллове сухожилок розрив Thompson Simmonds Matles Achilles tendon rupture еквінус функціональний ортез",
    "minMonths": 216
   }
  ],

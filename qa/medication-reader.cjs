@@ -32,7 +32,7 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   }
   const l=q=>page.locator(q);
   await l('.rx-row').first().waitFor();
-  assert.equal(await l('.rx-row').count(),141);
+  assert.equal(await l('.rx-row').count(),152);
   // Test actual deep links, radio labels, input reset, translated search and context isolation.
   const captureOrtho=async name=>{
    if(!native&&require('node:fs').existsSync('review'))
@@ -41,9 +41,9 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   await l('.rx-feature[href="#meds/ortho"]').tap();
   await l('.rx-ortho').waitFor();
   await captureOrtho('triage');
-  assert.equal(await l('.rx-ortho .rx-tile').count(),48);
+  assert.equal(await l('.rx-ortho .rx-tile').count(),63);
   await l('.rx-sections button').nth(6).tap();
-  assert.equal(await l('.rx-ortho .rx-tile').count(),13);
+  assert.equal(await l('.rx-ortho .rx-tile').count(),15);
   await l('.rx-ortho input').fill('Lokelma');
   assert.equal(await l('.rx-ortho .rx-tile').count(),1);
   await l('a[href="#meds/p/crush-k/ortho"]').tap();
@@ -55,10 +55,62 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   await l('.rx-sections button').nth(2).tap();
   assert.equal(await l('.rx-ortho .rx-tile').count(),5);
   await l('.rx-ortho input').fill('апіксабан');
-  assert.equal(await l('.rx-ortho .rx-tile').count(),2);
+  assert.equal(await l('.rx-ortho .rx-tile').count(),4);
   await l('.rx-reset').tap();
   await l('.rx-sections button').nth(3).tap();
   await captureOrtho('clot');
+  // These flows run against packaged assets and standalone HTML, in both languages.
+  const choice=async (k,v)=>l('input[name="'+k+'"][value="'+v+'"] + span').tap();
+  const submit=async()=>l('.rx form .rx-primary').tap();
+  const score=()=>l('.rx output').textContent();
+  await l('.rx-fast a[href="#meds/t/trip-cast/ortho"]').tap();
+  await choice('setting','other');
+  await submit();
+  assert.doesNotMatch(await score(),/TRiP\(cast\) ·/);
+  assert.equal(await l('fieldset:visible').count(),1);
+  await choice('setting','eligible');
+  assert.equal(await l('fieldset:visible').count(),15);
+  await choice('trauma','moderate');await choice('device','leg');
+  await choice('ageBand','mid');await choice('bmi','over');
+  for(const key of ['male','family','prior','hormone','cancer','pregnant','otherRest','surgery','disease','veins'])await choice(key,key==='male'?'yes':'no');
+  await submit();
+  assert.match(await score(),/TRiP\(cast\) · 7/);
+  assert.equal(await l('.rx-tracker progress').getAttribute('value'),'15');
+  await l('.rx output').evaluate(e=>e.scrollIntoView({block:'center'}));
+  await captureOrtho('trip');
+  await choice('male','no');assert.equal(await score(),'');
+  await submit();assert.match(await score(),/TRiP\(cast\) · 6/);
+  await choice('setting','other');await choice('setting','eligible');
+  assert.equal(await l('.rx-options input:checked').count(),1);
+  await l('.rx-back').tap();
+  await l('.rx-fast a[href="#meds/t/four-ts/ortho"]').tap();
+  await choice('platelets','high');await choice('timing','mid');await choice('events','low');
+  await submit();assert.equal(await l('.rx-incomplete').count(),1);
+  await choice('alternative','mid');await submit();assert.match(await score(),/4Ts · 4\/8/);
+  await l('.rx output').evaluate(e=>e.scrollIntoView({block:'center'}));
+  await captureOrtho('hit');
+  await l('.rx form button[type=button]').tap();
+  assert.equal(await score(),'');
+  assert.equal(await l('.rx-tracker progress').getAttribute('value'),'0');
+  await l('.rx-back').tap();
+  await l('.rx-sections button').nth(4).tap();
+  await l('.rx-fast a[href="#meds/t/iv-iron/ortho"]').tap();
+  await l('[name=product]').selectOption('fc');
+  await l('[name=kg]').fill('70');await l('[name=hb]').fill('99');
+  await l('[name=course]').selectOption('first');
+  await submit();assert.match(await score(),/Ferinject.*2000[\s\S]+1000.*20/);
+  await l('[name=product]').selectOption('fd');
+  assert.equal(await score(),'');assert.equal(await l('[name=course]').inputValue(),'');
+  await l('[name=course]').selectOption('first');
+  await submit();assert.match(await score(),/Monofer.*2000[\s\S]+1400.*14[\s\S]+600/);
+  await l('.rx output').evaluate(e=>e.scrollIntoView({block:'center'}));
+  await captureOrtho('iron');
+  await l('[name=hb]').fill('9');
+  assert.equal(await score(),'');assert.equal(await l('[name=course]').inputValue(),'');
+  await l('[name=course]').selectOption('first');await submit();
+  assert.equal(await l('.rx-return-drug').count(),0);
+  await l('.rx-back').tap();
+  await l('.rx-sections button').nth(3).tap();
   await l('a[href="#meds/p/dvt-workup/ortho"]').tap();
   await l('a[href="#meds/t/wells-dvt/dvt-workup"]').tap();
   await l('.rx-options').first().waitFor();
@@ -159,7 +211,7 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   await l('.rx input[type=search]').fill('шарко');
   assert.equal(await l('.rx-row').count(),1);
   await l('.rx-reset').tap();
-  assert.equal(await l('.rx-row').count(),71);
+  assert.equal(await l('.rx-row').count(),86);
   if(!native){
    await l('#nav a[href="#home"]').tap();
    const q=l('main[data-view=home] input[type=search]');
@@ -195,7 +247,7 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   await l('.rx input[type=search]').fill('');
   await l('a[href="#meds/protocols"]').tap();
   await l('a[href="#meds/p/open-fracture"]').waitFor();
-  assert.equal(await l('.rx-row').count(),71);
+  assert.equal(await l('.rx-row').count(),86);
   await l('a[href="#meds/p/open-fracture"]').tap();
   await l('.rx-legend button').nth(1).tap();
   assert.ok(await l('.rx-map i').isVisible());
@@ -324,7 +376,7 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   await l('[name=stock]').fill('0');
   assert.equal(await l('.rx output:visible').count(),0);
   assert.deepEqual(errors,[]);
-  console.log('PASS',native?'Android assets in Chrome':'Offline browser',lang,theme,width,height,font+'%', '229 screens, linked doses and touch workflow');
+  console.log('PASS',native?'Android assets in Chrome':'Offline browser',lang,theme,width,height,font+'%', '258 screens, linked doses and touch workflow');
   await page.close();
  }
 }

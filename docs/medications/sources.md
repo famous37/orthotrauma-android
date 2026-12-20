@@ -621,8 +621,169 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 - [NICE NG89 §§ 1.11.1 and 1.11.14](<https://www.nice.org.uk/guidance/ng89/resources/venous-thromboembolism-in-over16s-reducing-the-risk-of-hospitalacquired-deep-vein-thrombosis-or-pulmonary-embolism-pdf-1837703092165#page=20>)
 - [CASTING · Lancet 2024, TRiP(cast) implementation trial](<https://pubmed.ncbi.nlm.nih.gov/38368901/>)
 - [BOASt · Management of ankle fractures](<https://www.boa.ac.uk/resource/boast-12-pdf.html>)
+- [Nemeth et al. · TRiP(cast), table 1](<https://pmc.ncbi.nlm.nih.gov/articles/PMC7152815/>)
+- [CASTING · Eligibility and exclusions](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8240567/>)
+
+### Підозра на гепарин-індуковану тромбоцитопенію / Suspected heparin-induced thrombocytopenia
+
+Після НФГ або НМГ, включно з промиванням катетерів. Потрібні динаміка тромбоцитів і дати введення.<br>After UFH or LMWH including catheter flushes. Establish the platelet trend and dates of exposure.
+
+- [ASH · HIT pocket guide, 4Ts and dosing](<https://www.hematology.org/-/media/hematology/files/education/clinicians/guidelines-quality/documents/ash_vte_hit_pocketguide.pdf#page=2>)
+- [ASH · HIT recommendations 2–3](<https://pmc.ncbi.nlm.nih.gov/articles/PMC6258919/>)
+- [ARGATROBAN · DailyMed §§ 2.1–2.2, 2.4–2.5, 4–5, 8.4, 12.3](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b0dedf95-8395-46bf-b94a-dcf2dd085942>)
+- [DailyMed · Bivalirudin injection 5 mg/mL, safety](<https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=91cf9d00-29e0-4357-a184-f70026c47edb>)
+
+### Профілактика ВТЕ · планове ендопротезування кульшового суглоба / VTE prevention · elective hip replacement
+
+Первинне планове ендопротезування в дорослих, коли ризик ВТЕ переважає ризик кровотечі. Окремий план потрібен при постійній лікувальній антикоагуляції.<br>Primary elective replacement in adults when VTE risk outweighs bleeding. Chronic therapeutic anticoagulation needs a separate plan.
+
+- [NICE NG89 §§ 1.11.2–1.11.10](<https://www.nice.org.uk/guidance/ng89/resources/venous-thromboembolism-in-over16s-reducing-the-risk-of-hospitalacquired-deep-vein-thrombosis-or-pulmonary-embolism-pdf-1837703092165#page=20>)
+- [XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>)
+- [ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>)
+
+### Профілактика ВТЕ · планове ендопротезування колінного суглоба / VTE prevention · elective knee replacement
+
+Первинне планове ендопротезування в дорослих, коли ризик ВТЕ переважає ризик кровотечі. Окремий план потрібен при постійній лікувальній антикоагуляції.<br>Primary elective replacement in adults when VTE risk outweighs bleeding. Chronic therapeutic anticoagulation needs a separate plan.
+
+- [NICE NG89 §§ 1.11.2–1.11.10](<https://www.nice.org.uk/guidance/ng89/resources/venous-thromboembolism-in-over16s-reducing-the-risk-of-hospitalacquired-deep-vein-thrombosis-or-pulmonary-embolism-pdf-1837703092165#page=20>)
+- [XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>)
+- [ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>)
+
+### Профілактика ВТЕ · операція при низькоенергетичному переломі стегна / VTE prevention · fragility hip fracture surgery
+
+Перелом проксимального відділу стегнової кістки. Включає остеосинтез і протезування після перелому.<br>Proximal femoral fracture. Includes internal fixation and replacement for fracture.
+
+- [NICE NG89 §§ 1.11.2–1.11.10](<https://www.nice.org.uk/guidance/ng89/resources/venous-thromboembolism-in-over16s-reducing-the-risk-of-hospitalacquired-deep-vein-thrombosis-or-pulmonary-embolism-pdf-1837703092165#page=20>)
+- [NICE CG124 §§ 1.1–1.2](<https://www.nice.org.uk/guidance/CG124/chapter/recommendations>)
+- [ARIXTRA · DailyMed §§ 2.2, 2.4–2.5, Tables 1–3, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d3b30c68-cf45-4b46-8ba6-72090f7ba01a>)
+
+### Анемія перед великою ортопедичною операцією / Anaemia before major orthopaedic surgery
+
+Первинне й ревізійне ендопротезування, реконструкції та складний остеосинтез. Перший крок — встановити причину зниження Hb.<br>Primary or revision arthroplasty, reconstruction and complex fixation. Determine why Hb is low.
+
+- [ICCAMS · Surgical anaemia and iron deficiency](<https://pmc.ncbi.nlm.nih.gov/articles/PMC9994846/>)
+- [BSG · Iron deficiency in adults, table 3 and recommendations 18–21](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8515119/>)
+- [NICE QS138 · Preoperative iron](<https://www.nice.org.uk/guidance/qs138/resources/blood-transfusion-pdf-75545425760965#page=6>)
+- [NICE NG24 §§ 1.1, 1.5–1.6](<https://www.nice.org.uk/guidance/ng24/resources/blood-transfusion-1837331897029#page=11>)
+- [NICE CG124 §§ 1.1–1.2](<https://www.nice.org.uk/guidance/CG124/chapter/recommendations>)
+
+### Внутрішньовенне залізо · вибір препарату й курсу / Intravenous iron · formulation and course
+
+Дорослі з підтвердженим дефіцитом, коли потрібне швидке поповнення або пероральний шлях неефективний. Дози в мг елементарного Fe.<br>Adults with confirmed deficiency requiring rapid repletion or when oral treatment fails. Amounts are mg of elemental Fe.
+
+- [NICE NG24 §§ 1.1, 1.5–1.6](<https://www.nice.org.uk/guidance/ng24/resources/blood-transfusion-1837331897029#page=11>)
+- [ICCAMS · Surgical anaemia and iron deficiency](<https://pmc.ncbi.nlm.nih.gov/articles/PMC9994846/>)
+- [SmPC · Ferinject 50 mg/mL §§ 4.2–4.5](<https://www.medicines.org.uk/emc/medicine/24167>)
+- [SmPC · Monofer 100 mg/mL §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/5676/smpc>)
+- [SmPC · Venofer 20 mg/mL §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/5911/smpc>)
+
+### Післяопераційна анемія · рішення про трансфузію / Postoperative anaemia · transfusion decision
+
+Стабільний дорослий після великого ортопедичного втручання. Оцініть окремо гіповолемію, гемодилюцію і недостатню доставку кисню.<br>Stable adult after major orthopaedic surgery. Distinguish hypovolaemia, haemodilution and inadequate oxygen delivery.
+
+- [Muñoz et al. · Postoperative anaemia](<https://pmc.ncbi.nlm.nih.gov/articles/PMC6686161/>)
+- [AABB · Red cell transfusion, 2023](<https://pubmed.ncbi.nlm.nih.gov/37824153/>)
+- [NICE NG24 §§ 1.1, 1.5–1.6](<https://www.nice.org.uk/guidance/ng24/resources/blood-transfusion-1837331897029#page=11>)
+
+### Діарея після антибіотиків · перший епізод CDI / Antibiotic-associated diarrhoea · initial CDI
+
+Дорослі після антибіотикопрофілактики чи тривалого лікування кістково-суглобової інфекції. Схеми першого епізоду за SHEA/IDSA.<br>Adults following prophylaxis or prolonged antibiotics for bone or joint infection. First episode regimens follow SHEA/IDSA.
+
+- [SHEA/IDSA · CDI 2021, recommendations I–II](<https://www.idsociety.org/practice-guideline/clostridioides-difficile-2021-focused-update/>)
+- [SHEA/IDSA · CDI 2021, table 1](<https://academic.oup.com/view-large/302949771>)
+- [SHEA/IDSA · CDI §§ VI–IX, XXVIII–XXXI](<https://www.idsociety.org/practice-guideline/clostridium-difficile>)
+- [NICE NG199 · Table 1, life-threatening CDI](<https://www.nice.org.uk/guidance/ng199/chapter/Recommendations>)
+
+### Перший рецидив інфекції C. difficile / First recurrence of C. difficile infection
+
+Повернення діареї після клінічної відповіді. Виключіть фульмінантний перебіг перед застосуванням цих схем.<br>Recurrent diarrhoea following clinical response. Exclude fulminant disease before using these schedules.
+
+- [SHEA/IDSA · CDI 2021, recommendations I–II](<https://www.idsociety.org/practice-guideline/clostridioides-difficile-2021-focused-update/>)
+- [SHEA/IDSA · CDI 2021, table 1](<https://academic.oup.com/view-large/302949771>)
+- [SHEA/IDSA · CDI §§ VI–IX, XXVIII–XXXI](<https://www.idsociety.org/practice-guideline/clostridium-difficile>)
+- [EMA · Dificlir 200 mg §§ 4.2–4.5](<https://www.ema.europa.eu/en/documents/product-information/dificlir-epar-product-information_en.pdf#page=2>)
+
+### Фульмінантний коліт C. difficile / Fulminant C. difficile colitis
+
+Гіпотензія або шок, ілеус чи мегаколон при підозрі на CDI. Лікування у відділенні інтенсивної терапії.<br>Hypotension or shock, ileus or megacolon with suspected CDI. Manage in critical care.
+
+- [SHEA/IDSA · CDI 2021, table 1](<https://academic.oup.com/view-large/302949771>)
+- [SHEA/IDSA · CDI §§ VI–IX, XXVIII–XXXI](<https://www.idsociety.org/practice-guideline/clostridium-difficile>)
+- [NICE NG199 · Table 1, life-threatening CDI](<https://www.nice.org.uk/guidance/ng199/chapter/Recommendations>)
+
+### Інфекція операційної рани кінцівки · оцінка глибини / Limb surgical site infection · determining depth
+
+Після чистої операції на кінцівці. Розмежуйте інфекцію шкіри й підшкірної клітковини, глибоких тканин, кістки або суглоба.<br>After clean limb surgery. Distinguish superficial incisional infection from deep tissue, bone and joint involvement.
+
+- [IDSA · Skin and soft tissue infections, § VII](<https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/>)
+- [FRI Consensus Group · diagnosis and deep tissue sampling](<https://pmc.ncbi.nlm.nih.gov/articles/PMC6903359/>)
+- [FRI Consensus Group · General treatment principles](<https://pmc.ncbi.nlm.nih.gov/articles/PMC7351827/>)
+
+### MRSA · гостра інфекція шкіри та м’яких тканин / MRSA · acute bacterial skin and soft tissue infection
+
+Вибрані резервні варіанти для дорослих із чутливим грампозитивним збудником після контролю джерела. Для наведених схем виключіть ураження кістки, суглоба й імплантата.<br>Selected reserve options for susceptible Gram-positive infection in adults after source control. Exclude bone, joint and implant involvement before using these schedules.
+
+- [IDSA · Skin and soft tissue infections, § VII](<https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/>)
+- [NICE NG141 · Cellulitis, review and reassessment](<https://www.nice.org.uk/guidance/NG141/chapter/recommendations>)
+- [SmPC · Zinforo §§ 4.2–4.5, tables 1 and 3](<https://www.medicines.org.uk/emc/product/4297/smpc>)
+- [SmPC · Sivextro IV 200 mg §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/1921/smpc>)
+- [SmPC · Sivextro oral 200 mg §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/1922/smpc>)
+- [SmPC · Xydalba §§ 4.2–4.5, adult dosing](<https://www.medicines.org.uk/emc/product/2270/smpc>)
+- [IDSA · OPAT monitoring and follow-up](<https://www.idsociety.org/globalassets/idsa/practice-guidelines/2018-opat-ciy745.pdf#page=3>)
+
+### Прихований перелом проксимального відділу стегна / Occult proximal femoral fracture
+
+Падіння, стійкий пахвинний біль або неможливість відновити звичну опору за негативних чи сумнівних первинних знімків.<br>Fall with persistent groin pain or failure to regain baseline weight bearing despite negative or indeterminate initial films.
+
+- [NICE CG124 §§ 1.1–1.2](<https://www.nice.org.uk/guidance/CG124/chapter/recommendations>)
+- [ACR Appropriateness Criteria · Acute Hip Pain, variant 2](<https://acsearch.acr.org/list/TopicNarrativePdf?topicId=189#page=12>)
+
+### Простий вивих ліктя · стабільність після вправлення / Simple elbow dislocation · post-reduction stability
+
+Закритий вивих без значущого перелому. Окремо виключіть поєднане ушкодження головки променевої кістки й вінцевого відростка.<br>Closed dislocation without substantial fracture. Specifically exclude combined radial head and coronoid injury.
+
+- [AO Surgery Reference · Assessment of elbow stability](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-forearm/further-reading/assessment-of-elbow-stability>)
+- [Assessment and Management of Simple Elbow Dislocations](<https://pmc.ncbi.nlm.nih.gov/articles/PMC5721315/>)
+- [FuncSiE · Early mobilisation and simple dislocation](<https://pubmed.ncbi.nlm.nih.gov/26175020/>)
+
+### Гострий розрив ахіллового сухожилка / Acute Achilles tendon rupture
+
+Закритий свіжий розрив середньої частини. Авульсія з фраґментом, відкрита рана, повторний і застарілий розрив потребують іншої тактики.<br>Acute closed midsubstance rupture. Bony avulsion, open injury, rerupture and delayed presentation require a separate plan.
+
+- [BOFAS · Acute Achilles tendon rupture](<https://www.bofas.org.uk/hyperbook/trauma/achilles-tendon-acute-rupture>)
+- [Myhrvold et al. · NEJM 2022, acute rupture](<https://www.nejm.org/doi/full/10.1056/NEJMoa2108447>)
+- [Treatment of Acute Achilles Tendon Rupture · Clinical Orthopaedics and Surgery](<https://pmc.ncbi.nlm.nih.gov/articles/PMC7031433/>)
+- [Nemeth et al. · TRiP(cast), table 1](<https://pmc.ncbi.nlm.nih.gov/articles/PMC7152815/>)
 
 ## Розрахунки / Calculators
+
+### TRiP(cast) · іммобілізація ноги / TRiP(cast) · leg immobilisation
+
+Профілактика у дорослих з ізольованою травмою. За підозри на ТГВ або ТЕЛА перейдіть до діягностики. Шкала не визначає дозу.<br>Prevention after isolated adult injury. Suspected DVT or PE requires a diagnostic pathway. This score does not determine a dose.
+
+Виберіть одну травму, один тип фіксації та заповніть 12 характеристик. Не зараховуйте поточну травму вдруге як попередню іммобілізацію.<br>Select one injury and one device, then complete 12 patient characteristics. Do not count the current injury as previous immobility.
+
+- [Nemeth et al. · TRiP(cast), table 1](<https://pmc.ncbi.nlm.nih.gov/articles/PMC7152815/>)
+- [CASTING · Eligibility and exclusions](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8240567/>)
+- [CASTING · Lancet 2024](<https://pubmed.ncbi.nlm.nih.gov/38368901/>)
+
+### 4Ts · імовірність ГІТ / 4Ts · probability of HIT
+
+Варіант ASH із вікном 5–14 діб. Для неповного анамнезу терміново уточніть дані й урахуйте вищу можливу оцінку. Перераховуйте за зміни стану.<br>ASH pocket guide variant using days 5–14. Retrieve missing data urgently and consider the higher plausible score. Reassess if the clinical picture changes.
+
+По 0–2 бали за кожну ознаку. Оцінка передтестова. За активної значної кровотечі негайно узгодьте гемостаз і антикоагуляцію.<br>Each item scores 0–2. This is a pretest probability. Major active bleeding requires urgent coordination of haemostasis and anticoagulation.
+
+- [ASH · HIT pocket guide, 4Ts and dosing](<https://www.hematology.org/-/media/hematology/files/education/clinicians/guidelines-quality/documents/ash_vte_hit_pocketguide.pdf#page=2>)
+- [ASH · HIT recommendations 2–3](<https://pmc.ncbi.nlm.nih.gov/articles/PMC6258919/>)
+
+### Залізо в/в · перша інфузія / IV iron · first infusion
+
+Підтверджена залізодефіцитна анемія. Тільки новий курс у стабільного дорослого без діалізу, вагітности, активної інфекції, перевантаження залізом чи тяжкої реакції на парентеральне залізо.<br>Confirmed iron deficiency anaemia. New courses only in stable adults without dialysis, pregnancy, active infection, iron overload or severe parenteral iron reaction.
+
+Hb вводьте у г/л. Наприклад, 9 г/дл = 90 г/л. Розрахунок за таблицею конкретної форми для в/в інфузії. Не застосовуйте для болюса чи інших солей.<br>Enter Hb in g/L. For example 9 g/dL = 90 g/L. Uses product-specific IV infusion tables. Excludes bolus injection and other formulations.
+
+- [SmPC · Ferinject 50 mg/mL §§ 4.2–4.5](<https://www.medicines.org.uk/emc/medicine/24167>)
+- [SmPC · Monofer 100 mg/mL §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/5676/smpc>)
 
 ### Wells · тромбоз глибоких вен / Wells · deep vein thrombosis
 
@@ -1078,6 +1239,8 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 | Помірна або тяжка інфекція діабетичної стопи · разом із цефтріаксоном<br>Moderate or severe diabetic foot infection · with ceftriaxone | IV | 500 мг в/в кожні 8 год плюс цефтріаксон 2 г в/в кожні 24 год. За інфекції м’яких тканин загалом 7–14 днів з урахуванням переходу на пероральну терапію. Через 48 год перегляньте потребу в анаеробному покритті.<br>500 mg IV every 8 h plus ceftriaxone 2 g IV every 24 h. Soft tissue treatment usually totals 7–14 days including oral step-down. Review the need for anaerobic coverage at 48 h. | — | [NICE NG19 · Adult diabetic foot infection, antimicrobial choices and doses (2024)](<https://www.nice.org.uk/guidance/ng19/resources/visual-summary-pdf-6954030109>)<br>[IWGDF/IDSA 2023 · Diabetes-related foot infections, recommendations 1–23](<https://www.idsociety.org/practice-guideline/diabetic-foot-infections/>)<br>[Metronidazole · UK SmPC §§4.2–4.5](<https://www.medicines.org.uk/emc/product/12817/smpc>) |
 | Укус кисті · лише з доксицикліном у цій пероральній схемі<br>Hand bite · only with doxycycline in this oral regimen | PO | Метронідазол 400 мг кожні 8 год плюс доксициклін 200 мг у перший день, далі 100 мг раз на добу. Обидва препарати на 3 дні для профілактики або 5 днів для неускладненої інфекції. Виключіть вагітність і грудне вигодовування.<br>Metronidazole 400 mg every 8 h plus doxycycline 200 mg on the first day, then 100 mg once daily. Both drugs for 3 days for prophylaxis or 5 days for uncomplicated infection. Exclude pregnancy and breastfeeding. | — | [NICE NG184 · Bites, §§1.1–1.2 and adult Table 1](<https://www.nice.org.uk/guidance/ng184/resources/human-and-animal-bites-antimicrobial-prescribing-pdf-66142021681861#page=10>) |
 | Укус кисті · з цефуроксимом, маса ≥40 кг, CrCl >20 мл/хв. Виключіть алергію на цефалоспорини й тяжкі реакції на β-лактами<br>Hand bite · with cefuroxime, weight ≥40 kg, CrCl >20 mL/min. Exclude cephalosporin allergy and severe β-lactam reactions | IV | Цефуроксим 750 мг в/в кожні 8 год плюс метронідазол 500 мг в/в кожні 8 год. До 48 год перегляньте шлях введення. Загалом 3 дні для профілактики або 5 днів для неускладненої інфекції. Тяжка чи глибока інфекція потребує окремої схеми.<br>Cefuroxime 750 mg IV every 8 h plus metronidazole 500 mg IV every 8 h. Review route by 48 h. Total 3 days for prophylaxis or 5 days for uncomplicated infection. Severe or deep infection requires a separate regimen. | — | [NICE NG184 · Bites, §§1.1–1.2 and adult Table 1](<https://www.nice.org.uk/guidance/ng184/resources/human-and-animal-bites-antimicrobial-prescribing-pdf-66142021681861#page=10>) |
+| Перший нетяжкий епізод · обидві основні альтернативи недоступні<br>First nonsevere episode · both preferred agents unavailable | PO | 500 мг перорально 3 рази на добу 10 діб. Не повторюйте через ризик кумулятивної нейротоксичности.<br>500 mg orally 3 times daily for 10 days. Avoid repeat courses due to cumulative neurotoxicity. | — | [SHEA/IDSA · CDI §§ VI–IX, XXVIII–XXXI](<https://www.idsociety.org/practice-guideline/clostridium-difficile>)<br>[SHEA/IDSA · CDI 2021, table 1](<https://academic.oup.com/view-large/302949771>) |
+| Фульмінантна CDI · додаток до ентерального ванкоміцину<br>Fulminant CDI · adjunct to enteral vancomycin | IV | 500 мг в/в кожні 8 год у комбінації з ентеральним ванкоміцином. Початковий план 10 діб із щоденним переглядом.<br>500 mg IV every 8 h combined with enteral vancomycin. Initial plan 10 days with daily review. | — | [NICE NG199 · Table 1, life-threatening CDI](<https://www.nice.org.uk/guidance/ng199/chapter/Recommendations>)<br>[SHEA/IDSA · CDI 2021, table 1](<https://academic.oup.com/view-large/302949771>)<br>[SHEA/IDSA · CDI §§ VI–IX, XXVIII–XXXI](<https://www.idsociety.org/practice-guideline/clostridium-difficile>) |
 
 ### Гентаміцин / Gentamicin
 
@@ -1103,6 +1266,10 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 | Початкове лікування від 3 міс. до &lt;12 років · нормальна функція серця й нирок<br>Initial treatment from 3 months to &lt;12 years · normal cardiac and renal function | IV | 17,5 мг/кг кожні 6 год, до 1000 мг за раз. Перевірте з фармацевтом до введення. Звичайна емпірична межа 3600 мг/добу, часто достатньо до 3000 мг/добу. Подальші дози за AUC і функцією нирок.<br>17.5 mg/kg every 6 h, up to 1000 mg per dose. Verify with pharmacy before administration. Usual empirical ceiling 3600 mg/day, often ≤3000 mg/day suffices. Guide subsequent doses by AUC and renal function. | За масою / Weight | [UCSF · Pediatric antimicrobial dosing, >1 month](<https://idmp.ucsf.edu/pediatric-antimicrobial-dosing-benioff-childrens-hospitals>)<br>[ASHP / IDSA 2020 · Vancomycin, paediatric monitoring and dose limits](<https://academic.oup.com/ajhp/article/77/11/835/5810200>) |
 | Початкове лікування від 12 років до &lt;15 років · нормальна функція серця й нирок<br>Initial treatment from 12 years to &lt;15 years · normal cardiac and renal function | IV | 15 мг/кг кожні 6 год, до 1000 мг за раз. Перевірте з фармацевтом до введення. Звичайна емпірична межа 3600 мг/добу, часто достатньо до 3000 мг/добу. Подальші дози за AUC і функцією нирок.<br>15 mg/kg every 6 h, up to 1000 mg per dose. Verify with pharmacy before administration. Usual empirical ceiling 3600 mg/day, often ≤3000 mg/day suffices. Guide subsequent doses by AUC and renal function. | За масою / Weight | [UCSF · Pediatric antimicrobial dosing, >1 month](<https://idmp.ucsf.edu/pediatric-antimicrobial-dosing-benioff-childrens-hospitals>)<br>[ASHP / IDSA 2020 · Vancomycin, paediatric monitoring and dose limits](<https://academic.oup.com/ajhp/article/77/11/835/5810200>) |
 | Початкове лікування від 15 років до &lt;18 років · нормальна функція серця й нирок<br>Initial treatment from 15 years to &lt;18 years · normal cardiac and renal function | IV | 15 мг/кг кожні 8 год, до 1000 мг за раз. Перевірте з фармацевтом до введення. Звичайна емпірична межа 3600 мг/добу, часто достатньо до 3000 мг/добу. Подальші дози за AUC і функцією нирок.<br>15 mg/kg every 8 h, up to 1000 mg per dose. Verify with pharmacy before administration. Usual empirical ceiling 3600 mg/day, often ≤3000 mg/day suffices. Guide subsequent doses by AUC and renal function. | За масою / Weight | [UCSF · Pediatric antimicrobial dosing, >1 month](<https://idmp.ucsf.edu/pediatric-antimicrobial-dosing-benioff-childrens-hospitals>)<br>[ASHP / IDSA 2020 · Vancomycin, paediatric monitoring and dose limits](<https://academic.oup.com/ajhp/article/77/11/835/5810200>) |
+| Перший епізод<br>Initial episode | PO | 125 мг перорально кожні 6 год протягом 10 діб. Лише для нефульмінантної CDI.<br>125 mg orally every 6 h for 10 days. Nonfulminant CDI only. | — | [SHEA/IDSA · CDI 2021, table 1](<https://academic.oup.com/view-large/302949771>)<br>[SmPC · Vancomycin 125 mg capsules §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/100603/smpc>)<br>[SHEA/IDSA · CDI 2021, recommendations I–II](<https://www.idsociety.org/practice-guideline/clostridioides-difficile-2021-focused-update/>) |
+| Перший рецидив після метронідазолу<br>First recurrence after metronidazole | PO | 125 мг перорально кожні 6 год протягом 10 діб. Лише для нефульмінантної CDI.<br>125 mg orally every 6 h for 10 days. Nonfulminant CDI only. | — | [SHEA/IDSA · CDI 2021, table 1](<https://academic.oup.com/view-large/302949771>)<br>[SmPC · Vancomycin 125 mg capsules §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/100603/smpc>)<br>[SHEA/IDSA · CDI 2021, recommendations I–II](<https://www.idsociety.org/practice-guideline/clostridioides-difficile-2021-focused-update/>) |
+| Перший рецидив · зниження частоти й пульсовий етап<br>First recurrence · tapered and pulsed option | PO | По 125 мг перорально 4 рази на добу 10–14 діб, потім 125 мг двічі на добу 7 діб, 125 мг раз на добу 7 діб, далі 125 мг кожні 2–3 доби ще 2–8 тижнів. Заздалегідь визначте дати переходів.<br>125 mg orally 4 times daily for 10–14 days, then 125 mg twice daily for 7 days, 125 mg once daily for 7 days, then 125 mg every 2–3 days for a further 2–8 weeks. Specify transition dates in advance. | — | [SHEA/IDSA · CDI 2021, table 1](<https://academic.oup.com/view-large/302949771>)<br>[SHEA/IDSA · CDI 2021, recommendations I–II](<https://www.idsociety.org/practice-guideline/clostridioides-difficile-2021-focused-update/>)<br>[SmPC · Vancomycin 125 mg capsules §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/100603/smpc>) |
+| Фульмінантна CDI · перорально або через зонд<br>Fulminant CDI · oral or nasogastric | PO | 500 мг ентерально кожні 6 год разом з в/в метронідазолом. Початковий план NICE — 10 діб із щоденною переоцінкою. За ілеусу розгляньте додатковий ректальний шлях у ВІТ.<br>500 mg enterally every 6 h with IV metronidazole. NICE initial plan 10 days with daily review. In ileus consider adding the rectal route in ICU. | — | [NICE NG199 · Table 1, life-threatening CDI](<https://www.nice.org.uk/guidance/ng199/chapter/Recommendations>)<br>[SHEA/IDSA · CDI 2021, table 1](<https://academic.oup.com/view-large/302949771>)<br>[SHEA/IDSA · CDI §§ VI–IX, XXVIII–XXXI](<https://www.idsociety.org/practice-guideline/clostridium-difficile>) |
 
 ### Меропенем / Meropenem
 
@@ -1411,10 +1578,11 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 
 | Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
 |---|---|---|---|---|
-| Профілактика після ендопротезування, лише після гемостазу<br>Arthroplasty prophylaxis, only after haemostasis | PO | Почніть через 6–10 год після операції. 10 мг раз на добу протягом 35 днів для кульшового суглоба або 12 днів для колінного.<br>Start 6–10 h after surgery. Give 10 mg daily for 35 days after hip or 12 days after knee replacement. | — | [XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>) |
+| Профілактика після ендопротезування кульшового суглоба · США<br>Prevention after hip replacement · US label | PO | За надійного гемостазу розпочніть через 6–10 год після операції. По 10 мг перорально раз на добу протягом 35 діб.<br>After haemostasis start 6–10 h postoperatively. Give 10 mg orally once daily for 35 days. | — | [XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>) |
 | ВТЕ, після ≥5 днів парентеральної антикоагуляції, маса &lt;12 кг<br>VTE after ≥5 days of parenteral anticoagulation, weight &lt;12 kg | PO | До 6 місяців потрібні гестація ≥37 тижнів та ≥10 днів перорального годування. З їжею кожні 8 год. Маса в кг → разова доза в мг. 2,6–2,9 → 0,8. 3–3,9 → 0,9. 4–4,9 → 1,4. 5–6,9 → 1,6. 7–7,9 → 1,8. 8–8,9 → 2,4. 9–9,9 → 2,8. 10–11,9 → 3. Курс ≥3 місяців, при катетерному тромбозі до 2 років ≥1 місяця.<br>Below 6 months require gestation ≥37 weeks and ≥10 days of oral feeding. Give with food every 8 h. Weight in kg → mg per dose. 2.6–2.9 → 0.8. 3–3.9 → 0.9. 4–4.9 → 1.4. 5–6.9 → 1.6. 7–7.9 → 1.8. 8–8.9 → 2.4. 9–9.9 → 2.8. 10–11.9 → 3. Treat ≥3 months, or for catheter thrombosis under age 2 years treat ≥1 month. | Таблиця / Band | [XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>) |
 | ВТЕ у дітей ≥12 кг після ≥5 днів парентеральної антикоагуляції<br>Paediatric VTE ≥12 kg after ≥5 days of parenteral anticoagulation | PO | З їжею. При 12–29,9 кг давайте 5 мг кожні 12 год. При 30–49,9 кг давайте 15 мг раз на добу, при ≥50 кг 20 мг раз на добу. Курс ≥3 місяців, при катетерному тромбозі до 2 років ≥1 місяця.<br>With food. For 12–29.9 kg give 5 mg every 12 h. For 30–49.9 kg give 15 mg daily or for ≥50 kg give 20 mg daily. Treat ≥3 months, or for catheter thrombosis under age 2 years treat ≥1 month. | Таблиця / Band | [XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>) |
 | Підтверджений проксимальний ТГВ або стабільна ТЕЛА · початок лікування, від 18 років<br>Confirmed proximal DVT or stable PE · initial treatment from age 18 | PO | Дні 1–21 — по 15 мг перорально двічі на добу з їжею. З дня 22 — по 20 мг раз на добу з їжею. Загальний курс щонайменше 3 місяці. Якщо хворий не може їсти, узгодьте інший варіант.<br>Days 1–21, give 15 mg orally twice daily with food. From day 22, give 20 mg once daily with food. Treat for at least 3 months in total. Arrange an alternative if oral feeding is impossible. | — | [XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>) |
+| Профілактика після ендопротезування колінного суглоба · США<br>Prevention after knee replacement · US label | PO | За надійного гемостазу розпочніть через 6–10 год після операції. По 10 мг перорально раз на добу протягом 12 діб.<br>After haemostasis start 6–10 h postoperatively. Give 10 mg orally once daily for 12 days. | — | [XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>) |
 
 ### Апіксабан / Apixaban
 
@@ -1422,9 +1590,10 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 
 | Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
 |---|---|---|---|---|
-| Профілактика після ендопротезування, лише після гемостазу<br>Arthroplasty prophylaxis, only after haemostasis | PO | 2,5 мг двічі на добу з 12–24 год після втручання. Курс 35 днів після операції на кульшовому суглобі, 12 днів на колінному.<br>2.5 mg twice daily starting 12–24 h postoperatively. Continue for 35 days after hip or 12 days after knee replacement. | — | [ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>) |
+| Профілактика після ендопротезування кульшового суглоба · США<br>Prevention after hip replacement · US label | PO | За надійного гемостазу розпочніть через 12–24 год після операції. По 2,5 мг перорально двічі на добу протягом 35 діб.<br>After haemostasis start 12–24 h postoperatively. Give 2.5 mg orally twice daily for 35 days. | — | [ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>) |
 | Підтверджений проксимальний ТГВ або стабільна ТЕЛА · початок лікування, від 18 років<br>Confirmed proximal DVT or stable PE · initial treatment from age 18 | PO | Дні 1–7 — по 10 мг перорально двічі на добу. З дня 8 — по 5 мг двічі на добу, незалежно від їди. Загальний курс щонайменше 3 місяці. Не застосовуйте критерії зниження дози для фібриляції передсердь.<br>Days 1–7, give 10 mg orally twice daily. From day 8, give 5 mg twice daily, with or without food. Treat for at least 3 months in total. The atrial fibrillation dose reduction criteria do not apply. | — | [ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>) |
 | ВТЕ в дітей, від народження, ≥2,6 кг, після ≥5 днів антикоагуляції<br>Paediatric VTE from birth, ≥2.6 kg, after ≥5 days of anticoagulation | PO | Двічі на добу. Після маси у кг вказано разову дозу в мг за дні 1–7 → з дня 8. Тривалість індивідуальна.<br>2,6–&lt;4 кг · 0,3 → 0,15<br>4–&lt;6 кг · 1 → 0,5<br>6–&lt;9 кг · 2 → 1<br>9–&lt;12 кг · 3 → 1,5<br>12–&lt;18 кг · 4 → 2<br>18–&lt;25 кг · 6 → 3<br>25–&lt;35 кг · 8 → 4<br>≥35 кг · 10 → 5<br>Twice daily. Each weight band gives mg per dose on days 1–7 → from day 8. Individualise duration.<br>2.6–&lt;4 kg · 0.3 → 0.15<br>4–&lt;6 kg · 1 → 0.5<br>6–&lt;9 kg · 2 → 1<br>9–&lt;12 kg · 3 → 1.5<br>12–&lt;18 kg · 4 → 2<br>18–&lt;25 kg · 6 → 3<br>25–&lt;35 kg · 8 → 4<br>≥35 kg · 10 → 5 | Таблиця / Band | [ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>) |
+| Профілактика після ендопротезування колінного суглоба · США<br>Prevention after knee replacement · US label | PO | За надійного гемостазу розпочніть через 12–24 год після операції. По 2,5 мг перорально двічі на добу протягом 12 діб.<br>After haemostasis start 12–24 h postoperatively. Give 2.5 mg orally twice daily for 12 days. | — | [ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>) |
 
 ### Дабігатрану етексилат / Dabigatran etexilate
 
@@ -1458,8 +1627,8 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 
 | Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
 |---|---|---|---|---|
-| Планова заміна кульшового суглоба<br>Elective hip replacement | PO | Завершіть 10 днів низькомолекулярного гепарину, потім 150 мг аспірину раз на добу ще 28 днів.<br>Complete 10 days of low molecular weight heparin, then give aspirin 150 mg daily for a further 28 days. | — | [Royal Devon NHS · VTE prophylaxis, pp. 37–38](<https://www.royaldevon.nhs.uk/media/dsyind0e/foi-rdf2473-24-management-of-oral-anticoagulants-in-elective-surgery.pdf#page=37>) |
-| Планова заміна колінного суглоба<br>Elective knee replacement | PO | Після операції 150 мг раз на добу протягом 14 днів.<br>Postoperatively give 150 mg once daily for 14 days. | — | [Royal Devon NHS · VTE prophylaxis, pp. 37–38](<https://www.royaldevon.nhs.uk/media/dsyind0e/foi-rdf2473-24-management-of-oral-anticoagulants-in-elective-surgery.pdf#page=37>) |
+| Планова заміна кульшового суглоба<br>Elective hip replacement | PO | Завершіть 10 днів низькомолекулярного гепарину, потім 150 мг аспірину раз на добу ще 28 днів.<br>Complete 10 days of low molecular weight heparin, then give aspirin 150 mg daily for a further 28 days. | — | [Royal Devon NHS · VTE prophylaxis, pp. 37–38](<https://www.royaldevon.nhs.uk/media/dsyind0e/foi-rdf2473-24-management-of-oral-anticoagulants-in-elective-surgery.pdf#page=37>)<br>[NICE NG89 §§ 1.11.2–1.11.10](<https://www.nice.org.uk/guidance/ng89/resources/venous-thromboembolism-in-over16s-reducing-the-risk-of-hospitalacquired-deep-vein-thrombosis-or-pulmonary-embolism-pdf-1837703092165#page=20>) |
+| Планова заміна колінного суглоба<br>Elective knee replacement | PO | Після операції 150 мг раз на добу протягом 14 днів.<br>Postoperatively give 150 mg once daily for 14 days. | — | [Royal Devon NHS · VTE prophylaxis, pp. 37–38](<https://www.royaldevon.nhs.uk/media/dsyind0e/foi-rdf2473-24-management-of-oral-anticoagulants-in-elective-surgery.pdf#page=37>)<br>[NICE NG89 §§ 1.11.2–1.11.10](<https://www.nice.org.uk/guidance/ng89/resources/venous-thromboembolism-in-over16s-reducing-the-risk-of-hospitalacquired-deep-vein-thrombosis-or-pulmonary-embolism-pdf-1837703092165#page=20>) |
 
 ### Клопідогрель / Clopidogrel
 
@@ -1545,7 +1714,7 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 
 | Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
 |---|---|---|---|---|
-| ГІТ без печінкової недостатності, поза коронарним втручанням<br>HIT without hepatic impairment, outside PCI | IV | Без болюса. Початок 2 мкг/кг/хв безперервно. Титруйте до АЧТЧ 1,5–3 вихідних, максимум 100 с. Не перевищуйте 10 мкг/кг/хв. У критичному стані початкову швидкість індивідуалізує реаніматолог. Тривалість і перехід узгодьте з гематологом.<br>No bolus. Start 2 mcg/kg/min continuously. Titrate to aPTT 1.5–3 times baseline, maximum 100 s. Do not exceed 10 mcg/kg/min. Critical illness requires individualised starting rates by intensive care. Plan duration and transition with haematology. | Призначення / Prescription | [ARGATROBAN · DailyMed §§ 2.1–2.2, 2.4–2.5, 4–5, 8.4, 12.3](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b0dedf95-8395-46bf-b94a-dcf2dd085942>) |
+| ГІТ без печінкової недостатності, поза коронарним втручанням<br>HIT without hepatic impairment, outside PCI | IV | Без болюса. Початок 2 мкг/кг/хв безперервно. Титруйте до АЧТЧ 1,5–3 вихідних, максимум 100 с. Не перевищуйте 10 мкг/кг/хв. У критичному стані початкову швидкість індивідуалізує реаніматолог. Тривалість і перехід узгодьте з гематологом.<br>No bolus. Start 2 mcg/kg/min continuously. Titrate to aPTT 1.5–3 times baseline, maximum 100 s. Do not exceed 10 mcg/kg/min. Critical illness requires individualised starting rates by intensive care. Plan duration and transition with haematology. | Моніторинг / Monitored | [ARGATROBAN · DailyMed §§ 2.1–2.2, 2.4–2.5, 4–5, 8.4, 12.3](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b0dedf95-8395-46bf-b94a-dcf2dd085942>)<br>[ASH · HIT pocket guide, 4Ts and dosing](<https://www.hematology.org/-/media/hematology/files/education/clinicians/guidelines-quality/documents/ash_vte_hit_pocketguide.pdf#page=2>) |
 
 ### Алендронат / Alendronate
 
@@ -2070,3 +2239,98 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 | Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
 |---|---|---|---|---|
 | Кістка · індукція AmBisome за ECMM, рис. 32<br>Bone · AmBisome induction per ECMM, fig. 32 | IV | 3 мг/кг в/в кожні 24 год за приблизно 120 хв упродовж 4 тижнів. За чутливости та клінічної відповіді перейдіть на пероральний флуконазол. Загальний курс 6–12 місяців, включно з індукцією.<br>3 mg/kg IV every 24 h over approximately 120 min for 4 weeks. With susceptibility and clinical response switch to oral fluconazole. Total treatment 6–12 months including induction. | Моніторинг / Monitored | [ECMM / ISHAM / ASM 2025 · Global guideline, appendix, tables 40–41 and figures 29, 32](<https://doi.org/10.1016/S1473-3099(24)00749-7>)<br>[DailyMed · AmBisome, administration, incompatibilities and monitoring](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f7be6506-4d20-401e-a0ff-02ad7c33158a>)<br>[Cornely et al. 2025 · Supplement, joint and bone algorithms, pp. 127–136](<https://www.researchgate.net/profile/Rosanne-Sprute/publication/389051456_Cornely_TLID_2025_Suppl_Global_guideline_for_the_diagnosis_and_management_of_candidiasis_an_initiapdf/data/67b300ef461fb56424dcc17f/Cornely-TLID-2025-Suppl-Global-guideline-for-the-diagnosis-and-management-of-candidiasis-an-initia.pdf#page=127>) |
+
+### Бівалірудин / Bivalirudin
+
+Значна активна кровотеча або гіперчутливість. Не використовуйте болюс і швидкість для ЧКВ. Специфічного антидоту немає.<br>Significant active bleeding or hypersensitivity. Avoid PCI bolus and infusion rates. No specific antidote.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Гостра ГІТ · збережена функція органів, поза ЧКВ<br>Acute HIT · normal organ function, outside PCI | IV | Без болюса. Почніть з 0,15 мг/кг/год безперервно в/в. Титруйте до АЧТЧ у 1,5–2,5 раза вище вихідного. Продовжуйте до запланованого переходу або перегляду діягнозу.<br>No bolus. Start at 0.15 mg/kg/h by continuous IV infusion. Titrate to aPTT 1.5–2.5 times baseline. Continue to planned transition or diagnostic reassessment. | Моніторинг / Monitored | [ASH · HIT pocket guide, 4Ts and dosing](<https://www.hematology.org/-/media/hematology/files/education/clinicians/guidelines-quality/documents/ash_vte_hit_pocketguide.pdf#page=2>)<br>[ASH · HIT recommendations 2–3](<https://pmc.ncbi.nlm.nih.gov/articles/PMC6258919/>)<br>[DailyMed · Bivalirudin injection 5 mg/mL, safety](<https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=91cf9d00-29e0-4357-a184-f70026c47edb>) |
+
+### Заліза(II) сульфат / Ferrous sulfate
+
+Не застосовуйте при перевантаженні залізом або анемії без дефіциту. Обережно при дисфагії. Розділіть у часі з тетрациклінами, хінолонами та бісфосфонатами за інструкцією кожного засобу.<br>Avoid in iron overload or anaemia without deficiency. Assess dysphagia. Separate from tetracyclines, quinolones and bisphosphonates according to each product label.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Дефіцит заліза · сіль 200 мг<br>Iron deficiency · 200 mg salt | PO | По 1 таблетці (200 мг солі, близько 65 мг Fe) перорально раз на добу натще. За нестерпности спробуйте 1 таблетку через день. Продовжуйте приблизно 3 міс. після нормалізації Hb з контролем відповіді.<br>Give 1 tablet (200 mg salt, about 65 mg Fe) orally once daily fasting. If poorly tolerated try 1 tablet on alternate days. Continue about 3 months after Hb normalises, monitoring response. | — | [BSG · Iron deficiency in adults, table 3 and recommendations 18–21](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8515119/>)<br>[NICE QS138 · Preoperative iron](<https://www.nice.org.uk/guidance/qs138/resources/blood-transfusion-pdf-75545425760965#page=6>)<br>[SmPC · Ferrous sulfate §§ 4.3–4.5](<https://www.medicines.org.uk/emc/product/2623/smpc>) |
+
+### Заліза(II) фумарат / Ferrous fumarate
+
+Не застосовуйте при перевантаженні залізом або анемії без дефіциту. Обережно при дисфагії. Розділіть у часі з тетрациклінами, хінолонами та бісфосфонатами за інструкцією кожного засобу.<br>Avoid in iron overload or anaemia without deficiency. Assess dysphagia. Separate from tetracyclines, quinolones and bisphosphonates according to each product label.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Дефіцит заліза · сіль 210 мг<br>Iron deficiency · 210 mg salt | PO | По 1 таблетці (210 мг солі, близько 69 мг Fe) перорально раз на добу натще. За нестерпности спробуйте 1 таблетку через день. Продовжуйте приблизно 3 міс. після нормалізації Hb з контролем відповіді.<br>Give 1 tablet (210 mg salt, about 69 mg Fe) orally once daily fasting. If poorly tolerated try 1 tablet on alternate days. Continue about 3 months after Hb normalises, monitoring response. | — | [BSG · Iron deficiency in adults, table 3 and recommendations 18–21](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8515119/>)<br>[NICE QS138 · Preoperative iron](<https://www.nice.org.uk/guidance/qs138/resources/blood-transfusion-pdf-75545425760965#page=6>)<br>[SmPC · Ferrous fumarate §§ 4.3–4.5](<https://www.medicines.org.uk/emc/product/2821/smpc>) |
+
+### Заліза(II) глюконат / Ferrous gluconate
+
+Не застосовуйте при перевантаженні залізом або анемії без дефіциту. Обережно при дисфагії. Розділіть у часі з тетрациклінами, хінолонами та бісфосфонатами за інструкцією кожного засобу.<br>Avoid in iron overload or anaemia without deficiency. Assess dysphagia. Separate from tetracyclines, quinolones and bisphosphonates according to each product label.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Дефіцит заліза · сіль 300 мг<br>Iron deficiency · 300 mg salt | PO | По 1 таблетці (300 мг солі, близько 37 мг Fe) перорально раз на добу натще. За нестерпности спробуйте 1 таблетку через день. Продовжуйте приблизно 3 міс. після нормалізації Hb з контролем відповіді.<br>Give 1 tablet (300 mg salt, about 37 mg Fe) orally once daily fasting. If poorly tolerated try 1 tablet on alternate days. Continue about 3 months after Hb normalises, monitoring response. | — | [BSG · Iron deficiency in adults, table 3 and recommendations 18–21](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8515119/>)<br>[NICE QS138 · Preoperative iron](<https://www.nice.org.uk/guidance/qs138/resources/blood-transfusion-pdf-75545425760965#page=6>) |
+
+### Карбоксимальтоза заліза / Ferric carboxymaltose
+
+Гіперчутливість, тяжка реакція на інше парентеральне залізо, перевантаження залізом чи інша причина анемії без підтвердженого дефіциту. Відкладіть при бактеріємії.<br>Hypersensitivity, severe reaction to another parenteral iron product, iron overload or anaemia without proven deficiency. Defer in bacteraemia.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Інфузія · ≥35 кг, без гемодіалізу<br>Infusion · ≥35 kg, no haemodialysis | IV | Курс для 35–&lt;70 кг / ≥70 кг за Hb у г/л. При &lt;100 потрібно 1500 / 2000 мг, при 100–&lt;140 потрібно 1000 / 1500 мг, при ≥140 по 500 мг. За 1 інфузію не більше 20 мг/кг та 1000 мг, за тиждень ≤1000 мг. Залишок через ≥7 діб. Для >200–500 мг інфузія ≥6 хв, для >500–1000 мг ≥15 хв.<br>Total for 35–&lt;70 kg / ≥70 kg by Hb in g/L. At &lt;100 give 1500 / 2000 mg total, at 100–&lt;140 give 1000 / 1500 mg, at ≥140 give 500 mg in both bands. Limit 1 infusion to 20 mg/kg and 1000 mg, weekly ≤1000 mg. Give the balance after ≥7 days. Infuse >200–500 mg over ≥6 min or >500–1000 mg over ≥15 min. | Моніторинг / Monitored | [SmPC · Ferinject 50 mg/mL §§ 4.2–4.5](<https://www.medicines.org.uk/emc/medicine/24167>)<br>[ICCAMS · Surgical anaemia and iron deficiency](<https://pmc.ncbi.nlm.nih.gov/articles/PMC9994846/>)<br>[NICE NG24 §§ 1.1, 1.5–1.6](<https://www.nice.org.uk/guidance/ng24/resources/blood-transfusion-1837331897029#page=11>) |
+
+### Деризомальтоза заліза / Ferric derisomaltose
+
+Гіперчутливість, тяжка реакція на інше парентеральне залізо, перевантаження залізом чи інша причина анемії без підтвердженого дефіциту. Відкладіть при бактеріємії.<br>Hypersensitivity, severe reaction to another parenteral iron product, iron overload or anaemia without proven deficiency. Defer in bacteraemia.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Інфузія · спрощена таблиця Monofer<br>Infusion · simplified Monofer table | IV | Для маси &lt;50 / 50–&lt;70 / ≥70 кг при Hb &lt;100 г/л курс 500 / 1500 / 2000 мг Fe відповідно, при Hb ≥100 г/л курс 500 / 1000 / 1500 мг. Межа за інфузію і за тиждень 20 мг/кг. Якщо потреба більша, розділіть з інтервалом ≥7 діб. Вводьте ≤1000 мг понад 15 хв, >1000 мг щонайменше 30 хв.<br>For &lt;50 / 50–&lt;70 / ≥70 kg and Hb &lt;100 g/L the respective course is 500 / 1500 / 2000 mg Fe, with Hb ≥100 g/L give 500 / 1000 / 1500 mg. Limit per infusion and per week 20 mg/kg. Split larger requirements by ≥7 days. Infuse ≤1000 mg over more than 15 min, >1000 mg over at least 30 min. | Моніторинг / Monitored | [SmPC · Monofer 100 mg/mL §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/5676/smpc>)<br>[ICCAMS · Surgical anaemia and iron deficiency](<https://pmc.ncbi.nlm.nih.gov/articles/PMC9994846/>)<br>[NICE NG24 §§ 1.1, 1.5–1.6](<https://www.nice.org.uk/guidance/ng24/resources/blood-transfusion-1837331897029#page=11>) |
+
+### Сахарозний комплекс заліза / Iron sucrose
+
+Гіперчутливість, тяжка реакція на інше парентеральне залізо, перевантаження залізом чи інша причина анемії без підтвердженого дефіциту. Відкладіть при бактеріємії.<br>Hypersensitivity, severe reaction to another parenteral iron product, iron overload or anaemia without proven deficiency. Defer in bacteraemia.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Фракційне введення · ≥35 кг, анемія<br>Fractionated replacement · ≥35 kg, anaemia | IV | Для маси ≥35 кг дефіцит Fe у мг = маса в кг × (15 − Hb у г/дл) × 2,4 + 500. Вводьте по 100–200 мг в/в 1–3 рази на тиждень до поповнення розрахованого дефіциту. Інфузія 100 мг ≥15 хв або 200 мг ≥30 хв. Не перевищуйте залишкову потребу.<br>For weight ≥35 kg the deficit in mg Fe = weight in kg × (15 − Hb in g/dL) × 2.4 + 500. Give 100–200 mg IV 1–3 times per week until the calculated deficit is replaced. Infuse 100 mg over ≥15 min or 200 mg over ≥30 min. Never exceed the remaining requirement. | Моніторинг / Monitored | [SmPC · Venofer 20 mg/mL §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/5911/smpc>)<br>[ICCAMS · Surgical anaemia and iron deficiency](<https://pmc.ncbi.nlm.nih.gov/articles/PMC9994846/>)<br>[NICE NG24 §§ 1.1, 1.5–1.6](<https://www.nice.org.uk/guidance/ng24/resources/blood-transfusion-1837331897029#page=11>) |
+
+### Фідаксоміцин / Fidaxomicin
+
+Гіперчутливість. Обережно за алергії на макроліди. Уникайте потужних інгібіторів P-gp, зокрема кларитроміцину, циклоспорину чи аміодарону.<br>Hypersensitivity. Use caution with macrolide allergy. Avoid potent P-gp inhibitors including clarithromycin, ciclosporin or amiodarone.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Перший епізод<br>Initial episode | PO | 200 мг перорально двічі на добу 10 діб.<br>200 mg orally twice daily for 10 days. | — | [SHEA/IDSA · CDI 2021, table 1](<https://academic.oup.com/view-large/302949771>)<br>[EMA · Dificlir 200 mg §§ 4.2–4.5](<https://www.ema.europa.eu/en/documents/product-information/dificlir-epar-product-information_en.pdf#page=2>)<br>[SHEA/IDSA · CDI 2021, recommendations I–II](<https://www.idsociety.org/practice-guideline/clostridioides-difficile-2021-focused-update/>) |
+| Перший рецидив · стандартний курс<br>First recurrence · standard course | PO | 200 мг перорально двічі на добу 10 діб.<br>200 mg orally twice daily for 10 days. | — | [SHEA/IDSA · CDI 2021, table 1](<https://academic.oup.com/view-large/302949771>)<br>[EMA · Dificlir 200 mg §§ 4.2–4.5](<https://www.ema.europa.eu/en/documents/product-information/dificlir-epar-product-information_en.pdf#page=2>)<br>[SHEA/IDSA · CDI 2021, recommendations I–II](<https://www.idsociety.org/practice-guideline/clostridioides-difficile-2021-focused-update/>) |
+| Перший рецидив · подовжена пульсова схема<br>First recurrence · extended pulsed option | PO | 200 мг перорально двічі на добу в дні 1–5. На 6-й день пропуск. Від 7-го до 25-го дня включно по 200 мг через день (непарні дні).<br>200 mg orally twice daily on days 1–5. Omit day 6. From day 7 through day 25 give 200 mg every other day (odd days). | — | [EMA · Dificlir 200 mg §§ 4.2–4.5](<https://www.ema.europa.eu/en/documents/product-information/dificlir-epar-product-information_en.pdf#page=2>)<br>[SHEA/IDSA · CDI 2021, table 1](<https://academic.oup.com/view-large/302949771>) |
+
+### Цефтароліну фосаміл / Ceftaroline fosamil
+
+Алергія на цефалоспорини або попередня тяжка негайна реакція на інший β-лактам. Для вищої МІК стандартну схему не екстраполюйте.<br>Cephalosporin allergy or prior severe immediate reaction to another beta-lactam. Avoid extrapolation to higher MICs.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| МІК ≤1 мг/л · CrCl >50 мл/хв<br>MIC ≤1 mg/L · CrCl >50 mL/min | IV | 600 мг в/в протягом 60 хв кожні 12 год. Курс 5–14 діб за клінічною динамікою.<br>600 mg IV over 60 min every 12 h. Treat for 5–14 days according to response. | — | [SmPC · Zinforo §§ 4.2–4.5, tables 1 and 3](<https://www.medicines.org.uk/emc/product/4297/smpc>) |
+| МІК ≤1 мг/л · CrCl >30–50 мл/хв<br>MIC ≤1 mg/L · CrCl >30–50 mL/min | IV | 400 мг в/в протягом 60 хв кожні 12 год. Курс 5–14 діб за клінічною динамікою.<br>400 mg IV over 60 min every 12 h. Treat for 5–14 days according to response. | — | [SmPC · Zinforo §§ 4.2–4.5, tables 1 and 3](<https://www.medicines.org.uk/emc/product/4297/smpc>) |
+| МІК ≤1 мг/л · CrCl 15–30 мл/хв<br>MIC ≤1 mg/L · CrCl 15–30 mL/min | IV | 300 мг в/в протягом 60 хв кожні 12 год. Курс 5–14 діб за клінічною динамікою.<br>300 mg IV over 60 min every 12 h. Treat for 5–14 days according to response. | — | [SmPC · Zinforo §§ 4.2–4.5, tables 1 and 3](<https://www.medicines.org.uk/emc/product/4297/smpc>) |
+| МІК ≤1 мг/л · термінальна ниркова недостатність, включно з гемодіалізом<br>MIC ≤1 mg/L · end-stage renal disease including haemodialysis | IV | 200 мг в/в протягом 60 хв кожні 12 год, 5–14 діб. У день гемодіалізу заплановану дозу введіть після процедури.<br>200 mg IV over 60 min every 12 h for 5–14 days. On dialysis days administer the scheduled dose after haemodialysis. | — | [SmPC · Zinforo §§ 4.2–4.5, tables 1 and 3](<https://www.medicines.org.uk/emc/product/4297/smpc>) |
+
+### Тедизоліду фосфат / Tedizolid phosphate
+
+Гіперчутливість. При нейтрофілах &lt;1000/мкл розгляньте альтернативу. Перевірте серотонінергічні засоби, зокрема трамадол і антидепресанти.<br>Hypersensitivity. Consider alternatives at neutrophils &lt;1000/µL. Review serotonergic agents including tramadol and antidepressants.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| ABSSSI · в/в етап<br>ABSSSI · IV phase | IV | 200 мг в/в за 60 хв кожні 24 год. Загалом 6 діб включно з таблетками.<br>200 mg IV over 60 min every 24 h. Total 6 days including oral doses. | — | [SmPC · Sivextro IV 200 mg §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/1921/smpc>) |
+| ABSSSI · початок або перехід на таблетки<br>ABSSSI · oral start or switch | PO | 200 мг перорально кожні 24 год. Загалом 6 діб із урахуванням попередніх в/в доз.<br>200 mg orally every 24 h. Total 6 days including prior IV doses. | — | [SmPC · Sivextro oral 200 mg §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/1922/smpc>) |
+
+### Далбаванцин / Dalbavancin
+
+Гіперчутливість. Оцініть попередні реакції на глікопептиди. За підозри на змішану флору монотерапія може бути недостатньою.<br>Hypersensitivity. Assess previous glycopeptide reactions. Monotherapy may be inadequate for mixed flora.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| CrCl ≥30 мл/хв або регулярний гемодіаліз<br>CrCl ≥30 mL/min or regular haemodialysis | IV | Оберіть одну схему. 1500 мг в/в одноразово або 1000 мг в/в у день 1 і 500 мг в/в у день 8. Кожна інфузія 30 хв. Не додавайте другу дозу до одноразового курсу.<br>Choose one schedule. 1500 mg IV once or 1000 mg IV on day 1 and 500 mg IV on day 8. Each infusion takes 30 min. No second dose after a single-dose course. | — | [SmPC · Xydalba §§ 4.2–4.5, adult dosing](<https://www.medicines.org.uk/emc/product/2270/smpc>) |
+| Стабільний CrCl &lt;30 мл/хв без регулярного гемодіалізу<br>Stable CrCl &lt;30 mL/min without regular haemodialysis | IV | Оберіть одну схему. 1000 мг в/в одноразово або 750 мг в/в у день 1 і 375 мг в/в у день 8. Кожна інфузія 30 хв. Не додавайте другу дозу до одноразового курсу.<br>Choose one schedule. 1000 mg IV once or 750 mg IV on day 1 and 375 mg IV on day 8. Each infusion takes 30 min. No second dose after a single-dose course. | — | [SmPC · Xydalba §§ 4.2–4.5, adult dosing](<https://www.medicines.org.uk/emc/product/2270/smpc>) |

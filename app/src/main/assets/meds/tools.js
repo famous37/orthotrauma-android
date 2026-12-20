@@ -20,6 +20,87 @@ globalThis.RxTools=(t,via)=>{
     r.likely?t('ТГВ імовірний. Організуйте компресійне УЗД проксимальних вен, за можливости з результатом у межах 4 год.','DVT likely. Arrange proximal compression ultrasound with a result within 4 h if possible.'):
      t('ТГВ менш імовірний, але не виключений. Якщо алгоритм застосовний, визначте D-димер. За позитивного результату потрібне УЗД.','DVT unlikely, but not excluded. If the pathway applies, obtain a D-dimer. A positive result requires ultrasound.'));
  return [
+ ['trip-cast',t('TRiP(cast) · іммобілізація ноги','TRiP(cast) · leg immobilisation'),
+  t('Профілактика у дорослих з ізольованою травмою. За підозри на ТГВ або ТЕЛА перейдіть до діягностики. Шкала не визначає дозу.',
+   'Prevention after isolated adult injury. Suspected DVT or PE requires a diagnostic pathway. This score does not determine a dose.'),
+  [
+   ['setting',t('1. Умови застосування','1. Eligibility'),{
+    eligible:t('Вік ≥18 років, без операції, іммобілізація ≥7 діб, без потреби в тривалій госпіталізації (>2 діб), без іншої причини госпіталізації та поточної антикоагуляції','Age ≥18, nonoperative immobilisation ≥7 days, no prolonged admission (>2 days), other inpatient indication or current anticoagulation'),
+    other:t('Критерії не виконані або непевні','Outside scope or uncertain')}],
+   ['trauma',t('2. Найтяжча з травм','2. Highest applicable injury'),{
+    high:t('Перелом діяфіза великої чи малої гомілкової кістки, плато великогомілкової кістки або розрив ахіллового сухожилка','Tibial or fibular shaft fracture, tibial plateau fracture or ruptured Achilles tendon'),
+    moderate:t('Перелом 2–3 кісточок або наколінка, вивих у гомілковостопному суглобі, травма Лісфранка, тяжке ушкодження зв’язок коліна з набряком чи гемартрозом або зв’язок гомілковостопного суглоба III ступеня','Bi- or trimalleolar or patellar fracture, ankle dislocation, Lisfranc injury, severe knee sprain with oedema or haemarthrosis, or grade III ankle sprain'),
+    low:t('Ізольована кісточка, перелом кісток стопи, вивих наколінка, нетяжке ушкодження зв’язок коліна чи гомілковостопного суглоба або значна травма м’яза','Isolated malleolar or foot fracture, patellar dislocation, nonsevere knee or ankle sprain, or significant muscle injury')}],
+   ['device',t('3. Іммобілізація','3. Immobilisation'),{
+    thigh:t('Ґіпс вище коліна','Above-knee cast'),leg:t('Ґіпс до коліна','Below-knee cast'),
+    foot:t('Стопа у ґіпсі з вільним гомілковостопним суглобом або напівжорстка фіксація без підошовної опори','Foot cast with free ankle or semi-rigid device without plantar support'),
+    support:t('Інша фіксація чи ортез з підошовною опорою','Other cast or brace with plantar support')}],
+   ['ageBand',t('Вік у роках','Age in years'),{young:'18–34',mid:'35–54',older:'55–74',oldest:'≥75'}],
+   ['bmi',t('ІМТ, кг/м²','BMI, kg/m²'),{under:'<25',over:'25–<35',high:'≥35'}],
+   ...binary([
+    ['male','Чоловіча стать','Male sex'],
+    ['family','ВТЕ у родича першого ступеня','First-degree relative with VTE'],
+    ['prior','Перенесена ВТЕ чи встановлена тяжка тромбофілія','Previous VTE or known major thrombophilia'],
+    ['hormone','Поточне застосування оральних контрацептивів або естрогенів','Current oral contraceptive use or oestrogen therapy'],
+    ['cancer','Злоякісну пухлину діягностовано за останні 5 років','Cancer diagnosed in the past 5 years'],
+    ['pregnant','Вагітність або післяпологовий період','Pregnancy or puerperium'],
+    ['otherRest','Інша іммобілізація за 3 міс. (шпиталізація, ліжковий режим, переліт >6 год або параліч ноги)','Other immobility in the past 3 months (admission, bed rest, flight >6 h or leg paralysis)'],
+    ['surgery','Операція за останні 3 міс.','Surgery in the past 3 months'],
+    ['disease','Серцева недостатність, ревматоїдний артрит, ХХН, ХОЗЛ або запальна хвороба кишківника','Heart failure, rheumatoid arthritis, CKD, COPD or inflammatory bowel disease'],
+    ['veins','Хронічна венозна недостатність або варикоз','Chronic venous insufficiency or varicose veins']])],
+  r=>r.outside?t('Поза умовами CASTING. Потрібна окрема оцінка ризиків ВТЕ й кровотечі.','Outside CASTING eligibility. Assess VTE and bleeding risk individually.'):
+   'TRiP(cast) · '+r.score+'\n'+t('Травма ','Injury ')+r.injury+t(' · фіксація ',' · device ')+r.device+t(' · чинники ризику ',' · patient ')+r.risks+'\n'+
+   (r.special?t('Особлива група. Оцініть профілактику індивідуально незалежно від суми.','Special population. Assess prophylaxis individually regardless of the score.'):
+    r.excess?t('≥7. Зіставте ризики тромбозу й кровотечі, ниркову функцію та план втручань. Рішення про профілактику індивідуальне.','≥7. Weigh thrombosis against bleeding, renal function and planned procedures. Individualise prophylaxis.'):
+    t('<7. За умов CASTING можна утриматися від рутинної антикоагуляції. Перегляньте рішення при зміні мобільности чи плану операції.','<7. In the CASTING population, withholding routine anticoagulation is supported. Reassess after mobility or surgical plans change.')),
+  t('Виберіть одну травму, один тип фіксації та заповніть 12 характеристик. Не зараховуйте поточну травму вдруге як попередню іммобілізацію.',
+    'Select one injury and one device, then complete 12 patient characteristics. Do not count the current injury as previous immobility.'),
+  [["Nemeth et al. · TRiP(cast), table 1","https://pmc.ncbi.nlm.nih.gov/articles/PMC7152815/"],["CASTING · Eligibility and exclusions","https://pmc.ncbi.nlm.nih.gov/articles/PMC8240567/"],["CASTING · Lancet 2024","https://pubmed.ncbi.nlm.nih.gov/38368901/"]]],
+['four-ts',t('4Ts · імовірність ГІТ','4Ts · probability of HIT'),
+  t('Варіант ASH із вікном 5–14 діб. Для неповного анамнезу терміново уточніть дані й урахуйте вищу можливу оцінку. Перераховуйте за зміни стану.',
+   'ASH pocket guide variant using days 5–14. Retrieve missing data urgently and consider the higher plausible score. Reassess if the clinical picture changes.'),
+  [
+   ['platelets',t('Тромбоцити · спад від піка після початку гепарину, мінімум у × 10⁹/л','Platelets · fall from peak after starting heparin, nadir in × 10⁹/L'),{
+    high:t('Спад >50% і мінімум ≥20','Fall >50% and nadir ≥20'),
+    mid:t('Спад 30–50% із мінімумом ≥10 або спад >50% із мінімумом 10–19','Fall 30–50% with nadir ≥10 or fall >50% with nadir 10–19'),
+    low:t('Спад <30% або мінімум <10','Fall <30% or nadir <10')}],
+   ['timing',t('Перший день зниження','Onset of fall'),{
+    high:t('Чітко на 5–14 добу або за ≤1 добу після експозиції у попередні 30 діб','Clearly days 5–14, or within 1 day with exposure in the previous 30 days'),
+    mid:t('Можливо на 5–14 добу, після 14-ї або за ≤1 добу після експозиції 31–100 діб тому','Possibly days 5–14, after day 14, or within 1 day after exposure 31–100 days ago'),
+    low:t('До 4-ї доби включно без недавньої експозиції','By day 4 without recent exposure')}],
+   ['events',t('Тромбоз та інші прояви','Thrombosis and sequelae'),{
+    high:t('Новий доведений тромбоз, некроз шкіри, системна реакція на в/в болюс гепарину або крововилив у наднирники','New confirmed thrombosis, skin necrosis, systemic reaction to IV heparin bolus or adrenal haemorrhage'),
+    mid:t('Рецидив, прогресування, підозра на тромбоз або еритема без некрозу','Recurrent, progressive or suspected thrombosis or non-necrotic erythema'),
+    low:t('Немає','None')}],
+   ['alternative',t('Інша причина тромбоцитопенії','Another cause of thrombocytopenia'),{
+    high:t('Не виявлено','None evident'),mid:t('Можлива','Possible'),low:t('Доведена','Definite')}]],
+  r=>'4Ts · '+r.score+'/8\n'+(r.band==='low'?
+    t('Низька ймовірність. За повних достовірних даних немає показань до рутинного тесту чи емпіричного лікування ГІТ.','Low probability. With reliable complete data avoid routine HIT assays and empirical HIT treatment.'):
+    (r.band==='high'?t('Висока ймовірність. ','High probability. '):t('Проміжна ймовірність. ','Intermediate probability. '))+
+    t('Припиніть усі джерела гепарину. Імуноаналіз PF4–гепарин. ','Stop all heparin and order a PF4–heparin immunoassay. ')+
+    (r.band==='high'?t('Негайна лікувальна негепаринова антикоагуляція за відсутности протипоказань.','Immediate therapeutic non-heparin anticoagulation unless contraindicated.'):
+     t('Негепаринова антикоагуляція. Профілактична інтенсивність лише за високого ризику кровотечі без іншого показання до лікувальної.','Use non-heparin anticoagulation. Prophylactic intensity only with high bleeding risk and no other therapeutic indication.'))),
+  t('По 0–2 бали за кожну ознаку. Оцінка передтестова. За активної значної кровотечі негайно узгодьте гемостаз і антикоагуляцію.',
+   'Each item scores 0–2. This is a pretest probability. Major active bleeding requires urgent coordination of haemostasis and anticoagulation.'),
+  [["ASH · HIT pocket guide, 4Ts and dosing","https://www.hematology.org/-/media/hematology/files/education/clinicians/guidelines-quality/documents/ash_vte_hit_pocketguide.pdf#page=2"],["ASH · HIT recommendations 2–3","https://pmc.ncbi.nlm.nih.gov/articles/PMC6258919/"]]],
+ ['iv-iron',t('Залізо в/в · перша інфузія','IV iron · first infusion'),
+  t('Підтверджена залізодефіцитна анемія. Тільки новий курс у стабільного дорослого без діалізу, вагітности, активної інфекції, перевантаження залізом чи тяжкої реакції на парентеральне залізо.',
+   'Confirmed iron deficiency anaemia. New courses only in stable adults without dialysis, pregnancy, active infection, iron overload or severe parenteral iron reaction.'),
+  [['product',t('Форма й концентрація Fe','Product and Fe concentration'),{
+    fc:t('Ferinject · 50 мг/мл','Ferinject · 50 mg/mL'),fd:t('Monofer · 100 мг/мл','Monofer · 100 mg/mL')}],
+   ['kg',t('Маса, кг · 50–300','Weight, kg · 50–300')],['hb',t('Hb, г/л · 50–<130','Hb, g/L · 50–<130')],
+   ['course',t('Критерії виконані, Fe у цьому курсі ще не вводили','Eligible and no iron yet given in this course'),{
+    first:t('Так, перевірено','Yes, confirmed'),other:t('Ні або невідомо','No or unknown')}]],
+  (r,f)=>r.outside?t('Перегляньте показання та вже введене залізо. Для повторного курсу розрахунок недоступний.','Review indications and previous doses. Repeat courses are outside this tool.'):
+    r.product+' · '+t('повний курс ','total course ')+r.total+' '+unit+' Fe\n'+
+    t('Перша інфузія · ','First infusion · ')+r.initial+' '+unit+' Fe ('+f(r.volume)+' '+ml+t(' препарату до розведення)',' before dilution)')+'\n'+
+    (r.fc?t('Вводьте ≥15 хв.','Infuse over ≥15 min.'):r.initial>1000?t('Вводьте ≥30 хв.','Infuse over ≥30 min.'):t('Вводьте понад 15 хв.','Infuse over more than 15 min.'))+' '+
+    t('Спостереження ≥30 хв.','Observe ≥30 min.')+'\n'+(r.remaining?
+    t('Залишок · ','Outstanding · ')+r.remaining+' '+unit+t(' Fe. Не раніше ніж через 7 діб після повторної оцінки.',' Fe. Reassess before further dosing, at least 7 days apart.'):
+    t('Розраховану потребу покриває перша інфузія.','The first infusion covers the calculated requirement.')),
+  t('Hb вводьте у г/л. Наприклад, 9 г/дл = 90 г/л. Розрахунок за таблицею конкретної форми для в/в інфузії. Не застосовуйте для болюса чи інших солей.',
+    'Enter Hb in g/L. For example 9 g/dL = 90 g/L. Uses product-specific IV infusion tables. Excludes bolus injection and other formulations.'),
+  [["SmPC · Ferinject 50 mg/mL §§ 4.2–4.5","https://www.medicines.org.uk/emc/medicine/24167"],["SmPC · Monofer 100 mg/mL §§ 4.2–4.5","https://www.medicines.org.uk/emc/product/5676/smpc"]]],
  ['wells-dvt',t('Wells · тромбоз глибоких вен','Wells · deep vein thrombosis'),stable,
   binary([cancer,
    ['immobilised','Парез, параліч або нещодавня іммобілізація ноги в ґіпсі','Leg paresis, paralysis or recent plaster immobilisation'],

@@ -78,6 +78,34 @@ globalThis.RxMath=(()=>{
   const kg=()=>val('kg',.2,400,3);
   try{
    switch(id){
+    case 'trip-cast':{
+     // The first item is a population check, not a fifteenth score component.
+     if(!pick('setting',{eligible:true,other:false}))return {outside:true,excess:true};
+     const yes=k=>pick(k,{yes:1,no:0});
+     const injury=pick('trauma',{high:3,moderate:2,low:1});
+     const device=pick('device',{thigh:3,leg:2,foot:1,support:0});
+     const risks=pick('ageBand',{young:0,mid:1,older:2,oldest:3})+yes('male')+
+      pick('bmi',{under:0,over:1,high:2})+2*yes('family')+4*yes('prior')+4*yes('hormone')+
+      3*yes('cancer')+3*yes('pregnant')+2*yes('otherRest')+2*yes('surgery')+yes('disease')+yes('veins');
+     const score=injury+device+risks;
+     const special=!!(yes('pregnant')||yes('prior'));
+     return {score,injury,device,risks,special,excess:score>=7||special};
+    }
+    case 'four-ts':{
+     const part=k=>pick(k,{high:2,mid:1,low:0});
+     const score=part('platelets')+part('timing')+part('events')+part('alternative');
+     return {score,band:score<4?'low':score<6?'intermediate':'high',excess:score>=4};
+    }
+    case 'iv-iron':{
+     // Restricted initial infusion planner. No repeat dosing or generic IV iron conversion.
+     if(!pick('course',{first:true,other:false}))return {outside:true,excess:true};
+     const product=pick('product',{fc:'Ferinject',fd:'Monofer'});
+     const weight=val('kg',50,300,1),hb=val('hb',50,129.9,1);
+     const total=(hb<100?1500:1000)+(weight>=70?500:0);
+     const fc=product==='Ferinject';
+     const initial=Math.min(total,Math.round(weight*20),fc?1000:Infinity);
+     return {product,total,initial,remaining:total-initial,volume:initial/(fc?50:100),fc};
+    }
     case 'wells-dvt':case 'wells-pe':case 'apfel':{
      // Only explicit binary answers are scored. Never impute an unchecked criterion.
      const yes=key=>pick(key,{yes:1,no:0});

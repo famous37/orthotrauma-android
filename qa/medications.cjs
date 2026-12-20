@@ -11,9 +11,9 @@ const textPair=pair=>{
  assert.deepEqual(digits(pair[0]),digits(pair[1]),JSON.stringify(pair));
 };
 const ids=new Set(drugs.map(d=>d.id)),routes=new Set(protocols.map(d=>d.id));
-assert.equal(ids.size,141);assert.equal(drugs.length,141);
-assert.equal(routes.size,71);assert.equal(protocols.length,71);
-assert.equal(RxTools((u,e)=>e).length,15);
+assert.equal(ids.size,152);assert.equal(drugs.length,152);
+assert.equal(routes.size,86);assert.equal(protocols.length,86);
+assert.equal(RxTools((u,e)=>e).length,18);
 const refs=new Set();
 for(const d of [...drugs,...protocols]){
  assert.ok(d.refs.length);
@@ -64,7 +64,7 @@ for(const drug of drugs){
    assert.match(q.dose[1],/0\.1 units\/kg\/h/);
    assert.match(q.dose[1],/0\.05 units\/kg\/h/);
   }else if(q.specialistSchedule){
-   assert.ok(['teicoplanin','daptomycin','liposomal-amb'].includes(drug.id)&&q.age==='adult'&&q.route==='IV'&&!q.calc&&!q.manual);
+   assert.ok(['teicoplanin','daptomycin','liposomal-amb','argatroban','bivalirudin','ferric-carboxymaltose','ferric-derisomaltose','iron-sucrose'].includes(drug.id)&&q.age==='adult'&&q.route==='IV'&&!q.calc&&!q.manual);
    assert.ok(q.support.length>0);
   }else if(q.dose[1].includes('/kg'))assert.ok(c||q.manual,drug.id);
   if(q.manual)assert.ok(RxTools(()=>'',null).some(a=>a[0]===q.manual.split('/')[0]));
@@ -103,7 +103,7 @@ assert.deepEqual(protocols.find(x=>x.id==='last').drugs,['lipid-emulsion']);
 assert.deepEqual(protocols.find(x=>x.id==='reversal').drugs,['vitamin-k','pcc','idarucizumab']);
 for(const d of protocols.find(x=>x.id==='vte').drugs){
  const z=linked('vte',d);
- assert.ok(z.length===1&&z[0].age==='adult'&&!z[0].calc);
+ assert.ok(z.length===(['rivaroxaban','apixaban'].includes(d)?2:1)&&z.every(q=>q.age==='adult'&&!q.calc));
 }
 assert.equal(articleLinks.dislocations,'multimodal-analgesia');
 assert.equal(articleLinks['limb-arterial-injury'],'arterial-injury');
@@ -249,9 +249,9 @@ for(const key of ['foot',...groups]){
  }
 }
 console.log('PASS',measurements,'ulcer area comparisons and bidirectional regimen links');
-assert.equal(count,336);
-assert.equal(protocols.reduce((sum,p)=>sum+p.steps.length,0),428);
-assert.equal(protocols.reduce((sum,p)=>sum+p.drugs.length,0),159);
+assert.equal(count,362);
+assert.equal(protocols.reduce((sum,p)=>sum+p.steps.length,0),520);
+assert.equal(protocols.reduce((sum,p)=>sum+p.drugs.length,0),184);
 assert.deepEqual(linked('dfi','flucloxacillin').map(q=>q.route),['PO']);
 assert.deepEqual(linked('dfo','flucloxacillin').map(q=>q.route),['IV']);
 assert.equal(linked('dfi','cefazolin').length,0);
@@ -260,14 +260,15 @@ for(const p of protocols.filter(x=>['dfi','dfo','dmperi','dka','hypo','dfprevent
 }
 for(const entry of [...drugs,...protocols])assert.match(entry.id,/^[a-z0-9-]+$/);
 console.log('PASS',combinations,'infection inputs, ulcer thresholds, adult-only indications');
-console.log('PASS',drugs.length,'drugs',count,'regimens',rules,'weight rules',cases,'boundary cases',protocols.length,'protocols',refs.size,'source URLs',Object.keys(figures).length,'figures, 15 tools');
+console.log('PASS',drugs.length,'drugs',count,'regimens',rules,'weight rules',cases,'boundary cases',protocols.length,'protocols',refs.size,'source URLs',Object.keys(figures).length,'figures, 18 tools');
 // Adult treatment must never silently fall through to a paediatric dose, a different
 // infection or the arthroplasty prevention regimen from the full drug card.
 const adultPathways=['compartment','arterial-injury','knee-dislocation','hip-fracture','bite-hand','flexor-sheath',
  'flexor-tendon','delirium','opioid-constipation','dvt-workup','pe-workup','vte-treatment','gout-flare',
  'gout-ult','knee-oa','decolonisation','ponv','crush-k','native-spine','gas-fasciitis','gonococcal-joint','vibrio-wound',
  'pyomyositis','cellulitis-limb','cellulitis-prevention','hip-oa','acute-soft-pain','distal-radius','ankle-fracture','scaphoid',
- 'lyme-joint','dair-acute','dfi-mrsa','clostridial-muscle','candida-joint','candida-bone','spine-fragility','denosumab-exit','paget-bone','hip-reduction','cast-vte'];
+ 'lyme-joint','dair-acute','dfi-mrsa','clostridial-muscle','candida-joint','candida-bone','spine-fragility','denosumab-exit','paget-bone','hip-reduction','cast-vte',
+ 'hit','tha-vte','tka-vte','fragility-vte','preop-iron','iv-iron','postop-hb','cdi-first','cdi-recur','cdi-shock','incision','mrsa-skin','occult-hip','elbow-reduction','achilles'];
 for(const id of adultPathways){
  const p=protocols.find(p=>p.id===id);
  assert.equal(p.minMonths,216,id);
@@ -302,13 +303,13 @@ assert.ok(drugs.find(d=>d.id==='colchicine').avoid[1].includes('14 days'));
 assert.equal(Object.keys(figures).length,12);
 assert.equal(articleLinks['acute-compartment-syndrome'],'compartment');
 for(const id of ['femoral-neck','trochanteric-fracture'])assert.equal(articleLinks[id],'hip-fracture');
-assert.equal(protocols.reduce((sum,p)=>sum+p.drugs.reduce((n,id)=>n+linked(p.id,id).length,0),0),186);
-console.log('PASS 41 adult pathways, indication-specific dose separation and article shortcuts');
+assert.equal(protocols.reduce((sum,p)=>sum+p.drugs.reduce((n,id)=>n+linked(p.id,id).length,0),0),220);
+console.log('PASS 56 adult pathways, indication-specific dose separation and article shortcuts');
 
 // A change in indication must never select the right drug at the wrong dose.
 const course=(p,d)=>linked(p,d).map(q=>q.dose[1]).join(' ');
 const details=p=>protocols.find(a=>a.id===p);
-assert.equal(adultPathways.length,41);
+assert.equal(adultPathways.length,56);
 assert.deepEqual(details('crush-k').drugs,['salbutamol','szc']);
 const emergency=details('crush-k').steps.map(row=>row[1]).join(' ');
 for(const token of ['30 mL of 10% calcium gluconate IV over 10 min','10 mL of 10% calcium chloride IV over 5 min',
@@ -444,3 +445,77 @@ for(const [n,kg,band,rate,expected] of [[1,3,0,1.5,4.5],[2,5,0,1.7,8.5],[3,5,1,1
 assert.deepEqual(matches('enoxaparin',4,14,'days'),[2]);
 assert.deepEqual(matches('enoxaparin',70,18),[0,1]);
 console.log('PASS paediatric enoxaparin treatment age transitions, rate entry and anti-Xa pathway');
+
+// ASH pocket guide, not the 5–10 day adaptation of 4Ts. Test all 3^4 responses.
+const tsKeys=['platelets','timing','events','alternative'];
+const tripWeights={male:1,family:2,prior:4,hormone:4,cancer:3,pregnant:3,otherRest:2,surgery:2,disease:1,veins:1};
+const tri={setting:'eligible',trauma:'moderate',device:'leg',ageBand:'mid',bmi:'over',
+ ...Object.fromEntries(Object.keys(tripWeights).map(k=>[k,k==='male'?'yes':'no']))};
+for(const [id,keys] of [['four-ts',tsKeys],['trip-cast',Object.keys(tri)],['iv-iron',['product','kg','hb','course']]]){
+ const fields=riskForms.map(arr=>arr.find(item=>item[0]===id)[3].map(([k,caption,v])=>[k,Object.keys(v||{})]));
+ assert.deepEqual(fields[0],fields[1]);
+ assert.deepEqual(fields[0].map(item=>item[0]),keys);
+ const complete=id==='four-ts'?Object.fromEntries(keys.map(k=>[k,'mid'])):id==='trip-cast'?tri:{product:'fc',kg:'60',hb:'90',course:'first'};
+ for(const k of keys)for(const val of [undefined,'','?', 'constructor'])assert.equal(compute(id,{...complete,[k]:val}),null,id+' '+k);
+}
+for(let code=0;code<81;code++){
+ const points=tsKeys.map((_,j)=>Math.floor(code/3**j)%3);
+ const score=points.reduce((a,b)=>a+b);
+ const r=compute('four-ts',Object.fromEntries(tsKeys.map((k,j)=>[k,['low','mid','high'][points[j]]])));
+ assert.equal(r.score,score);
+ assert.equal(r.band,score<=3?'low':score>=6?'high':'intermediate');
+ assert.equal(r.excess,score>=4);
+}
+// Published example, then the full Cartesian product of all 14 scored items.
+assert.equal(compute('trip-cast',tri).score,7);
+assert.equal(compute('trip-cast',{...tri,male:'no'}).excess,false);
+assert.equal(compute('trip-cast',{setting:'other'}).score,undefined);
+let tv=0;
+for(let mask=0;mask<1024;mask++){
+ const fields={setting:'eligible'};
+ let patientPoints=0;
+ Object.entries(tripWeights).forEach(([k,w],j)=>{
+  const bit=(mask>>j)&1;
+  fields[k]=bit?'yes':'no';patientPoints+=bit*w;
+ });
+ for(const [i,trauma] of ['low','moderate','high'].entries())
+ for(const [j,device] of ['support','foot','leg','thigh'].entries())
+ for(const [a,ageBand] of ['young','mid','older','oldest'].entries())
+ for(const [b,bmi] of ['under','over','high'].entries()){
+  const r=compute('trip-cast',Object.assign(fields,{trauma,device,ageBand,bmi}));
+  const score=1+i+j+a+b+patientPoints;
+  assert.equal(r.score,score);
+  assert.equal(r.special,fields.pregnant==='yes'||fields.prior==='yes');
+  assert.equal(r.excess,score>=7||r.special);tv++;
+ }
+}
+assert.equal(tv,147456);
+const fe=(product,kg,hb,course='first')=>compute('iv-iron',{product,kg,hb,course});
+for(const [kg,hb] of [[49.9,110],[301,89],[65,9],[60,130],[75,49],[58.75,106],['64 kg','111']])assert.equal(fe('fc',kg,hb),null);
+assert.equal(fe('fc',60,90,'other').initial,undefined);
+for(const [kg,hb,total,firstFC,firstFD] of [[50,50,1500,1000,1000],[50,100,1000,1000,1000],
+ [69.9,'99,9',1500,1000,1398],[70,100,1500,1000,1400],[70,99,2000,1000,1400],
+ [75,100,1500,1000,1500],[100,90,2000,1000,2000],[300,129.9,1500,1000,1500]]){
+ for(const [key,amt,concentration] of [['fc',firstFC,50],['fd',firstFD,100]]){
+  const r=fe(key,kg,hb);
+  assert.deepEqual([r.total,r.initial,r.remaining,r.volume],[total,amt,total-amt,amt/concentration]);
+ }
+}
+for(const d of ['apixaban','rivaroxaban']){
+ assert.match(course('tha-vte',d),/35 days/);assert.doesNotMatch(course('tha-vte',d),/12 days/);
+ assert.match(course('tka-vte',d),/12 days/);assert.doesNotMatch(course('tka-vte',d),/35 days/);
+ assert.equal(linked('fragility-vte',d).length,0);
+}
+assert.deepEqual(details('fragility-vte').drugs,['fondaparinux']);
+assert.deepEqual(linked('cdi-first','vancomycin').map(q=>q.route),['PO']);
+assert.deepEqual(linked('cdi-shock','metronidazole').map(q=>q.route),['IV']);
+assert.match(course('cdi-shock','vancomycin'),/500 mg enterally every 6 h/);
+assert.match(course('cdi-recur','fidaxomicin'),/Omit day 6/);
+assert.doesNotMatch(course('cdi-first','vancomycin'),/500 mg/);
+assert.match(course('hit','argatroban'),/2 mcg\/kg\/min/);
+assert.match(course('hit','bivalirudin'),/0.15 mg\/kg\/h/);
+assert.equal(linked('mrsa-skin','ceftaroline').length,4);
+assert.equal(linked('mrsa-skin','tedizolid').length,2);
+assert.equal(linked('mrsa-skin','dalbavancin').length,2);
+assert.ok(['fri','pji','dfo'].every(p=>!details(p).drugs.some(d=>details('mrsa-skin').drugs.includes(d))));
+console.log('PASS 147456 TRiP(cast) and 81 ASH 4Ts combinations, initial IV iron infusion limits and clinical indication separation');

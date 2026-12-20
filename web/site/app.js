@@ -562,6 +562,9 @@ const orthoPath='meds/ortho';
 const clinicalTools=[
  ['wells-dvt','ic_vte','Wells DVT ТГВ тромбоз глибоких вен Веллс Веллса Велс Велса Уеллс Уеллса Уелс Уелса ймовірність нижніх кінцівок deep venous thrombosis'],
  ['wells-pe','ic_vte','Wells PE ТЕЛА Веллс Веллса Велс Велса Уеллс Уеллса Уелс Уелса легенева емболія pulmonary thromboembolism'],
+ ['trip-cast','ic_vte','TRiP cast tripcast гіпс ґіпс іммобілізація ризик тромбозу orthosis brace VTE risk'],
+ ['four-ts','ic_score','4Ts 4T 4Т ГІТ HIT гепарин тромбоцити heparin platelet fall PF4'],
+ ['iv-iron','ic_score','Ferinject Monofer Hb Fe залізо анемія карбоксимальтоза деризомальтоза iron anaemia anemia infusion'],
  ['apfel','ic_score','Apfel Апфель Апфеля PONV ПОНБ ПНБ ризик блювота після операції risk post operative nausea vomiting'],
  ['dfi','ic_ankle','DFI IWGDF IDSA ступінь інфекції діабетична стопа інфекція тяжкість класифікація diabetic foot infection grade SIRS'],
  ['ulcer','ic_score','виразка площа рани діабетична стопа динаміка загоєння ulcer area wound area diabetic foot healing progress']
