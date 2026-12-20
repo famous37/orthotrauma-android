@@ -2,22 +2,10 @@ name: Web 1.3.0
 on:
   push:
     branches: [editorial/1.3-illustrated-guides]
-    paths: ['.github/workflows/site-157.yml']
+    paths: ['web/site/**', 'web/assemble.py']
 permissions:
   contents: read
 jobs:
-  pages:
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      contents: read
-    steps:
-      - env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if ! gh api repos/$GITHUB_REPOSITORY/pages --jq .html_url; then
-            gh api --method POST repos/$GITHUB_REPOSITORY/pages -f build_type=workflow --jq .html_url
-          fi
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 12
@@ -74,18 +62,3 @@ jobs:
           name: Site-157
           path: web/dist/
           include-hidden-files: true
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: web/dist
-  deploy:
-    needs: [pages,browser]
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.publish.outputs.page_url }}
-    steps:
-      - id: publish
-        uses: actions/deploy-pages@v4

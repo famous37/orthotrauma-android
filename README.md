@@ -1,6 +1,18 @@
 # OrthoTrauma — Clinical Reference
 
-## OrthoTrauma Test · 1.3.0-internal.27 (156)
+## 1.3.0 · Android 157 · UA / EN
+
+[OrthoTrauma Web](https://orthotrauma.leftolm5.chatgpt.site/) · [Android APK](https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/OrthoTrauma-157.apk) · [Web offline ZIP](https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/OrthoTrauma-Web-1.3.0.zip) · [Release notes / Опис оновлення](release/1.3.0/release.md)
+
+Для Android завантажте APK з GitHub або скористайтеся Google Play. Застосунок OrthoTrauma Test має окремі дані. Для роботи в браузері без інтернету розпакуйте ZIP і відкрийте HTML. На сайті мову можна змінити кнопкою UA / EN.
+
+Install the GitHub APK over your previous GitHub edition. OrthoTrauma Test uses separate storage. Open the extracted HTML file to work offline or use the Web link above. The UA / EN button switches languages.
+
+[GitHub Release](https://github.com/famous37/orthotrauma-android/releases/tag/v1.3.0) · [Build and signature](https://github.com/famous37/orthotrauma-android/actions/runs/50683993343) · [Verification and screenshots](release/1.3.0/README.md)
+
+## Архів перевірок / Test history
+
+### OrthoTrauma Test · 1.3.0-internal.27 (156)
 
 [Підписаний APK у ZIP / Signed APK in ZIP](https://github.com/famous37/orthotrauma-android/actions/runs/50680351646/artifacts/17388386522) · [Web UA/EN](https://github.com/famous37/orthotrauma-android/actions/runs/50680351652/artifacts/17388052951) · [Перевірки й контрольна сума / Tests and checksum](docs/internal-156.md)
 
