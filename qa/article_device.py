@@ -51,7 +51,7 @@ def check(uk):
     time.sleep(.7)
     ns=frame()
     snapshot(tag+"-form")
-    assert not any("70 mg" in node.get("text","") for node in ns)
+    assert not any(t("70 мг","70 mg") in node.get("text","") for node in ns)
     for index,number in enumerate(["36","70"]):
         fields=[n for n in frame() if n.get("class")=="android.widget.EditText"]
         assert len(fields)==2,fields
@@ -72,10 +72,16 @@ def check(uk):
     tap(t("Скинути","Reset"))
     ns=frame()
     assert not any(label in n.get("text","") for n in ns)
-    tap(t("Закрити","Close"))
+    # The close button is in the pinned dialog header, outside the scroll pane.
+    close=find(ns,t("Закрити","Close"),attr="text")
+    assert close is not None
+    click(close)
     tap(t("Діти","Children"))
     seek(t("Діти · час дії кетаміну","Children · ketamine timing"))
-    seek(t("Тривалість седації","Effective sedation"),True)
+    # Scroll the whole chart above the floating navigation before capture.
+    ns,chart=ui.seek(frame(),t("Діти · час дії кетаміну","Children · ketamine timing"),center=True)
+    assert find(ns,t("Тривалість седації","Effective sedation"),prefix=True) is not None
+    assert find(ns,t("15–30 хв","15–30 min")) is not None
     snapshot(tag+"-timing")
     print("PASS",tag,"article, dose calculation, reset, paediatric timing")
 
