@@ -383,10 +383,15 @@ globalThis.MedicationReader=(()=>{
       n('stock')+' '+mg+' / '+n('final')+' '+ml+' ≈ '+f(M.num(v.stock)*1000/M.num(v.final))+t(' мкг/мл',' mcg/mL')]:
      key==='single'||key==='daily'?
       [n('kg')+' '+kg+' × '+n('rate')+' '+unit+'/'+kg+(key==='daily'?t('/добу ÷ ','/day ÷ ')+n('parts'):''),
+       t('Межа за раз ','Per-dose limit ')+n('max')+' '+unit+
+        (key==='daily'?t(' · за добу ',' · daily ')+n('dayMax')+' '+unit:''),
        r.volume?t('Концентрація ','Strength ')+n('conc')+' '+unit+'/'+ml:'']:
      key==='dilute'?[n('stock')+' → '+n('target')+' '+mg+'/'+ml,t('Кінцевий об’єм ','Final volume ')+n('final')+' '+ml]:
      key==='local'?[n('pct')+'% · '+f(10*M.num(v.pct))+' '+mg+'/'+ml,t('Уже введено ','Already given ')+n('used')+' '+mg]:
-     key==='renal'?[n('kg')+' '+kg+' · '+t('креатинін ','creatinine ')+n('cr')+' '+(v.unit==='mg'?t('мг/дл','mg/dL'):t('мкмоль/л','µmol/L'))]:
+     key==='renal'?[n('age')+t(' р. · ',' yr · ')+(v.sex==='m'?t('чоловік','male'):t('жінка','female'))+' · '+n('kg')+' '+kg,
+      t('Креатинін ','Creatinine ')+n('cr')+' '+(v.unit==='mg'?t('мг/дл','mg/dL'):t('мкмоль/л','µmol/L'))]:
+     key==='iv-iron'?[n('kg')+' '+kg+' · Hb '+n('hb')+t(' г/л',' g/L'),
+      r.fc?t('Лише Феринжект, 50 мг Fe/мл','Ferinject only, 50 mg Fe/mL'):t('Лише Монофер, 100 мг Fe/мл','Monofer only, 100 mg Fe/mL')]:
      null;
     if(text){
      readback.append(E('strong',t('Звірте дані','Cross-check')));
@@ -701,6 +706,7 @@ globalThis.MedicationReader=(()=>{
     closeManual();
     for(const x of controls){
      if(x.rate)x.rate.value='';
+     if(x.clearance)x.clearance.value='';
      x.tick.checked=false;x.run.disabled=true;x.result.replaceChildren();
     }
    };
@@ -747,7 +753,7 @@ globalThis.MedicationReader=(()=>{
     if(id==='pcc')grid.append(input('inr',t('МНВ до введення','Pre-treatment INR')));
     if(id==='apixaban')grid.append(input('day',t('День лікування апіксабаном','Apixaban treatment day')));
     const form=add(E('form'),grid);form.onsubmit=e=>e.preventDefault();
-    const note=muted(t('Вкажіть вік і масу. Для дітей до 2 років використовуйте дні або місяці.','Enter age and weight. Under age 2 use days or months.'));
+    const note=muted('');
     note.setAttribute('aria-live','polite');
     const reset=btn(t('Очистити','Clear'),()=>{form.reset();resetFilters()});
     const heading=h2(''),frame=block(add(E('div',null,'rx-line'),heading,reset),form,note);
@@ -762,13 +768,22 @@ globalThis.MedicationReader=(()=>{
      heading.textContent=subset.some(q=>q.calc)?t('Розрахунок за масою','Weight-based calculation'):t('Відбір за віком і масою','Age and weight filter');
      repaint();clearResults();
      const visible=patient&&doses.some(q=>fits(q,patient));
+     const dayMismatch=id==='apixaban'&&patient?.months<216&&!M.apixabanAgeFits(patient);
      note.textContent=!started?t('Без фільтра показано довідкові схеми. До 2 років вводьте вік у днях чи місяцях.','Unfiltered schedules are for reference. Under 2 years enter age in days or months.'):
+      data.scale==='days'&&M.num(data.age,28,31,0)!=null?t('Вік у днях доступний лише до 27 діб включно. До першого повного місяця не округлюйте вік. Звірте схему з неонатологом.','Day-based entry ends at 27 completed days. Do not round up to a month. Verify dosing with neonatology.'):
       partial?t('Введіть масу та вік. До 2 років оберіть місяці, у перші 28 діб — дні.','Enter weight and age. Under 2 years select months, in the first 28 days select days.'):
+      dayMismatch?t('Перевірте вік і день приймання апіксабану. День 1 починається після щонайменше 5 діб початкової антикоагуляції.','Check age and apixaban treatment day. Day 1 follows at least 5 days of initial anticoagulation.'):
+      id==='pcc'&&(patient.inr==null||patient.inr<2)?t('Потрібне МНВ до введення КПК. За МНВ <2 ця таблиця не застосовується.','Enter the pre-treatment INR. This PCC table does not apply at INR <2.'):
+      id==='tetanus-vaccine'&&patient.months===1?t('Звірте дату народження. Від 6 тижнів до 2 повних місяців перевірте показання до АКДП/АаКДП і конкретну вакцину вручну. Фільтр у повних місяцях не розрізняє цей вік.','Check the date of birth. From 6 weeks to under 2 months, verify DTaP eligibility and the product manually. Completed months cannot identify this interval.'):
+      id==='rivaroxaban'&&patient.months<6?t('До 6 місяців автоматичне дозування недоступне. Звірте гестаційний вік, годування, масу й функцію нирок із дитячим гематологом.','Automated dosing is unavailable under 6 months. Review gestation, feeding, weight and renal function with paediatric haematology.'):
+      id==='rivaroxaban'&&patient.months<216&&!doses.some(q=>q.calc&&M.eligible(q.calc,patient))?t('Маса поза доступними діапазонами. Не округлюйте її до сусідньої категорії. Звірте таблицю конкретної форми.','Weight outside available bands. Do not round into an adjacent band. Check the product-specific table.'):
       !visible?t('Немає схеми за введеними даними. Не екстраполюйте інші дози.','No regimen matches these inputs. Do not extrapolate.'):
       t('Відбір за віком і масою. Окремо звірте показання, функцію органів та інші обмеження.','Age and weight filter. Check indication, organ function and other restrictions separately.');
      for(const x of controls){
       x.confirm.textContent=(patient?f(patient.kg)+t(' кг · ',' kg · ')+data.age+' '+({days:t('дн.','d'),months:t('міс.','mo'),years:t('р.','yr')})[data.scale]+' · ':'')+(patient?.days!=null?t('Доношений новонароджений. Перевірено вік, показання та обмеження.','Term newborn. Age, indication and restrictions verified.'):
        t('Звірено показання, вік, масу, функцію органів та обмеження схеми.','Indication, age, weight, organ function and regimen restrictions verified.'));
+      if(id==='apixaban')x.confirm.textContent+=t(' Перевірено ≥5 діб початкової антикоагуляції та день приймання апіксабану.','Confirmed ≥5 days of initial anticoagulation and the day of apixaban therapy.');
+      if(id==='pcc')x.confirm.textContent+=t(' Підтверджено приймання антагоніста вітаміну К та МНВ до введення.','Confirmed vitamin K antagonist and pre-treatment INR.');
      }
     };
     form.oninput=e=>{if(e.target.name==='scale')form.elements.namedItem('age').value='';refresh()};
@@ -785,17 +800,26 @@ globalThis.MedicationReader=(()=>{
      const c=q.calc;
      const rateLabel=c.perMax?input('prescribed',t('Призначена початкова доза, ','Prescribed initial dose, ')+(c.unit==='mcg'?t('мкг/кг','mcg/kg'):t('мг/кг','mg/kg'))):null;
      const rate=rateLabel?.lastChild;
+     const renal=c.renalSchedule?input('crcl',t('CrCl за Кокрофтом–Ґолтом, мл/хв','Cockcroft–Gault CrCl, mL/min')):null;
+     const clearance=renal?.lastChild;
+     const limit=renal?muted(t('Лише за стабільної функції нирок, без діалізу. Вводьте абсолютний CrCl, не індексовану рШКФ. За CrCl <15 мл/хв ця схема недоступна.',
+      'Stable renal function, no dialysis. Use absolute CrCl, not indexed eGFR. This regimen is unavailable at CrCl <15 mL/min.')):null;
      const unit=c.unit==='units'?(id==='calcitonin'?t('ОД USP','USP units'):t('МО','IU')):(uk?{units:'ОД',mg:'мг',mcg:'мкг',mL:'мл'}:{units:'units'})[c.unit]||c.unit;
      const tick=E('input');tick.type='checkbox';
      const confirm=E('span');
      const result=E('output');result.setAttribute('aria-live','polite');
      const run=btn(t('Розрахувати дозу','Calculate dose'),()=>{
-      const dose=M.dose(c,patient,tick.checked&&fits(q,patient),rate?.value);
+      const dose=M.dose(c,clearance?{...patient,crcl:clearance.value}:patient,tick.checked&&fits(q,patient),rate?.value);
+      if(!dose&&clearance){
+       result.replaceChildren(warn(t('Перевірте CrCl у мл/хв. За CrCl <15 мл/хв, діалізу або нестабільної функції нирок узгодьте альтернативу.',
+        'Check CrCl in mL/min. At CrCl <15 mL/min, on dialysis or with unstable renal function, agree an alternative.')));
+       return;
+      }
       if(!dose){
        result.replaceChildren(warn(t('Доза поза межами схеми. Звірте одиниці та дозу на кг.','Dose outside regimen limits. Verify units and dose per kg.')));
        return;
       }
-      const component=c.component?' · '+L(c.component):'';
+      const component=clearance?t(' · кожні ',' · every ')+dose.interval+t(' год · CrCl ',' h · CrCl ')+clearance.value+t(' мл/хв',' mL/min'):c.component?' · '+L(c.component):'';
       const equation=c.bands?f(patient.kg)+t(' кг · за таблицею',' kg · weight band')+(dose.interval?t(' · кожні ',' · every ')+dose.interval+t(' год',' h'):''):
        f(patient.kg)+' × '+f(dose.per)+' '+unit+t('/кг','/kg');
       const volume=c.strength?' · '+f(dose.amount/c.strength)+t(' мл при ',' mL at ')+f(c.strength)+' '+unit+t('/мл','/mL'):'';
@@ -807,14 +831,22 @@ globalThis.MedicationReader=(()=>{
       if(dose.daily)result.append(E('small',t('За 24 год при незмінній схемі · ','In 24 h at this schedule · ')+f(dose.daily)+' '+unit+
        t(' · звичайна емпірична межа ',' · usual empirical limit ')+f(c.usualDayMax)+' '+unit+t('. Корекція за AUC та функцією нирок.','. Adjust by AUC and renal function.')));
       if(dose.maintenance)result.append(E('small',t('Далі інфузія · ','Then infuse · ')+f(dose.maintenance)+t(' мг/год',' mg/h')));
+      if(id==='apixaban')result.append(E('small',t('Апіксабан, день ','Apixaban, day ')+patient.day+
+       (patient.day<=7?t(' · дні 1–7',' · days 1–7'):t(' · від дня 8',' · from day 8'))));
+      if(id==='pcc')result.append(E('small',t('МНВ до введення ','Pre-treatment INR ')+f(patient.inr)+
+       t(' · МО фактора IX. Введіть вітамін К одночасно. Повторну дозу не рекомендовано.',' · factor IX IU. Give vitamin K concurrently. Repeat dosing is not recommended.')));
       if(c.infusionPerMinute)result.append(E('small',t('Інфузія · ','Infusion · ')+f(patient.kg*c.infusionPerMinute)+t(' мл/хв. Загальна межа з болюсами · ',' mL/min. Total limit including boluses · ')+f(patient.kg*c.totalPer)+t(' мл',' mL')));
+      if(id==='lipid-emulsion'){
+       if(c.ceiling)result.append(E('small',t('Це сумарна межа, не болюс. Болюс ≈100 мл за 2–3 хв, далі ≈250 мл за 15–20 хв.','Cumulative ceiling only. Bolus ≈100 mL over 2–3 min, then ≈250 mL over 15–20 min.')));
+       result.append(E('small',t('ASRA · Після гемодинамічної стабілізації продовжуйте інфузію >15 хв у межах 12 мл/кг сумарно. Якщо потрібен адреналін при LAST, почніть із <1 мкг/кг.','ASRA · Continue lipid infusion for >15 min after haemodynamic stability within the cumulative limit of 12 mL/kg. If epinephrine is needed for LAST, start with <1 mcg/kg.')));
+      }
       result.scrollIntoView({block:'nearest'});
      },'rx-primary');
-     if(rate)rate.oninput=()=>{tick.checked=false;run.disabled=true;result.replaceChildren()};
+     for(const field of [rate,clearance])if(field)field.oninput=()=>{tick.checked=false;run.disabled=true;result.replaceChildren()};
      tick.onchange=()=>{closeManual();run.disabled=!tick.checked;result.replaceChildren()};
-     const box=add(E('div'),rateLabel,add(E('label',null,'rx-confirm'),tick,confirm),run,result);
+     const box=add(E('div'),rateLabel,renal,limit,add(E('label',null,'rx-confirm'),tick,confirm),run,result);
      box.hidden=true;run.disabled=true;
-     controls.push({q,box,tick,run,confirm,result,rate});panel.append(box);
+     controls.push({q,box,tick,run,confirm,result,rate,clearance});panel.append(box);
     }
     if(id==='ferric-carboxymaltose'||id==='ferric-derisomaltose')
      panel.append(row(t('Перша інфузія · розрахунок','First infusion calculator'),'t/iv-iron/'+id,t('Від 50 кг · Hb у г/л','From 50 kg · Hb in g/L')));

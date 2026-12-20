@@ -61,7 +61,7 @@ const assert=require('node:assert/strict');
        const kg=band?band[0]:c.minKg;
        const age=Math.max(c.minMonths,kg>=70?Math.min(c.maxMonths-1,192):kg>=25?Math.min(c.maxMonths-1,96):kg>=10?Math.min(c.maxMonths-1,24):0);
        input(form,'scale',age>=216?'years':age>0?'months':'days');
-       input(form,'age',age>=216?age/12:age);
+       input(form,'age',age>=216?age/12:band?.length===4&&age===0?12:age);
        if(c.inrBand!=null)input(form,'inr',[2,4,7][c.inrBand]);
        if(band?.length===4)input(form,'day',8);
        input(form,'kg',lang==='uk'?String(kg).replace('.',','):kg);
@@ -69,6 +69,16 @@ const assert=require('node:assert/strict');
        const button=panel.querySelector('.rx-primary'),tick=panel.querySelector('input[type=checkbox]'),result=panel.querySelector('output');
        demand(!panel.hidden&&!button.parentElement.hidden&&button.disabled&&result.textContent==='',test+' eligibility');
        if(c.perMax)input(panel,'prescribed',c.perMax);
+       if(c.renalSchedule){
+        for(const v of ['','14.99','15','29,999','30']){
+         input(panel,'crcl',v);
+         demand(!tick.checked&&button.disabled&&!result.textContent,'CrCl invalidation');
+         tick.click();button.click();
+         if(!v||Number(v)<15)demand(!result.querySelector('strong')&&result.textContent.includes('CrCl'),'renal exclusion');
+         else demand(result.textContent.includes(v==='30'?'12 ':'24 '),'renal interval');
+        }
+        input(panel,'crcl','60');
+       }
        tick.click();demand(!button.disabled,test+' confirmation');button.click();
        const amount=band?band.at(-1):Math.min(c.cap??Infinity,(c.perMax??c.per)*kg);
        const expected=c.roundToTenth?Number(amount.toFixed(1)):amount;

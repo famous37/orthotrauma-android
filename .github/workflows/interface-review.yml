@@ -67,7 +67,12 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/interface" --no-save playwright-core@1.56.1
           export NODE_PATH="$RUNNER_TEMP/interface/node_modules"
           (cd web && gradle --no-daemon -PcentralMirror=true browserProductionWebpack && python3 assemble.py && node test.cjs dist/clinical.js)
+          python3 qa/verify-medication-bundle.py
           node qa/calc-safety.cjs web/dist/clinical.js
+          node qa/calc-clinical-148.cjs web/dist/clinical.js
+          node qa/calc-dose-audit.cjs
+          node qa/dose-inputs.cjs
+          node qa/procedure-reader.cjs
           node qa/calc-units-ui.cjs
           node qa/guide-directory.cjs
           node qa/med-tools.cjs

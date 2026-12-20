@@ -10,8 +10,8 @@ android {
   applicationId = if (internalApk) "com.drshlemko.orthotrauma.internal" else "com.drshlemko.orthotrauma"
   minSdk = 26
   targetSdk = 37
-  versionCode = if (internalApk) 147 else 130
-  versionName = if (internalApk) "1.3.0-internal.18" else "1.3.0-internal.1"
+  versionCode = if (internalApk) 148 else 130
+  versionName = if (internalApk) "1.3.0-internal.19" else "1.3.0-internal.1"
   manifestPlaceholders["orthoLabel"] = if (internalApk) "OrthoTrauma Test" else "OrthoTrauma"
   buildConfigField("boolean", "GITHUB_UPDATES", (distribution == "github").toString())
  }

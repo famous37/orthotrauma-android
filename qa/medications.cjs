@@ -79,14 +79,15 @@ for(const drug of drugs){
   const numbers=(q.dose[1].match(/\d+(?:\.\d+)?/g)||[]).map(Number);
   if(!c.bands)assert.ok(numbers.includes(c.per),drug.id);
   if(c.perMax)assert.ok(numbers.includes(c.perMax),drug.id);
-  const p={kg:c.minKg,months:c.minMonths,days:c.minMonths?null:0,inr:[2,4,7][c.inrBand],day:1};
+  const p={crcl:60,kg:c.minKg,months:c.minMonths,days:c.minMonths?null:0,inr:[2,4,7][c.inrBand],day:1};
   assert.equal(dose(c,p,false),null);
   for(const bad of [{months:c.maxMonths},{months:c.minMonths-1},{kg:c.minKg-.001},{kg:c.maxKg+.001}]){
    assert.equal(dose(c,{...p,...bad},true),null,drug.id);
   }
   for(const [lo,hi,value,next] of c.bands||[[c.minKg,c.maxKg]]){
    for(const kg of [lo,hi])for(const day of [1,7,8]){
-    const got=dose(c,{...p,kg,day},true,c.per);
+    // Arithmetic band fixtures must permit the five-day anticoagulation lead-in.
+    const got=dose(c,{...p,kg,day,days:next?12:p.days},true,c.per);
     assert.ok(got,drug.id);
     const expected=c.bands?(day>7&&next?next:value):Math.min(c.cap??Infinity,c.per*kg);
     assert.ok(Math.abs(got.amount-expected)<1e-8,drug.id);
@@ -133,6 +134,11 @@ assert.equal(one('pcc',1,patient(70,75,'years',6)),2450);
 assert.equal(one('pcc',2,patient(120,75,'years',6.1)),5000);
 assert.equal(one('apixaban',2,patient(5,2,'months',null,7)),1);
 assert.equal(one('apixaban',2,patient(5,2,'months',null,8)),.5);
+assert.equal(one('apixaban',2,patient(3,4,'days',null,1)),undefined);
+assert.equal(one('apixaban',2,patient(3,5,'days',null,1)),.3);
+assert.equal(one('apixaban',2,patient(3,11,'days',null,8)),undefined);
+assert.equal(one('apixaban',2,patient(3,12,'days',null,8)),.15);
+assert.equal(one('apixaban',2,patient(5,1,'months',null,120)),undefined);
 assert.equal(one('fondaparinux',1,patient('17,7',5,'years')),1.8);
 const riv=drugs.find(x=>x.id==='rivaroxaban').doses[2].calc;
 for(const [kg,interval] of [[12,12],[29.9,12],[30,24],[50,24]])assert.equal(dose(riv,patient(kg,10,'years'),true).interval,interval);
@@ -336,7 +342,7 @@ console.log('PASS electrolyte emergency monitoring, culture-directed treatment, 
 
 // UKKA's general algorithm and its specific concentrated glucose example overlap at 15 minutes.
 const crushGuide=guides.find(g=>g.id==='crush').sections.map(s=>s.body.en).join(' ');
-assert.match(crushGuide,/10 units.*25 g of glucose IV over 15–30 minutes/);
+assert.match(crushGuide,/10 units.*25 g of glucose .*50 mL of 50% solution.*IV over 15 minutes into a large vein/);
 for(const guide of ['ankle-fracture','distal-radius'])assert.equal(articleLinks[guide],guide);
 assert.equal(articleLinks['scaphoid-fracture'],'scaphoid');
 // IDSA covers MSSA drug selection and duration. The deep infection dose follows UCSF.

@@ -63,19 +63,19 @@ Each line groups records sharing one primary source URL. The identifiers combine
 |---|---|
 | [MSF · Paracetamol oral · Dosage and precautions](<https://medicalguidelines.msf.org/en/viewport/EssDr/english/paracetamol-acetaminophen-oral-16684400.html>) | paracetamol/1, paracetamol/2, paracetamol/3 |
 | [MSF · Morphine injectable, IV route and precautions](<https://medicalguidelines.msf.org/en/viewport/EssDr/english/morphine-injectable-16682970.html>) | morphine/3 |
-| [ASHP/IDSA/SIS/SHEA · Antimicrobial prophylaxis in surgery, tables 1–2](<https://www.ashp.org/-/media/assets/policy-guidelines/docs/therapeutic-guidelines/therapeutic-guidelines-antimicrobial-prophylaxis-surgery.ashx#page=3>) | cefazolin/3, cefuroxime/2, cefuroxime/3, clindamycin/2, clindamycin/3, gentamicin/1, vancomycin/1 |
-| [IDSA · Native vertebral osteomyelitis, table 2](<https://academic.oup.com/cid/article/61/6/e26/452579>) | cefazolin/9, ceftriaxone/4, cefepime/4, oxacillin/1, ceftazidime/1, penicillin-g/1, ertapenem/1 |
-| [IDSA · Prosthetic joint infection, table 2](<https://academic.oup.com/cid/article/56/1/1/419472>) | cefazolin/11, daptomycin/1 + |
-| [NICE NG184 · Bites, §§1.1–1.2 and adult Table 1](<https://www.nice.org.uk/guidance/ng184/resources/human-and-animal-bites-antimicrobial-prescribing-pdf-66142021681861#page=10>) | cefuroxime/4, amoxicillin-clavulanate/5, amoxicillin-clavulanate/6, metronidazole/4, metronidazole/5, doxycycline/4 |
+| [ASHP/IDSA/SIS/SHEA · Antimicrobial prophylaxis in surgery, tables 1–2](<https://www.ashp.org/-/media/assets/policy-guidelines/docs/therapeutic-guidelines/therapeutic-guidelines-antimicrobial-prophylaxis-surgery.ashx#page=3>) | cefazolin/3, cefuroxime/2, cefuroxime/3, clindamycin/2, clindamycin/3, gentamicin/1 +, vancomycin/1 + |
+| [IDSA · Native vertebral osteomyelitis, table 2](<https://academic.oup.com/cid/article/61/6/e26/452579>) | cefazolin/9, ceftriaxone/4, cefepime/4 +, oxacillin/1 +, ceftazidime/1 +, penicillin-g/1 +, ertapenem/1 + |
+| [IDSA · Prosthetic joint infection, table 2](<https://academic.oup.com/cid/article/56/1/1/419472>) | cefazolin/11 +, daptomycin/1 + |
+| [NICE NG184 · Bites, §§1.1–1.2 and adult Table 1](<https://www.nice.org.uk/guidance/ng184/resources/human-and-animal-bites-antimicrobial-prescribing-pdf-66142021681861#page=10>) | cefuroxime/4 +, amoxicillin-clavulanate/5 +, amoxicillin-clavulanate/6 +, metronidazole/4 +, metronidazole/5 +, doxycycline/4 |
 | [CDC · Lyme arthritis, tables 1 and 2](<https://www.cdc.gov/lyme/hcp/clinical-care/lyme-arthritis.html>) | cefuroxime/5 +, ceftriaxone/6, amoxicillin/4, doxycycline/8 |
-| [NICE NG19 · Adult diabetic foot infection, antimicrobial choices and doses (2024)](<https://www.nice.org.uk/guidance/ng19/resources/visual-summary-pdf-6954030109>) | ceftriaxone/3 +, amoxicillin-clavulanate/4 +, piperacillin-tazobactam/4 +, metronidazole/3 +, linezolid/6 +, doxycycline/3, flucloxacillin/1, clarithromycin/1 + |
+| [NICE NG19 · Adult diabetic foot infection, antimicrobial choices and doses (2024)](<https://www.nice.org.uk/guidance/ng19/resources/visual-summary-pdf-6954030109>) | ceftriaxone/3 +, amoxicillin-clavulanate/4 +, piperacillin-tazobactam/4 +, metronidazole/3 +, linezolid/6 +, doxycycline/3 +, flucloxacillin/1 +, clarithromycin/1 + |
 | [CDC · Disseminated gonococcal infection](<https://www.cdc.gov/std/treatment-guidelines/gonorrhea-adults.htm>) | ceftriaxone/5, doxycycline/5 |
-| [IDSA · SSTI, tables 2 and 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>) | clindamycin/7, clindamycin/8, oxacillin/2, penicillin-g/2, penicillin-g/3 |
+| [IDSA · SSTI, tables 2 and 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>) | clindamycin/7 +, clindamycin/8 +, oxacillin/2 +, penicillin-g/2 +, penicillin-g/3 + |
 | [SHEA/IDSA · CDI §§ VI–IX, XXVIII–XXXI](<https://www.idsociety.org/practice-guideline/clostridium-difficile>) | metronidazole/6 + |
 | [NICE NG199 · Table 1, life-threatening CDI](<https://www.nice.org.uk/guidance/ng199/chapter/Recommendations>) | metronidazole/7 +, vancomycin/12 + |
 | [ASHP/IDSA · Vancomycin, recommendations 9, 12, 13 and 18](<https://pmc.ncbi.nlm.nih.gov/articles/PMC7358040/>) | vancomycin/3 + |
 | [SHEA/IDSA · CDI 2021, table 1](<https://academic.oup.com/view-large/302949771>) | vancomycin/9 +, vancomycin/10 +, vancomycin/11 +, fidaxomicin/1 +, fidaxomicin/2 + |
-| [CDC · HAN 00497](<https://www.cdc.gov/han/2023/han00497.html>) | doxycycline/6, doxycycline/7 |
+| [CDC · HAN 00497](<https://www.cdc.gov/han/2023/han00497.html>) | doxycycline/6 +, doxycycline/7 + |
 | [RCUK 2025 · Special circumstances · Anaphylaxis](<https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/special-circumstances-guidelines>) | adrenaline/1 |
 | [ASCIA 2026 · Acute management of anaphylaxis · Initial management, p. 4](<https://allergy.org.au/wp-content/uploads/ASCIA_HP_Guidelines_Acute_Management_Anaphylaxis_2026.pdf>) | adrenaline/2 |
 | [AHA ACLS 2025 · Adult bradycardia with a pulse](<https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-Bradycardia-250514.pdf?sc_lang=en>) | atropine/1 |
@@ -94,17 +94,17 @@ Each line groups records sharing one primary source URL. The identifiers combine
 | [BSPED 2023 · Table 4.2a–b, major surgery](<https://pmc.ncbi.nlm.nih.gov/articles/PMC10646833/>) | hydrocortisone/2, hydrocortisone/3, hydrocortisone/4 |
 | [ACIP · Vaccine administration, Table 6-1](<https://www.immunize.org/wp-content/uploads/acip/general-recs.pdf#page=101>) | tetanus-vaccine/1 +, tetanus-vaccine/2 + |
 | [CDC · Clinical guidance for wound management to prevent tetanus](<https://www.cdc.gov/tetanus/hcp/clinical-guidance/>) | tetanus-immunoglobulin/1 |
-| [CDC · Rabies post-exposure prophylaxis guidance](<https://www.cdc.gov/rabies/hcp/clinical-care/post-exposure-prophylaxis.html>) | rabies-vaccine/1, rabies-vaccine/2 |
+| [CDC · Rabies post-exposure prophylaxis guidance](<https://www.cdc.gov/rabies/hcp/clinical-care/post-exposure-prophylaxis.html>) | rabies-vaccine/1 +, rabies-vaccine/2 + |
 | [WHO · International travel and health, Chapter 6, rabies](<https://cdn.who.int/media/docs/default-source/travel-and-health/9789241580472-eng-chapter-6.pdf#page=33>) | rabies-vaccine/3 |
-| [CDC · Rabies biologics, HRIG dose and diluent](<https://www.cdc.gov/rabies/hcp/clinical-care/biologics.html>) | rabies-immunoglobulin/1 |
+| [CDC · Rabies biologics, HRIG dose and diluent](<https://www.cdc.gov/rabies/hcp/clinical-care/biologics.html>) | rabies-immunoglobulin/1 + |
 | [WHO · Rabies clinician FAQs, wound care, PEP and RIG](<https://www.who.int/docs/default-source/ntds/rabies/rabies-clinicians-faqs-20sep2018.pdf>) | rabies-immunoglobulin/2 |
-| [NICE NG141 · §§ 1.1–1.4, tables 1 and 3](<https://www.nice.org.uk/guidance/ng141/resources/cellulitis-and-erysipelas-antimicrobial-prescribing-pdf-66141774778309>) | flucloxacillin/3, penicillin-v/1, erythromycin/1 |
-| [JBDS 01 · Hospital hypoglycaemia, adult algorithms A, C and D, pp. 11–17](<https://abcd.care/sites/default/files/site_uploads/JBDS_Guidelines_Current/JBDS_01_Hypo_Guideline_with_QR_code_January_2023.pdf>) | glucose/1, glucose/2 |
-| [ADA/EASD/JBDS/AACE/DTS 2024 · Adult hyperglycaemic crises, figs 2, 4 and table 4](<https://diabetesjournals.org/care/article/doi/10.2337/dci24-0032/156808/Hyperglycemic-Crises-in-Adults-With-Diabetes-A>) | sodium-chloride/1 |
-| [ADA/EASD/JBDS/AACE/DTS 2024 · Insulin therapy, potassium, resolution](<https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/>) | regular-insulin/1 |
-| [CDC · S. aureus prevention in acute care, high-risk surgery](<https://www.cdc.gov/staphylococcus-aureus/hcp/prevent-in-acute-care-facilities/>) | mupirocin/1, chlorhexidine-wash/1 |
+| [NICE NG141 · §§ 1.1–1.4, tables 1 and 3](<https://www.nice.org.uk/guidance/ng141/resources/cellulitis-and-erysipelas-antimicrobial-prescribing-pdf-66141774778309>) | flucloxacillin/3 +, penicillin-v/1 +, erythromycin/1 + |
+| [JBDS 01 · Hospital hypoglycaemia, adult algorithms A, C and D, pp. 11–17](<https://abcd.care/sites/default/files/site_uploads/JBDS_Guidelines_Current/JBDS_01_Hypo_Guideline_with_QR_code_January_2023.pdf>) | glucose/1, glucose/2 + |
+| [ADA/EASD/JBDS/AACE/DTS 2024 · Adult hyperglycaemic crises, figs 2, 4 and table 4](<https://diabetesjournals.org/care/article/doi/10.2337/dci24-0032/156808/Hyperglycemic-Crises-in-Adults-With-Diabetes-A>) | sodium-chloride/1 + |
+| [ADA/EASD/JBDS/AACE/DTS 2024 · Insulin therapy, potassium, resolution](<https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/>) | regular-insulin/1 + |
+| [CDC · S. aureus prevention in acute care, high-risk surgery](<https://www.cdc.gov/staphylococcus-aureus/hcp/prevent-in-acute-care-facilities/>) | mupirocin/1 +, chlorhexidine-wash/1 + |
 | [UK Kidney Association · Hyperkalaemia §§ 14–18, Appendix 4](<https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf>) | salbutamol/1 |
-| [CDC · Vibrio wound infections](<https://www.cdc.gov/vibrio/hcp/clinical-overview/index.html>) | ceftazidime/2 |
+| [CDC · Vibrio wound infections](<https://www.cdc.gov/vibrio/hcp/clinical-overview/index.html>) | ceftazidime/2 + |
 | [NICE NG19 · Diabetic foot infection, table 2](<https://www.nice.org.uk/guidance/ng19/chapter/recommendations>) | teicoplanin/1 + |
 | [ECMM / ISHAM / ASM 2025 · Global guideline, appendix, tables 40–41 and figures 29, 32](<https://doi.org/10.1016/S1473-3099(24)00749-7>) | fluconazole/1 +, fluconazole/2 +, micafungin/1 +, micafungin/2 +, caspofungin/1 +, caspofungin/2 +, liposomal-amb/1 + |
 | [IDSA · Candidiasis §§ XI, 74–81](<https://www.idsociety.org/practice-guideline/candidiasis/>) | anidulafungin/1 +, anidulafungin/2 + |
@@ -133,12 +133,12 @@ Each line groups records sharing one primary source URL. The identifiers combine
 | [DailyMed · Cymbalta §§2.3, 2.5–2.7, 4–5](<https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00acd9e9-b26a-4626-949e-112ecd2f27e6>) | duloxetine/1, duloxetine/2 |
 | [Amitriptyline hydrochloride · UK SmPC §§4.1–4.5](<https://www.medicines.org.uk/emc/product/100841/smpc>) | amitriptyline/1 |
 | [DailyMed · Baclofen · Dosage and administration, precautions](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c17527be-661d-42f5-b6f6-56a681ba7870>) | baclofen/1 |
-| [DailyMed · Cefuroxime · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=07170ee3-1a24-424f-a2a2-00bc92e98f85&type=display>) | cefuroxime/1 |
+| [DailyMed · Cefuroxime · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=07170ee3-1a24-424f-a2a2-00bc92e98f85&type=display>) | cefuroxime/1 + |
 | [DailyMed · Cefotaxime · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ef1a6dc6-bc3d-4f09-8f92-7ff328f56561>) | cefotaxime/1, cefotaxime/2, cefotaxime/3 |
 | [DailyMed · Amoxicillin · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b07b5ac4-253e-4c83-91c3-3fdc46e91a0f>) | amoxicillin/1, amoxicillin/2, amoxicillin/3 |
 | [DailyMed · Meropenem · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b0075b72-c3cc-f844-e053-2a95a90a417f>) | meropenem/1, meropenem/2, meropenem/3 |
-| [DailyMed · Linezolid · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=217f3ee2-2534-4c32-8e9d-09b6d65df4af>) | linezolid/1, linezolid/2, linezolid/4, linezolid/5 |
-| [DailyMed · Ciprofloxacin · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f818ed31-c746-4171-afdf-57a75434e5f1>) | ciprofloxacin/1 |
+| [DailyMed · Linezolid · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=217f3ee2-2534-4c32-8e9d-09b6d65df4af>) | linezolid/1 +, linezolid/2, linezolid/4, linezolid/5 |
+| [DailyMed · Ciprofloxacin · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f818ed31-c746-4171-afdf-57a75434e5f1>) | ciprofloxacin/1 + |
 | [DailyMed · Xylocaine MPF · Maximum recommended dosages, Table 1](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4dd52202-8eef-4136-92dd-ada573b7cf74>) | lidocaine/1, lidocaine/2 |
 | [UK SmPC · Lidocaine hydrochloride BP 1% · §4.2](<https://www.medicines.org.uk/emc/product/6277/smpc>) | lidocaine/3 |
 | [DailyMed · Marcaine · §2, Table 3](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=67578b56-7540-487e-1fba-481255620e78>) | bupivacaine/1 |
@@ -157,15 +157,15 @@ Each line groups records sharing one primary source URL. The identifiers combine
 | [DailyMed · Naloxone hydrochloride 0.4 mg/mL · Dosage and administration, adults, children and neonates](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=21d20dff-6efe-481e-a5a0-9c80ded73ca9>) | naloxone/1, naloxone/2, naloxone/3, naloxone/4, naloxone/5 |
 | [NARCAN 4 mg · Drug Facts](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a0ebc83d-2892-40de-bc0a-775ce90b30db>) | naloxone/6 |
 | [DailyMed · Flumazenil injection · Reversal of conscious sedation](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=53d9144a-b7ee-b52a-e063-6294a90a09c5>) | flumazenil/1, flumazenil/2 |
-| [DailyMed · Calcium gluconate injection · §§2.1–2.5, Table 1](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f28e9871-d546-4b48-ac3d-aead0d4c0449>) | calcium-gluconate/1, calcium-gluconate/2, calcium-gluconate/3 |
+| [DailyMed · Calcium gluconate injection · §§2.1–2.5, Table 1](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f28e9871-d546-4b48-ac3d-aead0d4c0449>) | calcium-gluconate/1 +, calcium-gluconate/2, calcium-gluconate/3 |
 | [DailyMed · Ondansetron injection · §2.2, Table 1, §§8.6–8.7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d62cd60b-f87e-4825-bead-1d18bbc4e480>) | ondansetron/1, ondansetron/2, ondansetron/3, ondansetron/4 |
-| [LOVENOX · DailyMed §§ 2.2–2.3, 4–5, 8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5017a927-2a24-4f27-89f9-27c805bf7d59>) | enoxaparin/1 +, enoxaparin/2, protamine/2 |
+| [LOVENOX · DailyMed §§ 2.2–2.3, 4–5, 8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5017a927-2a24-4f27-89f9-27c805bf7d59>) | enoxaparin/1 +, enoxaparin/2 +, protamine/2 + |
 | [FRAGMIN · DailyMed §§ 2.2, 2.4–2.5, Tables 2, 5, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23527b8b-9b28-4e6d-9751-33b143975ac7>) | dalteparin/1 +, dalteparin/2, dalteparin/3, dalteparin/4 |
 | [HEPARIN · DailyMed §§ 2.3–2.5, 2.7, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7014808d-cec9-4b2c-8eb5-940493e356ab>) | heparin/1, heparin/2 |
 | [ARIXTRA · DailyMed §§ 2.2, 2.4–2.5, Tables 1–3, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d3b30c68-cf45-4b46-8ba6-72090f7ba01a>) | fondaparinux/1, fondaparinux/2, fondaparinux/3 |
-| [XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>) | rivaroxaban/1, rivaroxaban/2, rivaroxaban/3, rivaroxaban/4, rivaroxaban/5 |
-| [ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>) | apixaban/1, apixaban/2, apixaban/3, apixaban/4 |
-| [PRADAXA · DailyMed §§ 2.2–2.5, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ba74e3cd-b06f-4145-b284-5fd6b84ff3c9>) | dabigatran/1, dabigatran/2, dabigatran/3 |
+| [XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>) | rivaroxaban/1, rivaroxaban/2, rivaroxaban/3, rivaroxaban/4 +, rivaroxaban/5 |
+| [ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 2.6, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>) | apixaban/1, apixaban/2 +, apixaban/3, apixaban/4 |
+| [PRADAXA · DailyMed §§ 2.2–2.5, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ba74e3cd-b06f-4145-b284-5fd6b84ff3c9>) | dabigatran/1 +, dabigatran/2 +, dabigatran/3 |
 | [SAVAYSA · DailyMed §§ 2.2, 4–5, 7–8, 14.2](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e77d3400-56ad-11e3-949a-0800200c9a66>) | edoxaban/1 |
 | [JANTOVEN · DailyMed §§ 2.2–2.4, 2.8, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=19a69a72-ac5d-45d5-a94d-a5aaecbe4730>) | warfarin/1 |
 | [PLAVIX · DailyMed §§ 2.2, 4, 5.3, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de8b0b67-eb25-4684-83b5-7ad785314227>) | clopidogrel/1 |
@@ -176,18 +176,18 @@ Each line groups records sharing one primary source URL. The identifiers combine
 | [DESMOPRESSIN · DailyMed §§ 1, 2.1–2.3, 4–5, 8.4](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1052a869-b64d-655d-e063-6294a90ad0e2>) | desmopressin/1 |
 | [ACTIVASE · DailyMed §§ 2.3, 3, 4.2, 5.1](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c669f77c-fa48-478b-a14b-80b20a0139c2>) | alteplase/1 |
 | [ARGATROBAN · DailyMed §§ 2.1–2.2, 2.4–2.5, 4–5, 8.4, 12.3](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b0dedf95-8395-46bf-b94a-dcf2dd085942>) | argatroban/1 + |
-| [DailyMed · Alendronate sodium §§2, 4, 5, 8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2baf8516-4148-9007-e063-6394a90a8094>) | alendronate/1 |
+| [DailyMed · Alendronate sodium §§2, 4, 5, 8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2baf8516-4148-9007-e063-6394a90a8094>) | alendronate/1 + |
 | [DailyMed · Alendronate § 2.5](<https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=14e931fd-2c5f-4d90-b7db-5980706f4a56>) | alendronate/2 |
-| [DailyMed · Actonel §§2, 4, 5, 8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=24ed00e0-25e2-49a8-97fc-66c1b417dc0b>) | risedronate/1, risedronate/2 |
+| [DailyMed · Actonel §§2, 4, 5, 8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=24ed00e0-25e2-49a8-97fc-66c1b417dc0b>) | risedronate/1 +, risedronate/2 |
 | [DailyMed · Risedronate sodium § 2.5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f715718a-407d-4e2a-9834-74a8f1361d03>) | risedronate/3 |
-| [DailyMed · Reclast §§2–5, 7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf>) | zoledronic-acid/1, zoledronic-acid/3 |
+| [DailyMed · Reclast §§2–5, 7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf>) | zoledronic-acid/1 +, zoledronic-acid/3 |
 | [DailyMed · Prolia §§2–5, 8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=49e5afe9-a0c7-40c4-af9f-f287a80c5c88>) | denosumab/1 |
-| [DailyMed · Evenity §§2–5, 8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=471baba2-7154-4488-9891-0db2f46791e7>) | romosozumab/1 |
-| [DailyMed · Miacalcin injection §§2.2, 3–5, 7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=26caf31f-7f7c-48a8-a1ac-35d2ceefda2b>) | calcitonin/1 |
+| [DailyMed · Evenity §§2–5, 8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=471baba2-7154-4488-9891-0db2f46791e7>) | romosozumab/1 + |
+| [DailyMed · Miacalcin injection §§2.2, 3–5, 7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=26caf31f-7f7c-48a8-a1ac-35d2ceefda2b>) | calcitonin/1 + |
 | [UK SmPC · Colecalciferol 1000 IU §§4.2–4.5](<https://www.medicines.org.uk/emc/product/101202/smpc>) | cholecalciferol/1 |
 | [DailyMed · Depo-Medrol, local administration, joint size table](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9a7b3837-e038-48bf-97e9-78ad463760dc>) | methylprednisolone/1 |
 | [DailyMed · Kenalog-40 · Local dosage and administration, precautions](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0bc9c75f-963c-40b0-995b-dfcbd50371a5>) | triamcinolone/1 |
-| [DailyMed · Colcrys §§2.1, 2.4–2.6, 4, 5, 7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d6adc880-5499-4691-93f3-27c87902d5fc>) | colchicine/1, colchicine/2 |
+| [DailyMed · Colcrys §§2.1, 2.4–2.6, 4, 5, 7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d6adc880-5499-4691-93f3-27c87902d5fc>) | colchicine/1, colchicine/2 + |
 | [DailyMed · Allopurinol §§2.1–2.3, 2.6 Table 1, 5, 7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=005048dd-844f-468c-bf56-1a09727e3477>) | allopurinol/1, allopurinol/2 |
 | [Flucloxacillin IV · Osteomyelitis · UK SmPC §§4.1–4.5](<https://www.medicines.org.uk/emc/product/12396/smpc>) | flucloxacillin/2 + |
 | [GlucaGen HypoKit · UK SmPC §§4.1–4.5, 6.6](<https://www.medicines.org.uk/emc/product/1289/smpc>) | glucagon/1 |
@@ -198,15 +198,15 @@ Each line groups records sharing one primary source URL. The identifiers combine
 | [Senokot 7.5 mg Adult · UK SmPC §§4.1–4.6](<https://www.medicines.org.uk/emc/product/11140/smpc>) | senna/1 |
 | [Movicol Plain 13.7 g · UK SmPC §§2, 4.1–4.5](<https://www.medicines.org.uk/emc/product/257/smpc>) | macrogol/1 |
 | [Rizmoic 200 micrograms · UK SmPC §§4.1–4.6](<https://www.medicines.org.uk/emc/product/10816/smpc>) | naldemedine/1 |
-| [DailyMed · Uloric · Boxed warning, §§1–5, 8.6–8.7](<https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=54de10ef-fe5f-4930-b91d-6bbb04c664bd&type=display>) | febuxostat/1, febuxostat/2 |
+| [DailyMed · Uloric · Boxed warning, §§1–5, 8.6–8.7](<https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=54de10ef-fe5f-4930-b91d-6bbb04c664bd&type=display>) | febuxostat/1 +, febuxostat/2 + |
 | [DailyMed · Indomethacin · §§2.4, 4–5, 7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db0f1127-ebd8-636c-e053-2a95a90a4d44>) | indomethacin/1 |
 | [Omeprazole · UK SmPC §§4.1–4.5](<https://www.medicines.org.uk/emc/product/663/smpc>) | omeprazole/1 |
 | [Palonosetron injection · DailyMed §§1–5, 7, 12.3](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee6f6f94-1ca7-481e-9909-b19ae64e80c2>) | palonosetron/1 |
 | [BARHEMSYS · DailyMed §§1–5, 7, 12.3](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ab23bc6e-b6a8-165f-e053-2a95a90ab144>) | amisulpride-iv/1, amisulpride-iv/2 |
 | [EMEND · DailyMed §§2.2–2.5, 4–5, 7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db16d6b9-3b89-431d-97f9-9b4a8300e913>) | aprepitant/1 |
 | [DailyMed · Lokelma §§ 1–2, 5, 7](<https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=8833d6e6-33ab-4ea9-b78f-3ec30a904ef8>) | szc/1 |
-| [SmPC · Preservex §§ 4.1–4.8](<https://www.medicines.org.uk/emc/medicine/21972/spc>) | aceclofenac/1 |
-| [SmPC · Keral §§ 4.1–4.8](<https://www.medicines.org.uk/emc/product/159/smpc>) | dexketoprofen/1, dexketoprofen/2 |
+| [SmPC · Preservex §§ 4.1–4.8](<https://www.medicines.org.uk/emc/medicine/21972/spc>) | aceclofenac/1 + |
+| [SmPC · Keral §§ 4.1–4.8](<https://www.medicines.org.uk/emc/product/159/smpc>) | dexketoprofen/1 +, dexketoprofen/2 + |
 | [SmPC · Bonviva 150 mg §§ 4.1–4.5](<https://www.medicines.org.uk/emc/product/9383/smpc>) | ibandronate/1 |
 | [SmPC · Bonviva 3 mg IV §§ 4.1–4.5](<https://www.medicines.org.uk/emc/product/9384/smpc>) | ibandronate/2 |
 | [SmPC · Raloxifene 60 mg §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/10406/smpc>) | raloxifene/1 + |
@@ -218,7 +218,7 @@ Each line groups records sharing one primary source URL. The identifiers combine
 | [SmPC · Zinforo §§ 4.2–4.5, tables 1 and 3](<https://www.medicines.org.uk/emc/product/4297/smpc>) | ceftaroline/1, ceftaroline/2, ceftaroline/3, ceftaroline/4 |
 | [SmPC · Sivextro IV 200 mg §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/1921/smpc>) | tedizolid/1 |
 | [SmPC · Sivextro oral 200 mg §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/1922/smpc>) | tedizolid/2 |
-| [SmPC · Xydalba §§ 4.2–4.5, adult dosing](<https://www.medicines.org.uk/emc/product/2270/smpc>) | dalbavancin/1, dalbavancin/2 |
+| [SmPC · Xydalba §§ 4.2–4.5, adult dosing](<https://www.medicines.org.uk/emc/product/2270/smpc>) | dalbavancin/1, dalbavancin/2 + |
 
 ### Протоколи закладів і регіонів / Institutional and regional protocols
 
@@ -230,17 +230,17 @@ Each line groups records sharing one primary source URL. The identifiers combine
 | [UTHealth Houston · Orthopedic trauma, open fracture types I–II](<https://med.uth.edu/ortho/orthopedic-trauma-guideline-repository/orthopedic-trauma-open-fracture-antibiotic-guidelines/>) | cefazolin/1 |
 | [Children’s Minnesota · Open fracture prophylaxis, p. 1](<https://www.childrensmn.org/references/CDS/recommendations-for-open-fracture-antibiotic-prophylaxis.pdf>) | cefazolin/2, piperacillin-tazobactam/2 |
 | [Children’s Minnesota · Surgical prophylaxis, tables 2–3](<https://www.childrensmn.org/references/CDS/comprehensive-surgical-prophylaxis-guideline-external.pdf#page=12>) | cefazolin/4, cefazolin/5 |
-| [UCSF · Adult antimicrobial dosing, non-dialysis](<https://idmp.ucsf.edu/adult-antimicrobial-dosing-non-dialysis>) | cefazolin/6, cefepime/1, cephalexin/1, amoxicillin-clavulanate/1, ampicillin-sulbactam/1, piperacillin-tazobactam/1, clindamycin/4, rifampicin/1, trimethoprim-sulfamethoxazole/1 |
-| [UCSF · Pediatric acute osteomyelitis](<https://idmp.ucsf.edu/content/osteomyelitis>) | cefazolin/7, clindamycin/5 |
+| [UCSF · Adult antimicrobial dosing, non-dialysis](<https://idmp.ucsf.edu/adult-antimicrobial-dosing-non-dialysis>) | cefazolin/6 +, cefepime/1 +, cephalexin/1 +, amoxicillin-clavulanate/1 +, ampicillin-sulbactam/1 +, piperacillin-tazobactam/1 +, clindamycin/4 +, rifampicin/1 +, trimethoprim-sulfamethoxazole/1 + |
+| [UCSF · Pediatric acute osteomyelitis](<https://idmp.ucsf.edu/content/osteomyelitis>) | cefazolin/7 +, clindamycin/5 + |
 | [UCSF · Non-vertebral osteomyelitis, targeted MSSA therapy and bone sampling](<https://idmp.ucsf.edu/content/non-vertebral-osteomyelitis>) | cefazolin/8 + |
-| [UCSF · Cefazolin, complicated Gram-positive infection by creatinine clearance](<https://idmp.ucsf.edu/content/cefazolin>) | cefazolin/10 |
-| [Brown University Health · Open fractures, tables 3–4](<https://www.brownhealth.org/sites/default/files/2026-03/Open-Fracture-Antibiotic-.pdf#page=5>) | ceftriaxone/1, metronidazole/1, metronidazole/2, vancomycin/2, doxycycline/1, doxycycline/2 |
-| [UCSF · Pediatric antimicrobial dosing, >1 month](<https://idmp.ucsf.edu/pediatric-antimicrobial-dosing-benioff-childrens-hospitals>) | ceftriaxone/2, cefepime/2, cephalexin/3, amoxicillin-clavulanate/3, gentamicin/2, vancomycin/5, vancomycin/6 +, vancomycin/7 +, vancomycin/8 +, ciprofloxacin/2 |
+| [UCSF · Cefazolin, complicated Gram-positive infection by creatinine clearance](<https://idmp.ucsf.edu/content/cefazolin>) | cefazolin/10 + |
+| [Brown University Health · Open fractures, tables 3–4](<https://www.brownhealth.org/sites/default/files/2026-03/Open-Fracture-Antibiotic-.pdf#page=5>) | ceftriaxone/1, metronidazole/1, metronidazole/2, vancomycin/2 +, doxycycline/1, doxycycline/2 |
+| [UCSF · Pediatric antimicrobial dosing, >1 month](<https://idmp.ucsf.edu/pediatric-antimicrobial-dosing-benioff-childrens-hospitals>) | ceftriaxone/2 +, cefepime/2, cephalexin/3 +, amoxicillin-clavulanate/3, gentamicin/2, vancomycin/5, vancomycin/6 +, vancomycin/7 +, vancomycin/8 +, ciprofloxacin/2 + |
 | [UCSF · Neonatal antimicrobial dosing, PMA &lt;45 weeks](<https://idmp.ucsf.edu/neonatal-antimicrobial-dosing-benioff-childrens-hospitals>) | cefepime/3, gentamicin/3, vancomycin/4 |
-| [UCSF · Pediatric skin and soft-tissue infections](<https://idmp.ucsf.edu/guidelines-empiric-therapy-categories/skin-and-soft-tissue-infections>) | cephalexin/2, piperacillin-tazobactam/3, clindamycin/6, trimethoprim-sulfamethoxazole/2 |
-| [UCSF · Pediatric bite wounds](<https://idmp.ucsf.edu/content/bite-wound>) | amoxicillin-clavulanate/2, ampicillin-sulbactam/2 |
+| [UCSF · Pediatric skin and soft-tissue infections](<https://idmp.ucsf.edu/guidelines-empiric-therapy-categories/skin-and-soft-tissue-infections>) | cephalexin/2 +, piperacillin-tazobactam/3 +, clindamycin/6, trimethoprim-sulfamethoxazole/2 + |
+| [UCSF · Pediatric bite wounds](<https://idmp.ucsf.edu/content/bite-wound>) | amoxicillin-clavulanate/2 +, ampicillin-sulbactam/2 + |
 | [Nebraska Medicine · Antibiotic prophylaxis in open fractures, types I–III](<https://www.unmc.edu/intmed/_documents/id/asp/surgical-antibiotic-prophylaxis-in-open-fractures-guideline.pdf>) | clindamycin/1 |
-| [Perth Children’s Hospital · Linezolid, paediatric dosing](<https://www.health.wa.gov.au/~/media/Files/Hospitals/PCH/General-documents/Health-professionals/ChAMP-Monographs/Linezolid.pdf#page=3>) | linezolid/3 |
+| [Perth Children’s Hospital · Linezolid, paediatric dosing](<https://www.health.wa.gov.au/~/media/Files/Hospitals/PCH/General-documents/Health-professionals/ChAMP-Monographs/Linezolid.pdf#page=3>) | linezolid/3 + |
 | [Perth Children’s Hospital · Rifampicin, paediatric dosing](<https://www.health.wa.gov.au/~/media/Files/Hospitals/PCH/General%20documents/Health%20professionals/ChAMP%20Monographs/Rifampicin.pdf>) | rifampicin/2 |
 | [RCH Melbourne · Ketamine use for procedural sedation · Administration](<https://www.rch.org.au/clinicalguide/guideline_index/Ketamine_use_for_procedural_sedation/>) | ketamine/1, ketamine/2 |
 | [RCH Melbourne · Intranasal fentanyl · Treatment of opioid toxicity](<https://www.rch.org.au/clinicalguide/guideline_index/intranasal_fentanyl/>) | naloxone/7 |
@@ -252,5 +252,5 @@ Each line groups records sharing one primary source URL. The identifiers combine
 
 | Джерело / Source | Схеми / Records |
 |---|---|
-| [Nelson et al. · Periprosthetic joint infection, table 2 (CID)](<https://doi.org/10.1093/cid/ciad360>) | rifampicin/3, levofloxacin/1 + |
+| [Nelson et al. · Periprosthetic joint infection, table 2 (CID)](<https://doi.org/10.1093/cid/ciad360>) | rifampicin/3 +, levofloxacin/1 + |
 | [Management of gout in the primary care setting · Table 2](<https://pmc.ncbi.nlm.nih.gov/articles/PMC9004428/>) | prednisolone/1 |

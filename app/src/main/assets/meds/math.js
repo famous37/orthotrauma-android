@@ -16,13 +16,27 @@ globalThis.RxMath=(()=>{
   // Outlier gate for entry errors, not an indication or a growth reference.
   if((months===0&&kg>10)||(months<12&&kg>35)||(months<24&&kg>55)||
      (months<60&&kg>90)||(months>=216&&kg<20))return null;
-  return {kg,months,days:scale==='days'?n:null,inr:num(inr,0,30,2),day:num(day,1,3650,0)};
+  // Reject impossible treatment histories even when only a completed age
+  // is known. The upper bound is deliberately conservative for calendar ages.
+  const maxAgeDays=scale==='days'?n:scale==='months'?(n+1)*31-1:(n+1)*366-1;
+  return {kg,months,maxAgeDays,days:scale==='days'?n:null,inr:num(inr,0,30,2),day:num(day,1,3650,0)};
+ }
+ function apixabanAgeFits(p){
+  // US ELIQUIS, paediatric VTE. Five days of initial anticoagulation
+  // precede day ONE of apixaban. Birth is postnatal day zero.
+  if(!p||!Number.isInteger(p.day)||p.day<1||p.day>3650)return false;
+  const max=p.days??p.maxAgeDays??((p.months+1)*31-1);
+  return Number.isInteger(max)&&max>=5+(p.day-1);
  }
  function eligible(c,p){
   if(!p||!c||![c.minMonths,c.maxMonths,c.minKg,c.maxKg].every(Number.isFinite))return false;
+  if(!Number.isFinite(p.kg)||!Number.isInteger(p.months)||p.months<0)return false;
+  if(p.months===0?(!Number.isInteger(p.days)||p.days<0||p.days>27):p.days!==null)return false;
+  if(!['mg','mcg','units','mL'].includes(c.unit))return false;
   if(c.inrBand!=null&&(!Number.isFinite(p.inr)||p.inr<2||c.inrBand!==(p.inr<4?0:p.inr<=6?1:2)))return false;
   const band=c.bands?.find(([lo,hi])=>p.kg>=lo&&p.kg<=hi);
-  const valid=c.bands?band&&(band.length===3||Number.isInteger(p.day)&&p.day>0):
+  const valid=c.bands?band&&band.every(x=>Number.isFinite(x)&&x>0)&&
+   (band.length===3||band.length===4&&apixabanAgeFits(p)):
    Number.isFinite(c.per)&&c.per>0&&(c.cap===null||Number.isFinite(c.cap)&&c.cap>0);
   return !!valid &&
    p.months>=c.minMonths && p.months<c.maxMonths && p.kg>=c.minKg && p.kg<=c.maxKg &&
@@ -41,11 +55,20 @@ globalThis.RxMath=(()=>{
    p.kg>=(l.minKg??0)&&p.kg>(l.overKg??0)&&p.kg<(l.underKg??Infinity);
  }
  function dose(c,p,confirmed,rate){
-  if(!confirmed||!eligible(c,p))return null;
+  if(confirmed!==true||!eligible(c,p))return null;
+  if(c.renalSchedule){
+   if(c.renalSchedule!=='enoxaparin-dvt')return null;
+   // Adult DVT treatment only. Non-indexed Cockcroft–Gault CrCl,
+   // stable renal function, no dialysis. Do not round across a dose boundary.
+   const crcl=num(p.crcl,15,400,3);
+   if(crcl==null)return null;
+   return {amount:p.kg*c.per,per:c.per,unit:c.unit,capped:false,interval:crcl<30?24:12,crcl};
+  }
   if(c.bands){
    const b=c.bands.find(([lo,hi])=>p.kg>=lo&&p.kg<=hi);
    const amount=b.length===4&&p.day>7?b[3]:b[2];
    const interval=c.intervals?c.intervals[c.bands.indexOf(b)]:c.interval;
+   if(!Number.isInteger(interval)||interval<0)return null;
    return {amount,unit:c.unit,interval};
   }
   const per=c.perMax?num(rate,c.per,c.perMax,3):c.per;
@@ -170,7 +193,7 @@ globalThis.RxMath=(()=>{
     }
     case 'local':{
      const max=Math.min(4.5*val('kg',30,200,3),300);
-     const pct=pick('pct',{'0.5':.5,'1':1,'2':2});
+     const pct=pick('pct',{'0.5':.5,'1':1});
      const given=val('used',0,5000);
      // Never display a residual volume from a floating-point subtraction
      // when the entered quantity exactly equals the decimal limit.
@@ -193,7 +216,8 @@ globalThis.RxMath=(()=>{
     case 'xa':{
      const min=pick('risk',{low:30,high:60});
      const elapsed=val('elapsed',0,720,2);
-     return {short:Math.max(0,min-elapsed),min,max:min===30?36:68};
+     const short=Math.max(0,min-elapsed);
+     return {short,min,max:min===30?36:68,excess:short>0};
     }
     case 'steroid':return {amount:val('amount')*pick('to',steroids)/pick('from',steroids)};
     default:return null;
@@ -204,5 +228,5 @@ globalThis.RxMath=(()=>{
    return null;
   }
  }
- return {num,patient,eligible,fits,dose,time,compute};
+ return {num,patient,eligible,fits,dose,time,compute,apixabanAgeFits};
 })();
