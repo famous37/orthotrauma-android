@@ -14,7 +14,7 @@ jobs:
     if: github.ref == 'refs/heads/editorial/1.3-illustrated-guides' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[test-apk]'))
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Validate source set
@@ -38,17 +38,17 @@ jobs:
     timeout-minutes: 25
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
+      - uses: android-actions/setup-android@v4
         with:
           packages: 'platform-tools platforms;android-37.1 build-tools;36.0.0'
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: '9.6.0'
       - name: Run the clinical tests and Android lint
@@ -93,29 +93,29 @@ jobs:
           TOOLS="$ANDROID_HOME/build-tools/36.0.0"
           CERT=5de203fe3edd88344108d5889698418a588648f87bb8379c301f4c29619b4c6e
           mkdir -p dist/apk
-          APK=dist/apk/OrthoTrauma-1.3.0-internal.20.apk
+          APK=dist/apk/OrthoTrauma-1.3.0-internal.21.apk
           "$TOOLS/apksigner" sign --ks "$KEY" --ks-type PKCS12 --ks-key-alias orthotrauma --ks-pass env:ORTHO_KEYSTORE_PASSWORD --key-pass env:ORTHO_KEYSTORE_PASSWORD --v4-signing-enabled false --out "$APK" app/build/outputs/apk/release/app-release-unsigned.apk
           "$TOOLS/apksigner" verify --verbose --print-certs "$APK" | tee dist/apk/certificate.txt
           grep -iq "certificate SHA-256 digest: $CERT" dist/apk/certificate.txt
           "$TOOLS/aapt" dump badging "$APK" > "$RUNNER_TEMP/apk-info"
           head -n1 "$RUNNER_TEMP/apk-info" | tee dist/apk/package.txt
           grep -Fq "name='com.drshlemko.orthotrauma.internal'" dist/apk/package.txt
-          grep -Fq "versionCode='149' versionName='1.3.0-internal.20'" dist/apk/package.txt
+          grep -Fq "versionCode='150' versionName='1.3.0-internal.21'" dist/apk/package.txt
           unzip -p "$APK" assets/atlas.json | cmp - app/src/main/assets/atlas.json
           unzip -p "$APK" assets/library.json | cmp - app/src/main/assets/library.json
           for source in app/src/main/assets/meds/*; do
             unzip -p "$APK" "${source#app/src/main/}" | cmp - "$source"
           done
           (cd dist/apk && sha256sum *.apk | tee SHA256SUMS.txt)
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
-          name: OrthoTrauma-1.3.0-internal.20-signed-APK
+          name: OrthoTrauma-1.3.0-internal.21-signed-APK
           path: dist/apk/*
           if-no-files-found: error
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: Android-checks-internal.20
+          name: Android-checks-internal.21
           path: |
             app/build/reports/
             app/build/test-results/testDebugUnitTest/TEST-*.xml
@@ -134,28 +134,28 @@ jobs:
       matrix:
         suite: ${{ fromJSON(contains(github.event.head_commit.message, '[compare-144]') && '["clinical","frames"]' || '["clinical"]') }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
-          name: OrthoTrauma-1.3.0-internal.20-signed-APK
+          name: OrthoTrauma-1.3.0-internal.21-signed-APK
           path: candidate
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
       - name: Load verified internal.15 for a one-off same-emulator comparison
         if: matrix.suite == 'frames'
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: OrthoTrauma-1.3.0-internal.15-signed-APK
           path: previous
           run-id: 50645434442
           github-token: ${{ github.token }}
-      - name: Fetch the previous signed build for the 147 to 149 upgrade check
+      - name: Fetch the previous signed build for the 147 to 150 upgrade check
         if: matrix.suite == 'clinical' && github.event_name == 'push' && contains(github.event.head_commit.message, '[upgrade-147]')
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: OrthoTrauma-1.3.0-internal.18-signed-APK
           path: upgrade
@@ -168,7 +168,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          APK=candidate/OrthoTrauma-1.3.0-internal.20.apk
+          APK=candidate/OrthoTrauma-1.3.0-internal.21.apk
           (cd candidate && sha256sum -c SHA256SUMS.txt)
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
           IMAGE='system-images;android-35;default;x86_64'
@@ -223,8 +223,8 @@ jobs:
               adb shell dumpsys package com.drshlemko.orthotrauma.internal | grep 'versionCode=147 '
             fi
             adb install -r "$APK"
-            adb shell dumpsys package com.drshlemko.orthotrauma.internal | grep 'versionCode=149 '
-            if [[ -d upgrade ]]; then echo 'PASS signed upgrade 147 to 149'; fi
+            adb shell dumpsys package com.drshlemko.orthotrauma.internal | grep 'versionCode=150 '
+            if [[ -d upgrade ]]; then echo 'PASS signed upgrade 147 to 150'; fi
           fi
           adb logcat -c
           adb logcat -s AndroidRuntime:E libc:F OpenGLRenderer:W HWUI:W ActivityTaskManager:I >clinical-screens/render.log &
@@ -238,15 +238,15 @@ jobs:
           else
             python3 -u qa/clinical_device.py
           fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always() && matrix.suite == 'frames'
         with:
-          name: Frame-comparison-144-149
+          name: Frame-comparison-144-150
           path: frames/
           if-no-files-found: ignore
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always() && matrix.suite == 'clinical'
         with:
-          name: Clinical-reader-Android-149
+          name: Clinical-reader-Android-150
           path: clinical-screens/
           if-no-files-found: ignore

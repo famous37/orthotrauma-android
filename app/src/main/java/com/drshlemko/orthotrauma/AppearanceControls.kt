@@ -125,8 +125,9 @@ internal fun TextScaleControls(uk: Boolean, percent: Int, onChange: (Int) -> Uni
         Row(Modifier.fillMaxWidth(), verticalAlignment=Alignment.CenterVertically,
             horizontalArrangement=Arrangement.spacedBy(8.dp)) {
             adjust(false)
-            Slider(value=percent.toFloat(), onValueChange={onChange(it.roundToInt())},
-                valueRange=85f..130f, steps=8, modifier=Modifier.weight(1f).semantics {
+            Slider(state=rememberSliderState(percent.toFloat(), 8, trackRange=85f..130f),
+                onValueChange={onChange(it.roundToInt())},
+                modifier=Modifier.weight(1f).semantics {
                     contentDescription=label
                     stateDescription="$percent%"
                 })
