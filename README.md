@@ -1,12 +1,12 @@
 # OrthoTrauma — Clinical Reference
 
+**[Клінічні рішення / Clinical decisions](docs/clinical-decisions.md)** · [27 статей / 27 guides](docs/OrthoTrauma-guides-all.html)
+
 **[Медикаменти / Medications · 1.3](docs/medications.md)** · [120 препаратів, 47 протоколів, 15 інструментів / Medicines, protocols and tools](docs/medications/sources.md)
 
 [Лікоть, п’ята й кисть / Elbow, heel and hand](docs/OrthoTrauma-guides-07.html) · [Схеми, знімки й джерела / Diagrams, images and credits](docs/illustrated-operations.md)
 
 [Остеосинтез на клінічних прикладах / Fracture fixation in clinical cases](docs/OrthoTrauma-guides-06.html) · [Джерела й автори / Credits](docs/operative-series.md)
-
-**[Усі 27 ілюстрованих статей / All 27 illustrated guides](docs/OrthoTrauma-guides-all.html)**
 
 [Переломи на клінічних знімках / Fractures on clinical images](docs/OrthoTrauma-guides-05.html) · [Джерела зображень / Image credits](docs/clinical-series.md)
 
@@ -32,9 +32,9 @@ Google Play і посилання на стабільний APK нижче ве�
 
 ## English
 
-OrthoTrauma is a free bilingual clinical and educational reference for orthopaedic and trauma surgeons, physicians, residents and medical students. Developed by **Dr. Vasyl Shlemko, Orthopaedic & Trauma Surgeon**.
+OrthoTrauma is a bilingual clinical reference for orthopaedic and trauma surgeons, residents and multidisciplinary teams. Developed by **Dr. Vasyl Shlemko, Orthopaedic & Trauma Surgeon**.
 
-- Clinical articles, practical management algorithms and educational resources.
+- Each guide opens with initial assessment, management and reassessment. The linked protocol button names the pathway.
 - Orthopaedics, traumatology, anatomy and rehabilitation.
 - Offline clinical calculators and assessment tools: GCS, ISS/NISS, MESS, Caprini, LRINEC, renal function estimation, DASH/QuickDASH, LEFS and RUST.
 - English and Ukrainian navigation, search, bookmarks and comfortable reading modes.
@@ -50,9 +50,9 @@ All 21 clinical calculators, 15 medication tools and 27 bundled guides work offl
 
 ## Українська
 
-OrthoTrauma — безкоштовний двомовний клінічний та освітній довідник для ортопедів-травматологів, лікарів інших спеціальностей, інтернів і студентів медичних закладів. Автор — **д-р Василь Шлемко, лікар ортопед-травматолог**.
+OrthoTrauma — двомовний клінічний довідник для ортопедів-травматологів, лікарів суміжних спеціальностей та інтернів. Автор — **д-р Василь Шлемко, лікар ортопед-травматолог**.
 
-- Клінічні статті, практичні алгоритми ведення пацієнтів та навчальні матеріали.
+- Кожна стаття починається з первинної оцінки, тактики й контролю. Кнопка з назвою протоколу відкриває відповідний алгоритм.
 - Ортопедія, травматологія, анатомія та реабілітація.
 - Автономні клінічні калькулятори й шкали: GCS, ISS/NISS, MESS, Caprini, LRINEC, оцінка функції нирок, DASH/QuickDASH, LEFS та RUST.
 - Українська й англійська навігація, пошук, закладки та зручний режим читання.

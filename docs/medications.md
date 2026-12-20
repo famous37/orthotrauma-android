@@ -14,7 +14,7 @@
 | Відділення | Деколонізація носіїв S. aureus, нудота і блювання, делірій, закреп на тлі опіоїдів |
 | Суглоби | Септичний артрит, гострий напад подагри, уратознижувальна терапія, гонартроз |
 
-- Спробуйте «набряк литки», «холодна стопа», «біль у пахвині», «ТЕЛА» або «Апфель». Пошук за симптомом відкриває довідкові матеріали. Діягноз установлює лікар.
+- Спробуйте «набряк литки», «холодна стопа», «біль у пахвині», «ТЕЛА» або «Апфель».
 - У шкалах Wells та Apfel потрібно відповісти на кожне запитання. За зміни даних попередній результат зникає. У стаціонарі та після тяжкої травми не виключайте ВТЕ за шкалою Wells.
 - У протоколі можна відразу перейти до потрібної шкали, схеми чи препарату. Кнопка «До дозування» розташована під застереженнями. Щоб переглянути інші показання, відкрийте повну картку.
 - У браузері збережіть протокол чи препарат у головному пошуку або в його картці. У розділі «Медикаменти» виберіть відповідну вкладку й натисніть «Обране». Браузер зберігає лише ідентифікатори закладок.
@@ -27,7 +27,7 @@
 - Для оцінки динаміки введіть площу тієї самої виразки на початку та через 4 тижні у см². Використовуйте однаковий метод. За погіршення дійте негайно.
 - Дозування в картці інсуліну стосується конкретної стаціонарної схеми ДКА. Автоматичного розрахунку інсуліну немає.
 
-Тестовий розділ для лікаря. Кнопка з капсулою відкриває довідник. Зі статті можна перейти до пов’язаного протоколу. У протоколі відображаються переходи до окремих схем за показаннями. Повна картка доступна окремо.
+[Клінічні рішення](clinical-decisions.md#uk) містять стислий виклад 27 статей. У застосунку кнопка з назвою протоколу відкриває алгоритм. Якщо препарат має кілька показань, перехід із протоколу показує лише дотичні схеми. Повна монографія відкривається окремо.
 
 1. Оберіть протокол або знайдіть препарат українською чи англійською. Зірочка зберігає препарат або протокол.
 2. Звірте показання, шлях введення, форму препарату, протипоказання, алергії, функцію нирок і печінки, попередні дози та супутні ліки.
@@ -48,7 +48,7 @@
 | Ward | S. aureus decolonisation, nausea and vomiting, delirium, opioid constipation |
 | Joints | Septic arthritis, gout flare, urate lowering and knee osteoarthritis |
 
-- Try “calf swelling”, “cold foot”, “groin pain”, “Wells PE” or “Apfel”. Symptom searches open reference material for clinical review.
+- Try “calf swelling”, “cold foot”, “groin pain”, “Wells PE” or “Apfel”.
 - The two Wells scores and Apfel require an answer to every question. Any change clears the result. Do not rule out VTE by a Wells score alone in hospital or after significant trauma.
 - Follow links to the relevant score, diagram or regimen. “Jump to doses” appears below the safety warnings. Open the full drug monograph for other indications.
 - In the browser, save a protocol or drug from Home search or its card. Open the corresponding tab under Medications and select Saved. The bookmark list stores only entry IDs.
@@ -61,7 +61,7 @@
 - Compare the same ulcer in cm² at baseline and week 4 using the same method. Deterioration requires immediate review.
 - The regular insulin card is limited to a monitored inpatient DKA regimen. There is no automatic insulin calculation.
 
-This is an internal clinician reference. Use the capsule icon, search in either language, or follow a guide to a related protocol. A protocol links to selected regimens. Open the full monograph separately to review other indications. A star saves the entry.
+[Clinical decisions](clinical-decisions.md#en) summarises all 27 guides. In the app the named protocol button opens the pathway. Following the drug link reveals the regimens for that indication. Open the full monograph for other indications.
 
 1. Verify indication, formulation, route, allergies, organ function, previous doses and concurrent drugs.
 2. Select age units and enter completed age and measured weight. Enter any additional information the regimen needs. Confirm the intended regimen. Editing an input clears the previous result.
@@ -84,6 +84,13 @@ This is an internal clinician reference. Use the capsule icon, search in either 
 | Переходи до арифметики за призначенням / Prescription arithmetic links | 37 |
 
 ## Скриншоти браузера / Browser screenshots
+
+**Відкритий перелом довгої кістки / Open long bone fracture**
+
+![Первинна оцінка, тактика й контроль](medications/decision-390-uk.png)
+
+![Initial assessment, management and reassessment](medications/decision-768-en.png)
+
 
 | Ортопедія і травма / Orthopaedics & trauma | Тромбоз / Venous thromboembolism |
 |---|---|
@@ -115,6 +122,8 @@ The [shared assets](../app/src/main/assets/meds) supply the same catalogue, arit
 Run from the repository root with Node 22, playwright-core and Chrome. Set CHROME_BIN when the browser is outside the default installation. Prepare the web engine as in the [interface workflow](../.github/workflows/interface-review.yml).
 
 ```sh
+node qa/clinical-copy.cjs
+node qa/decision-index.cjs --check
 node qa/medications.cjs
 node qa/medication-index.cjs --check
 (cd web && python3 assemble.py && node test.cjs dist/clinical.js)
@@ -125,15 +134,16 @@ node qa/dose-inputs.cjs
 
 The data checks compare bilingual numeric tokens, routes, sources, article and protocol links, 1,168 Wells and Apfel combinations, 405 IWGDF/IDSA input combinations, 49,551 ulcer-area comparisons and 660 weight-band boundary cases. The offline reader checks 184 screens per configuration using the standalone HTML and local Android asset paths in Chrome. The input suite exercises each rule and band, with 110 examples per language. These checks cover arithmetic and user interaction. They cannot establish the clinical appropriateness of a prescription or replace physical device testing.
 
-Regenerate the [review index](medications/sources.md) with `node qa/medication-index.cjs` after a reviewed change to the catalogue.
+Regenerate the [review index](medications/sources.md) with `node qa/medication-index.cjs` after a reviewed change to the catalogue. Rebuild the clinical summary index with `node qa/decision-index.cjs` after edits to article summaries, sources or linked protocol titles.
 
 ## Перевірена версія / Verified build
 
-[2fce7bc](https://github.com/famous37/orthotrauma-android/commit/2fce7bc453e0109cbe1ef97b2dda10b9566dcb5c) · [Android + Chrome](https://github.com/famous37/orthotrauma-android/actions/runs/50612980151) · [Offline HTML](https://github.com/famous37/orthotrauma-android/actions/runs/50612980151/artifacts/17361320365) · [Screenshots](https://github.com/famous37/orthotrauma-android/actions/runs/50612980151/artifacts/17360384408) · [Article reader](https://github.com/famous37/orthotrauma-android/actions/runs/50612980150)
+[c493aac](https://github.com/famous37/orthotrauma-android/commit/c493aac317e1db582963252acff4f427f288d045) · [Android + Chrome](https://github.com/famous37/orthotrauma-android/actions/runs/50616087449) · [Offline HTML](https://github.com/famous37/orthotrauma-android/actions/runs/50616087449/artifacts/17361483859) · [App screens](https://github.com/famous37/orthotrauma-android/actions/runs/50616087449/artifacts/17362022030) · [Editorial review](https://github.com/famous37/orthotrauma-android/actions/runs/50616087467)
 
-- Android compiled and passed 99 JVM tests. Lint reported zero errors and 118 warnings. No new lint warnings compared with 78d347e. No APK or AAB was produced. This revision has not been exercised on an Android device or emulator.
-- Chrome checked 184 medication screens per configuration across six offline configurations. The tests include 108 links to indication-specific drug cards, Wells and Apfel forms, foot infection grading, 11 numerical tools and 110 dose inputs per language. All 21 general clinical calculators were checked in Ukrainian and English.
-- The exported HTML matches the shared catalogue, medication reader, arithmetic and tools, and web application code. All 27 articles, atlas, shortcuts, 78 icons, 71 diagrams and 55 clinical images match the previous distribution. The 12 medication diagrams reuse guide illustrations.
-- The review index links to 290 distinct URLs for protocols and drug entries. Reading full sources can require connectivity or institutional access. Automated checks do not establish clinical appropriateness or replace pharmacy review.
+- Android compiled and passed 99 JVM tests. Lint reported 0 errors, 118 warnings and 1 hint, unchanged from 2fce7bc. No APK or AAB was produced. This revision has not been exercised on an Android device or emulator.
+- Chrome verified 27 guides in Ukrainian and English at widths of 320, 390, 768 and 1280 px. The tests compare 81 decision entries with the source data in both languages. The complete browser tests also verify each protocol link and its on-screen title.
+- The 184 medication screens passed six offline configurations, including presentation of precautions, notes on regimen selection and the links from clinical pathways to indication-specific medication cards. Separate checks exercised 11 numeric tools and 110 dose examples in each language.
+- All 21 general clinical calculators passed smoke tests in both languages in the downloaded file. The exported catalogue, guide content, images, reader and styles match the source checkout. All 282 regimens retained their numerical doses, route, calculation rules and protocol links from 2fce7bc. The 71 diagrams, 55 clinical images and 78 icons are unchanged.
+- These are editorial and software checks. Independent clinical and pharmacy review remains pending.
 
-HTML SHA-256 · `029b5341e4d8ece60dab89ce70a1b890ecf40bb536bae6dfaaf56899c6bf5e53`
+HTML SHA-256 · `92e314d6ec15ec33174ef65b67302e58547fcabdc319de01fc44faa4d9549d0d`
