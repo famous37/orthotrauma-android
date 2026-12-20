@@ -1,6 +1,6 @@
 # OrthoTrauma 1.3.0 · 157
 
-[Web UA / EN](https://orthotrauma.leftolm5.chatgpt.site/) · [Release notes](release.md) · [Google Play notes](play.txt)
+[Web UA / EN](https://famous37.github.io/orthotrauma-android/) · [Release notes](release.md) · [Google Play notes](play.txt)
 
 ## Distribution
 

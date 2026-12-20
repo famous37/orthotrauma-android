@@ -1,4 +1,4 @@
-[Сайт / Website](https://orthotrauma.leftolm5.chatgpt.site/about/index.html) · [Google Play](https://play.google.com/store/apps/details?id=com.drshlemko.orthotrauma) · [Браузерна версія / Web](https://orthotrauma.leftolm5.chatgpt.site/) · [GitHub](https://github.com/famous37/orthotrauma-android)
+[Сайт / Website](https://famous37.github.io/orthotrauma-android/about/) · [Google Play](https://play.google.com/store/apps/details?id=com.drshlemko.orthotrauma) · [Браузерна версія / Web](https://famous37.github.io/orthotrauma-android/) · [GitHub](https://github.com/famous37/orthotrauma-android)
 
 ## OrthoTrauma 1.3.0 · Українська
 

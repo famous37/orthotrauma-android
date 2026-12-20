@@ -2,7 +2,7 @@
 
 ## 1.3.0 · Android 157 · UA / EN
 
-[Сайт / Website](https://orthotrauma.leftolm5.chatgpt.site/about/index.html) · [Google Play](https://play.google.com/store/apps/details?id=com.drshlemko.orthotrauma) · [Браузерна версія / Web](https://orthotrauma.leftolm5.chatgpt.site/) · [GitHub](https://github.com/famous37/orthotrauma-android)
+[Сайт / Website](https://famous37.github.io/orthotrauma-android/about/) · [Google Play](https://play.google.com/store/apps/details?id=com.drshlemko.orthotrauma) · [Браузерна версія / Web](https://famous37.github.io/orthotrauma-android/) · [GitHub](https://github.com/famous37/orthotrauma-android)
 
 OrthoTrauma — двомовний клінічний довідник з ортопедії та травматології. У версії 1.3.0 можна переглядати ілюстровані етапи операцій, переходити від протоколу до препарату й виконувати розрахунки безпосередньо у статтях. Довідник містить 27 статей, 152 препарати, 86 протоколів і 362 схеми дозування.
 
