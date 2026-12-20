@@ -214,7 +214,7 @@
 
 Після фіксації кісточок перевірте синдесмоз. Залишкова нестабільність вимагає анатомічної репозиції й стабілізації синдесмозу.
 
-Пов’язаний протокол — Тромбопрофілактика · травма й ендопротезування
+Пов’язаний протокол — Переломи кісточок і нестабільність синдесмозу
 
 <details><summary>Першоджерела</summary>
 
@@ -250,7 +250,7 @@
 
 При нестабільному переломі повторіть знімки через 1–2 тижні, якщо вторинне зміщення змінить тактику на оперативну.
 
-Пов’язаний протокол — Знеболення після операції · мультимодальна аналгезія
+Пов’язаний протокол — Перелом дистального відділу променевої кістки
 
 <details><summary>Першоджерела</summary>
 
@@ -364,6 +364,7 @@
 - [AO · Approach to the pubic symphysis](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/pelvic-ring/approach/approach-to-the-pubic-symphysis>)
 - [AO · Symphyseal plating and aftercare](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/pelvic-ring/pubic-symphysis/orif-pubic-symphysis-plate>)
 - [NICE NG211 · Rehabilitation after traumatic injury](<https://www.nice.org.uk/guidance/ng211/chapter/Recommendations>)
+- [BOASt · Urological trauma with pelvic fractures](<https://www.boa.ac.uk/static/86c72eff-26aa-4cec-98d1e85cda3dac6c/bcdaeccf-0cff-4da8-bca1b9519b3a542d/the%20management%20of%20urological%20trauma%20associated%20with%20pelvic%20fractures.pdf>)
 
 </details>
 
@@ -688,7 +689,7 @@
 
 При консервативному лікуванні оцініть зрощення через 6–8 тижнів. Стійка болючість без ознак консолідації потребує КТ.
 
-Пов’язаний протокол — Знеболення після операції · мультимодальна аналгезія
+Пов’язаний протокол — Підозра на перелом човноподібної кістки
 
 <details><summary>Першоджерела</summary>
 
@@ -1134,7 +1135,7 @@ For a congruent mortise of uncertain stability repeat radiographs within 2 weeks
 
 Test the syndesmosis after malleolar fixation. Residual instability requires anatomical syndesmotic reduction and stabilisation.
 
-Related protocol — VTE prevention · trauma and arthroplasty
+Related protocol — Ankle fractures and syndesmotic instability
 
 <details><summary>References</summary>
 
@@ -1170,7 +1171,7 @@ Persistent acute nerve compression requires emergency release. Base fixation pla
 
 For an unstable pattern repeat radiographs at 1–2 weeks if redisplacement would prompt surgery.
 
-Related protocol — Multimodal postoperative analgesia
+Related protocol — Distal radius fracture
 
 <details><summary>References</summary>
 
@@ -1284,6 +1285,7 @@ Related protocol — Major traumatic haemorrhage
 - [AO · Approach to the pubic symphysis](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/pelvic-ring/approach/approach-to-the-pubic-symphysis>)
 - [AO · Symphyseal plating and aftercare](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/pelvic-ring/pubic-symphysis/orif-pubic-symphysis-plate>)
 - [NICE NG211 · Rehabilitation after traumatic injury](<https://www.nice.org.uk/guidance/ng211/chapter/Recommendations>)
+- [BOASt · Urological trauma with pelvic fractures](<https://www.boa.ac.uk/static/86c72eff-26aa-4cec-98d1e85cda3dac6c/bcdaeccf-0cff-4da8-bca1b9519b3a542d/the%20management%20of%20urological%20trauma%20associated%20with%20pelvic%20fractures.pdf>)
 
 </details>
 
@@ -1608,7 +1610,7 @@ Splint a clinically suspected occult fracture pending early MRI. For a visible f
 
 Assess nonoperative union at 6–8 weeks. Persistent tenderness without evidence of consolidation warrants CT.
 
-Related protocol — Multimodal postoperative analgesia
+Related protocol — Suspected scaphoid fracture
 
 <details><summary>References</summary>
 

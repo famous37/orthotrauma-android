@@ -89,17 +89,21 @@ globalThis.MedicationReader=(()=>{
    dfu:['dfi','dfpad','charcot','dfprevent'],dfpad:['dfi','dfu','dfo'],dfi:['dfpad','dfo','dfu','nsti'],
    dfo:['dfi','dfpad','dfu'],charcot:['dfi','dfo','dfu','dfprevent'],dfprevent:['dfu','charcot','dmpain'],
    dmperi:['hypo','dka','surgical-prophylaxis'],hypo:['dmperi','dka'],dka:['dmperi','hypo'],dmpain:['dfpad','charcot','dfprevent'],
-   osteomyelitis:['dfo','dfi'],nsti:['dfi'], 'surgical-prophylaxis':['dmperi']
+   osteomyelitis:['native-spine','pyomyositis','dfo','dfi'],nsti:['gas-fasciitis','vibrio-wound','pyomyositis','dfi'], 'surgical-prophylaxis':['dmperi']
   };
   const orthoTitle=t('Ортопедія і травма','Orthopaedics & trauma');
   const groups=[
    ['limb',t('Кінцівки','Limbs'),t('Травма кінцівок','Limb trauma'),[
+    ['open-fracture',t('Відкритий перелом','Open fracture'),t('Рана, контамінація, профілактика','Wound, contamination, prophylaxis'),'bone'],
+    ['ankle-fracture',t('Перелом кісточок','Ankle fracture'),t('Вилка, синдесмоз, опора','Mortise, syndesmosis, loading'),'foot'],
     ['compartment',t('Компартмент-синдром','Compartment syndrome'),t('Повторний огляд, тиск, фасціотомія','Serial exams, pressure, fasciotomy'),'pressure'],
     ['arterial-injury',t('Ушкодження артерії','Arterial injury'),t('Кровотеча, ішемія, шунтування','Bleeding, ischaemia, shunting'),'pulse'],
     ['knee-dislocation',t('Вивих коліна','Knee dislocation'),t('Вправлення, судини, нагляд','Reduction, perfusion, observation'),'joint'],
     ['hip-fracture',t('Перелом стегна','Hip fracture'),t('Проксимальний відділ, операція й ходьба','Proximal femur, surgery, mobilisation'),'bone']
    ]],
    ['hand',t('Кисть','Hand'),t('Травми та інфекції кисті','Hand trauma and infection'),[
+    ['distal-radius',t('Дистальний радіус','Distal radius'),t('Репозиція, стабільність, строки','Reduction, stability, timing'),'bone'],
+    ['scaphoid',t('Човноподібна кістка','Scaphoid'),t('Прихований перелом і зрощення','Occult fracture and union'),'hand'],
     ['bite-hand',t('Укушена рана','Hand bite'),t('Укус людини або тварини','Human or animal bite'),'hand'],
     ['flexor-sheath',t('Гнійний теносиновіт','Flexor sheath infection'),t('Ознаки Канавела, дренування','Kanavel signs, drainage'),'heat'],
     ['flexor-tendon',t('Рана сухожилка','Flexor tendon injury'),t('Тести згиначів, шина, шов','Examination, splinting, repair'),'hand']
@@ -120,7 +124,24 @@ globalThis.MedicationReader=(()=>{
     ['septic-joint',t('Септичний артрит','Septic arthritis'),t('Пункція, посіви, санація','Aspiration, cultures, washout'),'heat'],
     ['gout-flare',t('Напад подагри','Gout flare'),t('Гострий моноартрит','Acute monoarthritis'),'joint'],
     ['gout-ult',t('Зниження уратів','Urate lowering'),t('Титрування й контроль','Titration and monitoring'),'drop'],
+    ['hip-oa',t('Коксартроз','Hip osteoarthritis'),t('Функція й ендопротезування','Function and arthroplasty'),'joint'],
     ['knee-oa',t('Гонартроз','Knee osteoarthritis'),t('Вправи, знеболення, ендопротезування','Exercise, pain relief, arthroplasty'),'joint']
+   ]],
+   ['infection',t('Інфекції','Infection'),t('Кістки, суглоби та м’які тканини','Bone, joint and soft tissue infections'),[
+    ['nsti',t('Некротизуюча інфекція','Necrotising infection'),t('Емпірична терапія і санація','Empirical cover and source control'),'cross'],
+    ['gas-fasciitis',t('Фасціїт GAS','GAS fasciitis'),t('Цільова терапія S. pyogenes','Directed S. pyogenes therapy'),'cross'],
+    ['vibrio-wound',t('Морська рана','Marine wound'),t('Vibrio vulnificus, були й некроз','Vibrio vulnificus, bullae and necrosis'),'drop'],
+    ['pyomyositis',t('Піоміозит','Pyomyositis'),t('Внутрішньом’язовий абсцес','Intramuscular abscess'),'heat'],
+    ['osteomyelitis',t('Остеомієліт','Osteomyelitis'),t('Збудник і лікування','Pathogen and therapy'),'bone'],
+    ['native-spine',t('Спондилодисцит','Spondylodiscitis'),t('Біопсія, декомпресія, антибіотики','Biopsy, decompression, antibiotics'),'bone'],
+    ['gonococcal-joint',t('Гонококовий артрит','Gonococcal arthritis'),t('Дисемінація та санація','Dissemination and drainage'),'joint'],
+    ['cellulitis-limb',t('Целюліт і бешиха','Cellulitis and erysipelas'),t('Негнійна інфекція кінцівки','Nonpurulent limb infection'),'heat'],
+    ['cellulitis-prevention',t('Рецидиви бешихи','Recurrent cellulitis'),t('Лімфедема й профілактика','Lymphoedema and prevention'),'shield']
+   ]],
+   ['acute',t('Гострі стани','Acute care'),t('Розчавлення та гострий біль','Crush injury and acute pain'),[
+    ['crush',t('Розчавлення','Crush injury'),t('Рабдоміоліз і діурез','Rhabdomyolysis and urine output'),'pressure'],
+    ['crush-k',t('Гіперкаліємія','Hyperkalaemia'),t('ЕКГ, інсулін, контроль K⁺','ECG, insulin, K⁺ monitoring'),'pulse'],
+    ['acute-soft-pain',t('Гострий біль','Acute pain'),t('Забій або розтягнення','Contusion or sprain'),'cross']
    ]]
   ];
   const pathways=new Map(groups.flatMap(([,name,title,items])=>items.map(item=>[item[0],item])));
@@ -157,7 +178,7 @@ globalThis.MedicationReader=(()=>{
      const tiles=E('div',null,'rx-tiles');
      for(const [key,name,sub,glyph] of items){
       const p=protocols.find(x=>x.id===key);
-      if(!p||!match(q,name,sub,p.id,p.title,p.scope,p.keywords||'',p.drugs,p.drugs.map(k=>drugs.find(x=>x.id===k)?.name||[])))continue;
+      if(!p||!match(q,name,sub,p.id,p.title,p.scope,p.keywords||'',p.drugs,p.drugs.map(k=>{const d=drugs.find(x=>x.id===k);return d?[...d.name,d.keywords||'']:[]})))continue;
       tiles.append(shortcut('p/'+key+'/ortho',name,sub,glyph));
       n++;
      }
@@ -188,14 +209,27 @@ globalThis.MedicationReader=(()=>{
    'dvt-workup':['pe-workup','vte-treatment','vte'], 'pe-workup':['dvt-workup','vte-treatment','reversal'],
    'vte-treatment':['dvt-workup','pe-workup','reversal','vte'],vte:['dvt-workup','pe-workup','vte-treatment'],
    'gout-flare':['septic-joint','gout-ult','pji'],'gout-ult':['gout-flare','knee-oa'],
-   'knee-oa':['septic-joint','gout-flare','dmperi','decolonisation'],
-   'septic-joint':['gout-flare','pji','bite-hand'],pji:['septic-joint','decolonisation'],
+   'knee-oa':['hip-oa','septic-joint','gout-flare','dmperi','decolonisation'],
+   'septic-joint':['gonococcal-joint','gout-flare','pji','bite-hand'],pji:['septic-joint','decolonisation'],
    decolonisation:['surgical-prophylaxis','pji','anaphylaxis'], 'surgical-prophylaxis':['decolonisation','dmperi'],
    ponv:['multimodal-analgesia','dmperi','opioid-constipation'],
    delirium:['hypo','opioid-overdose','hip-fracture','opioid-constipation'],
    'opioid-constipation':['multimodal-analgesia','ponv','delirium'],
-   'multimodal-analgesia':['ponv','opioid-constipation','opioid-overdose','compartment'],
-   crush:['compartment','arterial-injury'],haemorrhage:['arterial-injury','reversal'],
+   'multimodal-analgesia':['acute-soft-pain','ponv','opioid-constipation','opioid-overdose','compartment'],
+   'native-spine':['osteomyelitis','pyomyositis','pji'],
+   'gonococcal-joint':['septic-joint','flexor-sheath'],
+   'gas-fasciitis':['nsti','pyomyositis','compartment'],
+   'vibrio-wound':['nsti','open-fracture','tetanus','compartment'],
+   pyomyositis:['nsti','native-spine','osteomyelitis','septic-joint'],
+   'cellulitis-limb':['cellulitis-prevention','dvt-workup','nsti','dfi','vibrio-wound'],
+   'cellulitis-prevention':['cellulitis-limb','dvt-workup','dfpad'],
+   'crush-k':['crush','hypo','compartment'],
+   'distal-radius':['scaphoid','compartment','open-fracture','secondary-prevention'],
+   scaphoid:['distal-radius','acute-soft-pain'],
+   'ankle-fracture':['open-fracture','arterial-injury','charcot','vte'],
+   'hip-oa':['knee-oa','hip-fracture','septic-joint','decolonisation'],
+   'acute-soft-pain':['compartment','multimodal-analgesia','scaphoid','ankle-fracture'],
+   crush:['crush-k','compartment','arterial-injury'],haemorrhage:['arterial-injury','reversal'],
    'open-fracture':['compartment','arterial-injury','tetanus','fri'],reversal:['haemorrhage','vte-treatment']
   });
   function icon(key){
@@ -345,6 +379,14 @@ globalThis.MedicationReader=(()=>{
     const head=h2(t('Пов’язані схеми','Related regimens'));
     head.className='rx-regimens';head.tabIndex=-1;
     const advice={
+     'native-spine':t('Виберіть одну схему за збудником і чутливістю. Стандартні дози передбачають збережену функцію нирок. При MRSA або культуронегативній інфекції потрібен окремий режим.','Select one regimen by isolate and susceptibility. Standard doses assume preserved renal function. MRSA or culture-negative disease requires a separate regimen.'),
+     'crush-k':t('Обидва засоби доповнюють невідкладне лікування. Дози кальцію й інсуліну з глюкозою наведено разом із моніторингом у кроках 2–4.','Both drugs are adjuncts. Steps 2–4 give calcium and insulin–glucose dosing with required monitoring.'),
+     'gas-fasciitis':t('Обидва препарати разом при підтвердженому GAS. Перегляньте терапію за результатами всіх глибоких посівів.','Combine both for confirmed GAS. Review therapy against all deep cultures.'),
+     'pyomyositis':t('При підтвердженому MSSA оберіть один із двох препаратів після дренування.','For confirmed MSSA choose one of the two drugs after drainage.'),
+     'gonococcal-joint':t('Цефтріаксон є основою лікування. Доксициклін додайте лише за супутнього або невиключеного хламідіозу.','Ceftriaxone is the primary treatment. Add doxycycline only for concomitant or unexcluded chlamydia.'),
+     'vibrio-wound':t('Поєднайте цефтазидим з одним шляхом введення доксицикліну. При переході на таблетки врахуйте вже проведені дні лікування.','Combine ceftazidime with one route of doxycycline. Include prior treatment days when switching to oral therapy.'),
+     'cellulitis-prevention':t('Оберіть один засіб. За алергії на пеніцилін перевірте QT і взаємодії еритроміцину.','Select one agent. For penicillin allergy check QT and erythromycin interactions.'),
+     'hip-oa':t('Ацеклофенак застосовуйте за прийнятного ризику. Омепразол знижує ризик виразки, серцево-судинний і нирковий ризики залишаються.','Use aceclofenac if risk is acceptable. Omeprazole reduces ulcer risk. Cardiovascular and renal risks persist.'),
      'open-fracture':t('Виберіть антибіотик за типом перелому, контамінацією, віком та алергологічним анамнезом. Профілактику правця визначте окремо за характером рани та вакцинальним статусом.','Select antibiotic prophylaxis by injury pattern, contamination, age and allergy history. Determine tetanus prophylaxis separately from wound type and immunisation history.'),
      'surgical-prophylaxis':t('Зіставте препарат і час введення з часом розрізу й накладання турнікета. Врахуйте носійство MRSA та показання до повторної дози.','Time prophylaxis against incision and tourniquet inflation. Account for MRSA carriage and intraoperative redosing.'),
      osteomyelitis:t('Розрізняйте емпіричне покриття і цільову терапію. Після ідентифікації збудника звузьте спектр відповідно до антибіотикограми.','Distinguish empiric coverage from targeted treatment. Narrow to culture and susceptibility results.'),
@@ -386,7 +428,12 @@ globalThis.MedicationReader=(()=>{
      ceftriaxone:t('Помірна або тяжка · комбінація','Moderate or severe · combination'),
      'piperacillin-tazobactam':t('За ризику Pseudomonas або MRSA','Pseudomonas or MRSA risk')
     };
+    const organisms={
+     oxacillin:'MSSA','penicillin-g':t('β-гемолітичні стрептококи','Beta-haemolytic streptococci'),
+     cefepime:'Pseudomonas aeruginosa',ertapenem:'Enterobacterales'
+    };
     for(const key of a.drugs){
+     if(a.id==='native-spine'&&organisms[key])root.append(E('h3',organisms[key],'rx-group-title'));
      const d=drugs.find(x=>x.id===key);
      if(d){
       if(a.id==='dfi'&&groupTitles[key])root.append(E('h3',groupTitles[key],'rx-group-title'));
@@ -413,7 +460,7 @@ globalThis.MedicationReader=(()=>{
    },'rx-jump');
    root.querySelector('.rx-warn').after(jump);
    if(id==='regular-insulin')root.append(row(t('Перевірити етапи лікування ДКА','Review DKA management steps'),'p/dka/diabetes'));
-   const routes={IV:'в/в',IM:'в/м',SC:'п/ш',PO:'перорально',IN:'інтраназально',Local:'місцево',Perineural:'периневрально',IO:'внутрішньокістково',SL:'під язик',PR:'ректально',ID:'внутрішньошкірно',IA:'внутрішньосуглобово',Topical:'місцево',TD:'трансдермально'};
+   const routes={Neb:'через небулайзер',IV:'в/в',IM:'в/м',SC:'п/ш',PO:'перорально',IN:'інтраназально',Local:'місцево',Perineural:'периневрально',IO:'внутрішньокістково',SL:'під язик',PR:'ректально',ID:'внутрішньошкірно',IA:'внутрішньосуглобово',Topical:'місцево',TD:'трансдермально'};
    const ages={adult:t('Дорослі','Adults'),child:t('Діти','Children'),neonate:t('Новонароджені','Neonates'),infant:t('Немовлята','Infants'),all:t('За показанням','By indication')};
    const doseStart=h2(t('Дози за показаннями','Doses by indication'));
    doseStart.className='rx-dose-start';doseStart.tabIndex=-1;root.append(doseStart);
@@ -453,7 +500,7 @@ globalThis.MedicationReader=(()=>{
     root.append(block(add(E('div',null,'rx-line'),h2(t('Розрахунок за масою','Weight-based calculation')),reset),form,note));
    }
    for(const q of doses){
-    const route=uk?q.route.split('/').map(r=>routes[r]||r).join(' / '):q.route;
+    const route=uk?q.route.split('/').map(r=>routes[r]||r).join(' / '):q.route==='Neb'?'Nebulised':q.route;
     const panel=block(E('small',[ages[q.age],route].join(' · '),'rx-kicker'),h2(L(q.for)),p(L(q.dose)));
     panels.push({panel,q});
     if(q.calc){
@@ -536,11 +583,11 @@ globalThis.MedicationReader=(()=>{
   query.setAttribute('aria-label',query.placeholder);
   const prop=protocolList?'proto':'search';query.value=state[prop]||'';
   const categories={
-   ortho:[...pathways.keys()],hand:['bite-hand','flexor-sheath','flexor-tendon'],clot:['dvt-workup','pe-workup','vte-treatment','vte','reversal'],ward:['hip-fracture','delirium','opioid-constipation','ponv','multimodal-analgesia','dmperi'],joint:['gout-flare','gout-ult','knee-oa','septic-joint','pji'],
-   infection:['bite-hand','flexor-sheath','decolonisation','open-fracture','surgical-prophylaxis','osteomyelitis','fri','pji','septic-joint','nsti','dfi','dfo'],
-   urgent:['compartment','arterial-injury','knee-dislocation','pe-workup','dvt-workup','delirium','flexor-sheath','haemorrhage','crush','nsti','anaphylaxis','last','opioid-overdose','reversal','hypo','dka'],
-   surgery:['decolonisation','ponv','hip-fracture','surgical-prophylaxis','multimodal-analgesia','sedation','vte','reversal','dmperi'],
-   prevention:['decolonisation','tetanus','rabies','secondary-prevention','dfprevent','vte'],diabetes:[...cards.keys()]
+   ortho:[...pathways.keys()],hand:['scaphoid','distal-radius','bite-hand','flexor-sheath','flexor-tendon'],clot:['dvt-workup','pe-workup','vte-treatment','vte','reversal'],ward:['hip-fracture','delirium','opioid-constipation','ponv','multimodal-analgesia','dmperi'],joint:['hip-oa','gonococcal-joint','gout-flare','gout-ult','knee-oa','septic-joint','pji'],
+   infection:['native-spine','gas-fasciitis','vibrio-wound','gonococcal-joint','pyomyositis','cellulitis-limb','cellulitis-prevention','bite-hand','flexor-sheath','decolonisation','open-fracture','surgical-prophylaxis','osteomyelitis','fri','pji','septic-joint','nsti','dfi','dfo'],
+   urgent:['crush-k','gas-fasciitis','vibrio-wound','acute-soft-pain','ankle-fracture','distal-radius','compartment','arterial-injury','knee-dislocation','pe-workup','dvt-workup','delirium','flexor-sheath','haemorrhage','crush','nsti','anaphylaxis','last','opioid-overdose','reversal','hypo','dka'],
+   surgery:['distal-radius','ankle-fracture','scaphoid','decolonisation','ponv','hip-fracture','surgical-prophylaxis','multimodal-analgesia','sedation','vte','reversal','dmperi'],
+   prevention:['cellulitis-prevention','decolonisation','tetanus','rabies','secondary-prevention','dfprevent','vte'],diabetes:[...cards.keys()]
   };
   const group=input('group','',protocolList?{
    ortho:orthoTitle,hand:t('Кисть','Hand'),clot:t('Тромбоз і ТЕЛА','DVT and PE'),ward:t('Відділення','Ward'),joint:t('Суглоби','Joints'),

@@ -109,8 +109,8 @@
 .rx .rx-hubs{margin-top:14px}
 .rx .rx-hubs a.rx-feature{flex-direction:row;align-items:center;padding:.75rem;gap:.55rem;color:var(--accent);background:var(--highlight);border:1px solid transparent;margin:0;font-size:.94rem}
 .rx .rx-hubs svg{width:1.3rem;height:1.3rem}
-.rx .rx-sections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:5px;background:var(--panel);border-radius:18px;margin-top:12px}
-.rx .rx-sections button{border:1px solid transparent;background:transparent;min-height:44px;border-radius:13px;padding:7px 4px;font-size:.91rem;line-height:1.18;color:var(--muted)}
+.rx .rx-sections{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:5px;background:var(--panel);border-radius:18px;margin-top:12px}
+.rx .rx-sections button{overflow-wrap:anywhere;border:1px solid transparent;background:transparent;min-height:44px;border-radius:13px;padding:7px 4px;font-size:.91rem;line-height:1.18;color:var(--muted)}
 .rx .rx-sections button[aria-pressed=true]{background:var(--surface);color:var(--accent);box-shadow:0 1px 4px #0002;border-color:var(--card-edge)}
 .rx .rx-count{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.9rem}
 .rx .rx-fast a{flex:1 1 auto;justify-content:center}
@@ -120,8 +120,8 @@
 .rx .rx-options:focus-within legend{color:var(--accent)}
 .rx .rx-options legend{max-width:100%;white-space:normal}
 .rx .rx-ortho h2{font-size:1.03rem}
-@media(min-width:700px){.rx .rx-sections{grid-template-columns:repeat(6,minmax(0,1fr))}}
-@media(max-width:355px){.rx .rx-sections{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:940px){.rx .rx-sections{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(max-width:405px){.rx .rx-sections{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .rx .rx-options.rx-incomplete legend{color:var(--danger)}
 .rx .rx-options.rx-incomplete span{border-color:var(--danger)}
 .rx .rx-actions button.rx-view-map{background:var(--panel);color:var(--accent);border-color:var(--card-edge)}

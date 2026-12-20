@@ -32,7 +32,7 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   }
   const l=q=>page.locator(q);
   await l('.rx-row').first().waitFor();
-  assert.equal(await l('.rx-row').count(),120);
+  assert.equal(await l('.rx-row').count(),130);
   // Test actual deep links, radio labels, input reset, translated search and context isolation.
   const captureOrtho=async name=>{
    if(!native&&require('node:fs').existsSync('review'))
@@ -41,9 +41,19 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   await l('.rx-feature[href="#meds/ortho"]').tap();
   await l('.rx-ortho').waitFor();
   await captureOrtho('triage');
-  assert.equal(await l('.rx-ortho .rx-tile').count(),19);
+  assert.equal(await l('.rx-ortho .rx-tile').count(),36);
+  await l('.rx-sections button').nth(6).tap();
+  assert.equal(await l('.rx-ortho .rx-tile').count(),9);
+  await l('.rx-ortho input').fill('Lokelma');
+  assert.equal(await l('.rx-ortho .rx-tile').count(),1);
+  await l('a[href="#meds/p/crush-k/ortho"]').tap();
+  await l('.rx-steps').waitFor();
+  assert.match(await l('.rx-steps').textContent(),/300 .*360/);
+  await captureOrtho('hyperkalaemia');
+  await l('.rx-back').tap();
+  await l('.rx-reset').tap();
   await l('.rx-sections button').nth(2).tap();
-  assert.equal(await l('.rx-ortho .rx-tile').count(),3);
+  assert.equal(await l('.rx-ortho .rx-tile').count(),5);
   await l('.rx-ortho input').fill('апіксабан');
   assert.equal(await l('.rx-ortho .rx-tile').count(),2);
   await l('.rx-reset').tap();
@@ -142,7 +152,7 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   await l('.rx input[type=search]').fill('шарко');
   assert.equal(await l('.rx-row').count(),1);
   await l('.rx-reset').tap();
-  assert.equal(await l('.rx-row').count(),47);
+  assert.equal(await l('.rx-row').count(),60);
   if(!native){
    await l('#nav a[href="#home"]').tap();
    const q=l('main[data-view=home] input[type=search]');
@@ -178,7 +188,7 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   await l('.rx input[type=search]').fill('');
   await l('a[href="#meds/protocols"]').tap();
   await l('a[href="#meds/p/open-fracture"]').waitFor();
-  assert.equal(await l('.rx-row').count(),47);
+  assert.equal(await l('.rx-row').count(),60);
   await l('a[href="#meds/p/open-fracture"]').tap();
   await l('.rx-legend button').nth(1).tap();
   assert.ok(await l('.rx-map i').isVisible());
@@ -219,6 +229,7 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
    }
    for(const p of protocols){
     paint('p/'+p.id);fit(p.id);
+    if(p.id==='native-spine'&&host.querySelectorAll('.rx-group-title').length!==4)failures.push('NVO groups');
     if(p.drugs.length>1&&!host.querySelector('.rx-regimens + .rx-note'))failures.push('regimen selection '+p.id);
     if(host.querySelectorAll('.rx-steps li').length!==p.steps.length)failures.push(p.id);
     for(const d of p.drugs){
@@ -259,7 +270,7 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   await l('[name=stock]').fill('0');
   assert.equal(await l('.rx output:visible').count(),0);
   assert.deepEqual(errors,[]);
-  console.log('PASS',native?'Android assets in Chrome':'Offline browser',lang,theme,width,height,font+'%', '184 screens, linked doses and touch workflow');
+  console.log('PASS',native?'Android assets in Chrome':'Offline browser',lang,theme,width,height,font+'%', '207 screens, linked doses and touch workflow');
   await page.close();
  }
 }

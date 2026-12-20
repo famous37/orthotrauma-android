@@ -1670,6 +1670,14 @@ globalThis.medCatalog={
     [
      "UCSF · Cefazolin, complicated Gram-positive infection by creatinine clearance",
      "https://idmp.ucsf.edu/content/cefazolin"
+    ],
+    [
+     "IDSA · Native vertebral osteomyelitis, table 2",
+     "https://academic.oup.com/cid/article/61/6/e26/452579"
+    ],
+    [
+     "IDSA · SSTI, tables 2 and 4",
+     "https://academic.oup.com/cid/article/59/2/e10/2895845"
     ]
    ],
    "doses": [
@@ -1841,6 +1849,38 @@ globalThis.medCatalog={
      "protocols": [
       "dfo"
      ]
+    },
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Спондилодисцит, MSSA, збережений кліренс",
+      "Vertebral osteomyelitis, MSSA, preserved renal function"
+     ],
+     "dose": [
+      "2 г кожні 8 год в/в. Загальна тривалість активної терапії 6 тижнів за неускладненого перебігу.",
+      "2 g every 8 h IV. Total active therapy 6 weeks in uncomplicated disease."
+     ],
+     "ref": 12,
+     "protocols": [
+      "native-spine"
+     ]
+    },
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Піоміозит, підтверджений MSSA, нормальний кліренс",
+      "Pyomyositis, confirmed MSSA, normal clearance"
+     ],
+     "dose": [
+      "2 г в/в кожні 8 год. Після дренування й за неускладненого перебігу загальний курс 2–3 тижні включно з пероральним етапом за критеріями IDSA.",
+      "2 g IV every 8 h. With drainage and uncomplicated disease treat for 2–3 weeks total including oral step-down when IDSA criteria are met."
+     ],
+     "ref": 13,
+     "protocols": [
+      "pyomyositis"
+     ]
     }
    ],
    "keywords": "діабетична стопа цукровий діабет остеомієліт стопи diabetes diabetic foot osteomyelitis DFO MSSA",
@@ -1853,6 +1893,26 @@ globalThis.medCatalog={
      "watch": [
       "Звірте посів кістки, стан краю резекції, кліренс креатиніну й час попередньої дози.",
       "Review bone cultures, resection margins, creatinine clearance and last dose timing."
+     ]
+    },
+    "native-spine": {
+     "use": [
+      "Цільова монотерапія MSSA як альтернатива оксациліну.",
+      "Directed MSSA monotherapy as an alternative to oxacillin."
+     ],
+     "watch": [
+      "Серійно перевіряйте формулу крові, функцію нирок і динаміку бактеріємії.",
+      "Follow blood counts, renal function and clearance of bacteraemia."
+     ]
+    },
+    "pyomyositis": {
+     "use": [
+      "Один із варіантів цільової терапії піоміозиту MSSA після дренування.",
+      "One option for targeted MSSA pyomyositis therapy following drainage."
+     ],
+     "watch": [
+      "Контролюйте формулу крові, функцію нирок, печінкові проби та елімінацію бактеріємії.",
+      "Monitor blood counts, renal function, liver tests and clearance of bacteraemia."
      ]
     }
    }
@@ -2033,6 +2093,14 @@ globalThis.medCatalog={
     [
      "IWGDF/IDSA 2023 · Diabetes-related foot infections, recommendations 1–23",
      "https://www.idsociety.org/practice-guideline/diabetic-foot-infections/"
+    ],
+    [
+     "IDSA · Native vertebral osteomyelitis, table 2",
+     "https://academic.oup.com/cid/article/61/6/e26/452579"
+    ],
+    [
+     "CDC · Disseminated gonococcal infection",
+     "https://www.cdc.gov/std/treatment-guidelines/gonorrhea-adults.htm"
     ]
    ],
    "doses": [
@@ -2089,6 +2157,38 @@ globalThis.medCatalog={
      "protocols": [
       "dfi"
      ]
+    },
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Спондилодисцит, чутливі β-гемолітичні стрептококи",
+      "Vertebral osteomyelitis, susceptible beta-haemolytic streptococci"
+     ],
+     "dose": [
+      "2 г кожні 24 год в/в. Загальна тривалість активної терапії 6 тижнів за неускладненого перебігу.",
+      "2 g every 24 h IV. Total active therapy 6 weeks in uncomplicated disease."
+     ],
+     "ref": 6,
+     "protocols": [
+      "native-spine"
+     ]
+    },
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Дисемінована гонококова інфекція з артритом",
+      "Disseminated gonococcal infection with arthritis"
+     ],
+     "dose": [
+      "1 г в/в кожні 24 год. Загалом щонайменше 7 діб активної терапії. Для синдрому артриту-дерматиту умови переходу на пероральний препарат наведено в протоколі.",
+      "1 g IV every 24 h. At least 7 days of active therapy in total. See protocol for oral switch criteria in arthritis–dermatitis syndrome."
+     ],
+     "ref": 7,
+     "protocols": [
+      "gonococcal-joint"
+     ]
     }
    ],
    "keywords": "діабетична стопа цукровий діабет інфекція діабетичної стопи diabetes diabetic foot infection DFI",
@@ -2097,6 +2197,18 @@ globalThis.medCatalog={
      "use": [
       "Складова комбінованої схеми з метронідазолом.",
       "Part of a combination regimen with metronidazole."
+     ]
+    },
+    "native-spine": {
+     "use": [
+      "Цільова альтернатива пеніциліну G при стрептококовій інфекції.",
+      "Directed alternative to penicillin G for streptococcal infection."
+     ]
+    },
+    "gonococcal-joint": {
+     "use": [
+      "Артрит без ознак гонококового ендокардиту або менінгіту.",
+      "Arthritis without evidence of gonococcal endocarditis or meningitis."
      ]
     }
    }
@@ -2232,6 +2344,10 @@ globalThis.medCatalog={
     [
      "DailyMed · Cefepime · prescribing information",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=57517a0e-ec1b-4605-a7cc-7e3801158ec9"
+    ],
+    [
+     "IDSA · Native vertebral osteomyelitis, table 2",
+     "https://academic.oup.com/cid/article/61/6/e26/452579"
     ]
    ],
    "doses": [
@@ -2287,8 +2403,32 @@ globalThis.medCatalog={
      ],
      "ref": 2,
      "manual": "single"
+    },
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Спондилодисцит, чутлива P. aeruginosa, CrCl >60 мл/хв",
+      "Vertebral osteomyelitis, susceptible P. aeruginosa, CrCl >60 mL/min"
+     ],
+     "dose": [
+      "2 г кожні 8 год в/в. Загальна тривалість активної терапії 6 тижнів за неускладненого перебігу.",
+      "2 g every 8 h IV. Total active therapy 6 weeks in uncomplicated disease."
+     ],
+     "ref": 4,
+     "protocols": [
+      "native-spine"
+     ]
     }
-   ]
+   ],
+   "context": {
+    "native-spine": {
+     "use": [
+      "Цільова терапія чутливої P. aeruginosa. Перевірте кліренс перед першою дозою.",
+      "Directed therapy for susceptible P. aeruginosa. Check clearance before the first dose."
+     ]
+    }
+   }
   },
   {
    "id": "cephalexin",
@@ -2995,6 +3135,10 @@ globalThis.medCatalog={
     [
      "DailyMed · Clindamycin · prescribing information",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=44fa506b-90ac-42de-831b-5f3f1a500fc0"
+    ],
+    [
+     "IDSA · SSTI, tables 2 and 4",
+     "https://academic.oup.com/cid/article/59/2/e10/2895845"
     ]
    ],
    "doses": [
@@ -3111,8 +3255,32 @@ globalThis.medCatalog={
       "minMonths": 3,
       "maxMonths": 216
      }
+    },
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Підтверджений GAS-фасціїт, пригнічення синтезу токсинів",
+      "Confirmed GAS fasciitis, toxin suppression"
+     ],
+     "dose": [
+      "900 мг в/в за ≥30 хв кожні 8 год разом із бензилпеніциліном. Щодня після ревізії перевіряйте потребу в подальшій комбінації. Критерії завершення всього курсу наведено в протоколі.",
+      "900 mg IV over ≥30 min every 8 h with penicillin G. Reassess need for combination daily after exploration. See protocol for overall stopping criteria."
+     ],
+     "ref": 8,
+     "protocols": [
+      "gas-fasciitis"
+     ]
     }
-   ]
+   ],
+   "context": {
+    "gas-fasciitis": {
+     "use": [
+      "Додатковий антитоксиновий засіб при підтвердженій інфекції стрептококом групи A.",
+      "Adjunct for toxin suppression in confirmed group A streptococcal infection."
+     ]
+    }
+   }
   },
   {
    "id": "metronidazole",
@@ -4001,6 +4169,14 @@ globalThis.medCatalog={
     [
      "Doxycycline · UK SmPC §§4.2–4.5",
      "https://www.medicines.org.uk/emc/product/13082/smpc"
+    ],
+    [
+     "CDC · Disseminated gonococcal infection",
+     "https://www.cdc.gov/std/treatment-guidelines/gonorrhea-adults.htm"
+    ],
+    [
+     "CDC · HAN 00497",
+     "https://www.cdc.gov/han/2023/han00497.html"
     ]
    ],
    "doses": [
@@ -4070,6 +4246,54 @@ globalThis.medCatalog={
      "protocols": [
       "bite-hand"
      ]
+    },
+    {
+     "age": "adult",
+     "route": "PO",
+     "for": [
+      "Не виключено супутній хламідіоз, вагітність виключено",
+      "Chlamydia not excluded, pregnancy excluded"
+     ],
+     "dose": [
+      "100 мг перорально кожні 12 год протягом 7 діб додатково до цефтріаксону.",
+      "100 mg orally every 12 h for 7 days in addition to ceftriaxone."
+     ],
+     "ref": 8,
+     "protocols": [
+      "gonococcal-joint"
+     ]
+    },
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Тяжка інфекція рани Vibrio, початкова терапія",
+      "Severe Vibrio wound infection, initial treatment"
+     ],
+     "dose": [
+      "100 мг в/в інфузійно кожні 12 год із цефтазидимом. Загалом 7–14 діб з урахуванням перорального етапу.",
+      "100 mg by IV infusion every 12 h with ceftazidime. Total 7–14 days including the oral phase."
+     ],
+     "ref": 9,
+     "protocols": [
+      "vibrio-wound"
+     ]
+    },
+    {
+     "age": "adult",
+     "route": "PO",
+     "for": [
+      "Vibrio, стабільний стан і надійне всмоктування",
+      "Vibrio, stable with reliable absorption"
+     ],
+     "dose": [
+      "100 мг перорально кожні 12 год замість в/в доксицикліну. Загальна тривалість 7–14 діб, включно з в/в етапом.",
+      "100 mg orally every 12 h replacing IV doxycycline. Total 7–14 days including IV therapy."
+     ],
+     "ref": 9,
+     "protocols": [
+      "vibrio-wound"
+     ]
     }
    ],
    "keywords": "діабетична стопа цукровий діабет інфекція діабетичної стопи diabetes diabetic foot infection DFI укушена рана укус кисті людини кота собаки зуб кулак human cat dog animal bite hand fight bite clenched fist Eikenella Pasteurella",
@@ -4092,6 +4316,18 @@ globalThis.medCatalog={
      "forms": [
       "Капсули 100 мг. Призначайте з водою у вертикальному положенні для профілактики езофагіту.",
       "100 mg capsules. Administer upright with water to reduce oesophagitis risk."
+     ]
+    },
+    "gonococcal-joint": {
+     "use": [
+      "Лікування можливої супутньої C. trachomatis. Для гонококового артриту потрібен цефтріаксон.",
+      "Treatment of possible concomitant C. trachomatis. Gonococcal arthritis requires ceftriaxone."
+     ]
+    },
+    "vibrio-wound": {
+     "use": [
+      "Лікування активної інфекції Vibrio. Застосовуйте один шлях введення за раз.",
+      "Treatment of active Vibrio infection. Use one administration route at a time."
      ]
     }
    }
@@ -9224,6 +9460,10 @@ globalThis.medCatalog={
     [
      "IWGDF/IDSA · Table 5, duration by site and surgical findings",
      "https://academic.oup.com/view-large/461312701"
+    ],
+    [
+     "NICE NG141 · §§ 1.1–1.4, tables 1 and 3",
+     "https://www.nice.org.uk/guidance/ng141/resources/cellulitis-and-erysipelas-antimicrobial-prescribing-pdf-66141774778309"
     ]
    ],
    "doses": [
@@ -9258,6 +9498,22 @@ globalThis.medCatalog={
      "protocols": [
       "dfo"
      ]
+    },
+    {
+     "age": "adult",
+     "route": "PO",
+     "for": [
+      "Неускладнений негнійний целюліт кінцівки",
+      "Uncomplicated nonpurulent limb cellulitis"
+     ],
+     "dose": [
+      "500 мг перорально кожні 6 год упродовж 5–7 діб. Повторна оцінка через 48–72 год за відсутности поліпшення або негайно при погіршенні.",
+      "500 mg orally every 6 h for 5–7 days. Reassess at 48–72 h if not improving or immediately if worsening."
+     ],
+     "ref": 5,
+     "protocols": [
+      "cellulitis-limb"
+     ]
     }
    ],
    "keywords": "діабетична стопа цукровий діабет інфекція діабетичної стопи diabetes diabetic foot infection DFI діабетична стопа цукровий діабет остеомієліт стопи diabetes diabetic foot osteomyelitis DFO MSSA",
@@ -9280,6 +9536,12 @@ globalThis.medCatalog={
      "use": [
       "Легка інфекція за ймовірної чутливости стрептококів і MSSA. Не діє на MRSA.",
       "Mild infection with likely susceptible streptococci and MSSA. No MRSA activity."
+     ]
+    },
+    "cellulitis-limb": {
+     "use": [
+      "Перший вибір NICE при неускладненій бешисі чи целюліті за відсутности алергії та ризику MRSA.",
+      "NICE first choice for uncomplicated erysipelas or cellulitis without allergy or MRSA risk."
      ]
     }
    }
@@ -10147,7 +10409,8 @@ globalThis.medCatalog={
      "ref": 0,
      "protocols": [
       "gout-flare",
-      "knee-oa"
+      "knee-oa",
+      "hip-oa"
      ]
     }
    ]
@@ -10459,6 +10722,676 @@ globalThis.medCatalog={
       "ponv"
      ]
     }
+   ]
+  },
+  {
+   "id": "salbutamol",
+   "group": "emergency",
+   "keywords": "albuterol β2 K+ crush калій небулайзер",
+   "refs": [
+    [
+     "UK Kidney Association · Hyperkalaemia §§ 14–18, Appendix 4",
+     "https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf"
+    ],
+    [
+     "SmPC · Salbutamol 2 mg/mL §§ 4.3–4.8",
+     "https://www.medicines.org.uk/emc/medicine/36430/spc"
+    ]
+   ],
+   "doses": [
+    {
+     "age": "adult",
+     "route": "Neb",
+     "for": [
+      "Тяжка гіперкаліємія, додатково до інсуліну з глюкозою",
+      "Severe hyperkalaemia alongside insulin and glucose"
+     ],
+     "dose": [
+      "10 мг інгаляційно через небулайзер одноразово. За UKKA діапазон 10–20 мг за сеанс. Оцініть ЧСС, ЕКГ і K⁺ перед подальшими рішеннями.",
+      "10 mg by nebuliser once. UKKA range 10–20 mg per treatment. Reassess heart rate, ECG and K⁺ before further treatment."
+     ],
+     "ref": 0,
+     "protocols": [
+      "crush-k"
+     ]
+    }
+   ],
+   "name": [
+    "Сальбутамол",
+    "Salbutamol"
+   ],
+   "use": [
+    "Додатковий засіб для переміщення калію в клітини при тяжкій гіперкаліємії. Застосування поза зареєстрованим показанням за UKKA. Відповідь варіабельна.",
+    "Adjunctive potassium shift in severe hyperkalaemia. Off-label use per UKKA. Response is variable."
+   ],
+   "forms": [
+    "Для небулайзера 5 мг у 2,5 мл. Вводити лише інгаляційно.",
+    "Nebuliser solution 5 mg in 2.5 mL. Inhalation only."
+   ],
+   "avoid": [
+    "Гіперчутливість. При тахіаритмії чи активній ішемії міокарда зважте кардіальний ризик. Неселективні β-блокатори зменшують ефект.",
+    "Hypersensitivity. Weigh cardiac risk in tachyarrhythmia or active myocardial ischaemia. Non-selective beta blockers attenuate response."
+   ],
+   "organ": [
+    "При нирковій недостатності зберігається ризик рикошетної гіперкаліємії. При тяжкій хворобі печінки уникайте автоматичного повторення.",
+    "Renal failure carries rebound risk. Avoid automatic redosing in severe hepatic disease."
+   ],
+   "watch": [
+    "ЕКГ, ЧСС, калій і глюкоза. При персистентному тахіпное визначте лактат. При парадоксальному бронхоспазмі припиніть інгаляцію.",
+    "Monitor ECG, heart rate, potassium and glucose. Check lactate for persistent tachypnoea. Stop for paradoxical bronchospasm."
+   ]
+  },
+  {
+   "id": "szc",
+   "group": "emergency",
+   "keywords": "Lokelma ZS-9 калій potassium K+ сорбент",
+   "refs": [
+    [
+     "DailyMed · Lokelma §§ 1–2, 5, 7",
+     "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=8833d6e6-33ab-4ea9-b78f-3ec30a904ef8"
+    ],
+    [
+     "UK Kidney Association · Hyperkalaemia §§ 14–18, Appendix 4",
+     "https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf"
+    ]
+   ],
+   "doses": [
+    {
+     "age": "adult",
+     "route": "PO",
+     "for": [
+      "Початкова корекція за інструкцією США поза програмним гемодіалізом",
+      "Initial correction per US label outside maintenance haemodialysis"
+     ],
+     "dose": [
+      "10 г перорально 3 рази на добу до нормалізації K⁺, максимум 48 год у цій фазі. Не затримуйте невідкладну терапію чи діаліз.",
+      "10 g orally 3 times daily until K⁺ normalises, for at most 48 h in this phase. Never delay emergency treatment or dialysis."
+     ],
+     "ref": 0,
+     "protocols": [
+      "crush-k"
+     ]
+    }
+   ],
+   "name": [
+    "Натрію цирконію циклосилікат",
+    "Sodium zirconium cyclosilicate"
+   ],
+   "use": [
+    "Кишкове виведення калію на додаток до негайних заходів. Відстрочена дія виключає монотерапію при загрозі аритмії.",
+    "Gastrointestinal potassium removal alongside immediate measures. Delayed onset precludes sole use for life-threatening hyperkalaemia."
+   ],
+   "forms": [
+    "Пакет 10 г. Розмішати у щонайменше 45 мл води й одразу випити суспензію.",
+    "10 g sachet. Mix in at least 45 mL water and drink the suspension promptly."
+   ],
+   "avoid": [
+    "Уникайте при непрохідності, тяжкому закрепі, каловому завалі й післяопераційній дисмоториці. Інші пероральні ліки розділяйте інтервалом щонайменше 2 год.",
+    "Avoid obstruction, severe constipation, impaction and postoperative dysmotility. Separate other oral drugs by at least 2 h."
+   ],
+   "organ": [
+    "Наведена схема для дорослих поза програмним гемодіалізом. При серцевій, нирковій або печінковій недостатності врахуйте натрієве навантаження.",
+    "This regimen excludes maintenance haemodialysis. Account for sodium load in cardiac, renal or hepatic failure."
+   ],
+   "watch": [
+    "На кожні 5 г припадає близько 400 мг натрію. Контролюйте калій, набряки й баланс рідини. При гіпокаліємії припиніть корекцію.",
+    "Each 5 g contains about 400 mg sodium. Follow potassium, oedema and fluid balance. Stop correction for hypokalaemia."
+   ]
+  },
+  {
+   "id": "oxacillin",
+   "group": "antibiotics",
+   "keywords": "MSSA метицилін чутливий стафілокок антистафілококовий penicillin",
+   "refs": [
+    [
+     "DailyMed · Oxacillin sodium",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9d37aae5-78d6-4b72-832a-7152c3a7068e"
+    ],
+    [
+     "IDSA · Native vertebral osteomyelitis, table 2",
+     "https://academic.oup.com/cid/article/61/6/e26/452579"
+    ],
+    [
+     "IDSA · SSTI, tables 2 and 4",
+     "https://academic.oup.com/cid/article/59/2/e10/2895845"
+    ]
+   ],
+   "doses": [
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Нативний спондилодисцит, MSSA",
+      "Native vertebral osteomyelitis, MSSA"
+     ],
+     "dose": [
+      "2 г кожні 4 год в/в. Загальна тривалість активної терапії 6 тижнів за неускладненого перебігу.",
+      "2 g every 4 h IV. Total active therapy 6 weeks in uncomplicated disease."
+     ],
+     "ref": 1,
+     "protocols": [
+      "native-spine"
+     ]
+    },
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Піоміозит, підтверджений MSSA, нормальний кліренс",
+      "Pyomyositis, confirmed MSSA, normal clearance"
+     ],
+     "dose": [
+      "2 г в/в кожні 4 год. Після дренування й за неускладненого перебігу загальний курс 2–3 тижні включно з пероральним етапом за критеріями IDSA.",
+      "2 g IV every 4 h. With drainage and uncomplicated disease treat for 2–3 weeks total including oral step-down when IDSA criteria are met."
+     ],
+     "ref": 2,
+     "protocols": [
+      "pyomyositis"
+     ]
+    }
+   ],
+   "name": [
+    "Оксацилін",
+    "Oxacillin"
+   ],
+   "use": [
+    "Цільова терапія інвазивної інфекції MSSA. При виявленні MRSA змініть антибіотик.",
+    "Directed therapy of invasive MSSA infection. Change therapy if MRSA is identified."
+   ],
+   "forms": [
+    "Оксацилін натрію для в/в введення. Врахуйте вміст натрію конкретної форми.",
+    "Oxacillin sodium for IV use. Check sodium content of the formulation."
+   ],
+   "avoid": [
+    "Гіперчутливість до пеніцилінів. Після тяжкої шкірної реакції на β-лактами уникайте повторної експозиції до з’ясування причинного препарату.",
+    "Penicillin hypersensitivity. After a severe cutaneous beta-lactam reaction avoid re-exposure pending identification of the culprit."
+   ],
+   "organ": [
+    "При нирковій недостатності розгляньте зменшення дози й контроль концентрацій. Контролюйте трансамінази та білірубін при порушенні функції печінки.",
+    "Consider dose reduction and levels in renal impairment. Monitor transaminases and bilirubin in hepatic dysfunction."
+   ],
+   "watch": [
+    "До початку й серійно перевіряйте формулу крові, креатинін, аналіз сечі й печінкові проби. Гарячка з нейтропенією або ознаками нефриту потребує перегляду препарату.",
+    "Check differential count, creatinine, urinalysis and liver tests at baseline and serially. Fever with neutropenia or nephritis warrants drug review."
+   ],
+   "context": {
+    "pyomyositis": {
+     "use": [
+      "Один із варіантів цільової терапії піоміозиту MSSA після дренування.",
+      "One option for targeted MSSA pyomyositis therapy following drainage."
+     ],
+     "watch": [
+      "Контролюйте формулу крові, функцію нирок, печінкові проби та елімінацію бактеріємії.",
+      "Monitor blood counts, renal function, liver tests and clearance of bacteraemia."
+     ]
+    }
+   }
+  },
+  {
+   "id": "ceftazidime",
+   "group": "antibiotics",
+   "keywords": "Pseudomonas Vibrio синьогнійна морська вода Fortum",
+   "refs": [
+    [
+     "SmPC · Ceftazidime 2 g §§ 4.2–4.8",
+     "https://www.medicines.org.uk/emc/product/101531/smpc"
+    ],
+    [
+     "IDSA · Native vertebral osteomyelitis, table 2",
+     "https://academic.oup.com/cid/article/61/6/e26/452579"
+    ],
+    [
+     "CDC · Vibrio wound infections",
+     "https://www.cdc.gov/vibrio/hcp/clinical-overview/index.html"
+    ]
+   ],
+   "doses": [
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Спондилодисцит, чутлива P. aeruginosa, альтернатива при CrCl >50 мл/хв",
+      "Vertebral osteomyelitis, susceptible P. aeruginosa, alternative at CrCl >50 mL/min"
+     ],
+     "dose": [
+      "2 г кожні 8 год в/в. Загальна тривалість активної терапії 6 тижнів за неускладненого перебігу.",
+      "2 g every 8 h IV. Total active therapy 6 weeks in uncomplicated disease."
+     ],
+     "ref": 1,
+     "protocols": [
+      "native-spine"
+     ]
+    },
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Тяжка інфекція Vibrio, CrCl >50 мл/хв",
+      "Severe Vibrio infection, CrCl >50 mL/min"
+     ],
+     "dose": [
+      "2 г в/в кожні 8 год разом із доксицикліном. Орієнтир для комбінації 7–14 діб із переглядом після санації та посівів.",
+      "2 g IV every 8 h with doxycycline. Plan 7–14 days of combination treatment with review after source control and cultures."
+     ],
+     "ref": 2,
+     "protocols": [
+      "vibrio-wound"
+     ]
+    }
+   ],
+   "name": [
+    "Цефтазидим",
+    "Ceftazidime"
+   ],
+   "use": [
+    "Антисиньогнійний цефалоспорин при доведеній чутливості. При тяжкій інфекції Vibrio застосовуйте разом із доксицикліном.",
+    "Antipseudomonal cephalosporin for susceptible isolates. Combine with doxycycline for severe Vibrio infection."
+   ],
+   "forms": [
+    "Флакон 2 г для в/в ін’єкції або інфузії. Не змішуйте в одній системі з аміноглікозидом.",
+    "2 g vial for IV injection or infusion. Keep separate from aminoglycosides."
+   ],
+   "avoid": [
+    "Алергія на цефалоспорини або тяжка реакція на інший β-лактам. Спектр недостатній для самостійної емпіричної терапії полімікробного некрозу.",
+    "Cephalosporin allergy or severe reaction to another beta-lactam. Insufficient as sole empirical therapy of polymicrobial necrosis."
+   ],
+   "organ": [
+    "Повні дози при CrCl >50 мл/хв. При CrCl 31–50 мл/хв базова підтримувальна доза за інструкцією 1 г кожні 12 год, при 16–30 мл/хв 1 г кожні 24 год. Тяжка інфекція потребує окремої корекції за таблицею та контролю експозиції. При легкій печінковій дисфункції змін немає.",
+    "Full doses at CrCl >50 mL/min. Label maintenance baseline at CrCl 31–50 mL/min is 1 g every 12 h, at 16–30 mL/min 1 g every 24 h. Severe infection requires separate table-based adjustment and exposure review. No change in mild liver dysfunction."
+   ],
+   "watch": [
+    "Контролюйте кліренс щодня при нестабільній функції нирок. Міоклонус, сплутаність або судоми можуть означати накопичення.",
+    "Review clearance daily in unstable renal function. Myoclonus, confusion or seizures may indicate accumulation."
+   ]
+  },
+  {
+   "id": "penicillin-g",
+   "group": "antibiotics",
+   "keywords": "penicillin G бензилпеніцилін натрієва сіль GAS S pyogenes",
+   "refs": [
+    [
+     "DailyMed · Penicillin G sodium",
+     "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?name=PENICILLIN+G+SODIUM&setid=23b6d4a3-b273-4e10-9da9-1376933fdbdf"
+    ],
+    [
+     "IDSA · Native vertebral osteomyelitis, table 2",
+     "https://academic.oup.com/cid/article/61/6/e26/452579"
+    ],
+    [
+     "IDSA · SSTI, tables 2 and 4",
+     "https://academic.oup.com/cid/article/59/2/e10/2895845"
+    ]
+   ],
+   "doses": [
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Спондилодисцит, чутливі β-гемолітичні стрептококи",
+      "Vertebral osteomyelitis, susceptible beta-haemolytic streptococci"
+     ],
+     "dose": [
+      "4 млн одиниць кожні 4 год, разом 24 млн одиниць на добу в/в. Загальна тривалість активної терапії 6 тижнів за неускладненого перебігу.",
+      "4 million units every 4 h, total 24 million units daily IV. Total active therapy 6 weeks in uncomplicated disease."
+     ],
+     "ref": 1,
+     "protocols": [
+      "native-spine"
+     ]
+    },
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Підтверджений GAS-фасціїт, у комбінації, нормальний кліренс",
+      "Confirmed GAS fasciitis, combination, normal clearance"
+     ],
+     "dose": [
+      "4 млн одиниць в/в кожні 4 год, разом 24 млн одиниць на добу з кліндаміцином. До завершення санації, поліпшення й відсутности гарячки 48–72 год за відсутности іншого вогнища.",
+      "4 million units IV every 4 h, total 24 million units daily with clindamycin. Continue until debridement complete, clinical improvement and afebrile for 48–72 h if no other focus."
+     ],
+     "ref": 2,
+     "protocols": [
+      "gas-fasciitis"
+     ]
+    }
+   ],
+   "name": [
+    "Бензилпеніцилін натрію",
+    "Penicillin G sodium"
+   ],
+   "use": [
+    "Чутливі β-гемолітичні стрептококи. При некротизуючому фасціїті групи A комбінуйте з кліндаміцином.",
+    "Susceptible beta-haemolytic streptococci. Combine with clindamycin for group A necrotising fasciitis."
+   ],
+   "forms": [
+    "Водорозчинна натрієва сіль для в/в введення. Бензатинові й прокаїнові форми непридатні для в/в введення.",
+    "Aqueous sodium salt for IV use. Never administer benzathine or procaine formulations IV."
+   ],
+   "avoid": [
+    "Гіперчутливість до пеніцилінів. Перевірте алергологічний анамнез і допустиме надходження натрію.",
+    "Penicillin hypersensitivity. Review allergic reactions and sodium allowance."
+   ],
+   "organ": [
+    "Зменшіть підтримувальну дозу при тяжкій нирковій недостатності за інструкцією, особливо при супутній печінковій дисфункції. В 1 млн одиниць міститься 1,68 мЕкв натрію.",
+    "Reduce maintenance dosing per label for severe renal impairment, especially with concurrent hepatic dysfunction. Each 1 million units contains 1.68 mEq sodium."
+   ],
+   "watch": [
+    "Креатинін, натрій, калій, формула крові. При високих дозах і зниженому кліренсі оцініть ризик енцефалопатії та судом.",
+    "Follow creatinine, sodium, potassium and differential count. Assess encephalopathy and seizure risk with high doses and reduced clearance."
+   ]
+  },
+  {
+   "id": "ertapenem",
+   "group": "antibiotics",
+   "keywords": "ESBL Enterobacterales Invanz карбапенем БЛРС",
+   "refs": [
+    [
+     "DailyMed · Ertapenem §§ 2, 4, 5, 7",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5b050245-aa03-4e28-e063-6394a90aeabc"
+    ],
+    [
+     "IDSA · Native vertebral osteomyelitis, table 2",
+     "https://academic.oup.com/cid/article/61/6/e26/452579"
+    ],
+    [
+     "IDSA · Antimicrobial resistance guidance, ESBL-E",
+     "https://www.idsociety.org/practice-guideline/amr-guidance"
+    ]
+   ],
+   "doses": [
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Спондилодисцит, чутливі Enterobacterales, стабільний стан, CrCl >30 мл/хв",
+      "Vertebral osteomyelitis, susceptible Enterobacterales, stable patient, CrCl >30 mL/min"
+     ],
+     "dose": [
+      "1 г за 30 хв кожні 24 год в/в. Загальна тривалість активної терапії 6 тижнів за неускладненого перебігу.",
+      "1 g over 30 min every 24 h IV. Total active therapy 6 weeks in uncomplicated disease."
+     ],
+     "ref": 1,
+     "protocols": [
+      "native-spine"
+     ]
+    }
+   ],
+   "name": [
+    "Ертапенем",
+    "Ertapenem"
+   ],
+   "use": [
+    "Цільова опція для чутливих Enterobacterales за потреби в карбапенемі. Не покриває Pseudomonas, Acinetobacter та ентерококи.",
+    "Directed option for susceptible Enterobacterales when a carbapenem is warranted. Lacks reliable activity against Pseudomonas, Acinetobacter and enterococci."
+   ],
+   "forms": [
+    "В/в інфузія за 30 хв. Не використовуйте розчини глюкози для розведення.",
+    "IV infusion over 30 min. Avoid glucose-containing diluents."
+   ],
+   "avoid": [
+    "Гіперчутливість до карбапенемів, анафілаксія на β-лактами. Уникайте поєднання з вальпроатом через ризик втрати контролю судом. За критичного стану або гіпоальбумінемії при інвазивній інфекції БЛРС оберіть меропенем або іміпенем за чутливістю.",
+    "Carbapenem hypersensitivity or anaphylaxis to beta-lactams. Avoid valproate coadministration because seizure control may be lost. In critical illness or hypoalbuminaemia with invasive ESBL infection favour susceptible meropenem or imipenem."
+   ],
+   "organ": [
+    "При CrCl ≤30 мл/хв поза діалізом за інструкцією США 500 мг в/в кожні 24 год. Для гемодіалізу звірте час процедури й потребу в додатковій дозі. Даних при печінковій недостатності мало.",
+    "At CrCl ≤30 mL/min off dialysis the US label specifies 500 mg IV every 24 h. Check haemodialysis timing and need for supplementation. Hepatic data are limited."
+   ],
+   "watch": [
+    "Контролюйте функцію нирок і неврологічний статус. Подовжений курс при остеомієліті виходить за межі зареєстрованої тривалости в/в застосування, потрібен серійний контроль крові й печінкових проб.",
+    "Monitor renal function and neurological status. Extended osteomyelitis therapy exceeds labelled IV duration and warrants serial blood counts and liver tests."
+   ]
+  },
+  {
+   "id": "penicillin-v",
+   "group": "antibiotics",
+   "keywords": "penicillin V pen V пеніцилін V бешиха erysipelas",
+   "refs": [
+    [
+     "SmPC · Phenoxymethylpenicillin 250 mg",
+     "https://www.medicines.org.uk/emc/product/10628/smpc"
+    ],
+    [
+     "NICE NG141 · §§ 1.1–1.4, tables 1 and 3",
+     "https://www.nice.org.uk/guidance/ng141/resources/cellulitis-and-erysipelas-antimicrobial-prescribing-pdf-66141774778309"
+    ]
+   ],
+   "doses": [
+    {
+     "age": "adult",
+     "route": "PO",
+     "for": [
+      "Вторинна профілактика, перший вибір",
+      "Secondary prevention, first choice"
+     ],
+     "dose": [
+      "250 мг перорально кожні 12 год. Пробний курс із переглядом не пізніше 6 місяців та щонайменше кожні 6 місяців надалі. При рецидиві негайно перегляньте тактику.",
+      "250 mg orally every 12 h. Trial with review by 6 months and at least every 6 months thereafter. Reassess immediately for breakthrough infection."
+     ],
+     "ref": 1,
+     "protocols": [
+      "cellulitis-prevention"
+     ]
+    }
+   ],
+   "name": [
+    "Феноксиметилпеніцилін",
+    "Phenoxymethylpenicillin"
+   ],
+   "use": [
+    "Пробна вторинна профілактика рецидивів бешихи або негнійного целюліту у відібраних дорослих після лікування гострого епізоду.",
+    "Trial of secondary prevention in selected adults with recurrent erysipelas or nonpurulent cellulitis after acute treatment."
+   ],
+   "forms": [
+    "Таблетка 250 мг. Приймати за 30 хв до їди або через 2 год після.",
+    "250 mg tablet. Take 30 min before or 2 h after food."
+   ],
+   "avoid": [
+    "Гіперчутливість до пеніцилінів. Перевірте взаємодії з метотрексатом та антикоагулянтами. При блюванні або мальабсорбції експозиція ненадійна.",
+    "Penicillin hypersensitivity. Review methotrexate and anticoagulant interactions. Exposure is unreliable with vomiting or malabsorption."
+   ],
+   "organ": [
+    "За вираженої ниркової недостатности перегляньте інтервал та вміст калію конкретної солі. При поєднаній печінковій і нирковій дисфункції контролюйте накопичення.",
+    "Review interval and formulation potassium in marked renal impairment. Assess for accumulation with combined liver and kidney dysfunction."
+   ],
+   "watch": [
+    "Фіксуйте кількість рецидивів, діарею й висип. При тривалому застосуванні контролюйте формулу крові, ниркові та печінкові проби.",
+    "Track recurrence frequency, diarrhoea and rash. Monitor blood counts, kidney and liver tests in prolonged use."
+   ]
+  },
+  {
+   "id": "erythromycin",
+   "group": "antibiotics",
+   "keywords": "macrolide еритроміцин бешиха prophylaxis penicillin allergy",
+   "refs": [
+    [
+     "SmPC · Erythrocin 250 §§ 4.3–4.8",
+     "https://www.medicines.org.uk/emc/medicine/20127/spc"
+    ],
+    [
+     "NICE NG141 · §§ 1.1–1.4, tables 1 and 3",
+     "https://www.nice.org.uk/guidance/ng141/resources/cellulitis-and-erysipelas-antimicrobial-prescribing-pdf-66141774778309"
+    ]
+   ],
+   "doses": [
+    {
+     "age": "adult",
+     "route": "PO",
+     "for": [
+      "Вторинна профілактика при алергії на пеніцилін",
+      "Secondary prevention in penicillin allergy"
+     ],
+     "dose": [
+      "250 мг перорально кожні 12 год. Пробний курс із переглядом не пізніше 6 місяців та щонайменше кожні 6 місяців надалі. При рецидиві негайно перегляньте тактику.",
+      "250 mg orally every 12 h. Trial with review by 6 months and at least every 6 months thereafter. Reassess immediately for breakthrough infection."
+     ],
+     "ref": 1,
+     "protocols": [
+      "cellulitis-prevention"
+     ]
+    }
+   ],
+   "name": [
+    "Еритроміцин",
+    "Erythromycin"
+   ],
+   "use": [
+    "Альтернатива при алергії на пеніцилін для профілактики рецидивів целюліту. Перевірте ризик подовження QT і взаємодії.",
+    "Alternative in penicillin allergy for recurrent cellulitis prevention. Review QT risk and interactions."
+   ],
+   "forms": [
+    "Еритроміцин 250 мг у таблетці для приймання всередину.",
+    "Erythromycin 250 mg oral tablet."
+   ],
+   "avoid": [
+    "Алергія на макроліди, подовжений QT, шлуночкові аритмії, гіпокаліємія чи гіпомагніємія. Протипоказані симвастатин, амісульприд, домперидон, ерготамін та інші комбінації за розділом 4.3 інструкції.",
+    "Macrolide allergy, prolonged QT, ventricular arrhythmia, hypokalaemia or hypomagnesaemia. Simvastatin, amisulpride, domperidone, ergotamine and other combinations in label section 4.3 are contraindicated."
+   ],
+   "organ": [
+    "При дисфункції печінки зважте ризик холестазу. При тяжкій нирковій недостатності перевірте ризик ототоксичности та взаємодії, зокрема з колхіцином.",
+    "Assess cholestasis risk in hepatic dysfunction. In severe renal impairment check ototoxicity risk and interactions, particularly colchicine."
+   ],
+   "watch": [
+    "До початку перевірте супутні препарати, калій і магній, за чинників ризику виконайте ЕКГ. Контролюйте МНВ при варфарині та печінкові проби.",
+    "Check interacting medicines, potassium and magnesium before starting and obtain ECG for risk factors. Monitor INR with warfarin and liver tests."
+   ]
+  },
+  {
+   "id": "aceclofenac",
+   "group": "pain",
+   "keywords": "НПЗП NSAID Preservex коксартроз hip osteoarthritis",
+   "refs": [
+    [
+     "SmPC · Preservex §§ 4.1–4.8",
+     "https://www.medicines.org.uk/emc/medicine/21972/spc"
+    ],
+    [
+     "NICE NG226 · §§ 1.3–1.6",
+     "https://www.nice.org.uk/guidance/ng226/resources/osteoarthritis-in-over-16s-diagnosis-and-management-pdf-66143839026373"
+    ],
+    [
+     "MHRA · Systemic NSAIDs and pregnancy",
+     "https://www.gov.uk/drug-safety-update/non-steroidal-anti-inflammatory-drugs-nsaids-potential-risks-following-prolonged-use-after-20-weeks-of-pregnancy"
+    ]
+   ],
+   "doses": [
+    {
+     "age": "adult",
+     "route": "PO",
+     "for": [
+      "Коксартроз за збереженої функції нирок і печінки",
+      "Hip osteoarthritis with preserved renal and liver function"
+     ],
+     "dose": [
+      "100 мг перорально вранці та ввечері, максимум 200 мг/добу. Найкоротший ефективний курс до відновлення переносимости вправ. При відсутності функціонального ефекту або токсичності скасуйте.",
+      "100 mg orally morning and evening, maximum 200 mg/day. Shortest effective course to restore exercise tolerance. Stop for absent functional benefit or toxicity."
+     ],
+     "ref": 0,
+     "protocols": [
+      "hip-oa"
+     ]
+    }
+   ],
+   "name": [
+    "Ацеклофенак",
+    "Aceclofenac"
+   ],
+   "use": [
+    "Симптоматичне лікування остеоартрозу за недостатнього ефекту немедикаментозних заходів. Застосовуйте мінімальний ефективний курс.",
+    "Symptomatic osteoarthritis treatment when nonpharmacological measures are insufficient. Use the shortest effective course."
+   ],
+   "forms": [
+    "Таблетка 100 мг. Приймати з водою під час або після їди.",
+    "100 mg tablet. Take with water during or after food."
+   ],
+   "avoid": [
+    "Алергія або бронхоспазм на НПЗП, активна чи рецидивна виразка, кровотеча, пов’язана з НПЗП перфорація, коагулопатія, ІХС, периферична чи цереброваскулярна хвороба, СН NYHA II–IV, останній триместр вагітности. Уникайте інших НПЗП.",
+    "NSAID allergy or bronchospasm, active or recurrent ulcer, bleeding, prior NSAID perforation, bleeding disorder, ischaemic heart disease, peripheral or cerebrovascular disease, NYHA II–IV heart failure, final trimester. Avoid other NSAIDs."
+   ],
+   "organ": [
+    "Протипоказаний при нирковій або печінковій недостатності. При легкому порушенні функції печінки без недостатности рекомендована початкова доза 100 мг на добу. Уникайте при дегідратації.",
+    "Contraindicated in renal or hepatic failure. For mild hepatic impairment without failure the suggested starting dose is 100 mg daily. Avoid dehydration."
+   ],
+   "watch": [
+    "Перевірте АТ, креатинін, калій, гемоглобін, антикоагулянти, діуретики та блокатори РААС. При мелені, набряках або олігурії припиніть і оцініть ускладнення.",
+    "Check BP, creatinine, potassium, haemoglobin, anticoagulants, diuretics and RAAS inhibitors. Stop and assess for melaena, oedema or oliguria."
+   ]
+  },
+  {
+   "id": "dexketoprofen",
+   "group": "pain",
+   "keywords": "НПЗП Keral dexketoprofen trometamol sprain розтягнення",
+   "refs": [
+    [
+     "SmPC · Keral §§ 4.1–4.8",
+     "https://www.medicines.org.uk/emc/product/159/smpc"
+    ],
+    [
+     "ACP / AAFP · Acute non-low-back musculoskeletal pain",
+     "https://www.acponline.org/acp-newsroom/acp-aafp-release-new-guideline-for-treatment-of-non-low-back-pain-from-musculoskeletal-injuries-in"
+    ],
+    [
+     "MHRA · Systemic NSAIDs and pregnancy",
+     "https://www.gov.uk/drug-safety-update/non-steroidal-anti-inflammatory-drugs-nsaids-potential-risks-following-prolonged-use-after-20-weeks-of-pregnancy"
+    ]
+   ],
+   "doses": [
+    {
+     "age": "adult",
+     "route": "PO",
+     "for": [
+      "Дорослі молодого й середнього віку, CrCl ≥90 мл/хв і нормальна функція печінки",
+      "Non-elderly adults, CrCl ≥90 mL/min and normal liver function"
+     ],
+     "dose": [
+      "25 мг перорально кожні 8 год за потреби, максимум 75 мг/добу. Лише на період гострих симптомів, припиніть після досягнення функціональної мети.",
+      "25 mg orally every 8 h as needed, maximum 75 mg/day. Limit to acute symptoms and stop once the functional goal is met."
+     ],
+     "ref": 0,
+     "protocols": [
+      "acute-soft-pain"
+     ]
+    },
+    {
+     "age": "adult",
+     "route": "PO",
+     "for": [
+      "Початкова знижена доза в літньому віці, при CrCl 60–89 мл/хв або легкій чи помірній дисфункції печінки",
+      "Reduced starting dose for older adults, CrCl 60–89 mL/min or mild to moderate liver impairment"
+     ],
+     "dose": [
+      "12,5 мг перорально кожні 6 год за потреби, початкова межа 50 мг/добу. Лише на період гострих симптомів. При CrCl ≤59 мл/хв не застосовуйте.",
+      "12.5 mg orally every 6 h as needed, initial limit 50 mg/day. Limit to acute symptoms. Do not use at CrCl ≤59 mL/min."
+     ],
+     "ref": 0,
+     "protocols": [
+      "acute-soft-pain"
+     ]
+    }
+   ],
+   "name": [
+    "Декскетопрофен",
+    "Dexketoprofen"
+   ],
+   "use": [
+    "Короткочасне лікування гострого легкого або помірного м’язово-скелетного болю в дорослих, якщо місцева терапія недостатня.",
+    "Short-term treatment of mild to moderate acute musculoskeletal pain in adults if topical therapy is insufficient."
+   ],
+   "forms": [
+    "Подільна таблетка 25 мг декскетопрофену у формі трометамолу. Дозу вказано за декскетопрофеном.",
+    "Scored tablet containing 25 mg dexketoprofen as trometamol. Doses refer to dexketoprofen."
+   ],
+   "avoid": [
+    "Гіперчутливість до НПЗП, фототоксичність на кетопрофен чи фібрати, виразка або ШКТ-кровотеча в анамнезі, хронічна диспепсія, хвороба Крона, виразковий коліт, коагулопатія, тяжка СН чи дегідратація, останній триместр вагітности і лактація.",
+    "NSAID hypersensitivity, ketoprofen or fibrate phototoxicity, previous ulcer or GI bleeding, chronic dyspepsia, Crohn disease, ulcerative colitis, bleeding disorder, severe heart failure or dehydration, final trimester and lactation."
+   ],
+   "organ": [
+    "При CrCl 60–89 мл/хв, легкій або помірній печінковій дисфункції початкова межа 50 мг/добу. При CrCl ≤59 мл/хв або тяжкій печінковій дисфункції протипоказаний.",
+    "At CrCl 60–89 mL/min or mild to moderate hepatic dysfunction initial limit 50 mg/day. Contraindicated at CrCl ≤59 mL/min or severe hepatic impairment."
+   ],
+   "watch": [
+    "Оцініть кровотечу, діурез, АТ і взаємодії з антикоагулянтами, літієм та метотрексатом. Не поєднуйте з іншими НПЗП.",
+    "Check bleeding, urine output, BP and interactions with anticoagulants, lithium and methotrexate. Avoid concomitant NSAIDs."
    ]
   }
  ],
@@ -13449,6 +14382,777 @@ globalThis.medCatalog={
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db16d6b9-3b89-431d-97f9-9b4a8300e913"
     ]
    ]
+  },
+  {
+   "id": "crush-k",
+   "title": [
+    "Тяжка гіперкаліємія після розчавлення",
+    "Severe hyperkalaemia after crush injury"
+   ],
+   "scope": [
+    "Дорослі з K⁺ ≥6,5 ммоль/л після розчавлення чи реперфузії. Потрібні кардіомонітор і контроль глікемії.",
+    "Adults with K⁺ ≥6.5 mmol/L after crush or reperfusion. Requires continuous cardiac and serial glucose monitoring."
+   ],
+   "alert": [
+    "Збережена ЕКГ не виключає раптової аритмії. Кальцій стабілізує мембрану без зниження K⁺. Розпочніть корекцію калію паралельно.",
+    "A normal ECG does not exclude sudden arrhythmia. Calcium stabilises the membrane without lowering K⁺. Start potassium treatment in parallel."
+   ],
+   "steps": [
+    [
+     "Запишіть ЕКГ у 12 відведеннях. Визначте глюкозу, кислотно-лужний стан, креатинін і діурез. За підозри на гемоліз негайно повторіть забір, не затримуючи лікування за токсичних змін ЕКГ.",
+     "Obtain a 12-lead ECG. Check glucose, acid–base status, creatinine and urine output. If haemolysis is possible redraw immediately without delaying treatment of toxic ECG changes."
+    ],
+    [
+     "При токсичних змінах ЕКГ поза періарештом введіть 30 мл 10% кальцію глюконату в/в за 10 хв. У періарешті використайте натомість 10 мл 10% кальцію хлориду в/в за 5 хв через надійний доступ. Перевірте ЕКГ, при збереженні змін через 5 хв розгляньте повтор дози.",
+     "For toxic ECG changes outside peri-arrest give 30 mL of 10% calcium gluconate IV over 10 min. In peri-arrest use 10 mL of 10% calcium chloride IV over 5 min instead via secure access. Reassess ECG and consider another dose if toxicity persists after 5 min."
+    ],
+    [
+     "Скоригуйте наявну гіпоглікемію. За схемою UKKA наберіть інсуліновим шприцом 10 одиниць розчинного людського інсуліну короткої дії, незалежно перевірте дозу. Змішайте з 25 г глюкози у 50 мл 50% розчину. Введіть суміш в/в одноразово за 5–15 хв у велику вену під наглядом за місцем інфузії.",
+     "Correct existing hypoglycaemia. Per UKKA draw up 10 units of soluble regular human insulin with an insulin syringe and independently double-check. Mix with 25 g glucose in 50 mL of 50% solution. Give the mixture IV once over 5–15 min into a large vein with site surveillance."
+    ],
+    [
+     "Якщо вихідна глікемія <7 ммоль/л, після суміші додайте 10% глюкозу в/в зі швидкістю 50 мл/год упродовж 5 год. Контролюйте глюкозу на 0, 30, 60, 90, 120, 180, 240, 300 і 360-й хвилинах. Лікуйте гіпоглікемію негайно.",
+     "For baseline glucose <7 mmol/L follow the mixture with 10% glucose IV at 50 mL/h for 5 h. Check glucose at 0, 30, 60, 90, 120, 180, 240, 300 and 360 minutes. Treat hypoglycaemia immediately."
+    ],
+    [
+     "Додайте небулізований сальбутамол. Для виведення калію за збереженої моторики й безпечного ковтання розгляньте натрію цирконію циклосилікат. Припиніть надходження калію з ліками.",
+     "Add nebulised salbutamol. For removal consider sodium zirconium cyclosilicate with intact transit and safe swallowing. Stop exogenous potassium medications."
+    ],
+    [
+     "Повторіть K⁺ через 1, 2, 4, 6 і 24 год та раніше при погіршенні. Негайно залучіть нефролога й інтенсивіста при анурії, рефрактерній гіперкаліємії або триваючому розпаді м’язів. У пацієнта на гемодіалізі терміново організуйте діаліз.",
+     "Repeat K⁺ at 1, 2, 4, 6 and 24 h and earlier if deteriorating. Involve nephrology and critical care immediately for anuria, refractory hyperkalaemia or ongoing myonecrosis. Arrange urgent dialysis for patients on haemodialysis."
+    ]
+   ],
+   "drugs": [
+    "salbutamol",
+    "szc"
+   ],
+   "refs": [
+    [
+     "UK Kidney Association · Hyperkalaemia §§ 14–18, Appendix 4",
+     "https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf"
+    ],
+    [
+     "SmPC · Calcium gluconate 10% §§ 4.2–4.5",
+     "https://www.medicines.org.uk/emc/medicine/43985/spc"
+    ],
+    [
+     "DailyMed · Lokelma §§ 1–2, 5, 7",
+     "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=8833d6e6-33ab-4ea9-b78f-3ec30a904ef8"
+    ],
+    [
+     "SmPC · Salbutamol 2 mg/mL §§ 4.3–4.8",
+     "https://www.medicines.org.uk/emc/medicine/36430/spc"
+    ]
+   ],
+   "keywords": "гіперкаліємія краш рабдоміоліз розчавлення калій ECG potassium crush hyperkalemia hyperkalaemia K+ ECG AKI insulin інсулін",
+   "minMonths": 216
+  },
+  {
+   "id": "native-spine",
+   "title": [
+    "Спондилодисцит без імплантатів",
+    "Native vertebral osteomyelitis"
+   ],
+   "scope": [
+    "Дорослі з новим локальним болем у хребті та гарячкою, підвищеним СРБ або бактеріємією. Нижче наведено цільові схеми для піогенної інфекції.",
+    "Adults with new focal spinal pain plus fever, raised CRP or bacteraemia. Regimens below target pyogenic disease."
+   ],
+   "alert": [
+    "Новий парез, дисфункція сфінктерів, компресія нервових структур або септичний шок потребують термінової оцінки спінальною бригадою. Не чекайте планової біопсії.",
+    "New weakness, sphincter dysfunction, neural compression or septic shock requires emergency spine assessment. Do not await elective biopsy."
+   ],
+   "steps": [
+    [
+     "Задокументуйте моторний і чутливий рівень, функцію тазових органів та ознаки ендокардиту. Візьміть 2 комплекти гемокультур, СРБ і ШОЕ.",
+     "Document motor and sensory level, pelvic organ function and signs of endocarditis. Obtain 2 blood culture sets, CRP and ESR."
+    ],
+    [
+     "Виконайте МРТ ураженого відділу. Оцініть епідуральний простір, паравертебральні колекції й нестабільність. За недоступности МРТ розгляньте КТ для оцінки кістки й біопсії, при дефіциті негайно організуйте переведення.",
+     "Obtain MRI of the symptomatic region. Assess epidural extension, paravertebral collections and instability. If MRI is unavailable consider CT for bone assessment and biopsy. Transfer urgently for neurological deficits."
+    ],
+    [
+     "Якщо гемодинаміка й неврологічний статус стабільні, за негативних гемокультур отримайте матеріал диска або замикальної пластинки для посіву й гістології до антибіотиків. При бактеріємії S. aureus із типовою МРТ біопсія переважно зайва.",
+     "If haemodynamically and neurologically stable with negative blood cultures, obtain disc or endplate culture and histology before antibiotics. S. aureus bacteraemia with compatible MRI generally obviates biopsy."
+    ],
+    [
+     "При сепсисі чи прогресуванні дефіциту одночасно розпочніть емпіричне покриття MRSA, стрептококів і аеробних грамнегативних бактерій та організуйте забір тканин. За компресії з дефіцитом терміново декомпресуйте.",
+     "With sepsis or progressive deficit start empirical MRSA, streptococcal and aerobic Gram-negative coverage while obtaining tissue. Compression with deficit requires urgent decompression."
+    ],
+    [
+     "Після ідентифікації збудника оберіть один активний режим. Для більшости бактеріальних випадків загалом 6 тижнів в/в або з переходом на активний високобіодоступний пероральний препарат. При нестабільності, деформації, персистентній бактеріємії чи наростанні болю перегляньте показання до санації та фіксації.",
+     "Select one active regimen after identification. Most bacterial cases need 6 weeks total IV or with a switch to an active highly bioavailable oral agent. Reassess debridement and stabilisation for instability, deformity, persistent bacteraemia or worsening pain."
+    ],
+    [
+     "Через 4 тижні зіставте СРБ або ШОЕ з болем і неврологічною динамікою. При поліпшенні контрольна МРТ рутинно не потрібна. За невдачі повторіть МРТ з оцінкою м’яких тканин і перегляньте посіви.",
+     "At 4 weeks interpret CRP or ESR with pain and neurological trends. Omit routine MRI when improving. For poor response repeat MRI focusing on soft tissues and reassess cultures."
+    ]
+   ],
+   "drugs": [
+    "oxacillin",
+    "cefazolin",
+    "penicillin-g",
+    "ceftriaxone",
+    "cefepime",
+    "ceftazidime",
+    "ertapenem"
+   ],
+   "refs": [
+    [
+     "IDSA · Native vertebral osteomyelitis §§ III–XIII",
+     "https://www.idsociety.org/practice-guideline/vertebral-osteomyelitis/"
+    ],
+    [
+     "IDSA · Native vertebral osteomyelitis, table 2",
+     "https://academic.oup.com/cid/article/61/6/e26/452579"
+    ],
+    [
+     "IDSA · Antimicrobial resistance guidance, ESBL-E",
+     "https://www.idsociety.org/practice-guideline/amr-guidance"
+    ]
+   ],
+   "keywords": "спондилодисцит остеомієліт хребта дисцит spinal vertebral osteomyelitis discitis NVO epidural abscess",
+   "minMonths": 216
+  },
+  {
+   "id": "gas-fasciitis",
+   "title": [
+    "Стрептококовий некротизуючий фасціїт",
+    "Group A streptococcal necrotising fasciitis"
+   ],
+   "scope": [
+    "Дорослі з підтвердженою інвазивною інфекцією S. pyogenes. Перехід від емпіричної терапії до цільової.",
+    "Adults with confirmed invasive S. pyogenes. Transition from empirical to directed therapy."
+   ],
+   "alert": [
+    "Антибіотики без висічення нежиттєздатних тканин не зупиняють некроз. При підозрі на змішану флору збережіть широке емпіричне покриття.",
+    "Antibiotics alone cannot control necrosis. Maintain broad empirical coverage while polymicrobial infection remains possible."
+   ],
+   "steps": [
+    [
+     "Розпочніть стабілізацію одночасно з активацією операційної. За клінічної підозри негайно виконайте ревізію фасції незалежно від LRINEC.",
+     "Resuscitate and activate theatre in parallel. Explore fascia immediately on clinical suspicion regardless of LRINEC."
+    ],
+    [
+     "Візьміть гемокультури й глибокі зразки на межі некрозу. Простежте всі уражені фасціяльні простори, висічіть некроз і задокументуйте межі сумнівної життєздатности.",
+     "Obtain blood cultures and deep advancing-edge specimens. Explore all involved planes, excise necrosis and map tissue of uncertain viability."
+    ],
+    [
+     "За підтвердженої моноінфекції поєднайте бензилпеніцилін із кліндаміцином. Звірте чутливість до кліндаміцину. За резистентности терміново перегляньте антитоксинову складову з інфекціоністом.",
+     "For confirmed monomicrobial disease combine penicillin G with clindamycin. Verify clindamycin susceptibility. For resistance urgently reassess the toxin-suppressive component with infectious diseases."
+    ],
+    [
+     "Заплануйте повторну ревізію в межах 24 год, раніше за поширення некрозу, наростання лактату або потреби у вазопресорах. Повторюйте щодня до повної санації.",
+     "Plan a relook within 24 h and earlier for spreading necrosis, rising lactate or escalating vasopressors. Reassess operatively daily until clearance."
+    ],
+    [
+     "Відстежуйте шок, функцію нирок, печінки й коагуляцію. При гіпотензії з поліорганною дисфункцією оцініть стрептококовий токсичний шок.",
+     "Trend shock, renal and hepatic function and coagulation. Assess for streptococcal toxic shock with hypotension and multiorgan dysfunction."
+    ],
+    [
+     "Щодня переглядайте потребу в комбінації. Курс завершуйте, коли нове висічення вже не потрібне, є клінічне поліпшення й немає гарячки 48–72 год. Для бактеріємії або остеомієліту встановіть окрему тривалість.",
+     "Review combination therapy daily. End treatment when debridement is complete, clinical improvement is evident and fever has resolved for 48–72 h. Set a separate duration for bacteraemia or osteomyelitis."
+    ]
+   ],
+   "drugs": [
+    "penicillin-g",
+    "clindamycin"
+   ],
+   "refs": [
+    [
+     "IDSA · SSTI §§ VIII–IX",
+     "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
+    ],
+    [
+     "IDSA · SSTI, tables 2 and 4",
+     "https://academic.oup.com/cid/article/59/2/e10/2895845"
+    ],
+    [
+     "CDC · Type II necrotizing fasciitis",
+     "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/necrotizing-fasciitis.html"
+    ]
+   ],
+   "keywords": "GAS NSTI фасціїт стрептокок токсичний шок Streptococcus pyogenes necrotizing fasciitis",
+   "minMonths": 216
+  },
+  {
+   "id": "gonococcal-joint",
+   "title": [
+    "Гонококовий артрит",
+    "Gonococcal arthritis"
+   ],
+   "scope": [
+    "Невагітні дорослі з дисемінованою гонококовою інфекцією й артритом або синдромом артриту-дерматиту.",
+    "Nonpregnant adults with disseminated gonococcal infection and arthritis or arthritis–dermatitis syndrome."
+   ],
+   "alert": [
+    "Одноразової схеми для локальної гонореї недостатньо. Менінгіт і ендокардит потребують окремих доз та тривалости.",
+    "Single-dose mucosal treatment is inadequate. Meningitis and endocarditis require separate dosing and duration."
+   ],
+   "steps": [
+    [
+     "Шукайте асиметричну поліартралгію, теносиновіт, акральні пустули або олігоартрит. Сечостатеві симптоми можуть бути відсутні.",
+     "Look for asymmetric polyarthralgia, tenosynovitis, acral pustules or oligoarthritis. Genitourinary symptoms may be absent."
+    ],
+    [
+     "Госпіталізуйте для початкової терапії. Перевірте менінгеальні ознаки й новий серцевий шум. Візьміть кров і синовіальну рідину на посів, виконайте мікроскопію та цитоз.",
+     "Admit for initial therapy. Assess meningism and new cardiac murmur. Culture blood and synovial fluid and request joint fluid microscopy and cell count."
+    ],
+    [
+     "Виконайте ампліфікаційні тести й посіви з усіх ділянок статевого контакту. Дослідіть матеріал із вогнищ дисемінації. Для кожного ізоляту визначте чутливість.",
+     "Obtain nucleic acid tests and cultures from all exposed mucosal sites. Sample disseminated lesions. Test every isolate for antimicrobial susceptibility."
+    ],
+    [
+     "При гнійному випоті організуйте евакуацію й повторну оцінку потреби в артроскопічній санації. Поки стафілококова інфекція ймовірна, збережіть відповідне емпіричне покриття.",
+     "Arrange drainage of a purulent effusion and reassess need for arthroscopic clearance. Retain empirical staphylococcal coverage while this remains plausible."
+    ],
+    [
+     "Розпочніть цефтріаксон. Якщо хламідійну інфекцію не виключено, додайте доксициклін. За синдрому артриту-дерматиту через 24–48 год після істотного поліпшення можливий пероральний етап лише за даними чутливости.",
+     "Start ceftriaxone. Add doxycycline if chlamydia has not been excluded. In arthritis–dermatitis syndrome consider oral step-down only on susceptibility results 24–48 h after substantial improvement."
+    ],
+    [
+     "Перевірте ВІЛ, сифіліс і хламідіоз. Організуйте обстеження й лікування партнерів за попередні 60 днів та повторний тест на гонорею через 3 місяці.",
+     "Test for HIV, syphilis and chlamydia. Arrange assessment and treatment of partners from the preceding 60 days and repeat gonorrhoea testing in 3 months."
+    ]
+   ],
+   "drugs": [
+    "ceftriaxone",
+    "doxycycline"
+   ],
+   "refs": [
+    [
+     "CDC · Disseminated gonococcal infection",
+     "https://www.cdc.gov/std/treatment-guidelines/gonorrhea-adults.htm"
+    ],
+    [
+     "CDC · Chlamydial infections",
+     "https://www.cdc.gov/std/treatment-guidelines/chlamydia.htm"
+    ]
+   ],
+   "keywords": "гонорея теносиновіт гонокок DGI gonorrhea gonorrhoea arthritis dermatitis tenosynovitis",
+   "minMonths": 216
+  },
+  {
+   "id": "vibrio-wound",
+   "title": [
+    "Інфекція рани Vibrio vulnificus",
+    "Vibrio vulnificus wound infection"
+   ],
+   "scope": [
+    "Дорослі з інфікованою раною після контакту із солоною або солонуватою водою, сирими морепродуктами чи їхнім соком.",
+    "Adults with wound infection after exposure to salt or brackish water, raw seafood or its juices."
+   ],
+   "alert": [
+    "Геморагічні були, швидке поширення болю або шок потребують негайних антибіотиків та операційної ревізії. Особливо високий ризик при цирозі.",
+    "Haemorrhagic bullae, rapidly extending pain or shock demand immediate antibiotics and surgical exploration. Cirrhosis confers particularly high risk."
+   ],
+   "steps": [
+    [
+     "Уточніть час експозиції, локалізацію рани, захворювання печінки, діабет та імуносупресію. Позначте межі еритеми й час огляду.",
+     "Establish timing of exposure, wound location, liver disease, diabetes and immunosuppression. Mark erythema margins and examination time."
+    ],
+    [
+     "Візьміть вміст бул або зразок рани на посів. При гарячці, булах або сепсисі додайте гемокультури. Повідомте лабораторії про морську експозицію.",
+     "Culture bullous fluid or the wound. Add blood cultures for fever, bullae or sepsis. Notify the laboratory of marine exposure."
+    ],
+    [
+     "Не очікуйте посівів. Поєднайте доксициклін із цефтазидимом. За можливої змішаної некротизуючої інфекції забезпечте також покриття MRSA та анаеробів без дублювання β-лактамів.",
+     "Start doxycycline plus ceftazidime before cultures return. If mixed necrotising infection is possible also cover MRSA and anaerobes without duplicating beta-lactams."
+    ],
+    [
+     "При ревізії видаліть сторонні тіла й нежиттєздатні тканини. Оцініть поширення вздовж фасцій, перфузію та компартменти. При підтвердженому компартмент-синдромі виконайте фасціотомію.",
+     "At exploration remove foreign material and nonviable tissue. Assess fascial extension, perfusion and compartments. Perform fasciotomy for established compartment syndrome."
+    ],
+    [
+     "Задокументуйте залишкові сумнівні ділянки та час повторної ревізії. При шоку або поширенні некрозу прискорте повторну санацію. Оцініть потребу в невідкладній ампутації при нежиттєздатній кінцівці.",
+     "Document questionable areas and relook timing. Expedite further debridement for shock or spreading necrosis. Assess need for emergency amputation of a nonviable limb."
+    ],
+    [
+     "Щодня переглядайте посіви й функцію нирок. Базовий курс 7–14 діб після початку активної терапії. Бактеріємія, ураження кістки або неповна санація потребують окремого плану.",
+     "Review cultures and renal function daily. Initial course 7–14 days from active treatment. Bacteraemia, bone involvement or incomplete clearance requires a separate plan."
+    ]
+   ],
+   "drugs": [
+    "ceftazidime",
+    "doxycycline"
+   ],
+   "refs": [
+    [
+     "CDC · Vibrio wound infections",
+     "https://www.cdc.gov/vibrio/hcp/clinical-overview/index.html"
+    ],
+    [
+     "CDC · HAN 00497",
+     "https://www.cdc.gov/han/2023/han00497.html"
+    ],
+    [
+     "IDSA · SSTI §§ VIII–IX",
+     "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
+    ]
+   ],
+   "keywords": "Vibrio vulnificus морська солонувата вода вібріон seawater brackish bullae",
+   "minMonths": 216
+  },
+  {
+   "id": "pyomyositis",
+   "title": [
+    "Піоміозит і внутрішньом’язовий абсцес",
+    "Pyomyositis and intramuscular abscess"
+   ],
+   "scope": [
+    "Дорослі з локальним м’язовим болем, набряком та гарячкою після травми або на тлі діабету чи імуносупресії.",
+    "Adults with focal muscle pain, swelling and fever after injury or with diabetes or immunosuppression."
+   ],
+   "alert": [
+    "Глибокий абсцес може не флуктуювати. Нормальна креатинкіназа не виключає піоміозиту. При швидкому некрозі, ішемії чи компартмент-синдромі негайно переходьте до хірургічної тактики.",
+    "A deep abscess may lack fluctuance. Normal creatine kinase does not exclude pyomyositis. Rapid necrosis, ischaemia or compartment syndrome requires immediate surgical management."
+   ],
+   "steps": [
+    [
+     "Картуйте болючий м’яз, порівняйте активні й пасивні рухи в суміжних суглобах, оцініть фасціяльні футляри та дистальну перфузію.",
+     "Localise the muscle, compare active and passive adjacent joint motion and assess compartments and distal perfusion."
+    ],
+    [
+     "Візьміть гемокультури. МРТ визначає межі набряку, порожнини й ураження кістки. За браку МРТ виконайте КТ або УЗД доступних поверхневих м’язів.",
+     "Obtain blood cultures. MRI delineates oedema, collections and bone involvement. Where unavailable use CT or ultrasound for accessible superficial muscle."
+    ],
+    [
+     "Якнайшвидше дренуйте абсцес. Для доступної однокамерної колекції розгляньте прицільне дренування. Багатокамерність, некроз чи неефективність дренажу вимагають відкритої ревізії. Надішліть гній на посів.",
+     "Drain abscesses promptly. Consider image-guided drainage for accessible unilocular collections. Loculation, necrosis or inadequate drainage warrants open exploration. Culture the pus."
+    ],
+    [
+     "Емпірично покрийте MRSA ванкоміцином. При імуносупресії або відкритій травмі м’яза додайте покриття ентеральних грамнегативних бактерій. Після підтвердження MSSA перейдіть на один із наведених β-лактамів.",
+     "Cover MRSA empirically with vancomycin. Add enteric Gram-negative coverage for immunocompromise or open muscle trauma. Once MSSA is confirmed switch to one listed beta-lactam."
+    ],
+    [
+     "При бактеріємії повторіть гемокультури до елімінації збудника. Персистенція потребує повторної візуалізації для пошуку недренованих вогнищ та оцінки ендокардиту.",
+     "Repeat positive blood cultures until clearance. Persistent bacteraemia requires repeat imaging for undrained foci and assessment for endocarditis."
+    ],
+    [
+     "Пероральний етап можливий при клінічному поліпшенні, швидкому очищенні крові та відсутності ендокардиту й метастатичних абсцесів. Неускладнений курс загалом 2–3 тижні. При ураженні кістки перегляньте тривалість.",
+     "Oral switch requires clinical improvement, prompt blood culture clearance and exclusion of endocarditis and metastatic abscesses. Treat uncomplicated disease for 2–3 weeks total. Extend assessment for bone involvement."
+    ]
+   ],
+   "drugs": [
+    "oxacillin",
+    "cefazolin"
+   ],
+   "refs": [
+    [
+     "IDSA · SSTI §§ VIII–IX",
+     "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
+    ],
+    [
+     "IDSA · SSTI, tables 2 and 4",
+     "https://academic.oup.com/cid/article/59/2/e10/2895845"
+    ]
+   ],
+   "keywords": "абсцес м’яза піоміозит muscle abscess pyomyositis MSSA diabetes гарячка",
+   "minMonths": 216
+  },
+  {
+   "id": "cellulitis-limb",
+   "title": [
+    "Негнійний целюліт кінцівки та бешиха",
+    "Nonpurulent limb cellulitis and erysipelas"
+   ],
+   "scope": [
+    "Дорослі зі стабільною гемодинамікою без абсцесу, укусу, водної контамінації, інфекції імплантата чи виразки діабетичної стопи.",
+    "Haemodynamically stable adults without abscess, bite, water contamination, implant infection or diabetes-related foot ulcer."
+   ],
+   "alert": [
+    "Непропорційний біль, були, гіпестезія, швидке поширення чи токсичність потребують негайного виключення некротизуючої інфекції.",
+    "Disproportionate pain, bullae, sensory loss, rapid spread or toxicity require immediate assessment for necrotising infection."
+   ],
+   "steps": [
+    [
+     "Порівняйте обидві кінцівки. При двобічній еритемі й хронічному набряку оцініть венозний дерматит. За однобічного болю й набряку перевірте ймовірність ТГВ.",
+     "Compare limbs. Consider stasis dermatitis for bilateral erythema with chronic oedema. Assess DVT probability for unilateral pain and swelling."
+    ],
+    [
+     "Перевірте рухи в суглобах, рани та імплантати. При фокальному розм’якшенні виконайте УЗД. Абсцес потребує дренування, а різкий біль при пасивних рухах — оцінки суглоба чи фасціяльного футляра.",
+     "Check joints, wounds and hardware. Use ultrasound for focal softening. Drain an abscess and investigate marked passive pain for joint or compartment disease."
+    ],
+    [
+     "Позначте межі й час огляду. За типового перебігу без порушення цілости шкіри рутинний мазок неінформативний. Підніміть кінцівку та огляньте міжпальцеві проміжки на тріщини й мікоз.",
+     "Mark borders and time. Routine swabs add little with intact skin and a typical presentation. Elevate the limb and examine toe webs for fissures and fungal disease."
+    ],
+    [
+     "При збереженому всмоктуванні та низькому ризику MRSA почніть пероральну терапію. Перевірте алергію, попередні ізоляти та локальну чутливість. Системна нестабільність вимагає стаціонарної в/в терапії.",
+     "Start oral treatment with reliable absorption and low MRSA risk. Check allergies, prior isolates and local susceptibility. Systemic instability requires inpatient IV treatment."
+    ],
+    [
+     "Якщо поліпшення немає через 48–72 год або стан погіршився раніше, перегляньте діагноз, дотримання режиму, наявність абсцесу, ураження суглоба чи кістки.",
+     "If no improvement within 48–72 h or earlier deterioration, reassess diagnosis, adherence, occult abscess and joint or bone infection."
+    ],
+    [
+     "При регресі болю й системних проявів оцініть завершення курсу на 5–7-му добу. Залишкове забарвлення шкіри саме по собі не є показанням до продовження.",
+     "As pain and systemic signs resolve assess completion at 5–7 days. Residual discolouration alone does not justify extension."
+    ]
+   ],
+   "drugs": [
+    "flucloxacillin"
+   ],
+   "refs": [
+    [
+     "NICE NG141 · §§ 1.1–1.4, tables 1 and 3",
+     "https://www.nice.org.uk/guidance/ng141/resources/cellulitis-and-erysipelas-antimicrobial-prescribing-pdf-66141774778309"
+    ],
+    [
+     "IDSA · SSTI, tables 2 and 4",
+     "https://academic.oup.com/cid/article/59/2/e10/2895845"
+    ]
+   ],
+   "keywords": "бешиха запалення еритема целюліт cellulitis erysipelas red leg",
+   "minMonths": 216
+  },
+  {
+   "id": "cellulitis-prevention",
+   "title": [
+    "Рецидивний целюліт при лімфедемі",
+    "Recurrent cellulitis with lymphoedema"
+   ],
+   "scope": [
+    "Вторинна профілактика у дорослих після завершення терапії загострення за критеріями NICE.",
+    "Secondary prevention in adults after completion of acute therapy using NICE criteria."
+   ],
+   "alert": [
+    "Не призначайте антибіотик рутинно після першого епізоду. Профілактична доза непридатна для лікування активної інфекції.",
+    "Avoid routine prophylaxis after the first episode. The prevention dose is inadequate for active infection."
+   ],
+   "steps": [
+    [
+     "Підтвердьте попередні епізоди за записами огляду та відповіддю на лікування. Виключіть венозну екзему, контактний дерматит, ТГВ та інфекцію імплантата.",
+     "Verify previous episodes against examination records and treatment response. Exclude venous eczema, contact dermatitis, DVT and implant infection."
+    ],
+    [
+     "Оцініть лімфедему, венозну недостатність, глікемію, тріщини між пальцями й мікоз. Сплануйте лікування вхідних воріт та контроль набряку з урахуванням артеріальної перфузії.",
+     "Assess lymphoedema, venous disease, glycaemia, toe-web fissures and tinea. Treat portals of entry and address swelling with attention to arterial perfusion."
+    ],
+    [
+     "Розгляньте профілактику за наявности ≥2 окремих епізодів за 12 місяців, які потребували стаціонарного або спеціалізованого лікування. Зважте тяжкість, частоту та ризик резистентности.",
+     "Consider prophylaxis after ≥2 distinct episodes in 12 months managed in hospital or under specialist care. Weigh severity, frequency and resistance risk."
+    ],
+    [
+     "Врахуйте попередню мікробіологію. По можливості оберіть інший антибіотик, ніж для гострого епізоду. При підтвердженій алергії на пеніцилін перевірте сумісність макроліду з поточними ліками.",
+     "Review previous microbiology. Where possible select a different antibiotic from acute treatment. In confirmed penicillin allergy check macrolide interactions."
+    ],
+    [
+     "Зафіксуйте вихідну частоту рецидивів і дату перегляду не пізніше ніж через 6 місяців. Оцініть ефект, побічні реакції та доцільність припинення.",
+     "Document baseline recurrence frequency and review no later than 6 months. Assess benefit, adverse effects and withdrawal."
+    ],
+    [
+     "При рецидиві перевірте діагноз і розпочніть лікувальну дозу за гострим протоколом. Після лікування скасуйте або змініть попередню профілактику.",
+     "For breakthrough disease verify diagnosis and initiate full acute treatment. After treatment stop or change the previous prophylaxis."
+    ]
+   ],
+   "drugs": [
+    "penicillin-v",
+    "erythromycin"
+   ],
+   "refs": [
+    [
+     "NICE NG141 · §§ 1.1–1.4, tables 1 and 3",
+     "https://www.nice.org.uk/guidance/ng141/resources/cellulitis-and-erysipelas-antimicrobial-prescribing-pdf-66141774778309"
+    ],
+    [
+     "SmPC · Phenoxymethylpenicillin 250 mg",
+     "https://www.medicines.org.uk/emc/product/10628/smpc"
+    ],
+    [
+     "SmPC · Erythrocin 250 §§ 4.3–4.8",
+     "https://www.medicines.org.uk/emc/medicine/20127/spc"
+    ]
+   ],
+   "keywords": "рецидив бешихи лімфедема профілактика recurrent cellulitis erysipelas lymphoedema",
+   "minMonths": 216
+  },
+  {
+   "id": "hip-oa",
+   "title": [
+    "Коксартроз і показання до ендопротезування",
+    "Hip osteoarthritis and arthroplasty indications"
+   ],
+   "scope": [
+    "Дорослі з механічним пахвинним болем, обмеженою внутрішньою ротацією та втратою функції.",
+    "Adults with mechanical groin pain, restricted internal rotation and functional decline."
+   ],
+   "alert": [
+    "Раптова втрата опороздатности, гарячка, швидкий колапс або прогресування після травми потребують виключення перелому, інфекції й остеонекрозу.",
+    "Sudden inability to bear weight, fever, rapid collapse or progression after trauma requires assessment for fracture, infection and osteonecrosis."
+   ],
+   "steps": [
+    [
+     "При віці ≥45 років, болю під час навантаження та ранковій скутості ≤30 хв або її відсутності типовий остеоартроз можна діагностувати клінічно. Огляньте поперек і коліно.",
+     "At age ≥45 years with activity-related pain and morning stiffness ≤30 min or absent, typical osteoarthritis can be diagnosed clinically. Examine the lumbar spine and knee."
+    ],
+    [
+     "Запишіть дистанцію ходьби, потребу в опорі, нічний біль і здатність взуватися. Порівняйте ротацію, згинальну контрактуру й функцію абдукторів. За нетипової картини чи планування операції отримайте пряму проєкцію таза й бічну суглоба.",
+     "Record walking distance, aids, night pain and ability to put on shoes. Compare rotation, flexion contracture and abductor function. For atypical disease or surgical planning obtain AP pelvis and lateral hip views."
+    ],
+    [
+     "Призначте вправи на силу відвідних і розгинальних м’язів, контрольовану ходьбу та тренування вставання. Збільшуйте навантаження при поліпшенні ходи й переносимости. За потреби використайте тростину в протилежній руці.",
+     "Prescribe abductor and extensor strengthening, graded walking and sit-to-stand practice. Progress as gait and tolerance improve. Consider a contralateral walking stick."
+    ],
+    [
+     "Якщо місцеві засоби непридатні або недостатні, розгляньте один пероральний НПЗП з гастропротекцією. Перед початком оцініть серцево-судинний, нирковий, печінковий і шлунково-кишковий ризик.",
+     "If topical treatment is unsuitable or ineffective consider one oral NSAID with gastroprotection. Assess cardiovascular, renal, hepatic and gastrointestinal risk first."
+    ],
+    [
+     "Для короткого полегшення й відновлення вправ можна розглянути внутрішньосуглобовий кортикостероїд під візуальним контролем після виключення інфекції. Очікуваний ефект 2–10 тижнів. Гіалуронат для коксартрозу не рекомендований.",
+     "For temporary relief to enable exercise consider image-guided intra-articular corticosteroid after excluding infection. Expected benefit 2–10 weeks. Hyaluronate is not recommended for hip osteoarthritis."
+    ],
+    [
+     "За істотного порушення якости життя попри лікування або коли консервативні методи непридатні, оцініть показання до тотального ендопротезування. Рішення спирайте на функцію, цілі та ризик, без ізольованого порога за віком чи ІМТ.",
+     "Assess for total hip replacement when quality of life is substantially impaired despite treatment or conservative measures are unsuitable. Base decisions on function, goals and risk without isolated age or BMI cutoffs."
+    ]
+   ],
+   "drugs": [
+    "aceclofenac",
+    "omeprazole"
+   ],
+   "refs": [
+    [
+     "NICE NG226 · §§ 1.3–1.6",
+     "https://www.nice.org.uk/guidance/ng226/resources/osteoarthritis-in-over-16s-diagnosis-and-management-pdf-66143839026373"
+    ],
+    [
+     "AAOS · Management of osteoarthritis of the hip",
+     "https://www.aaos.org/globalassets/quality-and-practice-resources/osteoarthritis-of-the-hip/oah-cpg.pdf"
+    ],
+    [
+     "SmPC · Preservex §§ 4.1–4.8",
+     "https://www.medicines.org.uk/emc/medicine/21972/spc"
+    ]
+   ],
+   "keywords": "остеоартроз кульшового суглоба коксартроз пах hip OA groin THA arthroplasty",
+   "minMonths": 216
+  },
+  {
+   "id": "acute-soft-pain",
+   "title": [
+    "Гострий біль після травми м’яких тканин",
+    "Acute pain after soft tissue injury"
+   ],
+   "scope": [
+    "Дорослі з ізольованим забоєм або розтягненням кінцівки після виключення перелому, вивиху, повного розриву та судинного ушкодження.",
+    "Adults with an isolated limb contusion or sprain after excluding fracture, dislocation, complete rupture and vascular injury."
+   ],
+   "alert": [
+    "Зростання потреби в аналгетиках, біль при пасивному розтягненні або нова парестезія вимагають негайної повторної оцінки компартментів і перфузії.",
+    "Escalating analgesic needs, passive stretch pain or new paraesthesia require immediate compartment and perfusion reassessment."
+   ],
+   "steps": [
+    [
+     "До знеболення зафіксуйте механізм, локальну кісткову болючість, активну функцію сухожилків, стан шкіри, чутливість і пульс. Визначте показання до візуалізації.",
+     "Before analgesia record mechanism, focal bony tenderness, active tendon function, skin, sensation and pulse. Determine imaging indications."
+    ],
+    [
+     "Визначте функціональну мету після першої дози, наприклад переносимість огляду або активного руху. Захистіть ушкоджену структуру від повторного навантаження до перевірки стабільности.",
+     "Define a functional goal for the first dose such as tolerating examination or active movement. Protect the injured structure from repeat stress until stability is assessed."
+    ],
+    [
+     "Для локального болю за інтактної шкіри перша лінія ACP/AAFP — місцевий НПЗП. За недостатнього ефекту змініть підхід без дублювання НПЗП. Розгляньте парацетамол при протипоказаннях до НПЗП.",
+     "For local pain with intact skin ACP/AAFP favours a topical NSAID first. If insufficient switch strategy without stacking NSAIDs. Consider paracetamol when NSAIDs are contraindicated."
+    ],
+    [
+     "Перед пероральним НПЗП уточніть останній прийом інших засобів, CrCl, гідратацію, кровотечу й антикоагулянти. При вагітності від 20 тижнів уникайте системних НПЗП, в останньому триместрі вони протипоказані.",
+     "Before oral NSAIDs check recent medicines, CrCl, hydration, bleeding and anticoagulants. Avoid systemic NSAIDs from 20 weeks of pregnancy. They are contraindicated in the final trimester."
+    ],
+    [
+     "Оберіть одну схему за кліренсом, віком і функцією печінки. Для неускладненого розтягнення рутинне призначення опіоїдів, включно з трамадолом, невиправдане.",
+     "Choose one regimen according to clearance, age and liver function. Avoid routine opioids including tramadol in uncomplicated sprains."
+    ],
+    [
+     "Повторіть функціональну пробу після знеболення. Стійкий дефіцит активного руху, неможливість опори або локальна кісткова болючість вимагають перегляду діагнозу до продовження курсу.",
+     "Repeat functional testing after analgesia. Persistent loss of active motion, inability to bear weight or focal bony tenderness warrants diagnostic review before extending therapy."
+    ]
+   ],
+   "drugs": [
+    "dexketoprofen"
+   ],
+   "refs": [
+    [
+     "ACP / AAFP · Acute non-low-back musculoskeletal pain",
+     "https://www.acponline.org/acp-newsroom/acp-aafp-release-new-guideline-for-treatment-of-non-low-back-pain-from-musculoskeletal-injuries-in"
+    ],
+    [
+     "SmPC · Keral §§ 4.1–4.8",
+     "https://www.medicines.org.uk/emc/product/159/smpc"
+    ],
+    [
+     "MHRA · Systemic NSAIDs and pregnancy",
+     "https://www.gov.uk/drug-safety-update/non-steroidal-anti-inflammatory-drugs-nsaids-potential-risks-following-prolonged-use-after-20-weeks-of-pregnancy"
+    ]
+   ],
+   "keywords": "розтягнення забій гострий біль травма зв’язок sprain strain NSAID acute musculoskeletal pain",
+   "minMonths": 216
+  },
+  {
+   "id": "distal-radius",
+   "title": [
+    "Перелом дистального відділу променевої кістки",
+    "Distal radius fracture"
+   ],
+   "scope": [
+    "Дорослі з гострим переломом зап’ястка. Репозиція, оцінка стійкости, метод і строки фіксації.",
+    "Adults with acute wrist fracture. Reduction, stability and selection and timing of fixation."
+   ],
+   "alert": [
+    "Натяг шкіри, гіпоперфузія чи прогресивна нейропатія серединного нерва потребують термінової репозиції й повторного огляду. Стійка компресія нерва потребує невідкладної хірургічної оцінки.",
+    "Skin tenting, hypoperfusion or progressive median neuropathy demands urgent reduction and reassessment. Persistent nerve compression warrants emergency surgical assessment."
+   ],
+   "steps": [
+    [
+     "Задокументуйте домінантність кисті, функціональні потреби, цілісність шкіри та функцію серединного, ліктьового й променевого нервів. Огляньте лікоть і дистальний променево-ліктьовий суглоб.",
+     "Document hand dominance, functional demands, skin integrity and median, ulnar and radial function. Assess the elbow and distal radioulnar joint."
+    ],
+    [
+     "Виконайте задньопередній і бічний знімки з центруванням на зап’ястку. Оцініть долонний нахил, ліктьову варіантність, сходинку суглоба й підвивих зап’ястка. Після репозиції повторіть знімки й нейроваскулярні проби.",
+     "Obtain PA and lateral films centred on the wrist. Assess volar tilt, ulnar variance, articular step and carpal subluxation. Repeat imaging and neurovascular testing after reduction."
+    ],
+    [
+     "При стабільній травмі розгляньте ранні рухи в знімній шині за переносимістю. Для утримання репозиції моделюйте ґіпс триточково з нейтральним положенням кисті без форсованого долонного згинання.",
+     "For stable injury consider early movement in a removable splint as tolerated. To hold reduction use three-point cast moulding with a neutral wrist and avoid forced palmar flexion."
+    ],
+    [
+     "Долонне зміщення часто нестабільне й потребує пластини. За дорсального зміщення з показаннями до операції та закрито відновленої суглобової поверхні розгляньте спиці. При невправності показана відкрита репозиція.",
+     "Volar displacement is often unstable and may need plating. For operative dorsal patterns with closed restoration of joint congruity consider K-wires. Irreducibility warrants open reduction."
+    ],
+    [
+     "За BOASt огляд у межах 72 год. Якщо показана операція, орієнтир від травми становить 72 год для внутрішньосуглобового й 7 діб для позасуглобового перелому. При повторному зміщенні оперуйте в межах 72 год від рішення.",
+     "BOASt targets review within 72 h. If surgery is indicated aim for 72 h from injury for intra-articular and 7 days for extra-articular fractures. Operate within 72 h of deciding to treat redisplacement."
+    ],
+    [
+     "При нестабільній конфігурації повторіть знімки через 1–2 тижні, якщо результат змінить тактику. При консервативному лікуванні розгляньте зняття ґіпсу й активні рухи з 4-го тижня за збереженої стабільности. Оцініть ризик крихкости кісток.",
+     "Repeat imaging at 1–2 weeks for unstable patterns if results would change treatment. In stable nonoperative care consider cast removal and active motion at 4 weeks. Assess fragility risk."
+    ]
+   ],
+   "drugs": [],
+   "refs": [
+    [
+     "BOASt · Distal radial fractures",
+     "https://www.boa.ac.uk/resource/boast-16-pdf.html"
+    ],
+    [
+     "NICE NG38 · Imaging and fracture management",
+     "https://www.nice.org.uk/guidance/ng38/chapter/recommendations"
+    ]
+   ],
+   "keywords": "променева кістка Коллеса Сміта Бартон wrist Colles Smith Barton DRF DRUJ fracture radius",
+   "minMonths": 216
+  },
+  {
+   "id": "ankle-fracture",
+   "title": [
+    "Переломи кісточок і нестабільність синдесмозу",
+    "Ankle fractures and syndesmotic instability"
+   ],
+   "scope": [
+    "Скелетно зрілі дорослі із закритим ушкодженням кісточок. Відкриті переломи й переломи пілона мають іншу тактику.",
+    "Skeletally mature adults with closed malleolar injury. Open and pilon fractures require separate pathways."
+   ],
+   "alert": [
+    "Деформований суглоб із загрозою шкірі або перфузії вправте й зашинуйте негайно. Не затримуйте вправлення заради знімка.",
+    "Reduce and splint a deformed ankle immediately if skin or perfusion is threatened. Imaging must not delay reduction."
+   ],
+   "steps": [
+    [
+     "До й після вправлення запишіть пульс, капілярне наповнення, чутливість, стан медіальної шкіри. Визначте наявність діабету, нейропатії та артеріальної недостатности.",
+     "Record pulses, capillary refill, sensation and medial skin condition before and after reduction. Identify diabetes, neuropathy and arterial disease."
+    ],
+    [
+     "На проєкції вилки й справжньому бічному знімку оцініть центрування надп’яткової кістки й задню кісточку. При проксимальній болючості малогомілкової кістки зніміть усю гомілку для виключення перелому Мезоннева. КТ уточнює складний задній фраґмент.",
+     "Assess talar centring and posterior malleolus on mortise and true lateral views. With proximal fibular tenderness image the entire leg for Maisonneuve injury. CT defines a complex posterior fragment."
+    ],
+    [
+     "При доведеній стабільності дозвольте навантаження за переносимістю з підтримкою. За сумнівної стабільности повторіть знімки під навантаженням, якщо можливо, в межах 2 тижнів. Підвивих означає нестабільність.",
+     "Allow supported weight bearing as tolerated for proven stability. If stability is uncertain repeat images under load when feasible within 2 weeks. Subluxation indicates instability."
+    ],
+    [
+     "За нестабільної вилки й придатних м’яких тканин плануйте ранню фіксацію в день травми чи наступного дня. Якщо утримати вправлення при загрозі шкірі неможливо, розгляньте тимчасову зовнішню фіксацію.",
+     "For unstable mortise and suitable soft tissues plan early fixation on the day of injury or next day. Consider bridging external fixation when reduction cannot be held and skin is compromised."
+    ],
+    [
+     "Відновіть довжину й ротацію малогомілкової кістки та конгруентність вилки. Після кісткової фіксації перевірте стійкість синдесмозу й стабілізуйте за залишкової нестабільности. Збережіть контрольні проєкції.",
+     "Restore fibular length, rotation and mortise congruity. Test the syndesmosis after osseous fixation and stabilise residual instability. Save final views."
+    ],
+    [
+     "Після стабільної фіксації більшості доступна опора за переносимістю. При нейропатії, сумнівах у фіксації або проблемах шкіри призначте захищений режим. Оцініть ризик ВТЕ й перевірте репозицію в межах 6 тижнів після операції.",
+     "Most can bear weight as tolerated after stable fixation. Protect loading for neuropathy, fixation concerns or compromised soft tissues. Assess VTE risk and verify reduction within 6 weeks postoperatively."
+    ]
+   ],
+   "drugs": [],
+   "refs": [
+    [
+     "BOASt · The management of ankle fractures",
+     "https://www.boa.ac.uk/resource/boast-12-pdf.html"
+    ],
+    [
+     "NICE NG38 · Imaging and fracture management",
+     "https://www.nice.org.uk/guidance/ng38/chapter/recommendations"
+    ]
+   ],
+   "keywords": "кісточки гомілковостопний суглоб синдесмоз Вебер Мезоннев Weber Maisonneuve malleolus ankle syndesmosis",
+   "minMonths": 216
+  },
+  {
+   "id": "scaphoid",
+   "title": [
+    "Підозра на перелом човноподібної кістки",
+    "Suspected scaphoid fracture"
+   ],
+   "scope": [
+    "Гостра травма зап’ястка в дорослого з болючістю анатомічної табакерки чи горбка човноподібної кістки.",
+    "Acute adult wrist injury with snuffbox or scaphoid tubercle tenderness."
+   ],
+   "alert": [
+    "При порушенні осі променева — півмісяцева — головчаста або прогресивній нейропатії серединного нерва терміново виключіть перилунарний переломовивих.",
+    "Abnormal radius–lunate–capitate alignment or progressive median neuropathy requires immediate assessment for perilunate fracture-dislocation."
+   ],
+   "steps": [
+    [
+     "Оцініть механізм, болючість обох полюсів і дистального радіуса. Перевірте осьову компресію першого променя. Жодна ізольована негативна проба не виключає перелому.",
+     "Assess mechanism and tenderness at both poles and distal radius. Check axial thumb loading. No isolated negative test rules out fracture."
+    ],
+    [
+     "За доступности розгляньте ранню МРТ. Для рентгенографії потрібні щонайменше 4 проєкції, включно з косою та прицільною подовженою проєкцією човноподібної кістки.",
+     "Consider early MRI where available. Radiographic assessment requires at least 4 views including oblique and elongated scaphoid views."
+    ],
+    [
+     "При негативних знімках і клінічній підозрі зафіксуйте зап’ясток шиною. Організуйте МРТ або огляд хірургом кисті впродовж 1 тижня, остаточний план з МРТ чи КТ у межах 2 тижнів.",
+     "For negative films with persistent suspicion splint the wrist. Arrange MRI or hand review within 1 week and a definitive plan including MRI or CT within 2 weeks."
+    ],
+    [
+     "КТ у площинах довгої осі визначає зміщення й кутову деформацію. При стабільному переломі талії зі зміщенням <2 мм застосуйте коротку ґіпсову пов’язку з вільним великим пальцем. За граничного зміщення оцініть конфігурацію й стабільність.",
+     "Long-axis CT defines displacement and angulation. For a stable waist fracture displaced <2 mm use a below-elbow cast with thumb free. Review morphology and stability at borderline displacement."
+    ],
+    [
+     "За зміщення талії >2 мм, зміщеного проксимального полюса або карпальної нестабільности плануйте ранню фіксацію, бажано в межах 2 тижнів. Перилунарний вивих вправляйте негайно.",
+     "With waist displacement >2 mm, a displaced proximal pole or carpal instability plan early fixation, preferably within 2 weeks. Reduce perilunate dislocation immediately."
+    ],
+    [
+     "При консервативному лікуванні перевірте зрощення через 6–8 тижнів. За сумнівів виконайте КТ. Часткове зрощення потребує захисту й повторної оцінки на 12-му тижні. Кісткові містки понад 50% площі перерізу на КТ підтримують рішення про завершення нагляду.",
+     "In nonoperative care assess union at 6–8 weeks. Use CT if uncertain. Protect partial union and reassess at 12 weeks. CT bridging over 50% of the cross-section supports discharge."
+    ]
+   ],
+   "drugs": [],
+   "refs": [
+    [
+     "BSSH · Scaphoid fracture standards",
+     "https://www.bssh.ac.uk/_userfiles/pages/files/professionals/Trauma%20standards/Scaphoid%20standards.pdf"
+    ],
+    [
+     "BSSH / GIRFT · Scaphoid fracture pathway",
+     "https://www.bssh.ac.uk/_userfiles/pages/files/professionals/GIRFT/GIRFT-scaphoid.pdf"
+    ],
+    [
+     "NICE NG38 · Imaging and fracture management",
+     "https://www.nice.org.uk/guidance/ng38/chapter/recommendations"
+    ]
+   ],
+   "keywords": "човноподібна кістка анатомічна табакерка прихований перелом wrist occult fracture scaphoid snuffbox",
+   "minMonths": 216
   }
  ],
  "figures": {
@@ -14015,17 +15719,17 @@ globalThis.medCatalog={
   "pelvis": "haemorrhage",
   "child-supracondylar-fracture": "paediatric-analgesia",
   "dislocations": "multimodal-analgesia",
-  "ankle-fracture": "vte",
+  "ankle-fracture": "ankle-fracture",
   "femoral-neck": "hip-fracture",
   "trochanteric-fracture": "hip-fracture",
   "acute-compartment-syndrome": "compartment",
   "limb-arterial-injury": "arterial-injury",
-  "distal-radius": "multimodal-analgesia",
+  "distal-radius": "distal-radius",
   "tibial-rust": "multimodal-analgesia",
   "amputation": "multimodal-analgesia",
   "spine": "multimodal-analgesia",
   "clavicle-shaft": "multimodal-analgesia",
-  "scaphoid-fracture": "multimodal-analgesia",
+  "scaphoid-fracture": "scaphoid",
   "patella-transverse": "multimodal-analgesia",
   "distal-humeral-shaft": "multimodal-analgesia",
   "proximal-humerus": "multimodal-analgesia",

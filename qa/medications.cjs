@@ -11,8 +11,8 @@ const textPair=pair=>{
  assert.deepEqual(digits(pair[0]),digits(pair[1]),JSON.stringify(pair));
 };
 const ids=new Set(drugs.map(d=>d.id)),routes=new Set(protocols.map(d=>d.id));
-assert.equal(ids.size,120);assert.equal(drugs.length,120);
-assert.equal(routes.size,47);assert.equal(protocols.length,47);
+assert.equal(ids.size,130);assert.equal(drugs.length,130);
+assert.equal(routes.size,60);assert.equal(protocols.length,60);
 assert.equal(RxTools((u,e)=>e).length,15);
 const refs=new Set();
 for(const d of [...drugs,...protocols]){
@@ -246,9 +246,9 @@ for(const key of ['foot',...groups]){
  }
 }
 console.log('PASS',measurements,'ulcer area comparisons and bidirectional regimen links');
-assert.equal(count,282);
-assert.equal(protocols.reduce((sum,p)=>sum+p.steps.length,0),284);
-assert.equal(protocols.reduce((sum,p)=>sum+p.drugs.length,0),108);
+assert.equal(count,306);
+assert.equal(protocols.reduce((sum,p)=>sum+p.steps.length,0),362);
+assert.equal(protocols.reduce((sum,p)=>sum+p.drugs.length,0),131);
 assert.deepEqual(linked('dfi','flucloxacillin').map(q=>q.route),['PO']);
 assert.deepEqual(linked('dfo','flucloxacillin').map(q=>q.route),['IV']);
 assert.equal(linked('dfi','cefazolin').length,0);
@@ -262,7 +262,8 @@ console.log('PASS',drugs.length,'drugs',count,'regimens',rules,'weight rules',ca
 // infection or the arthroplasty prevention regimen from the full drug card.
 const adultPathways=['compartment','arterial-injury','knee-dislocation','hip-fracture','bite-hand','flexor-sheath',
  'flexor-tendon','delirium','opioid-constipation','dvt-workup','pe-workup','vte-treatment','gout-flare',
- 'gout-ult','knee-oa','decolonisation','ponv'];
+ 'gout-ult','knee-oa','decolonisation','ponv','crush-k','native-spine','gas-fasciitis','gonococcal-joint','vibrio-wound',
+ 'pyomyositis','cellulitis-limb','cellulitis-prevention','hip-oa','acute-soft-pain','distal-radius','ankle-fracture','scaphoid'];
 for(const id of adultPathways){
  const p=protocols.find(p=>p.id===id);
  assert.equal(p.minMonths,216,id);
@@ -297,5 +298,33 @@ assert.ok(drugs.find(d=>d.id==='colchicine').avoid[1].includes('14 days'));
 assert.equal(Object.keys(figures).length,12);
 assert.equal(articleLinks['acute-compartment-syndrome'],'compartment');
 for(const id of ['femoral-neck','trochanteric-fracture'])assert.equal(articleLinks[id],'hip-fracture');
-assert.equal(protocols.reduce((sum,p)=>sum+p.drugs.reduce((n,id)=>n+linked(p.id,id).length,0),0),132);
-console.log('PASS 17 adult pathways, indication-specific dose separation and article shortcuts');
+assert.equal(protocols.reduce((sum,p)=>sum+p.drugs.reduce((n,id)=>n+linked(p.id,id).length,0),0),157);
+console.log('PASS 30 adult pathways, indication-specific dose separation and article shortcuts');
+
+// A change in indication must never select the right drug at the wrong dose.
+const course=(p,d)=>linked(p,d).map(q=>q.dose[1]).join(' ');
+const details=p=>protocols.find(a=>a.id===p);
+assert.equal(adultPathways.length,30);
+assert.deepEqual(details('crush-k').drugs,['salbutamol','szc']);
+const emergency=details('crush-k').steps.map(row=>row[1]).join(' ');
+for(const token of ['30 mL of 10% calcium gluconate IV over 10 min','10 mL of 10% calcium chloride IV over 5 min',
+ '10 units','25 g glucose','50 mL of 50%','50 mL/h for 5 h','0, 30, 60, 90, 120, 180, 240, 300 and 360','1, 2, 4, 6 and 24 h'])
+ assert.ok(emergency.includes(token),token);
+assert.deepEqual(linked('crush-k','salbutamol').map(q=>q.route),['Neb']);
+assert.match(course('crush-k','szc'),/at most 48 h/);
+assert.match(course('gonococcal-joint','ceftriaxone'),/^1 g IV every 24 h/);
+assert.match(course('native-spine','ceftriaxone'),/^2 g every 24 h IV/);
+for(const id of details('native-spine').drugs)assert.match(course('native-spine',id),/6 weeks/);
+assert.deepEqual(details('gas-fasciitis').drugs,['penicillin-g','clindamycin']);
+assert.match(course('gas-fasciitis','clindamycin'),/900 mg IV over ≥30 min every 8 h/);
+assert.deepEqual(linked('vibrio-wound','doxycycline').map(q=>q.route),['IV','PO']);
+assert.deepEqual(linked('gonococcal-joint','doxycycline').map(q=>q.route),['PO']);
+assert.match(course('vibrio-wound','ceftazidime'),/7–14 days/);
+assert.match(course('cellulitis-limb','flucloxacillin'),/5–7 days/);
+for(const id of details('cellulitis-prevention').drugs){
+ assert.match(course('cellulitis-prevention',id),/250 mg orally every 12 h/);
+ assert.equal(linked('cellulitis-limb',id).length,0);
+}
+assert.match(course('acute-soft-pain','dexketoprofen'),/75 mg.*50 mg.*≤59/);
+assert.deepEqual(details('hip-oa').drugs,['aceclofenac','omeprazole']);
+console.log('PASS electrolyte emergency monitoring, culture-directed treatment, NSAID limits and relapse prevention');

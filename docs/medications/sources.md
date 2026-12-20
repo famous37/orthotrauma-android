@@ -419,6 +419,106 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 - [Palonosetron injection · DailyMed §§1–5, 7, 12.3](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee6f6f94-1ca7-481e-9909-b19ae64e80c2>)
 - [EMEND · DailyMed §§2.2–2.5, 4–5, 7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db16d6b9-3b89-431d-97f9-9b4a8300e913>)
 
+### Тяжка гіперкаліємія після розчавлення / Severe hyperkalaemia after crush injury
+
+Дорослі з K⁺ ≥6,5 ммоль/л після розчавлення чи реперфузії. Потрібні кардіомонітор і контроль глікемії.<br>Adults with K⁺ ≥6.5 mmol/L after crush or reperfusion. Requires continuous cardiac and serial glucose monitoring.
+
+- [UK Kidney Association · Hyperkalaemia §§ 14–18, Appendix 4](<https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf>)
+- [SmPC · Calcium gluconate 10% §§ 4.2–4.5](<https://www.medicines.org.uk/emc/medicine/43985/spc>)
+- [DailyMed · Lokelma §§ 1–2, 5, 7](<https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=8833d6e6-33ab-4ea9-b78f-3ec30a904ef8>)
+- [SmPC · Salbutamol 2 mg/mL §§ 4.3–4.8](<https://www.medicines.org.uk/emc/medicine/36430/spc>)
+
+### Спондилодисцит без імплантатів / Native vertebral osteomyelitis
+
+Дорослі з новим локальним болем у хребті та гарячкою, підвищеним СРБ або бактеріємією. Нижче наведено цільові схеми для піогенної інфекції.<br>Adults with new focal spinal pain plus fever, raised CRP or bacteraemia. Regimens below target pyogenic disease.
+
+- [IDSA · Native vertebral osteomyelitis §§ III–XIII](<https://www.idsociety.org/practice-guideline/vertebral-osteomyelitis/>)
+- [IDSA · Native vertebral osteomyelitis, table 2](<https://academic.oup.com/cid/article/61/6/e26/452579>)
+- [IDSA · Antimicrobial resistance guidance, ESBL-E](<https://www.idsociety.org/practice-guideline/amr-guidance>)
+
+### Стрептококовий некротизуючий фасціїт / Group A streptococcal necrotising fasciitis
+
+Дорослі з підтвердженою інвазивною інфекцією S. pyogenes. Перехід від емпіричної терапії до цільової.<br>Adults with confirmed invasive S. pyogenes. Transition from empirical to directed therapy.
+
+- [IDSA · SSTI §§ VIII–IX](<https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/>)
+- [IDSA · SSTI, tables 2 and 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
+- [CDC · Type II necrotizing fasciitis](<https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/necrotizing-fasciitis.html>)
+
+### Гонококовий артрит / Gonococcal arthritis
+
+Невагітні дорослі з дисемінованою гонококовою інфекцією й артритом або синдромом артриту-дерматиту.<br>Nonpregnant adults with disseminated gonococcal infection and arthritis or arthritis–dermatitis syndrome.
+
+- [CDC · Disseminated gonococcal infection](<https://www.cdc.gov/std/treatment-guidelines/gonorrhea-adults.htm>)
+- [CDC · Chlamydial infections](<https://www.cdc.gov/std/treatment-guidelines/chlamydia.htm>)
+
+### Інфекція рани Vibrio vulnificus / Vibrio vulnificus wound infection
+
+Дорослі з інфікованою раною після контакту із солоною або солонуватою водою, сирими морепродуктами чи їхнім соком.<br>Adults with wound infection after exposure to salt or brackish water, raw seafood or its juices.
+
+- [CDC · Vibrio wound infections](<https://www.cdc.gov/vibrio/hcp/clinical-overview/index.html>)
+- [CDC · HAN 00497](<https://www.cdc.gov/han/2023/han00497.html>)
+- [IDSA · SSTI §§ VIII–IX](<https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/>)
+
+### Піоміозит і внутрішньом’язовий абсцес / Pyomyositis and intramuscular abscess
+
+Дорослі з локальним м’язовим болем, набряком та гарячкою після травми або на тлі діабету чи імуносупресії.<br>Adults with focal muscle pain, swelling and fever after injury or with diabetes or immunosuppression.
+
+- [IDSA · SSTI §§ VIII–IX](<https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/>)
+- [IDSA · SSTI, tables 2 and 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
+
+### Негнійний целюліт кінцівки та бешиха / Nonpurulent limb cellulitis and erysipelas
+
+Дорослі зі стабільною гемодинамікою без абсцесу, укусу, водної контамінації, інфекції імплантата чи виразки діабетичної стопи.<br>Haemodynamically stable adults without abscess, bite, water contamination, implant infection or diabetes-related foot ulcer.
+
+- [NICE NG141 · §§ 1.1–1.4, tables 1 and 3](<https://www.nice.org.uk/guidance/ng141/resources/cellulitis-and-erysipelas-antimicrobial-prescribing-pdf-66141774778309>)
+- [IDSA · SSTI, tables 2 and 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
+
+### Рецидивний целюліт при лімфедемі / Recurrent cellulitis with lymphoedema
+
+Вторинна профілактика у дорослих після завершення терапії загострення за критеріями NICE.<br>Secondary prevention in adults after completion of acute therapy using NICE criteria.
+
+- [NICE NG141 · §§ 1.1–1.4, tables 1 and 3](<https://www.nice.org.uk/guidance/ng141/resources/cellulitis-and-erysipelas-antimicrobial-prescribing-pdf-66141774778309>)
+- [SmPC · Phenoxymethylpenicillin 250 mg](<https://www.medicines.org.uk/emc/product/10628/smpc>)
+- [SmPC · Erythrocin 250 §§ 4.3–4.8](<https://www.medicines.org.uk/emc/medicine/20127/spc>)
+
+### Коксартроз і показання до ендопротезування / Hip osteoarthritis and arthroplasty indications
+
+Дорослі з механічним пахвинним болем, обмеженою внутрішньою ротацією та втратою функції.<br>Adults with mechanical groin pain, restricted internal rotation and functional decline.
+
+- [NICE NG226 · §§ 1.3–1.6](<https://www.nice.org.uk/guidance/ng226/resources/osteoarthritis-in-over-16s-diagnosis-and-management-pdf-66143839026373>)
+- [AAOS · Management of osteoarthritis of the hip](<https://www.aaos.org/globalassets/quality-and-practice-resources/osteoarthritis-of-the-hip/oah-cpg.pdf>)
+- [SmPC · Preservex §§ 4.1–4.8](<https://www.medicines.org.uk/emc/medicine/21972/spc>)
+
+### Гострий біль після травми м’яких тканин / Acute pain after soft tissue injury
+
+Дорослі з ізольованим забоєм або розтягненням кінцівки після виключення перелому, вивиху, повного розриву та судинного ушкодження.<br>Adults with an isolated limb contusion or sprain after excluding fracture, dislocation, complete rupture and vascular injury.
+
+- [ACP / AAFP · Acute non-low-back musculoskeletal pain](<https://www.acponline.org/acp-newsroom/acp-aafp-release-new-guideline-for-treatment-of-non-low-back-pain-from-musculoskeletal-injuries-in>)
+- [SmPC · Keral §§ 4.1–4.8](<https://www.medicines.org.uk/emc/product/159/smpc>)
+- [MHRA · Systemic NSAIDs and pregnancy](<https://www.gov.uk/drug-safety-update/non-steroidal-anti-inflammatory-drugs-nsaids-potential-risks-following-prolonged-use-after-20-weeks-of-pregnancy>)
+
+### Перелом дистального відділу променевої кістки / Distal radius fracture
+
+Дорослі з гострим переломом зап’ястка. Репозиція, оцінка стійкости, метод і строки фіксації.<br>Adults with acute wrist fracture. Reduction, stability and selection and timing of fixation.
+
+- [BOASt · Distal radial fractures](<https://www.boa.ac.uk/resource/boast-16-pdf.html>)
+- [NICE NG38 · Imaging and fracture management](<https://www.nice.org.uk/guidance/ng38/chapter/recommendations>)
+
+### Переломи кісточок і нестабільність синдесмозу / Ankle fractures and syndesmotic instability
+
+Скелетно зрілі дорослі із закритим ушкодженням кісточок. Відкриті переломи й переломи пілона мають іншу тактику.<br>Skeletally mature adults with closed malleolar injury. Open and pilon fractures require separate pathways.
+
+- [BOASt · The management of ankle fractures](<https://www.boa.ac.uk/resource/boast-12-pdf.html>)
+- [NICE NG38 · Imaging and fracture management](<https://www.nice.org.uk/guidance/ng38/chapter/recommendations>)
+
+### Підозра на перелом човноподібної кістки / Suspected scaphoid fracture
+
+Гостра травма зап’ястка в дорослого з болючістю анатомічної табакерки чи горбка човноподібної кістки.<br>Acute adult wrist injury with snuffbox or scaphoid tubercle tenderness.
+
+- [BSSH · Scaphoid fracture standards](<https://www.bssh.ac.uk/_userfiles/pages/files/professionals/Trauma%20standards/Scaphoid%20standards.pdf>)
+- [BSSH / GIRFT · Scaphoid fracture pathway](<https://www.bssh.ac.uk/_userfiles/pages/files/professionals/GIRFT/GIRFT-scaphoid.pdf>)
+- [NICE NG38 · Imaging and fracture management](<https://www.nice.org.uk/guidance/ng38/chapter/recommendations>)
+
 ## Розрахунки / Calculators
 
 ### Wells · тромбоз глибоких вен / Wells · deep vein thrombosis
@@ -743,6 +843,8 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 | Ускладнена інфекція MSSA · CrCl >30 мл/хв<br>Complicated MSSA infection · CrCl >30 mL/min | IV | 2 г кожні 8 год. Для глибокої інфекції з нестабільною гемодинамікою узгодьте початкову дозу з інфекціоністом.<br>2 g every 8 h. Discuss initial dosing for deep infection with haemodynamic instability with infectious diseases. | — | [UCSF · Adult antimicrobial dosing, non-dialysis](<https://idmp.ucsf.edu/adult-antimicrobial-dosing-non-dialysis>) |
 | Гострий гематогенний остеомієліт · стабільна дитина від 4 міс. без імплантата й ризику MRSA<br>Acute haematogenous osteomyelitis · stable child from 4 months without hardware or MRSA risk | IV | 50 мг/кг кожні 8 год, до 2000 мг за раз. Після посівів уточніть лікування. При неускладненій інфекції S. aureus із доброю відповіддю сумарний курс зазвичай 3–4 тижні.<br>50 mg/kg every 8 h, up to 2000 mg per dose. Refine after cultures. Total treatment usually lasts 3–4 weeks for uncomplicated S. aureus infection responding well. | За масою / Weight | [UCSF · Pediatric acute osteomyelitis](<https://idmp.ucsf.edu/content/osteomyelitis>) |
 | Остеомієліт діабетичної стопи · із кістки виділено лише MSSA<br>Diabetic foot osteomyelitis · MSSA alone isolated from bone | IV | При CrCl >30 мл/хв — 2 г в/в кожні 8 год. За лікування без резекції кістки загалом 6 тижнів, включно з пероральним етапом за показаннями. Після резекції звірте краї за протоколом остеомієліту діабетичної стопи.<br>If CrCl >30 mL/min, give 2 g IV every 8 h. Without bone resection, treat for 6 weeks in total including oral step-down when appropriate. After resection follow margin findings in the diabetic foot osteomyelitis protocol. | — | [UCSF · Non-vertebral osteomyelitis, targeted MSSA therapy and bone sampling](<https://idmp.ucsf.edu/content/non-vertebral-osteomyelitis>) |
+| Спондилодисцит, MSSA, збережений кліренс<br>Vertebral osteomyelitis, MSSA, preserved renal function | IV | 2 г кожні 8 год в/в. Загальна тривалість активної терапії 6 тижнів за неускладненого перебігу.<br>2 g every 8 h IV. Total active therapy 6 weeks in uncomplicated disease. | — | [IDSA · Native vertebral osteomyelitis, table 2](<https://academic.oup.com/cid/article/61/6/e26/452579>) |
+| Піоміозит, підтверджений MSSA, нормальний кліренс<br>Pyomyositis, confirmed MSSA, normal clearance | IV | 2 г в/в кожні 8 год. Після дренування й за неускладненого перебігу загальний курс 2–3 тижні включно з пероральним етапом за критеріями IDSA.<br>2 g IV every 8 h. With drainage and uncomplicated disease treat for 2–3 weeks total including oral step-down when IDSA criteria are met. | — | [IDSA · SSTI, tables 2 and 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>) |
 
 ### Цефуроксим / Cefuroxime
 
@@ -764,6 +866,8 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 | Перша доза при відкритому переломі III типу без особливого забруднення<br>First dose for type III open fracture without special contamination | IV | 2 г негайно за локальним протоколом. До повторення через 24 год перевірте, чи подальша профілактика показана.<br>2 g immediately if indicated locally. Check whether further prophylaxis is warranted before any repeat at 24 h. | — | [Brown University Health · Open fractures, tables 3–4](<https://www.brownhealth.org/sites/default/files/2026-03/Open-Fracture-Antibiotic-.pdf#page=5>) |
 | Чутлива інфекція поза ЦНС · від 3 міс.<br>Susceptible non-CNS infection · from 3 months | IV | 50 мг/кг кожні 24 год, до 2000 мг за раз. Курс залежить від вогнища.<br>50 mg/kg every 24 h, up to 2000 mg per dose. Duration depends on the site. | За масою / Weight | [UCSF · Pediatric antimicrobial dosing, >1 month](<https://idmp.ucsf.edu/pediatric-antimicrobial-dosing-benioff-childrens-hospitals>) |
 | Помірна або тяжка інфекція діабетичної стопи · разом із метронідазолом<br>Moderate or severe diabetic foot infection · with metronidazole | IV | 2 г в/в кожні 24 год плюс метронідазол 500 мг в/в кожні 8 год. За інфекції м’яких тканин курс зазвичай 7–14 днів з урахуванням переходу на пероральну терапію. Схема не охоплює MRSA та Pseudomonas.<br>2 g IV every 24 h plus metronidazole 500 mg IV every 8 h. Soft tissue treatment usually totals 7–14 days including oral step-down. This pair lacks MRSA and Pseudomonas coverage. | — | [NICE NG19 · Adult diabetic foot infection, antimicrobial choices and doses (2024)](<https://www.nice.org.uk/guidance/ng19/resources/visual-summary-pdf-6954030109>) |
+| Спондилодисцит, чутливі β-гемолітичні стрептококи<br>Vertebral osteomyelitis, susceptible beta-haemolytic streptococci | IV | 2 г кожні 24 год в/в. Загальна тривалість активної терапії 6 тижнів за неускладненого перебігу.<br>2 g every 24 h IV. Total active therapy 6 weeks in uncomplicated disease. | — | [IDSA · Native vertebral osteomyelitis, table 2](<https://academic.oup.com/cid/article/61/6/e26/452579>) |
+| Дисемінована гонококова інфекція з артритом<br>Disseminated gonococcal infection with arthritis | IV | 1 г в/в кожні 24 год. Загалом щонайменше 7 діб активної терапії. Для синдрому артриту-дерматиту умови переходу на пероральний препарат наведено в протоколі.<br>1 g IV every 24 h. At least 7 days of active therapy in total. See protocol for oral switch criteria in arthritis–dermatitis syndrome. | — | [CDC · Disseminated gonococcal infection](<https://www.cdc.gov/std/treatment-guidelines/gonorrhea-adults.htm>) |
 
 ### Цефотаксим / Cefotaxime
 
@@ -784,6 +888,7 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 | Тяжка інфекція P. aeruginosa · CrCl >60 мл/хв<br>Severe P. aeruginosa infection · CrCl >60 mL/min | IV | 2 г кожні 8 год короткою інфузією. Уточніть спектр і тривалість за посівами та вогнищем.<br>2 g every 8 h by short infusion. Refine therapy and duration to culture results and source. | — | [UCSF · Adult antimicrobial dosing, non-dialysis](<https://idmp.ucsf.edu/adult-antimicrobial-dosing-non-dialysis>) |
 | Тяжка грамнегативна інфекція · від 3 міс., нормальна функція нирок<br>Severe Gram-negative infection · from 3 months with normal renal function | IV | 50 мг/кг кожні 8 год, до 2000 мг за раз.<br>50 mg/kg every 8 h, up to 2000 mg per dose. | За масою / Weight | [UCSF · Pediatric antimicrobial dosing, >1 month](<https://idmp.ucsf.edu/pediatric-antimicrobial-dosing-benioff-childrens-hospitals>) |
 | До 28 днів включно й постменструальний вік &lt;45 тиж.<br>Through day 28 and postmenstrual age &lt;45 weeks | IV | 50 мг/кг кожні 12 год при нормальній для віку функції нирок. Підтвердьте з неонатологом.<br>50 mg/kg every 12 h with normal renal function for age. Confirm with neonatology. | Призначення / Prescription | [UCSF · Neonatal antimicrobial dosing, PMA &lt;45 weeks](<https://idmp.ucsf.edu/neonatal-antimicrobial-dosing-benioff-childrens-hospitals>) |
+| Спондилодисцит, чутлива P. aeruginosa, CrCl >60 мл/хв<br>Vertebral osteomyelitis, susceptible P. aeruginosa, CrCl >60 mL/min | IV | 2 г кожні 8 год в/в. Загальна тривалість активної терапії 6 тижнів за неускладненого перебігу.<br>2 g every 8 h IV. Total active therapy 6 weeks in uncomplicated disease. | — | [IDSA · Native vertebral osteomyelitis, table 2](<https://academic.oup.com/cid/article/61/6/e26/452579>) |
 
 ### Цефалексин / Cephalexin
 
@@ -850,6 +955,7 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 | Некротизувальна інфекція · додаткове лікування<br>Necrotising infection · adjunct | IV | 900 мг кожні 8 год у комбінації з іншими антибіотиками. Негайно залучіть хірурга.<br>900 mg every 8 h with companion antibiotics. Involve surgery immediately. | — | [UCSF · Adult antimicrobial dosing, non-dialysis](<https://idmp.ucsf.edu/adult-antimicrobial-dosing-non-dialysis>) |
 | Гострий гематогенний остеомієліт · стабільна дитина від 4 міс., тяжка алергія на β-лактами<br>Acute haematogenous osteomyelitis · stable child from 4 months with high-risk β-lactam allergy | IV | 13 мг/кг кожні 8 год, до 900 мг за раз. За схемою UCSF для остеомієліту. Підтвердьте чутливість і перегляньте потребу у внутрішньовенній терапії.<br>13 mg/kg every 8 h, up to 900 mg per dose. UCSF osteomyelitis pathway. Confirm susceptibility and review need for IV therapy. | За масою / Weight | [UCSF · Pediatric acute osteomyelitis](<https://idmp.ucsf.edu/content/osteomyelitis>) |
 | Некротизувальна інфекція · від 3 міс., додатково<br>Necrotising infection · from 3 months, adjunct | IV | 10 мг/кг кожні 8 год, до 900 мг за раз. За схемою UCSF разом із ванкоміцином і піперациліном/тазобактамом. Після поліпшення перегляньте потребу в кліндаміцині.<br>10 mg/kg every 8 h, up to 900 mg per dose. UCSF combines this with vancomycin and piperacillin/tazobactam. Reassess clindamycin after improvement. | За масою / Weight | [UCSF · Pediatric skin and soft-tissue infections](<https://idmp.ucsf.edu/guidelines-empiric-therapy-categories/skin-and-soft-tissue-infections>) |
+| Підтверджений GAS-фасціїт, пригнічення синтезу токсинів<br>Confirmed GAS fasciitis, toxin suppression | IV | 900 мг в/в за ≥30 хв кожні 8 год разом із бензилпеніциліном. Щодня після ревізії перевіряйте потребу в подальшій комбінації. Критерії завершення всього курсу наведено в протоколі.<br>900 mg IV over ≥30 min every 8 h with penicillin G. Reassess need for combination daily after exploration. See protocol for overall stopping criteria. | — | [IDSA · SSTI, tables 2 and 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>) |
 
 ### Метронідазол / Metronidazole
 
@@ -930,6 +1036,9 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 | Відкритий перелом III типу після контакту з морською водою · від 9 років, додатково<br>Type III open fracture exposed to seawater · from age 9 years, adjunct | PO | 2,2 мг/кг кожні 12 год, до 100 мг за раз. За протоколом Rhode Island лише разом із піперациліном/тазобактамом, курс узгодьте з інфекціоністом.<br>2.2 mg/kg every 12 h, up to 100 mg per dose. Rhode Island protocol with piperacillin/tazobactam only. Confirm duration with infectious diseases. | За масою / Weight | [Brown University Health · Open fractures, tables 3–4](<https://www.brownhealth.org/sites/default/files/2026-03/Open-Fracture-Antibiotic-.pdf#page=5>) |
 | Легка інфекція діабетичної стопи · альтернатива при алергії на пеніциліни поза вагітністю<br>Mild diabetic foot infection · penicillin allergy, non-pregnant adults | PO | 200 мг у перший день, далі 100 мг раз на добу з 2-го до 7-го дня включно. Врахуйте чутливість стрептококів.<br>200 mg on the first day, then 100 mg once daily on days 2–7 inclusive. Check streptococcal susceptibility. | — | [NICE NG19 · Adult diabetic foot infection, antimicrobial choices and doses (2024)](<https://www.nice.org.uk/guidance/ng19/resources/visual-summary-pdf-6954030109>) |
 | Укус кисті · разом із метронідазолом перорально<br>Hand bite · with oral metronidazole | PO | Доксициклін 200 мг у перший день, далі 100 мг раз на добу. Додайте метронідазол 400 мг кожні 8 год від початку. Обидва препарати загалом на 3 дні для профілактики або 5 днів для неускладненої інфекції.<br>Doxycycline 200 mg on the first day, then 100 mg once daily. Add metronidazole 400 mg every 8 h from the start. Both drugs for 3 days in total for prophylaxis or 5 days for uncomplicated infection. | — | [NICE NG184 · Bites, §§1.1–1.2 and adult Table 1](<https://www.nice.org.uk/guidance/ng184/resources/human-and-animal-bites-antimicrobial-prescribing-pdf-66142021681861#page=10>) |
+| Не виключено супутній хламідіоз, вагітність виключено<br>Chlamydia not excluded, pregnancy excluded | PO | 100 мг перорально кожні 12 год протягом 7 діб додатково до цефтріаксону.<br>100 mg orally every 12 h for 7 days in addition to ceftriaxone. | — | [CDC · Disseminated gonococcal infection](<https://www.cdc.gov/std/treatment-guidelines/gonorrhea-adults.htm>) |
+| Тяжка інфекція рани Vibrio, початкова терапія<br>Severe Vibrio wound infection, initial treatment | IV | 100 мг в/в інфузійно кожні 12 год із цефтазидимом. Загалом 7–14 діб з урахуванням перорального етапу.<br>100 mg by IV infusion every 12 h with ceftazidime. Total 7–14 days including the oral phase. | — | [CDC · HAN 00497](<https://www.cdc.gov/han/2023/han00497.html>) |
+| Vibrio, стабільний стан і надійне всмоктування<br>Vibrio, stable with reliable absorption | PO | 100 мг перорально кожні 12 год замість в/в доксицикліну. Загальна тривалість 7–14 діб, включно з в/в етапом.<br>100 mg orally every 12 h replacing IV doxycycline. Total 7–14 days including IV therapy. | — | [CDC · HAN 00497](<https://www.cdc.gov/han/2023/han00497.html>) |
 
 ### Рифампіцин / Rifampicin
 
@@ -1508,6 +1617,7 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 |---|---|---|---|---|
 | Легка інфекція діабетичної стопи · перший вибір NICE<br>Mild diabetic foot infection · NICE first choice | PO | 500 мг кожні 6 год упродовж 7 днів. Повторний огляд через 24–48 год або негайно при погіршенні.<br>500 mg every 6 h for 7 days. Review in 24–48 h or immediately if worsening. | — | [NICE NG19 · Adult diabetic foot infection, antimicrobial choices and doses (2024)](<https://www.nice.org.uk/guidance/ng19/resources/visual-summary-pdf-6954030109>) |
 | Остеомієліт діабетичної стопи · із кістки виділено лише MSSA<br>Diabetic foot osteomyelitis · MSSA alone isolated from bone | IV | При нормальній функції нирок — 2 г в/в кожні 6 год, до 8 г/добу. Без резекції кістки загалом 6 тижнів, включно з пероральним етапом за показаннями. Після резекції термін залежить від стану країв.<br>With normal renal function give 2 g IV every 6 h, up to 8 g/day. Without bone resection treat for 6 weeks in total including oral step-down when appropriate. After resection use margin status to guide duration. | — | [Flucloxacillin IV · Osteomyelitis · UK SmPC §§4.1–4.5](<https://www.medicines.org.uk/emc/product/12396/smpc>) |
+| Неускладнений негнійний целюліт кінцівки<br>Uncomplicated nonpurulent limb cellulitis | PO | 500 мг перорально кожні 6 год упродовж 5–7 діб. Повторна оцінка через 48–72 год за відсутности поліпшення або негайно при погіршенні.<br>500 mg orally every 6 h for 5–7 days. Reassess at 48–72 h if not improving or immediately if worsening. | — | [NICE NG141 · §§ 1.1–1.4, tables 1 and 3](<https://www.nice.org.uk/guidance/ng141/resources/cellulitis-and-erysipelas-antimicrobial-prescribing-pdf-66141774778309>) |
 
 ### Кларитроміцин / Clarithromycin
 
@@ -1664,3 +1774,87 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 | Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
 |---|---|---|---|---|
 | Профілактика до операції<br>Preoperative prophylaxis | PO | 40 мг перорально одноразово в межах 3 год перед індукцією анестезії. Узгодьте приймання з анестезіологом.<br>40 mg orally once within 3 h before induction of anaesthesia. Coordinate oral administration with anaesthesia. | — | [EMEND · DailyMed §§2.2–2.5, 4–5, 7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db16d6b9-3b89-431d-97f9-9b4a8300e913>) |
+
+### Сальбутамол / Salbutamol
+
+Гіперчутливість. При тахіаритмії чи активній ішемії міокарда зважте кардіальний ризик. Неселективні β-блокатори зменшують ефект.<br>Hypersensitivity. Weigh cardiac risk in tachyarrhythmia or active myocardial ischaemia. Non-selective beta blockers attenuate response.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Тяжка гіперкаліємія, додатково до інсуліну з глюкозою<br>Severe hyperkalaemia alongside insulin and glucose | Neb | 10 мг інгаляційно через небулайзер одноразово. За UKKA діапазон 10–20 мг за сеанс. Оцініть ЧСС, ЕКГ і K⁺ перед подальшими рішеннями.<br>10 mg by nebuliser once. UKKA range 10–20 mg per treatment. Reassess heart rate, ECG and K⁺ before further treatment. | — | [UK Kidney Association · Hyperkalaemia §§ 14–18, Appendix 4](<https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf>) |
+
+### Натрію цирконію циклосилікат / Sodium zirconium cyclosilicate
+
+Уникайте при непрохідності, тяжкому закрепі, каловому завалі й післяопераційній дисмоториці. Інші пероральні ліки розділяйте інтервалом щонайменше 2 год.<br>Avoid obstruction, severe constipation, impaction and postoperative dysmotility. Separate other oral drugs by at least 2 h.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Початкова корекція за інструкцією США поза програмним гемодіалізом<br>Initial correction per US label outside maintenance haemodialysis | PO | 10 г перорально 3 рази на добу до нормалізації K⁺, максимум 48 год у цій фазі. Не затримуйте невідкладну терапію чи діаліз.<br>10 g orally 3 times daily until K⁺ normalises, for at most 48 h in this phase. Never delay emergency treatment or dialysis. | — | [DailyMed · Lokelma §§ 1–2, 5, 7](<https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=8833d6e6-33ab-4ea9-b78f-3ec30a904ef8>) |
+
+### Оксацилін / Oxacillin
+
+Гіперчутливість до пеніцилінів. Після тяжкої шкірної реакції на β-лактами уникайте повторної експозиції до з’ясування причинного препарату.<br>Penicillin hypersensitivity. After a severe cutaneous beta-lactam reaction avoid re-exposure pending identification of the culprit.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Нативний спондилодисцит, MSSA<br>Native vertebral osteomyelitis, MSSA | IV | 2 г кожні 4 год в/в. Загальна тривалість активної терапії 6 тижнів за неускладненого перебігу.<br>2 g every 4 h IV. Total active therapy 6 weeks in uncomplicated disease. | — | [IDSA · Native vertebral osteomyelitis, table 2](<https://academic.oup.com/cid/article/61/6/e26/452579>) |
+| Піоміозит, підтверджений MSSA, нормальний кліренс<br>Pyomyositis, confirmed MSSA, normal clearance | IV | 2 г в/в кожні 4 год. Після дренування й за неускладненого перебігу загальний курс 2–3 тижні включно з пероральним етапом за критеріями IDSA.<br>2 g IV every 4 h. With drainage and uncomplicated disease treat for 2–3 weeks total including oral step-down when IDSA criteria are met. | — | [IDSA · SSTI, tables 2 and 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>) |
+
+### Цефтазидим / Ceftazidime
+
+Алергія на цефалоспорини або тяжка реакція на інший β-лактам. Спектр недостатній для самостійної емпіричної терапії полімікробного некрозу.<br>Cephalosporin allergy or severe reaction to another beta-lactam. Insufficient as sole empirical therapy of polymicrobial necrosis.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Спондилодисцит, чутлива P. aeruginosa, альтернатива при CrCl >50 мл/хв<br>Vertebral osteomyelitis, susceptible P. aeruginosa, alternative at CrCl >50 mL/min | IV | 2 г кожні 8 год в/в. Загальна тривалість активної терапії 6 тижнів за неускладненого перебігу.<br>2 g every 8 h IV. Total active therapy 6 weeks in uncomplicated disease. | — | [IDSA · Native vertebral osteomyelitis, table 2](<https://academic.oup.com/cid/article/61/6/e26/452579>) |
+| Тяжка інфекція Vibrio, CrCl >50 мл/хв<br>Severe Vibrio infection, CrCl >50 mL/min | IV | 2 г в/в кожні 8 год разом із доксицикліном. Орієнтир для комбінації 7–14 діб із переглядом після санації та посівів.<br>2 g IV every 8 h with doxycycline. Plan 7–14 days of combination treatment with review after source control and cultures. | — | [CDC · Vibrio wound infections](<https://www.cdc.gov/vibrio/hcp/clinical-overview/index.html>) |
+
+### Бензилпеніцилін натрію / Penicillin G sodium
+
+Гіперчутливість до пеніцилінів. Перевірте алергологічний анамнез і допустиме надходження натрію.<br>Penicillin hypersensitivity. Review allergic reactions and sodium allowance.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Спондилодисцит, чутливі β-гемолітичні стрептококи<br>Vertebral osteomyelitis, susceptible beta-haemolytic streptococci | IV | 4 млн одиниць кожні 4 год, разом 24 млн одиниць на добу в/в. Загальна тривалість активної терапії 6 тижнів за неускладненого перебігу.<br>4 million units every 4 h, total 24 million units daily IV. Total active therapy 6 weeks in uncomplicated disease. | — | [IDSA · Native vertebral osteomyelitis, table 2](<https://academic.oup.com/cid/article/61/6/e26/452579>) |
+| Підтверджений GAS-фасціїт, у комбінації, нормальний кліренс<br>Confirmed GAS fasciitis, combination, normal clearance | IV | 4 млн одиниць в/в кожні 4 год, разом 24 млн одиниць на добу з кліндаміцином. До завершення санації, поліпшення й відсутности гарячки 48–72 год за відсутности іншого вогнища.<br>4 million units IV every 4 h, total 24 million units daily with clindamycin. Continue until debridement complete, clinical improvement and afebrile for 48–72 h if no other focus. | — | [IDSA · SSTI, tables 2 and 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>) |
+
+### Ертапенем / Ertapenem
+
+Гіперчутливість до карбапенемів, анафілаксія на β-лактами. Уникайте поєднання з вальпроатом через ризик втрати контролю судом. За критичного стану або гіпоальбумінемії при інвазивній інфекції БЛРС оберіть меропенем або іміпенем за чутливістю.<br>Carbapenem hypersensitivity or anaphylaxis to beta-lactams. Avoid valproate coadministration because seizure control may be lost. In critical illness or hypoalbuminaemia with invasive ESBL infection favour susceptible meropenem or imipenem.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Спондилодисцит, чутливі Enterobacterales, стабільний стан, CrCl >30 мл/хв<br>Vertebral osteomyelitis, susceptible Enterobacterales, stable patient, CrCl >30 mL/min | IV | 1 г за 30 хв кожні 24 год в/в. Загальна тривалість активної терапії 6 тижнів за неускладненого перебігу.<br>1 g over 30 min every 24 h IV. Total active therapy 6 weeks in uncomplicated disease. | — | [IDSA · Native vertebral osteomyelitis, table 2](<https://academic.oup.com/cid/article/61/6/e26/452579>) |
+
+### Феноксиметилпеніцилін / Phenoxymethylpenicillin
+
+Гіперчутливість до пеніцилінів. Перевірте взаємодії з метотрексатом та антикоагулянтами. При блюванні або мальабсорбції експозиція ненадійна.<br>Penicillin hypersensitivity. Review methotrexate and anticoagulant interactions. Exposure is unreliable with vomiting or malabsorption.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Вторинна профілактика, перший вибір<br>Secondary prevention, first choice | PO | 250 мг перорально кожні 12 год. Пробний курс із переглядом не пізніше 6 місяців та щонайменше кожні 6 місяців надалі. При рецидиві негайно перегляньте тактику.<br>250 mg orally every 12 h. Trial with review by 6 months and at least every 6 months thereafter. Reassess immediately for breakthrough infection. | — | [NICE NG141 · §§ 1.1–1.4, tables 1 and 3](<https://www.nice.org.uk/guidance/ng141/resources/cellulitis-and-erysipelas-antimicrobial-prescribing-pdf-66141774778309>) |
+
+### Еритроміцин / Erythromycin
+
+Алергія на макроліди, подовжений QT, шлуночкові аритмії, гіпокаліємія чи гіпомагніємія. Протипоказані симвастатин, амісульприд, домперидон, ерготамін та інші комбінації за розділом 4.3 інструкції.<br>Macrolide allergy, prolonged QT, ventricular arrhythmia, hypokalaemia or hypomagnesaemia. Simvastatin, amisulpride, domperidone, ergotamine and other combinations in label section 4.3 are contraindicated.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Вторинна профілактика при алергії на пеніцилін<br>Secondary prevention in penicillin allergy | PO | 250 мг перорально кожні 12 год. Пробний курс із переглядом не пізніше 6 місяців та щонайменше кожні 6 місяців надалі. При рецидиві негайно перегляньте тактику.<br>250 mg orally every 12 h. Trial with review by 6 months and at least every 6 months thereafter. Reassess immediately for breakthrough infection. | — | [NICE NG141 · §§ 1.1–1.4, tables 1 and 3](<https://www.nice.org.uk/guidance/ng141/resources/cellulitis-and-erysipelas-antimicrobial-prescribing-pdf-66141774778309>) |
+
+### Ацеклофенак / Aceclofenac
+
+Алергія або бронхоспазм на НПЗП, активна чи рецидивна виразка, кровотеча, пов’язана з НПЗП перфорація, коагулопатія, ІХС, периферична чи цереброваскулярна хвороба, СН NYHA II–IV, останній триместр вагітности. Уникайте інших НПЗП.<br>NSAID allergy or bronchospasm, active or recurrent ulcer, bleeding, prior NSAID perforation, bleeding disorder, ischaemic heart disease, peripheral or cerebrovascular disease, NYHA II–IV heart failure, final trimester. Avoid other NSAIDs.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Коксартроз за збереженої функції нирок і печінки<br>Hip osteoarthritis with preserved renal and liver function | PO | 100 мг перорально вранці та ввечері, максимум 200 мг/добу. Найкоротший ефективний курс до відновлення переносимости вправ. При відсутності функціонального ефекту або токсичності скасуйте.<br>100 mg orally morning and evening, maximum 200 mg/day. Shortest effective course to restore exercise tolerance. Stop for absent functional benefit or toxicity. | — | [SmPC · Preservex §§ 4.1–4.8](<https://www.medicines.org.uk/emc/medicine/21972/spc>) |
+
+### Декскетопрофен / Dexketoprofen
+
+Гіперчутливість до НПЗП, фототоксичність на кетопрофен чи фібрати, виразка або ШКТ-кровотеча в анамнезі, хронічна диспепсія, хвороба Крона, виразковий коліт, коагулопатія, тяжка СН чи дегідратація, останній триместр вагітности і лактація.<br>NSAID hypersensitivity, ketoprofen or fibrate phototoxicity, previous ulcer or GI bleeding, chronic dyspepsia, Crohn disease, ulcerative colitis, bleeding disorder, severe heart failure or dehydration, final trimester and lactation.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Дорослі молодого й середнього віку, CrCl ≥90 мл/хв і нормальна функція печінки<br>Non-elderly adults, CrCl ≥90 mL/min and normal liver function | PO | 25 мг перорально кожні 8 год за потреби, максимум 75 мг/добу. Лише на період гострих симптомів, припиніть після досягнення функціональної мети.<br>25 mg orally every 8 h as needed, maximum 75 mg/day. Limit to acute symptoms and stop once the functional goal is met. | — | [SmPC · Keral §§ 4.1–4.8](<https://www.medicines.org.uk/emc/product/159/smpc>) |
+| Початкова знижена доза в літньому віці, при CrCl 60–89 мл/хв або легкій чи помірній дисфункції печінки<br>Reduced starting dose for older adults, CrCl 60–89 mL/min or mild to moderate liver impairment | PO | 12,5 мг перорально кожні 6 год за потреби, початкова межа 50 мг/добу. Лише на період гострих симптомів. При CrCl ≤59 мл/хв не застосовуйте.<br>12.5 mg orally every 6 h as needed, initial limit 50 mg/day. Limit to acute symptoms. Do not use at CrCl ≤59 mL/min. | — | [SmPC · Keral §§ 4.1–4.8](<https://www.medicines.org.uk/emc/product/159/smpc>) |

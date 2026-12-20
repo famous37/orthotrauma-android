@@ -444,7 +444,8 @@ internal fun medicationProtocolFor(articleId: String): String = when (articleId)
     "limb-arterial-injury" -> "arterial-injury"
     "femoral-neck", "trochanteric-fracture" -> "hip-fracture"
     "child-supracondylar-fracture" -> "paediatric-analgesia"
-    "ankle-fracture" -> "vte"
+    "ankle-fracture", "distal-radius" -> articleId
+    "scaphoid-fracture" -> "scaphoid"
     else -> "multimodal-analgesia"
 }
 

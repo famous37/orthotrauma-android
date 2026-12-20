@@ -85,7 +85,8 @@ class CatalogSearchTest {
         val links = mapOf(
             "acute-compartment-syndrome" to "compartment", "limb-arterial-injury" to "arterial-injury",
             "femoral-neck" to "hip-fracture", "trochanteric-fracture" to "hip-fracture",
-            "polytrauma" to "haemorrhage", "pelvis" to "haemorrhage", "ankle-fracture" to "vte",
+            "polytrauma" to "haemorrhage", "pelvis" to "haemorrhage", "ankle-fracture" to "ankle-fracture",
+            "distal-radius" to "distal-radius", "scaphoid-fracture" to "scaphoid",
             "child-supracondylar-fracture" to "paediatric-analgesia", "open-fracture" to "open-fracture"
         )
         links.forEach { (article, protocol) -> assertEquals(article, protocol, medicationProtocolFor(article)) }
