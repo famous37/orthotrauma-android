@@ -55,6 +55,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.draw.clip
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -594,10 +595,16 @@ private val sections=listOf(
   bottomBar={
    if(!immersive) key(canCollapse) {
     val currentList=topList.value
-    val pastStart by remember(currentList) { derivedStateOf {
-     currentList != null && (currentList.firstVisibleItemIndex > 0 ||
-       currentList.firstVisibleItemScrollOffset > currentList.layoutInfo.viewportSize.height / 2)
-    } }
+    // Keep the five tab targets still under a moving finger. Resize only after
+    // the list settles, and keep the threshold independent of item heights.
+    var pastStart by remember(currentList) { mutableStateOf(false) }
+    LaunchedEffect(currentList) {
+     val list = currentList ?: return@LaunchedEffect
+     snapshotFlow {
+      if (list.isScrollInProgress) null else list.firstVisibleItemIndex > 0 ||
+       list.firstVisibleItemScrollOffset > list.layoutInfo.viewportSize.height / 2
+     }.collect { visible -> if (visible != null) pastStart = visible }
+    }
     FloatingDock(page,lang,chrome,progress=bars,home=::goHome,
        showTop=when(page) { "web" -> webScrolled; "meds" -> medsNavigation.showTop; else -> pastStart },
        toTop={

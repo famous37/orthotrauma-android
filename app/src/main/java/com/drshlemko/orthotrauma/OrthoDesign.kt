@@ -186,6 +186,7 @@ internal fun Modifier.screenEntrance(destination: Any?): Modifier {
         if (progress.value < 1f) progress.animateTo(1f, tween(180, easing = LinearOutSlowInEasing))
     }
     return graphicsLayer {
+        compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha
         val remaining = 1f - progress.value
         alpha = 1f - .28f * remaining
         translationY = 6.dp.toPx() * remaining

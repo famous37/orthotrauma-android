@@ -356,7 +356,7 @@ internal fun ExamScreen(
                 }
                 ChoiceGroup(t("Уражений бік", "Affected side"), config.sides, affected, lang) {
                     session.chooseSide(it)
-                    if (session.region != null) scope.launch { state.scrollToItem(3) }
+                    if (session.region != null) scope.launch { state.animateScrollToItem(3) }
                 }
                 }
             } else if (region != null && affected != null) {

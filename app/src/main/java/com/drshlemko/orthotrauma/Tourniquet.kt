@@ -1,6 +1,7 @@
 package com.drshlemko.orthotrauma
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -19,7 +20,7 @@ internal fun matchesTourniquet(query: String): Boolean {
 
 @Composable
 internal fun TourniquetRow(lang: String, open: () -> Unit) {
-    OrthoListRow(R.drawable.ic_exam,
+    OrthoListRow(R.drawable.ic_heart,
         if (lang=="uk") "Масивна кровотеча" else "Major limb bleeding",
         if (lang=="uk") "Джгут · контроль · операційна" else "Tourniquet · reassessment · theatre",
         highlighted = true, onClick = open)
@@ -28,14 +29,16 @@ internal fun TourniquetRow(lang: String, open: () -> Unit) {
 @Composable
 private fun TqStep(title: String, body: String, image: Int = 0, alt: String = "", alert: Boolean = false) {
     val colors = MaterialTheme.colorScheme
-    Surface(shape = RoundedCornerShape(OrthoUi.CardRadius),
-        color = if (alert) colors.errorContainer else colors.surface) {
-        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
-            Text(title, style = MaterialTheme.typography.titleMedium,
-                color = if (alert) colors.onErrorContainer else colors.primary)
-            if (image != 0) Image(painterResource(image), alt, Modifier.fillMaxWidth().aspectRatio(2.5f))
-            Text(body, style = MaterialTheme.typography.bodyMedium)
-        }
+    // A static card has no ripple and no child can reach its rounded corners.
+    // Draw one background without a clipping layer for the whole paragraph.
+    Column(Modifier.fillMaxWidth().background(
+        if (alert) colors.errorContainer else colors.surface, RoundedCornerShape(OrthoUi.CardRadius)
+    ).padding(14.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+        Text(title, style = MaterialTheme.typography.titleMedium,
+            color = if (alert) colors.onErrorContainer else colors.primary)
+        if (image != 0) Image(painterResource(image), alt, Modifier.fillMaxWidth().aspectRatio(2.5f))
+        Text(body, style = MaterialTheme.typography.bodyMedium,
+            color = if (alert) colors.onErrorContainer else colors.onSurface)
     }
 }
 
@@ -69,15 +72,15 @@ internal fun TourniquetScreen(lang: String, insets: PaddingValues, back: () -> U
               "Thread the buckle, pull all slack out and fasten the strap. Twist the windlass until bleeding stops completely and no distal pulse remains in an intact limb. Seat the rod in the clip, secure the retaining strap and record the time on the strap and chart. Use the clinical endpoint, not a fixed turn count."),
             R.drawable.tq_twist,t("Натяг вільного кінця, обертання воротка та його фіксація.", "Pull the free end, turn the windlass, secure it in the clip.")) }
         item { TqStep(t("3   Кров іде або пульс зберігся", "3   Bleeding or pulse persists"),
-            t("Дотягніть перший турнікет. Якщо цього замало, одразу додайте другий впритул із проксимального боку, поза суглобом. Залиште перший затягнутим. Знову огляньте рану та перевірте пульс. Якщо кровотеча триває, притискайте й тампонуйте доступне джерело, негайно забезпечте хірургічний контроль. Не затискайте судини наосліп.",
-              "Tighten the first device. If still ineffective, immediately apply a second beside it on the proximal side, clear of the joint. Keep the first tight. Recheck wound and pulse. If bleeding continues, compress and pack the accessible source and proceed to immediate surgical control. Avoid blind clamping."),
+            t("На схемі 1 — перший турнікет, 2 — додатковий. Стрілка вказує напрямок до тулуба.\n\nДотягніть перший турнікет. Якщо цього замало, одразу додайте другий впритул із проксимального боку, поза суглобом. Залиште перший затягнутим. Знову огляньте рану та перевірте пульс. Якщо кровотеча триває, притискайте й тампонуйте доступне джерело, негайно забезпечте хірургічний контроль. Не затискайте судини наосліп.",
+              "The arrow points towards the torso. 1 is the original device and 2 is the additional one.\n\nTighten the first device. If still ineffective, immediately apply a second beside it on the proximal side, clear of the joint. Keep the first tight. Recheck wound and pulse. If bleeding continues, compress and pack the accessible source and proceed to immediate surgical control. Avoid blind clamping."),
             R.drawable.tq_pair,t("Рана біля коліна. Обидві стрічки на стегні. Друга ближче до тулуба.", "Wound near knee. Both bands are on the thigh, the second closer to the torso.")) }
         item { TqStep(t("Пацієнт уже з джгутом", "Arriving with a tourniquet"),
             t("Не послаблюйте для огляду чи «на кілька хвилин». Уточніть час першого затягування, відкрийте всі джгути для огляду, порахуйте їх. Огляньте пов’язку й поверхню під кінцівкою. Перевірте пульс на зап’ястку або стопі. У шоку відсутність пульсу сама по собі не доводить гемостазу. Повторіть після перекладання, шинування й відновлення тиску.",
               "Never loosen just to inspect or give the limb a break. Establish first tightening time. Expose and count devices. Look beneath the limb and through dressings for fresh blood and assess wrist or foot pulses. An absent pulse alone cannot prove haemostasis in shock. Recheck after movement, splinting and blood pressure recovery."), alert = true) }
         item { TqStep(t("Скільки тримати", "How long to leave it on"),
-            t("До надійного альтернативного гемостазу. Не чекайте спливу жодного терміну.\n\nДо 2 год • Якнайраніше оцініть можливість конверсії. При шоку, ампутації, загрозі повторної масивної кровотечі або неможливості постійного нагляду залиште джгут до хірургічного контролю.\n\n2–6 год • Зростає ризик реперфузійних ускладнень. Рішення старшого хірурга за готовности до реанімації та моніторингу.\n\n≥6 год або час невідомий • Терміново залучіть хірурга й анестезіолога. Без неконтрольованого зняття. Підготуйте моніторинг ЕКГ, калію й кислотно-основного стану та лікування гіперкаліємії. Заміна джгута не обнуляє ішемію.",
-              "Until reliable alternative haemostasis. Never wait for a cutoff.\n\nUnder 2 h • Assess conversion early. In shock, amputation, risk of major rebleeding or inability to observe continuously, maintain control until surgery.\n\n2–6 h • Reperfusion risk rises. Senior surgical decision with monitoring and resuscitation ready.\n\n≥6 h or unknown • Urgent surgical and anaesthetic review. No uncontrolled release. Prepare ECG, potassium and acid–base monitoring and treatment for hyperkalaemia. Replacement does not reset ischaemic time.")) }
+            t("Тримайте до надійного гемостазу іншим способом. Часові межі нижче стосуються переоцінки. Періодичне послаблення небезпечне.\n\nДо 2 год • Якнайраніше оцініть можливість конверсії. При шоку, ампутації, загрозі повторної масивної кровотечі або неможливості постійного нагляду залиште джгут до хірургічного контролю.\n\n2–6 год • Зростає ризик реперфузійних ускладнень. Рішення старшого хірурга за готовности до реанімації та моніторингу.\n\n≥6 год або час невідомий • Терміново залучіть хірурга й анестезіолога. Без неконтрольованого зняття. Підготуйте моніторинг ЕКГ, калію й кислотно-основного стану та лікування гіперкаліємії. Заміна джгута не обнуляє ішемію.",
+              "Maintain until reliable alternative haemostasis. These are reassessment thresholds. Never release periodically.\n\nUnder 2 h • Assess conversion early. In shock, amputation, risk of major rebleeding or inability to observe continuously, maintain control until surgery.\n\n2–6 h • Reperfusion risk rises. Senior surgical decision with monitoring and resuscitation ready.\n\n≥6 h or unknown • Urgent surgical and anaesthetic review. No uncontrolled release. Prepare ECG, potassium and acid–base monitoring and treatment for hyperkalaemia. Replacement does not reset ischaemic time.")) }
         item { TqStep(t("Конверсія чи заміна", "Conversion or replacement"),
             t("Конверсія можлива в стабільного пацієнта, якщо рану можна стиснути й безперервно спостерігати. Підготуйте резервний турнікет. Тампонуйте глибоку рану до джерела, утримуйте тиск за інструкцією до гемостатика, накладіть тиснучу пов’язку. Контрольовано відпустіть вороток під прямим наглядом. При рецидиві негайно затягніть знову.\n\nЯкщо потрібна заміна неправильно розташованого джгута, спершу накладіть і затягніть новий. Лише тоді контрольовано послабте старий і повторно перевірте гемостаз.",
               "Consider conversion only in a stable patient with a compressible wound under continuous observation. Have a backup device ready. Pack a deep wound to the source, sustain pressure per haemostatic product instructions and apply a pressure dressing. Release the windlass under direct observation. Retighten immediately if bleeding recurs.\n\nTo replace a poorly positioned tourniquet, apply and tighten the new one first. Only then release the old one under observation and recheck haemostasis.")) }

@@ -26,6 +26,7 @@ import androidx.compose.ui.zIndex
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.lerp
@@ -380,11 +381,12 @@ internal fun FloatingDock(
                 @Composable
                 fun RowScope.tab(icon: Int, selectedIcon: Int, title: String, active: Boolean, action: () -> Unit) {
                     val tint = if (active) colors.primary else colors.onSurfaceVariant
-                    val highlight by animateFloatAsState(if (active) 1f else 0f,
+                    val highlight = animateFloatAsState(if (active) 1f else 0f,
                         tween(150), label = "tab selection")
-                    val fill = colors.primaryContainer.copy(alpha = highlight)
+                    val fill = colors.primaryContainer
                     Box(Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(50))
-                        .background(fill).selectable(active, role = Role.Tab, onClick = { pulse(); action() }),
+                        .drawBehind { if (highlight.value > 0f) drawRect(fill, alpha = highlight.value) }
+                        .selectable(active, role = Role.Tab, onClick = { pulse(); action() }),
                         contentAlignment = Alignment.Center) {
                         OrthoIcon(if (active) selectedIcon else icon, title,
                             size = OrthoUi.NavigationIcon, tint = tint)
