@@ -1,12 +1,14 @@
 # Ілюстровані статті OrthoTrauma · Illustrated guides
 
+[Лікоть, п’ята й кисть / Elbow, heel and hand](OrthoTrauma-guides-07.html) · [Схеми, знімки й джерела / Diagrams, images and credits](illustrated-operations.md)
+
 [Остеосинтез на клінічних прикладах / Fracture fixation in clinical cases](OrthoTrauma-guides-06.html) · [Джерела й автори / Credits](operative-series.md)
 
 **[Переломи на клінічних знімках / Fractures on clinical images](OrthoTrauma-guides-05.html)** · [Автори та ліцензії / Credits and licences](clinical-series.md)
 
 **[Етап 8 · Техніка операцій / Operative techniques](OrthoTrauma-techniques.html)**
 
-**[Усі 24 статті в одному файлі / All 24 guides in one file](OrthoTrauma-guides-all.html)**
+**[Усі 27 статей в одному файлі / All 27 guides in one file](OrthoTrauma-guides-all.html)**
 
 **[Етап 6 · Операційна тактика й реабілітація / Operative planning and rehabilitation](OrthoTrauma-guides-operative.html)**
 
