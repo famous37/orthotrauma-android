@@ -170,6 +170,9 @@ def check(theme):
     n=snap(theme+"-exit")
     assert pick(n,*brand) and pick(n,*home)
     print("PASS",theme,"status bar, browser, dock, contents, reveal, exit",flush=True)
+    medication(theme,n)
+
+def medication(theme,n):
     tap(n,*home)
     n=snap(theme+"-search")
     tap(n,"Пошук на пристрої","Search on device")
@@ -248,6 +251,10 @@ def browser_article(theme):
 for theme in ["light","dark"]:
     if os.getenv("FIXTURE")=="true":
         browser_article(theme)
+        # Exercise the current checkout's shared assets as well as the signed
+        # candidate tested separately. This launch drops browser history.
+        launch()
+        medication(theme,snap(theme+"-fresh"))
     else:
         check(theme)
 
