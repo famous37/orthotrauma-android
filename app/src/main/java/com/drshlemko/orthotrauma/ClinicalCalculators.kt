@@ -378,6 +378,7 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
        titleStyle.lineHeight.toDp() <= 36.dp }
    val showCount=with(density) { room >= countWidth.toDp() && countStyle.lineHeight.toDp() <= 36.dp }
    val headingHeight=remember(listState){mutableIntStateOf(0)}
+   val compactActions by rememberCompactActions(listState, headingHeight, insets, bars, edge)
    val fraction=animateFloatAsState(answered.toFloat()/required, tween(180),label="answered fields")
    val resultButton: @Composable () -> Unit = {
      IconButton(enabled=result!=null,colors=IconButtonDefaults.iconButtonColors(
@@ -406,7 +407,7 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
       contentPadding=orthoScrollPadding(insets,bottomGap=16.dp,includeBottom=!keyboardVisible),
       verticalArrangement=Arrangement.spacedBy(12.dp)){
     item{
-     DetailHeading(headingHeight,calc.subtitle.get(lang),lang,onDirectBack,bookmark={
+     DetailHeading(headingHeight,compactActions,calc.subtitle.get(lang),lang,onDirectBack,bookmark={
       FavoriteButton(calc.title,calc.id in favoriteIds,lang){onFavorite(calc.id)}
      }) {
      Row(Modifier.fillMaxWidth().heightIn(min=OrthoUi.TouchTarget),
@@ -517,7 +518,7 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
     item{TextButton(onClick={details=!details}){Text(t("Формула та першоджерела","Formula and references"));Spacer(Modifier.width(8.dp));OrthoIcon(if(details)R.drawable.ic_up else R.drawable.ic_down,null,size=OrthoUi.SmallIcon)}}
     if(details)item{Text(t("Формула","Formula"),style=MaterialTheme.typography.titleMedium);Text(calc.formula,style=MaterialTheme.typography.bodyMedium);Spacer(Modifier.height(8.dp));Text(t("Застосування та обмеження","Use and limitations"),style=MaterialTheme.typography.titleMedium);Text(calc.note.get(lang),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant);Spacer(Modifier.height(8.dp));Text(t("Першоджерела","References"),style=MaterialTheme.typography.titleMedium);calc.sources.forEach{(label,url)->TextButton(onClick={runCatching{context.startActivity(Intent(Intent.ACTION_VIEW,url.toUri()))}}){Text(label)}}}
     }
-    CompactActions(listState,headingHeight,insets,bars,edge,leading={
+    CompactActions(compactActions,insets,bars,edge,leading={
      OrthoBack(lang, onDirectBack, embedded = true)
      Column(Modifier.weight(1f).padding(horizontal=6.dp).semantics(mergeDescendants=true) {
       contentDescription=calc.title+" · "+count

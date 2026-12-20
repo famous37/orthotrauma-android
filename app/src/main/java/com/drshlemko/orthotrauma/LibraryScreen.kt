@@ -691,6 +691,7 @@ internal fun OfflineReader(
         }
     }
     val headingHeight = remember(scroll) { mutableIntStateOf(0) }
+    val compactActions by rememberCompactActions(scroll, headingHeight, insets, bars, edge)
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         val bookmark: @Composable () -> Unit = { FavoriteButton(title, favorite, lang, onToggle) }
         val previous: @Composable () -> Unit = {
@@ -741,7 +742,7 @@ internal fun OfflineReader(
             state = scroll, contentPadding = orthoScrollPadding(insets),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item {
-                DetailHeading(headingHeight, title, lang, onBack, bookmark) {
+                DetailHeading(headingHeight, compactActions, title, lang, onBack, bookmark) {
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                         previous()
                         contents()
@@ -890,7 +891,7 @@ internal fun OfflineReader(
                 }
             }
         }
-        CompactActions(scroll, headingHeight, insets, bars, edge, leading = {
+        CompactActions(compactActions, insets, bars, edge, leading = {
             OrthoBack(lang, onBack, embedded = true)
             if (edge.gap == 0.dp) previous()
             contents()

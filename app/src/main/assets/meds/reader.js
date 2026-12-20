@@ -996,10 +996,15 @@ function glyph(name){
   }
   if(!/^#meds\/(d|p|t)\//.test(location.hash))return;
   root.classList.add('rx-detail');
+  const webBar=document.querySelector('body > header');
   let frame=0,compact=false;
   function update(){
    frame=0;
-   const next=slot.getBoundingClientRect().bottom<=0;
+   const box=slot.getBoundingClientRect();
+   const inset=webBar?(document.body.classList.contains('dock-away')?0:webBar.getBoundingClientRect().bottom):
+     parseFloat(document.documentElement.style.getPropertyValue('--rx-top'))||0;
+   // Swap before Back and Bookmark become clipped, even for wrapping titles.
+   const next=box.top+box.height/2<=inset+18;
    if(next===compact)return;
    compact=next;
    slot.style.height=next?slot.offsetHeight+'px':'';
@@ -1008,10 +1013,14 @@ function glyph(name){
   function schedule(){if(!frame)frame=requestAnimationFrame(update)}
   window.addEventListener('scroll',schedule,{passive:true});
   window.addEventListener('resize',schedule);
+  window.addEventListener('rxinsets',schedule);
+  webBar?.addEventListener('transitionend',schedule);
   schedule();
   disposeHeading=()=>{
    window.removeEventListener('scroll',schedule);
    window.removeEventListener('resize',schedule);
+   window.removeEventListener('rxinsets',schedule);
+   webBar?.removeEventListener('transitionend',schedule);
    cancelAnimationFrame(frame);
    disposeHeading=()=>{};
   };

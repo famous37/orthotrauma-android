@@ -5,6 +5,15 @@ import org.junit.Test
 import androidx.compose.ui.unit.dp
 
 class ReadingBarsTest {
+    @Test fun partialGestureKeepsBackAvailableWithoutWaitingForTheLastPixel() {
+        assertFalse(needsCompactActions(0, 0, 0, 85f))
+        assertFalse(needsCompactActions(0, 106, 106, 85f))
+        assertTrue(needsCompactActions(0, 85, 106, 85f))
+        assertTrue(needsCompactActions(0, 22, 316, 230f))
+        assertTrue(needsCompactActions(0, 120, 106, 185f))
+        assertTrue(needsCompactActions(1, 320, 0, 85f))
+    }
+
     @Test fun onlyDetailRoutesCollapseInMedications() {
         listOf("meds", "meds/protocols", "meds/tools", "meds/ortho", "meds/diabetes").forEach {
             assertFalse(it, medicationDetail(it))

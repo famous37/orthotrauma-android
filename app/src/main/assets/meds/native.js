@@ -9,6 +9,7 @@ window.rxInsets=(top,bottom,toolbar=top)=>{
  style.setProperty('--header',Math.max(0,Number(top)||0)+'px');
  style.setProperty('--rx-top',Math.max(0,Number(toolbar)||0)+'px');
  style.setProperty('--dock',Math.max(0,Number(bottom)||0)+'px');
+ window.dispatchEvent(new Event('rxinsets'));
 };
 window.rxInsets(prefs.get('top'),prefs.get('bottom'));
 const allowMotion=()=>prefs.get('motion')!=='0' && !matchMedia('(prefers-reduced-motion: reduce)').matches;

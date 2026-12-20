@@ -22,6 +22,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
@@ -291,11 +292,18 @@ internal fun FloatingPanel(
  */
 @Composable
 internal fun DetailHeading(
-    height: MutableIntState, title: String, lang: String, back: () -> Unit,
+    height: MutableIntState, compact: Boolean, title: String, lang: String, back: () -> Unit,
     bookmark: @Composable () -> Unit, actions: @Composable () -> Unit
 ) {
     val colors = MaterialTheme.colorScheme
-    Column(Modifier.fillMaxWidth().onSizeChanged { height.intValue = it.height },
+    // Keep the original height for scroll restoration. Do not place the old
+    // controls under their replacements, even for a partially visible row.
+    Column(Modifier.fillMaxWidth().layout { child, constraints ->
+        val measured = child.measure(constraints)
+        layout(measured.width, measured.height) {
+            if (!compact) measured.placeRelative(0, 0)
+        }
+    }.onSizeChanged { height.intValue = it.height },
         verticalArrangement = Arrangement.spacedBy(10.dp)) {
         DirectoryHeading(title, lang, back) {
             Surface(shape = RoundedCornerShape(50), color = colors.surface,
@@ -306,19 +314,35 @@ internal fun DetailHeading(
     }
 }
 
+internal fun needsCompactActions(index: Int, bottom: Int, height: Int, limit: Float): Boolean =
+    index > 0 || (height > 0 && bottom <= limit)
+
 @Composable
-internal fun CompactActions(
-    list: LazyListState, height: IntState, insets: PaddingValues, bars: State<Float>, edge: ReaderEdge,
-    leading: @Composable RowScope.() -> Unit, trailing: @Composable RowScope.() -> Unit
-) {
-    val compact by remember(list, height) {
+internal fun rememberCompactActions(
+    list: LazyListState, height: IntState, insets: PaddingValues, bars: State<Float>, edge: ReaderEdge
+): State<Boolean> {
+    val density = LocalDensity.current
+    val top = insets.calculateTopPadding()
+    // Switch when the centre of the last action row meets the 61 dp toolbar.
+    // Waiting for the last pixels of that row loses Back on a partial gesture.
+    val threshold = with(density) { (edge.top + 61.dp + OrthoUi.TouchTarget / 2f).toPx() }
+    val travel = with(density) { (top - edge.top).toPx() }
+    return remember(list, height, bars, threshold, travel) {
         derivedStateOf {
             val layout = list.layoutInfo
             val first = layout.visibleItemsInfo.firstOrNull()
-            first != null && (first.index > 0 ||
-                (height.intValue > 0 && first.offset + height.intValue <= layout.viewportStartOffset))
+            first != null && needsCompactActions(first.index,
+                first.offset + height.intValue - layout.viewportStartOffset,
+                height.intValue, threshold + travel * bars.value)
         }
     }
+}
+
+@Composable
+internal fun CompactActions(
+    compact: Boolean, insets: PaddingValues, bars: State<Float>, edge: ReaderEdge,
+    leading: @Composable RowScope.() -> Unit, trailing: @Composable RowScope.() -> Unit
+) {
     val reveal = animateFloatAsState(if (compact) 1f else 0f, tween(160), label = "detail controls")
     // Remove the hit targets immediately on return. The natural heading now owns them.
     if (!compact) return
