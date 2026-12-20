@@ -11,9 +11,9 @@ const textPair=pair=>{
  assert.deepEqual(digits(pair[0]),digits(pair[1]),JSON.stringify(pair));
 };
 const ids=new Set(drugs.map(d=>d.id)),routes=new Set(protocols.map(d=>d.id));
-assert.equal(ids.size,100);assert.equal(drugs.length,100);
-assert.equal(routes.size,20);assert.equal(protocols.length,20);
-assert.equal(RxTools((u,e)=>e).length,10);
+assert.equal(ids.size,107);assert.equal(drugs.length,107);
+assert.equal(routes.size,30);assert.equal(protocols.length,30);
+assert.equal(RxTools((u,e)=>e).length,12);
 const refs=new Set();
 for(const d of [...drugs,...protocols]){
  assert.ok(d.refs.length);
@@ -139,4 +139,44 @@ assert.deepEqual(compute('redose',{drug:'cefazolin',start:'21:40'}),{clock:'01:4
 assert.equal(compute('xa',{risk:'high',elapsed:56}).short,4);
 assert.equal(compute('steroid',{from:'hydrocortisone',to:'dexamethasone',amount:20}).amount,.75);
 for(const [id] of RxTools(()=>''))assert.equal(compute(id,{}),null);
-console.log('PASS',drugs.length,'drugs',count,'regimens',rules,'weight rules',cases,'boundary cases',protocols.length,'protocols',refs.size,'source URLs',Object.keys(figures).length,'figures, 10 tools');
+// Independently exercise all possible combinations, including unknown SIRS domains.
+const groups=['temperature','pulse','breathing','cells'];
+let combinations=0;
+for(const foot of ['clear','doubt','skin','deep','bone']){
+ for(let i=0;i<81;i++){
+  const domain=groups.map((k,j)=>['yes','no','unknown'][Math.floor(i/(3**j))%3]);
+  const data=Object.fromEntries(groups.map((k,j)=>[k,domain[j]]));
+  const response=compute('dfi',{foot,...data});
+  const yes=domain.filter(v=>v==='yes').length,no=domain.filter(v=>v==='no').length;
+  const expected=foot==='clear'&&no===4?1:['clear','doubt'].includes(foot)?null:
+    yes>=2?4:no>=3?(foot==='skin'?2:3):null;
+  assert.equal(response.grade,expected,JSON.stringify({foot,...data}));
+  assert.equal(response.osteo,foot==='bone');
+  assert.equal(response.sirs,yes);
+  assert.equal(response.unknown,4-yes-no);
+  combinations++;
+ }
+}
+assert.equal(combinations,405);
+assert.equal(compute('dfi',{foot:'deep',pulse:'no',cells:'yes',temperature:'yes'}),null);
+assert.equal(compute('ulcer',{baseline:0,week4:2}),null);
+assert.equal(compute('ulcer',{baseline:1,week4:''}),null);
+assert.equal(compute('ulcer',{baseline:1,week4:-1}),null);
+for(const [baseline,week4,change,excess] of [['2,5',1.25,50,false],[10,5.001,49.99,true],[10,4.999,50.01,false],[8,10,-25,true],[9,0,100,false],[9,9,0,true]]){
+ const r=compute('ulcer',{baseline,week4});
+ assert.ok(Math.abs(r.change-change)<1e-8);
+ assert.equal(r.excess,excess);
+ assert.equal(r.larger,change<0);
+}
+assert.equal(count,256);
+assert.equal(protocols.reduce((sum,p)=>sum+p.steps.length,0),157);
+assert.equal(protocols.reduce((sum,p)=>sum+p.drugs.length,0),78);
+assert.deepEqual(linked('dfi','flucloxacillin').map(q=>q.route),['PO']);
+assert.deepEqual(linked('dfo','flucloxacillin').map(q=>q.route),['IV']);
+assert.equal(linked('dfi','cefazolin').length,0);
+for(const p of protocols.filter(x=>['dfi','dfo','dmperi','dka','hypo','dfprevent','dmpain','dfu','dfpad','charcot'].includes(x.id))){
+ for(const d of p.drugs)for(const q of linked(p.id,d))assert.ok(q.age==='adult'&&!q.calc&&!q.manual);
+}
+for(const entry of [...drugs,...protocols])assert.match(entry.id,/^[a-z0-9-]+$/);
+console.log('PASS',combinations,'infection inputs, ulcer thresholds, adult-only indications');
+console.log('PASS',drugs.length,'drugs',count,'regimens',rules,'weight rules',cases,'boundary cases',protocols.length,'protocols',refs.size,'source URLs',Object.keys(figures).length,'figures, 12 tools');

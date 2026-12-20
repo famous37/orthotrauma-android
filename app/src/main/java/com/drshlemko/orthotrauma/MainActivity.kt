@@ -180,7 +180,16 @@ private val sections=listOf(
  }
  val calculatorItems = remember(library) { library.orEmpty().filter { it.atlasId == null && it.guide == null } }
  val favoriteIds = remember(favorites) { favorites.toSet() }
- val results = remember(query, library) { library.orEmpty().matching(query) }
+ var medicationIndex by remember(references) { mutableStateOf(references.medications.loadedOrNull()) }
+ LaunchedEffect(references, query.isNotBlank()) {
+  if (query.isBlank() || medicationIndex != null) return@LaunchedEffect
+  try {
+   medicationIndex = withContext(Dispatchers.IO) { references.medications.value }
+  } catch (cancelled: CancellationException) { throw cancelled }
+  catch (_: Exception) { medicationIndex = emptyList() }
+ }
+ val homeDirectory = remember(library, medicationIndex) { library.orEmpty() + medicationIndex.orEmpty() }
+ val results = remember(query, homeDirectory) { homeDirectory.matching(query) }
  val guides = remember(library) { library.orEmpty().filter { it.guide != null } }
  var initialSystem by rememberSaveable { mutableStateOf<String?>(null) }
  var atlasOrigin by rememberSaveable { mutableStateOf("home") }
@@ -345,7 +354,11 @@ private val sections=listOf(
  fun openEntry(entry: LibraryItem) {
   keyboard?.hide()
   returnPage = page
-  if (entry.atlasId != null) {
+  if (entry.isMedication) {
+   linkedFromArticle = false
+   medsStart = entry.key
+   page = "meds"
+  } else if (entry.atlasId != null) {
    openAtlas(entry.atlasId)
   } else if (entry.guide == null) {
    directTool = entry.key
@@ -906,8 +919,13 @@ private val sections=listOf(
      item {
       Text(t("На пристрої","On device") + " · " + results.size,style=MaterialTheme.typography.labelLarge,color=colors.primary)
      }
-     if (library == null && !libraryFailed) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
-     if (library != null && results.isEmpty()) item {
+     if ((library == null && !libraryFailed) || medicationIndex == null) item {
+      LinearProgressIndicator(Modifier.fillMaxWidth())
+     }
+     if (medicationIndex?.isEmpty() == true) item {
+      Text(t("Пошук у медикаментах недоступний.", "Medication search unavailable."), color=colors.error)
+     }
+     if (library != null && medicationIndex != null && results.isEmpty()) item {
       Text(t("Збігів немає. Спробуйте іншу назву або скорочення.",
        "No matches. Try a different term or abbreviation."), style=MaterialTheme.typography.bodyMedium)
      }
@@ -924,6 +942,11 @@ private val sections=listOf(
      OrthoListRow(R.drawable.nav_bottom_meds,t("Медикаменти","Medications"),
        t("Дози, протоколи й розрахунки","Doses, protocols and calculations")) {
       keyboard?.hide(); linkedFromArticle=false; medsStart="meds"; page="meds"
+     }
+    }
+    item(key="meds/diabetes") {
+     OrthoListRow(diabetesEntry.icon, diabetesEntry.title.get(lang), diabetesEntry.rowSubtitle(lang)) {
+      openEntry(diabetesEntry)
      }
     }
     val resume=if(access.track) access.last?.let(entriesByKey::get)?.takeIf { it.guide!=null } else null

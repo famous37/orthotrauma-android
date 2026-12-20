@@ -556,15 +556,31 @@ function atlasDetail(m,id){
  paint(false);
 }
 
+// Medication results open their own offline reader. Its stars live in ortho.medPins.
+const diabetesPath='meds/diabetes';
+const medIndex=[
+ catalogEntry('hub',diabetesPath,['Діабет і стопа','Diabetes & foot care','діабетична стопа','діабет','цукровий діабет','diabetic foot','diabetes','цд'],
+  normalize('Діабет і стопа Diabetes & foot care діабетична стопа діабетичної стопи цукровий діабет diabetic foot diabetes цд iwgdf')),
+ ...['protocols','drugs'].flatMap(kind=>(globalThis.medCatalog?.[kind]||[]).map(item=>{
+  const titles=item.title||item.name;
+  const key='meds/'+(item.title?'p/':'d/')+item.id;
+  return {...catalogEntry(kind,key,[...titles,item.id],normalize([...titles,item.id,item.keywords||''].join(' '))),titles};
+ }))
+];
+function medicationRow(item){
+ if(item.key===diabetesPath)return row(t('Діабет і стопа','Diabetes & foot care'),
+  t('Виразка, інфекція, ішемія та глікемія','Ulcers, infection, ischaemia and glucose'),'#'+diabetesPath,'ic_ankle');
+ return row(t(...item.titles),item.kind==='protocols'?t('Протокол','Protocol'):t('Препарат','Medicine'),'#'+item.key,'nav_bottom_meds');
+}
 function home(m){
  append(m,h('h1',t('Клінічний довідник','Clinical reference')),
   h('p',t('Ортопедія та травматологія','Orthopaedic & trauma surgery'),'muted'));
- searchView(m,'home',t('Шкала, стаття чи класифікація','Score, article or classification'),(body,q)=>{
+ searchView(m,'home',t('Шкала, стаття, класифікація, препарат або протокол','Score, article, classification, medicine or protocol'),(body,q)=>{
   if(q){
    const search=catalogSearch(q);
-   const hits=directory.filter(item=>search.test(item.index)).sort((a,b)=>search.rank(a)-search.rank(b));
+   const hits=directory.concat(medIndex).filter(item=>search.test(item.index)).sort((a,b)=>search.rank(a)-search.rank(b));
    if(hits.length)append(body,h('h2',t('На пристрої','On device')+' · '+hits.length),
-    ...hits.map(item=>pinRow(resource(item.key),item.key)));
+    ...hits.map(item=>item.key.startsWith("meds/")?medicationRow(item):pinRow(resource(item.key),item.key)));
    else body.append(h('p',t('Збігів немає. Спробуйте іншу назву або скорочення.',
      'No matches. Try a different term or abbreviation.'),'muted'));
    return hits.length;
@@ -575,6 +591,7 @@ function home(m){
    primaryRow(t('Клінічні калькулятори','Clinical calculators'),t('Шкали, індекси й розрахунки','Scores, indices and calculations'),'#calculators','nav_calc'),
    primaryRow(t('Статті','Articles'),t('Техніка операцій і реабілітація','Surgical techniques and rehabilitation'),'#library','ic_library')));
   body.append(row(t('Медикаменти','Medications'),t('Дози, протоколи й розрахунки','Doses, protocols and calculations'),'#meds','nav_bottom_meds'));
+  body.append(medicationRow(medIndex[0]));
   quickHome(body);
   const shortcuts=saved.filter(key=>byResource.has(key));
   if(shortcuts.length){

@@ -61,6 +61,26 @@ globalThis.RxMath=(()=>{
   const kg=()=>val('kg',.2,400,3);
   try{
    switch(id){
+    case 'dfi':{
+     // IWGDF/IDSA 2023, table 1. Each SIRS domain contributes at most once.
+     const foot=pick('foot',{clear:'clear',doubt:'doubt',skin:'skin',deep:'deep',bone:'bone'});
+     const status=['temperature','pulse','breathing','cells'].map(k=>pick(k,{yes:1,no:0,unknown:null}));
+     const sirs=status.filter(x=>x===1).length,unknown=status.filter(x=>x===null).length;
+     const infected=['skin','deep','bone'].includes(foot);
+     const osteo=foot==='bone';
+     // Unknown observations must never default to normal. Do not call an isolated
+     // sign an infection or attribute systemic signs to an unconfirmed source.
+     const grade=infected&&sirs>=2?4:
+      !infected?(foot==='clear'&&!sirs&&!unknown?1:null):
+      sirs+unknown>=2?null:foot==='skin'?2:3;
+     return {grade,sirs,unknown,osteo,infected,excess:grade===null||grade===4};
+    }
+    case 'ulcer':{
+     // Compare on the same decimal scale before rounding the displayed percent.
+     const start=Math.round(val('baseline',.0001,10000,4)*10000);
+     const end=Math.round(val('week4',0,10000,4)*10000);
+     return {change:100*(start-end)/start,larger:end>start,excess:2*end>start};
+    }
     case 'single':case 'daily':{
      const n=id==='daily'?val('parts',1,24,0):1,raw=kg()*val('rate')/n;
      const max=val('max');

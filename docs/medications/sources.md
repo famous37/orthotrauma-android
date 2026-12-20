@@ -152,7 +152,116 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 - [NOGG · Fracture prevention services, section 9](<https://www.nogg.org.uk/full-guideline/section-9-models-care-fracture-prevention>)
 - [NOGG · Duration of treatment](<https://www.nogg.org.uk/frequently-asked-questions>)
 
+### Діабетична стопа · виразка й розвантаження / Diabetic foot ulcer · wound care and offloading
+
+Дорослі з цукровим діабетом і відкритою виразкою стопи. Перший огляд, захист рани й вибір ортеза.<br>Adults with diabetes and an open foot ulcer. Initial assessment, wound protection and device selection.
+
+- [NICE NG19 · §§1.4–1.7](<https://www.nice.org.uk/guidance/ng19/chapter/recommendations>)
+- [IWGDF 2023 · Practical guidelines §§3–4, appendices 1–2](<https://iwgdfguidelines.org/wp-content/uploads/2023/07/IWGDF-2023-01-Practical-Guidelines.pdf>)
+- [IWGDF 2023 · Offloading · recommendations 1–11](<https://iwgdfguidelines.org/wp-content/uploads/2023/07/IWGDF-2023-06-Offloading-Guideline.pdf>)
+- [IWGDF 2023 · ESVS/SVS · PAD · recommendations 3–22](<https://iwgdfguidelines.org/wp-content/uploads/2023/07/IWGDF-2023-05-PAD-Guideline.pdf>)
+- [IWGDF/IDSA 2023 · Infection · recommendation 11](<https://www.idsociety.org/practice-guideline/diabetic-foot-infections/>)
+
+### Ішемія діабетичної стопи · коли потрібен судинний хірург / Diabetic foot ischaemia · vascular referral
+
+Дорослі з цукровим діабетом і виразкою або гангреною стопи. Оцінка периферичних артерій і показань до реваскуляризації.<br>Adults with diabetes and a foot ulcer or gangrene. Assess peripheral artery disease (PAD) and the need for revascularisation.
+
+- [IWGDF 2023 · ESVS/SVS · PAD · recommendations 3–22](<https://iwgdfguidelines.org/wp-content/uploads/2023/07/IWGDF-2023-05-PAD-Guideline.pdf>)
+- [IWGDF 2023 · Practical guidelines §§3–4, appendices 1–2](<https://iwgdfguidelines.org/wp-content/uploads/2023/07/IWGDF-2023-01-Practical-Guidelines.pdf>)
+- [NICE NG19 · §§1.4–1.7](<https://www.nice.org.uk/guidance/ng19/chapter/recommendations>)
+
+### Гаряча набрякла стопа · підозра на стопу Шарко / Hot swollen foot · suspected Charcot foot
+
+Дорослі з діабетом, нейропатією та цілою шкірою. Однобічне локальне тепло, почервоніння або набряк можливі й без болю чи деформації.<br>Adults with diabetes, neuropathy and intact skin. Unilateral warmth, redness or swelling can occur without pain or deformity.
+
+- [IWGDF 2023 · Charcot · recommendations 1–26](<https://iwgdfguidelines.org/wp-content/uploads/2023/07/IWGDF-2023-08-Charcot-Guideline.pdf>)
+- [NICE NG19 · §§1.4–1.7](<https://www.nice.org.uk/guidance/ng19/chapter/recommendations>)
+- [IWGDF 2023 · Practical guidelines §§3–4, appendices 1–2](<https://iwgdfguidelines.org/wp-content/uploads/2023/07/IWGDF-2023-01-Practical-Guidelines.pdf>)
+
+### Діабетична стопа · ризик виразки й профілактика рецидиву / Diabetic foot · ulcer risk and recurrence prevention
+
+Дорослі з діабетом без активної виразки. Втрата захисної чутливости (LOPS) і захворювання периферичних артерій (PAD) визначають частоту оглядів за IWGDF.<br>Adults with diabetes and no active ulcer. Loss of protective sensation (LOPS) and peripheral artery disease (PAD) guide IWGDF screening intervals.
+
+- [IWGDF 2023 · Prevention · table 1, recommendations 1–9, 14](<https://iwgdfguidelines.org/wp-content/uploads/2023/07/IWGDF-2023-02-Prevention-Guideline.pdf>)
+- [IWGDF 2023 · Practical guidelines §§3–4, appendices 1–2](<https://iwgdfguidelines.org/wp-content/uploads/2023/07/IWGDF-2023-01-Practical-Guidelines.pdf>)
+- [IWGDF 2023 · Charcot · recommendations 1–26](<https://iwgdfguidelines.org/wp-content/uploads/2023/07/IWGDF-2023-08-Charcot-Guideline.pdf>)
+- [NICE NG19 · §§1.4–1.7](<https://www.nice.org.uk/guidance/ng19/chapter/recommendations>)
+
+### Діабетична стопа · інфекція м’яких тканин / Diabetic foot · soft tissue infection
+
+Дорослі. Оцініть загрозу кінцівці, глибину ураження й системну відповідь. Схеми NICE потребують звірки з місцевою чутливістю.<br>Adults. Check limb threat, depth and systemic response. Verify NICE regimens against local susceptibility.
+
+- [IWGDF/IDSA 2023 · Diabetes-related foot infections, recommendations 1–23](<https://www.idsociety.org/practice-guideline/diabetic-foot-infections/>)
+- [IWGDF/IDSA · Table 1, infection severity and SIRS](<https://academic.oup.com/view-large/461312610>)
+- [NICE NG19 · Adult diabetic foot infection, antimicrobial choices and doses (2024)](<https://www.nice.org.uk/guidance/ng19/resources/visual-summary-pdf-6954030109>)
+- [IWGDF/IDSA · Table 5, duration by site and surgical findings](<https://academic.oup.com/view-large/461312701>)
+- [Clinical Infectious Diseases 2024 · Table 5 correction, postoperative duration](<https://academic.oup.com/cid/article/79/1/286/7684748>)
+- [NICE NG19 · Referral and microbiological sampling, §§1.4, 1.6](<https://www.nice.org.uk/guidance/ng19/chapter/recommendations>)
+
+### Діабетична стопа · остеомієліт / Diabetic foot · osteomyelitis
+
+Дорослі з глибокою або тривалою виразкою, оголеною кісткою чи дифузно набряклим пальцем. У класифікації IWGDF/IDSA підтверджене ураження кістки позначайте 3(O) або 4(O) залежно від системної відповіді.<br>Adults with a deep or longstanding ulcer, exposed bone or a diffusely swollen toe. Mark confirmed bone infection as IWGDF/IDSA 3(O) or 4(O) according to systemic response.
+
+- [IWGDF/IDSA 2023 · Diabetes-related foot infections, recommendations 1–23](<https://www.idsociety.org/practice-guideline/diabetic-foot-infections/>)
+- [IWGDF/IDSA · Table 1, infection severity and SIRS](<https://academic.oup.com/view-large/461312610>)
+- [IWGDF/IDSA · Table 5, duration by site and surgical findings](<https://academic.oup.com/view-large/461312701>)
+- [UCSF · Non-vertebral osteomyelitis, targeted MSSA therapy and bone sampling](<https://idmp.ucsf.edu/content/non-vertebral-osteomyelitis>)
+- [Flucloxacillin IV · Osteomyelitis · UK SmPC §§4.1–4.5](<https://www.medicines.org.uk/emc/product/12396/smpc>)
+
+### Цукровий діабет · операція / Diabetes · perioperative care
+
+Дорослі з діабетом перед плановою операцією або після травми. Узгодьте інсулін, харчування й контроль глікемії з анестезіологом.<br>Adults with diabetes awaiting elective surgery or presenting after trauma. Agree insulin, nutrition and glucose monitoring with anaesthesia.
+
+- [ADA 2027 · Hospital care §§16.12–16.17, table 16.1](<https://diabetesjournals.org/care/article/50/Supplement_1/S383/173028/16-Diabetes-Care-in-the-Hospital-Standards-of-Care>)
+- [MHRA · SGLT2 inhibitors, perioperative ketone monitoring and restart](<https://www.gov.uk/drug-safety-update/sglt2-inhibitors-monitor-ketones-in-blood-during-treatment-interruption-for-surgical-procedures-or-acute-serious-medical-illness>)
+- [ADA/EASD/JBDS/AACE/DTS 2024 · Adult hyperglycaemic crises, figs 2, 4 and table 4](<https://diabetesjournals.org/care/article/doi/10.2337/dci24-0032/156808/Hyperglycemic-Crises-in-Adults-With-Diabetes-A>)
+
+### Гіпоглікемія · невідкладна допомога / Hypoglycaemia · rescue
+
+Дорослі з діабетом у стаціонарі. За алгоритмом JBDS дійте негайно при глікемії &lt;4,0 ммоль/л, навіть без симптомів.<br>Adult inpatients with diabetes. The JBDS pathway calls for immediate treatment at glucose &lt;4.0 mmol/L even without symptoms.
+
+- [JBDS 01 · Hospital hypoglycaemia, adult algorithms A, C and D, pp. 11–17](<https://abcd.care/sites/default/files/site_uploads/JBDS_Guidelines_Current/JBDS_01_Hypo_Guideline_with_QR_code_January_2023.pdf>)
+- [GlucaGen HypoKit · UK SmPC §§4.1–4.5, 6.6](<https://www.medicines.org.uk/emc/product/1289/smpc>)
+- [Glucose 20% · UK SmPC §§4.1–4.4, emergency use](<https://www.medicines.org.uk/emc/product/3189/smpc>)
+- [Baqsimi · US prescribing information §§2–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f1f5df9b-872f-44e5-a18f-f0b68e7e9254>)
+- [Zegalogue · US prescribing information §§2–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c6c32b47-c47c-4a7f-8d4d-23578f663217>)
+- [ADA 2027 · Hospital care §§16.12–16.17, table 16.1](<https://diabetesjournals.org/care/article/50/Supplement_1/S383/173028/16-Diabetes-Care-in-the-Hospital-Standards-of-Care>)
+
+### Діабетичний кетоацидоз · перші дії / Diabetic ketoacidosis · first actions
+
+Дорослі поза вагітністю. Розпізнавання і стабілізація до початку повного протоколу ДКА, зокрема еуглікемічного.<br>Nonpregnant adults. Recognition and stabilisation while activating the full DKA pathway, including euglycaemic DKA.
+
+- [ADA/EASD/JBDS/AACE/DTS 2024 · Adult hyperglycaemic crises, figs 2, 4 and table 4](<https://diabetesjournals.org/care/article/doi/10.2337/dci24-0032/156808/Hyperglycemic-Crises-in-Adults-With-Diabetes-A>)
+- [ADA 2027 · Hospital care §§16.12–16.17, table 16.1](<https://diabetesjournals.org/care/article/50/Supplement_1/S383/173028/16-Diabetes-Care-in-the-Hospital-Standards-of-Care>)
+- [MHRA · SGLT2 inhibitors, perioperative ketone monitoring and restart](<https://www.gov.uk/drug-safety-update/sglt2-inhibitors-monitor-ketones-in-blood-during-treatment-interruption-for-surgical-procedures-or-acute-serious-medical-illness>)
+
+### Болісна діабетична полінейропатія / Painful diabetic polyneuropathy
+
+Дорослі із симетричним печінням, поколюванням або болем від легкого дотику до стоп.<br>Adults with symmetric burning, tingling or pain on light touch in the feet.
+
+- [ADA 2026 · §12 · Neuropathy and foot care](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12690177/>)
+- [AAN · Treatment of painful diabetic polyneuropathy · Trial and review](<https://doi.org/10.1212/WNL.0000000000013038>)
+- [NICE CG173 · Initial treatment and review](<https://www.nice.org.uk/guidance/cg173/chapter/recommendations>)
+- [NICE NG19 · Acute foot problems and Charcot arthropathy](<https://www.nice.org.uk/guidance/ng19/chapter/recommendations>)
+
 ## Розрахунки / Calculators
+
+### Інфекція стопи · IWGDF/IDSA / Foot infection · IWGDF/IDSA
+
+Дорослі з цукровим діабетом. За підозри на сепсис, некротизувальну інфекцію, глибокий абсцес, гангрену або тяжку ішемію негайно залучіть хірурга. Не чекайте підрахунку.<br>Adults with diabetes. Suspected sepsis, necrotising infection, deep abscess, gangrene or severe ischaemia warrants immediate surgical assessment. Do not wait for grading.
+
+Для інфекції м’яких тканин потрібні ≥2 ознаки без іншої причини — набряк або індурація, еритема >0,5 см від краю рани, болючість, місцеве тепло, гній. Врахуйте травму, подагру, стопу Шарко та венозний застій. Ішемія й нейропатія можуть маскувати прояви. За підтвердженого остеомієліту виберіть його навіть без місцевих ознак. SIRS не виключає і не встановлює сепсис.<br>Soft tissue infection requires ≥2 findings without a better explanation — swelling or induration, erythema >0.5 cm from the wound edge, tenderness, warmth or pus. Consider trauma, gout, Charcot and venous stasis. Ischaemia and neuropathy can mask signs. Select proven osteomyelitis even without local signs. SIRS neither confirms nor excludes sepsis.
+
+- [IWGDF/IDSA 2023 · Table 1](<https://academic.oup.com/view-large/461312610>)
+- [IWGDF/IDSA · Recommendations 1, 2, 11, 18–20](<https://www.idsociety.org/practice-guideline/diabetic-foot-infections/>)
+
+### Площа виразки · 4 тижні / Ulcer area · 4 weeks
+
+Порівнюйте ту саму виразку, виміряну однаковим методом. За погіршення, інфекції або ішемії повторіть оцінку негайно, не чекайте 4 тижнів.<br>Compare the same ulcer measured with the same method. Deterioration, infection or ischaemia requires immediate reassessment. Do not wait 4 weeks.
+
+100 × (початкова площа − площа через 4 тижні) / початкова площа. Поріг є приводом для повторної оцінки.<br>100 × (initial area − week 4 area) / initial area. The threshold is a prompt for reassessment.
+
+- [IWGDF / ESVS / SVS · PAD 2023, recommendation 15](<https://iwgdfguidelines.org/wp-content/uploads/2023/07/IWGDF-2023-05-PAD-Guideline.pdf#page=31>)
 
 ### Разова доза за масою / Single weight-based dose
 
@@ -386,7 +495,9 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 
 | Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
 |---|---|---|---|---|
-| Ушкодження спинного мозку, CrCl ≥60 мл/хв<br>Spinal cord injury, CrCl ≥60 mL/min | PO | Почніть із 75 мг двічі на добу. За потреби протягом 1 тижня підвищте до 150 мг двічі. Лише після 2–3 тижнів на цій дозі за недостатнього ефекту й доброї переносності — до 300 мг двічі на добу, максимум 600 мг/добу.<br>Start at 75 mg twice daily. If needed, within 1 week increase to 150 mg twice daily. Only after 2–3 weeks at that dose, if inadequate and well tolerated, increase to at most 300 mg twice daily, maximum 600 mg/day. | — | [DailyMed · Lyrica §§2.7, 2.8, 5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d4734e7d-5079-455e-8ff5-8f4539c998a9>) |
+| Ушкодження спинного мозку, CrCl ≥60 мл/хв<br>Spinal cord injury, CrCl ≥60 mL/min | PO | Почніть із 75 мг двічі на добу. За потреби протягом 1 тижня підвищте до 150 мг двічі. Лише після 2–3 тижнів на цій дозі за недостатнього ефекту й доброї переносності — до 300 мг двічі на добу, максимум 600 мг/добу.<br>Start at 75 mg twice daily. If needed, within 1 week increase to 150 mg twice daily. Only after 2–3 weeks at that dose, if inadequate and well tolerated, increase to at most 300 mg twice daily, maximum 600 mg/day. | — | [DailyMed · Lyrica §§2.3, 2.7–2.8 (Table 2), 5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d4734e7d-5079-455e-8ff5-8f4539c998a9>) |
+| Діабетична полінейропатія · CrCl ≥60 мл/хв<br>Diabetic polyneuropathy · CrCl ≥60 mL/min | PO | Почніть із 50 мг тричі на добу. Залежно від ефекту й переносности впродовж 1 тижня можна підвищити до 100 мг тричі на добу. Максимум 300 мг/добу для цього показання.<br>Start 50 mg three times daily. Based on response and tolerance, may increase within 1 week to 100 mg three times daily. Maximum 300 mg/day for this indication. | — | [DailyMed · Lyrica §§2.3, 2.7–2.8 (Table 2), 5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d4734e7d-5079-455e-8ff5-8f4539c998a9>) |
+| Діабетична полінейропатія · стабільний CrCl від 30 до &lt;60 мл/хв<br>Diabetic polyneuropathy · stable CrCl 30 to &lt;60 mL/min | PO | Почніть із 25 мг тричі на добу. За потреби й доброї переносности підвищте до 50 мг тричі на добу. Максимум 150 мг/добу. При CrCl &lt;30 мл/хв або діалізі цієї схеми не застосовуйте.<br>Start 25 mg three times daily. If needed and tolerated, titrate to 50 mg three times daily. Maximum 150 mg/day. Do not use this regimen for CrCl &lt;30 mL/min or dialysis. | — | [DailyMed · Lyrica §§2.3, 2.7–2.8 (Table 2), 5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d4734e7d-5079-455e-8ff5-8f4539c998a9>) |
 
 ### Дулоксетин / Duloxetine
 
@@ -394,7 +505,8 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 
 | Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
 |---|---|---|---|---|
-| Хронічний м’язово-скелетний біль<br>Chronic musculoskeletal pain | PO | 30 мг раз на добу впродовж 1 тижня, далі 60 мг раз на добу. Для цього показання не перевищуйте 60 мг/добу.<br>30 mg once daily for 1 week, then 60 mg once daily. Do not exceed 60 mg/day for this indication. | — | [DailyMed · Cymbalta §§2.5–2.7, 4–5](<https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00acd9e9-b26a-4626-949e-112ecd2f27e6>) |
+| Хронічний м’язово-скелетний біль<br>Chronic musculoskeletal pain | PO | 30 мг раз на добу впродовж 1 тижня, далі 60 мг раз на добу. Для цього показання не перевищуйте 60 мг/добу.<br>30 mg once daily for 1 week, then 60 mg once daily. Do not exceed 60 mg/day for this indication. | — | [DailyMed · Cymbalta §§2.3, 2.5–2.7, 4–5](<https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00acd9e9-b26a-4626-949e-112ecd2f27e6>) |
+| Діабетична полінейропатія · ШКФ ≥30 мл/хв<br>Diabetic polyneuropathy · GFR ≥30 mL/min | PO | 60 мг раз на добу. При зниженій функції нирок чи ризику непереносности почніть із меншої дози й поступово підвищте до 60 мг/добу. Вищі дози не дають додаткової користи. Контролюйте глікемію.<br>60 mg once daily. In renal impairment or if tolerability is a concern, start lower and titrate gradually to 60 mg/day. Higher doses offer no added benefit. Monitor glycaemia. | — | [DailyMed · Cymbalta §§2.3, 2.5–2.7, 4–5](<https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00acd9e9-b26a-4626-949e-112ecd2f27e6>) |
 
 ### Амітриптилін / Amitriptyline
 
@@ -425,6 +537,7 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 | Перед операцією · новонароджені з постменструальним віком &lt;44 тиж.<br>Preoperative dose · neonates &lt;44 weeks postmenstrual age | IV | 30 мг/кг протягом 60 хв до розрізу. За потреби повторіть через 4 год з неонатологом. Лише після підтвердження зрілості й функції нирок.<br>30 mg/kg within 60 min before incision. If needed, redose at 4 h with neonatology. Confirm maturity and renal function first. | Призначення / Prescription | [Children’s Minnesota · Surgical prophylaxis, tables 2–3](<https://www.childrensmn.org/references/CDS/comprehensive-surgical-prophylaxis-guideline-external.pdf#page=12>) |
 | Ускладнена інфекція MSSA · CrCl >30 мл/хв<br>Complicated MSSA infection · CrCl >30 mL/min | IV | 2 г кожні 8 год. Для глибокої інфекції з нестабільною гемодинамікою узгодьте початкову дозу з інфекціоністом.<br>2 g every 8 h. Discuss initial dosing for deep infection with haemodynamic instability with infectious diseases. | — | [UCSF · Adult antimicrobial dosing, non-dialysis](<https://idmp.ucsf.edu/adult-antimicrobial-dosing-non-dialysis>) |
 | Гострий гематогенний остеомієліт · стабільна дитина від 4 міс. без імплантата й ризику MRSA<br>Acute haematogenous osteomyelitis · stable child from 4 months without hardware or MRSA risk | IV | 50 мг/кг кожні 8 год, до 2000 мг за раз. Після посівів уточніть лікування. При неускладненій інфекції S. aureus із доброю відповіддю сумарний курс зазвичай 3–4 тижні.<br>50 mg/kg every 8 h, up to 2000 mg per dose. Refine after cultures. Total treatment usually lasts 3–4 weeks for uncomplicated S. aureus infection responding well. | За масою / Weight | [UCSF · Pediatric acute osteomyelitis](<https://idmp.ucsf.edu/content/osteomyelitis>) |
+| Остеомієліт діабетичної стопи · із кістки виділено лише MSSA<br>Diabetic foot osteomyelitis · MSSA alone isolated from bone | IV | При CrCl >30 мл/хв — 2 г в/в кожні 8 год. За лікування без резекції кістки загалом 6 тижнів, включно з пероральним етапом за показаннями. Після резекції звірте краї за протоколом остеомієліту діабетичної стопи.<br>If CrCl >30 mL/min, give 2 g IV every 8 h. Without bone resection, treat for 6 weeks in total including oral step-down when appropriate. After resection follow margin findings in the diabetic foot osteomyelitis protocol. | — | [UCSF · Non-vertebral osteomyelitis, targeted MSSA therapy and bone sampling](<https://idmp.ucsf.edu/content/non-vertebral-osteomyelitis>) |
 
 ### Цефуроксим / Cefuroxime
 
@@ -444,6 +557,7 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 |---|---|---|---|---|
 | Перша доза при відкритому переломі III типу без особливого забруднення<br>First dose for type III open fracture without special contamination | IV | 2 г негайно за локальним протоколом. До повторення через 24 год перевірте, чи подальша профілактика показана.<br>2 g immediately if indicated locally. Check whether further prophylaxis is warranted before any repeat at 24 h. | — | [Brown University Health · Open fractures, tables 3–4](<https://www.brownhealth.org/sites/default/files/2026-03/Open-Fracture-Antibiotic-.pdf#page=5>) |
 | Чутлива інфекція поза ЦНС · від 3 міс.<br>Susceptible non-CNS infection · from 3 months | IV | 50 мг/кг кожні 24 год, до 2000 мг за раз. Курс залежить від вогнища.<br>50 mg/kg every 24 h, up to 2000 mg per dose. Duration depends on the site. | За масою / Weight | [UCSF · Pediatric antimicrobial dosing, >1 month](<https://idmp.ucsf.edu/pediatric-antimicrobial-dosing-benioff-childrens-hospitals>) |
+| Помірна або тяжка інфекція діабетичної стопи · разом із метронідазолом<br>Moderate or severe diabetic foot infection · with metronidazole | IV | 2 г в/в кожні 24 год плюс метронідазол 500 мг в/в кожні 8 год. За інфекції м’яких тканин курс зазвичай 7–14 днів з урахуванням переходу на пероральну терапію. Схема не охоплює MRSA та Pseudomonas.<br>2 g IV every 24 h plus metronidazole 500 mg IV every 8 h. Soft tissue treatment usually totals 7–14 days including oral step-down. This pair lacks MRSA and Pseudomonas coverage. | — | [NICE NG19 · Adult diabetic foot infection, antimicrobial choices and doses (2024)](<https://www.nice.org.uk/guidance/ng19/resources/visual-summary-pdf-6954030109>) |
 
 ### Цефотаксим / Cefotaxime
 
@@ -487,13 +601,14 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 
 ### Амоксицилін / клавуланат / Amoxicillin / clavulanate
 
-Тяжка алергія на β-лактами або холестаз після цього препарату. Алопуринол підвищує ризик висипу.<br>Severe β-lactam allergy or prior cholestasis from this drug. Allopurinol increases rash risk.
+Алергія на пеніциліни чи компоненти препарату, тяжка негайна реакція на інші β-лактами або ураження печінки після цієї комбінації. Алопуринол підвищує ризик висипу.<br>Penicillin or component allergy, severe immediate reaction to another β-lactam or prior hepatic injury with this combination. Allopurinol increases rash risk.
 
 | Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
 |---|---|---|---|---|
 | Профілактика після укусу собаки чи кота високого ризику · CrCl >30 мл/хв<br>Prevention after a high-risk dog or cat bite · CrCl >30 mL/min | PO | 875/125 мг кожні 12 год протягом 3–5 днів за IDSA. За наявної інфекції переоцініть глибину та курс.<br>875/125 mg every 12 h for 3–5 days per IDSA. Established infection requires reassessment of depth and duration. | — | [UCSF · Adult antimicrobial dosing, non-dialysis](<https://idmp.ucsf.edu/adult-antimicrobial-dosing-non-dialysis>) |
 | Укус високого ризику · від 3 міс., розрахунок за амоксициліном<br>High-risk bite · from 3 months, amoxicillin component | PO | 22,5 мг амоксициліну/кг кожні 12 год, до 875 мг амоксициліну за раз. Профілактика 3–5 днів. Поверхнева інфекція 7–10 днів за відповіддю. Перевірте межу дози конкретної суспензії.<br>22.5 mg amoxicillin/kg every 12 h, up to 875 mg amoxicillin per dose. Prophylaxis 3–5 days. Superficial infection 7–10 days according to response. Check product-specific suspension limits. | За масою / Weight | [UCSF · Pediatric bite wounds](<https://idmp.ucsf.edu/content/bite-wound>) |
 | Лише легка чутлива інфекція, вік від 1 міс. до &lt;12 тижнів · після огляду педіатра<br>Mild susceptible infection only, age ≥1 month to &lt;12 weeks · after paediatric review | PO | 15 мг амоксициліну/кг кожні 12 год. Перевірте співвідношення компонентів. При гарячці або системних симптомах негайно скеруйте до стаціонару.<br>15 mg amoxicillin/kg every 12 h. Check the component ratio. Fever or systemic signs require immediate hospital evaluation. | За масою / Weight | [UCSF · Pediatric antimicrobial dosing, >1 month](<https://idmp.ucsf.edu/pediatric-antimicrobial-dosing-benioff-childrens-hospitals>) |
+| Помірна інфекція діабетичної стопи без остеомієліту · маса ≥40 кг, CrCl >30 мл/хв<br>Moderate diabetic foot infection without osteomyelitis · weight ≥40 kg, CrCl >30 mL/min | IV/PO | 500/125 мг перорально кожні 8 год. Якщо потрібна в/в терапія — 1000/200 мг в/в кожні 8 год інфузією за 30–40 хв. До 48 год оцініть перехід на таблетки. Загалом 7–14 днів за клінічною відповіддю, без дублювання форм.<br>500/125 mg orally every 8 h. If IV therapy is needed, give 1000/200 mg IV every 8 h as a 30–40 min infusion. Review for oral switch by 48 h. Total 7–14 days according to response, without overlapping routes. | — | [NICE NG19 · Adult diabetic foot infection, antimicrobial choices and doses (2024)](<https://www.nice.org.uk/guidance/ng19/resources/visual-summary-pdf-6954030109>) |
 
 ### Ампіцилін / сульбактам / Ampicillin / sulbactam
 
@@ -513,6 +628,7 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 | Підозра на Pseudomonas · коротка інфузія за ZSFG, CrCl >40 мл/хв<br>Suspected Pseudomonas · ZSFG short infusion, CrCl >40 mL/min | IV | 4,5 г сумарно за 30 хв кожні 6 год. Звузьте спектр за посівом.<br>4.5 g combined over 30 min every 6 h. Narrow based on cultures. | — | [UCSF · Adult antimicrobial dosing, non-dialysis](<https://idmp.ucsf.edu/adult-antimicrobial-dosing-non-dialysis>) |
 | Забруднений відкритий перелом I–II · від 1 року, схема Children’s Minnesota<br>Contaminated type I–II open fracture · age ≥1 year, Children’s Minnesota protocol | IV | 80 мг піперациліну/кг кожні 8 год, до 4000 мг піперациліну за раз. Профілактика протягом 24 год лише за цим протоколом.<br>80 mg piperacillin/kg every 8 h, up to 4000 mg piperacillin per dose. Prophylaxis for 24 h under this protocol only. | За масою / Weight | [Children’s Minnesota · Open fracture prophylaxis, p. 1](<https://www.childrensmn.org/references/CDS/recommendations-for-open-fracture-antibiotic-prophylaxis.pdf>) |
 | Некротизувальна інфекція · від 1 року, схема UCSF<br>Necrotising infection · age ≥1 year, UCSF regimen | IV | 100 мг піперациліну/кг кожні 6 год, до 4000 мг піперациліну за раз. Поєднайте з ванкоміцином і кліндаміцином на старті за протоколом UCSF. Перегляньте після операції та посівів.<br>100 mg piperacillin/kg every 6 h, up to 4000 mg piperacillin per dose. Initially combine with vancomycin and clindamycin per UCSF. Review after surgery and cultures. | За масою / Weight | [UCSF · Pediatric skin and soft-tissue infections](<https://idmp.ucsf.edu/guidelines-empiric-therapy-categories/skin-and-soft-tissue-infections>) |
+| Помірна або тяжка інфекція діабетичної стопи · імовірна чи доведена Pseudomonas<br>Moderate or severe diabetic foot infection · suspected or confirmed Pseudomonas | IV | При CrCl >40 мл/хв один із варіантів — 4,5 г в/в за 30 хв кожні 8 год. За особливо тяжкого перебігу розгляньте інтервал 6 год. Без остеомієліту зазвичай 7–14 днів сумарно. Звузьте спектр за посівом. Не охоплює MRSA.<br>If CrCl >40 mL/min, one option is 4.5 g IV over 30 min every 8 h. Consider a 6 h interval in particularly severe disease. Usually 7–14 days in total without osteomyelitis. Narrow when cultures return. No MRSA coverage. | — | [NICE NG19 · Adult diabetic foot infection, antimicrobial choices and doses (2024)](<https://www.nice.org.uk/guidance/ng19/resources/visual-summary-pdf-6954030109>) |
 
 ### Кліндаміцин / Clindamycin
 
@@ -535,6 +651,7 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 |---|---|---|---|---|
 | Ґрунт або кал у рані відкритого перелому · додатково, протокол Rhode Island<br>Open fracture with soil or faecal contamination · adjunct, Rhode Island protocol | IV | 500 мг кожні 8 год протягом 24 год за відсутності іншого анаеробного покриття.<br>500 mg every 8 h for 24 h if other anaerobic coverage is absent. | — | [Brown University Health · Open fractures, tables 3–4](<https://www.brownhealth.org/sites/default/files/2026-03/Open-Fracture-Antibiotic-.pdf#page=5>) |
 | Забруднення ґрунтом або калом · від 3 міс., додатково<br>Soil or faecal contamination · from 3 months, adjunct | IV | 10 мг/кг кожні 8 год, до 500 мг за раз. 24 год, якщо схема не покриває анаеробів.<br>10 mg/kg every 8 h, up to 500 mg per dose. For 24 h if the regimen lacks anaerobic coverage. | За масою / Weight | [Brown University Health · Open fractures, tables 3–4](<https://www.brownhealth.org/sites/default/files/2026-03/Open-Fracture-Antibiotic-.pdf#page=5>) |
+| Помірна або тяжка інфекція діабетичної стопи · разом із цефтріаксоном<br>Moderate or severe diabetic foot infection · with ceftriaxone | IV | 500 мг в/в кожні 8 год плюс цефтріаксон 2 г в/в кожні 24 год. За інфекції м’яких тканин загалом 7–14 днів з урахуванням переходу на пероральну терапію. Через 48 год перегляньте потребу в анаеробному покритті.<br>500 mg IV every 8 h plus ceftriaxone 2 g IV every 24 h. Soft tissue treatment usually totals 7–14 days including oral step-down. Review the need for anaerobic coverage at 48 h. | — | [NICE NG19 · Adult diabetic foot infection, antimicrobial choices and doses (2024)](<https://www.nice.org.uk/guidance/ng19/resources/visual-summary-pdf-6954030109>) |
 
 ### Гентаміцин / Gentamicin
 
@@ -582,6 +699,7 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 | Ускладнена інфекція м’яких тканин без остеомієліту · від 1 міс. до &lt;12 років<br>Complicated soft-tissue infection without osteomyelitis · ≥1 month to &lt;12 years | IV | 10 мг/кг кожні 8 год, до 600 мг за раз. За інструкцією 10–14 днів.<br>10 mg/kg every 8 h, up to 600 mg per dose. Label duration 10–14 days. | За масою / Weight | [Perth Children’s Hospital · Linezolid, paediatric dosing](<https://www.health.wa.gov.au/~/media/Files/Hospitals/PCH/General-documents/Health-professionals/ChAMP-Monographs/Linezolid.pdf#page=3>) |
 | Ускладнена інфекція м’яких тканин · недоношені, після консультації<br>Complicated soft-tissue infection · preterm neonates after specialist review | IV | 10 мг/кг кожні 8 год. При народженні до 34 тижнів гестації й віці &lt;7 днів починайте з інтервалу 12 год. Від 7 днів інтервал 8 год. Курс 10–14 днів.<br>10 mg/kg every 8 h. If born before 34 weeks and aged &lt;7 days, start every 12 h. From day 7 use the 8 h interval. Treat for 10–14 days. | Призначення / Prescription | [DailyMed · Linezolid · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=217f3ee2-2534-4c32-8e9d-09b6d65df4af>) |
 | Ускладнена інфекція м’яких тканин · лише доношені новонароджені, нагляд неонатолога<br>Complicated soft-tissue infection · term neonates only, neonatologist oversight | IV | 10 мг/кг кожні 8 год протягом 10–14 днів. Перевірте гестаційний вік до розрахунку.<br>10 mg/kg every 8 h for 10–14 days. Verify gestational age before calculating. | За масою / Weight | [DailyMed · Linezolid · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=217f3ee2-2534-4c32-8e9d-09b6d65df4af>) |
+| Інфекція діабетичної стопи без остеомієліту · додатково проти MRSA за рішенням інфекціоніста<br>Diabetic foot infection without osteomyelitis · specialist MRSA add-on | IV/PO | Якщо ванкоміцин і тейкопланін непридатні, 600 мг кожні 12 год в/в або перорально, зазвичай 10–14 днів при підтвердженні MRSA. За тяжкої інфекції почніть в/в. Окремо забезпечте потрібне покриття інших збудників. Контролюйте глікемію.<br>When neither vancomycin nor teicoplanin is suitable, give 600 mg every 12 h IV or orally, usually 10–14 days for confirmed MRSA. Start IV for severe infection. Cover other likely organisms separately. Monitor glucose. | — | [NICE NG19 · Adult diabetic foot infection, antimicrobial choices and doses (2024)](<https://www.nice.org.uk/guidance/ng19/resources/visual-summary-pdf-6954030109>) |
 
 ### Ципрофлоксацин / Ciprofloxacin
 
@@ -600,6 +718,7 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 |---|---|---|---|---|
 | Відкритий перелом III типу після контакту з морською або солонуватою водою · додатково<br>Type III open fracture exposed to seawater or brackish water · adjunct | PO | 100 мг кожні 12 год разом із піперациліном/тазобактамом за протоколом Rhode Island. Негайно узгодьте покриття й тривалість із місцевою службою інфекційного контролю.<br>100 mg every 12 h with piperacillin/tazobactam under the Rhode Island protocol. Confirm coverage and duration promptly with local infectious diseases specialists. | — | [Brown University Health · Open fractures, tables 3–4](<https://www.brownhealth.org/sites/default/files/2026-03/Open-Fracture-Antibiotic-.pdf#page=5>) |
 | Відкритий перелом III типу після контакту з морською водою · від 9 років, додатково<br>Type III open fracture exposed to seawater · from age 9 years, adjunct | PO | 2,2 мг/кг кожні 12 год, до 100 мг за раз. За протоколом Rhode Island лише разом із піперациліном/тазобактамом, курс узгодьте з інфекціоністом.<br>2.2 mg/kg every 12 h, up to 100 mg per dose. Rhode Island protocol with piperacillin/tazobactam only. Confirm duration with infectious diseases. | За масою / Weight | [Brown University Health · Open fractures, tables 3–4](<https://www.brownhealth.org/sites/default/files/2026-03/Open-Fracture-Antibiotic-.pdf#page=5>) |
+| Легка інфекція діабетичної стопи · альтернатива при алергії на пеніциліни поза вагітністю<br>Mild diabetic foot infection · penicillin allergy, non-pregnant adults | PO | 200 мг у перший день, далі 100 мг раз на добу з 2-го до 7-го дня включно. Врахуйте чутливість стрептококів.<br>200 mg on the first day, then 100 mg once daily on days 2–7 inclusive. Check streptococcal susceptibility. | — | [NICE NG19 · Adult diabetic foot infection, antimicrobial choices and doses (2024)](<https://www.nice.org.uk/guidance/ng19/resources/visual-summary-pdf-6954030109>) |
 
 ### Рифампіцин / Rifampicin
 
@@ -1167,3 +1286,62 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 |---|---|---|---|---|
 | HRIG за CDC, усі вікові групи, раніше не щеплені<br>CDC HRIG, all ages, previously unvaccinated | Local/IM | 20 МО/кг загалом одноразово в день 0. Розподілити між усіма ранами, інфільтрувати в рани й навколо них у межах анатомічної безпеки. Залишок ввести внутрішньом’язово віддалено від вакцини.<br>20 IU/kg total once on day 0. Divide among all wounds, infiltrating into and around them as anatomically safe. Inject the remainder intramuscularly distant from vaccine. | За масою / Weight | [CDC · Rabies biologics, HRIG dose and diluent](<https://www.cdc.gov/rabies/hcp/clinical-care/biologics.html>) |
 | HRIG за ВООЗ, альтернативний протокол, раніше не щеплені<br>WHO HRIG, alternative protocol, previously unvaccinated | Local | Максимум 20 МО/кг загалом одноразово. Ввести лише необхідний для безпечної інфільтрації всіх ран об’єм. За ВООЗ залишок внутрішньом’язово не вводять. Не поєднувати зі схемою CDC.<br>Maximum 20 IU/kg total once. Infiltrate only the volume needed to treat all wounds safely. WHO does not require distant intramuscular injection of the remainder. Do not combine with the CDC regimen. | Межа / Limit | [WHO · Rabies clinician FAQs, wound care, PEP and RIG](<https://www.who.int/docs/default-source/ntds/rabies/rabies-clinicians-faqs-20sep2018.pdf>) |
+
+### Флуклоксацилін / Flucloxacillin
+
+Алергія на β-лактами, жовтяниця або порушення функції печінки після флуклоксациліну. Перевірте взаємодії з метотрексатом і варфарином.<br>β-lactam hypersensitivity or previous flucloxacillin-related jaundice or liver injury. Check methotrexate and warfarin interactions.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Легка інфекція діабетичної стопи · перший вибір NICE<br>Mild diabetic foot infection · NICE first choice | PO | 500 мг кожні 6 год упродовж 7 днів. Повторний огляд через 24–48 год або негайно при погіршенні.<br>500 mg every 6 h for 7 days. Review in 24–48 h or immediately if worsening. | — | [NICE NG19 · Adult diabetic foot infection, antimicrobial choices and doses (2024)](<https://www.nice.org.uk/guidance/ng19/resources/visual-summary-pdf-6954030109>) |
+| Остеомієліт діабетичної стопи · із кістки виділено лише MSSA<br>Diabetic foot osteomyelitis · MSSA alone isolated from bone | IV | При нормальній функції нирок — 2 г в/в кожні 6 год, до 8 г/добу. Без резекції кістки загалом 6 тижнів, включно з пероральним етапом за показаннями. Після резекції термін залежить від стану країв.<br>With normal renal function give 2 g IV every 6 h, up to 8 g/day. Without bone resection treat for 6 weeks in total including oral step-down when appropriate. After resection use margin status to guide duration. | — | [Flucloxacillin IV · Osteomyelitis · UK SmPC §§4.1–4.5](<https://www.medicines.org.uk/emc/product/12396/smpc>) |
+
+### Кларитроміцин / Clarithromycin
+
+Алергія на макроліди, подовжений QT, шлуночкові аритмії в анамнезі, гіпокаліємія або гіпомагніємія. Протипоказані, зокрема, колхіцин, симвастатин, ловастатин, тикагрелор і пероральний мідазолам.<br>Macrolide allergy, prolonged QT, previous ventricular arrhythmia, hypokalaemia or hypomagnesaemia. Contraindicated combinations include colchicine, simvastatin, lovastatin, ticagrelor and oral midazolam.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Легка інфекція діабетичної стопи · альтернатива при алергії на пеніциліни поза вагітністю<br>Mild diabetic foot infection · penicillin allergy, non-pregnant adults | PO | 500 мг кожні 12 год упродовж 7 днів при CrCl ≥30 мл/хв. До першої дози перевірте взаємодії.<br>500 mg every 12 h for 7 days if CrCl ≥30 mL/min. Check interactions before the first dose. | — | [NICE NG19 · Adult diabetic foot infection, antimicrobial choices and doses (2024)](<https://www.nice.org.uk/guidance/ng19/resources/visual-summary-pdf-6954030109>) |
+
+### Глюкоза (декстроза) / Glucose (dextrose)
+
+Не давайте через рот за порушення ковтання чи заборони їсти й пити. Звірте інструкцію до розчину. Для наведеного 20% засобу протипоказання включають анурію, внутрішньочерепний або спінальний крововилив, ішемічний інсульт та алергію на кукурудзу. Негайно доберіть прийнятну альтернативу.<br>Avoid oral treatment if swallowing is unsafe or the patient is nil by mouth. Check the product label. Contraindications to the cited 20% product include anuria, intracranial or spinal bleeding, ischaemic stroke and corn allergy. Choose a suitable alternative immediately.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| При свідомості, ковтає безпечно, прийом дозволено<br>Alert, swallowing safely and oral intake permitted | PO | 15–20 г зараз. Через 10–15 хв перевірте глікемію. Якщо &lt;4,0 ммоль/л, повторіть, загалом до 3 прийомів. За відсутности ефекту негайно перейдіть на в/в лікування.<br>Give 15–20 g now. Recheck in 10–15 min. If &lt;4.0 mmol/L, repeat up to 3 doses in total. Escalate promptly to IV treatment if unsuccessful. | — | [JBDS 01 · Hospital hypoglycaemia, adult algorithms A, C and D, pp. 11–17](<https://abcd.care/sites/default/files/site_uploads/JBDS_Guidelines_Current/JBDS_01_Hypo_Guideline_with_QR_code_January_2023.pdf>) |
+| Небезпечно ковтати, натще перед операцією або без ефекту перорально<br>Unsafe swallow, fasting for surgery or oral treatment unsuccessful | IV | 20 г в/в за 15 хв. Оберіть один розчин, 10% — 200 мл або 20% — 100 мл. Через 10 хв після інфузії перевірте глікемію. Якщо &lt;4,0 ммоль/л, повторіть під наглядом із невідкладною переоцінкою.<br>Give 20 g IV over 15 min. Choose one solution, 10% at 200 mL or 20% at 100 mL. Recheck glucose 10 min after infusion. If &lt;4.0 mmol/L, repeat under supervision with urgent reassessment. | — | [JBDS 01 · Hospital hypoglycaemia, adult algorithms A, C and D, pp. 11–17](<https://abcd.care/sites/default/files/site_uploads/JBDS_Guidelines_Current/JBDS_01_Hypo_Guideline_with_QR_code_January_2023.pdf>) |
+
+### Глюкагон / Glucagon
+
+Феохромоцитома або алергія на складники. За інсуліноми надайте перевагу глюкозі в/в. Baqsimi протипоказаний за інсуліноми.<br>Phaeochromocytoma or hypersensitivity to ingredients. Prefer IV glucose in insulinoma. Baqsimi is contraindicated in insulinoma.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| GlucaGen HypoKit · тяжка гіпоглікемія на тлі інсулінотерапії<br>GlucaGen HypoKit · severe insulin-related hypoglycaemia | IM | Розчиніть комплектним розчинником. Негайно введіть 1 мг в/м одноразово. Перевірте глікемію й свідомість за 10 хв. Якщо відповіді немає, введіть глюкозу в/в.<br>Reconstitute with the supplied solvent. Give 1 mg IM immediately as a single dose. Reassess glucose and consciousness at 10 min. If no response, give IV glucose. | — | [GlucaGen HypoKit · UK SmPC §§4.1–4.5, 6.6](<https://www.medicines.org.uk/emc/product/1289/smpc>) |
+| Baqsimi · назальна альтернатива за інструкцією США<br>Baqsimi · nasal alternative under the US label | IN | 3 мг в одну ніздрю, вдих не потрібний. Викличте екстрену допомогу. Якщо за 15 хв відповіді немає, в очікуванні допомоги можна ще раз дати 3 мг із нового пристрою.<br>Give 3 mg into one nostril. Inhalation is unnecessary. Call emergency services. If no response at 15 min, a further 3 mg may be given from a new device while awaiting help. | — | [Baqsimi · US prescribing information §§2–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f1f5df9b-872f-44e5-a18f-f0b68e7e9254>) |
+
+### Дасиглюкагон / Dasiglucagon
+
+Протипоказаний за феохромоцитоми й інсуліноми. Уникайте за відомої гіперчутливости.<br>Contraindicated in phaeochromocytoma and insulinoma. Avoid with known hypersensitivity.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Тяжка гіпоглікемія · альтернатива глюкагону за інструкцією США<br>Severe hypoglycaemia · alternative to glucagon under the US label | SC | 0,6 мг підшкірно у стегно, плече, сідницю чи нижню ділянку живота. Якщо за 15 хв відповіді немає, в очікуванні допомоги можна повторити 0,6 мг із нового пристрою.<br>Give 0.6 mg SC into the thigh, outer upper arm, buttock or lower abdomen. If no response after 15 min, a second 0.6 mg may be given with a new device while awaiting help. | — | [Zegalogue · US prescribing information §§2–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c6c32b47-c47c-4a7f-8d4d-23578f663217>) |
+
+### Натрію хлорид 0,9% / Sodium chloride 0.9%
+
+Гіпергідратація, тяжка гіпернатріємія або гіперхлоремія. Ця схема не призначена для геморагічного шоку.<br>Fluid overload, severe hypernatraemia or severe hyperchloraemia. This regimen excludes haemorrhagic shock.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| ДКА з дефіцитом рідини й низьким ризиком перевантаження, без серцевої чи ниркової недостатности<br>Volume-depleted DKA with low overload risk and no cardiac or renal compromise | IV | Спочатку 500–1000 мл/год в/в упродовж перших 2–4 год із частою переоцінкою. Надалі коригуйте розчин і швидкість за гемодинамікою, балансом рідини й натрієм. При еуглікемічному ДКА одночасно розпочніть 5–10% глюкозу за протоколом ДКА.<br>Start at 500–1000 mL/h IV for the first 2–4 h with frequent reassessment. Then adjust fluid and rate to haemodynamics, fluid balance and sodium. In euglycaemic DKA start 5–10% dextrose concurrently under the DKA protocol. | — | [ADA/EASD/JBDS/AACE/DTS 2024 · Adult hyperglycaemic crises, figs 2, 4 and table 4](<https://diabetesjournals.org/care/article/doi/10.2337/dci24-0032/156808/Hyperglycemic-Crises-in-Adults-With-Diabetes-A>) |
+
+### Капсаїцин 8% / Capsaicin 8%
+
+Лише суха, неушкоджена шкіра. Перед кожною процедурою перевірте чутливість, перфузію й цілісність шкіри обох стоп. Не наносіть на виразки. У разі погіршення чутливости перегляньте доцільність лікування.<br>Dry, intact skin only. Check sensation, perfusion and skin on both feet before each treatment. Never apply to ulcers. Reconsider treatment if sensation worsens.
+
+| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
+|---|---|---|---|---|
+| Болісна діабетична полінейропатія стоп · схема США<br>Painful diabetic polyneuropathy of the feet · US regimen | Topical | До 4 пластирів загалом на болючі ділянки стоп на 30 хв одноразово. Повільно згорніть клейкою поверхнею всередину. Нанесіть гель із набору на ≥1 хв, витріть насухо, вимийте шкіру водою з м’яким милом і висушіть. За рецидиву болю повторіть не раніше ніж через 3 місяці.<br>Apply up to 4 patches in total to painful areas of the feet once for 30 min. Roll off slowly with adhesive facing inward. Leave the supplied cleansing gel on for ≥1 min, wipe dry, wash with mild soap and water and dry. If pain recurs, allow at least 3 months before repeating. | — | [DailyMed · Qutenza §§2–5 · DPN of the feet](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3ffbbcb0-ad93-4f15-bb38-5da76a71c735>) |

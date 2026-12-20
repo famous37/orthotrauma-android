@@ -22,6 +22,7 @@ const assert=require('node:assert/strict');
    const demand=(ok,msg)=>{if(!ok)throw Error(msg)};
    // Independent worked examples. Exercise form submission, output formatting and clear.
    const examples=[
+    ['ulcer',{baseline:8,week4:4},[50,50]],
     ['single',{kg:'12,5',rate:10,max:400,conc:25},[125,5]],
     ['daily',{kg:20,rate:45,parts:3,max:500,dayMax:900},[300,900]],
     ['renal',{age:80,sex:'f',kg:50,unit:'mg',cr:2},[17.708333,15,30,30,24]],
@@ -83,6 +84,6 @@ const assert=require('node:assert/strict');
   });
   assert.deepEqual(errors,[]);
   assert.ok(checked.uk>=100&&checked.uk===checked.en);
-  console.log('PASS 10 calculators in both languages and dose controls, displayed dose, drug name, confirmation and reset',checked);
+  console.log('PASS 11 numeric calculators in both languages and dose controls, displayed dose, drug name, confirmation and reset',checked);
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

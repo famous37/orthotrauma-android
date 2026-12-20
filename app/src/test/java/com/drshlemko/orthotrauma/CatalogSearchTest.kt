@@ -42,4 +42,29 @@ class CatalogSearchTest {
         }
         assertFalse(CatalogSearch("adult").matches(child))
     }
+
+    @Test fun medicationSearchUsesBothLanguagesAndOpensOnlyKnownRoutes() {
+        val infection = medicationEntry("dfi", LibraryText("Інфекція стопи", "Diabetic foot infection"),
+            true, "діабетична стопа iwgdf")
+        val medicine = medicationEntry("glucose", LibraryText("Глюкоза", "Glucose"),
+            false, "dextrose декстроза")
+        val entries = listOf(infection, medicine, diabetesEntry)
+        for (q in listOf("diabetes", "ЦД", "діабетична стопа", "діабетичної стопи", "diabetic foot")) {
+            assertEquals(q, "meds/diabetes", entries.matching(q).first().key)
+        }
+        for (q in listOf("DFI", "Інфекція", "infection iwgdf")) {
+            assertEquals(q, "meds/p/dfi", entries.matching(q).single().key)
+        }
+        for (q in listOf("glucose", "ГЛЮКОЗА", "dextrose", "декстроза")) {
+            assertEquals(q, "meds/d/glucose", entries.matching(q).single().key)
+        }
+        assertTrue(entries.all { it.isMedication })
+        assertTrue(entries.matching("").isEmpty())
+        assertTrue(entries.matching("---").isEmpty())
+    }
+
+    @Test(expected = IllegalArgumentException::class)
+    fun aMedicationIdCannotInjectAnotherRoute() {
+        medicationEntry("glucose/dfi", LibraryText("Глюкоза", "Glucose"), false, "")
+    }
 }

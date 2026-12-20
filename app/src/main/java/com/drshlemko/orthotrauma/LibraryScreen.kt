@@ -282,9 +282,17 @@ internal data class LibraryItem(
     val guide: Guide? = null
 ) {
     val titleIndex = normalizeLibraryText(title.both())
-    val exactTitles = listOf(foldSearchText(title.uk), foldSearchText(title.en))
+    val isMedication get() = key.startsWith("meds/")
+    val exactTitles = buildList {
+        add(foldSearchText(title.uk))
+        add(foldSearchText(title.en))
+        if (isMedication) add(foldSearchText(key.substringAfterLast('/')))
+        if (key == "meds/diabetes") addAll(listOf("діабетична стопа", "діабет", "цукровий діабет", "diabetic foot"))
+    }
     val atlasId get() = key.takeIf { it.startsWith("atlas:") }?.substringAfter(':')
     val icon get() = when {
+        key == "meds/diabetes" -> R.drawable.ic_ankle
+        isMedication -> R.drawable.nav_bottom_meds
         atlasId != null -> R.drawable.ic_atlas
         guide != null -> R.drawable.ic_library
         else -> clinicalToolIcon(key)
@@ -411,7 +419,9 @@ internal fun LazyListScope.libraryRows(
     items(entries, key = { it.key }) { entry ->
         val label = entry.title.get(lang)
         val subtitle = entry.rowSubtitle(lang)
-        OrthoListRow(entry.icon, label, subtitle, accessory = {
+        if (entry.isMedication) {
+            OrthoListRow(entry.icon, label, subtitle) { onOpen(entry) }
+        } else OrthoListRow(entry.icon, label, subtitle, accessory = {
             FavoriteButton(label, entry.key in saved, lang) { toggle(entry.key) }
         }) { onOpen(entry) }
     }

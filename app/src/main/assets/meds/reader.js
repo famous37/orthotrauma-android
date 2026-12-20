@@ -6,9 +6,12 @@ globalThis.MedicationReader=(()=>{
  const add=(node,...children)=>{node.append(...children.filter(Boolean));return node};
  const btn=(text,fn,cls)=>{const b=E('button',text,cls);b.type='button';b.onclick=fn;return b};
  const go=(label,path,cls)=>{const a=E('a',label,cls);a.href='#meds'+(path?'/'+path:'');return a};
- const norm=s=>s.toLowerCase().replaceAll('ґ','г').replace(/[’'ʼ-]/g,'');
- const match=(query,...texts)=>norm(query).trim().split(/\s+/).every(w=>norm(texts.flat(2).join(' ')).includes(w));
- const aliases={paracetamol:'acetaminophen ацетамінофен panadol панадол',ibuprofen:'nurofen нурофен',adrenaline:'epinephrine епінефрин',noradrenaline:'norepinephrine норепінефрин',enoxaparin:'lovenox clexane клексан',rivaroxaban:'xarelto ксарелто',apixaban:'eliquis еліквіс',aspirin:'acetylsalicylic acid ацетилсаліцилова кислота',metamizole:'dipyrone анальгін',lidocaine:'lignocaine xylocaine',pcc:'4f pcc кпк', 'tranexamic-acid':'txa транексам', 'vitamin-k':'phytonadione фітоменадіон', 'tetanus-immunoglobulin':'TIG', 'rabies-immunoglobulin':'HRIG'};
+ const norm=s=>s.normalize('NFKC').toLowerCase().replaceAll('ґ','г').replace(/[’'ʼ‘`]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+ const match=(query,...texts)=>{
+  if(!query.trim())return true;
+  const q=norm(query),index=norm(texts.flat(2).join(' '));
+  return !!q&&q.split(' ').every(w=>index.includes(w));
+ };
  function saved(){
   try{const data=JSON.parse(localStorage.getItem('ortho.medPins'));return new Set(Array.isArray(data)?data:[])}catch{return new Set()}
  }
@@ -57,10 +60,89 @@ globalThis.MedicationReader=(()=>{
    }
    sync();return b;
   }
+  const dmTitle=t('Діабет і стопа','Diabetes & foot care');
+  const dmTools=['dfi','ulcer'];
+  const dmGroups=[
+   [t('Огляд стопи','Foot assessment'),[
+    ['dfu',t('Виразка стопи','Foot ulcer'),t('Огляд, обробка, розвантаження','Examination, wound care, offloading'),'foot'],
+    ['dfi',t('Інфекція','Infection'),t('Тяжкість, дренування, антибіотики','Severity, drainage, antibiotics'),'cross'],
+    ['dfpad',t('Ішемія','Ischaemia'),t('Перфузія та реваскуляризація','Perfusion and revascularisation'),'pulse'],
+    ['dfo',t('Остеомієліт','Osteomyelitis'),t('Кісткова біопсія, резекція, лікування','Bone biopsy, resection, treatment'),'bone'],
+    ['charcot',t('Гаряча стопа','Hot foot'),t('Підозра на стопу Шарко','Suspected Charcot foot'),'heat'],
+    ['dfprevent',t('Профілактика','Prevention'),t('Скринінг, взуття та контроль','Screening, footwear and review'),'shield']
+   ]],
+   [t('Глікемія та біль','Glucose and pain'),[
+    ['hypo',t('Гіпоглікемія','Hypoglycaemia'),t('Негайна корекція й повторний контроль','Rescue and recheck'),'drop'],
+    ['dka',t('Кетоацидоз','Ketoacidosis'),t('ДКА, еуглікемічний ДКА','DKA, euglycaemic DKA'),'pulse'],
+    ['dmperi',t('Операція','Surgery'),t('Ліки, голодування, моніторинг','Medication, fasting, monitoring'),'clock'],
+    ['dmpain',t('Нейропатичний біль','Neuropathic pain'),t('Вибір препарату й титрування','Drug choice and titration'),'nerve']
+   ]]
+  ];
+  const cards=new Map(dmGroups.flatMap(([,entries])=>entries.map(card=>[card[0],card])));
+  const branches={
+   dfu:['dfi','dfpad','charcot','dfprevent'],dfpad:['dfi','dfu','dfo'],dfi:['dfpad','dfo','dfu','nsti'],
+   dfo:['dfi','dfpad','dfu'],charcot:['dfi','dfo','dfu','dfprevent'],dfprevent:['dfu','charcot','dmpain'],
+   dmperi:['hypo','dka','surgical-prophylaxis'],hypo:['dmperi','dka'],dka:['dmperi','hypo'],dmpain:['dfpad','charcot','dfprevent'],
+   osteomyelitis:['dfo','dfi'],nsti:['dfi'], 'surgical-prophylaxis':['dmperi']
+  };
+  function icon(key){
+   const paths={
+    foot:'M17 3v7c0 3 3 6 2 9-.4 1.3-1.6 2-3 2H5a2 2 0 0 1-.7-3.9l4.6-2C11 14 11 12 11 10V3 M15 15h.1',
+    cross:'M9 3h6v6h6v6h-6v6H9v-6H3V9h6z',pulse:'M2 12h5l3-8 4 16 3-8h5',
+    bone:'M6.5 14 14 6.5C13 2 19 1 19 5c4 0 3 6-1.5 5L10 17.5C11 22 5 23 5 19c-4 0-3-6 1.5-5Z',
+    heat:'M6 21c-6-7 5-10 0-17m6 16c-6-7 5-10 0-17m6 17c-6-7 5-10 0-17',
+    shield:'M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5ZM8 12l3 3 5-6',
+    drop:'M12 2C9 6 5 10 5 14a7 7 0 0 0 14 0c0-4-4-8-7-12ZM9 14a3 3 0 0 0 3 3',
+    clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2',
+    nerve:'M14 2 5 13h6l-1 9 9-12h-6z', ruler:'M3 16 16 3l5 5L8 21ZM7 12l3 3m1-7 3 3m1-7 3 3'
+   };
+   const make=tag=>document.createElementNS('http://www.w3.org/2000/svg',tag);
+   const svg=make('svg'),path=make('path');
+   svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
+   path.setAttribute('d',paths[key]);return add(svg,path);
+  }
+  function shortcut(path,name,sub,key,cls='rx-tile'){
+   return add(go(null,path,cls),icon(key),add(E('span'),E('strong',name),sub&&E('small',sub)));
+  }
+  function diabetes(){
+   root.classList.add('rx-diabetes');
+   add(root,back('protocols',protoTab),h1(dmTitle),
+    warn(t('Дорослі. Сепсис, гангрена, тяжка ішемія або підозра на глибокий абсцес потребують негайної хірургічної оцінки. За ішемії залучіть судинного хірурга.',
+     'Adults. Sepsis, gangrene, severe ischaemia or suspected deep abscess requires immediate surgical assessment. Involve vascular surgery for ischaemia.')),
+    add(E('div',null,'rx-tiles rx-measures'),
+     shortcut('t/dfi/diabetes','IWGDF/IDSA',t('Ступінь інфекції','Infection grade'),'pulse'),
+     shortcut('t/ulcer/diabetes',t('Площа виразки','Ulcer area'),t('Зміна за 4 тижні','Change at 4 weeks'),'ruler')));
+   for(const [name,entries] of dmGroups){
+    const tiles=E('div',null,'rx-tiles');
+    for(const [key,label,desc,glyph] of entries)
+     tiles.append(shortcut('p/'+key+'/diabetes',label,desc,glyph));
+    add(root,h2(name),tiles);
+   }
+   root.append(sources([['IWGDF / IDSA · 2023','https://www.idsociety.org/practice-guideline/diabetic-foot-infections/'],
+    ['IWGDF · 2023','https://iwgdfguidelines.org/guidelines-2023/']]));
+  }
+  function rxChoices(key,label,options){
+   const group=add(E('fieldset',null,'rx-options'),E('legend',label));
+   const line=E('div',null,key==='foot'?'rx-stacked':'rx-segments');
+   for(const [value,caption] of Object.entries(options)){
+    const rb=E('input');rb.type='radio';rb.name=key;rb.value=value;
+    line.append(add(E('label'),rb,E('span',caption)));
+   }
+   return add(group,line);
+  }
+  function relatedLinks(ids){
+   const links=E('div',null,'rx-links');
+   for(const key of ids){
+    const dest=protocols.find(a=>a.id===key);
+    if(dest)links.append(go(cards.get(key)?.[1]||L(dest.title),'p/'+key+(cards.has(key)?'/diabetes':'')));
+   }
+   if(links.childNodes.length)add(root,h2(t('Суміжні протоколи','Related protocols')),links);
+  }
   function tool(entry){
    const [key,name,scope,fields,format,formula,refs]=entry;
-   const grid=E('div',null,'rx-fields');
-   fields.forEach(field=>grid.append(input(...field)));
+   const grading=key==='dfi';
+   const grid=E('div',null,grading?'rx-grading':'rx-fields');
+   fields.forEach(field=>grid.append(grading?rxChoices(...field):input(...field)));
    const result=E('output');result.setAttribute('aria-live','polite');
    const form=E('form');form.autocomplete='off';
    form.oninput=e=>{
@@ -71,14 +153,18 @@ globalThis.MedicationReader=(()=>{
     e.preventDefault();
     const v=Object.fromEntries(new FormData(form));
     const r=M.compute(key,v);
-    result.textContent=r?format(r,f):t('Перевірте всі поля, одиниці та межі значень.','Check all fields, units and ranges.');
+    result.textContent=r?format(r,f):grading?t('Дайте відповідь у кожній групі. За браку даних оберіть «Невідомо».','Complete every group. Choose Unknown when data are unavailable.'):t('Перевірте всі поля, одиниці та межі значень.','Check all fields, units and ranges.');
     result.className=r&&!r.excess?'':'rx-error';
     result.scrollIntoView({block:'nearest'});
    };
-   const run=E('button',t('Розрахувати','Calculate'),'rx-primary');run.type='submit';
+   const run=E('button',grading?t('Оцінити','Grade infection'):t('Розрахувати','Calculate'),'rx-primary');run.type='submit';
    const clear=btn(t('Очистити','Clear'),()=>{form.reset();result.replaceChildren()});
    add(form,grid,add(E('div',null,'rx-line'),run,clear),result);
-   add(root,back('tools',toolsTab),h1(name),muted(scope),block(form,p(formula)),refs&&sources(refs));
+   const origin=dmTools.includes(key)&&protocols.find(x=>x.id===via);
+   const returnLink=origin?back('p/'+via,t('До протоколу','Back to protocol')):via==='diabetes'?back('diabetes',dmTitle):back('tools',toolsTab);
+   add(root,returnLink,h1(name),dmTools.includes(key)?warn(scope):muted(scope),
+    grading?block(p(formula),form):block(form,p(formula)),refs&&sources(refs));
+   if(dmTools.includes(key))relatedLinks(grading?['dfi','dfo','dfpad']:['dfu','dfpad']);
   }
   function diagram(item){
    const [figure,svg]=item;
@@ -101,12 +187,29 @@ globalThis.MedicationReader=(()=>{
    return block(h2(figure.title[language]),canvas,buttons,muted(figure.alt[language]));
   }
   function protocol(a){
-   add(root,add(E('div',null,'rx-line'),back('protocols',protoTab),pin('p/'+a.id,L(a.title))),h1(L(a.title)),muted(L(a.scope)),warn(L(a.alert)));
+   add(root,add(E('div',null,'rx-line'),via==='diabetes'?back('diabetes',dmTitle):back('protocols',protoTab),pin('p/'+a.id,L(a.title))),h1(L(a.title)),muted(L(a.scope)),warn(L(a.alert)));
+   const actions=E('div',null,'rx-links rx-actions');
+   if(cards.has(a.id)&&via!=='diabetes')actions.append(go(dmTitle,'diabetes'));
+   if(['dfi','dfo'].includes(a.id))actions.append(go(t('Оцінити за IWGDF/IDSA','Grade by IWGDF/IDSA'),'t/dfi/'+a.id));
+   if(['dfu','dfpad'].includes(a.id))actions.append(go(t('Зміна площі виразки','Ulcer area change'),'t/ulcer/'+a.id));
+   if(a.drugs.length)actions.append(btn(t('До схем лікування','View regimens'),()=>{
+    const section=root.querySelector('.rx-regimens');
+    section.focus({preventScroll:true});section.scrollIntoView({block:'start'});
+   }));
+   if(actions.childNodes.length)root.append(actions);
    const list=E('ol',null,'rx-steps');
-   a.steps.forEach(s=>list.append(E('li',L(s))));root.append(list);
+   a.steps.forEach(s=>{
+    const item=E('li'),copy=E('span'),text=L(s);
+    const lead=text.match(/^([^.!?]{3,54}[.!?])\s+(.+)$/u);
+    if(lead&&cards.has(a.id))add(copy,E('strong',lead[1]+' '),lead[2]);
+    else copy.textContent=text;
+    list.append(add(item,copy));
+   });root.append(list);
    if(figures[a.id])root.append(diagram(figures[a.id]));
    if(a.drugs.length){
-    root.append(h2(t('Пов’язані схеми','Related regimens')),muted(t('Перевірте показання кожної схеми. Це окремі варіанти, не перелік одночасних призначень.','Check each indication. These are separate options, not a list of concurrent orders.')));
+    const head=h2(t('Пов’язані схеми','Related regimens'));
+    head.className='rx-regimens';head.tabIndex=-1;
+    root.append(head,muted(t('Перевірте показання кожної схеми. Це окремі варіанти, не перелік одночасних призначень.','Check each indication. These are separate options, not a list of concurrent orders.')));
     for(const key of a.drugs){
      const d=drugs.find(x=>x.id===key);
      if(d){
@@ -115,6 +218,7 @@ globalThis.MedicationReader=(()=>{
      }
     }
    }
+   if(branches[a.id])relatedLinks(branches[a.id]);
    root.append(sources(a.refs));
   }
   function drug(d){
@@ -214,6 +318,7 @@ globalThis.MedicationReader=(()=>{
    const links=protocols.filter(x=>x.drugs.includes(id));
    if(links.length)add(root,h2(protoTab),...links.map(x=>row(L(x.title),'p/'+x.id)));
   }
+  if(type==='diabetes'){diabetes();return}
   const current=type==='d'?drugs.find(d=>d.id===id):type==='p'?protocols.find(p=>p.id===id):type==='t'?tools.find(a=>a[0]===id):null;
   if(current){({d:drug,p:protocol,t:tool})[type](current);return}
   add(root,add(E('div',null,'rx-line'),back(null,t('Назад','Back')),h1(title)));
@@ -222,6 +327,9 @@ globalThis.MedicationReader=(()=>{
    const el=go(name,key);if(type===key)el.setAttribute('aria-current','page');tabs.append(el);
   }
   root.append(tabs);
+  const launch=shortcut('diabetes',dmTitle,t('Виразка, інфекція, ішемія та глікемія','Ulcers, infection, ischaemia and glucose'),'foot','rx-tile rx-feature');
+  launch.append(E('span','›','rx-arrow'));
+  root.append(launch);
   if(type==='tools'){
    for(const [key,name] of tools)root.append(row(name,'t/'+key));
    return;
@@ -231,24 +339,43 @@ globalThis.MedicationReader=(()=>{
   query.placeholder=protocolList?t('Знайти протокол','Find a protocol'):t('Назва або показання','Name or indication');
   query.setAttribute('aria-label',query.placeholder);
   const prop=protocolList?'proto':'search';query.value=state[prop]||'';
-  const group=input('group','',{'pain':t('Біль','Pain'),antibiotics:t('Антибіотики','Antibiotics'),hemostasis:t('Гемостаз і тромбоз','Haemostasis and thrombosis'),emergency:t('Анестезія і невідкладна допомога','Anaesthesia and emergencies'),bone:t('Кістка та запалення','Bone and inflammation'),prevention:t('Імунопрофілактика','Immunisation')}).lastChild;
-  group.firstChild.textContent=t('Усі групи','All groups');group.value=state.group;
+  const categories={
+   infection:['open-fracture','surgical-prophylaxis','osteomyelitis','fri','pji','septic-joint','nsti','dfi','dfo'],
+   urgent:['haemorrhage','crush','nsti','anaphylaxis','last','opioid-overdose','reversal','hypo','dka'],
+   surgery:['surgical-prophylaxis','multimodal-analgesia','sedation','vte','reversal','dmperi'],
+   prevention:['tetanus','rabies','secondary-prevention','dfprevent','vte'],diabetes:[...cards.keys()]
+  };
+  const group=input('group','',protocolList?{
+   diabetes:dmTitle,urgent:t('Невідкладні стани','Emergencies'),infection:t('Інфекції','Infections'),
+   surgery:t('Операційна','Perioperative care'),prevention:t('Профілактика','Prevention')
+  }:{diabetes:t('Глікемія й рідини','Glucose and fluids'),'pain':t('Біль','Pain'),antibiotics:t('Антибіотики','Antibiotics'),hemostasis:t('Гемостаз і тромбоз','Haemostasis and thrombosis'),emergency:t('Анестезія і невідкладна допомога','Anaesthesia and emergencies'),bone:t('Кістка та запалення','Bone and inflammation'),prevention:t('Імунопрофілактика','Immunisation')}).lastChild;
+  const groupKey=protocolList?'clinicalGroup':'group',savedKey=protocolList?'savedProtocols':'saved';
+  group.firstChild.textContent=t('Усі групи','All groups');group.value=state[groupKey]||'';
   group.setAttribute('aria-label',t('Група','Group'));
-  const fav=btn('★ '+t('Обране','Saved'),()=>{state.saved=!state.saved;update()});
+  const fav=btn('★ '+t('Обране','Saved'),()=>{state[savedKey]=!state[savedKey];update()});
   function update(){
-   fav.setAttribute('aria-pressed',String(state.saved));
-   const found=protocolList?protocols.filter(p=>(!state.saved||pins.has('p/'+p.id))&&match(query.value,p.title,p.scope,p.drugs)):
-    drugs.filter(d=>(!state.saved||pins.has('d/'+d.id))&&(!state.group||state.group===d.group)&&match(query.value,d.name,d.id,d.use,aliases[d.id]||'')).sort((a,b)=>L(a.name).localeCompare(L(b.name),uk?'uk':'en'));
-   list.replaceChildren(muted((protocolList?protoTab:drugTab)+' · '+found.length));
+   const onlySaved=!!state[savedKey];
+   fav.setAttribute('aria-pressed',String(onlySaved));
+   launch.hidden=!!(onlySaved||group.value||query.value.trim());
+   const found=protocolList?protocols.filter(p=>(!onlySaved||pins.has('p/'+p.id))&&(!group.value||categories[group.value].includes(p.id))&&
+     match(query.value,p.id,p.title,p.scope,p.keywords||'',p.drugs,p.drugs.map(key=>drugs.find(d=>d.id===key)?.name||[]))):
+    drugs.filter(d=>(!onlySaved||pins.has('d/'+d.id))&&(!group.value||group.value===d.group)&&
+     match(query.value,d.name,d.id,d.use,d.keywords||'',d.doses.map(q=>q.for))).sort((a,b)=>L(a.name).localeCompare(L(b.name),uk?'uk':'en'));
+   const total=muted((protocolList?protoTab:drugTab)+' · '+found.length);
+   total.setAttribute('role','status');
+   const clear=btn(t('Скинути фільтри','Reset filters'),()=>{
+    state[prop]=query.value='';state[groupKey]=group.value='';state[savedKey]=false;update();query.focus();
+   },'rx-reset');
+   list.replaceChildren(add(E('div',null,'rx-line rx-total'),total,launch.hidden&&clear));
    for(const item of found){
     const path=(protocolList?'p/':'d/')+item.id;
-    list.append(row(L(item.name||item.title),path,protocolList?null:item.name[uk?1:0],pins.has(path)?'★':'›'));
+    list.append(row(L(item.name||item.title),path,protocolList?cards.get(item.id)?.[2]:item.name[uk?1:0],pins.has(path)?'★':'›'));
    }
    if(!found.length)list.append(p(t('Немає збігів за цими умовами.','No matches for these filters.')));
   }
   query.oninput=()=>{state[prop]=query.value;update()};
-  group.onchange=()=>{state.group=group.value;update()};
-  add(root,query,add(E('div',null,'rx-filter'),!protocolList&&group,fav),list);update();
+  group.onchange=()=>{state[groupKey]=group.value;update()};
+  add(root,query,add(E('div',null,'rx-filter'),group,fav),list);update();
  }
  return {paint};
 })();

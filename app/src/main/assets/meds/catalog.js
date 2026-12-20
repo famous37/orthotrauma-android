@@ -199,7 +199,8 @@ globalThis.medCatalog={
       "multimodal-analgesia"
      ]
     }
-   ]
+   ],
+   "keywords": "acetaminophen ацетамінофен panadol панадол"
   },
   {
    "id": "ibuprofen",
@@ -280,7 +281,8 @@ globalThis.medCatalog={
       "paediatric-analgesia"
      ]
     }
-   ]
+   ],
+   "keywords": "nurofen нурофен"
   },
   {
    "id": "naproxen",
@@ -734,7 +736,8 @@ globalThis.medCatalog={
      ],
      "ref": 0
     }
-   ]
+   ],
+   "keywords": "dipyrone анальгін"
   },
   {
    "id": "morphine",
@@ -1285,8 +1288,8 @@ globalThis.medCatalog={
    ],
    "group": "pain",
    "use": [
-    "Нейропатичний біль після ушкодження спинного мозку.",
-    "Neuropathic pain following spinal cord injury."
+    "Болісна діабетична полінейропатія або нейропатичний біль після травми спинного мозку. Граничні дози різні.",
+    "Painful diabetic polyneuropathy or neuropathic pain after spinal cord injury. Dose limits differ."
    ],
    "avoid": [
     "Гіперчутливість, попередній ангіонабряк на препарат. З опіоїдами або седативними підвищений ризик дихальних розладів.",
@@ -1306,7 +1309,7 @@ globalThis.medCatalog={
    ],
    "refs": [
     [
-     "DailyMed · Lyrica §§2.7, 2.8, 5",
+     "DailyMed · Lyrica §§2.3, 2.7–2.8 (Table 2), 5",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d4734e7d-5079-455e-8ff5-8f4539c998a9"
     ]
    ],
@@ -1323,6 +1326,38 @@ globalThis.medCatalog={
       "Start at 75 mg twice daily. If needed, within 1 week increase to 150 mg twice daily. Only after 2–3 weeks at that dose, if inadequate and well tolerated, increase to at most 300 mg twice daily, maximum 600 mg/day."
      ],
      "ref": 0
+    },
+    {
+     "for": [
+      "Діабетична полінейропатія · CrCl ≥60 мл/хв",
+      "Diabetic polyneuropathy · CrCl ≥60 mL/min"
+     ],
+     "age": "adult",
+     "route": "PO",
+     "dose": [
+      "Почніть із 50 мг тричі на добу. Залежно від ефекту й переносности впродовж 1 тижня можна підвищити до 100 мг тричі на добу. Максимум 300 мг/добу для цього показання.",
+      "Start 50 mg three times daily. Based on response and tolerance, may increase within 1 week to 100 mg three times daily. Maximum 300 mg/day for this indication."
+     ],
+     "ref": 0,
+     "protocols": [
+      "dmpain"
+     ]
+    },
+    {
+     "for": [
+      "Діабетична полінейропатія · стабільний CrCl від 30 до <60 мл/хв",
+      "Diabetic polyneuropathy · stable CrCl 30 to <60 mL/min"
+     ],
+     "age": "adult",
+     "route": "PO",
+     "dose": [
+      "Почніть із 25 мг тричі на добу. За потреби й доброї переносности підвищте до 50 мг тричі на добу. Максимум 150 мг/добу. При CrCl <30 мл/хв або діалізі цієї схеми не застосовуйте.",
+      "Start 25 mg three times daily. If needed and tolerated, titrate to 50 mg three times daily. Maximum 150 mg/day. Do not use this regimen for CrCl <30 mL/min or dialysis."
+     ],
+     "ref": 0,
+     "protocols": [
+      "dmpain"
+     ]
     }
    ]
   },
@@ -1334,8 +1369,8 @@ globalThis.medCatalog={
    ],
    "group": "pain",
    "use": [
-    "Хронічний м’язово-скелетний біль, зокрема при остеоартрозі коліна.",
-    "Chronic musculoskeletal pain including knee osteoarthritis."
+    "Болісна діабетична полінейропатія або хронічний м’язово-скелетний біль, зокрема при остеоартрозі коліна.",
+    "Painful diabetic polyneuropathy or chronic musculoskeletal pain including knee osteoarthritis."
    ],
    "avoid": [
     "Не починайте з інгібіторами МАО чи лінезолідом. З трамадолом можливий серотоніновий синдром, з НПЗП вищий ризик кровотечі.",
@@ -1355,7 +1390,7 @@ globalThis.medCatalog={
    ],
    "refs": [
     [
-     "DailyMed · Cymbalta §§2.5–2.7, 4–5",
+     "DailyMed · Cymbalta §§2.3, 2.5–2.7, 4–5",
      "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00acd9e9-b26a-4626-949e-112ecd2f27e6"
     ]
    ],
@@ -1372,6 +1407,22 @@ globalThis.medCatalog={
       "30 mg once daily for 1 week, then 60 mg once daily. Do not exceed 60 mg/day for this indication."
      ],
      "ref": 0
+    },
+    {
+     "for": [
+      "Діабетична полінейропатія · ШКФ ≥30 мл/хв",
+      "Diabetic polyneuropathy · GFR ≥30 mL/min"
+     ],
+     "age": "adult",
+     "route": "PO",
+     "dose": [
+      "60 мг раз на добу. При зниженій функції нирок чи ризику непереносности почніть із меншої дози й поступово підвищте до 60 мг/добу. Вищі дози не дають додаткової користи. Контролюйте глікемію.",
+      "60 mg once daily. In renal impairment or if tolerability is a concern, start lower and titrate gradually to 60 mg/day. Higher doses offer no added benefit. Monitor glycaemia."
+     ],
+     "ref": 0,
+     "protocols": [
+      "dmpain"
+     ]
     }
    ]
   },
@@ -1383,8 +1434,8 @@ globalThis.medCatalog={
    ],
    "group": "pain",
    "use": [
-    "Тривалий нейропатичний біль у дорослих.",
-    "Persistent neuropathic pain in adults."
+    "Тривалий нейропатичний біль у дорослих, зокрема при діабетичній полінейропатії.",
+    "Persistent neuropathic pain in adults, including painful diabetic polyneuropathy."
    ],
    "avoid": [
     "Протипоказаний після недавнього інфаркту, при блокаді серця, аритміях, коронарній недостатності та разом з інгібіторами МАО. Трамадол підвищує ризик судом.",
@@ -1420,7 +1471,10 @@ globalThis.medCatalog={
       "Спочатку 10–25 мг увечері. За переносністю збільшуйте на 10–25 мг кожні 3–7 днів. Звичайна доза 25–75 мг/добу, не більше 75 мг за один прийом.",
       "Start 10–25 mg in the evening. If tolerated, increase by 10–25 mg every 3–7 days. Usual dose 25–75 mg/day, maximum 75 mg per dose."
      ],
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "dmpain"
+     ]
     }
    ]
   },
@@ -1536,6 +1590,18 @@ globalThis.medCatalog={
     [
      "DailyMed · Cefazolin · prescribing information",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d91a8d13-99a0-4d87-88dc-71cbd37922b4"
+    ],
+    [
+     "UCSF · Non-vertebral osteomyelitis, targeted MSSA therapy and bone sampling",
+     "https://idmp.ucsf.edu/content/non-vertebral-osteomyelitis"
+    ],
+    [
+     "IWGDF/IDSA · Table 5, duration by site and surgical findings",
+     "https://academic.oup.com/view-large/461312701"
+    ],
+    [
+     "UCSF · Cefazolin, complicated Gram-positive infection by creatinine clearance",
+     "https://idmp.ucsf.edu/content/cefazolin"
     ]
    ],
    "doses": [
@@ -1691,8 +1757,25 @@ globalThis.medCatalog={
       "minMonths": 4,
       "maxMonths": 216
      }
+    },
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Остеомієліт діабетичної стопи · із кістки виділено лише MSSA",
+      "Diabetic foot osteomyelitis · MSSA alone isolated from bone"
+     ],
+     "dose": [
+      "При CrCl >30 мл/хв — 2 г в/в кожні 8 год. За лікування без резекції кістки загалом 6 тижнів, включно з пероральним етапом за показаннями. Після резекції звірте краї за протоколом остеомієліту діабетичної стопи.",
+      "If CrCl >30 mL/min, give 2 g IV every 8 h. Without bone resection, treat for 6 weeks in total including oral step-down when appropriate. After resection follow margin findings in the diabetic foot osteomyelitis protocol."
+     ],
+     "ref": 9,
+     "protocols": [
+      "dfo"
+     ]
     }
-   ]
+   ],
+   "keywords": "діабетична стопа цукровий діабет остеомієліт стопи diabetes diabetic foot osteomyelitis DFO MSSA"
   },
   {
    "id": "cefuroxime",
@@ -1825,6 +1908,14 @@ globalThis.medCatalog={
     [
      "DailyMed · Ceftriaxone · prescribing information",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9c801096-ca61-4b29-a1e1-5f7e7813b191"
+    ],
+    [
+     "NICE NG19 · Adult diabetic foot infection, antimicrobial choices and doses (2024)",
+     "https://www.nice.org.uk/guidance/ng19/resources/visual-summary-pdf-6954030109"
+    ],
+    [
+     "IWGDF/IDSA 2023 · Diabetes-related foot infections, recommendations 1–23",
+     "https://www.idsociety.org/practice-guideline/diabetic-foot-infections/"
     ]
    ],
    "doses": [
@@ -1865,8 +1956,25 @@ globalThis.medCatalog={
       "minMonths": 3,
       "maxMonths": 216
      }
+    },
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Помірна або тяжка інфекція діабетичної стопи · разом із метронідазолом",
+      "Moderate or severe diabetic foot infection · with metronidazole"
+     ],
+     "dose": [
+      "2 г в/в кожні 24 год плюс метронідазол 500 мг в/в кожні 8 год. За інфекції м’яких тканин курс зазвичай 7–14 днів з урахуванням переходу на пероральну терапію. Схема не охоплює MRSA та Pseudomonas.",
+      "2 g IV every 24 h plus metronidazole 500 mg IV every 8 h. Soft tissue treatment usually totals 7–14 days including oral step-down. This pair lacks MRSA and Pseudomonas coverage."
+     ],
+     "ref": 4,
+     "protocols": [
+      "dfi"
+     ]
     }
-   ]
+   ],
+   "keywords": "діабетична стопа цукровий діабет інфекція діабетичної стопи diabetes diabetic foot infection DFI"
   },
   {
    "id": "cefotaxime",
@@ -2263,20 +2371,20 @@ globalThis.medCatalog={
    ],
    "group": "antibiotics",
    "use": [
-    "Укуси кисті та інші укушені рани високого ризику. Оцініть сухожилкову піхву й суглоб.",
-    "Hand bites and other high-risk bite wounds. Assess tendon sheath and joint."
+    "Укушені рани високого ризику та окремі змішані інфекції діабетичної стопи. Не діє на MRSA й Pseudomonas.",
+    "High-risk bites and selected mixed diabetic foot infections. No MRSA or Pseudomonas activity."
    ],
    "avoid": [
-    "Тяжка алергія на β-лактами або холестаз після цього препарату. Алопуринол підвищує ризик висипу.",
-    "Severe β-lactam allergy or prior cholestasis from this drug. Allopurinol increases rash risk."
+    "Алергія на пеніциліни чи компоненти препарату, тяжка негайна реакція на інші β-лактами або ураження печінки після цієї комбінації. Алопуринол підвищує ризик висипу.",
+    "Penicillin or component allergy, severe immediate reaction to another β-lactam or prior hepatic injury with this combination. Allopurinol increases rash risk."
    ],
    "organ": [
-    "При ШКФ <30 мл/хв уникайте таблетки 875/125 мг. При хворобах печінки контролюйте її показники.",
-    "At GFR <30 mL/min avoid 875/125 mg tablets. Monitor liver tests in hepatic disease."
+    "При CrCl ≤30 мл/хв скоригуйте дозу для конкретної форми. При ШКФ <30 мл/хв уникайте таблеток 875/125 мг. Контролюйте функцію печінки за її порушення.",
+    "Adjust each formulation if CrCl ≤30 mL/min. If GFR <30 mL/min, avoid 875/125 mg tablets. Monitor liver tests in hepatic disease."
    ],
    "watch": [
-    "Приймайте на початку їди. Уточніть щеплення проти правця й показання до профілактики сказу.",
-    "Take at the start of a meal. Assess tetanus immunisation and rabies prophylaxis."
+    "Пероральну форму приймайте на початку їди. При укусах оцініть сухожилкову піхву, суглоб і показання до профілактики правця та сказу.",
+    "Take oral doses at the start of meals. For bites assess tendon sheath, joint and the need for tetanus and rabies prophylaxis."
    ],
    "forms": [
     "Рахуйте у мг амоксициліну. Перевірте співвідношення компонентів конкретної форми.",
@@ -2302,6 +2410,22 @@ globalThis.medCatalog={
     [
      "DailyMed · Amoxicillin / clavulanate · prescribing information",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=80bef3fd-4f6f-4190-8865-9ac46c8947a3"
+    ],
+    [
+     "NICE NG19 · Adult diabetic foot infection, antimicrobial choices and doses (2024)",
+     "https://www.nice.org.uk/guidance/ng19/resources/visual-summary-pdf-6954030109"
+    ],
+    [
+     "IWGDF/IDSA 2023 · Diabetes-related foot infections, recommendations 1–23",
+     "https://www.idsociety.org/practice-guideline/diabetic-foot-infections/"
+    ],
+    [
+     "Co-amoxiclav 500/125 mg tablets · UK SmPC §§4.1–4.5",
+     "https://www.medicines.org.uk/emc/product/6544/smpc"
+    ],
+    [
+     "Co-amoxiclav 1000/200 mg IV · UK SmPC §§4.1–4.5",
+     "https://www.medicines.org.uk/emc/product/8753/smpc"
     ]
    ],
    "doses": [
@@ -2369,8 +2493,25 @@ globalThis.medCatalog={
        "amoxicillin"
       ]
      }
+    },
+    {
+     "age": "adult",
+     "route": "IV/PO",
+     "for": [
+      "Помірна інфекція діабетичної стопи без остеомієліту · маса ≥40 кг, CrCl >30 мл/хв",
+      "Moderate diabetic foot infection without osteomyelitis · weight ≥40 kg, CrCl >30 mL/min"
+     ],
+     "dose": [
+      "500/125 мг перорально кожні 8 год. Якщо потрібна в/в терапія — 1000/200 мг в/в кожні 8 год інфузією за 30–40 хв. До 48 год оцініть перехід на таблетки. Загалом 7–14 днів за клінічною відповіддю, без дублювання форм.",
+      "500/125 mg orally every 8 h. If IV therapy is needed, give 1000/200 mg IV every 8 h as a 30–40 min infusion. Review for oral switch by 48 h. Total 7–14 days according to response, without overlapping routes."
+     ],
+     "ref": 5,
+     "protocols": [
+      "dfi"
+     ]
     }
-   ]
+   ],
+   "keywords": "діабетична стопа цукровий діабет інфекція діабетичної стопи diabetes diabetic foot infection DFI"
   },
   {
    "id": "ampicillin-sulbactam",
@@ -2506,6 +2647,18 @@ globalThis.medCatalog={
     [
      "DailyMed · Piperacillin / tazobactam · prescribing information",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d56a4cee-865c-4604-a3be-9cae7e06288c"
+    ],
+    [
+     "NICE NG19 · Adult diabetic foot infection, antimicrobial choices and doses (2024)",
+     "https://www.nice.org.uk/guidance/ng19/resources/visual-summary-pdf-6954030109"
+    ],
+    [
+     "IWGDF/IDSA 2023 · Diabetes-related foot infections, recommendations 1–23",
+     "https://www.idsociety.org/practice-guideline/diabetic-foot-infections/"
+    ],
+    [
+     "Piperacillin/tazobactam IV · diabetic foot infection · UK SmPC §§4.1–4.5",
+     "https://www.medicines.org.uk/emc/product/4726/smpc"
     ]
    ],
    "doses": [
@@ -2576,8 +2729,25 @@ globalThis.medCatalog={
        "piperacillin"
       ]
      }
+    },
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Помірна або тяжка інфекція діабетичної стопи · імовірна чи доведена Pseudomonas",
+      "Moderate or severe diabetic foot infection · suspected or confirmed Pseudomonas"
+     ],
+     "dose": [
+      "При CrCl >40 мл/хв один із варіантів — 4,5 г в/в за 30 хв кожні 8 год. За особливо тяжкого перебігу розгляньте інтервал 6 год. Без остеомієліту зазвичай 7–14 днів сумарно. Звузьте спектр за посівом. Не охоплює MRSA.",
+      "If CrCl >40 mL/min, one option is 4.5 g IV over 30 min every 8 h. Consider a 6 h interval in particularly severe disease. Usually 7–14 days in total without osteomyelitis. Narrow when cultures return. No MRSA coverage."
+     ],
+     "ref": 5,
+     "protocols": [
+      "dfi"
+     ]
     }
-   ]
+   ],
+   "keywords": "діабетична стопа цукровий діабет інфекція діабетичної стопи diabetes diabetic foot infection DFI"
   },
   {
    "id": "clindamycin",
@@ -2800,6 +2970,14 @@ globalThis.medCatalog={
     [
      "DailyMed · Metronidazole · prescribing information",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9ed89bfc-ccf3-4e6c-924f-2a14bf82163f"
+    ],
+    [
+     "NICE NG19 · Adult diabetic foot infection, antimicrobial choices and doses (2024)",
+     "https://www.nice.org.uk/guidance/ng19/resources/visual-summary-pdf-6954030109"
+    ],
+    [
+     "IWGDF/IDSA 2023 · Diabetes-related foot infections, recommendations 1–23",
+     "https://www.idsociety.org/practice-guideline/diabetic-foot-infections/"
     ]
    ],
    "doses": [
@@ -2837,8 +3015,25 @@ globalThis.medCatalog={
       "minMonths": 3,
       "maxMonths": 216
      }
+    },
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Помірна або тяжка інфекція діабетичної стопи · разом із цефтріаксоном",
+      "Moderate or severe diabetic foot infection · with ceftriaxone"
+     ],
+     "dose": [
+      "500 мг в/в кожні 8 год плюс цефтріаксон 2 г в/в кожні 24 год. За інфекції м’яких тканин загалом 7–14 днів з урахуванням переходу на пероральну терапію. Через 48 год перегляньте потребу в анаеробному покритті.",
+      "500 mg IV every 8 h plus ceftriaxone 2 g IV every 24 h. Soft tissue treatment usually totals 7–14 days including oral step-down. Review the need for anaerobic coverage at 48 h."
+     ],
+     "ref": 4,
+     "protocols": [
+      "dfi"
+     ]
     }
-   ]
+   ],
+   "keywords": "діабетична стопа цукровий діабет інфекція діабетичної стопи diabetes diabetic foot infection DFI"
   },
   {
    "id": "gentamicin",
@@ -3288,6 +3483,18 @@ globalThis.medCatalog={
     [
      "UCSF · Adult antimicrobial dosing, non-dialysis",
      "https://idmp.ucsf.edu/adult-antimicrobial-dosing-non-dialysis"
+    ],
+    [
+     "NICE NG19 · Adult diabetic foot infection, antimicrobial choices and doses (2024)",
+     "https://www.nice.org.uk/guidance/ng19/resources/visual-summary-pdf-6954030109"
+    ],
+    [
+     "IWGDF/IDSA 2023 · Diabetes-related foot infections, recommendations 1–23",
+     "https://www.idsociety.org/practice-guideline/diabetic-foot-infections/"
+    ],
+    [
+     "DailyMed · Linezolid §§1, 2, 5.10, complicated soft tissue infection and hypoglycaemia",
+     "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=374af2a7-d994-40bd-a86a-cd9038d0b72c"
     ]
    ],
    "doses": [
@@ -3380,8 +3587,25 @@ globalThis.medCatalog={
       "maxDays": 27,
       "neonatal": true
      }
+    },
+    {
+     "age": "adult",
+     "route": "IV/PO",
+     "for": [
+      "Інфекція діабетичної стопи без остеомієліту · додатково проти MRSA за рішенням інфекціоніста",
+      "Diabetic foot infection without osteomyelitis · specialist MRSA add-on"
+     ],
+     "dose": [
+      "Якщо ванкоміцин і тейкопланін непридатні, 600 мг кожні 12 год в/в або перорально, зазвичай 10–14 днів при підтвердженні MRSA. За тяжкої інфекції почніть в/в. Окремо забезпечте потрібне покриття інших збудників. Контролюйте глікемію.",
+      "When neither vancomycin nor teicoplanin is suitable, give 600 mg every 12 h IV or orally, usually 10–14 days for confirmed MRSA. Start IV for severe infection. Cover other likely organisms separately. Monitor glucose."
+     ],
+     "ref": 3,
+     "protocols": [
+      "dfi"
+     ]
     }
-   ]
+   ],
+   "keywords": "діабетична стопа цукровий діабет інфекція діабетичної стопи diabetes diabetic foot infection DFI"
   },
   {
    "id": "ciprofloxacin",
@@ -3512,6 +3736,14 @@ globalThis.medCatalog={
     [
      "DailyMed · Doxycycline · prescribing information",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2cffb084-2b25-4e1b-846b-8681de7ea666"
+    ],
+    [
+     "NICE NG19 · Adult diabetic foot infection, antimicrobial choices and doses (2024)",
+     "https://www.nice.org.uk/guidance/ng19/resources/visual-summary-pdf-6954030109"
+    ],
+    [
+     "IWGDF/IDSA 2023 · Diabetes-related foot infections, recommendations 1–23",
+     "https://www.idsociety.org/practice-guideline/diabetic-foot-infections/"
     ]
    ],
    "doses": [
@@ -3549,8 +3781,25 @@ globalThis.medCatalog={
       "minMonths": 108,
       "maxMonths": 216
      }
+    },
+    {
+     "age": "adult",
+     "route": "PO",
+     "for": [
+      "Легка інфекція діабетичної стопи · альтернатива при алергії на пеніциліни поза вагітністю",
+      "Mild diabetic foot infection · penicillin allergy, non-pregnant adults"
+     ],
+     "dose": [
+      "200 мг у перший день, далі 100 мг раз на добу з 2-го до 7-го дня включно. Врахуйте чутливість стрептококів.",
+      "200 mg on the first day, then 100 mg once daily on days 2–7 inclusive. Check streptococcal susceptibility."
+     ],
+     "ref": 4,
+     "protocols": [
+      "dfi"
+     ]
     }
-   ]
+   ],
+   "keywords": "діабетична стопа цукровий діабет інфекція діабетичної стопи diabetes diabetic foot infection DFI"
   },
   {
    "id": "rifampicin",
@@ -3820,7 +4069,8 @@ globalThis.medCatalog={
      "ref": 1,
      "manual": "single"
     }
-   ]
+   ],
+   "keywords": "lignocaine xylocaine"
   },
   {
    "id": "bupivacaine",
@@ -4661,7 +4911,8 @@ globalThis.medCatalog={
       "anaphylaxis"
      ]
     }
-   ]
+   ],
+   "keywords": "epinephrine епінефрин"
   },
   {
    "id": "noradrenaline",
@@ -4710,7 +4961,8 @@ globalThis.medCatalog={
      ],
      "ref": 0
     }
-   ]
+   ],
+   "keywords": "norepinephrine норепінефрин"
   },
   {
    "id": "atropine",
@@ -5510,7 +5762,8 @@ globalThis.medCatalog={
       "maxMonths": 216
      }
     }
-   ]
+   ],
+   "keywords": "lovenox clexane клексан"
   },
   {
    "id": "dalteparin",
@@ -5963,7 +6216,8 @@ globalThis.medCatalog={
       ]
      }
     }
-   ]
+   ],
+   "keywords": "xarelto ксарелто"
   },
   {
    "id": "apixaban",
@@ -6100,7 +6354,8 @@ globalThis.medCatalog={
       "neonatal": true
      }
     }
-   ]
+   ],
+   "keywords": "eliquis еліквіс"
   },
   {
    "id": "dabigatran",
@@ -6387,7 +6642,8 @@ globalThis.medCatalog={
      "route": "PO",
      "ref": 0
     }
-   ]
+   ],
+   "keywords": "acetylsalicylic acid ацетилсаліцилова кислота"
   },
   {
    "id": "clopidogrel",
@@ -6521,7 +6777,8 @@ globalThis.medCatalog={
       "maintenanceLimit": 125
      }
     }
-   ]
+   ],
+   "keywords": "txa транексам"
   },
   {
    "id": "fibrinogen",
@@ -6739,7 +6996,8 @@ globalThis.medCatalog={
       "reversal"
      ]
     }
-   ]
+   ],
+   "keywords": "4f pcc кпк"
   },
   {
    "id": "protamine",
@@ -6861,7 +7119,8 @@ globalThis.medCatalog={
       "reversal"
      ]
     }
-   ]
+   ],
+   "keywords": "phytonadione фітоменадіон"
   },
   {
    "id": "idarucizumab",
@@ -8271,7 +8530,8 @@ globalThis.medCatalog={
       "tetanus"
      ]
     }
-   ]
+   ],
+   "keywords": "TIG"
   },
   {
    "id": "rabies-vaccine",
@@ -8461,6 +8721,470 @@ globalThis.medCatalog={
       "neonatal": true,
       "ceiling": true
      }
+    }
+   ],
+   "keywords": "HRIG"
+  },
+  {
+   "id": "flucloxacillin",
+   "name": [
+    "Флуклоксацилін",
+    "Flucloxacillin"
+   ],
+   "group": "antibiotics",
+   "use": [
+    "Легка інфекція діабетичної стопи за ймовірної чутливости стрептококів і MSSA. При остеомієліті — цільове лікування MSSA. Не діє на MRSA.",
+    "Mild diabetic foot infection when streptococci and MSSA are likely susceptible. Targeted treatment for MSSA osteomyelitis. No MRSA activity."
+   ],
+   "avoid": [
+    "Алергія на β-лактами, жовтяниця або порушення функції печінки після флуклоксациліну. Перевірте взаємодії з метотрексатом і варфарином.",
+    "β-lactam hypersensitivity or previous flucloxacillin-related jaundice or liver injury. Check methotrexate and warfarin interactions."
+   ],
+   "organ": [
+    "При CrCl <10 мл/хв зменште дозу або подовжте інтервал за інструкцією. За тривалого лікування контролюйте функцію нирок і печінки.",
+    "If CrCl <10 mL/min, reduce dose or lengthen the interval according to product guidance. Monitor renal and liver function during prolonged treatment."
+   ],
+   "watch": [
+    "За високих доз контролюйте калій. При сепсисі, недоїданні або тяжкій нирковій недостатності поєднання з парацетамолом підвищує ризик ацидозу з високою аніонною різницею.",
+    "Monitor potassium with high doses. In sepsis, malnutrition or severe renal impairment, concomitant paracetamol increases the risk of high anion gap acidosis."
+   ],
+   "forms": [
+    "Капсули 500 мг за 1 год до їди або через 2 год після неї. Запийте склянкою води й не лягайте одразу. В/в форма — флакони по 1 г.",
+    "Take 500 mg capsules 1 h before or 2 h after food with a full glass of water. Remain upright afterwards. IV formulation in 1 g vials."
+   ],
+   "refs": [
+    [
+     "NICE NG19 · Adult diabetic foot infection, antimicrobial choices and doses (2024)",
+     "https://www.nice.org.uk/guidance/ng19/resources/visual-summary-pdf-6954030109"
+    ],
+    [
+     "Flucloxacillin 500 mg capsules · UK SmPC §§4.1–4.5",
+     "https://www.medicines.org.uk/emc/product/14151/smpc"
+    ],
+    [
+     "Flucloxacillin IV · Osteomyelitis · UK SmPC §§4.1–4.5",
+     "https://www.medicines.org.uk/emc/product/12396/smpc"
+    ],
+    [
+     "IWGDF/IDSA 2023 · Diabetes-related foot infections, recommendations 1–23",
+     "https://www.idsociety.org/practice-guideline/diabetic-foot-infections/"
+    ],
+    [
+     "IWGDF/IDSA · Table 5, duration by site and surgical findings",
+     "https://academic.oup.com/view-large/461312701"
+    ]
+   ],
+   "doses": [
+    {
+     "age": "adult",
+     "route": "PO",
+     "for": [
+      "Легка інфекція діабетичної стопи · перший вибір NICE",
+      "Mild diabetic foot infection · NICE first choice"
+     ],
+     "dose": [
+      "500 мг кожні 6 год упродовж 7 днів. Повторний огляд через 24–48 год або негайно при погіршенні.",
+      "500 mg every 6 h for 7 days. Review in 24–48 h or immediately if worsening."
+     ],
+     "ref": 0,
+     "protocols": [
+      "dfi"
+     ]
+    },
+    {
+     "age": "adult",
+     "route": "IV",
+     "for": [
+      "Остеомієліт діабетичної стопи · із кістки виділено лише MSSA",
+      "Diabetic foot osteomyelitis · MSSA alone isolated from bone"
+     ],
+     "dose": [
+      "При нормальній функції нирок — 2 г в/в кожні 6 год, до 8 г/добу. Без резекції кістки загалом 6 тижнів, включно з пероральним етапом за показаннями. Після резекції термін залежить від стану країв.",
+      "With normal renal function give 2 g IV every 6 h, up to 8 g/day. Without bone resection treat for 6 weeks in total including oral step-down when appropriate. After resection use margin status to guide duration."
+     ],
+     "ref": 2,
+     "protocols": [
+      "dfo"
+     ]
+    }
+   ],
+   "keywords": "діабетична стопа цукровий діабет інфекція діабетичної стопи diabetes diabetic foot infection DFI діабетична стопа цукровий діабет остеомієліт стопи diabetes diabetic foot osteomyelitis DFO MSSA"
+  },
+  {
+   "id": "clarithromycin",
+   "name": [
+    "Кларитроміцин",
+    "Clarithromycin"
+   ],
+   "group": "antibiotics",
+   "use": [
+    "Легка інфекція діабетичної стопи, якщо флуклоксацилін не підходить. Врахуйте місцеву резистентність і чутливість ізоляту.",
+    "Mild diabetic foot infection when flucloxacillin is unsuitable. Check local resistance and isolate susceptibility."
+   ],
+   "avoid": [
+    "Алергія на макроліди, подовжений QT, шлуночкові аритмії в анамнезі, гіпокаліємія або гіпомагніємія. Протипоказані, зокрема, колхіцин, симвастатин, ловастатин, тикагрелор і пероральний мідазолам.",
+    "Macrolide allergy, prolonged QT, previous ventricular arrhythmia, hypokalaemia or hypomagnesaemia. Contraindicated combinations include colchicine, simvastatin, lovastatin, ticagrelor and oral midazolam."
+   ],
+   "organ": [
+    "При CrCl <30 мл/хв зменште дозу вдвічі. Протипоказаний при тяжкій печінковій недостатності з порушенням функції нирок.",
+    "Halve the dose if CrCl <30 mL/min. Contraindicated in severe hepatic failure with renal impairment."
+   ],
+   "watch": [
+    "Перевірте взаємодії через CYP3A4, антикоагулянти й засоби, що подовжують QT. При лікуванні інсуліном або похідними сульфонілсечовини частіше вимірюйте глюкозу через ризик гіпоглікемії.",
+    "Review CYP3A4 interactions, anticoagulants and drugs that prolong QT. Check glucose more often with insulin or sulfonylureas because of hypoglycaemia risk."
+   ],
+   "forms": [
+    "Таблетки негайного вивільнення по 500 мг. Не підмінюйте пролонгованою формою.",
+    "Immediate-release 500 mg tablets. Do not substitute modified-release tablets."
+   ],
+   "refs": [
+    [
+     "NICE NG19 · Adult diabetic foot infection, antimicrobial choices and doses (2024)",
+     "https://www.nice.org.uk/guidance/ng19/resources/visual-summary-pdf-6954030109"
+    ],
+    [
+     "Clarithromycin 500 mg tablets · UK SmPC §§4.1–4.5",
+     "https://www.medicines.org.uk/emc/product/15000/smpc"
+    ],
+    [
+     "IWGDF/IDSA 2023 · Diabetes-related foot infections, recommendations 1–23",
+     "https://www.idsociety.org/practice-guideline/diabetic-foot-infections/"
+    ]
+   ],
+   "doses": [
+    {
+     "age": "adult",
+     "route": "PO",
+     "for": [
+      "Легка інфекція діабетичної стопи · альтернатива при алергії на пеніциліни поза вагітністю",
+      "Mild diabetic foot infection · penicillin allergy, non-pregnant adults"
+     ],
+     "dose": [
+      "500 мг кожні 12 год упродовж 7 днів при CrCl ≥30 мл/хв. До першої дози перевірте взаємодії.",
+      "500 mg every 12 h for 7 days if CrCl ≥30 mL/min. Check interactions before the first dose."
+     ],
+     "ref": 0,
+     "protocols": [
+      "dfi"
+     ]
+    }
+   ],
+   "keywords": "діабетична стопа цукровий діабет інфекція діабетичної стопи diabetes diabetic foot infection DFI"
+  },
+  {
+   "id": "glucose",
+   "group": "diabetes",
+   "keywords": "dextrose D10 D20 D10W D20W цукор декстроза гіпоглікемія hypoglycemia",
+   "name": [
+    "Глюкоза (декстроза)",
+    "Glucose (dextrose)"
+   ],
+   "use": [
+    "Невідкладна корекція гіпоглікемії в дорослих за JBDS. Оберіть шлях за станом свідомости й безпечністю ковтання.",
+    "Adult hypoglycaemia rescue per JBDS. Choose the route by alertness and swallowing safety."
+   ],
+   "avoid": [
+    "Не давайте через рот за порушення ковтання чи заборони їсти й пити. Звірте інструкцію до розчину. Для наведеного 20% засобу протипоказання включають анурію, внутрішньочерепний або спінальний крововилив, ішемічний інсульт та алергію на кукурудзу. Негайно доберіть прийнятну альтернативу.",
+    "Avoid oral treatment if swallowing is unsafe or the patient is nil by mouth. Check the product label. Contraindications to the cited 20% product include anuria, intracranial or spinal bleeding, ischaemic stroke and corn allergy. Choose a suitable alternative immediately."
+   ],
+   "organ": [
+    "У разі серцевої або ниркової недостатности мінімізуйте об’єм. Стежте за балансом рідини, натрієм і калієм, особливо за повторних інфузій.",
+    "Minimise volume in heart or kidney failure. Monitor fluid balance, sodium and potassium, especially with repeated infusions."
+   ],
+   "watch": [
+    "Перевірте прохідність вени. За болю чи набряку біля катетера припиніть введення через цей доступ. Обмежте об’єм інфузії призначеною дозою. Після корекції запобігайте рецидиву.",
+    "Check line patency. Stop using the line for pain or swelling at the cannula. Limit the infused volume to the prescribed dose. Prevent relapse after recovery."
+   ],
+   "forms": [
+    "Звірте грами глюкози в таблетці. В/в 10% містить 100 мг/мл, 20% містить 200 мг/мл. Концентрації потребують різних об’ємів.",
+    "Check grams per tablet. IV 10% contains 100 mg/mL, 20% contains 200 mg/mL. The required volumes differ."
+   ],
+   "refs": [
+    [
+     "JBDS 01 · Hospital hypoglycaemia, adult algorithms A, C and D, pp. 11–17",
+     "https://abcd.care/sites/default/files/site_uploads/JBDS_Guidelines_Current/JBDS_01_Hypo_Guideline_with_QR_code_January_2023.pdf"
+    ],
+    [
+     "Glucose 20% · UK SmPC §§4.1–4.4, emergency use",
+     "https://www.medicines.org.uk/emc/product/3189/smpc"
+    ]
+   ],
+   "doses": [
+    {
+     "for": [
+      "При свідомості, ковтає безпечно, прийом дозволено",
+      "Alert, swallowing safely and oral intake permitted"
+     ],
+     "age": "adult",
+     "route": "PO",
+     "dose": [
+      "15–20 г зараз. Через 10–15 хв перевірте глікемію. Якщо <4,0 ммоль/л, повторіть, загалом до 3 прийомів. За відсутности ефекту негайно перейдіть на в/в лікування.",
+      "Give 15–20 g now. Recheck in 10–15 min. If <4.0 mmol/L, repeat up to 3 doses in total. Escalate promptly to IV treatment if unsuccessful."
+     ],
+     "ref": 0,
+     "protocols": [
+      "hypo"
+     ]
+    },
+    {
+     "for": [
+      "Небезпечно ковтати, натще перед операцією або без ефекту перорально",
+      "Unsafe swallow, fasting for surgery or oral treatment unsuccessful"
+     ],
+     "age": "adult",
+     "route": "IV",
+     "dose": [
+      "20 г в/в за 15 хв. Оберіть один розчин, 10% — 200 мл або 20% — 100 мл. Через 10 хв після інфузії перевірте глікемію. Якщо <4,0 ммоль/л, повторіть під наглядом із невідкладною переоцінкою.",
+      "Give 20 g IV over 15 min. Choose one solution, 10% at 200 mL or 20% at 100 mL. Recheck glucose 10 min after infusion. If <4.0 mmol/L, repeat under supervision with urgent reassessment."
+     ],
+     "ref": 0,
+     "protocols": [
+      "hypo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "glucagon",
+   "group": "diabetes",
+   "keywords": "GlucaGen HypoKit Baqsimi назальний гіпоглікемія hypoglycemia rescue",
+   "name": [
+    "Глюкагон",
+    "Glucagon"
+   ],
+   "use": [
+    "Тяжка гіпоглікемія, коли безпечно ковтати неможливо, а венозного доступу ще немає. Одразу викличте допомогу й забезпечте доступ.",
+    "Severe hypoglycaemia with unsafe swallowing and no immediate IV access. Call for help and establish access now."
+   ],
+   "avoid": [
+    "Феохромоцитома або алергія на складники. За інсуліноми надайте перевагу глюкозі в/в. Baqsimi протипоказаний за інсуліноми.",
+    "Phaeochromocytoma or hypersensitivity to ingredients. Prefer IV glucose in insulinoma. Baqsimi is contraindicated in insulinoma."
+   ],
+   "organ": [
+    "За тривалого голодування, значного ураження печінки, вживання алкоголю чи недостатности надниркових залоз запаси глікогену можуть бути виснажені. Введіть глюкозу в/в.",
+    "Prolonged fasting, advanced liver disease, alcohol exposure or adrenal insufficiency can deplete glycogen. Give IV glucose."
+   ],
+   "watch": [
+    "Можливе блювання. Захистіть дихальні шляхи. Після відновлення безпечного ковтання дайте вуглеводи, якщо дозволено. Коли їсти заборонено, забезпечте глюкозу в/в під контролем глікемії.",
+    "Vomiting may occur. Protect the airway. Give carbohydrate when swallowing is safe and oral intake allowed. If nil by mouth, provide monitored IV glucose."
+   ],
+   "forms": [
+    "GlucaGen HypoKit після розчинення має концентрацію 1 мг/мл. Порошок Baqsimi для носа містить 3 мг. Оберіть одну форму.",
+    "Reconstituted GlucaGen HypoKit contains 1 mg/mL. Baqsimi nasal powder contains 3 mg. Choose one formulation."
+   ],
+   "refs": [
+    [
+     "GlucaGen HypoKit · UK SmPC §§4.1–4.5, 6.6",
+     "https://www.medicines.org.uk/emc/product/1289/smpc"
+    ],
+    [
+     "Baqsimi · US prescribing information §§2–5",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f1f5df9b-872f-44e5-a18f-f0b68e7e9254"
+    ],
+    [
+     "JBDS 01 · Hospital hypoglycaemia, adult algorithms A, C and D, pp. 11–17",
+     "https://abcd.care/sites/default/files/site_uploads/JBDS_Guidelines_Current/JBDS_01_Hypo_Guideline_with_QR_code_January_2023.pdf"
+    ]
+   ],
+   "doses": [
+    {
+     "for": [
+      "GlucaGen HypoKit · тяжка гіпоглікемія на тлі інсулінотерапії",
+      "GlucaGen HypoKit · severe insulin-related hypoglycaemia"
+     ],
+     "age": "adult",
+     "route": "IM",
+     "dose": [
+      "Розчиніть комплектним розчинником. Негайно введіть 1 мг в/м одноразово. Перевірте глікемію й свідомість за 10 хв. Якщо відповіді немає, введіть глюкозу в/в.",
+      "Reconstitute with the supplied solvent. Give 1 mg IM immediately as a single dose. Reassess glucose and consciousness at 10 min. If no response, give IV glucose."
+     ],
+     "ref": 0,
+     "protocols": [
+      "hypo"
+     ]
+    },
+    {
+     "for": [
+      "Baqsimi · назальна альтернатива за інструкцією США",
+      "Baqsimi · nasal alternative under the US label"
+     ],
+     "age": "adult",
+     "route": "IN",
+     "dose": [
+      "3 мг в одну ніздрю, вдих не потрібний. Викличте екстрену допомогу. Якщо за 15 хв відповіді немає, в очікуванні допомоги можна ще раз дати 3 мг із нового пристрою.",
+      "Give 3 mg into one nostril. Inhalation is unnecessary. Call emergency services. If no response at 15 min, a further 3 mg may be given from a new device while awaiting help."
+     ],
+     "ref": 1,
+     "protocols": [
+      "hypo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dasiglucagon",
+   "group": "diabetes",
+   "keywords": "Zegalogue rescue hypoglycemia гіпоглікемія автоінжектор",
+   "name": [
+    "Дасиглюкагон",
+    "Dasiglucagon"
+   ],
+   "use": [
+    "Тяжка гіпоглікемія в дорослого з діабетом. Готовий до застосування аналог глюкагону для невідкладної допомоги, якщо доступний.",
+    "Severe hypoglycaemia in an adult with diabetes. A ready-to-use glucagon analogue for rescue where available."
+   ],
+   "avoid": [
+    "Протипоказаний за феохромоцитоми й інсуліноми. Уникайте за відомої гіперчутливости.",
+    "Contraindicated in phaeochromocytoma and insulinoma. Avoid with known hypersensitivity."
+   ],
+   "organ": [
+    "Виснаження запасів глікогену в печінці через голодування, хронічну гіпоглікемію або недостатність надниркових залоз зменшує ефект. У цих випадках потрібна глюкоза.",
+    "Hepatic glycogen depletion from starvation, chronic hypoglycaemia or adrenal insufficiency impairs the response. Use glucose in these situations."
+   ],
+   "watch": [
+    "Одразу викличте екстрену допомогу. Контролюйте дихання, можливе блювання. Після відновлення свідомости й безпечного ковтання дайте вуглеводи, якщо дозволено.",
+    "Call emergency services immediately. Monitor breathing and anticipate vomiting. Give carbohydrate when alert and swallowing safely if oral intake is permitted."
+   ],
+   "forms": [
+    "Zegalogue, одноразовий автоінжектор або заповнений шприц 0,6 мг/0,6 мл. Лише підшкірно.",
+    "Zegalogue, single-use autoinjector or prefilled syringe 0.6 mg/0.6 mL. Subcutaneous use only."
+   ],
+   "refs": [
+    [
+     "Zegalogue · US prescribing information §§2–5",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c6c32b47-c47c-4a7f-8d4d-23578f663217"
+    ]
+   ],
+   "doses": [
+    {
+     "for": [
+      "Тяжка гіпоглікемія · альтернатива глюкагону за інструкцією США",
+      "Severe hypoglycaemia · alternative to glucagon under the US label"
+     ],
+     "age": "adult",
+     "route": "SC",
+     "dose": [
+      "0,6 мг підшкірно у стегно, плече, сідницю чи нижню ділянку живота. Якщо за 15 хв відповіді немає, в очікуванні допомоги можна повторити 0,6 мг із нового пристрою.",
+      "Give 0.6 mg SC into the thigh, outer upper arm, buttock or lower abdomen. If no response after 15 min, a second 0.6 mg may be given with a new device while awaiting help."
+     ],
+     "ref": 0,
+     "protocols": [
+      "hypo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sodium-chloride",
+   "group": "diabetes",
+   "keywords": "NaCl normal saline isotonic NS фізрозчин фізіологічний розчин регідратація DKA ДКА",
+   "name": [
+    "Натрію хлорид 0,9%",
+    "Sodium chloride 0.9%"
+   ],
+   "use": [
+    "Початкова регідратація при діабетичному кетоацидозі з гіповолемією. Альтернативою є збалансований кристалоїд.",
+    "Initial rehydration in diabetic ketoacidosis with hypovolaemia. A balanced crystalloid is an alternative."
+   ],
+   "avoid": [
+    "Гіпергідратація, тяжка гіпернатріємія або гіперхлоремія. Ця схема не призначена для геморагічного шоку.",
+    "Fluid overload, severe hypernatraemia or severe hyperchloraemia. This regimen excludes haemorrhagic shock."
+   ],
+   "organ": [
+    "За серцевої або ниркової недостатности та в літньому віці уникайте стандартного темпу. За гіповолемії розгляньте окремі болюси по 250 мл із повторною оцінкою після кожного.",
+    "Avoid standard rates in heart or kidney failure and older adults. For hypovolaemia consider individual 250 mL boluses with reassessment after each."
+   ],
+   "watch": [
+    "Контролюйте перфузію, дихання, діурез, електроліти й кислотно-основний стан. Великі об’єми можуть спричинити гіперхлоремічний ацидоз.",
+    "Monitor perfusion, breathing, urine output, electrolytes and acid–base status. Large volumes may cause hyperchloraemic acidosis."
+   ],
+   "forms": [
+    "Ізотонічний розчин для інфузії, 9 г/л. Натрій і хлорид по 154 ммоль/л.",
+    "Isotonic infusion solution, 9 g/L. Sodium and chloride each 154 mmol/L."
+   ],
+   "refs": [
+    [
+     "ADA/EASD/JBDS/AACE/DTS 2024 · Adult hyperglycaemic crises, figs 2, 4 and table 4",
+     "https://diabetesjournals.org/care/article/doi/10.2337/dci24-0032/156808/Hyperglycemic-Crises-in-Adults-With-Diabetes-A"
+    ],
+    [
+     "Sodium chloride 0.9% BP · UK SmPC §§2, 4.3–4.4",
+     "https://www.medicines.org.uk/emc/product/15147/smpc"
+    ]
+   ],
+   "doses": [
+    {
+     "for": [
+      "ДКА з дефіцитом рідини й низьким ризиком перевантаження, без серцевої чи ниркової недостатности",
+      "Volume-depleted DKA with low overload risk and no cardiac or renal compromise"
+     ],
+     "age": "adult",
+     "route": "IV",
+     "dose": [
+      "Спочатку 500–1000 мл/год в/в упродовж перших 2–4 год із частою переоцінкою. Надалі коригуйте розчин і швидкість за гемодинамікою, балансом рідини й натрієм. При еуглікемічному ДКА одночасно розпочніть 5–10% глюкозу за протоколом ДКА.",
+      "Start at 500–1000 mL/h IV for the first 2–4 h with frequent reassessment. Then adjust fluid and rate to haemodynamics, fluid balance and sodium. In euglycaemic DKA start 5–10% dextrose concurrently under the DKA protocol."
+     ],
+     "ref": 0,
+     "protocols": [
+      "dka"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "capsaicin",
+   "name": [
+    "Капсаїцин 8%",
+    "Capsaicin 8%"
+   ],
+   "group": "pain",
+   "keywords": "Qutenza Кутенза capsaicin patch пластир",
+   "use": [
+    "Локалізований біль у стопах при діабетичній полінейропатії. Процедуру проводить навчений медичний працівник.",
+    "Localised foot pain from diabetic polyneuropathy. For application by a trained health professional."
+   ],
+   "avoid": [
+    "Лише суха, неушкоджена шкіра. Перед кожною процедурою перевірте чутливість, перфузію й цілісність шкіри обох стоп. Не наносіть на виразки. У разі погіршення чутливости перегляньте доцільність лікування.",
+    "Dry, intact skin only. Check sensation, perfusion and skin on both feet before each treatment. Never apply to ulcers. Reconsider treatment if sensation worsens."
+   ],
+   "organ": [
+    "При нирковій або печінковій недостатності корекції дози не потрібно.",
+    "No dose adjustment for renal or hepatic impairment."
+   ],
+   "watch": [
+    "Оцініть ризик за неконтрольованої гіпертензії або недавньої судинної події. Забезпечте вентиляцію, нітрилові рукавички, маску й захисні окуляри. Підготуйте знеболення, контролюйте тиск під час і після процедури. Сильний біль чи пухирі вимагають негайного огляду через ризик глибокого опіку.",
+    "Assess risk with uncontrolled hypertension or recent vascular events. Use ventilation, nitrile gloves, a mask and goggles. Prepare analgesia and monitor blood pressure during and after treatment. Assess severe pain or blisters immediately for deep burns."
+   ],
+   "forms": [
+    "Пластир Qutenza 8% · 179 мг в одному пластирі. Не застосовувати самостійно.",
+    "Qutenza 8% · 179 mg per patch. No self-application."
+   ],
+   "refs": [
+    [
+     "DailyMed · Qutenza §§2–5 · DPN of the feet",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3ffbbcb0-ad93-4f15-bb38-5da76a71c735"
+    ],
+    [
+     "Qutenza · UK SmPC §4.2 · Renal and hepatic impairment",
+     "https://www.medicines.org.uk/emc/product/573/smpc"
+    ]
+   ],
+   "doses": [
+    {
+     "for": [
+      "Болісна діабетична полінейропатія стоп · схема США",
+      "Painful diabetic polyneuropathy of the feet · US regimen"
+     ],
+     "age": "adult",
+     "route": "Topical",
+     "dose": [
+      "До 4 пластирів загалом на болючі ділянки стоп на 30 хв одноразово. Повільно згорніть клейкою поверхнею всередину. Нанесіть гель із набору на ≥1 хв, витріть насухо, вимийте шкіру водою з м’яким милом і висушіть. За рецидиву болю повторіть не раніше ніж через 3 місяці.",
+      "Apply up to 4 patches in total to painful areas of the feet once for 30 min. Roll off slowly with adhesive facing inward. Leave the supplied cleansing gel on for ≥1 min, wipe dry, wash with mild soap and water and dry. If pain recurs, allow at least 3 months before repeating."
+     ],
+     "ref": 0,
+     "protocols": [
+      "dmpain"
+     ]
     }
    ]
   }
@@ -9495,6 +10219,682 @@ globalThis.medCatalog={
     ]
    ],
    "minMonths": 216
+  },
+  {
+   "id": "dfu",
+   "title": [
+    "Діабетична стопа · виразка й розвантаження",
+    "Diabetic foot ulcer · wound care and offloading"
+   ],
+   "keywords": "DFU SINBAD TCC diabetic foot plantar ulcer total contact cast debridement flexor tenotomy diabetic foot ulcer діабетична стопа виразка підошви гіпс ґіпс дебридмент тенотомія діабет цд diabetes dm діабетична стопа діабетичної стопи diabetic foot",
+   "scope": [
+    "Дорослі з цукровим діабетом і відкритою виразкою стопи. Перший огляд, захист рани й вибір ортеза.",
+    "Adults with diabetes and an open foot ulcer. Initial assessment, wound protection and device selection."
+   ],
+   "alert": [
+    "Виразка з гарячкою, ознаками сепсису, ішемією, підозрою на глибоку інфекцію чи гангреною потребує негайного направлення до стаціонару. В інших випадках скеруйте до команди діабетичної стопи протягом 1 робочого дня.",
+    "Refer immediately to acute care for fever, signs of sepsis, limb ischaemia, suspected deep infection or gangrene. Otherwise refer to a foot team within 1 working day."
+   ],
+   "steps": [
+    [
+     "Огляньте обидві стопи й взуття. Оцініть кровоплин, чутливість та інфекцію. За SINBAD опишіть локалізацію, ішемію, нейропатію, інфекцію, площу в см² і глибину до ураженої тканини. Якщо кістку видно або зонд торкається її, обстежте пацієнта на остеомієліт.",
+     "Examine both feet and footwear. Assess perfusion, sensation and infection. Record each SINBAD feature including site, ischaemia, neuropathy, infection, area in cm² and deepest tissue involved. Investigate osteomyelitis if bone is visible or palpable with a probe."
+    ],
+    [
+     "За достатньої перфузії видаліть скальпелем мозоль і нежиттєздатні тканини за потреби. Пов’язка має поглинати ексудат і підтримувати вологість рани. За тяжкої ішемії відкладіть обробку неінфікованої виразки. За відсутности інфекції антибіотиків не призначайте.",
+     "If perfusion is adequate, sharply debride callus and devitalised tissue as needed. Choose a dressing that absorbs exudate and keeps the wound moist. Defer debridement of an uninfected ulcer in severe ischaemia. Do not prescribe antibiotics for an uninfected ulcer."
+    ],
+    [
+     "Для неускладненої нейропатичної виразки підошви в передньому чи середньому відділі стопи оберіть незнімний засіб до коліна — повноконтактну пов’язку або ортез, зафіксований як незнімний. Перевірте шкіру й безпечність ходи.",
+     "For an uncomplicated neuropathic plantar forefoot or midfoot ulcer use a non-removable knee-high device, either a total contact cast or a walker secured against removal. Check skin and gait safety."
+    ],
+    [
+     "Якщо цей засіб не підходить, використовуйте знімний ортез до коліна або кісточок при кожному навантаженні. За відсутности ортезів розгляньте розвантажувальну прокладку з повстяної піни у взутті відповідного розміру. Для непідошовної виразки усуньте тиск взуття, доберіть ортез або міжпальцевий розділювач.",
+     "If unsuitable, use a removable knee-high or ankle-high device for every weight-bearing activity. If devices are unavailable, consider felted foam with well-fitting footwear. For a non-plantar ulcer relieve shoe pressure and fit an orthosis or toe spacer as appropriate."
+    ],
+    [
+     "Знімний засіб полегшує огляд рани. Оберіть його за рясного ексудату, поєднання легкої ішемії з легкою інфекцією або якщо один із цих станів середньої тяжкости. Якщо обидва стани середньої тяжкости або один тяжкий, насамперед лікуйте ці ускладнення й індивідуально розвантажте стопу.",
+     "Heavy exudate, concurrent mild infection and mild ischaemia, or either condition of moderate severity calls for wound access. Choose a removable device. If both are moderate or either is severe, prioritise treatment of these complications and individualise offloading."
+    ],
+    [
+     "Вимірюйте площу одним методом. При ішемії або інфекції оглядайте рану щонайменше щотижня, а за погіршення — негайно. Якщо за 4 тижні належного лікування площа зменшилась менш ніж на 50%, повторно оцініть перфузію, інфекцію, глікемію й розвантаження та залучіть судинного хірурга.",
+     "Track area by the same method. With ischaemia or infection inspect at least weekly and immediately if worse. If after 4 weeks of adequate care the area has fallen by less than 50%, review perfusion, infection, glucose and offloading and involve a vascular specialist."
+    ],
+    [
+     "За тяжкої ішемії хірургічне розвантаження протипоказане. За достатньої перфузії при гнучкій деформації й нейропатичній виразці на верхівці чи підошовній поверхні пальця (2–5-й) показана тенотомія згинача. Якщо виразка під головкою плеснової кістки не загоюється попри розвантаження, розгляньте подовження ахіллового сухожилка або резекцію головки з подальшим розвантаженням.",
+     "Severe ischaemia precludes surgical offloading. With adequate perfusion, a neuropathic plantar or tip ulcer caused by a flexible deformity of toes 2–5 warrants flexor tenotomy. For a metatarsal head ulcer that fails conservative offloading, consider Achilles lengthening or metatarsal head resection with continued offloading."
+    ]
+   ],
+   "drugs": [],
+   "refs": [
+    [
+     "NICE NG19 · §§1.4–1.7",
+     "https://www.nice.org.uk/guidance/ng19/chapter/recommendations"
+    ],
+    [
+     "IWGDF 2023 · Practical guidelines §§3–4, appendices 1–2",
+     "https://iwgdfguidelines.org/wp-content/uploads/2023/07/IWGDF-2023-01-Practical-Guidelines.pdf"
+    ],
+    [
+     "IWGDF 2023 · Offloading · recommendations 1–11",
+     "https://iwgdfguidelines.org/wp-content/uploads/2023/07/IWGDF-2023-06-Offloading-Guideline.pdf"
+    ],
+    [
+     "IWGDF 2023 · ESVS/SVS · PAD · recommendations 3–22",
+     "https://iwgdfguidelines.org/wp-content/uploads/2023/07/IWGDF-2023-05-PAD-Guideline.pdf"
+    ],
+    [
+     "IWGDF/IDSA 2023 · Infection · recommendation 11",
+     "https://www.idsociety.org/practice-guideline/diabetic-foot-infections/"
+    ]
+   ],
+   "minMonths": 216
+  },
+  {
+   "id": "dfpad",
+   "title": [
+    "Ішемія діабетичної стопи · коли потрібен судинний хірург",
+    "Diabetic foot ischaemia · vascular referral"
+   ],
+   "keywords": "PAD CLTI ABI TBI TcPO2 TcPO₂ WIfI SPP Doppler revascularization ischemia gangrene діабетична стопа гангрена ішемія артерій доплер допплер реваскуляризація ампутація КПІ діабет цд diabetes dm діабетична стопа діабетичної стопи diabetic foot",
+   "scope": [
+    "Дорослі з цукровим діабетом і виразкою або гангреною стопи. Оцінка периферичних артерій і показань до реваскуляризації.",
+    "Adults with diabetes and a foot ulcer or gangrene. Assess peripheral artery disease (PAD) and the need for revascularisation."
+   ],
+   "alert": [
+    "При виразці з ішемією або гангрені негайно скеруйте пацієнта до стаціонару. При інфекції чи гангрені на тлі ураження артерій хірург і судинний хірург мають терміново узгодити строки дренування й реваскуляризації. Не відкладайте переведення через відсутність тестів.",
+    "Send patients with an ischaemic ulcer or gangrene to acute care immediately. With PAD and infection or gangrene, surgical and vascular teams must urgently coordinate drainage and revascularisation. Lack of testing must not delay transfer."
+   ],
+   "steps": [
+    [
+     "Тяжка ішемія. Достатньо одного критерію для термінової судинної консультації — кісточково-плечовий індекс (ABI) <0,4, тиск на кісточці <50 мм рт. ст., на пальці <30 мм рт. ст., черезшкірний тиск кисню (TcPO₂) <30 мм рт. ст., монофазний або відсутній доплерівський сигнал на стопі.",
+     "Severe ischaemia. Any single finding warrants urgent vascular consultation — ankle–brachial index (ABI) <0.4, ankle pressure <50 mmHg, toe pressure <30 mmHg, transcutaneous oxygen pressure (TcPO₂) <30 mmHg, or monophasic or absent pedal Doppler signals."
+    ],
+    [
+     "Пальпуйте тильну артерію стопи й задню великогомілкову артерію. Поєднайте доплерографію з ABI та пальце-плечовим індексом (TBI). Якщо тиск на пальці виміряти неможливо, оцініть загоєння за TcPO₂ або шкірним перфузійним тиском.",
+     "Palpate dorsalis pedis and posterior tibial pulses. Combine pedal Doppler waveforms with ABI and toe–brachial index (TBI). If toe pressure is unavailable, use TcPO₂ or skin perfusion pressure to estimate healing potential."
+    ],
+    [
+     "При ABI 0,9–1,3, TBI ≥0,70 і дво- чи трифазному сигналі ураження артерій менш імовірне. Жоден тест самостійно його не виключає. Кальциноз артерій може завищити ABI.",
+     "ABI 0.9–1.3, TBI ≥0.70 and biphasic or triphasic waveforms make PAD less likely. No single test rules it out. Arterial calcification can falsely elevate ABI."
+    ],
+    [
+     "Навіть без критеріїв тяжкої ішемії відсутній пульс, тиск на кісточці <100 мм рт. ст. або на пальці <60 мм рт. ст. є підставою обговорити реваскуляризацію. Оцініть рану, ішемію й інфекцію за WIfI для прогнозу загоєння та ризику ампутації.",
+     "Even without severe ischaemia, absent pulses, ankle pressure <100 mmHg or toe pressure <60 mmHg warrant vascular assessment for revascularisation. Grade wound, ischaemia and foot infection with WIfI to estimate healing and amputation risk."
+    ],
+    [
+     "Перед втручанням оцініть артерії від аорти до стопи, зокрема гомілкові й артерії стопи. Мета — відновити прямий кровоплин хоча б до однієї артерії стопи. Після втручання об’єктивно перевірте перфузію.",
+     "Before intervention image the arterial tree from aorta to foot, detailing tibial and pedal vessels. Aim for direct flow into at least one pedal artery. Confirm perfusion objectively after revascularisation."
+    ],
+    [
+     "При погіршенні повторіть судинну оцінку негайно. Якщо за 4 тижні належного лікування площа виразки зменшилася менш ніж на 50%, повторно залучіть судинного хірурга, навіть за початково сприятливих показників.",
+     "Reassess perfusion immediately if the wound worsens. If after 4 weeks of appropriate treatment the area has fallen by less than 50%, seek a further vascular review even if initial tests were reassuring."
+    ]
+   ],
+   "drugs": [],
+   "refs": [
+    [
+     "IWGDF 2023 · ESVS/SVS · PAD · recommendations 3–22",
+     "https://iwgdfguidelines.org/wp-content/uploads/2023/07/IWGDF-2023-05-PAD-Guideline.pdf"
+    ],
+    [
+     "IWGDF 2023 · Practical guidelines §§3–4, appendices 1–2",
+     "https://iwgdfguidelines.org/wp-content/uploads/2023/07/IWGDF-2023-01-Practical-Guidelines.pdf"
+    ],
+    [
+     "NICE NG19 · §§1.4–1.7",
+     "https://www.nice.org.uk/guidance/ng19/chapter/recommendations"
+    ]
+   ],
+   "minMonths": 216
+  },
+  {
+   "id": "charcot",
+   "title": [
+    "Гаряча набрякла стопа · підозра на стопу Шарко",
+    "Hot swollen foot · suspected Charcot foot"
+   ],
+   "keywords": "діабетична стопа нейроостеоартропатія нейроартропатія стопа Шарко артропатія почервоніння CNO Charcot neuroarthropathy neuro-osteoarthropathy red hot foot TCC діабет цд diabetes dm діабетична стопа діабетичної стопи diabetic foot",
+   "scope": [
+    "Дорослі з діабетом, нейропатією та цілою шкірою. Однобічне локальне тепло, почервоніння або набряк можливі й без болю чи деформації.",
+    "Adults with diabetes, neuropathy and intact skin. Unilateral warmth, redness or swelling can occur without pain or deformity."
+   ],
+   "alert": [
+    "Одразу іммобілізуйте стопу й гомілковостопний суглоб ортезом до коліна. До огляду командою діабетичної стопи уникайте опори. Скеруйте протягом 1 робочого дня, не чекаючи МРТ. При підозрі на глибоку інфекцію чи ішемію потрібна невідкладна оцінка.",
+    "Immobilise the foot and ankle in a knee-high device now. Avoid weight-bearing pending specialist management. Refer to the foot team within 1 working day without waiting for MRI. Suspected deep infection or ischaemia needs emergency assessment."
+   ],
+   "steps": [
+    [
+     "Огляньте обидві стопи, міжпальцеві проміжки й підошви. Перевірте пульс і чутливість. Виключіть інфекцію, перелом, подагру та тромбоз глибоких вен. За наявности виразки паралельно оцініть ризик остеомієліту. Нормальні СРБ і ШОЕ не виключають активної артропатії Шарко.",
+     "Inspect both feet, toe webs and soles. Check pulses and sensation. Assess for infection, fracture, gout and deep vein thrombosis. If ulcerated, also evaluate for osteomyelitis. Normal CRP and ESR do not exclude active Charcot disease."
+    ],
+    [
+     "Зробіть знімки обох стоп і гомілковостопних суглобів для порівняння, стоячи лише якщо це безпечно. Для стопи потрібні пряма, коса й бічна проєкції, для суглоба — пряма, проєкція суглобової вилки й бічна. Ранні зміни можуть бути непомітними.",
+     "Obtain comparative radiographs of both feet and ankles, standing only if safe. Use AP, oblique and lateral foot views and AP, mortise and lateral ankle views. Early disease can be radiographically occult."
+    ],
+    [
+     "За нормальних знімків і стійкої підозри виконайте МРТ. Якщо МРТ недоступна чи протипоказана, розгляньте КТ, ОФЕКТ/КТ або сцинтиграфію. Продовжуйте іммобілізацію під час обстеження.",
+     "If radiographs are normal but suspicion persists, obtain MRI. If unavailable or contraindicated, consider CT, SPECT/CT or scintigraphy. Maintain immobilisation during the work-up."
+    ],
+    [
+     "При активній формі надайте перевагу повноконтактній пов’язці до коліна або фіксованому незнімному ортезу тієї ж висоти. Якщо обидва варіанти неможливі, знімний ортез до коліна слід носити постійно. Доберіть милиці, ходунки чи колісне крісло для розвантаження.",
+     "For active disease favour a knee-high total contact cast, then a knee-high walker rendered non-removable. If neither is suitable, use a removable knee-high device continuously. Arrange crutches, a walking frame or a wheelchair to reduce loading."
+    ],
+    [
+     "За нестабільности суглобів, деформації із загрозою виразки в ортезі або болю, який не вдається контролювати іммобілізацією, обговоріть операцію з хірургом стопи. Для лікування активної артропатії Шарко не застосовуйте бісфосфонатів.",
+     "Discuss surgery with a foot and ankle surgeon for joint instability, deformity threatening skin breakdown in the device, or pain uncontrolled by immobilisation. Do not use bisphosphonates to treat active Charcot disease."
+    ],
+    [
+     "Коли набряк швидко спадає, щотижня перевіряйте шкіру й прилягання пов’язки. Після стабілізації інтервал можна збільшити до 3–5 тижнів. Порівнюйте температуру симетричних ділянок обох стоп, набряк і знімки в динаміці. Самої лише різниці температур недостатньо для підтвердження ремісії.",
+     "As swelling rapidly subsides, check skin and cast fit weekly. Once stable, reviews may be spaced to 3–5 weeks. Compare temperatures at matched sites on both feet, swelling and serial imaging. No temperature threshold alone establishes remission."
+    ],
+    [
+     "До ремісії часто минає кілька місяців. Потім поступово переходьте на індивідуально підібране взуття або ортез і збільшуйте дистанцію ходьби. При поверненні локального тепла чи набряку знову розвантажте стопу й терміново огляньте пацієнта.",
+     "Remission often takes months. Then transition gradually to fitted footwear or bracing and build walking distance slowly. Recurrent warmth or swelling warrants renewed offloading and urgent review."
+    ]
+   ],
+   "drugs": [],
+   "refs": [
+    [
+     "IWGDF 2023 · Charcot · recommendations 1–26",
+     "https://iwgdfguidelines.org/wp-content/uploads/2023/07/IWGDF-2023-08-Charcot-Guideline.pdf"
+    ],
+    [
+     "NICE NG19 · §§1.4–1.7",
+     "https://www.nice.org.uk/guidance/ng19/chapter/recommendations"
+    ],
+    [
+     "IWGDF 2023 · Practical guidelines §§3–4, appendices 1–2",
+     "https://iwgdfguidelines.org/wp-content/uploads/2023/07/IWGDF-2023-01-Practical-Guidelines.pdf"
+    ]
+   ],
+   "minMonths": 216
+  },
+  {
+   "id": "dfprevent",
+   "title": [
+    "Діабетична стопа · ризик виразки й профілактика рецидиву",
+    "Diabetic foot · ulcer risk and recurrence prevention"
+   ],
+   "keywords": "IWGDF LOPS PAD neuropathy screening monofilament Ipswich footwear діабетична стопа монофіламент нейропатія чутливість ампутація профілактика ремісія взуття діабет цд diabetes dm діабетична стопа діабетичної стопи diabetic foot",
+   "scope": [
+    "Дорослі з діабетом без активної виразки. Втрата захисної чутливости (LOPS) і захворювання периферичних артерій (PAD) визначають частоту оглядів за IWGDF.",
+    "Adults with diabetes and no active ulcer. Loss of protective sensation (LOPS) and peripheral artery disease (PAD) guide IWGDF screening intervals."
+   ],
+   "alert": [
+    "Нова виразка, пухир, тріщина чи крововилив під мозолем потребують швидкої оцінки. За появи гарячої набряклої стопи негайно припиніть навантаження й перевірте на артропатію Шарко, навіть якщо немає болю.",
+    "Examine a new ulcer, blister, fissure or haemorrhage under callus promptly. If the foot becomes hot and swollen, stop weight-bearing immediately and assess for Charcot disease even if painless."
+   ],
+   "steps": [
+    [
+     "З’ясуйте, чи були виразки й ампутації та чи є термінальна ниркова недостатність. Перевірте пульс, ознаки ішемії, деформації, шкіру, нігті, взуття та здатність самостійно оглядати стопи.",
+     "Ask about previous ulcers, amputations and end-stage renal disease. Check pulses, signs of ischaemia, deformities, skin, nails, footwear and ability to inspect the feet."
+    ],
+    [
+     "Монофіламент 10 г. Попросіть пацієнта заплющити очі. Перевірте на кожній підошві великий палець і ділянки під головками 1-ї та 5-ї плеснових кісток, оминаючи мозолі й рубці. Притискайте нитку перпендикулярно до шкіри, доки вона не зігнеться. У кожній точці проведіть 2 дотики й 1 імітацію впереміш. За ≥2 помилок із 3 захисна чутливість у цій точці втрачена.",
+     "Use a 10 g monofilament with the patient’s eyes closed. Test each plantar hallux and the 1st and 5th metatarsal heads, avoiding callus and scars. Press perpendicularly until it bows. Randomly mix 2 real contacts and 1 sham per site. At least 2 incorrect answers out of 3 indicate loss of protection at that site."
+    ],
+    [
+     "Без монофіламента й камертона можна застосувати тест Іпсвіча. Пацієнт заплющує очі. Ледь торкніться на 1–2 с кінчиків 1-го, 3-го і 5-го пальців обох стоп без натиску. Якщо пацієнт не відчуває ≥2 із 6 дотиків, імовірна LOPS.",
+     "If monofilament and tuning fork are unavailable, use the Ipswich touch test. Ask the patient to close their eyes. Lightly touch for 1–2 s the tips of the 1st, 3rd and 5th toes on both feet without pressure. Missing ≥2 of 6 touches suggests LOPS."
+    ],
+    [
+     "Ризик 0. За відсутности LOPS і PAD оглядайте стопи щороку. Ризик 1. Лише LOPS або лише PAD без інших чинників — кожні 6–12 місяців.",
+     "Risk 0. Neither LOPS nor PAD — yearly. Risk 1. Isolated LOPS or PAD without additional factors — every 6–12 months."
+    ],
+    [
+     "Ризик 2. LOPS разом із PAD або один із цих станів у поєднанні з деформацією стопи — кожні 3–6 місяців, якщо немає ознак вищого ризику.",
+     "Risk 2. LOPS with PAD, or either condition with foot deformity — every 3–6 months unless higher-risk criteria apply."
+    ],
+    [
+     "Ризик 3. LOPS або PAD у поєднанні з перенесеною виразкою, ампутацією нижньої кінцівки на будь-якому рівні чи термінальною нирковою недостатністю — кожні 1–3 місяці.",
+     "Risk 3. LOPS or PAD plus previous foot ulcer, lower limb amputation at any level or end-stage renal disease — every 1–3 months."
+    ],
+    [
+     "Навчіть щодня оглядати підошви й проміжки між пальцями, мити й ретельно висушувати стопи, перевіряти взуття зсередини й не ходити босоніж. Організуйте фаховий догляд за мозолями й нігтями. Після загоєння підошовної виразки призначте взуття з перевіреним зниженням тиску в ділянці рубця для ходьби вдома й надворі.",
+     "Teach daily inspection of soles and toe webs, careful washing and drying, checking inside shoes and avoiding barefoot walking. Arrange professional callus and nail care. After a plantar ulcer heals prescribe footwear shown to reduce pressure at the healed site for indoor and outdoor walking."
+    ]
+   ],
+   "drugs": [],
+   "refs": [
+    [
+     "IWGDF 2023 · Prevention · table 1, recommendations 1–9, 14",
+     "https://iwgdfguidelines.org/wp-content/uploads/2023/07/IWGDF-2023-02-Prevention-Guideline.pdf"
+    ],
+    [
+     "IWGDF 2023 · Practical guidelines §§3–4, appendices 1–2",
+     "https://iwgdfguidelines.org/wp-content/uploads/2023/07/IWGDF-2023-01-Practical-Guidelines.pdf"
+    ],
+    [
+     "IWGDF 2023 · Charcot · recommendations 1–26",
+     "https://iwgdfguidelines.org/wp-content/uploads/2023/07/IWGDF-2023-08-Charcot-Guideline.pdf"
+    ],
+    [
+     "NICE NG19 · §§1.4–1.7",
+     "https://www.nice.org.uk/guidance/ng19/chapter/recommendations"
+    ]
+   ],
+   "minMonths": 216
+  },
+  {
+   "id": "dfi",
+   "minMonths": 216,
+   "keywords": "діабетична стопа цукровий діабет інфекція діабетичної стопи diabetes diabetic foot infection DFI SIRS IWGDF IDSA целюліт гангрена абсцес gangrene sepsis cellulitis anaerobes MRSA Pseudomonas діабет цд diabetes dm діабетична стопа діабетичної стопи diabetic foot",
+   "title": [
+    "Діабетична стопа · інфекція м’яких тканин",
+    "Diabetic foot · soft tissue infection"
+   ],
+   "scope": [
+    "Дорослі. Оцініть загрозу кінцівці, глибину ураження й системну відповідь. Схеми NICE потребують звірки з місцевою чутливістю.",
+    "Adults. Check limb threat, depth and systemic response. Verify NICE regimens against local susceptibility."
+   ],
+   "alert": [
+    "Сепсис, тяжка інфекція, гангрена, виразка з гарячкою чи ішемією, підозра на глибоку інфекцію або компартмент-синдром потребують негайного направлення до стаціонару й огляду хірурга. Розпочніть стабілізацію та в/в антибіотики при тяжкій інфекції до переведення.",
+    "Sepsis, severe infection, gangrene, ulcer with fever or ischaemia, suspected deep infection or compartment syndrome require emergency referral and surgical review. Start resuscitation and IV treatment for severe infection before transfer."
+   ],
+   "steps": [
+    [
+     "Огляньте обидві стопи. Перевірте пульс, перфузію та чутливість. Зафіксуйте глибину виразки й позначте межу еритеми. За інфекції з артеріальною недостатністю терміново узгодьте дренування й відновлення кровоплину із судинним хірургом.",
+     "Examine both feet. Assess pulses, perfusion and sensation. Record ulcer depth and mark the erythema border. With infection and arterial disease, involve vascular surgery urgently to coordinate drainage and revascularisation."
+    ],
+    [
+     "Місцева інфекція ймовірна за ≥2 ознак без іншої причини. Шукайте набряк або ущільнення, еритему >0,5 см від краю, болючість, локальне тепло, гній. Виключіть стопу Шарко, подагру й травму. Ступінь 1 — без ознак інфекції. За відсутности інфекції не призначайте антибіотиків навіть при позитивному посіві.",
+     "Look for ≥2 otherwise unexplained findings. Check for swelling or induration, erythema >0.5 cm from the edge, tenderness, local warmth and pus. Exclude Charcot disease, gout and trauma. Grade 1 means no signs of infection. Do not treat uninfected ulcers with antibiotics, even if cultures are positive."
+    ],
+    [
+     "Без системної відповіді. Ступінь 2 — уражені шкіра й підшкірна клітковина, еритема <2 см, якщо є. Ступінь 3 — еритема ≥2 см у будь-якому напрямку або ураження сухожилка, м’яза, суглоба чи кістки. При ішемії або значній супутній патології розгляньте госпіталізацію.",
+     "Without systemic response, grade 2 is limited to skin and subcutis with erythema <2 cm if present. Grade 3 means erythema ≥2 cm in any direction or tendon, muscle, joint or bone involvement. Consider admission with ischaemia or major comorbidity."
+    ],
+    [
+     "Ступінь 4 — інфекція та ≥2 критерії SIRS. Температура >38 або <36 °C, пульс >90/хв, дихання >20/хв або PaCO₂ <32 мм рт. ст., лейкоцити >12 або <4 × 10⁹/л чи >10% паличкоядерних. За підозри на сепсис дійте негайно незалежно від кількости критеріїв.",
+     "Grade 4 means infection with ≥2 SIRS criteria. Temperature >38 or <36 °C, pulse >90/min, respiratory rate >20/min or PaCO₂ <32 mmHg, white count >12 or <4 × 10⁹/L or >10% bands. Act immediately on suspected sepsis regardless of the count."
+    ],
+    [
+     "Очистьте рану й візьміть тканину з глибини для посіву до першої дози, якщо це не затримає допомоги. За недоступности біопсії чи кюретажу візьміть глибокий мазок з очищеної основи. Перевірте глікемію, функцію нирок, алергії, попередні посіви й антибіотики.",
+     "Clean the wound and obtain deep tissue for culture before the first dose if this causes no delay. If curettage or biopsy is unavailable, take a deep swab from the cleaned base. Check glucose, renal function, allergies, prior cultures and recent antibiotics."
+    ],
+    [
+     "Легка інфекція. За ймовірних MSSA та стрептококів — флуклоксацилін перорально на 7 днів. За алергії на пеніциліни поза вагітністю оберіть одну альтернативу за чутливістю. Розвантажте стопу. Скеруйте до команди діабетичної стопи впродовж 1 робочого дня.",
+     "Mild infection. For likely MSSA and streptococci, use oral flucloxacillin for 7 days. In penicillin allergy outside pregnancy select one active alternative. Offload the foot and refer to the foot team within 1 working day."
+    ],
+    [
+     "Помірна інфекція. Варіанти — амоксицилін із клавуланатом або цефтріаксон із метронідазолом. За тяжкої інфекції почніть в/в терапію за місцевим протоколом щонайменше на 48 год і до стабілізації. Оцініть ризик MRSA. У помірному кліматі рутинне покриття Pseudomonas не потрібне.",
+     "Moderate infection. Options include co-amoxiclav or ceftriaxone plus metronidazole. For severe infection start local protocol IV therapy for at least 48 h and until stable. Assess MRSA risk. Routine empirical Pseudomonas coverage is unnecessary in temperate climates."
+    ],
+    [
+     "При помірній або тяжкій інфекції розгляньте видалення інфікованих і нежиттєздатних тканин упродовж 24–48 год. За глибокого скупчення гною або некротизувальної інфекції дійте негайно. Не чекайте на МРТ.",
+     "For moderate or severe infection consider excision of infected and nonviable tissue within 24–48 h. Deep pus or necrotising infection requires immediate action. Do not wait for MRI."
+    ],
+    [
+     "Погіршення вимагає негайного огляду. Без поліпшення за 24–48 год шукайте абсцес, ішемію чи остеомієліт. За посівом звузьте спектр і оцініть перехід на пероральну форму. Типовий курс — 1–2 тижні. Після обробки помірної або тяжкої інфекції без ураження кістки можна розглянути 10 днів за умови позитивної динаміки.",
+     "Reassess deterioration immediately. Without improvement in 24–48 h look for abscess, ischaemia or osteomyelitis. Narrow to cultures and review for oral switch. Treatment usually lasts 1–2 weeks. After debridement of moderate or severe soft tissue infection without bone involvement, consider 10 days if improving."
+    ]
+   ],
+   "drugs": [
+    "flucloxacillin",
+    "clarithromycin",
+    "doxycycline",
+    "amoxicillin-clavulanate",
+    "ceftriaxone",
+    "metronidazole",
+    "piperacillin-tazobactam",
+    "linezolid"
+   ],
+   "refs": [
+    [
+     "IWGDF/IDSA 2023 · Diabetes-related foot infections, recommendations 1–23",
+     "https://www.idsociety.org/practice-guideline/diabetic-foot-infections/"
+    ],
+    [
+     "IWGDF/IDSA · Table 1, infection severity and SIRS",
+     "https://academic.oup.com/view-large/461312610"
+    ],
+    [
+     "NICE NG19 · Adult diabetic foot infection, antimicrobial choices and doses (2024)",
+     "https://www.nice.org.uk/guidance/ng19/resources/visual-summary-pdf-6954030109"
+    ],
+    [
+     "IWGDF/IDSA · Table 5, duration by site and surgical findings",
+     "https://academic.oup.com/view-large/461312701"
+    ],
+    [
+     "Clinical Infectious Diseases 2024 · Table 5 correction, postoperative duration",
+     "https://academic.oup.com/cid/article/79/1/286/7684748"
+    ],
+    [
+     "NICE NG19 · Referral and microbiological sampling, §§1.4, 1.6",
+     "https://www.nice.org.uk/guidance/ng19/chapter/recommendations"
+    ]
+   ]
+  },
+  {
+   "id": "dfo",
+   "minMonths": 216,
+   "keywords": "діабетична стопа цукровий діабет остеомієліт стопи diabetes diabetic foot osteomyelitis DFO MSSA проба зондом до кістки ампутація резекція probe to bone PTB amputation bone biopsy bone margins діабет цд diabetes dm діабетична стопа діабетичної стопи diabetic foot",
+   "title": [
+    "Діабетична стопа · остеомієліт",
+    "Diabetic foot · osteomyelitis"
+   ],
+   "scope": [
+    "Дорослі з глибокою або тривалою виразкою, оголеною кісткою чи дифузно набряклим пальцем. У класифікації IWGDF/IDSA підтверджене ураження кістки позначайте 3(O) або 4(O) залежно від системної відповіді.",
+    "Adults with a deep or longstanding ulcer, exposed bone or a diffusely swollen toe. Mark confirmed bone infection as IWGDF/IDSA 3(O) or 4(O) according to systemic response."
+   ],
+   "alert": [
+    "При сепсисі, абсцесі, некрозі чи загрозливій ішемії терміново залучіть хірурга та судинного фахівця. Не відкладайте контроль вогнища й антибіотики заради біопсії чи візуалізації.",
+    "Sepsis, abscess, necrosis or limb-threatening ischaemia requires urgent surgical and vascular input. Biopsy or imaging must not delay source control or antibiotics."
+   ],
+   "steps": [
+    [
+     "Обережно проведіть стерильним тупим зондом через виразку. Тверда шорстка поверхня під зондом підсилює підозру. Додайте оглядові рентґенограми стопи й ШОЕ або С-реактивний білок. Жоден із цих тестів окремо не виключає остеомієліту.",
+     "Pass a sterile blunt probe gently into the ulcer. A hard, gritty surface raises suspicion. Add plain foot radiographs and ESR or CRP. No single negative test excludes osteomyelitis."
+    ],
+    [
+     "Сумнів після первинного обстеження — показання до МРТ. Врахуйте набряк кісткового мозку після операції, травми чи при стопі Шарко. Якщо МРТ недоступна, організуйте направлення. У стабільного пацієнта за стійкої підозри повторіть нормальні початкові знімки через 2–3 тижні.",
+     "Obtain MRI if uncertainty persists. Account for marrow oedema from surgery, trauma or Charcot disease. Arrange referral if MRI is unavailable. In a stable patient with persistent suspicion and normal initial films repeat radiographs in 2–3 weeks."
+    ],
+    [
+     "За можливости візьміть кістку для посіву під час операції або через неушкоджену шкіру. Після резекції окремо позначте зразок залишкового краю для посіву й гістології. Поверхневий мазок не визначає збудника у кістці.",
+     "When feasible obtain bone for culture intraoperatively or through intact skin. After resection label the residual margin separately for culture and histology. A surface swab cannot identify the bone pathogen reliably."
+    ],
+    [
+     "Розгляньте ощадну резекцію інфікованої кістки із системною антибіотикотерапією. Лікування лише антибіотиками можна розглядати при ураженні переднього відділу стопи за всіх умов одночасно — дренування не потрібне негайно, немає захворювання периферичних артерій і кістка не оголена.",
+     "Consider limited resection of infected bone with systemic antibiotics. Consider antibiotics alone for forefoot disease only when all conditions hold. No immediate drainage is needed, peripheral arterial disease is absent and bone is not exposed."
+    ],
+    [
+     "Обирайте антибіотики за результатом посіву кістки. Наведені схеми стосуються лише підтвердженої моноінфекції MSSA. За стабільного стану, належного контролю вогнища й надійного всмоктування узгодьте активну пероральну схему з інфекціоністом.",
+     "Target the bone isolate. The linked regimens apply only to confirmed monomicrobial MSSA. Once stable with adequate source control and reliable absorption, discuss an active oral regimen with infectious diseases."
+    ],
+    [
+     "Тривалість за IWGDF/IDSA. Після повної резекції без залишкової інфекції м’яких тканин — 2–5 днів. Після малої ампутації за позитивного посіву або гістології кісткового краю — до 3 тижнів. Без резекції або за залишку нежиттєздатної кістки — 6 тижнів. Враховуйте в/в і пероральний етапи разом.",
+     "IWGDF/IDSA durations. After complete resection without residual soft tissue infection allow 2–5 days. After minor amputation with positive bone margin culture or histology allow up to 3 weeks. Without resection or with retained dead bone use 6 weeks. Count IV and oral treatment together."
+    ],
+    [
+     "Розвантажте стопу. При кожному огляді оцінюйте рану, перфузію й переносимість ліків. Новий гній, поширення еритеми чи системні симптоми потребують негайної переоцінки. Ремісію оцінюйте щонайменше через 6 місяців після закінчення антибіотикотерапії.",
+     "Offload the foot. Review the wound, perfusion and drug tolerance at every visit. New pus, advancing erythema or systemic symptoms need immediate reassessment. Assess remission at least 6 months after completing antibiotics."
+    ]
+   ],
+   "drugs": [
+    "cefazolin",
+    "flucloxacillin"
+   ],
+   "refs": [
+    [
+     "IWGDF/IDSA 2023 · Diabetes-related foot infections, recommendations 1–23",
+     "https://www.idsociety.org/practice-guideline/diabetic-foot-infections/"
+    ],
+    [
+     "IWGDF/IDSA · Table 1, infection severity and SIRS",
+     "https://academic.oup.com/view-large/461312610"
+    ],
+    [
+     "IWGDF/IDSA · Table 5, duration by site and surgical findings",
+     "https://academic.oup.com/view-large/461312701"
+    ],
+    [
+     "UCSF · Non-vertebral osteomyelitis, targeted MSSA therapy and bone sampling",
+     "https://idmp.ucsf.edu/content/non-vertebral-osteomyelitis"
+    ],
+    [
+     "Flucloxacillin IV · Osteomyelitis · UK SmPC §§4.1–4.5",
+     "https://www.medicines.org.uk/emc/product/12396/smpc"
+    ]
+   ]
+  },
+  {
+   "id": "dmperi",
+   "keywords": "діабет цукровий ЦД глікемія гіперглікемія інсулін натще анестезія метформін гліфлозин гліфлозини семаглутид тирзепатид diabetic surgery fasting glycemia glucose insulin metformin GLP-1 GLP1 SGLT2 SGLT-2 HbA1c NPO CGM perioperative diabetes діабет цд diabetes dm",
+   "title": [
+    "Цукровий діабет · операція",
+    "Diabetes · perioperative care"
+   ],
+   "scope": [
+    "Дорослі з діабетом перед плановою операцією або після травми. Узгодьте інсулін, харчування й контроль глікемії з анестезіологом.",
+    "Adults with diabetes awaiting elective surgery or presenting after trauma. Agree insulin, nutrition and glucose monitoring with anaesthesia."
+   ],
+   "alert": [
+    "За діабету 1 типу забезпечте безперервне базальне покриття інсуліном навіть натще. Після приймання інгібітора SGLT2 нормальна глікемія не виключає кетоацидозу.",
+    "Maintain basal insulin coverage in type 1 diabetes even while fasting. After SGLT2 inhibitor use, normal glucose does not exclude ketoacidosis."
+   ],
+   "steps": [
+    [
+     "Під час госпіталізації виміряйте глікемію. Уточніть тип діабету, час останньої їжі та останніх доз ліків, включно з інсуліном. Для планової операції орієнтир HbA1c <8% за останні 3 місяці. Сам показник не є підставою відкладати втручання.",
+     "Check glucose on admission. Establish diabetes type, last meal and medication timing, including insulin. For elective surgery aim for HbA1c <8% within 3 months. Do not defer surgery on this value alone."
+    ],
+    [
+     "Перед плановим втручанням припиніть інгібітори SGLT2 щонайменше за 3 доби, ертугліфлозин за 4 доби. За невідкладного втручання припиніть одразу, контролюйте кетони крові, зокрема після операції. За нудоти, блювання чи тахіпное терміново перевірте венозний pH.",
+     "Before elective surgery withhold SGLT2 inhibitors for at least 3 days, ertugliflozin for 4 days. In emergency surgery stop immediately and monitor blood ketones, including postoperatively. Nausea, vomiting or tachypnoea warrants urgent venous pH testing."
+    ],
+    [
+     "У день операції пропустіть метформін та інші пероральні цукрознижувальні засоби. Для агоністів GLP-1 окремо оцініть дозу, шлунково-кишкові симптоми, терміновість і ризик аспірації. За гострого тяжкого стану тимчасово припиніть їх.",
+     "Hold metformin and other oral glucose-lowering agents on the day of surgery. For GLP-1 agonists assess dose, gastrointestinal symptoms, urgency and aspiration risk individually. Withhold during serious acute illness."
+    ],
+    [
+     "Для щоденного базального аналога ввечері напередодні планової операції розгляньте 75–80% звичної дози. За діабету 1 типу зменшення дози підходить не всім. Для помпи, сумішей і щотижневого інсуліну потрібен окремий план. До вимкнення помпи забезпечте альтернативне введення інсуліну.",
+     "For a daily long-acting basal analogue the evening before elective surgery, consider 75–80% of the usual dose. A reduction may be inappropriate in type 1 diabetes. Pumps, premixed and weekly insulins require separate plans. Arrange replacement insulin before stopping a pump."
+    ],
+    [
+     "Звичайна ціль до, під час і після операції становить 5,6–10,0 ммоль/л (100–180 мг/дл). Натще контролюйте глікемію кожні 2–4 год, під час в/в інсулінотерапії кожні 30–120 хв за протоколом. В операційній підтверджуйте покази сенсора вимірюванням глюкози крові.",
+     "The usual target before, during and after surgery is 5.6–10.0 mmol/L (100–180 mg/dL). Check glucose every 2–4 h while fasting and every 30–120 min on IV insulin per protocol. Confirm sensor values with blood glucose measurements in theatre."
+    ],
+    [
+     "Коли хворий знову їсть, узгодьте введення інсуліну перед їдою з фактичним часом і обсягом прийому їжі. Відновлюйте інгібітор SGLT2 лише після стабілізації стану, відновлення харчування й нормалізації кетонів. Після кетоацидозу не відновлюйте його рутинно.",
+     "Match mealtime insulin to actual intake once eating resumes. Restart an SGLT2 inhibitor only after clinical stabilisation, resumed nutrition and normal blood ketones. Do not routinely restart after ketoacidosis."
+    ]
+   ],
+   "drugs": [],
+   "refs": [
+    [
+     "ADA 2027 · Hospital care §§16.12–16.17, table 16.1",
+     "https://diabetesjournals.org/care/article/50/Supplement_1/S383/173028/16-Diabetes-Care-in-the-Hospital-Standards-of-Care"
+    ],
+    [
+     "MHRA · SGLT2 inhibitors, perioperative ketone monitoring and restart",
+     "https://www.gov.uk/drug-safety-update/sglt2-inhibitors-monitor-ketones-in-blood-during-treatment-interruption-for-surgical-procedures-or-acute-serious-medical-illness"
+    ],
+    [
+     "ADA/EASD/JBDS/AACE/DTS 2024 · Adult hyperglycaemic crises, figs 2, 4 and table 4",
+     "https://diabetesjournals.org/care/article/doi/10.2337/dci24-0032/156808/Hyperglycemic-Crises-in-Adults-With-Diabetes-A"
+    ]
+   ]
+  },
+  {
+   "id": "hypo",
+   "keywords": "гіпоглікемія гіпоглікемічна кома глюкагон глюкоза декстроза інсулін низький цукор hypoglycemia hypoglycaemia low sugar JBDS nil by mouth NPO insulin glucagon dextrose діабет цд diabetes dm",
+   "title": [
+    "Гіпоглікемія · невідкладна допомога",
+    "Hypoglycaemia · rescue"
+   ],
+   "scope": [
+    "Дорослі з діабетом у стаціонарі. За алгоритмом JBDS дійте негайно при глікемії <4,0 ммоль/л, навіть без симптомів.",
+    "Adult inpatients with diabetes. The JBDS pathway calls for immediate treatment at glucose <4.0 mmol/L even without symptoms."
+   ],
+   "alert": [
+    "Судоми чи порушення свідомости вимагають негайної допомоги й захисту дихальних шляхів. За небезпечного ковтання нічого не давайте через рот.",
+    "Seizures or impaired consciousness require immediate help and airway protection. Give nothing orally if swallowing is unsafe."
+   ],
+   "steps": [
+    [
+     "Оцініть дихання й кровообіг, виміряйте глікемію. Зупиніть в/в інфузію інсуліну на час корекції. Якщо хворий отримує інсулін через кетоацидоз, негайно залучіть відповідальну команду й дійте за протоколом кетоацидозу.",
+     "Assess breathing and circulation and check glucose. Pause IV insulin during rescue. If insulin is being infused for ketoacidosis, contact the treating team immediately and follow the ketoacidosis protocol."
+    ],
+    [
+     "При свідомості, ковтає безпечно, їсти дозволено. Дайте 15–20 г глюкози через рот. Перевірте глікемію за 10–15 хв. Якщо <4,0 ммоль/л, повторіть, загалом до 3 прийомів. За погіршення стану негайно перейдіть на в/в введення.",
+     "Alert, swallowing safely and oral intake permitted. Give 15–20 g oral glucose. Recheck in 10–15 min. If <4.0 mmol/L, repeat up to 3 doses in total. Deterioration requires immediate IV rescue."
+    ],
+    [
+     "Не може ковтати, має залишатися натще або пероральна корекція не допомогла. Введіть 20 г глюкози в/в за 15 хв, обравши 200 мл 10% або 100 мл 20% розчину. Через 10 хв після введення повторіть вимірювання. Якщо <4,0 ммоль/л, повторіть дозу й терміново переоцініть стан.",
+     "Unsafe swallow, nil by mouth or failed oral treatment. Give 20 g glucose IV over 15 min using either 200 mL of 10% or 100 mL of 20% solution. Recheck 10 min after treatment. If <4.0 mmol/L, repeat and urgently reassess."
+    ],
+    [
+     "Немає венозного доступу, тяжка гіпоглікемія на тлі інсулінотерапії. Введіть глюкагон 1 мг в/м і продовжуйте встановлювати доступ. Без відповіді за 10 хв потрібна глюкоза в/в. За виснаження запасів глікогену глюкагон може не подіяти. Готові засоби в картках мають окремі схеми.",
+     "No IV access and severe insulin-related hypoglycaemia. Give glucagon 1 mg IM while obtaining access. If no response in 10 min give IV glucose. Glycogen depletion limits glucagon efficacy. Ready-to-use alternatives have separate product regimens below."
+    ],
+    [
+     "Після відновлення свідомости, безпечного ковтання та глікемії >4,0 ммоль/л дайте їжу або 20 г повільних вуглеводів, після глюкагону 40 г. Якщо їсти заборонено, розгляньте підтримувальну інфузію глюкози під наглядом.",
+     "Once alert, swallowing safely and glucose is >4.0 mmol/L, give a meal or 20 g longer-acting carbohydrate, increasing to 40 g after glucagon. If nil by mouth, consider monitored maintenance IV glucose."
+    ],
+    [
+     "Задокументуйте епізод, перевірте харчування, функцію нирок і час попередніх доз. Після корекції перегляньте швидкість і відновіть потрібну інфузію інсуліну. Не скасовуйте базальне покриття за діабету 1 типу. Контролюйте глікемію ще 24–48 год, особливо після сульфонілсечовини чи інсуліну тривалої дії.",
+     "Document the event and review intake, renal function and dose timing. After recovery reassess the rate and resume required insulin infusion. Maintain basal coverage in type 1 diabetes. Continue glucose checks for 24–48 h, especially after a sulfonylurea or long-acting insulin."
+    ]
+   ],
+   "drugs": [
+    "glucose",
+    "glucagon",
+    "dasiglucagon"
+   ],
+   "refs": [
+    [
+     "JBDS 01 · Hospital hypoglycaemia, adult algorithms A, C and D, pp. 11–17",
+     "https://abcd.care/sites/default/files/site_uploads/JBDS_Guidelines_Current/JBDS_01_Hypo_Guideline_with_QR_code_January_2023.pdf"
+    ],
+    [
+     "GlucaGen HypoKit · UK SmPC §§4.1–4.5, 6.6",
+     "https://www.medicines.org.uk/emc/product/1289/smpc"
+    ],
+    [
+     "Glucose 20% · UK SmPC §§4.1–4.4, emergency use",
+     "https://www.medicines.org.uk/emc/product/3189/smpc"
+    ],
+    [
+     "Baqsimi · US prescribing information §§2–5",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f1f5df9b-872f-44e5-a18f-f0b68e7e9254"
+    ],
+    [
+     "Zegalogue · US prescribing information §§2–5",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c6c32b47-c47c-4a7f-8d4d-23578f663217"
+    ],
+    [
+     "ADA 2027 · Hospital care §§16.12–16.17, table 16.1",
+     "https://diabetesjournals.org/care/article/50/Supplement_1/S383/173028/16-Diabetes-Care-in-the-Hospital-Standards-of-Care"
+    ]
+   ]
+  },
+  {
+   "id": "dka",
+   "keywords": "кетоацидоз діабетичний еуглікемічний евглікемічний ДКА еДКА ацидоз кетони кетонемія гліфлозини гіперглікемія блювання SGLT2 SGLT-2 DKA eDKA euDKA diabetic ketoacidosis euglycemic ketones Kussmaul діабет цд diabetes dm",
+   "title": [
+    "Діабетичний кетоацидоз · перші дії",
+    "Diabetic ketoacidosis · first actions"
+   ],
+   "scope": [
+    "Дорослі поза вагітністю. Розпізнавання і стабілізація до початку повного протоколу ДКА, зокрема еуглікемічного.",
+    "Nonpregnant adults. Recognition and stabilisation while activating the full DKA pathway, including euglycaemic DKA."
+   ],
+   "alert": [
+    "Викличте лікаря невідкладної допомоги. За шоку, порушення свідомости, сепсису чи тяжкого ацидозу залучіть інтенсивну терапію. Якщо неможливо серійно визначати калій, глюкозу й кислотно-основний стан, одразу організуйте переведення.",
+    "Call the emergency team. Involve intensive care for shock, altered consciousness, sepsis or severe acidosis. Arrange immediate transfer if serial potassium, glucose and acid–base monitoring are unavailable."
+   ],
+   "steps": [
+    [
+     "Блювання, біль у животі, дегідратація або глибоке часте дихання після травми чи операції потребують перевірки кетонів. Інгібітори SGLT2 і голодування можуть маскувати ДКА за майже нормальної глікемії. Припиніть інгібітор SGLT2.",
+     "Vomiting, abdominal pain, dehydration or rapid deep breathing after trauma or surgery warrants ketone testing. SGLT2 inhibitors and fasting can mask DKA behind near-normal glucose. Stop the SGLT2 inhibitor."
+    ],
+    [
+     "Забезпечте венозний доступ. Визначте глюкозу, β-гідроксибутират крові, венозний pH, бікарбонат, електроліти й креатинін. Зробіть загальний аналіз крові. Виконайте ЕКГ. Шукайте інфекцію, ішемію або пропуск інсуліну.",
+     "Obtain IV access. Check glucose, blood β-hydroxybutyrate, venous pH, bicarbonate, electrolytes, creatinine and blood count. Obtain an ECG. Look for infection, ischaemia or interrupted insulin."
+    ],
+    [
+     "Для діягнозу потрібні всі 3 компоненти. Відомий діабет або глюкоза ≥11,1 ммоль/л (200 мг/дл). Кетонемія за β-гідроксибутиратом ≥3,0 ммоль/л або кетони сечі ≥2+. Венозний pH <7,3 або бікарбонат <18 ммоль/л. Негативна смужка сечі на ранньому етапі не виключає ДКА.",
+     "Diagnosis requires all 3 components. Known diabetes or glucose ≥11.1 mmol/L (200 mg/dL). Blood β-hydroxybutyrate ≥3.0 mmol/L or urine ketones ≥2+. Venous pH <7.3 or bicarbonate <18 mmol/L. A negative early urine strip cannot exclude DKA."
+    ],
+    [
+     "За гіповолемії розпочніть в/в збалансований кристалоїд або 0,9% натрію хлорид. За серцевої чи ниркової недостатности та в літньому віці потрібні менші об’єми й часта переоцінка. При еуглікемічному ДКА від початку додайте 5–10% глюкозу за протоколом ДКА.",
+     "For hypovolaemia start an IV balanced crystalloid or 0.9% sodium chloride. Use smaller volumes and frequent reassessment in heart or kidney failure and older adults. In euglycaemic DKA start 5–10% dextrose concurrently under the DKA protocol."
+    ],
+    [
+     "Перевірте калій до інфузії інсуліну. Якщо K⁺ <3,5 ммоль/л, спершу коригуйте гіпокаліємію під моніторингом і відкладіть інфузію інсуліну до K⁺ >3,5 ммоль/л. Далі ведіть за повним стаціонарним протоколом ДКА із введенням інсуліну, рідини й корекцією електролітів.",
+     "Check potassium before insulin infusion. If K⁺ <3.5 mmol/L, correct hypokalaemia under monitoring and delay insulin infusion until K⁺ >3.5 mmol/L. Continue with the full inpatient DKA pathway for insulin, fluids and electrolytes."
+    ],
+    [
+     "Контролюйте глюкозу кожні 1–2 год, калій через 2 год від початку інсуліну, далі кожні 4 год. Кожні 4 год визначайте електроліти, фосфат, креатинін, кетони крові та венозний pH. Коли глюкоза знизиться до <13,9 ммоль/л, додайте 5–10% глюкозу, якщо її ще не вводять, і скоригуйте інфузію інсуліну за протоколом.",
+     "Check glucose every 1–2 h and potassium 2 h after insulin starts, then every 4 h. Repeat electrolytes, phosphate, creatinine, blood ketones and venous pH every 4 h. When glucose falls to <13.9 mmol/L, add 5–10% dextrose if not already running and adjust the insulin infusion per protocol."
+    ],
+    [
+     "Критерії усунення ДКА — β-гідроксибутират <0,6 ммоль/л разом із венозним pH ≥7,3 або бікарбонатом ≥18 ммоль/л. Не оцінюйте одужання за кетонами сечі. Плануючи перехід, забезпечте базальне покриття підшкірним інсуліном щонайменше за 1–2 год до припинення в/в інфузії, враховуючи вже введені дози.",
+     "Resolution requires β-hydroxybutyrate <0.6 mmol/L together with either venous pH ≥7.3 or bicarbonate ≥18 mmol/L. Avoid using urine ketones to judge recovery. When transitioning, ensure subcutaneous basal coverage at least 1–2 h before stopping the IV infusion, accounting for doses already given."
+    ]
+   ],
+   "drugs": [
+    "sodium-chloride"
+   ],
+   "refs": [
+    [
+     "ADA/EASD/JBDS/AACE/DTS 2024 · Adult hyperglycaemic crises, figs 2, 4 and table 4",
+     "https://diabetesjournals.org/care/article/doi/10.2337/dci24-0032/156808/Hyperglycemic-Crises-in-Adults-With-Diabetes-A"
+    ],
+    [
+     "ADA 2027 · Hospital care §§16.12–16.17, table 16.1",
+     "https://diabetesjournals.org/care/article/50/Supplement_1/S383/173028/16-Diabetes-Care-in-the-Hospital-Standards-of-Care"
+    ],
+    [
+     "MHRA · SGLT2 inhibitors, perioperative ketone monitoring and restart",
+     "https://www.gov.uk/drug-safety-update/sglt2-inhibitors-monitor-ketones-in-blood-during-treatment-interruption-for-surgical-procedures-or-acute-serious-medical-illness"
+    ]
+   ]
+  },
+  {
+   "id": "dmpain",
+   "title": [
+    "Болісна діабетична полінейропатія",
+    "Painful diabetic polyneuropathy"
+   ],
+   "minMonths": 216,
+   "scope": [
+    "Дорослі із симетричним печінням, поколюванням або болем від легкого дотику до стоп.",
+    "Adults with symmetric burning, tingling or pain on light touch in the feet."
+   ],
+   "keywords": "ДПН діабетична нейропатія нейропатичний біль парестезії алодинія оніміння печуть ноги DPN PDN neuropathy burning feet allodynia діабет цд diabetes dm",
+   "alert": [
+    "Гарячу набряклу стопу негайно розвантажте й терміново виключіть стопу Шарко та інфекцію. Гостра ішемія, гангрена, підозра на глибоку інфекцію або сепсис потребують невідкладної госпіталізації.",
+    "Immediately offload a hot swollen foot and urgently assess for Charcot disease and infection. Acute ischaemia, gangrene, suspected deep infection or sepsis require emergency hospital assessment."
+   ],
+   "steps": [
+    [
+     "Огляньте обидві стопи й перевірте пульсацію артерій. Оцініть температурну або больову чутливість і вібрацію камертоном 128 Гц. Монофіламентом 10 г перевірте захисну чутливість.",
+     "Inspect both feet and palpate pedal pulses. Test temperature or pinprick, then vibration with a 128 Hz tuning fork. Check protective sensation with a 10 g monofilament."
+    ],
+    [
+     "Гострий початок, асиметрія або м’язова слабкість потребують неврологічного обстеження. Перевірте інші причини, зокрема дефіцит вітаміну B12 під час тривалого приймання метформіну.",
+     "Acute onset, asymmetry or weakness warrants neurological evaluation. Check for other causes, including vitamin B12 deficiency with long-term metformin."
+    ],
+    [
+     "Зафіксуйте інтенсивність болю, якість сну, настрій і здатність ходити. Узгодьте вимірну мету, наприклад менше пробуджень від болю. Перевірте функцію нирок, взаємодії та ризик падінь.",
+     "Record pain intensity, sleep, mood and walking ability. Agree on a measurable goal such as fewer awakenings from pain. Review kidney function, interactions and fall risk."
+    ],
+    [
+     "Почніть з одного засобу. Для дулоксетину врахуйте стан печінки, для прегабаліну — кліренс креатиніну. Амітриптилін обмежують аритмії й антихолінергічні ефекти, особливо в старшому віці. При локальному болю можна розглянути капсаїцин 8%. Уникайте опіоїдів, включно з трамадолом.",
+     "Start one agent. Check liver status for duloxetine and creatinine clearance for pregabalin. Arrhythmias and anticholinergic effects limit amitriptyline, especially in older adults. Consider capsaicin 8% for focal pain. Avoid opioids including tramadol."
+    ],
+    [
+     "Перевірте переносність невдовзі після початку й кожної зміни дози. Якщо шкода переважає користь або за приблизно 12 тижнів на терапевтичній дозі немає істотного полегшення, поступово скасуйте пероральний засіб і спробуйте інший клас. За вираженого обмеження функції залучіть фахівця з лікування болю.",
+     "Review tolerance early after starting or changing the dose. If harms outweigh benefit or pain has not improved meaningfully after about 12 weeks at a therapeutic dose, taper the oral agent and try another class. Seek specialist pain care for major functional limitation."
+    ]
+   ],
+   "drugs": [
+    "duloxetine",
+    "pregabalin",
+    "amitriptyline",
+    "capsaicin"
+   ],
+   "refs": [
+    [
+     "ADA 2026 · §12 · Neuropathy and foot care",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690177/"
+    ],
+    [
+     "AAN · Treatment of painful diabetic polyneuropathy · Trial and review",
+     "https://doi.org/10.1212/WNL.0000000000013038"
+    ],
+    [
+     "NICE CG173 · Initial treatment and review",
+     "https://www.nice.org.uk/guidance/cg173/chapter/recommendations"
+    ],
+    [
+     "NICE NG19 · Acute foot problems and Charcot arthropathy",
+     "https://www.nice.org.uk/guidance/ng19/chapter/recommendations"
+    ]
+   ]
   }
  ],
  "figures": {

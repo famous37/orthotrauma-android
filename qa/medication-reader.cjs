@@ -32,13 +32,75 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   }
   const l=q=>page.locator(q);
   await l('.rx-row').first().waitFor();
-  assert.equal(await l('.rx-row').count(),100);
+  assert.equal(await l('.rx-row').count(),107);
+  // Test actual deep links, radio labels, input reset, translated search and context isolation.
+  await l('.rx-feature').tap();
+  await l('.rx-diabetes').waitFor();
+  assert.equal(await l('.rx-tiles a').count(),12);
+  const capture=async name=>{
+   if(!native&&require('node:fs').existsSync('review'))
+    await page.screenshot({path:'review/diabetes-'+name+'-'+lang+'-'+theme+'.png'});
+  };
+  await capture('hub');
+  await l('a[href="#meds/p/dfi/diabetes"]').tap();
+  await l('.rx-actions button').tap();
+  await l('a[href="#meds/d/flucloxacillin/dfi"]').tap();
+  await l('.rx-ref').first().waitFor();
+  assert.equal(await l('.rx-ref').count(),1);
+  assert.match(await l('.rx-kicker').textContent(),/PO|перорально/);
+  await l('.rx-back').tap();
+  await l('a[href="#meds/t/dfi/dfi"]').tap();
+  const choose=async (group,value)=>l('input[name="'+group+'"][value="'+value+'"] + span').tap();
+  await choose('foot','bone');
+  for(const [domain,value] of [['pulse','yes'],['temperature','yes'],['cells','unknown'],['breathing','no']])await choose(domain,value);
+  await l('.rx-primary').tap();
+  assert.match(await l('.rx output').textContent(),/4\(O\)/);
+  await capture('grade');
+  await choose('pulse','no');
+  assert.equal(await l('.rx output:visible').count(),0);
+  await l('.rx-primary').tap();
+  assert.ok(await l('output.rx-error').isVisible());
+  assert.doesNotMatch(await l('.rx output').textContent(),/3\(O\)/);
+  await l('.rx-back').tap();
+  await l('a[href="#meds/diabetes"]').tap();
+  await l('a[href="#meds/t/ulcer/diabetes"]').tap();
+  await l('[name=baseline]').fill('12,375');
+  await l('[name=week4]').fill('6,1875');
+  await l('.rx-primary').tap();
+  assert.match(await l('.rx output').textContent(),/50%/);
+  assert.equal(await l('output.rx-error').count(),0);
+  await l('[name=week4]').fill('7');
+  assert.equal(await l('.rx output:visible').count(),0);
+  await l('.rx-primary').tap();
+  assert.ok(await l('output.rx-error').isVisible());
+  assert.doesNotMatch(await page.evaluate(()=>JSON.stringify(localStorage)),/12[,.]375|6[,.]1875/);
+  await l('.rx-back').tap();
+  await l('.rx-diabetes .rx-back').tap();
+  await l('select[name=group]').selectOption('diabetes');
+  assert.equal(await l('.rx-row').count(),10);
+  await l('.rx input[type=search]').fill('шарко');
+  assert.equal(await l('.rx-row').count(),1);
+  await l('.rx-reset').tap();
+  assert.equal(await l('.rx-row').count(),30);
+  if(!native){
+   await l('#nav a[href="#home"]').tap();
+   const q=l('main[data-view=home] input[type=search]');
+   for(const [term,path] of [['діабетична стопа','diabetes'],['glucagon','d/glucagon'],['DFO','p/dfo'],['Шарко','p/charcot']]){
+    await q.fill(term);
+    assert.ok(await l('.results a[href="#meds/'+path+'"]').isVisible(),term);
+   }
+   await q.fill('');
+   await l('#nav a[href="#meds"]').tap();
+   await l('.rx-row').first().waitFor();
+  }
+  await l('.rx-tabs a[href="#meds"]').tap();
+  await l('.rx-tabs a[href="#meds"][aria-current=page]').waitFor();
   await l('.rx input[type=search]').fill('цефазолін');
   assert.equal(await l('.rx-row').count(),1);
   await l('.rx input[type=search]').fill('');
   await l('a[href="#meds/protocols"]').tap();
   await l('a[href="#meds/p/open-fracture"]').waitFor();
-  assert.equal(await l('.rx-row').count(),20);
+  assert.equal(await l('.rx-row').count(),30);
   await l('a[href="#meds/p/open-fracture"]').tap();
   await l('.rx-legend button').nth(1).tap();
   assert.ok(await l('.rx-map i').isVisible());
@@ -68,8 +130,9 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
    const paint=route=>MedicationReader.paint(host,language,route,()=>{});
    function fit(route){
     if(!host.querySelector('.rx h1')||document.documentElement.scrollWidth>innerWidth+1||
-      [...host.querySelectorAll('.rx,.rx-panel,.rx-row,.rx-primary,.rx-steps li')].some(el=>el.scrollWidth>el.clientWidth+2))failures.push('layout '+route);
+      [...host.querySelectorAll('.rx,.rx-panel,.rx-row,.rx-primary,.rx-steps li,.rx-tile,.rx-options,.rx-links')].some(el=>el.scrollWidth>el.clientWidth+2))failures.push('layout '+route);
    }
+   paint('diabetes');fit('diabetes');
    for(const d of drugs){
     paint('d/'+d.id);fit(d.id);
     if(host.querySelectorAll('.rx-ref').length!==d.doses.length||host.querySelector('.rx-confirm')?.offsetWidth)failures.push(d.id);
@@ -96,7 +159,7 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   await l('[name=stock]').fill('0');
   assert.equal(await l('.rx output:visible').count(),0);
   assert.deepEqual(errors,[]);
-  console.log('PASS',native?'Android assets in Chrome':'Offline browser',lang,theme,width,height,font+'%', '130 screens, linked doses and touch workflow');
+  console.log('PASS',native?'Android assets in Chrome':'Offline browser',lang,theme,width,height,font+'%', '150 screens, linked doses and touch workflow');
   await page.close();
  }
 }

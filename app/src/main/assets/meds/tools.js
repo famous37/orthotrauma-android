@@ -11,6 +11,49 @@ globalThis.RxTools=(t,via)=>{
  const dose=(r,f)=>r.excess?t('Перевищено разову або добову межу. Перевірте призначення.','The single or daily limit is exceeded. Recheck the prescription.'):
   [show(f(r.amount),r.daily?unit:single)+t(' за раз',' per dose'),r.volume?show(f(r.volume),ml):'',r.daily?show(f(r.daily),unit)+t('/добу','/day'):''].filter(Boolean).join(' · ');
  return [
+ ['dfi',t('Інфекція стопи · IWGDF/IDSA','Foot infection · IWGDF/IDSA'),
+  t('Дорослі з цукровим діабетом. За підозри на сепсис, некротизувальну інфекцію, глибокий абсцес, гангрену або тяжку ішемію негайно залучіть хірурга. Не чекайте підрахунку.',
+    'Adults with diabetes. Suspected sepsis, necrotising infection, deep abscess, gangrene or severe ischaemia warrants immediate surgical assessment. Do not wait for grading.'),
+  [['foot',t('Клінічна оцінка стопи','Clinical foot assessment'),{
+   clear:t('Ознак інфекції немає','No evidence of infection'),
+   doubt:t('Одна ознака або сумнівний діягноз','One sign or uncertain diagnosis'),
+   skin:t('Інфекція шкіри й підшкірної клітковини, еритема <2 см або відсутня','Skin and subcutaneous infection, erythema <2 cm or absent'),
+   deep:t('Інфекція з еритемою ≥2 см або глибше підшкірної клітковини','Infection with erythema ≥2 cm or deeper than subcutaneous tissue'),
+   bone:t('Підтверджений остеомієліт','Confirmed osteomyelitis')}],
+   ...[
+    ['temperature',t('Температура >38 або <36 °C','Temperature >38 or <36 °C')],
+    ['pulse',t('ЧСС >90/хв','Heart rate >90/min')],
+    ['breathing',t('ЧД >20/хв або PaCO₂ <32 мм рт. ст.','Respiratory rate >20/min or PaCO₂ <32 mmHg')],
+    ['cells',t('Лейкоцити >12 або <4 × 10⁹/л чи паличкоядерні >10%','WBC >12 or <4 × 10⁹/L or bands >10%')]
+   ].map(([key,label])=>[key,label,{yes:t('Так','Yes'),no:t('Ні','No'),unknown:t('Невідомо','Unknown')}])],
+  r=>{
+   const prefix='SIRS · '+r.sirs+'/4'+(r.unknown?t(' · невідомо ',' · unknown ')+r.unknown:'')+'\n';
+   if(!r.grade)return prefix+(r.sirs>=2?t('Системна запальна відповідь. Негайно оцініть сепсис і джерело. Інфекцію стопи не підтверджено.','Systemic inflammatory response. Assess for sepsis and the source now. Foot infection is unconfirmed.'):
+     r.infected?t('Тяжку інфекцію не виключено. Терміново уточніть системні ознаки.','Severe infection remains possible. Complete systemic assessment urgently.'):
+      t('Ступінь не визначено. Повторіть огляд та уточніть місцеві й системні ознаки.','Grade indeterminate. Reassess local and systemic findings.'));
+   const result=[
+    '', t('Ознак інфекції немає. Антибіотик для загоєння виразки не показаний.','Uninfected. Antibiotics are not indicated to heal an uninfected ulcer.'),
+    t('Легка інфекція. Перевірте перфузію та можливість раннього контролю.','Mild infection. Check perfusion and ability to attend early review.'),
+    t('Помірна інфекція. Оцініть потребу в дренуванні й госпіталізації, особливо при артеріальній недостатності.','Moderate infection. Assess need for drainage and admission, especially with peripheral arterial disease.'),
+    t('Тяжка інфекція. Негайна госпіталізація, оцінка сепсису й термінова хірургічна консультація.','Severe infection. Arrange immediate admission, sepsis assessment and urgent surgical review.')
+   ][r.grade];
+   return prefix+'IWGDF/IDSA '+r.grade+(r.osteo?'(O)':'')+' · '+result;
+  },
+  t('Для інфекції м’яких тканин потрібні ≥2 ознаки без іншої причини — набряк або індурація, еритема >0,5 см від краю рани, болючість, місцеве тепло, гній. Врахуйте травму, подагру, стопу Шарко та венозний застій. Ішемія й нейропатія можуть маскувати прояви. За підтвердженого остеомієліту виберіть його навіть без місцевих ознак. SIRS не виключає і не встановлює сепсис.',
+    'Soft tissue infection requires ≥2 findings without a better explanation — swelling or induration, erythema >0.5 cm from the wound edge, tenderness, warmth or pus. Consider trauma, gout, Charcot and venous stasis. Ischaemia and neuropathy can mask signs. Select proven osteomyelitis even without local signs. SIRS neither confirms nor excludes sepsis.'),
+  [['IWGDF/IDSA 2023 · Table 1','https://academic.oup.com/view-large/461312610'],['IWGDF/IDSA · Recommendations 1, 2, 11, 18–20','https://www.idsociety.org/practice-guideline/diabetic-foot-infections/']]],
+ ['ulcer',t('Площа виразки · 4 тижні','Ulcer area · 4 weeks'),
+  t('Порівнюйте ту саму виразку, виміряну однаковим методом. За погіршення, інфекції або ішемії повторіть оцінку негайно, не чекайте 4 тижнів.','Compare the same ulcer measured with the same method. Deterioration, infection or ischaemia requires immediate reassessment. Do not wait 4 weeks.'),
+  [['baseline',t('Початкова площа, см²','Initial area, cm²')],['week4',t('Площа через 4 тижні, см²','Area at 4 weeks, cm²')]],
+  (r,f)=>{
+   const amount=r.change!==50&&+Math.abs(r.change).toFixed(6)===50&&!r.larger?(r.excess?'<50':'>50'):f(Math.abs(r.change));
+   const change=r.larger?t('Площа зросла на ','Area increased by '):t('Площа зменшилася на ','Area reduced by ');
+   return (r.change===0?t('Площа не змінилася.','Area unchanged.'):change+amount+'%.')+'\n'+
+    (r.excess?t('Погіршення або зменшення <50%. Перевірте перфузію, інфекцію, глікемію, розвантаження й догляд. За належного лікування залучіть судинного хірурга для оцінки реваскуляризації.','Worsening or <50% reduction. Reassess perfusion, infection, glucose, offloading and wound care. If care has been appropriate, consult vascular surgery about revascularisation.'):
+     t('Зменшення ≥50% не виключає ішемії. Оцініть глибину, епітелізацію, перфузію та потребу в подальшому розвантаженні.','A reduction ≥50% does not exclude ischaemia. Review depth, epithelialisation, perfusion and ongoing offloading needs.'));
+  },
+  t('100 × (початкова площа − площа через 4 тижні) / початкова площа. Поріг є приводом для повторної оцінки.','100 × (initial area − week 4 area) / initial area. The threshold is a prompt for reassessment.'),
+  [['IWGDF / ESVS / SVS · PAD 2023, recommendation 15','https://iwgdfguidelines.org/wp-content/uploads/2023/07/IWGDF-2023-05-PAD-Guideline.pdf#page=31']]],
  ['single',t('Разова доза за масою','Single weight-based dose'),caution,[kg,['rate',t('За раз, ','Per dose, ')+single+t('/кг','/kg')],['max',t('Максимум за раз, ','Single-dose limit, ')+single],['conc',t('Концентрація, ','Strength, ')+single+t('/мл · необов’язково','/mL · optional')]],dose,
   t('Маса × норма на кг. Для об’єму поділіть дозу на концентрацію.','Weight × dose per kg. Divide by concentration to obtain volume.')],
  ['daily',t('Добова доза в дітей','Paediatric daily dose'),caution,[kg,['rate',t('Призначено, мг/кг/добу','Prescribed mg/kg/day')],['parts',t('Кількість рівних доз за 24 год','Equal doses per 24 h')],max,['dayMax',t('Максимум за 24 год, мг','Limit per 24 h, mg')],conc],dose,
