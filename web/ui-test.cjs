@@ -13,8 +13,12 @@ const mime = {
   webmanifest:'application/manifest+json', png:'image/png', txt:'text/plain'
 };
 const server = http.createServer((req,res)=>{
-  const file = new URL(req.url, 'http://localhost').pathname.slice(1) || 'index.html';
-  if (!/^(?:about\/)?[\w.-]+$/.test(file) || !mime[path.extname(file).slice(1)]) {
+  const route = new URL(req.url, 'http://localhost').pathname;
+  if(['/index.html','/about/index.html','/info/index.html'].includes(route)){
+    res.writeHead(308,{Location:route.replace(/index\.html$/,'')}).end(); return;
+  }
+  const file = route.slice(1)+(route.endsWith('/')?'index.html':'');
+  if (!/^(?:(?:about|info)\/)?[\w.-]+$/.test(file) || !mime[path.extname(file).slice(1)]) {
     res.writeHead(404).end(); return;
   }
   fs.readFile(path.join(__dirname,'dist',file),(err,body)=>{
@@ -85,8 +89,8 @@ async function exercise(browser,url,standalone){
       await page.waitForFunction(()=>Boolean(navigator.serviceWorker?.controller));
       await context.setOffline(true);
       const about=await context.newPage();
-      for(const lang of ['uk','en']){
-        await about.goto(new URL('about/index.html?lang='+lang,url).href);
+      for(const route of ['about/index.html','about/','info/'])for(const lang of ['uk','en']){
+        await about.goto(new URL(route+'?lang='+lang,url).href);
         assert.equal(await about.getAttribute('html','lang'),lang);
         assert.equal(await about.getAttribute('a.primary','href'),'../');
         assert.ok(await about.locator('a[href="https://github.com/famous37/orthotrauma-android"]').count());

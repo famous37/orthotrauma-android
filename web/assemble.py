@@ -7,6 +7,9 @@ src=root/"app/src/main/res"
 out=Path("dist")
 if out.exists(): shutil.rmtree(out)
 shutil.copytree("site",out)
+# A fresh route remains reachable on devices still running the 1.3.0 worker.
+(out/"info").mkdir()
+shutil.copyfile(out/"about/index.html",out/"info/index.html")
 # The webpack task emits a separate copied distribution in some Gradle versions.
 bundles=list(Path("build").rglob("clinical.js"))
 bundle=[p for p in bundles if p.parent.name == "productionExecutable"] or bundles

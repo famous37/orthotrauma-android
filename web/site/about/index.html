@@ -62,7 +62,7 @@ footer b{color:var(--ink);display:block}
 <p data-en="On call covers bleeding control, limb assessment and analgesia. Diabetes &amp; foot care brings together wound assessment, infection and offloading.">У розділі «Чергування» зібрано алгоритми контролю кровотечі, огляду кінцівок і знеболення. У розділі «Діабет і стопа» — оцінку ран, інфекції та способи розвантаження.</p>
 <a class="offline" href="https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/OrthoTrauma-Web-1.3.0.zip" data-en="Download the offline web edition (ZIP)">Завантажити офлайн-версію для браузера (ZIP)</a>
 </section>
-<figure><img id="home" src="home-uk.png" alt="Головна сторінка довідника"><img id="digit" src="digit-uk.png" alt="Ілюстрація блокади пальця"></figure>
+<figure><img id="home" src="../about/home-uk.png" alt="Головна сторінка довідника"><img id="digit" src="../about/digit-uk.png" alt="Ілюстрація блокади пальця"></figure>
 </main>
 <footer><div><b>Dr. Vasyl Shlemko</b><span data-en="Orthopaedic and Trauma Surgeon · App Developer">Лікар-ортопед-травматолог · розробник застосунку</span></div><a href="https://github.com/famous37/orthotrauma-android/releases/tag/v1.3.0" data-en="Version 1.3.0 release notes">Що нового у версії 1.3.0</a></footer>
 </div>
@@ -82,7 +82,7 @@ function show(lang){
  document.title='OrthoTrauma · '+document.querySelector('h1').textContent;
  toggle.textContent=en?'Українська':'English';
  toggle.lang=en?'uk':'en';
- for(const id of ['digit','home'])document.getElementById(id).src=id+'-'+lang+'.png';
+ for(const id of ['digit','home'])document.getElementById(id).src='../about/'+id+'-'+lang+'.png';
  document.getElementById('home').alt=en?'Clinical reference home screen':'Головна сторінка довідника';
  document.getElementById('digit').alt=en?'Digital nerve block illustration':'Ілюстрація блокади пальця';
 }
