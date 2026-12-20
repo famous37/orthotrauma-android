@@ -1,0 +1,217 @@
+"""Smoke-test the installed internal release on a clean API 35 emulator.
+
+From the repository root, run python3 -u qa/clinical_device.py after installing
+the signed APK. No debug fixture, test-only activity or network access is needed.
+"""
+
+from pathlib import Path
+from subprocess import check_output, CalledProcessError, TimeoutExpired
+from xml.etree import ElementTree as ET
+import json
+import re
+import time
+import unicodedata
+
+
+PACKAGE = "com.drshlemko.orthotrauma.internal"
+OUTPUT = Path("clinical-screens")
+
+
+def adb(*args):
+    return check_output(["adb", *map(str, args)], timeout=35)
+
+
+def shell(*args):
+    return adb("shell", *args).decode(errors="replace").strip()
+
+
+def norm(s):
+    return " ".join(unicodedata.normalize("NFC", s).replace("\u00ad", "").split())
+
+
+def rect(node):
+    return tuple(map(int, re.findall(r"-?\d+", node.get("bounds", ""))))
+
+
+def click(node):
+    left, top, right, bottom = rect(node)
+    assert left < right and top < bottom and node.get("enabled") != "false", node.attrib
+    shell("input", "tap", (left + right) // 2, (top + bottom) // 2)
+    time.sleep(.55)
+
+
+def frame():
+    # Capture fresh XML without reusing a previous on-device file.
+    for attempt in range(4):
+        try:
+            raw = adb("exec-out", "uiautomator", "dump", "/dev/tty")
+            xml = raw[raw.index(b"<?xml"):raw.index(b"</hierarchy>") + len(b"</hierarchy>")]
+            root = ET.fromstring(xml)
+        except (CalledProcessError, TimeoutExpired, ValueError, ET.ParseError):
+            if attempt == 3:
+                raise
+            time.sleep(.6)
+            continue
+        (OUTPUT / "current.xml").write_bytes(xml)
+        # The emulator launcher occasionally stalls on cold boot. Only its own
+        # specific Wait button is safe to touch. App failures must surface.
+        title = root.find(".//node[@resource-id='android:id/alertTitle']")
+        wait = root.find(".//node[@resource-id='android:id/aerr_wait']")
+        if title is not None and title.get("text") == "Quickstep isn't responding" and wait is not None:
+            click(wait)
+            continue
+        nodes = [node for node in root.iter("node") if node.get("package") == PACKAGE
+                 and len(rect(node)) == 4 and rect(node)[2] > rect(node)[0]
+                 and rect(node)[3] > rect(node)[1]]
+        if nodes:
+            return nodes
+        time.sleep(.7)
+    raise AssertionError("Internal application window is not visible")
+
+
+def find(nodes, *names, attr=None, prefix=False):
+    labels = [norm(name) for name in names]
+    for node in nodes:
+        for key in ([attr] if attr else ["text", "content-desc"]):
+            value = norm(node.get(key, ""))
+            if value in labels or (prefix and any(value.startswith(label) for label in labels)):
+                return node
+    return None
+
+
+def wait_for(message, ready, attempts=5):
+    for _ in range(attempts):
+        nodes = frame()
+        if ready(nodes):
+            return nodes
+        time.sleep(.6)
+    raise AssertionError("Missing " + message)
+
+
+def snapshot(name):
+    data = adb("exec-out", "screencap", "-p")
+    assert data.startswith(b"\x89PNG\r\n\x1a\n"), "Invalid screenshot"
+    (OUTPUT / (name + ".png")).write_bytes(data)
+    latest = OUTPUT / "current.xml"
+    if latest.exists():
+        (OUTPUT / (name + ".xml")).write_bytes(latest.read_bytes())
+    print("Captured", name, flush=True)
+
+
+def seek(nodes, label, center=False):
+    # Swipe only in the content column. UIAutomator can report nodes beneath
+    # transparent controls, so expose the centre of the target before tapping.
+    for _ in range(7):
+        area = [rect(n) for n in nodes if n.get("scrollable") == "true"]
+        left, top, right, bottom = max(area or [rect(n) for n in nodes],
+                                      key=lambda r: (r[2]-r[0])*(r[3]-r[1]))
+        height = bottom - top
+        target = find(nodes, label, attr="text", prefix=True)
+        reverse = False
+        if target is not None:
+            _, y, _, b = rect(target)
+            fraction = ((y + b)/2 - top) / height
+            if .18 <= fraction <= (.57 if center else .80):
+                return nodes, target
+            reverse = fraction < .18
+        x = (left + right) // 2
+        start, stop = (.34, .56) if reverse else (.72, .44)
+        shell("input", "swipe", x, top + int(height * start), x, top + int(height * stop), 560)
+        time.sleep(.55)
+        nodes = frame()
+    raise AssertionError("Cannot safely reach " + label)
+
+
+def run():
+    source = Path("app/src/main/assets/library.json")
+    article = next(a for a in json.loads(source.read_text(encoding="utf-8"))["articles"]
+                   if a["id"] == "open-fracture")
+    pivot = article["pivot"][0]
+    trigger = pivot["trigger"]["uk"]
+    action = pivot["action"]["uk"]
+    section = article["sections"][pivot["section"]]
+    heading = section["title"]["uk"]
+    body = section["body"]["uk"]
+
+    assert any(shell("getprop", k) == "1" for k in ("ro.boot.qemu", "ro.kernel.qemu")), \
+        "Use an isolated Android emulator"
+    shell("cmd", "uimode", "night", "no")
+    component = shell("cmd", "package", "resolve-activity", "--brief", PACKAGE).splitlines()[-1]
+    assert component.startswith(PACKAGE + "/"), component
+    print(shell("am", "start", "-W", "-n", component), flush=True)
+    nodes = wait_for("English clinical home", lambda n: find(n, "Clinical practice") is not None)
+    snapshot("01-home-en")
+    switch = find(nodes, "Перемкнути українською", "EN")
+    assert switch is not None, "Missing UA switch"
+    click(switch)
+    nodes = wait_for("Ukrainian clinical home", lambda n: find(n, "Клінічна практика") is not None)
+    snapshot("02-home-uk")
+    if find(nodes, "Протоколи й дози") is None:
+        nodes, _ = seek(nodes, "Протоколи й дози")
+        snapshot("03-protocols-uk")
+
+    nodes, button = seek(nodes, "Статті")
+    click(button)
+    title = article["title"]["uk"]
+    nodes = wait_for("article directory", lambda n: find(n, title, attr="text", prefix=True) is not None)
+    nodes, button = seek(nodes, title)
+    snapshot("04-articles-uk")
+    click(button)
+    nodes = wait_for("reader", lambda n: find(n, "Наступний розділ") is not None
+                     and find(n, "Первинна оцінка") is not None)
+    snapshot("05-reader-uk")
+
+    nodes, button = seek(nodes, trigger, center=True)
+    assert find(nodes, action[:52], prefix=True) is None, "Pivot already expanded"
+    snapshot("06-branch-closed-uk")
+    click(button)
+    nodes = wait_for("expanded management decision", lambda n: find(n, action[:52], prefix=True) is not None)
+    nodes, button = seek(nodes, heading)
+    snapshot("07-branch-open-uk")
+    click(button)
+
+    # The jump button and heading have identical text. Check the destination's
+    # actual paragraph and its position under the compact reading toolbar.
+    def arrived(n):
+        return (find(n, heading, attr="text") is not None and
+                find(n, body[:52], attr="text", prefix=True) is not None and
+                find(n, "Наступний розділ") is not None)
+
+    nodes = wait_for("destination heading and paragraph", arrived)
+    snapshot("08-section-uk")
+    bar_bottom = max(rect(n)[3] for n in nodes if n.get("content-desc") in
+                     {"Наступний розділ", "Попередній розділ", "Назад"})
+    title_top = rect(find(nodes, heading, attr="text"))[1]
+    height = max(rect(n)[3] for n in nodes)
+    assert bar_bottom <= title_top < height * .4, (bar_bottom, title_top, height)
+    print("PASS management branch opened and jumped to", heading,
+          "toolbar bottom", bar_bottom, "heading top", title_top, flush=True)
+
+    shell("input", "keyevent", "KEYCODE_BACK")
+    nodes = wait_for("article list after Back", lambda n: find(n, "Статті") is not None
+                     and find(n, "Медикаменти", attr="content-desc") is not None)
+    click(find(nodes, "Медикаменти", attr="content-desc"))
+    time.sleep(1.5)
+    # Chromium may expose its host alone to UIAutomator. Browser CI checks
+    # individual DOM controls separately, here verify the native handoff.
+    nodes = wait_for("medication WebView", lambda n: any(
+        x.get("class") == "android.webkit.WebView" for x in n), attempts=7)
+    snapshot("09-medications-uk")
+    assert not any("net::ERR_" in x.get("text", "") for x in nodes), "Local WebView error"
+    shell("input", "keyevent", "KEYCODE_BACK")
+    wait_for("home after medication reader", lambda n: find(n, "Клінічна практика") is not None
+             or find(n, "Протоколи й дози") is not None)
+    snapshot("10-home-return-uk")
+    print("PASS signed application navigation, UA/EN, native reader and local WebView", flush=True)
+
+
+if __name__ == "__main__":
+    OUTPUT.mkdir(exist_ok=True)
+    try:
+        run()
+    except Exception:
+        try:
+            snapshot("failure")
+        except Exception as error:
+            print("Failure screenshot unavailable", error, flush=True)
+        raise

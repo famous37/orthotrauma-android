@@ -18,6 +18,10 @@ def bilingual(pair):
     assert all(isinstance(item, str) and item.strip() and '<script' not in item.lower() for item in pair.values())
     assert re.search('[А-Яа-яІіЄєҐґЇї]', pair['uk']) and re.search('[A-Za-z]', pair['en']), pair
 
+def clinical_numbers(text):
+    return re.findall(r'(?:[<>≤≥] *)?[0-9]+(?:\.[0-9]+)?%?', text.replace(',', '.'))
+
+branches = set()
 seen = set()
 for item in lib['articles']:
     ident = item['id']
@@ -30,11 +34,25 @@ for item in lib['articles']:
     for section in item['sections']:
         bilingual(section['title'])
         bilingual(section['body'])
+    assert len(item['pivot']) == 2, ident
+    for pivot in item['pivot']:
+        for label in ('trigger','action'):
+            pair = pivot[label]
+            bilingual(pair)
+            assert clinical_numbers(pair['uk']) == clinical_numbers(pair['en']), (ident, pair)
+            assert not re.search('[а-яіїєґ]', pair['en'], re.I), pair
+        assert pivot['trigger']['en'] not in branches, ident
+        branches.add(pivot['trigger']['en'])
+        assert 0 <= pivot['section'] < len(item['sections']), ident
+        refs = pivot['evidence']
+        assert refs and len(set(refs)) == len(refs)
+        assert all(isinstance(n, int) and 0 <= n < len(item['sources']) for n in refs), ident
     assert item['sources']
     for source in item['sources']:
         url = urlsplit(source['url'])
         assert url.scheme == 'https' and url.hostname and not url.username and source['label'].strip()
-assert len(seen) == 27
+assert len(seen) == 27 and len(branches) == 54
+print('Validated 54 bilingual clinical decisions, numerical thresholds, targets and reference indices')
 duty = lib['duty']
 assert len(set(duty['articles'])) == len(duty['articles']) == 12
 assert set(duty['articles']).issubset(seen)

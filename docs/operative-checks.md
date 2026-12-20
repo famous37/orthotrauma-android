@@ -45,7 +45,7 @@
 
 Під час першого огляду зафіксуйте рану на фото з масштабом за правилами закладу. Передайте зображення разом із записом про перфузію. Під час переведення використовуйте фото замість повторного зняття пов’язки лише для огляду.
 
-[BOAST · Open fractures (2017)](<https://www.boa.ac.uk/resource/boast-4-pdf.html>) · [NICE NG37 · 1.2–1.3](<https://www.nice.org.uk/guidance/ng37/chapter/recommendations>) · [EN](#en-open-fracture-3)
+[BOAST · Open fractures (2017)](<https://www.boa.ac.uk/resource/boast-4-pdf.html>) · [NICE NG37 · 1.2–1.3](<https://www.nice.org.uk/guidance/ng37/chapter/recommendations>) · [BOAST · Supracondylar fractures in children (2020)](<https://www.boa.ac.uk/resource/boast-11-pdf.html>) · [EN](#en-open-fracture-3)
 
 <a id="uk-open-fracture-4"></a>
 
@@ -89,9 +89,9 @@
 
 #### § 3 · Інвазивний моніторинг за ненадійного огляду
 
-У протоколі вимірювання позначте ложе, рівень відносно перелому, діастолічний тиск і час. При гіпотензії градієнт перфузії може критично зменшитися навіть за незмінного тиску в ложі. Перерахуйте ΔP після зміни гемодинаміки.
+У протоколі вимірювання позначте ложе, рівень відносно перелому, діастолічний тиск і час. При гіпотензії ґрадієнт перфузії може критично зменшитися навіть за незмінного тиску в ложі. Перерахуйте ΔP після зміни гемодинаміки.
 
-[BOAST · Compartment syndrome (2025)](<https://www.boa.ac.uk/resource/boast-10-pdf.html>) · [Donaldson et al. · Acute compartment syndrome](<https://pmc.ncbi.nlm.nih.gov/articles/PMC4110398/>) · [EN](#en-acute-compartment-syndrome-3)
+[BOAST · Compartment syndrome (2025)](<https://www.boa.ac.uk/resource/boast-10-pdf.html>) · [Donaldson et al. · Acute compartment syndrome](<https://pmc.ncbi.nlm.nih.gov/articles/PMC4110398/>) · [NICE NG37 · 1.2.7](<https://www.nice.org.uk/guidance/ng37/chapter/recommendations>) · [EN](#en-acute-compartment-syndrome-3)
 
 <a id="uk-acute-compartment-syndrome-5"></a>
 
@@ -99,7 +99,7 @@
 
 Контрольна ознака адекватної декомпресії — окремо простежувані фасціальні отвори над розгиначами, малогомілковими м’язами, триголовим м’язом гомілки та глибокими згиначами. Для кожного ложа перевірте обидва кінці розтину.
 
-[AO Surgery Reference · Compartment syndrome in the leg, §§ 5–6](<https://surgeryreference.aofoundation.org/cmf/reconstruction/further-reading/compartment-syndrome-in-the-leg>) · [JBJS Essential Surgical Techniques · Leg fasciotomy](<https://pmc.ncbi.nlm.nih.gov/articles/PMC6203489/>) · [EN](#en-acute-compartment-syndrome-5)
+[AO Surgery Reference · Compartment syndrome in the leg, §§ 5–6](<https://surgeryreference.aofoundation.org/cmf/reconstruction/further-reading/compartment-syndrome-in-the-leg>) · [JBJS Essential Surgical Techniques · Leg fasciotomy](<https://pmc.ncbi.nlm.nih.gov/articles/PMC6203489/>) · [BOAST · Compartment syndrome (2025)](<https://www.boa.ac.uk/resource/boast-10-pdf.html>) · [EN](#en-acute-compartment-syndrome-5)
 
 <a id="uk-acute-compartment-syndrome-6"></a>
 
@@ -183,7 +183,7 @@
 
 #### § 4 · Час ішемії та початок реваскуляризації
 
-За потреби тривалої стабілізації скелета відновіть перфузію тимчасовим внутрішньосудинним шунтом. Фіксуйте час появи дистального кровоплину через шунт окремо від часу завершення остаточної реконструкції.
+При припиненні артеріального кровоплину в кінцівці з переломом довгої кістки відновіть перфузію тимчасовим внутрішньосудинним шунтом до стабілізації скелета. Фіксуйте час появи дистального кровоплину через шунт окремо від часу завершення остаточної реконструкції.
 
 [BOAST · Arterial injuries (2026)](<https://www.boa.ac.uk/resource/diagnosis-and-management-of-arterial-injuries-associated-with-musculoskeletal-trauma.html>) · [Joint Trauma System · Vascular Injury, 2025, v1.2, p. 23](<https://jts.health.mil/assets/docs/cpgs/Vascular_Injury_09_Apr_2025_ID46_v1.2.pdf#page=23>) · [EN](#en-limb-arterial-injury-4)
 
@@ -253,7 +253,7 @@
 
 #### § 8 · 3/5 · Кут Баумана, цілісність колон і контроль ротації
 
-Якщо кут Бауманна змінюється між контрольними кадрами, відтворіть попередню ротацію плеча та напрямок променя. Перевірте медіяльну колону на вкорочення, яке після фіксації може призвести до варусної деформації.
+Якщо кут Баумана змінюється між контрольними кадрами, відтворіть попередню ротацію плеча та напрямок променя. Перевірте медіяльну колону на вкорочення, яке після фіксації може призвести до варусної деформації.
 
 [AO Surgery Reference · Closed reduction and assessment of alignment](<https://surgeryreference.aofoundation.org/orthopedic-trauma/pediatric-trauma/distal-humerus/basic-technique/closed-reduction-of-supracondylar-fractures>) · [AO · Pin spread and rotational stability in supracondylar fractures](<https://surgeryreference.aofoundation.org/orthopedic-trauma/pediatric-trauma/distal-humerus/13-m-32-iii-and-iv/closed-reduction-k-wire-fixation>) · [EN](#en-child-supracondylar-fracture-8)
 
@@ -293,7 +293,7 @@
 
 За збереженого імплантата й чутливого стафілокока вводьте рифампіцин до комбінованої схеми лише після закриття рани, припинення виділень і видалення дренажів. Перевірте взаємодії, зокрема з антикоагулянтами.
 
-[FRI Consensus Group · Systemic antimicrobial therapy](<https://pmc.ncbi.nlm.nih.gov/articles/PMC6903362/>) · [EN](#en-fri-5)
+[FRI Consensus Group · Systemic antimicrobial therapy](<https://pmc.ncbi.nlm.nih.gov/articles/PMC6903362/>) · [BOAST · Fracture-related infections](<https://www.boa.ac.uk/resource/boast-fracture-related-infections.html>) · [Duration of antibiotic therapy in FRI · Comparison of 6, 12 and 24 weeks](<https://pubmed.ncbi.nlm.nih.gov/39249520/>) · [EN](#en-fri-5)
 
 <a id="uk-fri-6"></a>
 
@@ -331,7 +331,7 @@
 
 У висновку зазначте, чи пацієнт фактично навантажив ушкоджену ногу. Якщо через біль він переніс вагу на здоровий бік, конгруентність на такому знімку не підтверджує функціональної стабільности. Збережіть захист до повторного дослідження.
 
-[BOASt · The Management of Ankle Fractures, 2016](<https://www.boa.ac.uk/resource/boast-12-pdf.html>) · [Lampridis et al. · Stability in ankle fractures, EFORT Open Reviews](<https://pmc.ncbi.nlm.nih.gov/articles/PMC5994620/>) · [EN](#en-ankle-fracture-3)
+[BOASt · The Management of Ankle Fractures, 2016](<https://www.boa.ac.uk/resource/boast-12-pdf.html>) · [Lampridis et al. · Stability in ankle fractures, EFORT Open Reviews](<https://pmc.ncbi.nlm.nih.gov/articles/PMC5994620/>) · [SUPER-FIN · Cast immobilisation versus surgery for stress-positive Weber B fractures, BMJ 2026](<https://www.bmj.com/content/392/bmj-2025-085295>) · [EN](#en-ankle-fracture-3)
 
 <a id="uk-ankle-fracture-8"></a>
 
@@ -377,13 +377,13 @@
 
 При долонному крайовому переломі простежте промінно-зап’ясткове співвідношення на бічній проєкції. Малий фраґмент півмісяцевої ямки з карпусом може зміщуватися дистальніше опорної зони стандартної пластини. Сплануйте його окрему фіксацію.
 
-[AAOS / ASSH · Management of Distal Radius Fractures, 2020](<https://www.aaos.org/globalassets/quality-and-practice-resources/distal-radius/drfcpg.pdf>) · [BOASt · The Management of Distal Radial Fractures, 2017](<https://www.boa.ac.uk/resource/boast-16-pdf.html>) · [AO · Volar plate and aftercare](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/distal-forearm/extraarticular-fracture-of-the-radius-with-dorsal-displacement-or-tilt/orif-palmar-plate>) · [EN](#en-distal-radius-4)
+[AAOS / ASSH · Management of Distal Radius Fractures, 2020](<https://www.aaos.org/globalassets/quality-and-practice-resources/distal-radius/drfcpg.pdf>) · [BOASt · The Management of Distal Radial Fractures, 2017](<https://www.boa.ac.uk/resource/boast-16-pdf.html>) · [AO · Volar plate and aftercare](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/distal-forearm/extraarticular-fracture-of-the-radius-with-dorsal-displacement-or-tilt/orif-palmar-plate>) · [DRAFFT2 · K-wires versus casting after closed reduction, BMJ 2022](<https://www.bmj.com/content/376/bmj-2021-068041>) · [EN](#en-distal-radius-4)
 
 <a id="uk-distal-radius-7"></a>
 
 #### § 7 · 2/5 · Відновлення довжини, нахилу й долонного контуру
 
-Зіставте долонні кортикальні краї до фіксації до діяфіза. Якщо край зруйнований, перевірте відновлення довжини за ліктьовою варіянтністю та конгруентністю сигмоподібної вирізки, уникаючи надмірної дистракції зап’ястка.
+Перед фіксацією пластини до діяфіза зіставте долонні кортикальні краї. Якщо край зруйнований, перевірте відновлення довжини за ліктьовою варіянтністю та конгруентністю сигмоподібної вирізки, уникаючи надмірної дистракції зап’ястка.
 
 [AO · Modified Henry approach](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/distal-forearm/approach/palmar-approach--modified-henry-approach>) · [AO · Volar plate and aftercare](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/distal-forearm/extraarticular-fracture-of-the-radius-with-dorsal-displacement-or-tilt/orif-palmar-plate>) · [EN](#en-distal-radius-7)
 
@@ -421,7 +421,7 @@
 
 #### § 2 · Стандартизація проєкцій і кортикальних оцінок
 
-Для серійного порівняння записуйте бали у сталому порядку — медіяльний, бічний, передній, задній. Якщо зменшився бал лише однієї поверхні, спершу перевірте ротацію гомілки й накладання малогомілкової кістки на цій проєкції.
+Для серійного порівняння записуйте бали у сталому порядку — присередній, бічний, передній, задній. Якщо зменшився бал лише однієї поверхні, спершу перевірте ротацію гомілки й накладання малогомілкової кістки на цій проєкції.
 
 [Whelan et al. · J Trauma, 2010](<https://pubmed.ncbi.nlm.nih.gov/19996801/>) · [RUST · Bone &amp; Joint Research, 2016](<https://pmc.ncbi.nlm.nih.gov/articles/PMC5009237/>) · [RUST reliability · Cortex order on AP and lateral views](<https://pmc.ncbi.nlm.nih.gov/articles/PMC5290129/>) · [EN](#en-tibial-rust-2)
 
@@ -431,7 +431,7 @@
 
 Наприклад, 3 + 3 + 1 + 1 і 2 + 2 + 2 + 2 дають 8 балів. У першому випадку є містки на протилежних поверхнях, у другому немає жодного. У висновку назвіть поверхні, де безперервність ще не відновилася.
 
-[Whelan et al. · J Trauma, 2010](<https://pubmed.ncbi.nlm.nih.gov/19996801/>) · [RUST reliability · Cortex order on AP and lateral views](<https://pmc.ncbi.nlm.nih.gov/articles/PMC5290129/>) · [EN](#en-tibial-rust-3)
+[Whelan et al. · J Trauma, 2010](<https://pubmed.ncbi.nlm.nih.gov/19996801/>) · [RUST reliability · Cortex order on AP and lateral views](<https://pmc.ncbi.nlm.nih.gov/articles/PMC5290129/>) · [RUST · Bone &amp; Joint Research, 2016](<https://pmc.ncbi.nlm.nih.gov/articles/PMC5009237/>) · [EN](#en-tibial-rust-3)
 
 <a id="uk-tibial-rust-7"></a>
 
@@ -493,7 +493,7 @@
 
 Не використовуйте негативний FAST як підставу виключити внутрішньочеревну або заочеревинну кровотечу. Перед транспортуванням на КТ повторно оцініть відповідь на трансфузію. Короткочасне підвищення тиску з повторним падінням свідчить про нестійку відповідь.
 
-[NICE NG39 · Major trauma, §§ 1.4–1.7](<https://www.nice.org.uk/guidance/ng39/chapter/Recommendations>) · [European trauma bleeding guideline · 6th edition, recommendations 23 and 31](<https://doi.org/10.1186/s13054-023-04327-7>) · [EN](#en-polytrauma-5)
+[NICE NG39 · Major trauma, §§ 1.4–1.7](<https://www.nice.org.uk/guidance/ng39/chapter/Recommendations>) · [European trauma bleeding guideline · 6th edition, recommendations 23, 29 and 31](<https://doi.org/10.1186/s13054-023-04327-7>) · [EN](#en-polytrauma-5)
 
 [↑ Зміст](#uk)
 
@@ -523,7 +523,7 @@
 
 Кров із зовнішнього отвору сечівника, промежинна гематома або затримка сечі потребують оцінки уретри. Уникайте повторних сліпих спроб катетеризації. При опорі припиніть маніпуляцію й терміново узгодьте уретрографію та спосіб відведення сечі з урологом.
 
-[BOAST · Management of patients with pelvic fractures](<https://www.boa.ac.uk/resource/boast-3-pdf.html>) · [BOASt · Urological trauma with pelvic fractures](<https://www.boa.ac.uk/static/86c72eff-26aa-4cec-98d1e85cda3dac6c/bcdaeccf-0cff-4da8-bca1b9519b3a542d/the%20management%20of%20urological%20trauma%20associated%20with%20pelvic%20fractures.pdf>) · [EN](#en-pelvis-3)
+[BOAST · Management of patients with pelvic fractures](<https://www.boa.ac.uk/resource/boast-3-pdf.html>) · [BOASt · Urological trauma with pelvic fractures](<https://www.boa.ac.uk/static/86c72eff-26aa-4cec-98d1e85cda3dac6c/bcdaeccf-0cff-4da8-bca1b9519b3a542d/the%20management%20of%20urological%20trauma%20associated%20with%20pelvic%20fractures.pdf>) · [NICE NG37 · Complex fractures, § 1.2](<https://www.nice.org.uk/guidance/ng37/chapter/recommendations>) · [EAU Guidelines on Urological Trauma · Bladder trauma and retrograde cystography](<https://uroweb.org/guidelines/urological-trauma/chapter/urogenital-trauma-guidelines>) · [EN](#en-pelvis-3)
 
 <a id="uk-pelvis-5"></a>
 
@@ -569,7 +569,7 @@
 
 Для планування операційної BSSH наводить строки від травми до реплантації — до 24 год для пальця й до 4 год для сегмента з м’язовою тканиною. Переведення розпочинайте негайно. Перевищення цільового часу потребує індивідуальної оцінки життєздатности.
 
-[BSSH / GIRFT · Digit, hand and wrist amputations](<https://www.bssh.ac.uk/_userfiles/pages/files/professionals/girft/girft-amputations.pdf>) · [BSSH · Revascularisation and replantation standards](<https://www.bssh.ac.uk/_userfiles/pages/files/professionals/Trauma%20standards/6%20Revascularisation%20final.pdf>) · [EN](#en-amputation-5)
+[BSSH / GIRFT · Digit, hand and wrist amputations](<https://www.bssh.ac.uk/_userfiles/pages/files/professionals/girft/girft-amputations.pdf>) · [BSSH · Revascularisation and replantation standards](<https://www.bssh.ac.uk/_userfiles/pages/files/professionals/Trauma%20standards/6%20Revascularisation%20final.pdf>) · [Upper extremity and digital replantation](<https://pmc.ncbi.nlm.nih.gov/articles/PMC3213257/>) · [EN](#en-amputation-5)
 
 [↑ Зміст](#uk)
 
@@ -635,9 +635,9 @@
 
 #### § 5 · Емпірична схема, деескалація та пероральна терапія
 
-За високої клінічної ймовірности й негативного посіву на 7-му добу узгодьте з лабораторією продовження інкубації до 10–14 діб. Після попередньої антибіотикотерапії розгляньте ПЛР синовіальної рідини.
+За високої клінічної ймовірности й негативного посіву на 7-му добу узгодьте з лабораторією продовження інкубації до 10–14 діб. Після попередньої антибіотикотерапії розгляньте ПЛР синовіяльної рідини.
 
-[EBJIS · SANJO guideline (2023)](<https://jbji.copernicus.org/articles/8/29/2023/>) · [EN](#en-septic-joint-5)
+[EBJIS · SANJO guideline (2023)](<https://jbji.copernicus.org/articles/8/29/2023/>) · [Co-amoxiclav IV · SmPC §§ 4.1–4.3](<https://www.medicines.org.uk/emc/product/11108/smpc>) · [EN](#en-septic-joint-5)
 
 <a id="uk-septic-joint-6"></a>
 
@@ -723,7 +723,7 @@
 
 Після висічення зіставляйте потребу у вазопресорах, перфузію та поширення змін за межі розрізу. За наростання шоку одночасно виключайте кровотечу та невисічене вогнище. Повернення в операційну прискорте незалежно від планового часу ревізії.
 
-[BOASt · Musculoskeletal soft tissue infections (2025)](<https://www.boa.ac.uk/resource/management-of-musculoskeletal-soft-tissue-infections.html>) · [IDSA · Skin and soft tissue infections (2014)](<https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/>) · [WSES and partner societies · Global pathways, p. 18](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8761341/>) · [EN](#en-nsti-5)
+[BOASt · Musculoskeletal soft tissue infections (2025)](<https://www.boa.ac.uk/resource/management-of-musculoskeletal-soft-tissue-infections.html>) · [IDSA · Skin and soft tissue infections (2014)](<https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/>) · [WSES and partner societies · Global pathways, p. 18](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8761341/>) · [WSES/SIS-E · Timing of operative re-exploration in necrotising infections (2018)](<https://link.springer.com/article/10.1186/s13017-018-0219-9>) · [EN](#en-nsti-5)
 
 <a id="uk-nsti-6"></a>
 
@@ -739,7 +739,7 @@
 
 Розрізняйте некроз фасції й життєздатність шкіри над нею. Простежте хід процесу вздовж міжм’язових перегородок. На повторній ревізії оцініть перфузію збережених клаптів і життєздатність м’язів до вибору способу покриття.
 
-[BOASt · Musculoskeletal soft tissue infections (2025)](<https://www.boa.ac.uk/resource/management-of-musculoskeletal-soft-tissue-infections.html>) · [WSES and partner societies · Global pathways, p. 18](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8761341/>) · [Practical review of necrotizing fasciitis](<https://pmc.ncbi.nlm.nih.gov/articles/PMC10798703/>) · [EN](#en-nsti-7)
+[BOASt · Musculoskeletal soft tissue infections (2025)](<https://www.boa.ac.uk/resource/management-of-musculoskeletal-soft-tissue-infections.html>) · [WSES and partner societies · Global pathways, p. 18](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8761341/>) · [Practical review of necrotizing fasciitis](<https://pmc.ncbi.nlm.nih.gov/articles/PMC10798703/>) · [IDSA · Skin and soft tissue infections (2014)](<https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/>) · [EN](#en-nsti-7)
 
 [↑ Зміст](#uk)
 
@@ -753,15 +753,15 @@
 
 При вивиху плеча окремо оцініть скорочення дельтоподібного м’яза й чутливість над його латеральною поверхнею. Якщо біль унеможливлює моторну пробу, позначте її як невиконану й повторіть після знеболення та вправлення.
 
-[BOASt · Arterial injuries (2026)](<https://www.boa.ac.uk/resource/diagnosis-and-management-of-arterial-injuries-associated-with-musculoskeletal-trauma.html>) · [MSD Manual · Shoulder dislocations](<https://www.msdmanuals.com/professional/injuries-poisoning/dislocations/shoulder-dislocations>) · [NICE NG37 · Vascular injury, recommendations 1.2.1–1.2.5](<https://www.nice.org.uk/guidance/ng37/chapter/recommendations>) · [EN](#en-dislocations-1)
+[BOASt · Arterial injuries (2026)](<https://www.boa.ac.uk/resource/diagnosis-and-management-of-arterial-injuries-associated-with-musculoskeletal-trauma.html>) · [MSD Manual · Shoulder dislocations](<https://www.msdmanuals.com/professional/injuries-poisoning/dislocations/shoulder-dislocations>) · [NICE NG37 · Vascular injury, recommendations 1.2.1–1.2.5](<https://www.nice.org.uk/guidance/ng37/chapter/recommendations>) · [EFORT Open Reviews · Irreducible knee dislocation and soft-tissue entrapment (2026)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13150330/>) · [EN](#en-dislocations-1)
 
 <a id="uk-dislocations-2"></a>
 
-#### § 2 · Спонтанно вправлений вивих гомілки
+#### § 2 · Вивих гомілки після самовправлення або з блоком вправлення
 
 Перевірте розгинання великого пальця, тильне згинання та еверсію стопи, чутливість у першому міжпальцевому проміжку й на підошві. Після шинування повторіть проби, перевірте тиск краю шини на шийку малогомілкової кістки.
 
-[Knee dislocations with vascular injuries (2024)](<https://pubmed.ncbi.nlm.nih.gov/38445318/>) · [MSD Manual · Tibiofemoral dislocations](<https://www.msdmanuals.com/professional/injuries-poisoning/dislocations/knee-tibiofemoral-dislocations>) · [EN](#en-dislocations-2)
+[Knee dislocations with vascular injuries (2024)](<https://pubmed.ncbi.nlm.nih.gov/38445318/>) · [MSD Manual · Tibiofemoral dislocations](<https://www.msdmanuals.com/professional/injuries-poisoning/dislocations/knee-tibiofemoral-dislocations>) · [EFORT Open Reviews · Irreducible knee dislocation and soft-tissue entrapment (2026)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13150330/>) · [EN](#en-dislocations-2)
 
 <a id="uk-dislocations-3"></a>
 
@@ -791,7 +791,7 @@
 
 #### § 9 · 4/6 · Усунення блоку й концентричне вправлення
 
-Спочатку простежте контур заднього краю гленоїда відносно зони імпресії. Прикладайте зусилля до головки під контролем зору. Використання діафіза як довгого важеля при збереженому зачепленні загрожує переломом шийки.
+Спочатку простежте контур заднього краю гленоїда відносно зони імпресії. Прикладайте зусилля до головки під контролем зору. Використання діяфіза як довгого важеля при збереженому зачепленні загрожує переломом шийки.
 
 [Locked posterior shoulder dislocation · Treatment options](<https://pmc.ncbi.nlm.nih.gov/articles/PMC6540946/>) · [Chronic locked posterior dislocations · Operative series](<https://pmc.ncbi.nlm.nih.gov/articles/PMC9887796/>) · [BMC Musculoskeletal Disorders · Partial lesser tuberosity transfer for chronic locked posterior dislocation](<https://doi.org/10.1186/s12891-023-06221-3>) · [EN](#en-dislocations-9)
 
@@ -821,7 +821,7 @@
 
 #### § 1 · Гіпотензія після спінальної травми. Крововтрата й нейрогенний шок
 
-Відмежуйте нейрогенний шок із втратою симпатичного тонусу від спінального шоку з пригніченням рефлексів нижче ушкодження. Арефлексія сама по собі не пояснює гіпотензію. Фіксуйте динаміку гемодинаміки й неврологічного статусу окремо.
+Нейрогенний шок зумовлений втратою симпатичного тонусу. Спінальний шок проявляється пригніченням рефлексів нижче рівня ушкодження. Арефлексія сама по собі не пояснює гіпотензії. Фіксуйте динаміку гемодинаміки й неврологічного статусу окремо.
 
 [BOASt · Traumatic spinal cord injury (2022)](<https://www.boa.ac.uk/resource/boast-the-management-of-traumatic-spinal-cord-injury.html>) · [Critical care after spinal cord injury (2021)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8074850/>) · [ISNCSCI · International Standards, revised 2019](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8152171/>) · [EN](#en-spine-1)
 
@@ -831,7 +831,7 @@
 
 Зіставте час епізодів гіпотензії з індукцією, перекладанням і крововтратою. У листі інтенсивної терапії зазначте межу активного підвищення тиску, дозу вазопресора й появу аритмії. Перегляньте ціль при ознаках ішемії міокарда.
 
-[AO Spine / Praxis · Haemodynamic management (2024)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC10964888/>) · [Critical care after spinal cord injury (2021)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8074850/>) · [EN](#en-spine-4)
+[AO Spine / Praxis · Haemodynamic management (2024)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC10964888/>) · [Critical care after spinal cord injury (2021)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8074850/>) · [Sajdeya et al. · Early blood pressure targets after acute spinal cord injury, RCT (2025)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12447234/>) · [MAP augmentation after traumatic cord injury · Systematic review and meta-analysis (2026)](<https://pubmed.ncbi.nlm.nih.gov/42246985/>) · [EN](#en-spine-4)
 
 <a id="uk-spine-5"></a>
 
@@ -843,7 +843,7 @@
 
 <a id="uk-spine-7"></a>
 
-#### § 7 · 2/6 · Позиціонування й передній доступ до шийного відділу
+#### § 7 · 2/6 · Укладання пацієнта й передній доступ до шийного відділу
 
 Після остаточного позиціювання й до розрізу перевірте, чи візуалізується каудальний хребець запланованої конструкції. Якщо плечі перекривають перехід, змініть проєкцію під контролем осі шиї й уникайте тривалої тракції плечового поясу.
 
@@ -853,7 +853,7 @@
 
 #### § 8 · 3/6 · Верифікація рівня та середньої лінії
 
-Після встановлення ретракторів звірте маркований проміжок із контрольним знімком повторно. За ротаційного зміщення орієнтуйтеся на симетрію гачкоподібних відростків і конфігурацію тіл на КТ. Край розриву диска може бути ексцентричним.
+Після встановлення ретракторів звірте маркований проміжок із контрольним знімком повторно. За ротаційного зміщення орієнтуйтеся на симетрію гачкуватих відростків і конфігурацію тіл на КТ. Край розриву диска може бути ексцентричним.
 
 [AO · Anterior cervical approach](<https://surgeryreference.aofoundation.org/spine/trauma/subaxial-cervical/approach/anterior-approach-to-the-cervical-spine>) · [AO Surgery Reference · B3 anterior tension band injury. Anterior plating](<https://surgeryreference.aofoundation.org/spine/trauma/subaxial-cervical/b3/anterior-plating>) · [JBJS Essential Surgical Techniques · Anterior Cervical Discectomy and Fusion](<https://pmc.ncbi.nlm.nih.gov/articles/PMC6132613/>) · [EN](#en-spine-8)
 
@@ -891,7 +891,7 @@
 
 #### § 3 · Ознаки нестабільности та зворотна коса лінія
 
-Простежте, де основна лінія виходить на латеральний кортекс відносно ділянки введення ковзного ґвинта. Якщо ковзання зміщує діафіз медіально без упору, компресія посилить деформацію. Врахуйте це при виборі імплантата.
+Простежте, де основна лінія виходить на латеральний кортекс відносно ділянки введення ковзного ґвинта. Якщо ковзання зміщує діяфіз медіально без упору, компресія посилить деформацію. Врахуйте це при виборі імплантата.
 
 [AO/OTA · 31A1.3, posteromedial involvement](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-femur/trochanteric-fracture-simple-pertrochanteric-with-posteromedial-involvement/definition>) · [AO/OTA · Multifragmentary fracture, lateral wall](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-femur/trochanteric-fracture-multifragmentary-pertrochanteric-incompetent-lateral-wall/definition>) · [AO Surgery Reference · Reduction and nailing](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-femur/trochanteric-fracture-intertrochanteric/nailing-short-nail>) · [EN](#en-trochanteric-fracture-3)
 
@@ -899,7 +899,7 @@
 
 #### § 4 · Вибір імплантата й критерії прийнятної репозиції
 
-Порівняйте репозицію до й після розкриття каналу. Якщо при введенні цвяха шийка переходить у варус або на бічній проєкції відкривається передня щілина, відновіть опору й перевірте точку входу до проведення шийкового елемента.
+Порівняйте репозицію до й після розкриття каналу. Якщо при введенні стрижня шийка переходить у варус або на бічній проєкції відкривається передня щілина, відновіть опору й перевірте точку входу до проведення шийкового елемента.
 
 [AO Surgery Reference · Reduction and nailing](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-femur/trochanteric-fracture-intertrochanteric/nailing-short-nail>) · [EN](#en-trochanteric-fracture-4)
 
@@ -921,7 +921,7 @@
 
 #### § 2 · Зміщення, кортикальний контакт і фраґментація
 
-Описуйте поперечне зміщення у частках ширини діафіза окремо від поздовжнього перекриття. Для порівняння в динаміці відтворіть положення тулуба та проєкцію. Укорочення на одиничному косому знімку не є самостійним показанням до фіксації.
+Описуйте поперечне зміщення у частках ширини діяфіза окремо від поздовжнього перекриття. Для порівняння в динаміці відтворіть положення тулуба та проєкцію. Укорочення на одиничному косому знімку не є самостійним показанням до фіксації.
 
 [AAOS · Treatment of Clavicle Fractures](<https://www.aaos.org/globalassets/quality-and-practice-resources/clavicle-fractures/clavicle-fractures-cpg.pdf>) · [Current concepts in the treatment of midshaft clavicle fractures in adults](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8423531/>) · [EN](#en-clavicle-shaft-2)
 
@@ -949,7 +949,7 @@
 
 #### § 1 · Розгинальний апарат і суглобова конгруентність
 
-Порівняйте активне розгинання з пасивно досяжним і запишіть дефіцит у градусах. Збережена передача сили через утримувачі надколінка може маскувати повне роз’єднання кісткових фраґментів, тому оцініть діастаз незалежно від функціональної проби.
+Порівняйте активне розгинання з пасивно досяжним і запишіть дефіцит у градусах. Збережена передача сили через утримувачі наколінка може маскувати повне роз’єднання кісткових фраґментів, тому оцініть діастаз незалежно від функціональної проби.
 
 [Steinmetz et al. · Practical guidelines for patellar fractures in adults](<https://pubmed.ncbi.nlm.nih.gov/31940427/>) · [Patella fractures · Approach to treatment (2021)](<https://pubmed.ncbi.nlm.nih.gov/33405488/>) · [EN](#en-patella-transverse-1)
 
@@ -957,7 +957,7 @@
 
 #### § 3 · 1/8 · Укладання і справжня бічна проєкція
 
-Збережіть вихідну бічну проєкцію з обома полюсами надколінка. Пробно встановіть затискач і перевірте, чи бранші не перекриють суглобовий контур і чи збережеться доступ для паралельного проведення спиць.
+Збережіть вихідну бічну проєкцію з обома полюсами наколінка. Пробно встановіть затискач і перевірте, чи бранші не перекриють суглобовий контур і чи збережеться доступ для паралельного проведення спиць.
 
 [AO Surgery Reference · Patella, cerclage compression wiring](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/patella/complete-articular-frontal-coronal-simple-fracture-of-the-middle-and-proximal-third/cerclage-compression-wiring>) · [Z. Lin et al. · Reduction with forceps and an elevator, Fig. 2](<https://www.frontiersin.org/journals/surgery/articles/10.3389/fsurg.2022.955651/full>) · [EN](#en-patella-transverse-3)
 
@@ -997,7 +997,7 @@
 
 #### § 10 · 8/8 · Шов утримувачів і контроль траєкторії наколінка
 
-Зіставте траєкторію надколінка до й після зав’язування швів утримувачів. Новий нахил або латеральне зміщення потребує перевірки симетрії швів і ротації фраґментів. Повторіть динамічну пробу після корекції.
+Зіставте траєкторію наколінка до й після зав’язування швів утримувачів. Новий нахил або латеральне зміщення потребує перевірки симетрії швів і ротації фраґментів. Повторіть динамічну пробу після корекції.
 
 [AO Surgery Reference · Patella, cerclage compression wiring](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/patella/complete-articular-frontal-coronal-simple-fracture-of-the-middle-and-proximal-third/cerclage-compression-wiring>) · [Patella fractures · Approach to treatment (2021)](<https://pubmed.ncbi.nlm.nih.gov/33405488/>) · [EN](#en-patella-transverse-10)
 
@@ -1019,7 +1019,7 @@
 
 #### § 3 · 1/8 · Дистальний кістковий запас і траєкторії ґвинтів
 
-На шаблоні відтворіть положення пластини після відновлення довжини. Позначте отвори, спрямовані в лінію перелому або порожнину ліктьової ямки. Якщо решта траєкторій не забезпечує дистальної опори, змініть план фіксації до розрізу.
+На шаблоні відтворіть положення пластини після відновлення довжини. Позначте отвори, спрямовані в лінію перелому або ямку ліктьового відростка. Якщо решта траєкторій не забезпечує дистальної опори, змініть план фіксації до розрізу.
 
 [AO Surgery Reference · Humeral shaft, compression plating](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/humeral-shaft/simple-fracture-oblique-30/orif-compression-plating>) · [AO · Distal third humeral shaft plating, aftercare and radial nerve considerations](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/humeral-shaft/multifragmentary-fracture-fragmentary-segment/orif-plate-fixation-distal-1-3>) · [EN](#en-distal-humeral-shaft-3)
 
@@ -1089,7 +1089,7 @@
 
 #### § 4 · 2/8 · Дельтопекторальний доступ і захист судин та нервів
 
-У разі зміщення горбків визначте межу дельтоподібного м’яза від його інтактного дистального прикріплення. Розкрийте ключично-грудну фасцію латеральніше спільного сухожилка. Після відведення руки повторно перевірте положення глибоких ретракторів.
+У разі зміщення горбків визначте межу дельтоподібного м’яза від його інтактного дистального прикріплення. Розкрийте ключично-грудну фасцію латеральніше спільного сухожилка. Після відведення руки повторно перевірте положення глибоких ретракторів. Якщо передній уламок охоплює малий горбок, міжгорбкову борозну й передню частину великого горбка, для огляду суглоба розщепіть сухожилок надостьового м’яза вздовж лінії перелому. У цій конфігурації розкриття ротаторного інтервалу не збігається з площиною перелому.
 
 [AO Surgery Reference · Plate fixation, surgical neck and tuberosity](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-humerus/extraarticular-3-part-surgical-neck-and-tuberosity-no-impaction/orif-plate-fixation>) · [AO Surgery Reference · Deltopectoral approach](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-humerus/approach/deltopectoral-approach-to-the-proximal-humerus>) · [EN](#en-proximal-humerus-4)
 
@@ -1275,7 +1275,7 @@
 
 #### § 3 · 1/8 · КТ-планування та проєкції для контролю репозиції
 
-На коронарних зрізах визначте нахил опори надп’яткової кістки відносно медіальної фасетки. На аксіальних оцініть ротацію й трансляцію цього фраґмента. Зміщений медіальний фраґмент спочатку потребує репозиції як орієнтир для решти поверхні.
+На коронарних зрізах оцініть нахил підпори щодо надп’яткової кістки та конгруентність середньої фасетки, на аксіальних — ротацію й трансляцію. У серії Berberian фраґмент підпори був зміщений у 42 зі 100 внутрішньосуглобових переломів зі зміщенням. Спершу відновіть його положення, а тоді використовуйте як орієнтир.
 
 [AO Surgery Reference · Calcaneal fracture imaging](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/calcaneous/displaced-body-fractures/definition>) · [AO Surgery Reference · Reduction, plate fixation and aftercare](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/calcaneous/displaced-body-fractures/orif-plate-and-screw-fixation>) · [Berberian et al. · Displacement of the sustentacular fragment](<https://pubmed.ncbi.nlm.nih.gov/23780537/>) · [EN](#en-calcaneus-3)
 
@@ -1315,7 +1315,7 @@
 
 #### § 8 · 6/8 · Субхондральна фіксація до підпори надп’яткової кістки
 
-Зіставте траєкторію провідника з положенням опори на аксіальній проєкції та з підтаранною щілиною на серії проєкцій Бродена. Після затягування перевірте ковзання довгого згинача великого пальця пасивними рухами пальця.
+Зіставте траєкторію провідника з положенням опори на аксіальній проєкції та зі щілиною піднадп’яткового суглоба на серії проєкцій Бродена. Після затягування перевірте ковзання довгого згинача великого пальця пасивними рухами пальця.
 
 [AO Surgery Reference · Calcaneal fracture imaging](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/calcaneous/displaced-body-fractures/definition>) · [AO Surgery Reference · Reduction, plate fixation and aftercare](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/calcaneous/displaced-body-fractures/orif-plate-and-screw-fixation>) · [Bahaeddini et al. · Subchondral lag screws, Fig. 1](<https://link.springer.com/article/10.1186/s12891-024-07873-5>) · [EN](#en-calcaneus-8)
 
@@ -1345,7 +1345,7 @@
 
 #### § 1 · Напрям підвивиху та функція першого променя
 
-Оцініть не лише положення долонно-ліктьового фраґмента, а й центрування основи діафізарного фраґмента на трапеції. Звуження першого міжпальцевого проміжку обмежує захоплення навіть за малого видимого суглобового дефекту.
+Оцініть не лише положення долонно-ліктьового фраґмента, а й центрування основи діяфізарного фраґмента на кістці-трапеції. Звуження першого міжпальцевого проміжку обмежує захоплення навіть за малого видимого суглобового дефекту.
 
 [AO Surgery Reference · Bennett fracture, closed reduction and splinting](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/thumb/metacarpal-proximal-partial-articular/closed-reduction-splinting>) · [Base of thumb fractures · Anatomy, classification and management](<https://pmc.ncbi.nlm.nih.gov/articles/PMC11785513/>) · [EN](#en-bennett-1)
 
@@ -1353,7 +1353,7 @@
 
 #### § 3 · 1/8 · Прицільна візуалізація основи першої п’ясткової кістки
 
-Порівняйте контури на прицільних знімках за різної ротації. Якщо в одній проєкції щілина зникає, а в іншій зберігається підвивих, орієнтуйтеся на проєкцію, що профілює ушкоджений край суглоба.
+Порівняйте контури на прицільних знімках за різної ротації. Якщо в одній проєкції щілина зникає, а в іншій зберігається підвивих, орієнтуйтеся на проєкцію, що профілює ушкоджений край суглоба. У кадаверному дослідженні Yin за фактичного зміщення 3 мм флюороскопічна оцінка була занижена в 60% випадків. За розбіжности використайте динамічний багатопроєкційний контроль або, за наявности відповідного досвіду, артроскопію.
 
 [Base of thumb fractures · Anatomy, classification and management](<https://pmc.ncbi.nlm.nih.gov/articles/PMC11785513/>) · [Yin et al. · Accuracy of fluoroscopy in Bennett fractures, Fig. 2](<https://link.springer.com/article/10.1186/s12891-020-03867-1>) · [EN](#en-bennett-3)
 
@@ -1450,7 +1450,7 @@
 
 At first exposure obtain a scaled wound photograph under institutional policy. Transfer it with the perfusion record. Use the photograph at handover to avoid repeatedly removing the dressing solely for inspection.
 
-[BOAST · Open fractures (2017)](<https://www.boa.ac.uk/resource/boast-4-pdf.html>) · [NICE NG37 · 1.2–1.3](<https://www.nice.org.uk/guidance/ng37/chapter/recommendations>) · [УКР](#uk-open-fracture-3)
+[BOAST · Open fractures (2017)](<https://www.boa.ac.uk/resource/boast-4-pdf.html>) · [NICE NG37 · 1.2–1.3](<https://www.nice.org.uk/guidance/ng37/chapter/recommendations>) · [BOAST · Supracondylar fractures in children (2020)](<https://www.boa.ac.uk/resource/boast-11-pdf.html>) · [УКР](#uk-open-fracture-3)
 
 <a id="en-open-fracture-4"></a>
 
@@ -1496,7 +1496,7 @@ Repeat the same passive stretch manoeuvre and name the muscle group tested. Dimi
 
 Record the compartment, measurement level relative to the fracture, diastolic pressure and time. Hypotension can critically reduce the perfusion gradient despite unchanged compartment pressure. Recalculate ΔP after haemodynamic changes.
 
-[BOAST · Compartment syndrome (2025)](<https://www.boa.ac.uk/resource/boast-10-pdf.html>) · [Donaldson et al. · Acute compartment syndrome](<https://pmc.ncbi.nlm.nih.gov/articles/PMC4110398/>) · [УКР](#uk-acute-compartment-syndrome-3)
+[BOAST · Compartment syndrome (2025)](<https://www.boa.ac.uk/resource/boast-10-pdf.html>) · [Donaldson et al. · Acute compartment syndrome](<https://pmc.ncbi.nlm.nih.gov/articles/PMC4110398/>) · [NICE NG37 · 1.2.7](<https://www.nice.org.uk/guidance/ng37/chapter/recommendations>) · [УКР](#uk-acute-compartment-syndrome-3)
 
 <a id="en-acute-compartment-syndrome-5"></a>
 
@@ -1504,7 +1504,7 @@ Record the compartment, measurement level relative to the fracture, diastolic pr
 
 Identify separate fascial openings over the extensors, peroneal muscles, triceps surae and deep flexors. Inspect both ends of each release individually for residual restriction.
 
-[AO Surgery Reference · Compartment syndrome in the leg, §§ 5–6](<https://surgeryreference.aofoundation.org/cmf/reconstruction/further-reading/compartment-syndrome-in-the-leg>) · [JBJS Essential Surgical Techniques · Leg fasciotomy](<https://pmc.ncbi.nlm.nih.gov/articles/PMC6203489/>) · [УКР](#uk-acute-compartment-syndrome-5)
+[AO Surgery Reference · Compartment syndrome in the leg, §§ 5–6](<https://surgeryreference.aofoundation.org/cmf/reconstruction/further-reading/compartment-syndrome-in-the-leg>) · [JBJS Essential Surgical Techniques · Leg fasciotomy](<https://pmc.ncbi.nlm.nih.gov/articles/PMC6203489/>) · [BOAST · Compartment syndrome (2025)](<https://www.boa.ac.uk/resource/boast-10-pdf.html>) · [УКР](#uk-acute-compartment-syndrome-5)
 
 <a id="en-acute-compartment-syndrome-6"></a>
 
@@ -1588,7 +1588,7 @@ Review the proximal injury level, length of non-opacification and distal runoff 
 
 #### § 4 · Ischaemia time and initiation of revascularisation
 
-When skeletal stabilisation will be prolonged, restore perfusion with a temporary intravascular shunt. Record return of distal flow through the shunt separately from completion of definitive reconstruction.
+If a long bone fracture has left the limb devascularised, restore perfusion with a temporary intravascular shunt before skeletal stabilisation. Record return of distal flow through the shunt separately from completion of definitive reconstruction.
 
 [BOAST · Arterial injuries (2026)](<https://www.boa.ac.uk/resource/diagnosis-and-management-of-arterial-injuries-associated-with-musculoskeletal-trauma.html>) · [Joint Trauma System · Vascular Injury, 2025, v1.2, p. 23](<https://jts.health.mil/assets/docs/cpgs/Vascular_Injury_09_Apr_2025_ID46_v1.2.pdf#page=23>) · [УКР](#uk-limb-arterial-injury-4)
 
@@ -1658,7 +1658,7 @@ When brachialis or neurovascular structures are interposed, free them from the p
 
 #### § 8 · 3/5 · Baumann angle, column continuity and rotational alignment
 
-When the Baumann angle changes between images, reproduce humeral rotation and beam direction. Inspect for medial column shortening that could leave a residual cubitus varus.
+If Baumann’s angle changes between images, reproduce humeral rotation and beam direction. Inspect for medial column shortening that could leave a residual cubitus varus.
 
 [AO Surgery Reference · Closed reduction and assessment of alignment](<https://surgeryreference.aofoundation.org/orthopedic-trauma/pediatric-trauma/distal-humerus/basic-technique/closed-reduction-of-supracondylar-fractures>) · [AO · Pin spread and rotational stability in supracondylar fractures](<https://surgeryreference.aofoundation.org/orthopedic-trauma/pediatric-trauma/distal-humerus/13-m-32-iii-and-iv/closed-reduction-k-wire-fixation>) · [УКР](#uk-child-supracondylar-fracture-8)
 
@@ -1698,7 +1698,7 @@ Compare specimen sites, species and susceptibility phenotypes. Multiple aliquots
 
 For susceptible staphylococci with retained hardware, add rifampicin to an active companion agent only once the wound has sealed, drainage has stopped and drains are out. Check interactions, particularly with anticoagulants.
 
-[FRI Consensus Group · Systemic antimicrobial therapy](<https://pmc.ncbi.nlm.nih.gov/articles/PMC6903362/>) · [УКР](#uk-fri-5)
+[FRI Consensus Group · Systemic antimicrobial therapy](<https://pmc.ncbi.nlm.nih.gov/articles/PMC6903362/>) · [BOAST · Fracture-related infections](<https://www.boa.ac.uk/resource/boast-fracture-related-infections.html>) · [Duration of antibiotic therapy in FRI · Comparison of 6, 12 and 24 weeks](<https://pubmed.ncbi.nlm.nih.gov/39249520/>) · [УКР](#uk-fri-5)
 
 <a id="en-fri-6"></a>
 
@@ -1736,7 +1736,7 @@ On axial CT determine how much of the fibular incisura is carried by the posteri
 
 Document whether the injured leg actually bore weight. If pain shifted loading to the sound side, congruity on that image does not establish functional stability. Maintain protection pending reassessment.
 
-[BOASt · The Management of Ankle Fractures, 2016](<https://www.boa.ac.uk/resource/boast-12-pdf.html>) · [Lampridis et al. · Stability in ankle fractures, EFORT Open Reviews](<https://pmc.ncbi.nlm.nih.gov/articles/PMC5994620/>) · [УКР](#uk-ankle-fracture-3)
+[BOASt · The Management of Ankle Fractures, 2016](<https://www.boa.ac.uk/resource/boast-12-pdf.html>) · [Lampridis et al. · Stability in ankle fractures, EFORT Open Reviews](<https://pmc.ncbi.nlm.nih.gov/articles/PMC5994620/>) · [SUPER-FIN · Cast immobilisation versus surgery for stress-positive Weber B fractures, BMJ 2026](<https://www.bmj.com/content/392/bmj-2025-085295>) · [УКР](#uk-ankle-fracture-3)
 
 <a id="en-ankle-fracture-8"></a>
 
@@ -1782,13 +1782,13 @@ After clamping, verify sagittal fibular position. An oblique clamp vector may tr
 
 In a volar rim fracture inspect radiocarpal alignment on the lateral view. A small lunate facet fragment can displace with the carpus beyond the buttress of a standard plate. Plan independent capture of that fragment.
 
-[AAOS / ASSH · Management of Distal Radius Fractures, 2020](<https://www.aaos.org/globalassets/quality-and-practice-resources/distal-radius/drfcpg.pdf>) · [BOASt · The Management of Distal Radial Fractures, 2017](<https://www.boa.ac.uk/resource/boast-16-pdf.html>) · [AO · Volar plate and aftercare](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/distal-forearm/extraarticular-fracture-of-the-radius-with-dorsal-displacement-or-tilt/orif-palmar-plate>) · [УКР](#uk-distal-radius-4)
+[AAOS / ASSH · Management of Distal Radius Fractures, 2020](<https://www.aaos.org/globalassets/quality-and-practice-resources/distal-radius/drfcpg.pdf>) · [BOASt · The Management of Distal Radial Fractures, 2017](<https://www.boa.ac.uk/resource/boast-16-pdf.html>) · [AO · Volar plate and aftercare](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/distal-forearm/extraarticular-fracture-of-the-radius-with-dorsal-displacement-or-tilt/orif-palmar-plate>) · [DRAFFT2 · K-wires versus casting after closed reduction, BMJ 2022](<https://www.bmj.com/content/376/bmj-2021-068041>) · [УКР](#uk-distal-radius-4)
 
 <a id="en-distal-radius-7"></a>
 
 #### § 7 · 2/5 · Restoration of length, tilt and volar contour
 
-Match the volar cortical edges before shaft fixation. If the cortex is deficient, cross-check length against ulnar variance and sigmoid notch congruity while avoiding excessive carpal distraction.
+Match the volar cortices before securing the plate to the shaft. If the cortex is deficient, cross-check length against ulnar variance and sigmoid notch congruity while avoiding excessive carpal distraction.
 
 [AO · Modified Henry approach](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/distal-forearm/approach/palmar-approach--modified-henry-approach>) · [AO · Volar plate and aftercare](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/distal-forearm/extraarticular-fracture-of-the-radius-with-dorsal-displacement-or-tilt/orif-palmar-plate>) · [УКР](#uk-distal-radius-7)
 
@@ -1836,7 +1836,7 @@ Record the cortices in a fixed sequence for serial comparison — medial, latera
 
 For example, 3 + 3 + 1 + 1 and 2 + 2 + 2 + 2 both total 8. The first pattern has bridging on opposite surfaces, the second has none. Report which cortices still lack continuity.
 
-[Whelan et al. · J Trauma, 2010](<https://pubmed.ncbi.nlm.nih.gov/19996801/>) · [RUST reliability · Cortex order on AP and lateral views](<https://pmc.ncbi.nlm.nih.gov/articles/PMC5290129/>) · [УКР](#uk-tibial-rust-3)
+[Whelan et al. · J Trauma, 2010](<https://pubmed.ncbi.nlm.nih.gov/19996801/>) · [RUST reliability · Cortex order on AP and lateral views](<https://pmc.ncbi.nlm.nih.gov/articles/PMC5290129/>) · [RUST · Bone &amp; Joint Research, 2016](<https://pmc.ncbi.nlm.nih.gov/articles/PMC5009237/>) · [УКР](#uk-tibial-rust-3)
 
 <a id="en-tibial-rust-7"></a>
 
@@ -1898,7 +1898,7 @@ After decompression reassess chest excursion, oxygenation and haemodynamic respo
 
 A negative FAST cannot exclude intraperitoneal or retroperitoneal bleeding. Reassess the transfusion response before transport to CT. A transient rise in pressure followed by recurrent hypotension indicates an unsustained response.
 
-[NICE NG39 · Major trauma, §§ 1.4–1.7](<https://www.nice.org.uk/guidance/ng39/chapter/Recommendations>) · [European trauma bleeding guideline · 6th edition, recommendations 23 and 31](<https://doi.org/10.1186/s13054-023-04327-7>) · [УКР](#uk-polytrauma-5)
+[NICE NG39 · Major trauma, §§ 1.4–1.7](<https://www.nice.org.uk/guidance/ng39/chapter/Recommendations>) · [European trauma bleeding guideline · 6th edition, recommendations 23, 29 and 31](<https://doi.org/10.1186/s13054-023-04327-7>) · [УКР](#uk-polytrauma-5)
 
 [↑ Contents](#en)
 
@@ -1928,7 +1928,7 @@ After transfer to the stretcher verify that the binder has not migrated onto the
 
 Blood at the urethral meatus, perineal haematoma or retention warrants assessment for urethral injury. Avoid repeated blind catheter attempts. Stop at resistance and urgently plan urethrography and urinary diversion with urology.
 
-[BOAST · Management of patients with pelvic fractures](<https://www.boa.ac.uk/resource/boast-3-pdf.html>) · [BOASt · Urological trauma with pelvic fractures](<https://www.boa.ac.uk/static/86c72eff-26aa-4cec-98d1e85cda3dac6c/bcdaeccf-0cff-4da8-bca1b9519b3a542d/the%20management%20of%20urological%20trauma%20associated%20with%20pelvic%20fractures.pdf>) · [УКР](#uk-pelvis-3)
+[BOAST · Management of patients with pelvic fractures](<https://www.boa.ac.uk/resource/boast-3-pdf.html>) · [BOASt · Urological trauma with pelvic fractures](<https://www.boa.ac.uk/static/86c72eff-26aa-4cec-98d1e85cda3dac6c/bcdaeccf-0cff-4da8-bca1b9519b3a542d/the%20management%20of%20urological%20trauma%20associated%20with%20pelvic%20fractures.pdf>) · [NICE NG37 · Complex fractures, § 1.2](<https://www.nice.org.uk/guidance/ng37/chapter/recommendations>) · [EAU Guidelines on Urological Trauma · Bladder trauma and retrograde cystography](<https://uroweb.org/guidelines/urological-trauma/chapter/urogenital-trauma-guidelines>) · [УКР](#uk-pelvis-3)
 
 <a id="en-pelvis-5"></a>
 
@@ -1974,7 +1974,7 @@ Package multiple amputated parts separately and label side and digit. Recheck th
 
 BSSH operative targets from injury are within 24 h for a digit and within 4 h for a part containing muscle. Initiate transfer immediately. If a target has elapsed, assess viability individually.
 
-[BSSH / GIRFT · Digit, hand and wrist amputations](<https://www.bssh.ac.uk/_userfiles/pages/files/professionals/girft/girft-amputations.pdf>) · [BSSH · Revascularisation and replantation standards](<https://www.bssh.ac.uk/_userfiles/pages/files/professionals/Trauma%20standards/6%20Revascularisation%20final.pdf>) · [УКР](#uk-amputation-5)
+[BSSH / GIRFT · Digit, hand and wrist amputations](<https://www.bssh.ac.uk/_userfiles/pages/files/professionals/girft/girft-amputations.pdf>) · [BSSH · Revascularisation and replantation standards](<https://www.bssh.ac.uk/_userfiles/pages/files/professionals/Trauma%20standards/6%20Revascularisation%20final.pdf>) · [Upper extremity and digital replantation](<https://pmc.ncbi.nlm.nih.gov/articles/PMC3213257/>) · [УКР](#uk-amputation-5)
 
 [↑ Contents](#en)
 
@@ -2042,7 +2042,7 @@ If the tip is intra-articular, check whether the bevel abuts synovium. Repositio
 
 With strong suspicion and negative cultures at day 7, request prolonged incubation for up to 10–14 days. Consider synovial fluid PCR after prior antibiotic exposure.
 
-[EBJIS · SANJO guideline (2023)](<https://jbji.copernicus.org/articles/8/29/2023/>) · [УКР](#uk-septic-joint-5)
+[EBJIS · SANJO guideline (2023)](<https://jbji.copernicus.org/articles/8/29/2023/>) · [Co-amoxiclav IV · SmPC §§ 4.1–4.3](<https://www.medicines.org.uk/emc/product/11108/smpc>) · [УКР](#uk-septic-joint-5)
 
 <a id="en-septic-joint-6"></a>
 
@@ -2128,7 +2128,7 @@ Obtain blood cultures before the first dose if this causes no delay. Send deep t
 
 After excision trend vasopressor requirements, perfusion and spread beyond the incision. With worsening shock assess haemorrhage and residual infection concurrently. Expedite re-exploration regardless of the scheduled relook.
 
-[BOASt · Musculoskeletal soft tissue infections (2025)](<https://www.boa.ac.uk/resource/management-of-musculoskeletal-soft-tissue-infections.html>) · [IDSA · Skin and soft tissue infections (2014)](<https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/>) · [WSES and partner societies · Global pathways, p. 18](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8761341/>) · [УКР](#uk-nsti-5)
+[BOASt · Musculoskeletal soft tissue infections (2025)](<https://www.boa.ac.uk/resource/management-of-musculoskeletal-soft-tissue-infections.html>) · [IDSA · Skin and soft tissue infections (2014)](<https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/>) · [WSES and partner societies · Global pathways, p. 18](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8761341/>) · [WSES/SIS-E · Timing of operative re-exploration in necrotising infections (2018)](<https://link.springer.com/article/10.1186/s13017-018-0219-9>) · [УКР](#uk-nsti-5)
 
 <a id="en-nsti-6"></a>
 
@@ -2144,7 +2144,7 @@ Review all deep samples for mixed growth before narrowing therapy. Clindamycin s
 
 Assess fascial necrosis and overlying skin viability separately. Track extension along intermuscular septa. At re-exploration reassess perfusion of retained flaps and muscle viability before selecting coverage.
 
-[BOASt · Musculoskeletal soft tissue infections (2025)](<https://www.boa.ac.uk/resource/management-of-musculoskeletal-soft-tissue-infections.html>) · [WSES and partner societies · Global pathways, p. 18](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8761341/>) · [Practical review of necrotizing fasciitis](<https://pmc.ncbi.nlm.nih.gov/articles/PMC10798703/>) · [УКР](#uk-nsti-7)
+[BOASt · Musculoskeletal soft tissue infections (2025)](<https://www.boa.ac.uk/resource/management-of-musculoskeletal-soft-tissue-infections.html>) · [WSES and partner societies · Global pathways, p. 18](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8761341/>) · [Practical review of necrotizing fasciitis](<https://pmc.ncbi.nlm.nih.gov/articles/PMC10798703/>) · [IDSA · Skin and soft tissue infections (2014)](<https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/>) · [УКР](#uk-nsti-7)
 
 [↑ Contents](#en)
 
@@ -2158,15 +2158,15 @@ Assess fascial necrosis and overlying skin viability separately. Track extension
 
 For a dislocated shoulder assess deltoid contraction and lateral deltoid sensation separately. If pain prevents motor testing, record it as untestable and repeat after analgesia and reduction.
 
-[BOASt · Arterial injuries (2026)](<https://www.boa.ac.uk/resource/diagnosis-and-management-of-arterial-injuries-associated-with-musculoskeletal-trauma.html>) · [MSD Manual · Shoulder dislocations](<https://www.msdmanuals.com/professional/injuries-poisoning/dislocations/shoulder-dislocations>) · [NICE NG37 · Vascular injury, recommendations 1.2.1–1.2.5](<https://www.nice.org.uk/guidance/ng37/chapter/recommendations>) · [УКР](#uk-dislocations-1)
+[BOASt · Arterial injuries (2026)](<https://www.boa.ac.uk/resource/diagnosis-and-management-of-arterial-injuries-associated-with-musculoskeletal-trauma.html>) · [MSD Manual · Shoulder dislocations](<https://www.msdmanuals.com/professional/injuries-poisoning/dislocations/shoulder-dislocations>) · [NICE NG37 · Vascular injury, recommendations 1.2.1–1.2.5](<https://www.nice.org.uk/guidance/ng37/chapter/recommendations>) · [EFORT Open Reviews · Irreducible knee dislocation and soft-tissue entrapment (2026)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13150330/>) · [УКР](#uk-dislocations-1)
 
 <a id="en-dislocations-2"></a>
 
-#### § 2 · Spontaneously reduced tibiofemoral dislocation
+#### § 2 · Spontaneously reduced or irreducible tibiofemoral dislocation
 
 Test hallux extension, ankle dorsiflexion, eversion and sensation in the first web space and sole. Repeat after splinting and check for splint pressure over the fibular neck.
 
-[Knee dislocations with vascular injuries (2024)](<https://pubmed.ncbi.nlm.nih.gov/38445318/>) · [MSD Manual · Tibiofemoral dislocations](<https://www.msdmanuals.com/professional/injuries-poisoning/dislocations/knee-tibiofemoral-dislocations>) · [УКР](#uk-dislocations-2)
+[Knee dislocations with vascular injuries (2024)](<https://pubmed.ncbi.nlm.nih.gov/38445318/>) · [MSD Manual · Tibiofemoral dislocations](<https://www.msdmanuals.com/professional/injuries-poisoning/dislocations/knee-tibiofemoral-dislocations>) · [EFORT Open Reviews · Irreducible knee dislocation and soft-tissue entrapment (2026)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13150330/>) · [УКР](#uk-dislocations-2)
 
 <a id="en-dislocations-3"></a>
 
@@ -2226,7 +2226,7 @@ Record the passive rotation arc within which the head stays centred and the bloc
 
 #### § 1 · Hypotension after spinal trauma. Haemorrhage and neurogenic shock
 
-Distinguish neurogenic shock from loss of sympathetic tone and spinal shock with reflex suppression below the injury. Areflexia alone does not explain hypotension. Track haemodynamic and neurological changes separately.
+Loss of sympathetic tone underlies neurogenic shock. Spinal shock suppresses reflexes below the lesion. Areflexia alone does not explain hypotension. Track haemodynamic and neurological changes separately.
 
 [BOASt · Traumatic spinal cord injury (2022)](<https://www.boa.ac.uk/resource/boast-the-management-of-traumatic-spinal-cord-injury.html>) · [Critical care after spinal cord injury (2021)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8074850/>) · [ISNCSCI · International Standards, revised 2019](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8152171/>) · [УКР](#uk-spine-1)
 
@@ -2236,7 +2236,7 @@ Distinguish neurogenic shock from loss of sympathetic tone and spinal shock with
 
 Relate hypotensive episodes to induction, transfers and blood loss. Chart the limit for active augmentation, vasopressor dose and incident arrhythmia. Reassess the target if myocardial ischaemia develops.
 
-[AO Spine / Praxis · Haemodynamic management (2024)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC10964888/>) · [Critical care after spinal cord injury (2021)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8074850/>) · [УКР](#uk-spine-4)
+[AO Spine / Praxis · Haemodynamic management (2024)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC10964888/>) · [Critical care after spinal cord injury (2021)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8074850/>) · [Sajdeya et al. · Early blood pressure targets after acute spinal cord injury, RCT (2025)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12447234/>) · [MAP augmentation after traumatic cord injury · Systematic review and meta-analysis (2026)](<https://pubmed.ncbi.nlm.nih.gov/42246985/>) · [УКР](#uk-spine-4)
 
 <a id="en-spine-5"></a>
 
@@ -2424,7 +2424,7 @@ Record the direction of wrist extension. Radially deviated extension with absent
 
 #### § 3 · 1/8 · Distal bone stock and screw trajectories
 
-Template the plate at restored length. Mark holes aimed into the fracture or the fossa above the trochlea. If remaining trajectories cannot support the distal segment, revise the fixation plan before incision.
+Template the plate at restored length. Exclude holes directed into the fracture or the fossa. If remaining trajectories cannot support the distal segment, revise the fixation plan before incision.
 
 [AO Surgery Reference · Humeral shaft, compression plating](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/humeral-shaft/simple-fracture-oblique-30/orif-compression-plating>) · [AO · Distal third humeral shaft plating, aftercare and radial nerve considerations](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/humeral-shaft/multifragmentary-fracture-fragmentary-segment/orif-plate-fixation-distal-1-3>) · [УКР](#uk-distal-humeral-shaft-3)
 
@@ -2494,7 +2494,7 @@ With medial comminution plan neck contact and inferomedial screw direction separ
 
 #### § 4 · 2/8 · Deltopectoral exposure and neurovascular protection
 
-With displaced tuberosities trace the deltoid border from its intact distal insertion. Open the clavipectoral fascia lateral to the conjoined tendon. Recheck deep retractor positions after arm abduction.
+With displaced tuberosities trace the deltoid border from its intact distal insertion. Open the clavipectoral fascia lateral to the conjoined tendon. Recheck deep retractor positions after arm abduction. If the anterior fragment includes the lesser tuberosity, bicipital groove and anterior greater tuberosity, gain joint access by splitting supraspinatus in line with the fracture. In this pattern the rotator interval does not correspond to the fracture plane.
 
 [AO Surgery Reference · Plate fixation, surgical neck and tuberosity](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-humerus/extraarticular-3-part-surgical-neck-and-tuberosity-no-impaction/orif-plate-fixation>) · [AO Surgery Reference · Deltopectoral approach](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-humerus/approach/deltopectoral-approach-to-the-proximal-humerus>) · [УКР](#uk-proximal-humerus-4)
 
@@ -2680,7 +2680,7 @@ With posterior heel tenting document the exact area of blanching before manipula
 
 #### § 3 · 1/8 · CT planning and reduction views
 
-On coronal CT assess sustentacular tilt relative to the middle facet. Check rotation and translation on axial images. Reduce a displaced medial fragment before using it as a reference for the remaining surface.
+On coronal CT check sustentacular tilt relative to the talus and assess middle facet congruity. On axial images assess rotation and translation. In the Berberian series the sustentaculum had displaced in 42 of 100 displaced intra-articular fractures. Restore it before using it as a reference.
 
 [AO Surgery Reference · Calcaneal fracture imaging](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/calcaneous/displaced-body-fractures/definition>) · [AO Surgery Reference · Reduction, plate fixation and aftercare](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/calcaneous/displaced-body-fractures/orif-plate-and-screw-fixation>) · [Berberian et al. · Displacement of the sustentacular fragment](<https://pubmed.ncbi.nlm.nih.gov/23780537/>) · [УКР](#uk-calcaneus-3)
 
@@ -2750,7 +2750,7 @@ After removing retractors reassess wound edges with the ankle in its splinted po
 
 #### § 1 · Subluxation vector and first ray function
 
-Assess centring of the shaft-bearing base on the trapezium as well as the small palmar fragment. First web narrowing compromises grasp even with a small apparent articular defect.
+Assess centring of the shaft-bearing fragment on the trapezium as well as the small palmar fragment. First web narrowing compromises grasp even with a small apparent articular defect.
 
 [AO Surgery Reference · Bennett fracture, closed reduction and splinting](<https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/thumb/metacarpal-proximal-partial-articular/closed-reduction-splinting>) · [Base of thumb fractures · Anatomy, classification and management](<https://pmc.ncbi.nlm.nih.gov/articles/PMC11785513/>) · [УКР](#uk-bennett-1)
 
@@ -2758,7 +2758,7 @@ Assess centring of the shaft-bearing base on the trapezium as well as the small 
 
 #### § 3 · 1/8 · Dedicated imaging of the first metacarpal base
 
-Compare outlines on dedicated views at different rotations. If one view obscures the gap while another shows subluxation, prioritise the projection profiling the injured joint margin.
+Compare outlines on dedicated views at different rotations. If one view obscures the gap while another shows subluxation, prioritise the projection profiling the injured joint margin. In the Yin cadaver study, fluoroscopic readings underestimated displacement in the 3 mm models on 60% of assessments. Resolve discrepancies with dynamic multiplanar imaging or arthroscopy where expertise is available.
 
 [Base of thumb fractures · Anatomy, classification and management](<https://pmc.ncbi.nlm.nih.gov/articles/PMC11785513/>) · [Yin et al. · Accuracy of fluoroscopy in Bennett fractures, Fig. 2](<https://link.springer.com/article/10.1186/s12891-020-03867-1>) · [УКР](#uk-bennett-3)
 

@@ -37,7 +37,7 @@ function appearance(){
  root.lang=lang;
  root.style.fontSize=Math.max(85,Math.min(130,font))+'%';
  document.querySelector('meta[name="theme-color"]')?.setAttribute('content',
-  palette==='amoled'?'#000000':palette==='dark'?'#101c20':'#f5f9f8');
+  palette==='amoled'?'#000000':palette==='dark'?'#0c1721':'#f4f7fa');
 }
 media.addEventListener?.('change',appearance);
 const sections=[
@@ -74,7 +74,8 @@ const scoreIndex=new Map(all.map(c=>[c.id,normalize([
 ].join(' '))]));
 const guideStudies=a=>a.studies??(a.imaging?[a.imaging]:[]);
 const articleIndex=new Map(articles.map(a=>[a.id,normalize([
- a.id,both(a.title),...a.keywords,...a.decision.map(both),...a.sections.flatMap(s=>[
+ a.id,both(a.title),...a.keywords,...a.decision.map(both),
+ ...(a.pivot||[]).flatMap(p=>[both(p.trigger),both(p.action)]),...a.sections.flatMap(s=>[
   both(s.title),both(s.body),...(s.figure?[both(s.figure.title),both(s.figure.alt),...s.figure.legend.map(both)]:[])
  ]),...guideStudies(a).flatMap(im=>['title','technique','findings','impression'].map(key=>both(im[key]))),
  ...(a.case?[both(a.case.question),both(a.case.answer)]:[])
@@ -622,13 +623,23 @@ function home(m){
      'No matches. Try a different term or abbreviation.'),'muted'));
    return hits.length;
   }
-  body.append(append(h('div',null,'launchers'),
-   primaryRow(t('Чергування','On call'),session.exams.length?t('Продовжити огляд кінцівок','Continue limb assessment'):t('Невідкладні стани й огляд кінцівок','Emergencies and limb assessment'),'#duty','ic_heart'),
+  const ongoing=session.region||session.affected||session.stage||session.exams.length||Object.keys(session.values).length;
+  const launchGroup=(label,cls,...rows)=>{
+   const heading=h('h2',label);
+   heading.id=cls+'-title';
+   const group=append(h('div',null,'home-group '+cls),...rows);
+   group.setAttribute('role','group');
+   group.setAttribute('aria-labelledby',heading.id);
+   append(body,heading,group);
+  };
+  launchGroup(t('Клінічна практика','Clinical practice'),'launchers',
+   primaryRow(t('Чергування','On call'),ongoing?t('Продовжити огляд кінцівок','Continue limb assessment'):t('Невідкладні стани й огляд кінцівок','Emergencies and limb assessment'),'#duty','ic_heart'),
    primaryRow(atlasTitle(),t('Переломи в дорослих і дітей','Adult and paediatric fractures'),'#atlas','ic_atlas'),
    primaryRow(t('Клінічні калькулятори','Clinical calculators'),t('Шкали, індекси й розрахунки','Scores, indices and calculations'),'#calculators','nav_calc'),
-   primaryRow(t('Статті','Articles'),t('Техніка операцій і реабілітація','Surgical techniques and rehabilitation'),'#library','ic_library')));
-  body.append(row(t('Медикаменти','Medications'),t('Дози, протоколи й розрахунки','Doses, protocols and calculations'),'#meds','nav_bottom_meds'));
-  if(medIndex.length)body.append(medicationRow(medIndex[0]),medicationRow(medIndex[1]));
+   primaryRow(t('Статті','Articles'),t('Техніка операцій і реабілітація','Surgical techniques and rehabilitation'),'#library','ic_library'));
+  if(medIndex.length)launchGroup(t('Протоколи й дози','Protocols and doses'),'home-medications',
+   row(t('Медикаменти','Medications'),t('Дози, протоколи й розрахунки','Doses, protocols and calculations'),'#meds','nav_bottom_meds'),
+   medicationRow(medIndex[0]),medicationRow(medIndex[1]));
   quickHome(body);
   const shortcuts=saved.filter(key=>byResource.has(key));
   if(shortcuts.length){
@@ -1059,6 +1070,36 @@ function decisionSummary(rows){
  rows.forEach((pair,i)=>dl.append(append(h('div'),h('dt',labels[i]),h('dd',l(pair)))));
  return dl;
 }
+// References are indexed per guide. Keeping them next to a decision also works offline.
+function guideSources(a,indices){
+ const list=(indices||[]).filter(i=>/^https:\/\//.test(a.sources[i]?.url));
+ if(!list.length)return null;
+ const sources=h('details',null,'guide-evidence');
+ sources.append(h('summary',t('Джерела','Sources')+' · '+list.length));
+ for(const i of list){
+  const ref=a.sources[i];
+  sources.append(append(link('',ref.url),h('span',String(i+1)),h('span',ref.label),image('ic_external')));
+ }
+ return sources;
+}
+function clinicalPivots(a,headings){
+ if(!a.pivot?.length)return null;
+ const panel=h('div',null,'clinical-pivots');
+ panel.append(h('h3',t('Що змінює тактику','What changes management')));
+ const body=h('div',null,'pivot-list');
+ for(const item of a.pivot){
+  const target=headings[item.section];
+  if(!target)continue;
+  const slot=h('details',null,'pivot-item');
+  const open=button(null,()=>goToPart(target));
+  open.className='pivot-jump';
+  open.dataset.section=String(item.section);
+  append(open,h('span',target.textContent),image('ic_chevron'));
+  append(slot,h('summary',l(item.trigger)),h('p',l(item.action)),open,guideSources(a,item.evidence));
+  body.append(slot);
+ }
+ return append(panel,body);
+}
 function article(m,id,fromDuty=false){
  const a=articles.find(a=>a.id===id);
  if(!a)return articleList(m);
@@ -1066,12 +1107,13 @@ function article(m,id,fromDuty=false){
  const text=append(h('article'),h('h1',l(a.title)));
  text.dataset.guide=id;
  visitResource('article:'+id);
- relatedTools(text,id,fromDuty);
  const jumps=h('div',null,'links guide-jumps');
- text.append(jumps,decisionSummary(a.decision));
+ const headings=a.sections.map(s=>h('h2',l(s.title)));
+ append(text,decisionSummary(a.decision),clinicalPivots(a,headings),jumps);
+ relatedTools(text,id,fromDuty);
  const studies=guideStudies(a);
- for(const s of a.sections){
-  const heading=h('h2',l(s.title));
+ for(const [n,s] of a.sections.entries()){
+  const heading=headings[n];
   if(s.target==='operative'||s.target==='rehab'){
    heading.tabIndex=-1;
    heading.dataset.target=s.target;
@@ -1080,7 +1122,7 @@ function article(m,id,fromDuty=false){
     goToPart(heading);
    }));
   }
-  append(text,heading,guideParagraph(s));
+  append(text,heading,guideParagraph(s),guideSources(a,s.evidence));
   if(s.figure)appendGuidePlate(text,s.figure);
   if(s.step)for(const study of studies)if(study.afterStep===s.step)appendStudy(text,study);
  }
@@ -1100,7 +1142,7 @@ function article(m,id,fromDuty=false){
  if(a.case)appendGuideCase(text,a.case);
  append(text,h('h2',t('Першоджерела','References')),
   h('p',t('Переглянуто ','Reviewed ')+new Intl.DateTimeFormat(lang==='uk'?'uk-UA':'en-GB',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(a.reviewed)),'muted'));
- for(const s of a.sources)if(/^https:\/\//.test(s.url))text.append(append(h('p'),link(s.label,s.url)));
+ for(const s of a.sources)if(/^https:\/\//.test(s.url))text.append(append(h('p',null,'guide-source'),link(s.label,s.url)));
  for(const img of text.querySelectorAll('[data-image]'))img.dataset.guide=id;
  append(m,toolbar,text);
  toolbar.updatePart=readerControls(toolbar,text);
@@ -1956,11 +1998,13 @@ function render(){
 }
 $('language').onclick=()=>{
  const answerOpen=document.querySelector('.guide-case details')?.open;
+ const kept=[...document.querySelectorAll('article :is(.pivot-item,.guide-evidence)')].map(e=>e.open);
  const old=Array.from(document.querySelectorAll('.reader-tools + article :is(h1,h2)'));
  const part=old.length?readingPart(old):0;
  lang=lang==='uk'?'en':'uk';put('lang',lang);render();
  const example=document.querySelector('.guide-case details');
  if(answerOpen && example)example.open=true;
+ document.querySelectorAll('article :is(.pivot-item,.guide-evidence)').forEach((e,i)=>{e.open=Boolean(kept[i])});
  if(part){
   const anchor=document.querySelectorAll('.reader-tools + article :is(h1,h2)')[part];
   if(anchor)goToPart(anchor,true);

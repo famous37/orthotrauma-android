@@ -19,6 +19,12 @@ for(const lang of ['uk','en']){
   const protocol=protocols.find(item=>item.id===articleLinks[a.id]);
   out.push('<a id="'+lang+'-'+a.id+'"></a>','', '### '+escapeText(a.title[lang]),'');
   for(const [i,d] of a.decision.entries())out.push('**'+labels[i]+'**','',escapeText(d[lang]),'');
+  out.push(uk?'**Що змінює тактику**':'**What changes management**','');
+  for(const item of a.pivot){
+    const ref=item.evidence.map(i=>a.sources[i]).map(r=>'['+escapeText(r.label)+'](<'+r.url+'>)').join(' · ');
+    out.push('**'+escapeText(item.trigger[lang])+'**','',escapeText(item.action[lang]),'',
+     '§ '+(item.section+1)+' · '+escapeText(a.sections[item.section].title[lang]),'',ref,'');
+  }
   out.push((uk?'Пов’язаний протокол — ':'Related protocol — ')+escapeText(protocol.title[uk?0:1]),'',
    '<details><summary>'+(uk?'Першоджерела':'References')+'</summary>','');
   for(const s of a.sources)out.push('- ['+escapeText(s.label)+'](<'+s.url+'>)');

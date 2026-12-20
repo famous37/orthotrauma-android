@@ -32,8 +32,14 @@ def render(uk_title,en_title,guides,groups=None,*,focused=False,technique=False)
     out=['''<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OrthoTrauma · '''+escape(uk_title)+' / '+escape(en_title)+'''</title>
 <style>
-*{box-sizing:border-box}html{--ink:#18383c;--pine:#09685d;--bg:#fcfdfb;--rule:#c4d9d6;--well:#eaf4f1;--sub:#466162;color:var(--ink);background:var(--bg);font:100%/1.55 system-ui,sans-serif;scroll-padding-top:16px}
+*{box-sizing:border-box}html{--ink:#12283b;--pine:#006c67;--bg:#f4f7fa;--rule:#d9e4eb;--well:#dcf3ee;--sub:#476174;color:var(--ink);background:var(--bg);font:100%/1.55 system-ui,sans-serif;scroll-padding-top:16px}
 body{max-width:44rem;margin:auto;padding:18px clamp(14px,4vw,36px);overflow-wrap:anywhere}
+.paths{margin:15px 0 20px;padding:0 16px;background:var(--well);border-radius:16px}
+.paths details+details{border-top:1px solid var(--rule)}
+.paths summary{min-height:48px;display:list-item;padding:12px 0;color:var(--ink)}
+.paths a,.refset a{display:block;min-height:44px;padding:8px 0}
+.paths p{margin:0 0 6px}
+.refset{margin:6px 0;font-size:.92rem}
 b,a,summary,h3,li::marker{color:var(--pine)}a{text-underline-offset:3px}
 header{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-size:1.1rem;padding-bottom:14px;border-bottom:1px solid var(--rule)}
 h1{font-size:clamp(1.7rem,5vw,2.25rem);letter-spacing:-.035em;line-height:1.15;margin:.65em 0 .4em}
@@ -58,7 +64,7 @@ dt{color:var(--pine);font-weight:650;font-size:.94em}dd{margin:2px 0 0}
 aside{background:var(--well);padding:16px;border-radius:14px;margin:22px 0;break-inside:avoid}
 aside h3,aside p{margin:0 0 8px}summary{padding:10px 0;font-weight:650;cursor:pointer}
 :focus-visible{outline:3px solid var(--pine);outline-offset:3px}
-@media(prefers-color-scheme:dark){html{--ink:#edf7f5;--pine:#99e4d5;--bg:#0e2125;--well:#1e3838;--rule:#42605e;--sub:#b4caca}}
+@media(prefers-color-scheme:dark){html{--ink:#eef5fa;--pine:#72dcce;--bg:#0c1721;--well:#142531;--rule:#2e4655;--sub:#b3c8d7}}
 @media print{nav,header a,article>div a{display:none}h3{break-after:avoid}article{break-before:page}details>p{display:block!important}}
 </style><body>''']
     for lang,other in [('uk','en'),('en','uk')]:
@@ -80,6 +86,16 @@ aside h3,aside p{margin:0 0 8px}summary{padding:10px 0;font-weight:650;cursor:po
                 for label,pair in zip([('Первинна оцінка','Initial assessment'),('Тактика','Management'),('Контроль','Reassessment')],a['decision']):
                     out.append('<div><dt>'+tr(*label)+'</dt><dd>'+l(pair)+'</dd></div>')
                 out.append('</dl>')
+                out.append('<h3>'+tr('Що змінює тактику','What changes management')+'</h3><section class="paths">')
+                for p in a['pivot']:
+                    target=a['sections'][p['section']]
+                    dest=target.get('target','part-'+str(p['section']))
+                    out.append(f'<details><summary>{l(p["trigger"])}</summary><p>{l(p["action"])}</p><a href="#{lang}-{i}-{dest}">{l(target["title"])}</a>')
+                    for idx in p['evidence']:
+                        ref=a['sources'][idx]
+                        out.append(f'<small><a href="{escape(ref["url"])}">{idx+1} · {escape(ref["label"])}</a></small>')
+                    out.append('</details>')
+                out.append('</section>')
             if technique:
                 out.append('<nav>')
                 for item in a['sections']:
@@ -97,9 +113,11 @@ aside h3,aside p{margin:0 0 8px}summary{padding:10px 0;font-weight:650;cursor:po
                     out.append('<p><b>'+label+'</b> '+l(im[key])+'</p>')
                 out.append('<details class="image-credit"><summary>'+tr('Джерело ілюстрації','Image source')+'</summary>')
                 out.append(f'<small><a href="{escape(im["url"])}">{escape(im["author"])}</a> · <a href="{escape(im["licenseUrl"])}">{escape(im["license"])}</a> · {l(im["changes"])}</small></details></section>')
-            for s in a['sections']:
+            for n,s in enumerate(a['sections']):
                 if focused and 'target' not in s and 'step' not in s: continue
                 anchor=f' id="{lang}-{i}-{s["target"]}"' if s.get('target') else ''
+                if not focused and not anchor:
+                    anchor=f' id="{lang}-{i}-part-{n}"'
                 if technique and 'step' in s:
                     num=s['step']
                     key='operative' if num==1 else f'step-{num}'
@@ -114,6 +132,12 @@ aside h3,aside p{margin:0 0 8px}summary{padding:10px 0;font-weight:650;cursor:po
                     if '\n' in part:
                         out.append('<ul>'+''.join('<li>'+v+'</li>' for v in part.splitlines())+'</ul>')
                     else:out.append('<p>'+part+'</p>')
+                if s.get('evidence'):
+                    out.append('<section class="refset"><details><summary>'+tr('Джерела','Sources')+' · '+str(len(s['evidence']))+'</summary>')
+                    for idx in s['evidence']:
+                        ref=a['sources'][idx]
+                        out.append(f'<a href="{escape(ref["url"])}">{idx+1} · {escape(ref["label"])}</a>')
+                    out.append('</details></section>')
                 if (f:=s.get('figure')):
                     out.append('<figure><b>'+l(f['title'])+'</b>'+art[f['id']].replace('<svg ','<svg aria-hidden="true" ')+'<figcaption><ol>')
                     out.extend('<li>'+l(v)+'</li>' for v in f['legend'])
@@ -128,8 +152,8 @@ aside h3,aside p{margin:0 0 8px}summary{padding:10px 0;font-weight:650;cursor:po
                 case=a['case']
                 out.append('<aside><h3>'+tr('Клінічний випадок','Clinical case')+'</h3><p>'+l(case['question'])+'</p><details><summary>'+tr('Тактика й обґрунтування','Management and rationale')+'</summary><p>'+l(case['answer'])+'</p></details></aside>')
             out.append('<details><summary>'+tr('Першоджерела','References')+'</summary><ul>')
-            for ref in a['sources']:
-                out.append(f'<li><a href="{escape(ref["url"])}">{escape(ref["label"])}</a></li>')
+            for ordinal,ref in enumerate(a['sources'],1):
+                out.append(f'<li><a href="{escape(ref["url"])}">{ordinal} · {escape(ref["label"])}</a></li>')
             out.append('</ul></details></article>')
         out.append(f'<p><a href="#{lang}">{tr("↑ Зміст","↑ Contents")}</a></p></section>')
     out.append('</body></html>')

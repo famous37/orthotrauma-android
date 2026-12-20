@@ -53,6 +53,9 @@ fs.mkdirSync('review',{recursive:true});
       const article=page.locator('#'+lang+'-'+i);
       const title=await article.locator('h2').textContent();
       const src=data.articles.find(a=>a.title[lang]===title);
+      assert.deepEqual(await article.locator('.paths summary').allTextContents(),src.pivot.map(p=>p.trigger[lang]));
+      assert.deepEqual(await article.locator('.paths p').allTextContents(),src.pivot.map(p=>p.action[lang]));
+      assert.deepEqual(await article.locator('.paths details > a').allTextContents(),src.pivot.map(p=>src.sections[p.section].title[lang]));
       assert.deepEqual(await article.locator('dl dd').allTextContents(),src.decision.map(v=>v[lang]));
       assert.equal(await article.locator('.study img').count(),series(src).length);
       for(const [j,im] of series(src).entries()){
@@ -250,6 +253,35 @@ fs.mkdirSync('review',{recursive:true});
       assert.deepEqual(await page.locator('article > p a').evaluateAll(ns=>ns.map(n=>n.getAttribute('href'))),a.sources.map(s=>s.url));
       assert.deepEqual(await page.locator('article .prose strong').allTextContents(),
         a.sections.flatMap(s=>(s.emphasis||[]).map(item=>item[locale])));
+      const branchReport=await page.locator('article').evaluate((root,{a,locale})=>{
+        const list=[...root.querySelectorAll('.pivot-item')];
+        const sections=[...root.querySelectorAll(':scope > h2')];
+        const urls=(n,selector='.guide-evidence a')=>[...n.querySelectorAll(selector)].map(e=>e.getAttribute('href'));
+        const issues=[];
+        if(list.length!==a.pivot.length)issues.push('number of branches');
+        for(const [i,node] of list.entries()){
+          const branch=a.pivot[i],summary=node.querySelector('summary'),button=node.querySelector('.pivot-jump');
+          if(node.open || summary.textContent!==branch.trigger[locale])issues.push('trigger');
+          summary.click();
+          if(!node.open||node.querySelector('p').textContent!==branch.action[locale])issues.push('action');
+          const refs=node.querySelector('.guide-evidence');
+          refs.querySelector('summary').click();
+          if(!refs.open || urls(node).join()!==branch.evidence.map(n=>a.sources[n].url).join())issues.push('references');
+          if([summary,button,node,...node.querySelectorAll('a')].some(n=>n.clientWidth<n.scrollWidth-2))issues.push('clipping');
+          button.click();
+          if(document.activeElement!==sections[branch.section]||button.textContent!==a.sections[branch.section].title[locale])issues.push('jump');
+          refs.open=false;node.open=false;
+        }
+        if(urls(root,':scope > .guide-evidence a').join()!==a.sections.flatMap(s=>(s.evidence||[]).map(i=>a.sources[i].url)).join())issues.push('section sources');
+        return issues;
+      },{a,locale});
+      assert.deepEqual(branchReport,[],a.id+' '+locale+' '+width+' clinical branches');
+      if(a.id==='open-fracture' && (width===390 || width===320)){
+        const first=page.locator('.pivot-item').first();
+        await first.locator(':scope > summary').click();
+        await page.locator('.clinical-pivots').screenshot({scale:'css',style:'header,nav,.reader-tools{visibility:hidden}',path:'review/branches-'+width+'-'+locale+'.png'});
+        await first.locator(':scope > summary').click();
+      }
       const figures=a.sections.filter(x=>x.figure).map(x=>x.figure);
       assert.equal(await page.locator('article figure img').count(),figures.length);
       for(const [i,f] of figures.entries()){
