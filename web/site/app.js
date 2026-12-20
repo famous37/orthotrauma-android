@@ -286,7 +286,7 @@ function clearRecent(){
  for(const key of ['recent','reading'])try{localStorage.removeItem('ortho.'+key)}catch{}
 }
 let expandRecent=false;
-function quickHome(body){
+function quickHome(body,shortcuts){
  const resume=track?[...marks.keys()].pop():null;
  if(resume){
   const guide=articles.find(a=>a.id===resume);
@@ -302,7 +302,7 @@ function quickHome(body){
   }
   append(body,h('h2',t('Закріплені інструменти','Pinned tools')),quick);
  }
- const items=recent.filter(key=>key!=='article:'+resume&&!pins.includes(key));
+ const items=recent.filter(key=>key!=='article:'+resume&&!pins.includes(key)&&!shortcuts.includes(key));
  if(items.length){
   const group=h('section',null,'recent-items');
   const title=h('h2',t('Нещодавно відкриті','Recently opened'),'shortcut-heading');
@@ -783,11 +783,12 @@ function home(m){
   if(medIndex.length)launchGroup(t('Протоколи й дози','Protocols and doses'),'home-medications',
    row(t('Медикаменти','Medications'),t('Дози, протоколи й розрахунки','Doses, protocols and calculations'),'#meds','nav_bottom_meds'),
    medicationRow(medIndex[0]),medicationRow(medIndex[1]));
-  quickHome(body);
-  const shortcuts=saved.filter(key=>byResource.has(key));
+  const resume=track?'article:'+[...marks.keys()].pop():null;
+  const shortcuts=saved.filter(key=>byResource.has(key)&&!pins.includes(key)&&key!==resume);
+  quickHome(body,shortcuts.slice(0,4));
   if(shortcuts.length){
    const title=h('h2',t('Обране','Saved'),'shortcut-heading');
-   if(shortcuts.length>4)title.append(link(t('Усі','View all'),'#saved'));
+   if(saved.length>4)title.append(link(t('Усі','View all'),'#saved'));
    append(body,title,...shortcuts.slice(0,4).map(resource));
   }
   return 0;
@@ -1269,8 +1270,10 @@ function readerControls(toolbar,text,a){
   last=index;
   count.textContent=index?index+' / '+(parts.length-1):'';
   chooser.setAttribute('aria-label',title+' · '+parts[index].textContent);
-  prev.disabled=index===0;
-  next.disabled=index===parts.length-1;
+  prev.hidden=index===0;
+  next.hidden=index===parts.length-1;
+  toolbar.classList.toggle('first-part',prev.hidden);
+  toolbar.classList.toggle('last-part',next.hidden);
   toolbar.style.setProperty('--read',100*index/(parts.length-1)+'%');
  }
  update();
@@ -1629,7 +1632,8 @@ function actions(){
   if(location.hash==='#settings'||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
   settingsVisit=captureVisit(location.hash||'#home');
  };
- options.replaceChildren(change,settingsLink);
+ if(location.hash==='#settings')options.replaceChildren(change);
+ else options.replaceChildren(change,settingsLink);
 }
 $('actions').onclick=()=>{
  if(!$('options').hidden)return closeActions();
@@ -1939,7 +1943,7 @@ function calculator(m,id,fromDuty=false){
  const meter=append(h('div',null,'score-meter'),append(h('div',null,'score-values'),status),progress);
  // Keep the same four controls as the native form, also when the result is unavailable.
  const head=append(h('div',null,'toolbar score-tools'),fromDuty?dutyBack():backLink(t('Калькулятори','Calculators'),'#calculators'),
-  append(h('div',null,'score-progress'),meter,jump),star(id,c.title),reset);
+  append(h('div',null,'score-progress'),meter,jump),reset,star(id,c.title));
  const heading=h('h1',c.title);
  heading.tabIndex=-1;
  const title=append(h('div',null,'tool-intro'),append(h('span',null,'tool-icon'),image(iconMap[id])),
@@ -2151,12 +2155,12 @@ for(const region of [$('nav'),document.querySelector('header')]){
 // Correct obscured text fields on focus or resize, never while the user scrolls.
 let fieldFrame=0;
 function protectField(){
- if(fieldFrame||!document.activeElement?.matches('main input:is([type=search],[type=text],[type=date]),.score-form select'))return;
+ if(fieldFrame||!document.activeElement?.matches('main input:is([type=search],[type=text],[type=date],[type=time],[type=number]),main select'))return;
  fieldFrame=requestAnimationFrame(()=>{
   fieldFrame=0;
   const field=document.activeElement,view=window.visualViewport;
-  if(!field?.matches('main input,.score-form select') || (view?.scale||1)>1.01)return;
-  const head=document.querySelector('.score-tools')||document.querySelector('header');
+  if(!field?.matches('main input,main select') || (view?.scale||1)>1.01)return;
+  const head=document.querySelector('.score-tools,.rx-compact')||document.querySelector('header');
   const top=Math.max(view?.offsetTop||0,head.getBoundingClientRect().bottom)+8;
   const bottom=Math.min($('nav').getBoundingClientRect().top,
     (view?.offsetTop||0)+(view?.height||innerHeight))-8;
@@ -2205,11 +2209,29 @@ function resumeVisit(visit){
 }
 
 // Retain only the referring resource and list offset, never form values or search text.
-let returnTo=null,relatedVisit=null,medVisit=null,medList=null;
+let returnTo=null,relatedVisit=null,medVisit=null,medList=null,pendingRoute=null;
+const rxDetail=hash=>/^#meds\/(d|p|t)\//.test(hash);
+const medicPath=hash=>/^#meds(\/[a-z0-9-]+){0,3}$/.test(hash);
+const articlePath=hash=>/^#(?:duty\/)?article\/[a-z0-9-]+$/.test(hash);
 document.addEventListener('click',e=>{
  const link=e.target.closest('main a[href^="#"]');
  if(!link || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)return;
  const source=location.hash||'#home';
+ if(source===link.hash)return;
+ // Consume an actual visit on Back, so the browser's Back button cannot
+ // reopen the detail just dismissed. Keep only internal route IDs and geometry.
+ if(link.matches('.rx-back,.back-link')){
+  if(history.state?.orthoParent===link.hash){
+   e.preventDefault();history.back();
+  }
+  return;
+ }
+ if(medicPath(source)||articlePath(source)||['#home','#saved','#library','#calculators','#duty','#atlas'].includes(source)){
+  pendingRoute={from:source,to:link.hash};
+  if(medicPath(source)){
+   history.replaceState({...history.state,rxY:scrollY},'');
+  }
+ }
  if(link.hash.startsWith('#meds/')){
   if(source==='#home'||source.startsWith('#article/')||source.startsWith('#duty/article/')){
    medVisit={source,detail:link.hash,visit:captureVisit(source)};
@@ -2234,6 +2256,7 @@ function render(){
  const fromDuty=hash.startsWith('duty/');
  const route=fromDuty?hash.slice(5):hash;
  m.querySelector('dialog[open]')?.close();
+ globalThis.MedicationReader?.leave?.();
  m.replaceChildren();
  if(route!=='settings'||!settingsVisit){
   if(!route.startsWith('calc/'))resetCalculator();
@@ -2242,7 +2265,7 @@ function render(){
  const page=route.startsWith('procedure/')?'procedure':route.startsWith('meds/')?'meds':route.startsWith('atlas/')?'atlas':route.startsWith('calc/')?'calculators':route.startsWith('article/')?'library':route;
  m.dataset.view=route.startsWith('article/')?'reader':route.startsWith('calc/')?'tool':route.startsWith('atlas/')?'classification':page;
  if(page!=='saved'&&page!=='settings')removedBookmark=null;
- resetDock(m.dataset.view==='reader'||m.dataset.view==='tool');
+ resetDock(m.dataset.view==='reader'||m.dataset.view==='tool'||rxDetail(location.hash));
  nav(fromDuty||['procedure','atlas','duty','exam','library'].includes(page)?'home':page);
  document.querySelector('.skip').textContent=t('До вмісту','Skip to content');
  $('language').textContent=lang==='uk'?'UA':'EN';
@@ -2263,13 +2286,13 @@ function render(){
  topShortcut();
  if(page==='meds'){
   const back=m.querySelector('a.rx-back');
-  if(back&&medList?.detail===location.hash){
-   back.href=medList.source;
-   back.textContent='← '+(medList.source==='#meds/tools'?t('Розрахунки','Calculators'):medList.source==='#meds/protocols'?t('Протоколи','Protocols'):t('Медикаменти','Medications'));
-  }else if(back&&medVisit?.detail===location.hash){
-   back.href=medVisit.source;
-   back.textContent='← '+(medVisit.source==='#home'?t('Головна','Home'):t('До статті','Back to guide'));
+  const parent=history.state?.orthoParent;
+  if(back){
+   if(medicPath(parent)||articlePath(parent)||parent==='#home'||parent==='#saved')back.href=parent;
+   else if(medList?.detail===location.hash)back.href=medList.source;
+   else if(medVisit?.detail===location.hash)back.href=medVisit.source;
   }
+  MedicationReader.navigation(m,lang);
  }
  if(relatedVisit?.detail===location.hash){
   const back=m.querySelector('.toolbar .back-link,.section-heading .back-link');
@@ -2311,6 +2334,10 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
 window.addEventListener('hashchange',event=>{
  recordPosition();
  const from=new URL(event.oldURL).hash||'#home',to=location.hash||'#home';
+ if(pendingRoute?.from===from&&pendingRoute.to===to){
+  history.replaceState({...history.state,orthoParent:from},'');
+ }
+ pendingRoute=null;
  if(to==='#settings'){
   // Forward navigation can also re-enter settings without clicking its menu link.
   if(!settingsVisit && from!==to)settingsVisit=captureVisit(from);
@@ -2324,7 +2351,8 @@ window.addEventListener('hashchange',event=>{
   const restoring=returnTo && (visit?.source||from)===returnTo.detail && to===returnTo.source;
   const restoreMed=medVisit?.source===to&&medVisit.detail===(visit?.source||from)?medVisit.visit:null;
   const restoreList=medList?.source===to&&medList.detail===(visit?.source||from);
-  const offset=restoring?returnTo.offset:restoreList?medList.offset:0;
+  const offset=restoring?returnTo.offset:restoreList?medList.offset:
+   medicPath(to)&&Number.isFinite(history.state?.rxY)?history.state.rxY:0;
   if(!to.startsWith('#meds')){medVisit=null;medList=null}
   if(restoreList)medList=null;
   const linked=relatedVisit?.detail===to;
@@ -2337,7 +2365,10 @@ window.addEventListener('hashchange',event=>{
   if(resuming)resumeVisit(visit);
   else if(restoreMed)resumeVisit(restoreMed);
   else if(readerVisit)resumeVisit(readerVisit);
-  else if(!restoreReading())window.scrollTo(0,offset);
+  else if(!restoreReading()){
+   window.scrollTo(0,offset);
+   lastY=scrollY;travel=0;
+  }
   topShortcut();
  }
  $('main').focus({preventScroll:true});

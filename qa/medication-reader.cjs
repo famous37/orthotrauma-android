@@ -141,7 +141,7 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   await l('.rx-primary').tap();
   assert.match(await l('output').textContent(),/Wells · 1/);
   await l('.rx-back').tap();
-  await l(native?'.rx-back[href="#meds/ortho"]':'.rx-actions a[href="#meds/ortho"]').tap();
+  await l('.rx-back[href="#meds/ortho"]').tap();
   await l('a[href="#meds/p/vte-treatment/ortho"]').tap();
   await l('.rx-actions button').tap();
   await l('a[href="#meds/d/rivaroxaban/vte-treatment"]').tap();
@@ -154,7 +154,7 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   assert.doesNotMatch(treatment,/10 (мг|mg)/);
   await captureOrtho('treatment');
   await l('.rx-back').tap();
-  await l(native?'.rx-back[href="#meds/ortho"]':'.rx-actions a[href="#meds/ortho"]').tap();
+  await l('.rx-back[href="#meds/ortho"]').tap();
   await l('.rx-sections button').first().tap();
   await l('a[href="#meds/p/compartment/ortho"]').tap();
   await l('.rx-view-map').tap();
@@ -176,7 +176,7 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   assert.match(await l('.rx-regimen').textContent(),/6 .*12 .*3 .*6 .*24/);
   await l('.rx-back').tap();
   await l('.rx-steps').waitFor();
-  await l(native?'.rx-back[href="#meds/diabetes"]':'.rx-actions a[href="#meds/diabetes"]').tap();
+  await l('.rx-back[href="#meds/diabetes"]').tap();
   await l('.rx-diabetes').waitFor();
   await l('a[href="#meds/p/dfi/diabetes"]').tap();
   await l('.rx-actions button').waitFor();
@@ -283,6 +283,16 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   assert.ok(await l('.rx-map img').evaluate(img=>img.naturalWidth>0));
   await l('a[href^="#meds/d/cefazolin"]').first().tap();
   await l('.rx-pin').tap();
+  assert.equal(await l('.rx-heading .rx-pin').count(),1);
+  assert.equal(await l('.rx-heading .rx-back').count(),1);
+  assert.equal(await l('.rx-heading h1').count(),1);
+  await page.evaluate(()=>scrollBy(0,600));
+  await l('.rx-compact').waitFor();
+  assert.equal(await l('.rx-back').count(),1);
+  assert.equal(await l('.rx-pin').count(),1);
+  if(!native)await page.waitForSelector('body.dock-away');
+  await page.evaluate(()=>scrollTo(0,0));
+  await l('.rx-compact').waitFor({state:'detached'});
   await l('[name=scale]').selectOption('years');
   await l('[name=age]').fill('7');
   await l('[name=kg]').fill('24,5');

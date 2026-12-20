@@ -4,7 +4,7 @@ html{
  color-scheme:light;font:100%/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
  --bg:#f4f7fa;--surface:#fff;--panel:#e7eff4;--tint:#edf5f5;--text:#12283b;--muted:#476174;
  --accent:#006c67;--highlight:#dcf3ee;--danger:#a42c35;--line:#728d9c;--card-edge:#d9e4eb;
- --glass:rgba(255,255,255,.86);--rim:rgba(27,60,89,.13);--active:var(--highlight);--ink:var(--accent);
+ --glass:rgba(255,255,255,.74);--rim:rgba(27,60,89,.13);--active:var(--highlight);--ink:var(--accent);
  --lift:0 5px 18px #102d4810,0 1px 4px #102d480c;--shadow:0 1px 3px #102d4809;
  --card-ink:var(--accent);--radius:16px;--field-radius:14px;--gutter:clamp(12px,4.1vw,18px);--target:48px;
  --safe-left:env(safe-area-inset-left,0px);--safe-right:env(safe-area-inset-right,0px);
@@ -15,7 +15,7 @@ html{
 html[data-theme=dark],html[data-theme=amoled]{
  color-scheme:dark;--bg:#0c1721;--surface:#142531;--panel:#1d3342;--tint:#18383c;--text:#eef5fa;--muted:#b3c8d7;
  --accent:#72dcce;--highlight:#16443f;--line:#64889a;--card-edge:#2e4655;--danger:#ffb4af;
- --glass:rgba(22,41,55,.88);--rim:rgba(211,234,250,.15);
+ --glass:rgba(22,41,55,.78);--rim:rgba(211,234,250,.15);
  --lift:0 5px 20px #0003;--shadow:none;
 }
 html[data-theme=amoled]{
@@ -101,7 +101,7 @@ body{background:white;color:black}
 }
 /* Offline reading, shortcuts and longitudinal scores */
 html{scroll-padding:calc(var(--bar-top) + 8px) var(--right) var(--bottom-clear) var(--left)}
-html:has(main:is([data-view=reader],[data-view=tool])){scroll-padding-top:calc(var(--bar-top) + 68px)}
+html:has(main:is([data-view=reader],[data-view=tool]),main .rx-detail){scroll-padding-top:calc(var(--bar-top) + 68px)}
 html:has(body.dock-away){scroll-padding-top:calc(var(--safe-top) + 68px);scroll-padding-bottom:calc(12px + var(--safe-bottom))}
 main,fieldset,.row>span:not(.glyph,.icon-well),.unit input{min-width:0;overflow-wrap:anywhere}
 input::placeholder{color:var(--muted);opacity:1}
@@ -360,7 +360,9 @@ body:has(.study-viewer[open]){overflow:hidden}
 .reader-tools .back-link,.reader-tools button:last-child{font-size:0;gap:0}
 .reader-tools .glyph{width:23px;height:23px}
 .reader-tools .reader-move:nth-child(2) .glyph{transform:rotate(180deg)}
-.reader-tools .reader-move:disabled{opacity:.3}
+.reader-tools .reader-move[hidden]{display:none}
+.reader-tools.first-part{grid-template-columns:var(--target) minmax(0,1fr) var(--target) var(--target)}
+.reader-tools.last-part{grid-template-columns:var(--target) var(--target) minmax(0,1fr) var(--target)}
 .reader-tools .reader-contents{background:var(--tint);font-weight:650;font-size:.89rem;line-height:1.15;gap:1px;flex-direction:column}
 .reader-count{font-size:.72rem;color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
 .reader-count:empty{display:none}
@@ -417,7 +419,7 @@ body:has(.reader-sheet[open]){overflow:hidden}
   transition:height .25s cubic-bezier(.22,.75,.25,1),opacity .21s ease;
  }
  body::after{
-  --inward:to top;
+  --inward:to top;opacity:.36;
   top:auto;bottom:0;height:calc(94px + var(--safe-bottom));
  }
  body:has(main:is([data-view=reader],[data-view=tool])):not(.dock-away)::before{height:calc(139px + var(--safe-top))}
@@ -641,12 +643,12 @@ main[data-view=tool] .result{border-radius:var(--radius);padding:16px 18px;scrol
  .dock-away header{transform:translateY(-110%);opacity:0}
  .dock-away header>*{pointer-events:none}
  .reader-tools,.score-tools{z-index:4;transition:top .25s cubic-bezier(.22,.75,.25,1);border-radius:30px;
-  background:linear-gradient(150deg,var(--gleam),transparent 42%,var(--glint)),color-mix(in srgb,var(--surface) 91%,transparent);box-shadow:0 3px 14px #09292c17,inset 0 1px #ffffff0a}
+  background:linear-gradient(150deg,var(--gleam),transparent 42%,var(--glint)),color-mix(in srgb,var(--surface) 79%,transparent);box-shadow:0 3px 14px #09292c17,inset 0 1px #ffffff0a}
  .dock-away :is(.reader-tools,.score-tools){top:calc(4px + var(--safe-top))}
  /* No sliver of moving text between the compact toolbar and the safe edge. */
  body.dock-away main::before{
   content:"";position:fixed;z-index:3;pointer-events:none;inset:0 0 auto;
-  height:calc(4px + var(--safe-top));background:var(--bg)
+  height:calc(4px + var(--safe-top));background:linear-gradient(var(--glass),transparent)
  }
  .reader-tools.reader-jump{transition:none}
  .reader-tools .reader-contents{background:var(--highlight);color:var(--accent);border-radius:24px}
@@ -656,6 +658,12 @@ main[data-view=tool] .result{border-radius:var(--radius);padding:16px 18px;scrol
  .reader-tools button:focus-visible,.reader-tools a:focus-visible{outline-offset:-3px}
  .reader-tools::after{inset-inline:28px}
  .reader-tools button:disabled{cursor:default}
+ .reader-tools .back-link,.score-tools .back-link,.reader-tools button[aria-pressed],.score-tools button[aria-pressed]{color:var(--accent)}
+ .reader-tools button[aria-pressed=true]{background:var(--highlight)}
+ .reader-tools .reader-contents,.reader-tools .reader-move{height:48px}
+ .reader-tools,.score-tools{padding:2px;min-height:54px}
+ .dock-away :is(.reader-tools,.score-tools){box-shadow:0 2px 8px #102d4810}
+ .rx .rx-compact{z-index:4}
  .reader-tools+article h2{font-weight:650;letter-spacing:-.01em}
  .reader-tools+article .prose{line-height:1.62}
  .reader-tools+article .guide-plate{padding:clamp(12px,3.6vw,18px)}
