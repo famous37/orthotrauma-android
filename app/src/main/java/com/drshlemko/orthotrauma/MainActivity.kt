@@ -86,14 +86,25 @@ private fun decodeSaved(raw:String?):List<SavedPage> = runCatching {
 }.getOrDefault(emptyList())
 private fun encodeSaved(items:List<SavedPage>)=JSONArray().apply{items.forEach{put(JSONObject().put("title",it.title).put("url",it.url))}}.toString()
 class MainActivity:ComponentActivity(){
- override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);enableEdgeToEdge();val session=ViewModelProvider(this)[DutySession::class.java];val browser=ViewModelProvider(this)[BrowserSession::class.java];setContent{OrthoApp(session,browser)}}
+ override fun onCreate(savedInstanceState: Bundle?) {
+  super.onCreate(savedInstanceState)
+  enableEdgeToEdge()
+  val models = ViewModelProvider(this)
+  val session = models[DutySession::class.java]
+  val browser = models[BrowserSession::class.java]
+  val references = models[ReferenceData::class.java]
+  setContent { OrthoApp(session, browser, references) }
+ }
  fun styleBars(dark:Boolean){
   enableEdgeToEdge(
    statusBarStyle=if(dark)SystemBarStyle.dark(android.graphics.Color.TRANSPARENT) else SystemBarStyle.light(android.graphics.Color.TRANSPARENT,android.graphics.Color.TRANSPARENT),
    navigationBarStyle=if(dark)SystemBarStyle.dark(android.graphics.Color.TRANSPARENT) else SystemBarStyle.light(android.graphics.Color.TRANSPARENT,android.graphics.Color.TRANSPARENT)
   )
   if(android.os.Build.VERSION.SDK_INT>=29){
-   window.isStatusBarContrastEnforced=false
+   if (android.os.Build.VERSION.SDK_INT < 35) {
+    @Suppress("DEPRECATION")
+    window.isStatusBarContrastEnforced = false
+   }
    window.isNavigationBarContrastEnforced=false
   }
   val controller=WindowCompat.getInsetsController(window,window.decorView)
@@ -123,7 +134,7 @@ private val sections=listOf(
  Section("Інтерактивні тести","Interactive Tests","p/blog-page_19.html",R.drawable.nav_quiz)
 )
 @OptIn(ExperimentalMaterial3Api::class,ExperimentalLayoutApi::class)
-@Composable private fun OrthoApp(session: DutySession, browserSession: BrowserSession){
+@Composable private fun OrthoApp(session: DutySession, browserSession: BrowserSession, references: ReferenceData){
  val context=LocalContext.current
  val prefs=remember{context.getSharedPreferences("ortho_settings",Context.MODE_PRIVATE)}
  val sys=LocalConfiguration.current.locales[0].language
@@ -140,17 +151,17 @@ private val sections=listOf(
  var settingsOrigin by rememberSaveable { mutableStateOf("home") }
  var webQuery by rememberSaveable { mutableStateOf("") }
  var query by rememberSaveable{mutableStateOf("")}
- var library by remember { mutableStateOf<List<LibraryItem>?>(null) }
- var duty by remember { mutableStateOf<DutyConfig?>(null) }
+ var reference by remember(references) { mutableStateOf(references.library.loadedOrNull()) }
+ val library = reference?.entries
+ val duty = reference?.duty
  val dutyState = rememberLazyListState()
  val examState = rememberLazyListState()
  var dutyQuery by remember { mutableStateOf("") }
  var libraryFailed by remember { mutableStateOf(false) }
- LaunchedEffect(Unit) {
+ LaunchedEffect(references) {
+  if (reference != null) return@LaunchedEffect
   try {
-   val loaded = withContext(Dispatchers.IO) { loadLibrary(context.applicationContext) }
-   library = loaded.entries
-   duty = loaded.duty
+   reference = withContext(Dispatchers.IO) { references.library.value }
   } catch (cancelled: CancellationException) { throw cancelled }
   catch (_: Exception) { libraryFailed = true }
  }
@@ -732,7 +743,7 @@ private val sections=listOf(
     }
    }
   } else if(page=="atlas") {
-   AtlasScreen(lang, padding, ::back, initialSystem, favoriteIds, ::toggleFavorite) {
+   AtlasScreen(references, lang, padding, ::back, initialSystem, favoriteIds, ::toggleFavorite) {
     context.openExternal(it)
    }
   } else if(page=="duty" || page=="exam") {

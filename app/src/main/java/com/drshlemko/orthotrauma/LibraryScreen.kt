@@ -193,6 +193,7 @@ internal data class LibraryItem(
     val index: String,
     val guide: Guide? = null
 ) {
+    val titleIndex = normalizeLibraryText(title.both())
     val atlasId get() = key.takeIf { it.startsWith("atlas:") }?.substringAfter(':')
     val icon get() = when {
         atlasId != null -> R.drawable.ic_atlas
@@ -221,12 +222,12 @@ internal fun List<LibraryItem>.matching(query: String): List<LibraryItem> {
     val normalized = normalizeLibraryText(query)
     if (normalized.isEmpty()) return emptyList()
     val words = xrayPattern.replace(normalized, "xray").split(' ').distinct()
+    val exactKey = query.trim()
     return filter { entry -> words.all { entry.index.contains(it) } }
         .sortedBy { entry ->
-            val title = normalizeLibraryText(entry.title.both())
             when {
-                entry.key.equals(query.trim(), ignoreCase = true) -> 0
-                words.all { title.contains(it) } -> 1
+                entry.key.equals(exactKey, ignoreCase = true) -> 0
+                words.all { entry.titleIndex.contains(it) } -> 1
                 entry.guide == null -> 2
                 else -> 3
             }

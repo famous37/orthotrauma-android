@@ -55,7 +55,7 @@ internal class BrowserLoadState {
     }
 
     fun dispose() {
-        script?.remove()
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) script?.remove()
         script = null
     }
 }

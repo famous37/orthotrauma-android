@@ -278,6 +278,7 @@ private fun ExamHistory(
     }
 }
 
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
 internal fun ExamScreen(
     config: DutyConfig, session: DutySession, lang: String, insets: PaddingValues,
@@ -319,11 +320,12 @@ internal fun ExamScreen(
     val recording = !reviewing && current != null && region != null && session.stage != null
     val stageIndex = if (session.history.isEmpty()) 4 else 5
     val density = androidx.compose.ui.platform.LocalDensity.current
-    val available = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp.dp -
+    val window = androidx.compose.ui.platform.LocalWindowInfo.current.containerSize
+    val available = with(density) { window.height.toDp() } -
         insets.calculateTopPadding() - insets.calculateBottomPadding()
     val inlineSave = available < 340.dp || density.fontScale * type.bodyLarge.fontSize.value > 21f
     val recordPanel: @Composable () -> Unit = {
-        if (recording && current != null && region != null) {
+        if (recording) {
             Column(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
                 Text(current.text.get(lang) + " · " + region.choice.text.get(lang) + " · " +
                     t("Заповнено", "Recorded") + " $count/$expected", style = type.bodySmall)

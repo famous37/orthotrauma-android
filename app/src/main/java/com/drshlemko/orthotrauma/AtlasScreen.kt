@@ -15,7 +15,6 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.heading
@@ -27,8 +26,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 
-private data class AtlasRegion(val id: String, val title: LibraryText, val icon: Int)
-private data class AtlasSystem(
+internal data class AtlasRegion(val id: String, val title: LibraryText, val icon: Int)
+internal data class AtlasSystem(
     val id: String, val population: String, val region: AtlasRegion, val name: String,
     val title: LibraryText, val scope: LibraryText, val imaging: LibraryText,
     val pitfall: LibraryText, val safety: LibraryText,
@@ -63,7 +62,7 @@ internal fun atlasPath(
     return AtlasPath(answers, steps[node], results[node])
 }
 
-private fun parseAtlas(root: JSONObject): List<AtlasSystem> {
+internal fun parseAtlas(root: JSONObject): List<AtlasSystem> {
     val regions = root.getJSONArray("regions").mapObjects {
         val id = it.getString("id")
         val icon = when (id) {
@@ -111,18 +110,15 @@ private fun populationLabel(value: String, lang: String) = when (value) {
 
 @Composable
 internal fun AtlasScreen(
-    lang: String, insets: PaddingValues, onBack: () -> Unit,
+    references: ReferenceData, lang: String, insets: PaddingValues, onBack: () -> Unit,
     initialSystemId: String? = null, favoriteIds: Set<String> = emptySet(),
     onFavorite: (String) -> Unit = {}, onSource: (String) -> Unit
 ) {
-    val context = LocalContext.current.applicationContext
-    var catalog by remember { mutableStateOf<List<AtlasSystem>?>(null) }
-    LaunchedEffect(context) {
+    var catalog by remember(references) { mutableStateOf(references.atlas.loadedOrNull()) }
+    LaunchedEffect(references) {
+        if (catalog != null) return@LaunchedEffect
         catalog = try {
-            withContext(Dispatchers.IO) {
-                val raw = context.assets.open("atlas.json").bufferedReader(Charsets.UTF_8).use { it.readText() }
-                parseAtlas(JSONObject(raw))
-            }
+            withContext(Dispatchers.IO) { references.atlas.value }
         } catch (cancelled: CancellationException) { throw cancelled }
         catch (_: Exception) { emptyList() }
     }
@@ -131,7 +127,7 @@ internal fun AtlasScreen(
     var region by rememberSaveable { mutableStateOf("") }
     var query by remember { mutableStateOf("") }
     var currentId by rememberSaveable(initialSystemId) { mutableStateOf(initialSystemId.orEmpty()) }
-    var path by rememberSaveable(currentId) { mutableStateOf(arrayListOf<Int>()) }
+    var path by rememberSaveable(currentId) { mutableStateOf<List<Int>>(arrayListOf()) }
     val directoryState = rememberLazyListState()
     val prefix = path
     val systems = catalog

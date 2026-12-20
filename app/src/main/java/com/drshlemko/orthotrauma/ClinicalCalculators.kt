@@ -278,7 +278,7 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
    if(matchingIds.isEmpty())item{Text(t("Нічого не знайдено","No matches"),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}
   }
  }else key(calc.id){
-  var values by rememberSaveable{mutableStateOf(ArrayList(List(calc.fields.size){""}))}
+  var values by rememberSaveable{mutableStateOf<List<String>>(ArrayList(List(calc.fields.size){""}))}
   // A reference exam belongs only to this comparison, never to saved state or bookmarks.
   var rustBaseline by remember { mutableStateOf<List<String>?>(null) }
   var resetEpoch by rememberSaveable{mutableIntStateOf(0)}
