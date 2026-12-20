@@ -31,7 +31,10 @@ async function exercise(browser,lang,theme){
   await q(selector).first().waitFor();
  };
  const snap=async name=>{
-  const report=await page.evaluate(()=>{
+  const report=await page.evaluate(async()=>{
+   await new Promise(requestAnimationFrame);
+   await Promise.all(document.getAnimations().filter(a=>a.effect.getTiming().iterations!==Infinity)
+    .map(a=>a.finished.catch(()=>{})));
    const size=el=>({width:el.offsetWidth,height:el.offsetHeight,left:el.offsetLeft,right:el.offsetLeft+el.offsetWidth});
    const nav=[...document.querySelectorAll('nav a,nav button:not([hidden])')].map(size);
    return {overflow:document.documentElement.scrollWidth-innerWidth,
@@ -52,7 +55,9 @@ async function exercise(browser,lang,theme){
  await snap('pins');
  await q('a[href="#calc/abi"]').click();
  const inputs=q('.score-form input');
+ await inputs.first().waitFor();
  const before=await value('recent');
+ assert.deepEqual(before,['abi'],'only the tool ID belongs to this visit');
  for(const [i,v] of ['115','105','120','125'].entries()){
   await inputs.nth(i).fill(v);
   if(i===3)assert.equal(await inputs.nth(i).getAttribute('enterkeyhint'),'done');
@@ -103,10 +108,10 @@ async function exercise(browser,lang,theme){
  await q('.study-viewer').waitFor({state:'detached'});
  await page.setViewportSize({width:390,height:844});
  await page.evaluate(()=>document.querySelectorAll('article > h2')[4].scrollIntoView());
- await page.waitForFunction(()=>scrollY>500);
+ await page.waitForFunction(()=>scrollY>500&&document.body.classList.contains('dock-away'));
  await page.evaluate(()=>scrollBy(0,-160));
  await page.waitForSelector('body:not(.dock-away)');
- await page.waitForTimeout(370);
+ await page.waitForFunction(()=>document.querySelector('.reader-tools').getBoundingClientRect().top>=69);
  const y=await page.evaluate(()=>scrollY);
  await route('home','.continue-guide');
  assert.ok((await value('recent')).includes('atlas:wrist'));
@@ -130,6 +135,7 @@ async function exercise(browser,lang,theme){
  await page.waitForTimeout(260);
  await snap('hand');
  await q('#nav a[href="#calculators"]').click();
+ await q('[data-tool-pin=abi]').waitFor();
  assert.equal(await page.evaluate(()=>vibrations.length),0);
  await route('settings','#feedback');
  await q('#feedback').check();
