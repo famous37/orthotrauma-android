@@ -19,6 +19,44 @@ document.addEventListener('click',event=>{
  history.replaceState({...history.state,offset:scrollY},'');
  pending={from:location.hash,to:link.hash};
 });
+// Paths match the 24 dp Android vector resources.
+const vectors={
+ back:'M20.5 12H3.5M11 4.5L3.5 12L11 19.5',
+ search:'M3 10.5A7.5 7.5 0 1 1 18 10.5A7.5 7.5 0 1 1 3 10.5ZM15.9 15.9L21 21',
+ bookmark:'M5 5.5Q5 2.8 7.7 2.8H16.3Q19 2.8 19 5.5V20Q19 21.7 17.6 20.8L12 17.1L6.4 20.8Q5 21.7 5 20Z'
+};
+function glyph(name){
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');
+ svg.setAttribute('viewBox','0 0 24 24');
+ svg.setAttribute('aria-hidden','true');
+ svg.classList.add('native-icon');
+ path.setAttribute('d',vectors[name]);svg.append(path);return svg;
+}
+function directory(host,lang){
+ const root=host.firstElementChild,back=root.querySelector('.rx-back'),title=root.querySelector('h1');
+ const line=back.closest('.rx-line'),heading=document.createElement('header');
+ heading.className='native-heading';
+ back.setAttribute('aria-label',lang==='uk'?'Назад':'Back');
+ back.replaceChildren(glyph('back'));
+ heading.append(back,title);
+ const pin=root.querySelector('.rx-pin');
+ if(pin){
+  const sync=()=>pin.replaceChildren(glyph('bookmark'));
+  sync();pin.addEventListener('click',sync);heading.append(pin);
+ }
+ if(line&&!line.childElementCount)line.remove();
+ root.prepend(heading);
+ const search=root.querySelector(':scope > input[type=search]');
+ if(search){
+  const field=document.createElement('div');
+  field.className='native-search';search.before(field);
+  field.append(glyph('search'),search);
+  const filter=root.querySelector('.rx-filter button');
+  if(!filter)return;
+  filter.textContent=filter.textContent.replace(/^★\s*/,'');
+  filter.prepend(glyph('bookmark'));
+ }
+}
 function paintMeds(change){
  const host=document.getElementById('rx'),lang=document.documentElement.lang;
  MedicationReader.paint(host,lang,
@@ -27,16 +65,16 @@ function paintMeds(change){
   history.replaceState({parent:pending.from},'');
  }
  pending=null;
- const back=host.querySelector('a.rx-back');
- if(back&&entry&&entry!=='meds'&&location.hash==='#'+entry){
-  const article=prefs.get('from')==='article';
-  back.href='/exit';
-  if(article)back.textContent=lang==='uk'?'← До статті':'← Back to guide';
-  else back.textContent=lang==='uk'?'← Назад':'← Back';
- }else if(back&&history.state?.parent){
-  back.href=history.state.parent;
-  back.textContent=lang==='uk'?'← Назад':'← Back';
+ const back=host.querySelector('.rx-back');
+ if(location.hash==='#'+entry){
+  back.onclick=event=>{event.preventDefault();location.assign('/exit')};
+ }else if(history.state?.parent){
   back.onclick=event=>{event.preventDefault();history.back()};
+ }
+ directory(host,lang);
+ if(change && prefs.get('motion')!=='0' && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+  host.firstElementChild.animate([{opacity:.72,transform:'translateY(6px)'},{opacity:1,transform:'none'}],
+   {duration:180,easing:'cubic-bezier(0,0,.2,1)'});
  }
  window.scrollTo(0,history.state?.offset||0);
 }

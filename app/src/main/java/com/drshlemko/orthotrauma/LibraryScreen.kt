@@ -630,9 +630,7 @@ internal fun OfflineReader(
     }
     ReadingLayout(insets, bars, edge, toolbar = {
         val backButton: @Composable () -> Unit = {
-            IconButton(onClick = onBack) {
-                OrthoIcon(R.drawable.ic_back, if (uk) "Назад" else "Back")
-            }
+            OrthoBack(lang, onBack, embedded = true)
         }
         val previous: @Composable () -> Unit = {
             IconButton(onClick = { jump(current - 1) }, enabled = current > 0) {

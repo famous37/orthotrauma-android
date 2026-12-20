@@ -129,7 +129,8 @@ internal fun MedicationScreen(navigation: MedicationNavigation, lang: String, pa
                         }
                     }
                     // Only the originating screen and internal catalogue identifiers cross the boundary.
-                    loadUrl("https://$MED_HOST${MED_PATH}index.html?lang=$lang&theme=$palette&entry=$entry&from=$origin&top=$top&bottom=$bottom#${safeMedicationRoute(route)}")
+                    val motion = if (android.animation.ValueAnimator.areAnimatorsEnabled()) 1 else 0
+                    loadUrl("https://$MED_HOST${MED_PATH}index.html?lang=$lang&theme=$palette&entry=$entry&from=$origin&motion=$motion&top=$top&bottom=$bottom#${safeMedicationRoute(route)}")
                 }
             }, onRelease = {
                 navigation.detach(it)

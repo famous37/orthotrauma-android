@@ -361,7 +361,7 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
    val showCount=with(density) { room >= countWidth.toDp() && countStyle.lineHeight.toDp() <= 36.dp }
    ReadingLayout(insets,bars,edge,toolbar={
     ReadingPanels(edge,leading={
-     IconButton(onClick=onDirectBack){OrthoIcon(R.drawable.ic_back,t("Назад","Back"))}
+     OrthoBack(lang, onDirectBack, embedded = true)
      Column(Modifier.weight(1f).padding(horizontal=6.dp).semantics(mergeDescendants=true) {
       contentDescription=calc.title+" · "+count
      },verticalArrangement=Arrangement.spacedBy(4.dp)){

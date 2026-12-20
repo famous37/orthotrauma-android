@@ -1,5 +1,11 @@
 package com.drshlemko.orthotrauma
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardActions
@@ -169,20 +175,43 @@ internal fun OrthoCard(
     }
 }
 
+/** Animate only the incoming layer. The previous WebView and its BackHandler
+ * are disposed immediately, even when destinations change rapidly. */
+@Composable
+internal fun Modifier.screenEntrance(destination: Any?): Modifier {
+    val progress = remember(destination) {
+        Animatable(if (android.animation.ValueAnimator.areAnimatorsEnabled()) 0f else 1f)
+    }
+    LaunchedEffect(progress) {
+        if (progress.value < 1f) progress.animateTo(1f, tween(180, easing = LinearOutSlowInEasing))
+    }
+    return graphicsLayer {
+        val remaining = 1f - progress.value
+        alpha = 1f - .28f * remaining
+        translationY = 6.dp.toPx() * remaining
+    }
+}
+
+@Composable
+internal fun OrthoBack(lang: String, back: () -> Unit, embedded: Boolean = false) {
+    val colors = MaterialTheme.colorScheme
+    Surface(onClick = back, shape = RoundedCornerShape(50),
+        modifier = Modifier.size(OrthoUi.TouchTarget),
+        color = if (embedded) Color.Transparent else colors.surface,
+        border = if (embedded) null else BorderStroke(1.dp, colors.outlineVariant)) {
+        Box(contentAlignment = Alignment.Center) {
+            OrthoIcon(R.drawable.ic_back, if (lang == "uk") "Назад" else "Back", tint = colors.primary)
+        }
+    }
+}
+
 @Composable
 internal fun DirectoryHeading(
     title: String, lang: String, back: () -> Unit, action: (@Composable () -> Unit)? = null
 ) {
-    val colors = MaterialTheme.colorScheme
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        Surface(onClick = back, shape = RoundedCornerShape(50),
-            modifier = Modifier.size(OrthoUi.TouchTarget), color = colors.surface,
-            border = BorderStroke(1.dp, colors.outlineVariant)) {
-            Box(contentAlignment = Alignment.Center) {
-                OrthoIcon(R.drawable.ic_back, if (lang == "uk") "Назад" else "Back", tint = colors.primary)
-            }
-        }
+        OrthoBack(lang, back)
         Text(title, Modifier.weight(1f).semantics { heading() },
             style = MaterialTheme.typography.headlineSmall)
         action?.invoke()

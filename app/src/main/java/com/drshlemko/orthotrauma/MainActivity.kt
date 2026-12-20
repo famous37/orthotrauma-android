@@ -518,7 +518,7 @@ private val sections=listOf(
            .semantics{contentDescription=if(lang=="uk")"Switch to English" else "Перемкнути українською"}) {
          Text(if(lang=="uk")"UA" else "EN",fontSize=minOf(15f,20f/fontScale).sp,fontWeight=FontWeight.Bold,maxLines=1)
         }
-        if(showBack)ChromeIcon(R.drawable.ic_back,t("Назад","Back")){back()}
+        if(showBack)OrthoBack(lang, ::back, embedded = true)
         if(showPin)ChromeIcon(bookmarkIcon,bookmarkLabel,tint=if(favoritePage)accent else colors.onSurface){bookmark()}
         Box {
          ChromeIcon(R.drawable.ic_more,t("Дії","Actions")){moreMenu=true}
@@ -556,7 +556,7 @@ private val sections=listOf(
      }
      if(webPage && webControls && !moreMenu) {
       val historyButtons: @Composable () -> Unit = {
-       ChromeIcon(R.drawable.ic_back,t("Назад","Back")){back()}
+       OrthoBack(lang, ::back, embedded = true)
        IconButton(onClick={historyStep(1)},enabled=canForward) {
         OrthoIcon(R.drawable.ic_forward,t("Вперед","Forward"))
        }
@@ -583,7 +583,7 @@ private val sections=listOf(
    }
   },
   bottomBar={
-   if(!immersive) key(page, canCollapse, activeTool) {
+   if(!immersive) key(canCollapse) {
     val currentList=topList.value
     val pastStart by remember(currentList) { derivedStateOf {
      currentList != null && (currentList.firstVisibleItemIndex > 0 ||
@@ -595,7 +595,7 @@ private val sections=listOf(
         keyboard?.hide()
         if(page=="web")web?.scrollTo(0,0)
         else if(page=="meds") medsNavigation.toTop()
-        else currentList?.requestScrollToItem(0)
+        else currentList?.let { list -> scope.launch { list.animateScrollToItem(0) } }
         dockVisible=true
        },
        browser={keyboard?.hide();if(page=="browser")scope.launch{browserState.animateScrollToItem(0)};page="browser"},
@@ -615,6 +615,7 @@ private val sections=listOf(
    if (page == "reading" && article == null && !libraryFailed) {
     LinearProgressIndicator(Modifier.padding(padding).fillMaxWidth())
    } else visit.SaveableStateProvider(page) {
+   Box(if (page == "atlas") Modifier.fillMaxSize() else Modifier.fillMaxSize().screenEntrance(page)) {
   if(page=="web"){
    val ownSite=isOwnWebOrigin(webUri.scheme,webUri.host)
    val overlay=ownSite&&earlyWebInsets
@@ -1109,6 +1110,7 @@ private val sections=listOf(
   }
    }
   }
+ }
  }
  if(customView!=null){
   val v=customView!!

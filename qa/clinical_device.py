@@ -216,6 +216,24 @@ def run():
     wait_for("home after medication reader", lambda n: find(n, "Клінічна практика") is not None
              or find(n, "Протоколи й дози") is not None)
     snapshot("10-home-return-uk")
+    # Exercise the main destinations with the system animator enabled.
+    bounds = []
+    for label, title, name in [
+        ("Браузер", "Браузер", "10a-browser"),
+        ("Обране", "Обране", "10b-saved"),
+        ("Шкали й калькулятори", "Клінічні калькулятори", "10c-calculators")
+    ]:
+        click(find(frame(), label, attr="content-desc"))
+        nodes = wait_for(name, lambda n: find(n, title, attr="text") is not None
+                         and find(n, "Назад", attr="content-desc") is not None)
+        snapshot(name)
+        arrow = find(nodes, "Назад", attr="content-desc")
+        bounds.append(rect(arrow))
+        click(arrow)
+        wait_for("home via arrow", lambda n: find(n, "Клінічна практика") is not None
+                 or find(n, "Протоколи й дози") is not None)
+    assert len(set(bounds)) == 1, bounds
+    print("PASS directory arrows", bounds, flush=True)
     shell("cmd", "uimode", "night", "yes")
     time.sleep(1.5)
     nodes = wait_for("dark home with language and bottom bar", lambda n:

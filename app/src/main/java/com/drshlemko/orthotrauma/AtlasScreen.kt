@@ -143,12 +143,12 @@ internal fun AtlasScreen(
     }
     BackHandler { back() }
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-        val frame = Modifier.widthIn(max = OrthoUi.ContentWidth).fillMaxSize()
+        val frame = Modifier.widthIn(max = OrthoUi.ContentWidth).fillMaxSize().screenEntrance(currentId to path)
         when {
             systems == null -> LinearProgressIndicator(Modifier.padding(insets).fillMaxWidth())
             systems.isEmpty() -> Column(frame.padding(insets).padding(20.dp)) {
                 Text(lang.atlasText("Не вдалося відкрити атлас.", "Unable to open the atlas."))
-                TextButton(onClick = onBack) { Text(lang.atlasText("Назад", "Back")) }
+                OrthoBack(lang, onBack)
             }
             current != null -> key(current.id, path) {
                 AtlasGuide(current, lang, frame, insets, atlasPath(current.steps, current.results, path),
@@ -298,28 +298,18 @@ private fun AtlasGuide(
     LaunchedEffect(system.id) { access.visit("atlas:" + system.id) }
     val state = rememberLazyListState()
     TrackList(state)
-    LazyColumn(modifier, state = state, contentPadding = OrthoScrollPadding(insets, topGap = 4.dp),
+    LazyColumn(modifier, state = state, contentPadding = OrthoScrollPadding(insets),
         verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                TextButton(onClick = onBack, contentPadding = PaddingValues(4.dp)) {
-                    OrthoIcon(R.drawable.ic_back, null)
-                    Text(t("Назад", "Back"))
-                }
-                Spacer(Modifier.weight(1f))
-                TextButton(onClick = onClose, contentPadding = PaddingValues(4.dp)) {
-                    Text(t("До атласу", "Atlas"))
-                }
+            DirectoryHeading(system.name, lang, onBack) {
                 FavoriteButton(system.name, favorite, lang, onFavorite)
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
-                OrthoIcon(system.region.icon, null, tint = colors.primary, size = 36.dp)
+                OrthoIcon(system.region.icon, null, tint = colors.primary)
                 Spacer(Modifier.width(10.dp))
-                Column {
-                    Text(system.name, Modifier.semantics { heading() }, style = type.headlineSmall)
-                    Text(populationLabel(system.population, lang) + " · " + system.title.get(lang),
-                        style = type.bodySmall, color = colors.onSurfaceVariant)
-                }
+                Text(populationLabel(system.population, lang) + " · " + system.title.get(lang),
+                    Modifier.weight(1f), style = type.bodySmall, color = colors.onSurfaceVariant)
+                TextButton(onClick = onClose) { Text(t("До атласу", "Atlas")) }
             }
         }
         if (step != null) {

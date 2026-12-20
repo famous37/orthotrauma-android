@@ -361,7 +361,9 @@ internal fun FloatingDock(
         contentAlignment = Alignment.Center
     ) {
         val pulse = LocalPulse.current
-        val width = ((maxWidth + 24.dp) * .72f).coerceIn(if (showTop) 306.dp else 262.dp, 360.dp).coerceAtMost(maxWidth)
+        val narrowDock = maxWidth < 306.dp
+        val topFraction by animateFloatAsState(if (showTop) 1f else 0f, tween(180), label = "scroll action")
+        val width = ((maxWidth + 24.dp) * .72f).coerceIn(262.dp + 44.dp * topFraction, 360.dp).coerceAtMost(maxWidth)
         if (gone) {
             Spacer(Modifier.height(OrthoUi.DockHeight))
             return@BoxWithConstraints
@@ -374,7 +376,7 @@ internal fun FloatingDock(
             scaleY = scaleX
         }) {
             HandedRow(Modifier.fillMaxSize().padding(4.dp).selectableGroup(),
-                arrangement = Arrangement.spacedBy(if (showTop && width < 306.dp) 0.dp else 2.dp)) {
+                arrangement = Arrangement.spacedBy(if (narrowDock) 0.dp else 2.dp)) {
                 @Composable
                 fun RowScope.tab(icon: Int, selectedIcon: Int, title: String, active: Boolean, action: () -> Unit) {
                     val tint = if (active) colors.primary else colors.onSurfaceVariant
@@ -401,8 +403,9 @@ internal fun FloatingDock(
                 tab(R.drawable.nav_bottom_calc, R.drawable.nav_selected_calc,
                     if (uk) "Шкали й калькулятори" else "Scores and calculators",
                     page == "calculators", tools)
-                if (showTop) {
-                    IconButton(onClick = { pulse(); toTop() }, modifier = Modifier.weight(1f).fillMaxHeight()) {
+                if (topFraction > 0f) {
+                    IconButton(onClick = { pulse(); toTop() }, enabled = showTop,
+                        modifier = Modifier.weight(topFraction).fillMaxHeight().graphicsLayer { alpha = topFraction }) {
                         OrthoIcon(R.drawable.ic_top, if (uk) "На початок" else "Back to top", tint = colors.primary)
                     }
                 }
