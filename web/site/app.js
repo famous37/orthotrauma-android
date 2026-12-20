@@ -703,7 +703,7 @@ function zoomPane(img,title){
  const observer=new ResizeObserver(()=>setZoom(zoom));
  picture.addEventListener('load',()=>setZoom(zoom),{once:true});
  observer.observe(pane);
- return {pane,resize,keydown,reset:(point=null)=>{focus=point;setZoom(1)},dispose:()=>observer.disconnect()};
+ return {pane,resize,keydown,reset:(point=focus)=>{focus=point;setZoom(1)},dispose:()=>observer.disconnect()};
 }
 function openIllustration(box,img,title,legend,markers,initial=-1){
  const viewer=h('dialog',null,'study-viewer');
@@ -812,7 +812,7 @@ function openIllustration(box,img,title,legend,markers,initial=-1){
    compare.setAttribute('aria-pressed','true');
    compare.title=t('Одне зображення','Single image');
   }
-  first.reset();
+  first.reset(null);
   compare.setAttribute('aria-label',compare.title);
  }
  viewer.addEventListener('close',()=>{first.dispose();second?.dispose();viewer.remove()},{once:true});

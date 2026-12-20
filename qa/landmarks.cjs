@@ -47,6 +47,19 @@ async function test(browser,lang,width,height,font,theme){
     await image.decode();await tick();
     ensure(toggles.length===keys.length && !marker.hidden,'initial selection');
     ensure(toggles[keys.length-1].getAttribute('aria-pressed')==='true','wrong initial marker');
+    const zoom=modal.querySelector('.study-controls button');
+    function checkZoom(x,y,label){
+     const width=image.getBoundingClientRect().width;
+     zoom.click();
+     const big=image.getBoundingClientRect(), ring=marker.getBoundingClientRect();
+     const view=modal.querySelector('.study-scroll').getBoundingClientRect();
+     ensure(Math.abs(big.width-2*width)<2,'zoom '+label);
+     const cx=ring.left+ring.width/2,cy=ring.top+ring.height/2;
+     ensure(cx>=view.left && cx<=view.right && cy>=view.top && cy<=view.bottom,'lost number at 2× '+label);
+     ensure(Math.abs(cx-big.left-big.width*x)<2 && Math.abs(cy-big.top-big.height*y)<2,'zoom alignment '+label);
+     zoom.click();
+    }
+    checkZoom(...fig.markers.at(-1),fig.id+' from article');
     for(const [j,button] of toggles.entries()){
      button.click();
      ensure(button.textContent===fig.legend[j][lang] && !marker.hidden,'label '+j);
@@ -55,15 +68,7 @@ async function test(browser,lang,width,height,font,theme){
      ensure(frame.width>0 && frame.height>0 && box.width>0,'image has no size');
      ensure(Math.abs(box.left+box.width/2-frame.left-frame.width*x)<2 &&
         Math.abs(box.top+box.height/2-frame.top-frame.height*y)<2,'incorrect position '+fig.id+' '+j);
-     const zoom=modal.querySelector('.study-controls button');
-     zoom.click();
-     const big=image.getBoundingClientRect(), ring=marker.getBoundingClientRect();
-     const view=modal.querySelector('.study-scroll').getBoundingClientRect();
-     ensure(Math.abs(big.width-2*frame.width)<2,'zoom '+fig.id);
-     const cx=ring.left+ring.width/2,cy=ring.top+ring.height/2;
-     ensure(cx>=view.left && cx<=view.right && cy>=view.top && cy<=view.bottom,'lost number at 2× '+fig.id+' '+j);
-     ensure(Math.abs(cx-big.left-big.width*x)<2 && Math.abs(cy-big.top-big.height*y)<2,'zoom alignment '+fig.id);
-     zoom.click();
+     checkZoom(x,y,fig.id+' '+j);
      marks++;
     }
     ensure(modal.scrollWidth<=modal.clientWidth+1 && document.documentElement.scrollWidth<=innerWidth+1,'horizontal overflow');
