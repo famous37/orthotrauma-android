@@ -382,6 +382,8 @@ function relatedTools(text,id,fromDuty){
    if(c)links.append(append(link('',(fromDuty?'#duty/calc/':'#calc/')+key,'button'),image(iconMap[key]),c.title));
   }
  }
+ if(['dislocations','distal-radius'].includes(id))
+  links.append(append(link('','#procedure/ketamine','button'),image('ic_exam'),t('Кетамін · седація при репозиції','Ketamine · sedation for reduction')));
  if(links.childElementCount)text.append(links);
 }
 function scoreCopy(c,r){
@@ -632,7 +634,7 @@ const procedureLinks=procedureGuide?[
   const a=procedureGuide.uk.topics[i],b=procedureGuide.en.topics[i];
   const names=[a.title,b.title];
   return catalogEntry('procedure','procedure/'+id,names,normalize([id,...names,a.area,b.area,
-   'блокада блокади аналгезія знеболення block analgesia reduction',i===8?'седація sedation':'' ].join(' ')));
+   'блокада блокади аналгезія знеболення block analgesia reduction',i===8?'седація sedation кетаміну доза дозування калькулятор dose calculator':i===5?'бупівакаїн ропівакаїн bupivacaine ropivacaine':'' ].join(' ')));
  }),
  catalogEntry('procedure','procedure/tourniquet',['Травматичний джгут','Trauma tourniquet'],
   normalize('джгут турнікет гемостаз кровотеча tourniquet trauma haemorrhage hemorrhage windlass')),
@@ -675,6 +677,110 @@ function doseCeiling(m){
  append(box,out,h('p',t('1% = 10 мг/мл. 2% = 20 мг/мл. Обирайте найменший дієвий об’єм. Не додавайте обидва варіянти.',
   '1% = 10 mg/mL. 2% = 20 mg/mL. Use the smallest effective volume. Do not add the alternatives.')));
  m.append(box);
+}
+// Inline tools use the same immutable form definitions and validation as Compose.
+function articleTool(...ids){
+ const forms=ids.map(id=>api.articleForm(id,lang));
+ const title=ids.length===1?forms[0].title:t('Кетамін · початкова доза','Ketamine · initial dose');
+ const trigger=button('',()=>{
+  const sheet=h('dialog',null,'article-calculation'),pane=h('div',null,'calculation-body');
+  sheet.setAttribute('aria-label',title);
+  const close=iconButton('ic_close',t('Закрити','Close'),()=>sheet.close());
+  const bar=append(h('div',null,'calculation-title'),h('strong',title),close);
+  const inputs=h('div');
+  function choose(index){
+   const meta=forms[index],id=ids[index];
+   const form=h('form'),out=h('output');
+   form.autocomplete='off';
+   out.setAttribute('aria-live','polite');
+   function clear(){
+    out.replaceChildren();out.hidden=true;
+   }
+   form.append(h('p',meta.note,'calculation-note'));
+   const fields=meta.fields.map(field=>{
+    const input=h(field.options.length?'select':'input');
+    if(field.options.length){
+     input.append(new Option(t('Оберіть','Choose'),''));
+     for(const value of field.options)input.append(new Option(value,value));
+    }else{
+     input.inputMode=field.whole?'numeric':'decimal';input.placeholder=field.range;
+     input.autocomplete='off';input.spellcheck=false;
+    }
+    form.append(append(h('label',field.label),input));
+    return input;
+   });
+   const confirm=h('input');confirm.type='checkbox';
+   if(meta.confirm)form.append(append(h('label',null,'calculation-check'),confirm,h('span',meta.confirm)));
+   const submit=h('button',t('Розрахувати','Calculate'),'calculation-run');
+   submit.type='submit';
+   const reset=button(t('Скинути','Reset'),()=>{form.reset();clear();fields[0].focus()});
+   append(form,append(h('div',null,'calculation-actions'),submit,reset),out);
+   function changed(event){
+    clear();
+    if(event.target!==confirm)confirm.checked=false;
+   }
+   form.addEventListener('input',changed);
+   form.addEventListener('change',changed);
+   form.onsubmit=e=>{
+    e.preventDefault();
+    const result=api.articleResult(id,lang,fields.map(el=>el.value),confirm.checked);
+    clear();out.hidden=false;out.classList.toggle('invalid',!result.valid);
+    if(result.valid)out.append(h('strong',result.value));
+    out.append(h('span',result.detail));
+    submit.focus({preventScroll:true});
+    out.scrollIntoView({block:'nearest'});
+   };
+   clear();
+   form.dataset.calculation=id;
+   if(meta.url)form.append(link(meta.source,meta.url,'calculation-source'));
+   inputs.replaceChildren(form);
+  }
+  if(ids.length>1){
+   const choices=h('div',null,'calculation-routes');
+   choices.setAttribute('role','group');
+   choices.setAttribute('aria-label',t('Шлях введення','Route'));
+   forms.forEach((meta,i)=>{
+    const option=button(meta.title,()=>{
+     if(option.getAttribute('aria-pressed')==='true')return;
+     [...choices.children].forEach(b=>b.setAttribute('aria-pressed',String(b===option)));
+     choose(i);
+    });
+    option.setAttribute('aria-pressed','false');
+    choices.append(option);
+   });
+   append(pane,h('p',t('Оберіть показання і шлях введення','Select indication and route')),choices);
+  }else choose(0);
+  pane.append(inputs);
+  append(sheet,bar,pane);
+  sheet.addEventListener('close',()=>{
+   sheet.remove();
+   if(trigger.isConnected)trigger.focus({preventScroll:true});
+  },{once:true});
+  $('main').append(sheet);
+  sheet.showModal();
+ });
+ trigger.className='article-tool';
+ trigger.dataset.tools=ids.join(' ');
+ trigger.setAttribute('aria-haspopup','dialog');
+ append(trigger,image('nav_bottom_calc'),h('span',title),image('ic_chevron'));
+ return trigger;
+}
+function ketamineTiming(){
+ const figure=h('figure',null,'procedure-card sedation-bands');
+ figure.append(h('figcaption',t('Діти · час дії кетаміну','Children · ketamine timing')));
+ for(const chart of api.sedationCharts(lang)){
+  figure.append(h('strong',chart.title));
+  for(const row of chart.rows){
+   const track=h('span',null,'time-axis'),range=h('i');
+   track.setAttribute('aria-hidden','true');
+   range.style.left=(100*row.low/chart.limit)+'%';
+   range.style.width=(100*(row.high-row.low)/chart.limit)+'%';
+   figure.append(append(h('div'),h('span',row.route),append(track,range),h('span',row.label)));
+  }
+ }
+ figure.append(h('p',t('RCH · орієнтовний час. Рішення про додаткову дозу залежить від повторної оцінки.',
+  'RCH · approximate times. Reassess clinically before considering a further dose.'),'muted'));
+ return figure;
 }
 function procedures(m,id){
  const data=procedureGuide?.[lang];
@@ -733,7 +839,12 @@ function procedures(m,id){
  function draw(indices){
   cards.replaceChildren(...indices.map(n=>{
    const [heading,body]=topic.parts[n];
-   return append(h('section',null,'procedure-card'),h('h2',heading,id==='last'||i===8&&n===9?'urgent':''),h('p',body));
+   const part=append(h('section',null,'procedure-card'),h('h2',heading,id==='last'||i===8&&n===9?'urgent':''),h('p',body));
+   if(id==='hip'&&n===2)part.append(articleTool('hip-adult'));
+   if(id==='hip'&&n===3)part.append(articleTool('hip-child'));
+   if(id==='last'&&n===1)part.append(articleTool('last'));
+   if(id==='ketamine'&&n===11)part.append(articleTool('pain'));
+   return part;
   }));
  }
  if(i===8){
@@ -741,12 +852,19 @@ function procedures(m,id){
   const tabs=choices.map((label,j)=>button(label,()=>activate(j)));
   const warning=h('p',t('Спершу перевірте безпеку, моніторинг, готовність до вентиляції та наявність окремого лікаря для седації.',
    'Check safety, monitoring, ventilation readiness and the presence of a dedicated sedation clinician first.'),'urgent');
+  const calculator=h('div');
   function activate(n){
    tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===n)));
    warning.hidden=n!==1&&n!==2;
    draw(data.sedation[n]);
+   calculator.replaceChildren();
+   if(n===1)calculator.append(articleTool('adult-iv','adult-im'));
+   if(n===2){
+    calculator.append(articleTool('child-iv','child-im'));
+    cards.children[1].after(ketamineTiming());
+   }
   }
-  append(m,append(nav,...tabs),warning);
+  append(m,append(nav,...tabs),warning,calculator);
   activate(0);
  }else draw(topic.parts.map((_,j)=>j));
  m.append(cards);
@@ -1377,7 +1495,8 @@ function article(m,id,fromDuty=false){
     goToPart(heading);
    }));
   }
-  append(text,heading,guideParagraph(s),guideSources(a,s.evidence));
+  const calculation=api.guideCalculation(id,s.title.en);
+  append(text,heading,calculation?articleTool(calculation):null,guideParagraph(s),guideSources(a,s.evidence));
   if(s.figure)appendGuidePlate(text,s.figure);
   if(s.step)for(const study of studies)if(study.afterStep===s.step)appendStudy(text,study);
  }
@@ -2102,6 +2221,7 @@ function settings(m){
  clear.disabled=saved.length===0;
  const about=append(card(),append(h('h2'),image('ic_info'),t('Про застосунок','About')),
   h('p','Dr. Vasyl Shlemko','version'),
+  h('p',t('Лікар-ортопед-травматолог · розробник застосунку','Orthopaedic and Trauma Surgeon · App Developer'),'developer-role'),
   append(h('details',null,'app-version'),h('summary',t('Версія застосунку','App version')),
    h('p','OrthoTrauma 1.3 · '+t('Внутрішнє тестування','Internal testing'),'version')),
   append(h('details'),h('summary',t('Як встановити','Installation')),h('p',t('Встановлення: у меню браузера оберіть «Додати на головний екран» або «Встановити застосунок», якщо доступно.','Installation: choose Add to Home Screen or Install App in your browser menu, when available.'))),

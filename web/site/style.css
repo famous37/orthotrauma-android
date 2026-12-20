@@ -957,3 +957,56 @@ article[data-guide] .related-tools a{min-width:0;overflow-wrap:anywhere;text-ali
 .procedure-card input{width:100%;display:block;margin-top:6px;min-height:48px}
 main[data-view=procedure] .quick-tools button{overflow-wrap:anywhere;min-width:0;min-height:48px;white-space:normal}
 main[data-view=procedure] .quick-tools button[aria-pressed=true]{background:var(--accent);color:var(--surface)}
+
+/* Article calculations use a modal so form changes never shift a reading anchor. */
+.article-tool{
+ display:flex;align-items:center;width:100%;justify-content:space-between;text-align:start;
+ gap:12px;background:var(--highlight);color:var(--accent);border:0;
+ font-weight:650;min-height:52px;border-radius:16px;margin:12px 0;padding:10px 14px
+}
+.article-tool span:not(.glyph){flex:1;overflow-wrap:anywhere}
+.article-tool .glyph{flex:none;width:23px;height:23px}
+.article-calculation{
+ width:min(500px,calc(100vw - var(--safe-left) - var(--safe-right) - 24px));
+ max-width:none;max-height:calc(100dvh - var(--safe-top) - var(--safe-bottom) - 24px);
+ border:1px solid var(--card-edge);border-radius:22px;padding:0;overflow:hidden;
+ margin:auto;background:var(--surface);color:var(--text);overscroll-behavior:contain
+}
+.article-calculation[open]{display:flex;flex-direction:column}
+.article-calculation::backdrop{background:rgba(0,13,22,.56)}
+body:has(.article-calculation[open]){overflow:hidden}
+.calculation-title{display:flex;align-items:center;gap:8px;justify-content:space-between;
+ padding:8px 10px 8px 16px;border-bottom:1px solid var(--card-edge);line-height:1.25}
+.calculation-title .icon-action{flex:none}
+.calculation-body{padding:0 16px 16px;overflow-y:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
+.calculation-body :is(label,output,output strong,output span){display:block}
+.calculation-body label{margin:14px 0;font-weight:600}
+.calculation-body :is(input:not([type=checkbox]),select){width:100%;min-height:50px;display:block;margin-top:5px;font-size:max(16px,1rem)}
+.calculation-body .calculation-check{display:flex;gap:12px;align-items:flex-start;font-size:.94rem;font-weight:500}
+.calculation-body input[type=checkbox]{margin:4px 0 0;min-height:22px;width:22px;height:22px;flex:none;accent-color:var(--accent)}
+.calculation-note{white-space:pre-line;line-height:1.5}
+.calculation-actions{display:flex;flex-wrap:wrap;gap:6px}
+.calculation-actions button,.calculation-routes button{min-height:48px;flex:1 auto}
+.calculation-actions .calculation-run,.calculation-routes button[aria-pressed=true]{color:var(--surface);background:var(--accent);border-color:var(--accent)}
+.calculation-routes{display:flex;flex-wrap:wrap;gap:8px}
+.calculation-body output{margin-top:14px;padding:14px;border-radius:14px;white-space:pre-line;background:var(--highlight)}
+.calculation-body output strong{color:var(--accent);margin-bottom:8px;font-size:1.06rem}
+.calculation-body output.invalid{color:var(--danger);background:var(--tint)}
+.calculation-body output[hidden]{display:none}
+.calculation-source{display:inline-block;margin-top:12px}
+figure.sedation-bands{margin-inline:0}
+.sedation-bands figcaption{font-weight:700;color:var(--accent)}
+.sedation-bands strong{display:block;margin:14px 0 4px}
+.sedation-bands>div{display:grid;grid-template-columns:2.1em minmax(0,1fr) 5.8em;align-items:center;gap:10px;margin-block:5px}
+.sedation-bands>div span:last-child{text-align:end;font-variant-numeric:tabular-nums}
+.time-axis{position:relative;height:3px;background:var(--card-edge);color:var(--accent)}
+.time-axis i{position:absolute;height:7px;top:-2px;background:currentColor}
+.time-axis i::before,.time-axis i::after{content:"";width:9px;height:9px;border-radius:50%;position:absolute;top:-1px;left:-4px;background:currentColor}
+.time-axis i::after{right:-4px;left:auto}
+.sedation-bands>div:nth-of-type(even) .time-axis{color:var(--muted)}
+.developer-role{color:var(--muted);margin:0 0 12px}
+@media(prefers-reduced-motion:no-preference){
+ .article-calculation[open]{animation:calculation-entry .16s ease-out}
+ @keyframes calculation-entry{from{opacity:0;transform:translateY(8px)}}
+}
+@media print{.article-tool{display:none}}

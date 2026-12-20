@@ -8,6 +8,50 @@ private fun reference(ref: Pair<String, String>): dynamic {
 }
 
 internal fun attachProcedures(api: dynamic) {
+    api.articleForm = { id: String, lang: String ->
+        val uk = lang == "uk"
+        val form = articleForm(id,uk)
+        val o = record()
+        o.title=form.title
+        o.note=form.note
+        o.confirm=form.confirm
+        o.source=form.source
+        o.url=form.url
+        o.fields=form.fields.map { field ->
+            val f=record()
+            f.label=field.label
+            f.whole=field.whole
+            f.options=field.options.map { it.toString() }.toTypedArray()
+            f.range=articleNumber(field.low,uk)+"–"+articleNumber(field.high,uk)
+            f
+        }.toTypedArray()
+        o
+    }
+    api.articleResult = { id: String, lang: String, values: Array<String>, confirmed: Boolean ->
+        val result=articleResult(id,lang=="uk",values.toList(),confirmed)
+        val o=record()
+        o.value=result.value
+        o.detail=result.detail
+        o.valid=result.valid
+        o
+    }
+    api.guideCalculation = { article:String, title:String -> guideCalculation(article,title) }
+    api.sedationCharts = { lang: String ->
+        sedationCharts(lang=="uk").map { chart ->
+            val o=record()
+            o.title=chart.title
+            o.limit=chart.limit
+            o.rows=chart.rows.map { row ->
+                val r=record()
+                r.route=row.route
+                r.low=row.low
+                r.high=row.high
+                r.label=row.label
+                r
+            }.toTypedArray()
+            o
+        }.toTypedArray()
+    }
     api.lidocaineLeft = { kg: Double, prior: Double -> lidocaineLeft(kg, prior) }
     api.procedures = { lang: String ->
         val uk = lang == "uk"

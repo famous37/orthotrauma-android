@@ -66,6 +66,78 @@ const html=pathToFileURL(process.argv[2]||'web/OrthoTrauma-1.3.0-offline.html').
     }
    }
    assert.equal(count,15);
+   const dialog=p.locator('.article-calculation');
+   const run=async (id,data,expected,capture=false)=>{
+    await p.locator('.article-tool[data-tools~="'+id+'"]').click();
+    const route=id.endsWith('-iv')?0:id.endsWith('-im')?1:-1;
+    if(route!==-1)await dialog.locator('.calculation-routes button').nth(route).click();
+    const fields=dialog.locator('form input:not([type=checkbox]),form select');
+    assert.equal(await fields.count(),data.length);
+    for(let i=0;i<data.length;i++){
+     const field=fields.nth(i);
+     if(await field.evaluate(e=>e.tagName==='SELECT'))await field.selectOption(data[i]);
+     else await field.fill(data[i]);
+    }
+    const box=dialog.locator('input[type=checkbox]');
+    const submit=dialog.locator('.calculation-run');
+    const out=dialog.locator('output');
+    if(await box.count()){
+     await submit.click();assert.equal(await out.locator('strong').count(),0);
+     await box.check();
+    }
+    await submit.click();
+    assert.match(await out.innerText(),expected,id);
+    assert.ok(await dialog.locator('.calculation-body').evaluate(e=>e.scrollWidth<=e.clientWidth+1),id+' layout');
+    if(capture){
+     require('node:fs').mkdirSync('review',{recursive:true});
+     await p.screenshot({path:'review/article-'+id+'-'+lang+'-'+theme+'.png',animations:'disabled'});
+    }
+    await fields.first().fill('7e1');
+    assert.ok(await out.isHidden());
+    if(await box.count())assert.ok(!await box.isChecked());
+    await submit.click();
+    assert.equal(await out.locator('strong').count(),0);
+    if(route!==-1){
+     await dialog.locator('.calculation-routes button').nth(1-route).click();
+     assert.equal(await fields.first().inputValue(),'');
+     assert.ok(await out.isHidden());
+    }
+    await p.keyboard.press('Escape');
+    await dialog.waitFor({state:'detached'});
+    await fit(id);
+   };
+   await go('ketamine');
+   const tabs=p.locator('.quick-tools button');
+   assert.equal(await p.locator('.article-tool').count(),0);
+   await tabs.nth(1).click();
+   await run('adult-iv',['36','70','10'],/70 (мг|mg).*7 (мл|mL)/,true);
+   await run('adult-im',['36','70','100'],/280 (мг|mg).*2[.,]8 (мл|mL)/);
+   await run('pain',['36','70','0,2','10'],/14 (мг|mg).*1[.,]4 (мл|mL)/);
+   await tabs.nth(2).click();
+   assert.equal(await p.locator('.sedation-bands .time-axis').count(),4);
+   await run('child-iv',['48','20','1.5','10'],/30 (мг|mg).*3 (мл|mL)/,true);
+   await run('child-im',['48','20','50'],/80 (мг|mg).*1[.,]6 (мл|mL)/);
+   await tabs.nth(3).click();
+   assert.equal(await p.locator('.article-tool').count(),0);
+   await go('hip');
+   await run('hip-adult',['60','60','60'],/30 (мл|mL).*75 (мг|mg)/);
+   await run('hip-child',['8','30'],/19 (мл|mL).*38 (мг|mg)/);
+   await go('last');
+   await run('last',['20'],/300 (мл|mL)/);
+   for(const [id,v,expected] of [['crush',['70','35','30'],/70 (мл|mL)/],
+     ['spine',['120','60'],/MAP ≈ 80/],['polytrauma',['50'],/6[.,]25 (мл|mL)/]]){
+    await p.goto(html+'#article/'+id);
+    await p.waitForSelector('.article-tool');
+    await run(id,v,expected,true);
+   }
+   await p.goto(html+'#article/dislocations');
+   await p.locator('.related-tools a[href="#procedure/ketamine"]').click();
+   await p.locator('.section-heading .back-link').click();
+   await p.waitForURL(html+'#article/dislocations');
+   await p.goto(html+'#settings');
+   assert.match(await p.locator('.developer-role').innerText(),/розробник|App Developer/);
+   assert.ok(await p.evaluate(()=>!JSON.stringify(localStorage).includes('7e1')));
+   console.log('PASS 11 article calculations, invalidation, ketamine routes, diagrams, return and credit',lang,theme);
    await go('dose');
    const input=p.locator('.procedure-card input'),out=p.locator('output');
    await input.first().fill('25');await input.last().fill('20,1');
