@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OrthoTrauma · Ортопедія та травматологія</title>
+<meta name="description" content="OrthoTrauma 1.3.0 — двомовний клінічний довідник для ортопедів і травматологів. Ілюстровані статті, клінічні протоколи, препарати та калькулятори для Android і браузера.">
+<meta name="theme-color" content="#006c67">
+<link rel="icon" href="../brand.png">
+<style>
+*{box-sizing:border-box}
+:root{font:100%/1.55 system-ui,sans-serif;color-scheme:light dark;--bg:#f4f8f8;--paper:white;--ink:#102c3f;--muted:#415e6c;--accent:#006a65;--soft:#d8f2ea;--line:#ccdfdf;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1922;--paper:#142935;--ink:#eff8fb;--muted:#bdd3dd;--accent:#7ee4cf;--soft:#123e40;--line:#30515d;--on:#10232b}}
+body{margin:0;background:var(--bg);color:var(--ink)}
+.wrap{width:min(1130px,92%);margin:auto}
+header,footer,.actions,.brand,.facts{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+header,footer{justify-content:space-between;padding-block:20px}
+header{border-bottom:1px solid var(--line)}
+.brand{font-size:1.3rem;font-weight:800;letter-spacing:-.04em;gap:7px}
+.brand img{width:42px;height:42px;border-radius:12px;background:white}
+a,button{color:var(--accent);font-weight:680;text-underline-offset:4px}
+button,.actions a{font:inherit;font-weight:670;display:inline-flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--line);border-radius:14px;padding:10px 17px;text-decoration:none;cursor:pointer;background:var(--paper)}
+button:hover,.actions a:hover{border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+main{display:grid;grid-template-columns:1.16fr 1fr;gap:5%;align-items:center;padding-block:clamp(30px,6vw,84px)}
+h1{font-size:clamp(2.15rem,4.3vw,3.8rem);letter-spacing:-.045em;line-height:1.09;margin:18px 0;text-wrap:balance}
+p{margin:0;color:var(--muted);font-size:1.1rem}
+small{color:var(--accent);font-size:.9rem;font-weight:720;letter-spacing:.04em}
+.actions{margin-top:28px;gap:10px}
+.actions .primary{color:var(--on);background:var(--accent);border-color:transparent}
+.actions .primary:hover{box-shadow:0 3px 10px #003a3326}
+.facts{margin:28px 0 20px;align-items:flex-start;justify-content:space-between;border-block:1px solid var(--line);padding-block:17px;gap:14px}
+.facts strong{font-size:1.65rem;line-height:1.18;display:block;color:var(--accent);font-variant-numeric:tabular-nums}
+.facts span{font-size:.95rem;color:var(--muted)}
+.offline{font-size:.95rem;display:inline-block;padding-block:10px}
+figure{margin:0;position:relative;isolation:isolate;aspect-ratio:1/1.15;background:radial-gradient(ellipse closest-side,var(--soft) 75%,transparent 100%)}
+figure img{width:52%;position:absolute;right:0;top:0;border:5px solid #193543;border-radius:10% / 5.625%;box-shadow:0 18px 40px #092c4026;background:var(--paper)}
+figure img+img{left:0;top:auto;bottom:0}
+footer{border-top:1px solid var(--line);font-size:.92rem;color:var(--muted);padding-bottom:28px}
+footer b{color:var(--ink);display:block}
+@media(max-width:850px){main{grid-template-columns:1fr;gap:30px}figure{width:min(100%,450px);margin:auto}.facts{justify-content:flex-start;column-gap:clamp(15px,5vw,46px)}}
+@media(max-width:540px){.actions{display:grid;grid-template-columns:1fr 1fr}.actions a{padding:10px 7px}.primary{grid-column:1/-1}.facts{display:grid;grid-template-columns:1fr 1fr}header{padding-block:13px}p{font-size:1rem}}
+</style>
+</head>
+<body><div class="wrap">
+<header><div class="brand"><img src="../brand.png" alt="">OrthoTrauma</div><button id="language" type="button" lang="en">English</button></header>
+<main><section>
+<small>OrthoTrauma 1.3.0 · Android &amp; Web</small>
+<h1 data-en="Orthopaedics and trauma surgery">Ортопедія та травматологія</h1>
+<p data-en="A clinical reference in English and Ukrainian. Explore illustrated surgical techniques, compare fracture classifications and open calculators directly in articles.">Клінічний довідник українською й англійською. Переглядайте ілюстровані етапи операцій, порівнюйте класифікації переломів і виконуйте розрахунки безпосередньо у статтях.</p>
+<div class="actions">
+<a href="../" class="primary" data-en="Open in browser">Відкрити в браузері</a>
+<a href="https://play.google.com/store/apps/details?id=com.drshlemko.orthotrauma">Google Play</a>
+<a href="https://github.com/famous37/orthotrauma-android">GitHub</a>
+</div>
+<div class="facts">
+<div><strong>27</strong><span data-en="articles">статей</span></div>
+<div><strong>86</strong><span data-en="protocols">протоколів</span></div>
+<div><strong>152</strong><span data-en="medicines">препарати</span></div>
+<div><strong>362</strong><span data-en="dosing regimens">схеми дозування</span></div>
+</div>
+<p data-en="On call covers bleeding control, limb assessment and analgesia. Diabetes &amp; foot care brings together wound assessment, infection and offloading.">У розділі «Чергування» зібрано алгоритми контролю кровотечі, огляду кінцівок і знеболення. У розділі «Діабет і стопа» — оцінку ран, інфекції та способи розвантаження.</p>
+<a class="offline" href="https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/OrthoTrauma-Web-1.3.0.zip" data-en="Download the offline web edition (ZIP)">Завантажити офлайн-версію для браузера (ZIP)</a>
+</section>
+<figure><img id="home" src="../about/home-uk.png" alt="Головна сторінка довідника"><img id="digit" src="../about/digit-uk.png" alt="Ілюстрація блокади пальця"></figure>
+</main>
+<footer><div><b>Dr. Vasyl Shlemko</b><span data-en="Orthopaedic and Trauma Surgeon · App Developer">Лікар-ортопед-травматолог · розробник застосунку</span></div><a href="https://github.com/famous37/orthotrauma-android/releases/tag/v1.3.0" data-en="Version 1.3.0 release notes">Що нового у версії 1.3.0</a></footer>
+</div>
+<script>
+const toggle=document.getElementById('language');
+const strings=Array.from(document.querySelectorAll('[data-en]'),el=>[el,el.textContent]);
+let selected=new URLSearchParams(location.search).get('lang');
+if(!['uk','en'].includes(selected)){
+ try{selected=JSON.parse(localStorage.getItem('ortho.lang'))}catch{}
+ if(!['uk','en'].includes(selected))selected=navigator.language.startsWith('uk')?'uk':'en';
+}
+function show(lang){
+ selected=lang;
+ const en=lang==='en';
+ document.documentElement.lang=lang;
+ for(const [el,uk] of strings)el.textContent=en?el.dataset.en:uk;
+ document.title='OrthoTrauma · '+document.querySelector('h1').textContent;
+ toggle.textContent=en?'Українська':'English';
+ toggle.lang=en?'uk':'en';
+ for(const id of ['digit','home'])document.getElementById(id).src='../about/'+id+'-'+lang+'.png';
+ document.getElementById('home').alt=en?'Clinical reference home screen':'Головна сторінка довідника';
+ document.getElementById('digit').alt=en?'Digital nerve block illustration':'Ілюстрація блокади пальця';
+}
+toggle.onclick=()=>{show(selected==='en'?'uk':'en');history.replaceState(null,'','?lang='+selected)};
+document.querySelector('.primary').onclick=()=>{try{localStorage.setItem('ortho.lang',JSON.stringify(selected))}catch{}};
+show(selected);
+</script></body></html>

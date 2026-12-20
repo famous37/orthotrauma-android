@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "OrthoTrauma 1.3.0",
+  "short_name": "OrthoTrauma",
+  "shortcuts": [
+    {"name":"Атлас · Atlas","url":"./#atlas"},
+    {"name":"Чергування · On call","url":"./#duty"},
+    {"name":"Огляд · Exam","url":"./#exam"}
+  ],
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fa",
+  "theme_color": "#006c67",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
