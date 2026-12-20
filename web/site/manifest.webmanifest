@@ -1,6 +1,6 @@
 {
   "id": "./",
-  "name": "OrthoTrauma 1.3 · Internal",
+  "name": "OrthoTrauma 1.3.0",
   "short_name": "OrthoTrauma",
   "shortcuts": [
     {"name":"Атлас · Atlas","url":"./#atlas"},
