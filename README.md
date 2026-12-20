@@ -1,6 +1,6 @@
 # OrthoTrauma — Clinical Reference
 
-**[Медикаменти / Medications · 1.3](docs/medications.md)** · [108 препаратів, 30 протоколів, 12 інструментів / Medicines, protocols and tools](docs/medications/sources.md)
+**[Медикаменти / Medications · 1.3](docs/medications.md)** · [120 препаратів, 47 протоколів, 15 інструментів / Medicines, protocols and tools](docs/medications/sources.md)
 
 [Лікоть, п’ята й кисть / Elbow, heel and hand](docs/OrthoTrauma-guides-07.html) · [Схеми, знімки й джерела / Diagrams, images and credits](docs/illustrated-operations.md)
 
@@ -42,9 +42,11 @@ OrthoTrauma is a free bilingual clinical and educational reference for orthopaed
 
 **Classification atlas** covers 17 adult and paediatric fracture patterns and systems. Select the age group and anatomy, verify imaging landmarks, and revise individual answers. “Cannot determine” keeps an uncertain finding ungraded. Save a system to favorites without saving the answers.
 
+**Orthopaedics & trauma** groups 19 pathways by clinical presentation. Home search opens the Wells DVT and PE scores, Apfel score, foot infection grading and ulcer area review. VTE prevention and treatment link to separate dosing instructions.
+
 **Diabetes & foot care** opens from Home and Medications. Search either language to open a protocol or a medicine. Ten adult protocols cover foot complications, pain, perioperative care, hypoglycaemia and initial management of ketoacidosis. Two tools help grade foot infection and track ulcer area over four weeks.
 
-All 21 clinical calculators, 12 medication tools and 27 bundled guides work offline on this branch. **On call** provides 12 emergency pathways, six quick tools and a bilateral neurovascular exam. Compare assessments before and after intervention. Exam data stay in memory for the current session. The full website and external references require internet access. Use unified local search, favorite tools and guides, and compare two RUST examinations in one session.
+All 21 clinical calculators, 15 medication tools and 27 bundled guides work offline on this branch. **On call** provides 12 emergency pathways, six quick tools and a bilateral neurovascular exam. Compare assessments before and after intervention. Exam data stay in memory for the current session. The full website and external references require internet access. Use unified local search, favorite tools and guides, and compare two RUST examinations in one session.
 
 ## Українська
 
@@ -58,9 +60,11 @@ OrthoTrauma — безкоштовний двомовний клінічний �
 
 **Атлас класифікацій** містить 17 схем для дорослих і дітей. Виберіть вікову групу й ділянку, перевірте орієнтири на знімку й уточнюйте відповіді. Вибір «Не можу визначити» залишає клас невизначеним. В обраному зберігається сама схема без відповідей.
 
+**Ортопедія і травма** відкриває 19 протоколів за п’ятьма темами. З головного пошуку можна перейти до шкал Wells для ТГВ та ТЕЛА, шкали Apfel, оцінки інфекції стопи та динаміки площі виразки. Для тромбопрофілактики й лікування підтвердженої ВТЕ передбачено окремі картки дозування.
+
 **Діабет і стопа** відкривається з головного екрана та розділу «Медикаменти». Пошук обома мовами веде одразу до протоколу чи препарату. Десять протоколів для дорослих охоплюють ускладнення з боку стопи, біль, ведення пацієнта під час операції, гіпоглікемію та перші дії при кетоацидозі. Два інструменти допоможуть оцінити тяжкість інфекції та зміну площі виразки за чотири тижні.
 
-У цій гілці без мережі доступні 21 клінічний калькулятор, 12 інструментів у розділі «Медикаменти» і 27 двомовних статей. **Чергування** містить 12 невідкладних алгоритмів, шість кнопок швидкого доступу до шкал і форму для порівняння нейроваскулярних оглядів обох кінцівок. Дані огляду залишаються в пам’яті лише протягом поточного сеансу. Працюють спільний пошук, обране й порівняння двох обстежень RUST у межах сеансу. Для перегляду повного сайту та першоджерел потрібен інтернет.
+У цій гілці без мережі доступні 21 клінічний калькулятор, 15 інструментів у розділі «Медикаменти» і 27 двомовних статей. **Чергування** містить 12 невідкладних алгоритмів, шість кнопок швидкого доступу до шкал і форму для порівняння нейроваскулярних оглядів обох кінцівок. Дані огляду залишаються в пам’яті лише протягом поточного сеансу. Працюють спільний пошук, обране й порівняння двох обстежень RUST у межах сеансу. Для перегляду повного сайту та першоджерел потрібен інтернет.
 
 ---
 

@@ -4,6 +4,22 @@
 
 ## Українською
 
+**Ортопедія і травма** відкривається з головного екрана або через кнопку з капсулою. Тут 17 нових протоколів для дорослих та два раніше додані протоколи про септичний артрит і профілактику ВТЕ. Щоб перейти безпосередньо до потрібного розділу, скористайтеся пошуком або виберіть групу.
+
+| Розділ | Що знайдете |
+|---|---|
+| Кінцівки | Компартмент-синдром, артеріальна травма, вивих коліна, перелом проксимального відділу стегна |
+| Кисть | Укушена рана, гнійний теносиновіт, відкрите ушкодження сухожилка згинача |
+| Тромбоз | Окремі алгоритми при підозрі на ТГВ і ТЕЛА, лікування підтвердженої ВТЕ та профілактика |
+| Відділення | Деколонізація носіїв S. aureus, нудота і блювання, делірій, закреп на тлі опіоїдів |
+| Суглоби | Септичний артрит, гострий напад подагри, уратознижувальна терапія, гонартроз |
+
+- Спробуйте «набряк литки», «холодна стопа», «біль у пахвині», «ТЕЛА» або «Апфель». Пошук за симптомом відкриває довідкові матеріали. Діягноз установлює лікар.
+- У шкалах Wells та Apfel потрібно відповісти на кожне запитання. За зміни даних попередній результат зникає. У стаціонарі та після тяжкої травми не виключайте ВТЕ за шкалою Wells.
+- У протоколі можна відразу перейти до потрібної шкали, схеми чи препарату. Кнопка «До дозування» розташована під застереженнями. Щоб переглянути інші показання, відкрийте повну картку.
+- У браузері збережіть протокол чи препарат у головному пошуку або в його картці. У розділі «Медикаменти» виберіть відповідну вкладку й натисніть «Обране». Браузер зберігає лише ідентифікатори закладок.
+- У статтях про компартмент-синдром, травму артерій і проксимальні переломи стегна кнопка з капсулою веде до профільного протоколу.
+
 **Діабет і стопа** відкривається з головного екрана або з розділу «Медикаменти». На одному екрані зібрано 10 протоколів для дорослих. Є окремі маршрути для виразки й розвантаження, інфекції м’яких тканин, остеомієліту, ішемії, стопи Шарко, профілактики рецидиву, болісної нейропатії, операції, гіпоглікемії та перших дій при кетоацидозі.
 
 - У головному пошуку введіть «діабетична стопа», «Шарко», «DFO», «SGLT2» або назву препарату. На вкладці «Протоколи» можна вибрати групу й перейти до схем лікування. Фільтри препаратів і протоколів незалежні.
@@ -21,6 +37,22 @@
 **Межі застосування.** Вік у днях обмежено першими 28 днями життя. Автоматичні неонатальні схеми вимагають підтвердження доношеності. Для недоношених дітей, межових випадків, діалізу, нестабільної функції нирок і схем із терапевтичним моніторингом потрібна індивідуальна оцінка. Немає автоматичної перевірки всіх взаємодій чи алергій. Перед клінічним використанням потрібні незалежна лікарська й фармацевтична рецензія та звірка з локальними протоколами. Схеми різних настанов не слід комбінувати.
 
 ## English
+
+**Orthopaedics & trauma** opens from Home or the capsule tab. It groups 17 new adult pathways and two existing ones covering septic arthritis and VTE prevention.
+
+| Group | Pathways |
+|---|---|
+| Limbs | Compartment syndrome, arterial injury, knee dislocation, proximal femoral fracture |
+| Hand | Human and animal bites, flexor sheath infection, flexor tendon laceration |
+| VTE | Suspected DVT, suspected PE, confirmed VTE treatment and prevention |
+| Ward | S. aureus decolonisation, nausea and vomiting, delirium, opioid constipation |
+| Joints | Septic arthritis, gout flare, urate lowering and knee osteoarthritis |
+
+- Try “calf swelling”, “cold foot”, “groin pain”, “Wells PE” or “Apfel”. Symptom searches open reference material for clinical review.
+- The two Wells scores and Apfel require an answer to every question. Any change clears the result. Do not rule out VTE by a Wells score alone in hospital or after significant trauma.
+- Follow links to the relevant score, diagram or regimen. “Jump to doses” appears below the safety warnings. Open the full drug monograph for other indications.
+- In the browser, save a protocol or drug from Home search or its card. Open the corresponding tab under Medications and select Saved. The bookmark list stores only entry IDs.
+- The capsule button in the compartment syndrome, limb arterial injury and proximal femoral fracture guides opens the corresponding protocol.
 
 **Diabetes & foot care** opens from Home or Medications. Ten adult pathways cover ulcer care and offloading, soft tissue infection, osteomyelitis, ischaemia, Charcot foot, recurrence prevention, painful neuropathy, perioperative care, hypoglycaemia and initial DKA management.
 
@@ -41,17 +73,24 @@ This is an internal clinician reference. Use the capsule icon, search in either 
 
 | Показник / Measure | Кількість / Count |
 |---|---:|
-| Препарати / Medicines | 108 |
-| Схеми з джерелами / Sourced regimens | 257 |
-| Протоколи / Protocols | 30 |
-| Кроки / Steps | 159 |
-| Інтерактивні схеми на основі ілюстрацій статей / Interactive diagrams adapted from existing guides | 9 |
-| Прямі переходи з протоколів до препаратів / Protocol-to-drug links | 79 |
-| Клінічні інструменти / Clinical tools | 12 |
+| Препарати / Medicines | 120 |
+| Схеми з джерелами / Sourced regimens | 282 |
+| Протоколи / Protocols | 47 |
+| Кроки / Steps | 284 |
+| Інтерактивні схеми на основі ілюстрацій статей / Interactive diagrams adapted from existing guides | 12 |
+| Прямі переходи з протоколів до препаратів / Protocol-to-drug links | 108 |
+| Клінічні інструменти / Clinical tools | 15 |
 | Вбудовані розрахунки за масою / Embedded weight rules | 85 |
 | Переходи до арифметики за призначенням / Prescription arithmetic links | 37 |
 
 ## Скриншоти браузера / Browser screenshots
+
+| Ортопедія і травма / Orthopaedics & trauma | Тромбоз / Venous thromboembolism |
+|---|---|
+| ![Вибір групи](medications/ortho-triage-uk-light.png) | ![Підозра, лікування та профілактика](medications/ortho-clot-uk-light.png) |
+| ![Шкала Wells для ТГВ](medications/ortho-wells-uk-light.png) | ![Лікувальна схема після підтвердження ВТЕ](medications/ortho-treatment-uk-light.png) |
+
+[English · landscape](medications/ortho-triage-en-dark.png) · [AMOLED · 320 px · 130%](medications/ortho-clot-uk-amoled.png)
 
 | Діабет і стопа / Diabetes & foot care | Інфекція / Foot infection |
 |---|---|
@@ -79,21 +118,22 @@ Run from the repository root with Node 22, playwright-core and Chrome. Set CHROM
 node qa/medications.cjs
 node qa/medication-index.cjs --check
 (cd web && python3 assemble.py && node test.cjs dist/clinical.js)
+python3 qa/verify-medication-bundle.py
 node qa/medication-reader.cjs
 node qa/dose-inputs.cjs
 ```
 
-The data checks compare bilingual numeric tokens, routes, sources, article and protocol links, 405 IWGDF/IDSA input combinations, ulcer-area thresholds and 660 weight-band boundary cases. The offline reader checks 151 screens per configuration using the standalone HTML and local Android asset paths in Chrome. The input suite exercises each rule and band, with 110 examples per language. These checks cover arithmetic and user interaction. They cannot establish the clinical appropriateness of a prescription or replace physical device testing.
+The data checks compare bilingual numeric tokens, routes, sources, article and protocol links, 1,168 Wells and Apfel combinations, 405 IWGDF/IDSA input combinations, 49,551 ulcer-area comparisons and 660 weight-band boundary cases. The offline reader checks 184 screens per configuration using the standalone HTML and local Android asset paths in Chrome. The input suite exercises each rule and band, with 110 examples per language. These checks cover arithmetic and user interaction. They cannot establish the clinical appropriateness of a prescription or replace physical device testing.
 
 Regenerate the [review index](medications/sources.md) with `node qa/medication-index.cjs` after a reviewed change to the catalogue.
 
 ## Перевірена версія / Verified build
 
-[78d347e](https://github.com/famous37/orthotrauma-android/commit/78d347e808c6023191460420a4642c2a5f5d423b) · [Android + Chrome](https://github.com/famous37/orthotrauma-android/actions/runs/50609775637) · [Offline HTML](https://github.com/famous37/orthotrauma-android/actions/runs/50609775637/artifacts/17359686710) · [Screenshots](https://github.com/famous37/orthotrauma-android/actions/runs/50609775637/artifacts/17359776336)
+[2fce7bc](https://github.com/famous37/orthotrauma-android/commit/2fce7bc453e0109cbe1ef97b2dda10b9566dcb5c) · [Android + Chrome](https://github.com/famous37/orthotrauma-android/actions/runs/50612980151) · [Offline HTML](https://github.com/famous37/orthotrauma-android/actions/runs/50612980151/artifacts/17361320365) · [Screenshots](https://github.com/famous37/orthotrauma-android/actions/runs/50612980151/artifacts/17360384408) · [Article reader](https://github.com/famous37/orthotrauma-android/actions/runs/50612980150)
 
-- Android compiled and passed 95 JVM tests. Lint reported zero errors. The 119 warnings match the preceding 5f8c3f1 report after removing line numbers. No APK or AAB was produced. No Android emulator or physical phone was used for this revision.
-- Chrome checked 151 medication screens per configuration in six configurations. The suite exercised the infection grading form, 11 numerical tools and 110 dose examples per language. Both languages passed the main app checks, including 21 clinical calculators.
-- Separate local checks covered 49,551 pairs of ulcer measurements, 35 invalid infection inputs and the reverse links from regimens to protocols. Run `node qa/medications.cjs` to repeat them.
-- The downloaded standalone file matches the shared catalogue, arithmetic, tools, medication reader and CSS, and web application source. All 27 articles, the atlas, shortcuts, 78 icons, 71 diagrams and 55 clinical images matched the previous distribution. There are 221 distinct source URLs across protocols and drug entries. Full references may require an internet connection or institutional access.
+- Android compiled and passed 99 JVM tests. Lint reported zero errors and 118 warnings. No new lint warnings compared with 78d347e. No APK or AAB was produced. This revision has not been exercised on an Android device or emulator.
+- Chrome checked 184 medication screens per configuration across six offline configurations. The tests include 108 links to indication-specific drug cards, Wells and Apfel forms, foot infection grading, 11 numerical tools and 110 dose inputs per language. All 21 general clinical calculators were checked in Ukrainian and English.
+- The exported HTML matches the shared catalogue, medication reader, arithmetic and tools, and web application code. All 27 articles, atlas, shortcuts, 78 icons, 71 diagrams and 55 clinical images match the previous distribution. The 12 medication diagrams reuse guide illustrations.
+- The review index links to 290 distinct URLs for protocols and drug entries. Reading full sources can require connectivity or institutional access. Automated checks do not establish clinical appropriateness or replace pharmacy review.
 
-HTML SHA-256 · `d2d55d6f49c62f6245d1600cfc33e5ebbd7c573ec4b51c575a398a51afc952f7`
+HTML SHA-256 · `029b5341e4d8ece60dab89ce70a1b890ecf40bb536bae6dfaaf56899c6bf5e53`
