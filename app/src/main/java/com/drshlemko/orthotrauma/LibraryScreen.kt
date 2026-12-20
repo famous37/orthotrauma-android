@@ -299,6 +299,13 @@ internal fun FavoriteButton(title: String, active: Boolean, lang: String, toggle
     }
 }
 
+internal fun LibraryItem.rowSubtitle(lang: String): String? {
+    val content = guide ?: return subtitle?.get(lang)
+    val figures = content.sections.count { it.figure != null }
+    val count = content.sections.size.toString() + if (lang == "uk") " розд." else " sections"
+    return if (figures == 0) count else count + (if (lang == "uk") "  /  Ілюстрації · " else "  /  Figures · ") + figures
+}
+
 internal fun LazyListScope.libraryRows(
     entries: List<LibraryItem>,
     saved: List<String>,
@@ -308,11 +315,7 @@ internal fun LazyListScope.libraryRows(
 ) {
     items(entries, key = { it.key }) { entry ->
         val label = entry.title.get(lang)
-        val subtitle = entry.guide?.let { guide ->
-            val figures = guide.sections.count { it.figure != null }
-            val count = guide.sections.size.toString() + if (lang == "uk") " розд." else " sections"
-            if (figures == 0) count else count + (if (lang == "uk") "  /  Ілюстрації · " else "  /  Figures · ") + figures
-        } ?: entry.subtitle?.get(lang)
+        val subtitle = entry.rowSubtitle(lang)
         OrthoListRow(entry.icon, label, subtitle, accessory = {
             FavoriteButton(label, entry.key in saved, lang) { toggle(entry.key) }
         }) { onOpen(entry) }

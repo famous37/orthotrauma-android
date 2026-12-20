@@ -81,9 +81,8 @@ private fun Context.openExternal(url: String) {
  }
  runCatching { startActivity(Intent(action, uri)) }
 }
-private data class SavedPage(val title:String,val url:String)
 private fun decodeSaved(raw:String?):List<SavedPage> = runCatching {
- val a=JSONArray(raw?:"[]");(0 until a.length()).map{a.getJSONObject(it)}.map{SavedPage(it.getString("title"),it.getString("url"))}.filter{trusted(Uri.parse(it.url))}
+ val a=JSONArray(raw?:"[]");(0 until a.length()).map{a.getJSONObject(it)}.map{SavedPage(it.getString("title"),it.getString("url"))}.filter{trusted(Uri.parse(it.url))}.distinctBy { it.url }
 }.getOrDefault(emptyList())
 private fun encodeSaved(items:List<SavedPage>)=JSONArray().apply{items.forEach{put(JSONObject().put("title",it.title).put("url",it.url))}}.toString()
 class MainActivity:ComponentActivity(){
@@ -167,9 +166,9 @@ private val sections=listOf(
   catch (_: Exception) { libraryFailed = true }
  }
  var favorites by remember { mutableStateOf(readFavoriteIds(prefs.getString("clinical_favorites_v1", null))) }
- val pinned = remember(library, favorites) {
-  val byKey = library.orEmpty().associateBy { it.key }
-  favorites.mapNotNull { byKey[it] }
+ val entriesByKey = remember(library) { library.orEmpty().associateBy { it.key } }
+ val pinned = remember(entriesByKey, favorites) {
+  favorites.mapNotNull { entriesByKey[it] }
  }
  val calculatorItems = remember(library) { library.orEmpty().filter { it.atlasId == null && it.guide == null } }
  val favoriteIds = remember(favorites) { favorites.toSet() }
@@ -194,11 +193,13 @@ private val sections=listOf(
   if(guideQuery.isBlank())guides else guides.matching(guideQuery)
  }
  val savedState = rememberLazyListState()
+ val savedFilters = remember { SavedFilters() }
  val calculatorState = rememberLazyListState()
- fun toggleFavorite(key: String) {
-  favorites = if (key in favorites) favorites - key else listOf(key) + favorites
+ fun storeFavorites(keys: List<String>) {
+  favorites = keys
   prefs.edit().putString("clinical_favorites_v1", JSONArray(favorites).toString()).apply()
  }
+ fun toggleFavorite(key: String) = storeFavorites(if (key in favorites) favorites - key else listOf(key) + favorites)
  var request by rememberSaveable{mutableStateOf(SITE)}
  var serial by rememberSaveable{mutableIntStateOf(0)}
  var currentUrl by rememberSaveable{mutableStateOf(SITE)}
@@ -356,10 +357,13 @@ private val sections=listOf(
   }
  }
  BackHandler(page!="home" || full || customView!=null || query.isNotEmpty()) { back() }
+ fun storeBookmarks(pages: List<SavedPage>) {
+  saved=pages
+  prefs.edit().putString("web_bookmarks",encodeSaved(saved)).apply()
+ }
  fun togglePage(url: String, title: String) {
   if(!trusted(Uri.parse(url)))return
-  saved=if(saved.any{it.url==url})saved.filterNot{it.url==url} else listOf(SavedPage(title,url))+saved
-  prefs.edit().putString("web_bookmarks",encodeSaved(saved)).apply()
+  storeBookmarks(if(saved.any{it.url==url})saved.filterNot{it.url==url} else listOf(SavedPage(title,url))+saved)
  }
  fun bookmark()=togglePage(currentUrl,currentTitle)
  fun search(){if(webQuery.isNotBlank())open(SITE+"search?q="+Uri.encode(webQuery.trim()))}
@@ -522,7 +526,7 @@ private val sections=listOf(
    if(!immersive) {
     FloatingDock(page,lang,chrome,progress=bars,home=::goHome,
        browser={keyboard?.hide();if(page=="browser")scope.launch{browserState.animateScrollToItem(0)};page="browser"},
-       saved={keyboard?.hide();page="saved"},
+       saved={keyboard?.hide();if(page=="saved")scope.launch{savedState.animateScrollToItem(0)};page="saved"},
        tools={if(page!="calculators")calculatorList()})
    }
   }
@@ -769,6 +773,31 @@ private val sections=listOf(
       onOpen=::openEntry,active=session.active)
     }
    }
+  } else if(page=="saved") {
+   val resources = remember(entriesByKey, favorites, saved) {
+    favorites.mapIndexedNotNull { position, id ->
+     entriesByKey[id]?.let { SavedResource.local(it, position) }
+    } + saved.mapIndexed { position, bookmark ->
+     val section = sections.firstOrNull { SITE + it.path == bookmark.url }
+     val title = section?.let { LibraryText(it.uk,it.en) } ?: LibraryText(bookmark.title,bookmark.title)
+     SavedResource.web(bookmark, position, title, section?.icon ?: R.drawable.nav_web)
+    }
+   }
+   SavedDirectory(lang, padding, savedState, savedFilters, resources,
+    loading=library==null && !libraryFailed, failed=libraryFailed,
+    onBack=::back, onBrowse={ page="articles" },
+    onOpen={ item ->
+     item.entry?.let(::openEntry)
+     item.page?.let { open(it.url) }
+    },
+    onRemove={ item ->
+     if(item.page==null) storeFavorites(favorites-item.key)
+     else storeBookmarks(saved.filterNot { it.url==item.page.url })
+    },
+    onRestore={ item ->
+     if(item.page==null) storeFavorites(favorites.restoreAt(item.key,item.position))
+     else if(saved.none { it.url==item.page.url }) storeBookmarks(saved.restoreAt(item.page,item.position))
+    })
   } else if(page=="calculators") {
    Box(Modifier.fillMaxSize(),contentAlignment=Alignment.TopCenter){
    ClinicalCalculators(lang,Modifier.widthIn(max=OrthoUi.ContentWidth).fillMaxSize(),padding,initialId=directTool,
@@ -786,13 +815,12 @@ private val sections=listOf(
     "home" -> homeState
     "browser" -> browserState
     "articles" -> articlesState
-    "saved" -> savedState
     else -> otherState
    }
    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
    LazyColumn(Modifier.fillMaxHeight().widthIn(max=OrthoUi.ContentWidth).fillMaxWidth().imePadding(),
     state=state,contentPadding=OrthoScrollPadding(padding),verticalArrangement=Arrangement.spacedBy(OrthoUi.CardGap)){
-   if (libraryFailed && page in setOf("home","articles","reading","saved")) item {
+   if (libraryFailed && page in setOf("home","articles","reading")) item {
     Text(t("Не вдалося відкрити офлайн-бібліотеку.","Could not open the offline library."),color=colors.error)
    }
    if(page=="home"){
@@ -884,43 +912,27 @@ private val sections=listOf(
        t("На пристрої","On device")+" · "+filteredGuides.size,style=typography.labelLarge,color=colors.primary)
     }
     libraryRows(filteredGuides,favorites,lang,::openEntry,::toggleFavorite)
-   }else if(page=="saved"||page=="history"){
+   }else if(page=="history"){
     item {
-     DirectoryHeading(if(page=="saved")t("Обране","Saved") else t("Історія","History"),lang,::back) {
-      if(page=="history")IconButton(onClick={clearHistoryDialog=true},enabled=history.isNotEmpty()) {
+     DirectoryHeading(t("Історія","History"),lang,::back) {
+      IconButton(onClick={clearHistoryDialog=true},enabled=history.isNotEmpty()) {
        OrthoIcon(R.drawable.ic_trash,t("Очистити всю історію","Clear all history"))
       }
      }
     }
-    val list=if(page=="saved")saved else history
-    if(page == "saved" && pinned.isNotEmpty()) {
-     item { Text(t("На пристрої","On device"),style=MaterialTheme.typography.labelLarge,color=colors.primary) }
-     libraryRows(pinned,favorites,lang,::openEntry,::toggleFavorite)
-     if (list.isNotEmpty()) item { Text(t("Вебсторінки","Web pages"),style=MaterialTheme.typography.labelLarge,color=colors.primary) }
-    }
-    if(list.isEmpty() && (page=="history" || favorites.isEmpty()))item {
+    if(history.isEmpty())item {
      OrthoCard {
-      OrthoIcon(if(page=="saved")R.drawable.ic_bookmark else R.drawable.ic_history,null,tint=colors.primary)
+      OrthoIcon(R.drawable.ic_history,null,tint=colors.primary)
       Text(t("Поки що порожньо","Nothing here yet"),style=typography.titleMedium)
-      if(page=="saved"){
-       Text(t("Натисніть значок закладки біля статті, шкали або класифікації.",
-        "Tap the bookmark beside an article, score or classification."),color=colors.onSurfaceVariant)
-       FilledTonalButton(onClick={page="articles"}){Text(t("Перейти до статей","Browse articles"))}
-      }
      }
     }
-    items(list,key={it.url}){s->
+    items(history,key={it.url}){s->
      val section=sections.firstOrNull { SITE+it.path==s.url }
      val title=if(section==null)s.title else if(lang=="uk")section.uk else section.en
      OrthoListRow(section?.icon ?: R.drawable.nav_web,title,accessory={
       ChromeIcon(R.drawable.ic_close,t("Видалити","Remove")+" · "+title){
-       if(page=="saved"){
-        saved=saved.filterNot{it.url==s.url}
-        prefs.edit().putString("web_bookmarks",encodeSaved(saved)).apply()
-       }else{
-        history=history.filterNot{it.url==s.url}
-        prefs.edit().putString("web_history",encodeSaved(history)).apply()
-       }
+       history=history.filterNot{it.url==s.url}
+       prefs.edit().putString("web_history",encodeSaved(history)).apply()
       }
      }){open(s.url)}
     }
