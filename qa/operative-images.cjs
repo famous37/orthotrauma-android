@@ -46,7 +46,7 @@ async function verifyArticle(page, guide, lang) {
       compare('attribution', [...panel.querySelectorAll('a')].map(el => el.href),
         [study.url, study.licenseUrl]);
       const labels = study.kind === 'operative'
-        ? (lang === 'uk' ? ['Етап','Орієнтири','Що перевірити'] : ['Stage','Landmarks','Check'])
+        ? (lang === 'uk' ? ['Етап','Орієнтири','Контроль втручання'] : ['Stage','Landmarks','Intraoperative checks'])
         : (lang === 'uk' ? ['Техніка','Знахідки','Висновок'] : ['Technique','Findings','Impression']);
       compare('labels', [...panel.querySelectorAll('strong')].map(el => el.textContent.trim()), labels);
     }

@@ -2,6 +2,7 @@
 // Run after web/assemble.py. Exercise the production clinical engine offline.
 const {chromium} = require('playwright-core');
 require('./medications.cjs');
+require('./clinical-copy.cjs');
 const testAllForms = require('./interface-scores.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -416,6 +417,16 @@ async function audit(browser,lang,[width,height,font,theme]) {
       const header=rect('header .actions'), dock=rect('#nav');
       const clips=[...main.querySelectorAll('button,a,h1,h2,legend,label,fieldset,.score-values')]
         .filter(e=>e.clientWidth && e.scrollWidth>e.clientWidth+2).map(e=>e.textContent.slice(0,45));
+      if(route.startsWith('article/')){
+        const id=route.split('/')[1],lang=document.documentElement.lang;
+        const a=orthoLibrary.articles.find(article=>article.id===id);
+        const summary=[...main.querySelectorAll('.guide-decision dd')];
+        if(summary.length!==3||summary.some((dd,i)=>dd.textContent!==a.decision[i][lang]||dd.scrollWidth>dd.clientWidth+1))
+          clips.push('clinical summary');
+        const key=medCatalog.articleLinks[id],entry=medCatalog.protocols.find(p=>p.id===key);
+        const button=main.querySelector('.guide-jumps a[href="#meds/p/'+key+'"]');
+        if(!entry||!button?.textContent.includes(entry.title[lang==='uk'?0:1]))clips.push('linked protocol');
+      }
       if(route.startsWith('calc/')){
         const score=rect('.score-tools'), intro=rect('.tool-intro');
         const actions=[...main.querySelectorAll('.score-tools :is(a,button)')].map(n=>n.getBoundingClientRect());

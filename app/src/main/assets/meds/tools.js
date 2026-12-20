@@ -4,8 +4,8 @@ globalThis.RxTools=(t,via)=>{
  const names={morphine:t('Морфін','Morphine'),oxycodone:t('Оксикодон','Oxycodone'),hydromorphone:t('Гідроморфон','Hydromorphone')};
  const steroids={hydrocortisone:t('Гідрокортизон','Hydrocortisone'),prednisolone:t('Преднізолон','Prednisolone'),methylprednisolone:t('Метилпреднізолон','Methylprednisolone'),dexamethasone:t('Дексаметазон','Dexamethasone')};
  const unit=t('мг','mg'),single=via==='mcg'?t('мкг','mcg'):via==='units'?t('ОД','units'):unit,ml=t('мл','mL');
- const caution=t('Використовуйте лише перевірене призначення для відповідного віку, маси й показання. Для новонароджених окремо звірте гестаційний та постнатальний вік.','Use only a verified prescription for this age, weight and indication. Check gestational and postnatal age separately in neonates.');
- const max=['max',t('Дозволений максимум за раз, мг','Prescribed ceiling per dose, mg')],conc=['conc',t('Концентрація, мг/мл · необов’язково','Strength, mg/mL · optional')];
+ const caution=t('Звірте показання, масу тіла, одиниці дози й концентрацію розчину. У новонароджених врахуйте гестаційний та постнатальний вік.','Verify indication, weight, dose units and solution concentration. In neonates account for gestational and postnatal age.');
+ const max=['max',t('Максимальна разова доза, мг','Single-dose limit, mg')],conc=['conc',t('Концентрація, мг/мл · необов’язково','Strength, mg/mL · optional')];
  const vol=['final',t('Кінцевий об’єм, мл','Final volume, mL')];
  const show=(x,n)=>x+' '+n;
  const dose=(r,f)=>r.excess?t('Перевищено разову або добову межу. Перевірте призначення.','The single or daily limit is exceeded. Recheck the prescription.'):
@@ -15,7 +15,7 @@ globalThis.RxTools=(t,via)=>{
  const wells=['NICE NG158 · Tables 1–2 and diagnostic pathways','https://www.nice.org.uk/guidance/ng158/chapter/Recommendations'];
  const stable=t('Для гемодинамічно стабільних невагітних дорослих із підозрою на тромбоз. У стаціонарі й після травми точність шкали обмежена. За високої клінічної підозри не затримуйте візуалізацію.','For stable, non-pregnant adults with suspected thrombosis. Accuracy is limited in inpatients and after trauma. Do not delay imaging when clinical suspicion is high.');
  const wellsResult=(r,f,pe)=>'Wells · '+f(r.score)+'\n'+(pe?
-    r.likely?t('ТЕЛА ймовірна. Негайно організуйте КТ-ангіографію легеневих артерій або прийнятну альтернативу.','PE likely. Arrange immediate CT pulmonary angiography or an appropriate alternative.'):
+    r.likely?t('ТЕЛА ймовірна. Негайна КТ-ангіографія легеневих артерій. За алергії на контраст, CrCl <30 мл/хв або високого променевого ризику оцініть можливість V/Q ОФЕКТ або, за її відсутности, планарної V/Q-сцинтиграфії.','PE likely. Obtain immediate CT pulmonary angiography. For contrast allergy, CrCl <30 mL/min or high radiation risk, assess suitability for V/Q SPECT or planar V/Q imaging if SPECT is unavailable.'):
      t('ТЕЛА менш імовірна, але не виключена. Якщо алгоритм застосовний, визначте D-димер. Позитивний результат потребує візуалізації.','PE unlikely, but not excluded. When the pathway applies, obtain a D-dimer. A positive result requires imaging.'):
     r.likely?t('ТГВ імовірний. Організуйте компресійне УЗД проксимальних вен, за можливости з результатом у межах 4 год.','DVT likely. Arrange proximal compression ultrasound with a result within 4 h if possible.'):
      t('ТГВ менш імовірний, але не виключений. Якщо алгоритм застосовний, визначте D-димер. За позитивного результату потрібне УЗД.','DVT unlikely, but not excluded. If the pathway applies, obtain a D-dimer. A positive result requires ultrasound.'));
@@ -26,14 +26,14 @@ globalThis.RxTools=(t,via)=>{
    ['bed','Нещодавно ліжковий режим ≥3 діб або велика операція під загальною чи регіонарною анестезією впродовж 12 тижнів','Recent bed rest ≥3 days or major surgery with general or regional anaesthesia in the last 12 weeks'],
    ['tender','Болючість уздовж глибоких вен','Local tenderness along the deep veins'],
    ['entire','Набряк усієї ноги','Swelling of the entire leg'],
-   ['calf','Обвід литки на ≥3 см більший, ніж з безсимптомного боку','Calf circumference ≥3 cm greater than on the asymptomatic side'],
+   ['calf','На 10 см нижче горбистости великогомілкової кістки обвід гомілки на ≥3 см більший, ніж із безсимптомного боку','At 10 cm below the tibial tuberosity, calf circumference ≥3 cm greater than on the asymptomatic side'],
    ['oedema','Набряк із ямкою при натисканні лише на ураженій нозі','Pitting oedema limited to the symptomatic leg'],
    ['veins','Розширені поверхневі колатералі без варикозу','Visible non-varicose collateral veins'],
    ['prior','ТГВ у минулому підтверджено документально','Previously documented DVT'],
    ['alternative','Інший діягноз щонайменше так само ймовірний, як ТГВ','An alternative diagnosis is at least as likely as DVT']]),
   (r,f)=>wellsResult(r,f,false),
   t('Кожне «так» дає 1 бал, крім останнього критерію (−2). Від 2 балів ТГВ імовірний. Шкала не визначає потреби в тромбопрофілактиці.','Each yes adds 1 except the last criterion (−2). DVT is likely at ≥2. This score does not assess the need for thromboprophylaxis.'),
-  [wells,['Silveira et al. · Inpatient limitations','https://pubmed.ncbi.nlm.nih.gov/25985219/']]],
+  [wells,['NHS Borders · Calf measurement','https://admin.rightdecisions.scot.nhs.uk/nhs-borders-clinical-guidelines/ambulatory-care/deep-venous-thrombosis-ambulatory-care-plan/'],['Silveira et al. · Inpatient limitations','https://pubmed.ncbi.nlm.nih.gov/25985219/']]],
  ['wells-pe',t('Wells · тромбоемболія легеневої артерії','Wells · pulmonary embolism'),
   t('Стабільні невагітні дорослі з підозрою на ТЕЛА. За шоку чи тяжкої гіпоксії невідкладна допомога має пріоритет. Після травми або операції не виключайте ТЕЛА за балом.','Stable, non-pregnant adults with suspected PE. Prioritise resuscitation in shock or severe hypoxia. Never rule out PE by the score after trauma or surgery.'),
   binary([
@@ -49,12 +49,12 @@ globalThis.RxTools=(t,via)=>{
  ['apfel',t('Apfel · післяопераційна нудота й блювання','Apfel · postoperative nausea and vomiting'),
   t('Прогноз нудоти й блювання в дорослих перед загальною анестезією. Фактичний ризик змінюється залежно від анестезії та профілактики.','Estimates nausea and vomiting risk in adults before general anaesthesia. Actual risk varies with anaesthetic technique and prophylaxis.'),
   binary([['female','Жіноча стать','Female sex'],['prior','Нудота або блювання після попередньої операції чи захитування','Prior postoperative nausea or vomiting, or motion sickness'],['nonsmoker','Не курить','Non-smoker'],['opioids','Після операції заплановані опіоїди','Postoperative opioids planned']]),
-  r=>'Apfel · '+r.score+'/4 · ≈ '+[10,21,39,61,79][r.score]+'%\n'+(r.excess?t('Високий ризик','High risk'):r.score===2?t('Помірний ризик','Moderate risk'):t('Низький ризик','Low risk'))+t('. Узгодьте профілактику з анестезіологом.','. Plan prophylaxis with anaesthesia.'),
-  t('Кожне «так» дає 1 бал. Відсоток є оцінкою для групи пацієнтів, без автоматичного вибору ліків.','Each yes adds 1 point. The percentage is a population estimate. Medicines are not selected automatically.'),
+  r=>'Apfel · '+r.score+'/4 · ≈ '+[10,21,39,61,79][r.score]+'%\n'+(r.excess?t('Високий ризик','High risk'):r.score===2?t('Помірний ризик','Moderate risk'):t('Низький ризик','Low risk'))+t('. При плануванні профілактики врахуйте метод анестезії та можливість зменшити потребу в опіоїдах.','. Base prophylaxis on risk, anaesthetic technique and opportunities for opioid-sparing analgesia.'),
+  t('Кожне «так» дає 1 бал. Відсоток відповідає частоті у групі з такою самою сумою балів.','Each yes adds 1 point. The percentage estimates incidence in patients with this score.'),
   [['PONV · 2025, recommendation 2.1','https://pmc.ncbi.nlm.nih.gov/articles/PMC13001765/']]],
  ['dfi',t('Інфекція стопи · IWGDF/IDSA','Foot infection · IWGDF/IDSA'),
-  t('Дорослі з цукровим діабетом. За підозри на сепсис, некротизувальну інфекцію, глибокий абсцес, гангрену або тяжку ішемію негайно залучіть хірурга. Не чекайте підрахунку.',
-    'Adults with diabetes. Suspected sepsis, necrotising infection, deep abscess, gangrene or severe ischaemia warrants immediate surgical assessment. Do not wait for grading.'),
+  t('Дорослі з цукровим діабетом. За підозри на сепсис, некротизувальну інфекцію, глибокий абсцес, гангрену або тяжку ішемію негайно оцініть показання до дренування та некректомії. За супутнього ураження артерій разом із судинним хірургом визначте черговість санації й реваскуляризації. Не відкладайте втручання для підрахунку балів.',
+    'Adults with diabetes. Suspected sepsis, necrotising infection, deep abscess, gangrene or severe ischaemia warrants immediate surgical assessment for drainage and debridement. With arterial disease, determine the sequence of source control and revascularisation with vascular surgery. Do not delay intervention for grading.'),
   [['foot',t('Клінічна оцінка стопи','Clinical foot assessment'),{
    clear:t('Ознак інфекції немає','No evidence of infection'),
    doubt:t('Одна ознака або сумнівний діягноз','One sign or uncertain diagnosis'),
@@ -76,7 +76,7 @@ globalThis.RxTools=(t,via)=>{
     '', t('Ознак інфекції немає. Антибіотик для загоєння виразки не показаний.','Uninfected. Antibiotics are not indicated to heal an uninfected ulcer.'),
     t('Легка інфекція. Перевірте перфузію та можливість раннього контролю.','Mild infection. Check perfusion and ability to attend early review.'),
     t('Помірна інфекція. Оцініть потребу в дренуванні й госпіталізації, особливо при артеріальній недостатності.','Moderate infection. Assess need for drainage and admission, especially with peripheral arterial disease.'),
-    t('Тяжка інфекція. Негайна госпіталізація, оцінка сепсису й термінова хірургічна консультація.','Severe infection. Arrange immediate admission, sepsis assessment and urgent surgical review.')
+    t('Тяжка інфекція. Негайно госпіталізуйте, оцініть сепсис і перфузію. Терміново визначте обсяг хірургічної санації.','Severe infection. Admit immediately, assess for sepsis and impaired perfusion, and obtain an urgent surgical plan for source control.')
    ][r.grade];
    return prefix+'IWGDF/IDSA '+r.grade+(r.osteo?'(O)':'')+' · '+result;
   },
@@ -100,9 +100,9 @@ globalThis.RxTools=(t,via)=>{
  ['daily',t('Добова доза в дітей','Paediatric daily dose'),caution,[kg,['rate',t('Призначено, мг/кг/добу','Prescribed mg/kg/day')],['parts',t('Кількість рівних доз за 24 год','Equal doses per 24 h')],max,['dayMax',t('Максимум за 24 год, мг','Limit per 24 h, mg')],conc],dose,
   t('Маса × добова норма ÷ кількість доз. Звірте також максимальну добову дозу.','Weight × daily rate ÷ dose count. Also check the daily ceiling.')],
  ['renal',t('Кліренс і доза еноксапарину','Clearance and enoxaparin dose'),
-  t('Профілактика після ендопротезування коліна або кульшового суглоба в дорослих за інструкцією США. Тільки стабільний креатинін. При ГУН, крайніх значеннях маси, ампутації чи діалізі потрібна окрема оцінка.','US prophylaxis regimen after adult knee or hip replacement. Stable creatinine only. Seek individual assessment for AKI, extreme weight, amputation or dialysis.'),
+  t('Профілактика після ендопротезування коліна або кульшового суглоба в дорослих за інструкцією США. Тільки стабільний креатинін. За ГУН, крайніх значень маси тіла, ампутації чи діалізу не визначайте дозу за цим розрахунком.','US prophylaxis regimen after adult knee or hip replacement. Stable creatinine only. Do not select a dose from this estimate in AKI, extreme body weight, amputation or dialysis.'),
   [['age',t('Вік, повних років','Age in completed years')],['sex',t('Стать','Sex'),{f:t('Жіноча','Female'),m:t('Чоловіча','Male')}],kg,['unit',t('Одиниці креатиніну','Creatinine units'),{mg:t('мг/дл','mg/dL'),umol:t('мкмоль/л','µmol/L')}],['cr',t('Креатинін сироватки','Serum creatinine')]],
-  (r,f)=>'CrCl ≈ '+f(r.clearance)+t(' мл/хв',' mL/min')+' · '+(r.band==='specialist'?t('Менше 15. Індивідуальна оцінка.','Below 15. Specialist assessment.'):r.band==='severe'?t('15–<30. 30 мг підшкірно кожні 24 год.','15–<30. 30 mg SC every 24 h.'):t('≥30. 30 мг підшкірно кожні 12 год.','≥30. 30 mg SC every 12 h.')),
+  (r,f)=>'CrCl ≈ '+f(r.clearance)+t(' мл/хв',' mL/min')+' · '+(r.band==='specialist'?t('CrCl <15 мл/хв. Розрахунок дози припинено. Британська інструкція Clexane не рекомендує еноксапарин для цього показання.','CrCl <15 mL/min. No dose calculated. The UK Clexane SmPC advises against enoxaparin for this indication.'):r.band==='severe'?t('15–<30. 30 мг підшкірно кожні 24 год.','15–<30. 30 mg SC every 24 h.'):t('≥30. 30 мг підшкірно кожні 12 год.','≥30. 30 mg SC every 12 h.')),
   t('Cockcroft–Gault. Перша доза через 12–24 год лише після гемостазу. Звірте ризик кровотечі, ГІТ, нейроаксіальний катетер і місцеву інструкцію.','Cockcroft–Gault. First dose at 12–24 h only after haemostasis. Check bleeding, HIT, neuraxial catheter timing and local labelling.'),
   [['NHS SPS · Cockcroft–Gault','https://sps.nhs.uk/articles/calculating-kidney-function/'],['Lovenox · §§2.2–2.3','https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5017a927-2a24-4f27-89f9-27c805bf7d59'],['Clexane · CrCl <15','https://www.medicines.org.uk/emc/product/1695/smpc']]],
  ['local',t('Лідокаїн без адреналіну','Plain lidocaine'),
@@ -133,7 +133,7 @@ globalThis.RxTools=(t,via)=>{
   t('Апіксабан, ривароксабан або едоксабан. Перерва в постійній терапії перед плановою операцією в дорослого, CrCl ≥30 мл/хв. Помірний ризик оцінюйте окремо. Для апіксабану за інструкцією США при помірному ризику перерва ≥48 год. Виключено невідкладні втручання, нейроаксіальну анестезію та глибокі блокади.','Apixaban, rivaroxaban or edoxaban. Interruption of chronic therapy for elective adult surgery, CrCl ≥30 mL/min. Assess moderate risk separately. The US apixaban label requires ≥48 h for moderate risk. Excludes emergencies, neuraxial procedures and deep blocks.'),
   [['risk',t('Ризик кровотечі','Bleeding risk'),{low:t('Низький','Low'),high:t('Високий','High')}],['elapsed',t('Годин від останньої дози','Hours since last dose')]],
   (r,f)=>r.min+'–'+r.max+t(' год. До нижньої межі ще ',' h. Time to lower bound ')+f(r.short)+t(' год',' h'),
-  t('Орієнтир для планування. Рішення приймає операційна команда. Відновлення після гемостазу, зазвичай через 1–3 доби, не раніше 24 год.','Planning estimate only. Surgical team decides. Resume after haemostasis, usually at 1–3 days and never before 24 h.'),
+  t('Після операції підтвердьте гемостаз і повторно оцініть ризик кровотечі та тромбозу. Терапію зазвичай відновлюють через 1–3 доби, не раніше ніж через 24 год.','Confirm haemostasis and reassess procedural bleeding risk and thrombotic risk. Resume therapy generally at 1–3 days postoperatively, never before 24 h.'),
   [['Eliquis · §2.4','https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0'],['ACC 2024','https://www.acc.org/Latest-in-Cardiology/ten-points-to-remember/2024/08/15/15/36/perioperative-management-of']]],
  ['steroid',t('Еквіваленти глюкокортикоїдів','Glucocorticoid equivalence'),
   t('Орієнтовна системна протизапальна активність. Виключено місцеве, депо- та внутрішньосуглобове введення.','Approximate systemic anti-inflammatory potency. Excludes topical, depot and intra-articular use.'),

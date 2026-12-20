@@ -8,9 +8,9 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 
 ## Протоколи / Protocols
 
-### Відкритий перелом · перша доза / Open fracture · first dose
+### Відкритий перелом · антибіотикопрофілактика / Open fracture · antibiotic prophylaxis
 
-Відкритий перелом кінцівки без встановленої інфекції. Для дітей окремий алгоритм у кроці 4.<br>Open limb fracture without established infection. See step 4 for the separate paediatric pathway.
+Відкритий перелом кінцівки без клінічних ознак інфекції. Вибір схеми за віком, ступенем ушкодження за Gustilo–Anderson і характером контамінації. Педіатричний алгоритм у кроці 4.<br>Open limb fracture without clinical infection. Select prophylaxis by age, Gustilo–Anderson grade and contamination. Paediatric pathway in step 4.
 
 - [AAST 2024 · Antibiotic prophylaxis in injury, extremity fractures](<https://tsaco.bmj.com/content/9/1/e001304>)
 - [SIS 2022 · Open extremity fractures](<https://pubmed.ncbi.nlm.nih.gov/36350736/>)
@@ -25,16 +25,16 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 - [NICE NG125 · Surgical site infection, 1.2](<https://www.nice.org.uk/guidance/ng125/chapter/Recommendations>)
 - [SHEA 2022 update · SSI prevention, section 4](<https://www.cambridge.org/core/journals/infection-control-and-hospital-epidemiology/article/strategies-to-prevent-surgical-site-infections-in-acutecare-hospitals-2022-update/2F824B9ADD6066B29F89C8A2A127A9DC>)
 
-### Остеомієліт · від посіву до терапії / Osteomyelitis · cultures to treatment
+### Остеомієліт без імплантата · біопсія й антибіотикотерапія / Native bone osteomyelitis · biopsy and antimicrobial therapy
 
 Дорослі без імплантатів. Окрема гілка для бактеріального остеомієліту хребта.<br>Adults without implants. A distinct pathway for native bacterial vertebral osteomyelitis.
 
 - [IDSA · Native vertebral osteomyelitis in adults](<https://www.idsociety.org/practice-guideline/vertebral-osteomyelitis/>)
 - [Musculoskeletal infections in the emergency department](<https://pmc.ncbi.nlm.nih.gov/articles/PMC6214631/>)
 
-### Інфекція після остеосинтезу · FRI / Fracture-related infection · FRI
+### Інфекція після остеосинтезу · тактика при FRI / Fracture-related infection · fixation strategy
 
-Дорослі. Залежність лікування від стабільності конструкції та зрощення.<br>Adults. Treatment depends on construct stability and fracture union.
+Дорослі після остеосинтезу. Вибір між хірургічною обробкою зі збереженням фіксатора, його заміною до зрощення або видаленням після консолідації.<br>Adults after fracture fixation. Select debridement with implant retention, exchange before union or removal after union.
 
 - [FRI Consensus Group · General treatment principles](<https://pmc.ncbi.nlm.nih.gov/articles/PMC7351827/>)
 - [FRI Consensus Group · Systemic antimicrobial therapy](<https://pmc.ncbi.nlm.nih.gov/articles/PMC6903362/>)
@@ -46,7 +46,7 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 - [BOAST 2024 · Acute periprosthetic joint infection](<https://www.boa.ac.uk/resource/boast-acute-management-of-peri-prosthetic-joint-infection.html>)
 - [IDSA · Prosthetic joint infection, recommendations 18–23](<https://www.idsociety.org/globalassets/idsa/practice-guidelines/diagnosis-and-management-of-prosthetic-joint-infection-clinical-practice-guidelines-by-the-infectious-diseases-society-of-america.pdf>)
 
-### Септичний артрит власного суглоба / Native joint septic arthritis
+### Септичний артрит нативного суглоба / Septic arthritis of a native joint
 
 Дорослі з підозрою на гострий бактеріальний артрит без протеза.<br>Adults with suspected acute bacterial arthritis of a native joint.
 
@@ -58,9 +58,9 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 
 - [IDSA · Skin and soft tissue infections, VIII](<https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/>)
 
-### Знеболення після операції / Postoperative multimodal analgesia
+### Знеболення після операції · мультимодальна аналгезія / Multimodal postoperative analgesia
 
-Дорослі після ортопедичної операції. Мета — безпечний рух і сон без надмірної седації.<br>Adults after orthopaedic surgery. Aim for movement and sleep without oversedation.
+Дорослі після ортопедичної операції. Критерії ефекту — контроль болю в спокої та під час мобілізації зі збереженою вентиляцією і без надмірної седації.<br>Adults after orthopaedic surgery. Assess pain at rest and during mobilisation alongside ventilation and sedation level.
 
 - [NICE NG180 · Perioperative care, postoperative pain](<https://www.nice.org.uk/guidance/ng180/chapter/Recommendations>)
 - [NICE NG38 · Fractures, 1.1](<https://www.nice.org.uk/guidance/ng38/chapter/recommendations>)
@@ -86,7 +86,7 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 
 ### Седація для репозиції · кетамін / Sedation for reduction · ketamine
 
-Дитина від 12 місяців. Коротка болюча репозиція в оснащеному відділенні невідкладної допомоги.<br>Children aged 12 months or older. Brief painful reduction in a properly equipped emergency department.
+Діти від 12 місяців. Дисоціативна седація для короткочасної закритої репозиції у відділенні невідкладної допомоги.<br>Children aged ≥12 months. Dissociative sedation for brief closed reduction in the emergency department.
 
 - [RCH Melbourne · Ketamine for procedural sedation](<https://www.rch.org.au/clinicalguide/guideline_index/Ketamine_use_for_procedural_sedation/>)
 - [ACEP · Procedural sedation in the emergency department](<https://www.acep.org/siteassets/uploads/uploaded-files/acep/clinical-and-practice-management/clinical-policies/clinical-policy-procedural-sedation-and-analgesia-in-the-emergency-department.pdf>)
@@ -139,7 +139,7 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 
 ### Передозування опіоїдів · пригнічення дихання / Opioid overdose · respiratory depression
 
-Дорослі й діти. Невідкладна вентиляція та налоксон. Нижче наведено схему лише для готового назального спрею 4 мг.<br>Adults and children. Immediate ventilation and naloxone. Doses below apply only to the ready-to-use 4 mg nasal spray.
+Дорослі й діти з підозрою на опіоїдну гіповентиляцію або апное. Наведена схема стосується лише готового назального спрею налоксону 4 мг.<br>Adults and children with suspected opioid-induced hypoventilation or apnoea. This regimen applies only to the ready-to-use 4 mg intranasal naloxone spray.
 
 - [AHA 2025 · Opioid overdose, adults and children](<https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-and-pediatric-special-circumstances-of-resuscitation/>)
 - [NARCAN 4 mg · Drug Facts](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a0ebc83d-2892-40de-bc0a-775ce90b30db>)
@@ -154,7 +154,7 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 
 ### Діабетична стопа · виразка й розвантаження / Diabetic foot ulcer · wound care and offloading
 
-Дорослі з цукровим діабетом і відкритою виразкою стопи. Перший огляд, захист рани й вибір ортеза.<br>Adults with diabetes and an open foot ulcer. Initial assessment, wound protection and device selection.
+Дорослі з діабетичною виразкою стопи. До вибору методу розвантаження визначте локалізацію дефекту, його глибину, ступінь ішемії, тяжкість інфекції й потребу в частих перев’язках.<br>Adults with diabetes-related foot ulceration. Select offloading according to ulcer site, depth, ischaemia, infection severity and frequency of dressing changes.
 
 - [NICE NG19 · §§1.4–1.7](<https://www.nice.org.uk/guidance/ng19/chapter/recommendations>)
 - [IWGDF 2023 · Practical guidelines §§3–4, appendices 1–2](<https://iwgdfguidelines.org/wp-content/uploads/2023/07/IWGDF-2023-01-Practical-Guidelines.pdf>)
@@ -162,7 +162,7 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 - [IWGDF 2023 · ESVS/SVS · PAD · recommendations 3–22](<https://iwgdfguidelines.org/wp-content/uploads/2023/07/IWGDF-2023-05-PAD-Guideline.pdf>)
 - [IWGDF/IDSA 2023 · Infection · recommendation 11](<https://www.idsociety.org/practice-guideline/diabetic-foot-infections/>)
 
-### Ішемія діабетичної стопи · коли потрібен судинний хірург / Diabetic foot ischaemia · vascular referral
+### Ішемія діабетичної стопи · показання до реваскуляризації / Diabetic foot ischaemia · indications for revascularisation
 
 Дорослі з цукровим діабетом і виразкою або гангреною стопи. Оцінка периферичних артерій і показань до реваскуляризації.<br>Adults with diabetes and a foot ulcer or gangrene. Assess peripheral artery disease (PAD) and the need for revascularisation.
 
@@ -170,7 +170,7 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 - [IWGDF 2023 · Practical guidelines §§3–4, appendices 1–2](<https://iwgdfguidelines.org/wp-content/uploads/2023/07/IWGDF-2023-01-Practical-Guidelines.pdf>)
 - [NICE NG19 · §§1.4–1.7](<https://www.nice.org.uk/guidance/ng19/chapter/recommendations>)
 
-### Гаряча набрякла стопа · підозра на стопу Шарко / Hot swollen foot · suspected Charcot foot
+### Активна нейроостеоартропатія Шарко · іммобілізація / Active Charcot neuro-osteoarthropathy · immobilisation
 
 Дорослі з діабетом, нейропатією та цілою шкірою. Однобічне локальне тепло, почервоніння або набряк можливі й без болю чи деформації.<br>Adults with diabetes, neuropathy and intact skin. Unilateral warmth, redness or swelling can occur without pain or deformity.
 
@@ -208,9 +208,9 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 - [UCSF · Non-vertebral osteomyelitis, targeted MSSA therapy and bone sampling](<https://idmp.ucsf.edu/content/non-vertebral-osteomyelitis>)
 - [Flucloxacillin IV · Osteomyelitis · UK SmPC §§4.1–4.5](<https://www.medicines.org.uk/emc/product/12396/smpc>)
 
-### Цукровий діабет · операція / Diabetes · perioperative care
+### Цукровий діабет · періопераційний контроль глікемії / Diabetes · perioperative glycaemic management
 
-Дорослі з діабетом перед плановою операцією або після травми. Узгодьте інсулін, харчування й контроль глікемії з анестезіологом.<br>Adults with diabetes awaiting elective surgery or presenting after trauma. Agree insulin, nutrition and glucose monitoring with anaesthesia.
+Дорослі з діабетом при плановому чи невідкладному втручанні. До індукції задокументуйте базальне інсулінове покриття, тривалість голодування, метод контролю глікемії та план відновлення харчування.<br>Adults with diabetes undergoing elective or emergency surgery. Before induction document basal insulin coverage, fasting duration, glucose monitoring and the plan for resuming nutrition.
 
 - [ADA 2027 · Hospital care §§16.12–16.17, table 16.1](<https://diabetesjournals.org/care/article/50/Supplement_1/S383/173028/16-Diabetes-Care-in-the-Hospital-Standards-of-Care>)
 - [MHRA · SGLT2 inhibitors, perioperative ketone monitoring and restart](<https://www.gov.uk/drug-safety-update/sglt2-inhibitors-monitor-ketones-in-blood-during-treatment-interruption-for-surgical-procedures-or-acute-serious-medical-illness>)
@@ -227,7 +227,7 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 - [Zegalogue · US prescribing information §§2–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c6c32b47-c47c-4a7f-8d4d-23578f663217>)
 - [ADA 2027 · Hospital care §§16.12–16.17, table 16.1](<https://diabetesjournals.org/care/article/50/Supplement_1/S383/173028/16-Diabetes-Care-in-the-Hospital-Standards-of-Care>)
 
-### Діабетичний кетоацидоз · перші дії / Diabetic ketoacidosis · first actions
+### Діабетичний кетоацидоз · критерії та стабілізація / Diabetic ketoacidosis · diagnosis and stabilisation
 
 Дорослі поза вагітністю. Розпізнавання і стабілізація до початку повного протоколу ДКА, зокрема еуглікемічного.<br>Nonpregnant adults. Recognition and stabilisation while activating the full DKA pathway, including euglycaemic DKA.
 
@@ -239,7 +239,7 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 
 ### Болісна діабетична полінейропатія / Painful diabetic polyneuropathy
 
-Дорослі із симетричним печінням, поколюванням або болем від легкого дотику до стоп.<br>Adults with symmetric burning, tingling or pain on light touch in the feet.
+Дорослі з діабетом і дистальним симетричним нейропатичним болем у стопах, парестезіями чи механічною алодинією.<br>Adults with diabetes and distal symmetric neuropathic foot pain, paraesthesia or mechanical allodynia.
 
 - [ADA 2026 · §12 · Neuropathy and foot care](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12690177/>)
 - [AAN · Treatment of painful diabetic polyneuropathy · Trial and review](<https://doi.org/10.1212/WNL.0000000000013038>)
@@ -279,7 +279,7 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 
 ### Укуси кисті · людина, кіт, собака / Hand bites · human, cat and dog
 
-Дорослі. Окремо оцініть ушкодження глибоких структур, потребу в профілактиці й наявну інфекцію. Для диких та екзотичних тварин потрібна консультація фахівця.<br>Adults. Assess deep injury, need for prophylaxis and established infection separately. Seek specialist advice for wild or exotic animal bites.
+Дорослі з укусом людини, кота чи собаки в ділянці кисті. Оцініть глибину ушкодження, показання до ревізії та наявність інфекції. Для укусів диких і екзотичних тварин визначте специфічні ризики з інфекціоністом.<br>Adults with human, cat or dog bites to the hand. Assess depth, indications for exploration and evidence of infection. For wild or exotic animals assess species-specific risks with infectious diseases.
 
 - [BSSH · Human and animal bites to the hand](<https://www.bssh.ac.uk/_userfiles/pages/files/professionals/Trauma%20standards/8%20Bites.pdf>)
 - [NICE NG184 · Bites, §§1.1–1.2 and adult Table 1](<https://www.nice.org.uk/guidance/ng184/resources/human-and-animal-bites-antimicrobial-prescribing-pdf-66142021681861#page=10>)
@@ -307,7 +307,7 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 
 ### Перелом проксимального відділу стегна / Hip fracture · older adults
 
-Літні люди після низькоенергетичної травми. Запишіть, як людина ходила, обслуговувала себе та спілкувалася до падіння.<br>Older adults after low-energy trauma. Record walking ability, independence and cognition before the fall.
+Пацієнти старшого віку після низькоенергетичної травми. До вибору операції зафіксуйте вихідну мобільність, когнітивний стан та незалежність у повсякденній діяльності.<br>Older adults after low-energy injury. Document pre-fracture mobility, cognition and independence in activities of daily living before selecting surgery.
 
 - [NICE CG124 · Hip fracture management §§1.1–1.8](<https://www.nice.org.uk/guidance/cg124/resources/hip-fracture-management-35109449902789>)
 - [AAOS · Management of Hip Fractures in Older Adults, pp. 7–11](<https://www.aaos.org/globalassets/quality-and-practice-resources/hip-fractures-in-the-elderly/hipfxcpg.pdf>)
@@ -326,7 +326,7 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 
 ### Закреп на тлі опіоїдів / Opioid-induced constipation
 
-Дорослі після ортопедичної операції, які отримують опіоїди. Схеми для пацієнтів, яким дозволено приймати ліки через рот і які безпечно ковтають.<br>Adults receiving opioids after orthopaedic surgery. Oral regimens require safe swallowing and permission to take oral medicines.
+Дорослі після ортопедичної операції на тлі опіоїдної аналгезії. Пероральні схеми застосовні за збереженого ковтання, прохідности кишківника й відсутности режиму натще.<br>Adults on postoperative opioid analgesia after orthopaedic surgery. Oral regimens require safe swallowing, bowel patency and no restriction on oral intake.
 
 - [Hyland et al. · Perioperative opioid stewardship, table 10](<https://pmc.ncbi.nlm.nih.gov/articles/PMC8001960/>)
 - [European expert consensus · Opioid-induced constipation](<https://pmc.ncbi.nlm.nih.gov/articles/PMC6374852/>)
@@ -369,7 +369,7 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 - [ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>)
 - [XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>)
 
-### Гарячий суглоб · напад подагри / Hot joint · gout flare
+### Гострий подагричний артрит · диференційна діягностика й лікування / Acute gouty arthritis · differential diagnosis and treatment
 
 Дорослі з гострим артритом нативного суглоба. Для протезованого суглоба застосуйте окремий протокол.<br>Adults with acute arthritis in a native joint. Use the separate pathway for a prosthetic joint.
 
@@ -379,7 +379,7 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 - [EULAR · Gout flares · Recommendations 1–3](<https://ard.bmj.com/content/76/1/29>)
 - [AGS Beers Criteria 2023 · Indomethacin](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12478568/>)
 
-### Подагра · зниження рівня уратів / Gout · urate-lowering therapy
+### Подагра · уратознижувальна терапія до цільового рівня / Gout · treat-to-target urate-lowering therapy
 
 Дорослі з підтвердженою подагрою. Тривала профілактика нападів і ушкодження суглобів.<br>Adults with established gout. Long-term prevention of flares and joint damage.
 
@@ -388,7 +388,7 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 - [DailyMed · Uloric · Boxed warning, §§1–5, 8.6–8.7](<https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=54de10ef-fe5f-4930-b91d-6bbb04c664bd&type=display>)
 - [DailyMed · Allopurinol §§2.1–2.3, 2.6 Table 1, 5, 7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=005048dd-844f-468c-bf56-1a09727e3477>)
 
-### Гонартроз · від вправ до ендопротезування / Knee osteoarthritis · exercise to arthroplasty
+### Гонартроз · консервативне лікування й показання до ендопротезування / Knee osteoarthritis · non-operative care and indications for arthroplasty
 
 Дорослі з болем у коліні під час навантаження. Мета лікування — відновлення ходьби й повсякденної активности.<br>Adults with activity-related knee pain. Aim to restore walking and daily function.
 
@@ -428,6 +428,7 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 Кожне «так» дає 1 бал, крім останнього критерію (−2). Від 2 балів ТГВ імовірний. Шкала не визначає потреби в тромбопрофілактиці.<br>Each yes adds 1 except the last criterion (−2). DVT is likely at ≥2. This score does not assess the need for thromboprophylaxis.
 
 - [NICE NG158 · Tables 1–2 and diagnostic pathways](<https://www.nice.org.uk/guidance/ng158/chapter/Recommendations>)
+- [NHS Borders · Calf measurement](<https://admin.rightdecisions.scot.nhs.uk/nhs-borders-clinical-guidelines/ambulatory-care/deep-venous-thrombosis-ambulatory-care-plan/>)
 - [Silveira et al. · Inpatient limitations](<https://pubmed.ncbi.nlm.nih.gov/25985219/>)
 
 ### Wells · тромбоемболія легеневої артерії / Wells · pulmonary embolism
@@ -443,13 +444,13 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 
 Прогноз нудоти й блювання в дорослих перед загальною анестезією. Фактичний ризик змінюється залежно від анестезії та профілактики.<br>Estimates nausea and vomiting risk in adults before general anaesthesia. Actual risk varies with anaesthetic technique and prophylaxis.
 
-Кожне «так» дає 1 бал. Відсоток є оцінкою для групи пацієнтів, без автоматичного вибору ліків.<br>Each yes adds 1 point. The percentage is a population estimate. Medicines are not selected automatically.
+Кожне «так» дає 1 бал. Відсоток відповідає частоті у групі з такою самою сумою балів.<br>Each yes adds 1 point. The percentage estimates incidence in patients with this score.
 
 - [PONV · 2025, recommendation 2.1](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13001765/>)
 
 ### Інфекція стопи · IWGDF/IDSA / Foot infection · IWGDF/IDSA
 
-Дорослі з цукровим діабетом. За підозри на сепсис, некротизувальну інфекцію, глибокий абсцес, гангрену або тяжку ішемію негайно залучіть хірурга. Не чекайте підрахунку.<br>Adults with diabetes. Suspected sepsis, necrotising infection, deep abscess, gangrene or severe ischaemia warrants immediate surgical assessment. Do not wait for grading.
+Дорослі з цукровим діабетом. За підозри на сепсис, некротизувальну інфекцію, глибокий абсцес, гангрену або тяжку ішемію негайно оцініть показання до дренування та некректомії. За супутнього ураження артерій разом із судинним хірургом визначте черговість санації й реваскуляризації. Не відкладайте втручання для підрахунку балів.<br>Adults with diabetes. Suspected sepsis, necrotising infection, deep abscess, gangrene or severe ischaemia warrants immediate surgical assessment for drainage and debridement. With arterial disease, determine the sequence of source control and revascularisation with vascular surgery. Do not delay intervention for grading.
 
 Для інфекції м’яких тканин потрібні ≥2 ознаки без іншої причини — набряк або індурація, еритема >0,5 см від краю рани, болючість, місцеве тепло, гній. Врахуйте травму, подагру, стопу Шарко та венозний застій. Ішемія й нейропатія можуть маскувати прояви. За підтвердженого остеомієліту виберіть його навіть без місцевих ознак. SIRS не виключає і не встановлює сепсис.<br>Soft tissue infection requires ≥2 findings without a better explanation — swelling or induration, erythema >0.5 cm from the wound edge, tenderness, warmth or pus. Consider trauma, gout, Charcot and venous stasis. Ischaemia and neuropathy can mask signs. Select proven osteomyelitis even without local signs. SIRS neither confirms nor excludes sepsis.
 
@@ -466,19 +467,19 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 
 ### Разова доза за масою / Single weight-based dose
 
-Використовуйте лише перевірене призначення для відповідного віку, маси й показання. Для новонароджених окремо звірте гестаційний та постнатальний вік.<br>Use only a verified prescription for this age, weight and indication. Check gestational and postnatal age separately in neonates.
+Звірте показання, масу тіла, одиниці дози й концентрацію розчину. У новонароджених врахуйте гестаційний та постнатальний вік.<br>Verify indication, weight, dose units and solution concentration. In neonates account for gestational and postnatal age.
 
 Маса × норма на кг. Для об’єму поділіть дозу на концентрацію.<br>Weight × dose per kg. Divide by concentration to obtain volume.
 
 ### Добова доза в дітей / Paediatric daily dose
 
-Використовуйте лише перевірене призначення для відповідного віку, маси й показання. Для новонароджених окремо звірте гестаційний та постнатальний вік.<br>Use only a verified prescription for this age, weight and indication. Check gestational and postnatal age separately in neonates.
+Звірте показання, масу тіла, одиниці дози й концентрацію розчину. У новонароджених врахуйте гестаційний та постнатальний вік.<br>Verify indication, weight, dose units and solution concentration. In neonates account for gestational and postnatal age.
 
 Маса × добова норма ÷ кількість доз. Звірте також максимальну добову дозу.<br>Weight × daily rate ÷ dose count. Also check the daily ceiling.
 
 ### Кліренс і доза еноксапарину / Clearance and enoxaparin dose
 
-Профілактика після ендопротезування коліна або кульшового суглоба в дорослих за інструкцією США. Тільки стабільний креатинін. При ГУН, крайніх значеннях маси, ампутації чи діалізі потрібна окрема оцінка.<br>US prophylaxis regimen after adult knee or hip replacement. Stable creatinine only. Seek individual assessment for AKI, extreme weight, amputation or dialysis.
+Профілактика після ендопротезування коліна або кульшового суглоба в дорослих за інструкцією США. Тільки стабільний креатинін. За ГУН, крайніх значень маси тіла, ампутації чи діалізу не визначайте дозу за цим розрахунком.<br>US prophylaxis regimen after adult knee or hip replacement. Stable creatinine only. Do not select a dose from this estimate in AKI, extreme body weight, amputation or dialysis.
 
 Cockcroft–Gault. Перша доза через 12–24 год лише після гемостазу. Звірте ризик кровотечі, ГІТ, нейроаксіальний катетер і місцеву інструкцію.<br>Cockcroft–Gault. First dose at 12–24 h only after haemostasis. Check bleeding, HIT, neuraxial catheter timing and local labelling.
 
@@ -496,7 +497,7 @@ Cockcroft–Gault. Перша доза через 12–24 год лише піс
 
 ### Швидкість інфузії / Infusion rate
 
-Використовуйте лише перевірене призначення для відповідного віку, маси й показання. Для новонароджених окремо звірте гестаційний та постнатальний вік.<br>Use only a verified prescription for this age, weight and indication. Check gestational and postnatal age separately in neonates.
+Звірте показання, масу тіла, одиниці дози й концентрацію розчину. У новонароджених врахуйте гестаційний та постнатальний вік.<br>Verify indication, weight, dose units and solution concentration. In neonates account for gestational and postnatal age.
 
 мкг/кг/хв × кг × 60 × мл ÷ (1000 × мг). Звірте межі помпи та концентрацію незалежно.<br>mcg/kg/min × kg × 60 × mL ÷ (1000 × mg). Check pump limits and concentration independently.
 
@@ -527,7 +528,7 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 
 Апіксабан, ривароксабан або едоксабан. Перерва в постійній терапії перед плановою операцією в дорослого, CrCl ≥30 мл/хв. Помірний ризик оцінюйте окремо. Для апіксабану за інструкцією США при помірному ризику перерва ≥48 год. Виключено невідкладні втручання, нейроаксіальну анестезію та глибокі блокади.<br>Apixaban, rivaroxaban or edoxaban. Interruption of chronic therapy for elective adult surgery, CrCl ≥30 mL/min. Assess moderate risk separately. The US apixaban label requires ≥48 h for moderate risk. Excludes emergencies, neuraxial procedures and deep blocks.
 
-Орієнтир для планування. Рішення приймає операційна команда. Відновлення після гемостазу, зазвичай через 1–3 доби, не раніше 24 год.<br>Planning estimate only. Surgical team decides. Resume after haemostasis, usually at 1–3 days and never before 24 h.
+Після операції підтвердьте гемостаз і повторно оцініть ризик кровотечі та тромбозу. Терапію зазвичай відновлюють через 1–3 доби, не раніше ніж через 24 год.<br>Confirm haemostasis and reassess procedural bleeding risk and thrombotic risk. Resume therapy generally at 1–3 days postoperatively, never before 24 h.
 
 - [Eliquis · §2.4](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>)
 - [ACC 2024](<https://www.acc.org/Latest-in-Cardiology/ten-points-to-remember/2024/08/15/15/36/perioperative-management-of>)
@@ -548,7 +549,7 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 
 | Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
 |---|---|---|---|---|
-| Доношені новонароджені до 1 місяця<br>Term neonates under 1 month | PO | 10 мг/кг 3–4 рази на добу, до 40 мг/кг/добу. Лише за призначенням неонатолога.<br>10 mg/kg 3–4 times daily, up to 40 mg/kg/day. Neonatal clinician review required. | За масою / Weight | [MSF · Paracetamol oral · Dosage and precautions](<https://medicalguidelines.msf.org/en/viewport/EssDr/english/paracetamol-acetaminophen-oral-16684400.html>) |
+| Доношені новонароджені до 1 місяця<br>Term neonates under 1 month | PO | 10 мг/кг 3–4 рази на добу, до 40 мг/кг/добу. Неонатальна схема лише для доношених. Підсумовуйте експозицію за всіма шляхами введення.<br>10 mg/kg 3–4 times daily, maximum 40 mg/kg/day. Term neonates only. Include exposure from all routes. | За масою / Weight | [MSF · Paracetamol oral · Dosage and precautions](<https://medicalguidelines.msf.org/en/viewport/EssDr/english/paracetamol-acetaminophen-oral-16684400.html>) |
 | Діти від 1 місяця, &lt;50 кг, без тяжкого гострого недоїдання<br>Children from 1 month, &lt;50 kg, without severe acute malnutrition | PO | 15 мг/кг 3–4 рази на добу, до 60 мг/кг/добу. При тяжкому гострому недоїданні потрібна менша доза, калькулятор не застосовувати.<br>15 mg/kg 3–4 times daily, up to 60 mg/kg/day. Severe acute malnutrition requires a lower dose, do not use the calculator. | За масою / Weight | [MSF · Paracetamol oral · Dosage and precautions](<https://medicalguidelines.msf.org/en/viewport/EssDr/english/paracetamol-acetaminophen-oral-16684400.html>) |
 | Дорослі ≥50 кг без чинників гепатотоксичності<br>Adults ≥50 kg without hepatotoxicity risk factors | PO | 1 г 3–4 рази на добу за потреби, максимум 4 г/добу.<br>1 g 3–4 times daily as needed, maximum 4 g/day. | — | [MSF · Paracetamol oral · Dosage and precautions](<https://medicalguidelines.msf.org/en/viewport/EssDr/english/paracetamol-acetaminophen-oral-16684400.html>) |
 | Доношені новонароджені, немовлята й діти ≤10 кг<br>Term neonates, infants and children ≤10 kg | IV | 7,5 мг/кг (0,75 мл/кг) за ≥15 хв, до 30 мг/кг/добу.<br>7.5 mg/kg (0.75 mL/kg) over ≥15 min, up to 30 mg/kg/day. | За масою / Weight | [Paracetamol ALTAN 10 mg/mL · UK SmPC §§4.1–4.4](<https://www.medicines.org.uk/emc/product/13649/smpc>) |
@@ -582,7 +583,7 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 
 | Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
 |---|---|---|---|---|
-| Гострий біль<br>Acute pain | PO | 50 мг тричі на добу, разом 150 мг/добу. Припиніть, щойно біль дозволяє.<br>50 mg three times daily, total 150 mg/day. Stop as soon as pain permits. | — | [DailyMed · Diclofenac · Dosage and administration, precautions](<https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1aa3d8d6-dd1c-46c7-96f9-2b5c9d72764a>) |
+| Гострий біль<br>Acute pain | PO | 50 мг тричі на добу, разом 150 мг/добу. Припиніть після досягнення стійкого контролю болю.<br>50 mg three times daily, total 150 mg/day. Discontinue once pain control is sustained. | — | [DailyMed · Diclofenac · Dosage and administration, precautions](<https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1aa3d8d6-dd1c-46c7-96f9-2b5c9d72764a>) |
 | Гонартроз · гель 1%<br>Knee osteoarthritis · 1% gel | Topical | На одне коліно по 4 г гелю 4 рази на добу, максимум 2 ділянки одночасно. Якщо за 7 днів немає ефекту, припиніть. Без повторного огляду не довше 21 дня.<br>Apply 4 g of gel per knee 4 times daily, maximum 2 areas at a time. Stop if ineffective after 7 days. Limit to 21 days without reassessment. | — | [DailyMed · Voltaren Arthritis Pain 1% · Drug Facts](<https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=30a94282-0892-442a-aa10-6525cbd4fe88>) |
 
 ### Кеторолак / Ketorolac
@@ -635,7 +636,7 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 
 | Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
 |---|---|---|---|---|
-| Доношені до 1 місяця, лише під наглядом неонатолога<br>Term neonates under 1 month, neonatal supervision only | IV | Початкова доза 0,025 мг/кг. Повтор лише після оцінки. Сумарно ≤0,1 мг/кг за 4–6 год та ≤0,6 мг/кг/добу.<br>Initial dose 0.025 mg/kg. Repeat only after review. Cumulative limit 0.1 mg/kg in 4–6 h and 0.6 mg/kg/day. | За масою / Weight | [Royal Children’s Hospital · Acute pain management · Analgesic dosing](<https://www.rch.org.au/clinicalguide/guideline_index/Acute_pain_management/>) |
+| Доношені новонароджені до 1 місяця · неонатальний моніторинг дихання<br>Term neonates under 1 month · neonatal respiratory monitoring | IV | Початкова доза 0,025 мг/кг. Повтор лише після оцінки. Сумарно ≤0,1 мг/кг за 4–6 год та ≤0,6 мг/кг/добу.<br>Initial dose 0.025 mg/kg. Repeat only after review. Cumulative limit 0.1 mg/kg in 4–6 h and 0.6 mg/kg/day. | За масою / Weight | [Royal Children’s Hospital · Acute pain management · Analgesic dosing](<https://www.rch.org.au/clinicalguide/guideline_index/Acute_pain_management/>) |
 | Немовлята 1–6 місяців, лише в стаціонарі<br>Infants 1–6 months, inpatient monitoring only | IV | Початкова доза 0,05 мг/кг. Повтор лише після оцінки. Сумарно ≤0,1 мг/кг за 2–4 год та ≤1,2 мг/кг/добу.<br>Initial dose 0.05 mg/kg. Repeat only after review. Cumulative limit 0.1 mg/kg in 2–4 h and 1.2 mg/kg/day. | За масою / Weight | [Royal Children’s Hospital · Acute pain management · Analgesic dosing](<https://www.rch.org.au/clinicalguide/guideline_index/Acute_pain_management/>) |
 | Старші 6 місяців та дорослі. Розрахунок однієї частини дози<br>Over 6 months and adults. Calculation for one increment | IV | Повільно 0,05 мг/кг. Через 10 хв за потреби ще 0,05 мг/кг. Разом до 0,1 мг/кг за цикл, наступний цикл за потреби через 4 год. Не вводьте всю дозу одразу.<br>Give 0.05 mg/kg slowly. After 10 min give another 0.05 mg/kg if needed. Total up to 0.1 mg/kg per cycle, repeat cycle after 4 h if required. Never give the full dose at once. | За масою / Weight | [MSF · Morphine injectable, IV route and precautions](<https://medicalguidelines.msf.org/en/viewport/EssDr/english/morphine-injectable-16682970.html>) |
 
@@ -665,7 +666,7 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 |---|---|---|---|---|
 | ECAT, біль 4–6/10, 18–64 роки<br>ECAT pain 4–6/10, age 18–64 | PO | 5 мг, за потреби повторити один раз через 30 хв, сумарно до 10 мг. Це не інтервал подальших доз.<br>5 mg, may repeat once after 30 min if needed, maximum total 10 mg. This interval is for one repeat only. | — | [NSW ACI · Adult ECAT, Traumatic injury · Analgesia](<https://aci.health.nsw.gov.au/ecat/adult/traumatic-injury>) |
 | ECAT, біль 4–6/10, ≥65 років<br>ECAT pain 4–6/10, ≥65 years | PO | 2,5 мг, за потреби повторити один раз через 30 хв, сумарно до 5 мг. Це не інтервал подальших доз.<br>2.5 mg, may repeat once after 30 min if needed, maximum total 5 mg. This interval is for one repeat only. | — | [NSW ACI · Adult ECAT, Traumatic injury · Analgesia](<https://aci.health.nsw.gov.au/ecat/adult/traumatic-injury>) |
-| Немовлята 1–12 місяців у стаціонарі, протокол RCH<br>Hospitalised infants 1–12 months, RCH protocol | PO | 0,05–0,1 мг/кг кожні 4 год за потреби, максимум 0,6 мг/кг/добу. Короткочасно під наглядом педіатра.<br>0.05–0.1 mg/kg every 4 h as needed, maximum 0.6 mg/kg/day. Short use with paediatric supervision. | Призначення / Prescription | [Royal Children’s Hospital · Acute pain management · Analgesic dosing](<https://www.rch.org.au/clinicalguide/guideline_index/Acute_pain_management/>) |
+| Немовлята 1–12 місяців у стаціонарі, протокол RCH<br>Hospitalised infants 1–12 months, RCH protocol | PO | 0,05–0,1 мг/кг кожні 4 год за потреби, максимум 0,6 мг/кг/добу. Короткий стаціонарний курс з оцінкою седації та дихання перед повторною дозою.<br>0.05–0.1 mg/kg every 4 h as needed, maximum 0.6 mg/kg/day. Short inpatient course with reassessment of sedation and ventilation before redosing. | Призначення / Prescription | [Royal Children’s Hospital · Acute pain management · Analgesic dosing](<https://www.rch.org.au/clinicalguide/guideline_index/Acute_pain_management/>) |
 | Діти старші 12 місяців у стаціонарі, протокол RCH<br>Hospitalised children over 12 months, RCH protocol | PO | 0,1–0,2 мг/кг кожні 4 год за потреби, до 1,2 мг/кг/добу. Не перевищуйте відповідну дорослу дозу. Контроль педіатра.<br>0.1–0.2 mg/kg every 4 h as needed, up to 1.2 mg/kg/day. Do not exceed the appropriate adult dose. Paediatric supervision. | Призначення / Prescription | [Royal Children’s Hospital · Acute pain management · Analgesic dosing](<https://www.rch.org.au/clinicalguide/guideline_index/Acute_pain_management/>) |
 
 ### Гідроморфон / Hydromorphone
@@ -815,7 +816,7 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 | Лише легка чутлива інфекція, вік від 1 міс. до &lt;12 тижнів · після огляду педіатра<br>Mild susceptible infection only, age ≥1 month to &lt;12 weeks · after paediatric review | PO | 15 мг амоксициліну/кг кожні 12 год. Перевірте співвідношення компонентів. При гарячці або системних симптомах негайно скеруйте до стаціонару.<br>15 mg amoxicillin/kg every 12 h. Check the component ratio. Fever or systemic signs require immediate hospital evaluation. | За масою / Weight | [UCSF · Pediatric antimicrobial dosing, >1 month](<https://idmp.ucsf.edu/pediatric-antimicrobial-dosing-benioff-childrens-hospitals>) |
 | Помірна інфекція діабетичної стопи без остеомієліту · маса ≥40 кг, CrCl >30 мл/хв<br>Moderate diabetic foot infection without osteomyelitis · weight ≥40 kg, CrCl >30 mL/min | IV/PO | 500/125 мг перорально кожні 8 год. Якщо потрібна в/в терапія — 1000/200 мг в/в кожні 8 год інфузією за 30–40 хв. До 48 год оцініть перехід на таблетки. Загалом 7–14 днів за клінічною відповіддю, без дублювання форм.<br>500/125 mg orally every 8 h. If IV therapy is needed, give 1000/200 mg IV every 8 h as a 30–40 min infusion. Review for oral switch by 48 h. Total 7–14 days according to response, without overlapping routes. | — | [NICE NG19 · Adult diabetic foot infection, antimicrobial choices and doses (2024)](<https://www.nice.org.uk/guidance/ng19/resources/visual-summary-pdf-6954030109>) |
 | Укус кисті · NICE, маса ≥40 кг, CrCl >30 мл/хв<br>Hand bite · NICE, weight ≥40 kg, CrCl >30 mL/min | PO | 500/125 мг кожні 8 год. Профілактика за показаннями — 3 дні. Лікування неускладненої інфекції — 5 днів. Не поєднуйте зі схемою IDSA.<br>500/125 mg every 8 h. Use 3 days for indicated prophylaxis or 5 days to treat uncomplicated infection. Do not combine with the IDSA regimen. | — | [NICE NG184 · Bites, §§1.1–1.2 and adult Table 1](<https://www.nice.org.uk/guidance/ng184/resources/human-and-animal-bites-antimicrobial-prescribing-pdf-66142021681861#page=10>) |
-| Укус кисті · тяжкий стан або неможливо приймати таблетки, маса ≥40 кг, CrCl >30 мл/хв<br>Hand bite · severely unwell or unable to take oral therapy, weight ≥40 kg, CrCl >30 mL/min | IV | 1000/200 мг в/в кожні 8 год. До 48 год оцініть перехід на пероральну форму. Загалом 3 дні для профілактики або 5 днів для неускладненої інфекції. При сепсисі чи глибокій інфекції терміново узгодьте схему з фахівцем.<br>1000/200 mg IV every 8 h. Assess oral switch by 48 h. Total course 3 days for prophylaxis or 5 days for uncomplicated infection. For sepsis or deep infection obtain an urgent specialist regimen. | — | [NICE NG184 · Bites, §§1.1–1.2 and adult Table 1](<https://www.nice.org.uk/guidance/ng184/resources/human-and-animal-bites-antimicrobial-prescribing-pdf-66142021681861#page=10>) |
+| Укус кисті · тяжкий стан або неможливо приймати таблетки, маса ≥40 кг, CrCl >30 мл/хв<br>Hand bite · severely unwell or unable to take oral therapy, weight ≥40 kg, CrCl >30 mL/min | IV | 1000/200 мг в/в кожні 8 год. До 48 год оцініть перехід на пероральну форму. Загалом 3 дні для профілактики або 5 днів для неускладненої інфекції. Сепсис чи глибока інфекція потребують невідкладної оцінки контролю джерела й окремої схеми антимікробної терапії.<br>1000/200 mg IV every 8 h. Assess oral switch by 48 h. Total course 3 days for prophylaxis or 5 days for uncomplicated infection. Sepsis or deep infection requires urgent source control assessment and a separate antimicrobial regimen. | — | [NICE NG184 · Bites, §§1.1–1.2 and adult Table 1](<https://www.nice.org.uk/guidance/ng184/resources/human-and-animal-bites-antimicrobial-prescribing-pdf-66142021681861#page=10>) |
 
 ### Ампіцилін / сульбактам / Ampicillin / sulbactam
 
@@ -906,9 +907,9 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 | Ускладнена інфекція м’яких тканин без остеомієліту<br>Complicated soft-tissue infection without osteomyelitis | IV | 600 мг кожні 12 год протягом 10–14 днів.<br>600 mg every 12 h for 10–14 days. | — | [DailyMed · Linezolid · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=217f3ee2-2534-4c32-8e9d-09b6d65df4af>) |
 | Ускладнена інфекція м’яких тканин без остеомієліту · 12–17 років<br>Complicated soft-tissue infection without osteomyelitis · ages 12–17 years | IV | 600 мг кожні 12 год протягом 10–14 днів.<br>600 mg every 12 h for 10–14 days. | — | [DailyMed · Linezolid · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=217f3ee2-2534-4c32-8e9d-09b6d65df4af>) |
 | Ускладнена інфекція м’яких тканин без остеомієліту · від 1 міс. до &lt;12 років<br>Complicated soft-tissue infection without osteomyelitis · ≥1 month to &lt;12 years | IV | 10 мг/кг кожні 8 год, до 600 мг за раз. За інструкцією 10–14 днів.<br>10 mg/kg every 8 h, up to 600 mg per dose. Label duration 10–14 days. | За масою / Weight | [Perth Children’s Hospital · Linezolid, paediatric dosing](<https://www.health.wa.gov.au/~/media/Files/Hospitals/PCH/General-documents/Health-professionals/ChAMP-Monographs/Linezolid.pdf#page=3>) |
-| Ускладнена інфекція м’яких тканин · недоношені, після консультації<br>Complicated soft-tissue infection · preterm neonates after specialist review | IV | 10 мг/кг кожні 8 год. При народженні до 34 тижнів гестації й віці &lt;7 днів починайте з інтервалу 12 год. Від 7 днів інтервал 8 год. Курс 10–14 днів.<br>10 mg/kg every 8 h. If born before 34 weeks and aged &lt;7 days, start every 12 h. From day 7 use the 8 h interval. Treat for 10–14 days. | Призначення / Prescription | [DailyMed · Linezolid · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=217f3ee2-2534-4c32-8e9d-09b6d65df4af>) |
+| Ускладнена інфекція м’яких тканин · недоношені новонароджені, неонатальна схема<br>Complicated soft-tissue infection · preterm neonatal regimen | IV | 10 мг/кг кожні 8 год. При народженні до 34 тижнів гестації й віці &lt;7 днів починайте з інтервалу 12 год. Від 7 днів інтервал 8 год. Курс 10–14 днів.<br>10 mg/kg every 8 h. If born before 34 weeks and aged &lt;7 days, start every 12 h. From day 7 use the 8 h interval. Treat for 10–14 days. | Призначення / Prescription | [DailyMed · Linezolid · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=217f3ee2-2534-4c32-8e9d-09b6d65df4af>) |
 | Ускладнена інфекція м’яких тканин · лише доношені новонароджені, нагляд неонатолога<br>Complicated soft-tissue infection · term neonates only, neonatologist oversight | IV | 10 мг/кг кожні 8 год протягом 10–14 днів. Перевірте гестаційний вік до розрахунку.<br>10 mg/kg every 8 h for 10–14 days. Verify gestational age before calculating. | За масою / Weight | [DailyMed · Linezolid · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=217f3ee2-2534-4c32-8e9d-09b6d65df4af>) |
-| Інфекція діабетичної стопи без остеомієліту · додатково проти MRSA за рішенням інфекціоніста<br>Diabetic foot infection without osteomyelitis · specialist MRSA add-on | IV/PO | Якщо ванкоміцин і тейкопланін непридатні, 600 мг кожні 12 год в/в або перорально, зазвичай 10–14 днів при підтвердженні MRSA. За тяжкої інфекції почніть в/в. Окремо забезпечте потрібне покриття інших збудників. Контролюйте глікемію.<br>When neither vancomycin nor teicoplanin is suitable, give 600 mg every 12 h IV or orally, usually 10–14 days for confirmed MRSA. Start IV for severe infection. Cover other likely organisms separately. Monitor glucose. | — | [NICE NG19 · Adult diabetic foot infection, antimicrobial choices and doses (2024)](<https://www.nice.org.uk/guidance/ng19/resources/visual-summary-pdf-6954030109>) |
+| Інфекція діабетичної стопи без остеомієліту · додаткове покриття MRSA за планом інфекціоніста<br>Diabetic foot infection without osteomyelitis · adjunctive MRSA coverage in an infectious diseases treatment plan | IV/PO | Якщо ванкоміцин і тейкопланін непридатні, 600 мг кожні 12 год в/в або перорально, зазвичай 10–14 днів при підтвердженні MRSA. За тяжкої інфекції почніть в/в. Окремо забезпечте потрібне покриття інших збудників. Контролюйте глікемію.<br>When neither vancomycin nor teicoplanin is suitable, give 600 mg every 12 h IV or orally, usually 10–14 days for confirmed MRSA. Start IV for severe infection. Cover other likely organisms separately. Monitor glucose. | — | [NICE NG19 · Adult diabetic foot infection, antimicrobial choices and doses (2024)](<https://www.nice.org.uk/guidance/ng19/resources/visual-summary-pdf-6954030109>) |
 
 ### Ципрофлоксацин / Ciprofloxacin
 
@@ -1089,7 +1090,7 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 | Післяопераційне пригнічення дихання, дитина після періоду новонародженості<br>Postoperative respiratory depression beyond the neonatal period | IV | За цією інструкцією вводьте по 5–10 мкг за раз кожні 2–3 хв до відновлення вентиляції. Це фіксована порція без множення на масу.<br>This label specifies fixed increments of 5–10 mcg every 2–3 min to restore ventilation. Do not multiply these increments by weight. | — | [DailyMed · Naloxone hydrochloride 0.4 mg/mL · Dosage and administration, adults, children and neonates](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=21d20dff-6efe-481e-a5a0-9c80ded73ca9>) |
 | Підозра на передозування у дитини, від 1 місяця<br>Suspected overdose in children, from 1 month | IV | Початкова доза 10 мкг/кг. Якщо відповіді недостатньо, інструкція передбачає наступну дозу 100 мкг/кг. Не переносіть цю схему на післяопераційне титрування.<br>Initially 10 mcg/kg. If inadequate, the label allows a subsequent dose of 100 mcg/kg. Do not use this schedule for postoperative titration. | За масою / Weight | [DailyMed · Naloxone hydrochloride 0.4 mg/mL · Dosage and administration, adults, children and neonates](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=21d20dff-6efe-481e-a5a0-9c80ded73ca9>) |
 | Ятрогенне опіоїдне пригнічення дихання у новонародженого, під наглядом неонатолога<br>Iatrogenic opioid respiratory depression in a neonate, under neonatal supervision | IV | Початкова доза 10 мкг/кг. Рішення про повторне введення за диханням приймає неонатолог. У пологовій залі пріоритет має ефективна вентиляція. За підозри на материнську залежність не використовуйте цю схему.<br>Initially 10 mcg/kg. Neonatal team to reassess ventilation before redosing. Effective ventilation takes priority at birth. Do not use this schedule if maternal opioid dependence is suspected. | За масою / Weight | [DailyMed · Naloxone hydrochloride 0.4 mg/mL · Dosage and administration, adults, children and neonates](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=21d20dff-6efe-481e-a5a0-9c80ded73ca9>) |
-| Підозра на передозування опіоїдами, готовий спрей 4 мг<br>Suspected opioid overdose, ready-to-use 4 mg spray | IN | Викличте екстрену допомогу. Одне впорскування 4 мг в одну ніздрю. Якщо дихання не відновилося або знову погіршилося, повторюйте кожні 2–3 хв новим пристроєм, чергуючи ніздрі. Не переривайте вентиляцію або СЛР.<br>Activate emergency response. Give a single 4 mg spray in one nostril. If breathing fails to recover or deteriorates again, repeat every 2–3 min with a fresh device, alternating nostrils. Continue ventilation or CPR. | — | [NARCAN 4 mg · Drug Facts](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a0ebc83d-2892-40de-bc0a-775ce90b30db>) |
+| Підозра на передозування опіоїдами, готовий спрей 4 мг<br>Suspected opioid overdose, ready-to-use 4 mg spray | IN | Активуйте реанімаційну команду. Введіть 4 мг у один носовий хід. При збереженні чи рецидиві пригнічення дихання повторюйте кожні 2–3 хв новим пристроєм, чергуючи носові ходи. Продовжуйте вентиляцію або СЛР за показаннями.<br>Activate emergency response. Give 4 mg into one nostril. For persistent or recurrent respiratory depression repeat every 2–3 min using a new device and alternating nostrils. Continue ventilation or CPR as indicated. | — | [NARCAN 4 mg · Drug Facts](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a0ebc83d-2892-40de-bc0a-775ce90b30db>) |
 | Надмірна седація після інтраназального фентанілу, UMSS 3, від 12 місяців<br>Excess sedation after intranasal fentanyl, UMSS 3, from 12 months | IV/IM | Негайно підтримуйте вентиляцію. За протоколом RCH введіть 1–5 мкг/кг, максимум 100 мкг. За потреби повторюйте кожні 2–3 хв. При UMSS 4 дійте за окремим невідкладним алгоритмом.<br>Assist ventilation immediately. Under the RCH pathway give 1–5 mcg/kg, maximum 100 mcg. Repeat every 2–3 min if required. UMSS 4 requires a separate emergency regimen. | За масою / Weight | [RCH Melbourne · Intranasal fentanyl · Treatment of opioid toxicity](<https://www.rch.org.au/clinicalguide/guideline_index/intranasal_fentanyl/>) |
 
 ### Флумазеніл / Flumazenil
@@ -1390,7 +1391,7 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 | Доношені до 12 місяців, 25(OH)D 30–49 нмоль/л<br>Term infants under 12 months, 25(OH)D 30–49 nmol/L | PO | 400 МО щодня 3 місяці. За постійного ризику надалі 400 МО щодня.<br>400 IU daily for 3 months. Continue 400 IU daily if risk persists. | — | [RCH Melbourne · Vitamin D deficiency, treatment table](<https://www.rch.org.au/clinicalguide/guideline_index/Vitamin_D_deficiency/>) |
 | Доношені до 12 місяців, 25(OH)D &lt;30 нмоль/л<br>Term infants under 12 months, 25(OH)D &lt;30 nmol/L | PO | 1000 МО щодня 3 місяці. У віці до 3 місяців узгодити з педіатром через обмежені дані.<br>1000 IU daily for 3 months. If under 3 months, confirm with paediatrics as evidence is limited. | — | [RCH Melbourne · Vitamin D deficiency, treatment table](<https://www.rch.org.au/clinicalguide/guideline_index/Vitamin_D_deficiency/>) |
 | 1–17 років, 25(OH)D 30–49 нмоль/л<br>Ages 1–17, 25(OH)D 30–49 nmol/L | PO | 1000–2000 МО щодня 3 місяці. За постійного ризику підтримувальна доза 400–600 МО щодня.<br>1000–2000 IU daily for 3 months. Maintenance 400–600 IU daily if risk persists. | — | [RCH Melbourne · Vitamin D deficiency, treatment table](<https://www.rch.org.au/clinicalguide/guideline_index/Vitamin_D_deficiency/>) |
-| 1–17 років, 25(OH)D &lt;30 нмоль/л<br>Ages 1–17, 25(OH)D &lt;30 nmol/L | PO | 1000–2000 МО щодня 6 місяців. При клінічному рахіті потрібна окрема схема під наглядом фахівця.<br>1000–2000 IU daily for 6 months. Clinical rickets requires a separate specialist regimen. | — | [RCH Melbourne · Vitamin D deficiency, treatment table](<https://www.rch.org.au/clinicalguide/guideline_index/Vitamin_D_deficiency/>) |
+| 1–17 років, 25(OH)D &lt;30 нмоль/л<br>Ages 1–17, 25(OH)D &lt;30 nmol/L | PO | 1000–2000 МО щодня 6 місяців. При клінічному рахіті застосуйте окремий педіатричний протокол із визначенням кальцію, фосфату, лужної фосфатази й паратгормону.<br>1000–2000 IU daily for 6 months. Clinical rickets requires a separate paediatric pathway with calcium, phosphate, alkaline phosphatase and parathyroid hormone assessment. | — | [RCH Melbourne · Vitamin D deficiency, treatment table](<https://www.rch.org.au/clinicalguide/guideline_index/Vitamin_D_deficiency/>) |
 
 ### Кальцію карбонат / Calcium carbonate
 
@@ -1461,7 +1462,7 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 | Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
 |---|---|---|---|---|
 | Подагра, рШКФ >60 мл/хв<br>Gout, eGFR >60 mL/min | PO | Почати зі 100 мг/добу. За інструкцією США підвищувати на 100 мг/добу щотижня до рівня уратів ≤6 мг/дл. Максимум 800 мг/добу. Дози понад 300 мг/добу розділити на кілька прийомів.<br>Start at 100 mg/day. The US label permits increases of 100 mg/day each week to serum urate ≤6 mg/dL. Maximum 800 mg/day. Divide doses over 300 mg/day. | — | [DailyMed · Allopurinol §§2.1–2.3, 2.6 Table 1, 5, 7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=005048dd-844f-468c-bf56-1a09727e3477>) |
-| Старт при подагрі й зниженій рШКФ без діалізу<br>Starting doses in gout with reduced eGFR, no dialysis | PO | рШКФ у мл/хв понад 30 до 60 включно — 50 мг щодня. Понад 15 до 30 включно — 50 мг через день. Від 5 до 15 включно — 50 мг двічі на тиждень. Нижче 5 — 50 мг раз на тиждень. Титрувати з фахівцем через 2–4 тижні.<br>eGFR in mL/min above 30 through 60, 50 mg daily. Above 15 through 30, 50 mg every other day. From 5 through 15, 50 mg twice weekly. Below 5, 50 mg once weekly. Review with a specialist for titration at 2–4 weeks. | — | [DailyMed · Allopurinol §§2.1–2.3, 2.6 Table 1, 5, 7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=005048dd-844f-468c-bf56-1a09727e3477>) |
+| Старт при подагрі й зниженій рШКФ без діалізу<br>Starting doses in gout with reduced eGFR, no dialysis | PO | рШКФ у мл/хв понад 30 до 60 включно — 50 мг щодня. Понад 15 до 30 включно — 50 мг через день. Від 5 до 15 включно — 50 мг двічі на тиждень. Нижче 5 — 50 мг раз на тиждень. Через 2–4 тижні оцініть урати, функцію нирок і переносимість для титрування.<br>eGFR in mL/min above 30 through 60, 50 mg daily. Above 15 through 30, 50 mg every other day. From 5 through 15, 50 mg twice weekly. Below 5, 50 mg once weekly. Review serum urate, renal function and tolerability for titration at 2–4 weeks. | — | [DailyMed · Allopurinol §§2.1–2.3, 2.6 Table 1, 5, 7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=005048dd-844f-468c-bf56-1a09727e3477>) |
 
 ### Вакцина проти правця · DTaP, Tdap, Td / Tetanus vaccine · DTaP, Tdap, Td
 
@@ -1522,7 +1523,7 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 
 | Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
 |---|---|---|---|---|
-| При свідомості, ковтає безпечно, прийом дозволено<br>Alert, swallowing safely and oral intake permitted | PO | 15–20 г зараз. Через 10–15 хв перевірте глікемію. Якщо &lt;4,0 ммоль/л, повторіть, загалом до 3 прийомів. За відсутности ефекту негайно перейдіть на в/в лікування.<br>Give 15–20 g now. Recheck in 10–15 min. If &lt;4.0 mmol/L, repeat up to 3 doses in total. Escalate promptly to IV treatment if unsuccessful. | — | [JBDS 01 · Hospital hypoglycaemia, adult algorithms A, C and D, pp. 11–17](<https://abcd.care/sites/default/files/site_uploads/JBDS_Guidelines_Current/JBDS_01_Hypo_Guideline_with_QR_code_January_2023.pdf>) |
+| Збережена свідомість, безпечне ковтання, немає обмежень перорального приймання<br>Alert with safe swallowing and no restriction on oral intake | PO | 15–20 г зараз. Через 10–15 хв перевірте глікемію. Якщо &lt;4,0 ммоль/л, повторіть, загалом до 3 прийомів. За відсутности ефекту негайно перейдіть на в/в лікування.<br>Give 15–20 g now. Recheck in 10–15 min. If &lt;4.0 mmol/L, repeat up to 3 doses in total. Escalate promptly to IV treatment if unsuccessful. | — | [JBDS 01 · Hospital hypoglycaemia, adult algorithms A, C and D, pp. 11–17](<https://abcd.care/sites/default/files/site_uploads/JBDS_Guidelines_Current/JBDS_01_Hypo_Guideline_with_QR_code_January_2023.pdf>) |
 | Небезпечно ковтати, натще перед операцією або без ефекту перорально<br>Unsafe swallow, fasting for surgery or oral treatment unsuccessful | IV | 20 г глюкози в/в за 15 хв. Для периферичної вени оберіть 200 мл 10% розчину. Альтернатива — 100 мл 20% розчину через центральну вену. Для зазначеного 20% препарату виняток щодо доступу можливий лише при невідкладному лікуванні тяжкої гіпоглікемії. Через 10 хв після інфузії перевірте глікемію. Якщо &lt;4,0 ммоль/л, повторіть дозу й терміново переоцініть стан.<br>Give 20 g glucose IV over 15 min. For a peripheral line prefer 200 mL of 10% glucose. Alternatively give 100 mL of 20% via a central vein. For the cited 20% product, only emergency treatment of severe hypoglycaemia permits an exception to central access. Recheck glucose 10 min after infusion. If &lt;4.0 mmol/L, repeat the dose and urgently reassess. | — | [JBDS 01 · Hospital hypoglycaemia, adult algorithms A, C and D, pp. 11–17](<https://abcd.care/sites/default/files/site_uploads/JBDS_Guidelines_Current/JBDS_01_Hypo_Guideline_with_QR_code_January_2023.pdf>) |
 
 ### Глюкагон / Glucagon
@@ -1532,7 +1533,7 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 | Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
 |---|---|---|---|---|
 | GlucaGen HypoKit · тяжка гіпоглікемія на тлі інсулінотерапії<br>GlucaGen HypoKit · severe insulin-related hypoglycaemia | IM | Розчиніть комплектним розчинником. Негайно введіть 1 мг в/м одноразово. Перевірте глікемію й свідомість за 10 хв. Якщо відповіді немає, введіть глюкозу в/в.<br>Reconstitute with the supplied solvent. Give 1 mg IM immediately as a single dose. Reassess glucose and consciousness at 10 min. If no response, give IV glucose. | — | [GlucaGen HypoKit · UK SmPC §§4.1–4.5, 6.6](<https://www.medicines.org.uk/emc/product/1289/smpc>) |
-| Baqsimi · назальна альтернатива за інструкцією США<br>Baqsimi · nasal alternative under the US label | IN | 3 мг в одну ніздрю, вдих не потрібний. Викличте екстрену допомогу. Якщо за 15 хв відповіді немає, в очікуванні допомоги можна ще раз дати 3 мг із нового пристрою.<br>Give 3 mg into one nostril. Inhalation is unnecessary. Call emergency services. If no response at 15 min, a further 3 mg may be given from a new device while awaiting help. | — | [Baqsimi · US prescribing information §§2–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f1f5df9b-872f-44e5-a18f-f0b68e7e9254>) |
+| Baqsimi · назальна альтернатива за інструкцією США<br>Baqsimi · nasal alternative under the US label | IN | 3 мг інтраназально в один носовий хід, без синхронізації з вдихом. Негайно активуйте екстрене реагування. За відсутности відповіді через 15 хв можлива повторна доза 3 мг із нового пристрою під час невідкладної допомоги.<br>Administer 3 mg into one nostril without coordinating inspiration. Activate emergency response immediately. For no response after 15 min a further 3 mg may be given using a new device during emergency care. | — | [Baqsimi · US prescribing information §§2–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f1f5df9b-872f-44e5-a18f-f0b68e7e9254>) |
 
 ### Дасиглюкагон / Dasiglucagon
 
@@ -1540,7 +1541,7 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 
 | Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
 |---|---|---|---|---|
-| Тяжка гіпоглікемія · альтернатива глюкагону за інструкцією США<br>Severe hypoglycaemia · alternative to glucagon under the US label | SC | 0,6 мг підшкірно у стегно, плече, сідницю чи нижню ділянку живота. Якщо за 15 хв відповіді немає, в очікуванні допомоги можна повторити 0,6 мг із нового пристрою.<br>Give 0.6 mg SC into the thigh, outer upper arm, buttock or lower abdomen. If no response after 15 min, a second 0.6 mg may be given with a new device while awaiting help. | — | [Zegalogue · US prescribing information §§2–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c6c32b47-c47c-4a7f-8d4d-23578f663217>) |
+| Тяжка гіпоглікемія · альтернатива глюкагону за інструкцією США<br>Severe hypoglycaemia · alternative to glucagon under the US label | SC | 0,6 мг підшкірно у стегно, плече, сідницю або нижню ділянку живота. За відсутности відповіді через 15 хв можлива повторна доза 0,6 мг із нового пристрою під час невідкладної допомоги.<br>Administer 0.6 mg SC into the thigh, outer upper arm, buttock or lower abdomen. For no response after 15 min a second 0.6 mg may be given using a new device during emergency care. | — | [Zegalogue · US prescribing information §§2–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c6c32b47-c47c-4a7f-8d4d-23578f663217>) |
 
 ### Натрію хлорид 0,9% / Sodium chloride 0.9%
 
@@ -1592,7 +1593,7 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 
 ### Налдемедин / Naldemedine
 
-Відома або підозрювана непрохідність, перфорація, підвищений ризик рецидиву непрохідности чи гіперчутливість. За ризику порушення цілости кишкової стінки, зокрема після втручання на кишківнику, потрібна оцінка хірурга.<br>Known or suspected obstruction or perforation, increased risk of recurrent obstruction or hypersensitivity. Seek surgical review for possible bowel wall compromise, including after bowel surgery.
+Відома або підозрювана непрохідність чи перфорація, високий ризик рецидиву непрохідности або гіперчутливість. За можливого ушкодження кишкової стінки, зокрема після операції на кишківнику, проведіть хірургічну оцінку ризику перфорації.<br>Known or suspected obstruction or perforation, high risk of recurrent obstruction or hypersensitivity. Possible bowel wall compromise, including following bowel surgery, requires surgical assessment of perforation risk.
 
 | Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
 |---|---|---|---|---|
@@ -1637,7 +1638,7 @@ C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Дл�
 
 | Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
 |---|---|---|---|---|
-| Передопераційне миття<br>Preoperative bathing | Topical | Мийте неушкоджену шкіру нижче шиї раз на добу до 5 днів перед операцією з урахуванням заборонених ділянок. Намочіть, обережно намильте, ретельно змийте водою й витріться чистим рушником.<br>Wash intact skin below the neck once daily for up to 5 days before surgery, avoiding excluded areas. Wet, gently lather, rinse thoroughly and dry with a clean towel. | — | [CDC · S. aureus prevention in acute care, high-risk surgery](<https://www.cdc.gov/staphylococcus-aureus/hcp/prevent-in-acute-care-facilities/>) |
+| Передопераційне миття<br>Preoperative bathing | Topical | Передопераційна обробка неушкодженої шкіри нижче шиї раз на добу до 5 днів перед операцією, за винятком протипоказаних ділянок. На зволоженій шкірі засіб обережно спінити, ретельно змити та висушити шкіру чистим рушником.<br>Preoperative cleansing of intact skin below the neck once daily for up to 5 days before surgery, excluding contraindicated areas. Apply to wet skin, lather gently, rinse thoroughly and dry with a clean towel. | — | [CDC · S. aureus prevention in acute care, high-risk surgery](<https://www.cdc.gov/staphylococcus-aureus/hcp/prevent-in-acute-care-facilities/>) |
 
 ### Палоносетрон / Palonosetron
 

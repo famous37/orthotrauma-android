@@ -74,7 +74,7 @@ const scoreIndex=new Map(all.map(c=>[c.id,normalize([
 ].join(' '))]));
 const guideStudies=a=>a.studies??(a.imaging?[a.imaging]:[]);
 const articleIndex=new Map(articles.map(a=>[a.id,normalize([
- a.id,both(a.title),...a.keywords,...a.sections.flatMap(s=>[
+ a.id,both(a.title),...a.keywords,...a.decision.map(both),...a.sections.flatMap(s=>[
   both(s.title),both(s.body),...(s.figure?[both(s.figure.title),both(s.figure.alt),...s.figure.legend.map(both)]:[])
  ]),...guideStudies(a).flatMap(im=>['title','technique','findings','impression'].map(key=>both(im[key]))),
  ...(a.case?[both(a.case.question),both(a.case.answer)]:[])
@@ -532,7 +532,7 @@ function atlasDetail(m,id){
    const why=result?l(result.why):l(last.step.question)+' — '+unsure+'.';
    const check=result?l(result.check):l(last.step.hint)+' '+l(s.imaging);
    append(area,heading,h('h3',t('Обґрунтування','Rationale')),h('p',why),
-    h('h3',t('Що перевірити далі','Next check')),h('p',check),
+    h('h3',t('Подальша оцінка','Further assessment')),h('p',check),
     h('p',l(s.safety),'urgent'));
   }
   // Keep urgent guidance visible at the outcome without duplicating the text.
@@ -906,8 +906,8 @@ function appendGuidePlate(root,plate){
  root.append(append(panel,heading,open,caption));
 }
 function appendGuideCase(root,example){
- const details=append(h('details'),h('summary',t('Показати відповідь','Show answer')),h('p',l(example.answer)));
- const setLabel=()=>{details.querySelector('summary').textContent=details.open?t('Сховати відповідь','Hide answer'):t('Показати відповідь','Show answer')};
+ const details=append(h('details'),h('summary',t('Тактика й обґрунтування','Management and rationale')),h('p',l(example.answer)));
+ const setLabel=()=>{details.querySelector('summary').textContent=details.open?t('Згорнути розбір','Collapse discussion'):t('Тактика й обґрунтування','Management and rationale')};
  details.ontoggle=setLabel;
  setLabel();
  root.append(append(h('section',null,'guide-case'),h('h2',t('Клінічний випадок','Clinical case')),h('p',l(example.question)),details));
@@ -933,7 +933,7 @@ function appendStudy(root,study){
  append(open,img,h('span',zoomLabel));
  append(box,h('h2',l(study.title)),open);
  const labels=study.kind==='operative'
-  ?[t('Етап','Stage'),t('Орієнтири','Landmarks'),t('Що перевірити','Check')]
+  ?[t('Етап','Stage'),t('Орієнтири','Landmarks'),t('Контроль втручання','Intraoperative checks')]
   :[t('Техніка','Technique'),t('Знахідки','Findings'),t('Висновок','Impression')];
  for(const [index,key] of ['technique','findings','impression'].entries()){
   const label=labels[index];
@@ -1050,6 +1050,12 @@ function scheduleReader(){
  readerFrame=requestAnimationFrame(()=>{readerFrame=0;updateReader()});
 }
 window.addEventListener('resize',scheduleReader);
+function decisionSummary(rows){
+ const dl=h('dl',null,'guide-decision');
+ const labels=[t('Первинна оцінка','Initial assessment'),t('Тактика','Management'),t('Контроль','Reassessment')];
+ rows.forEach((pair,i)=>dl.append(append(h('div'),h('dt',labels[i]),h('dd',l(pair)))));
+ return dl;
+}
 function article(m,id,fromDuty=false){
  const a=articles.find(a=>a.id===id);
  if(!a)return articleList(m);
@@ -1059,7 +1065,7 @@ function article(m,id,fromDuty=false){
  visitResource('article:'+id);
  relatedTools(text,id,fromDuty);
  const jumps=h('div',null,'links guide-jumps');
- text.append(jumps);
+ text.append(jumps,decisionSummary(a.decision));
  const studies=guideStudies(a);
  for(const s of a.sections){
   const heading=h('h2',l(s.title));
@@ -1085,7 +1091,8 @@ function article(m,id,fromDuty=false){
  }
  if(globalThis.medCatalog){
   const protocol=medCatalog.articleLinks[id];
-  if(protocol)jumps.append(append(link('','#meds/p/'+protocol,'button'),image('nav_bottom_meds'),t('Медикаменти','Medications')));
+  const linked=medCatalog.protocols.find(p=>p.id===protocol);
+  if(linked)jumps.append(append(link('','#meds/p/'+protocol,'button'),image('nav_bottom_meds'),h('span',t(...linked.title))));
  }
  if(a.case)appendGuideCase(text,a.case);
  append(text,h('h2',t('Першоджерела','References')),
@@ -1942,8 +1949,7 @@ function render(){
   }
  }
  document.title=m.querySelector('h1').textContent+' · OrthoTrauma';
- $('footer').replaceChildren(h('p',t('Для медичних фахівців. Не замінює клінічне рішення.',
-  'For healthcare professionals. Does not replace clinical judgment.')),h('span','Dr. Vasyl Shlemko'));
+ $('footer').replaceChildren(h('span','Dr. Vasyl Shlemko'));
 }
 $('language').onclick=()=>{
  const answerOpen=document.querySelector('.guide-case details')?.open;

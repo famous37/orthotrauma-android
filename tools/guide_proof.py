@@ -52,6 +52,9 @@ article>div{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;a
 figure{margin:1em 0 1.6em;break-inside:avoid}
 svg{display:block;width:100%;height:auto;max-width:470px;margin:10px auto;border-radius:14px}
 li{padding:2px 0 2px 4px}li::marker{font-weight:700}ol,ul{padding-left:1.35em;margin:10px 0}ul{font-size:.92rem}
+dl{padding:0 16px;border:1px solid var(--rule);border-radius:14px;break-inside:avoid}
+dl>div{padding:12px 0}dl>div+div{border-top:1px solid var(--rule)}
+dt{color:var(--pine);font-weight:650;font-size:.94em}dd{margin:2px 0 0}
 aside{background:var(--well);padding:16px;border-radius:14px;margin:22px 0;break-inside:avoid}
 aside h3,aside p{margin:0 0 8px}summary{padding:10px 0;font-weight:650;cursor:pointer}
 :focus-visible{outline:3px solid var(--pine);outline-offset:3px}
@@ -72,6 +75,11 @@ aside h3,aside p{margin:0 0 8px}summary{padding:10px 0;font-weight:650;cursor:po
         for i,a in enumerate(guides,1):
             out.append(f'<article id="{lang}-{i}"><div><a href="#{lang}">{tr("↑ Зміст","↑ Contents")}</a><a href="#{other}-{i}">{tr("English","Українська")}</a></div><h2>{l(a["title"])}</h2>')
             out.append(f'<div class="jumps"><a href="#{lang}-{i}-operative">{tr("Операційна тактика","Operative planning")}</a><a href="#{lang}-{i}-rehab">{tr("Реабілітація","Rehabilitation")}</a></div>')
+            if not focused:
+                out.append('<dl>')
+                for label,pair in zip([('Первинна оцінка','Initial assessment'),('Тактика','Management'),('Контроль','Reassessment')],a['decision']):
+                    out.append('<div><dt>'+tr(*label)+'</dt><dd>'+l(pair)+'</dd></div>')
+                out.append('</dl>')
             if technique:
                 out.append('<nav>')
                 for item in a['sections']:
@@ -83,7 +91,7 @@ aside h3,aside p{margin:0 0 8px}summary{padding:10px 0;font-weight:650;cursor:po
             def show_study(im):
                 out.append('<section class="study"><h3>'+l(im["title"])+'</h3>')
                 out.append('<img alt="'+l(im["technique"])+'" src="'+studies[im["id"]]+'">')
-                labels=(('Етап','Stage'),('Орієнтири','Landmarks'),('Що перевірити','Check')) if im.get('kind')=='operative' else (('Техніка','Technique'),('Знахідки','Findings'),('Висновок','Impression'))
+                labels=(('Етап','Stage'),('Орієнтири','Landmarks'),('Контроль втручання','Intraoperative checks')) if im.get('kind')=='operative' else (('Техніка','Technique'),('Знахідки','Findings'),('Висновок','Impression'))
                 for key,pair in zip(('technique','findings','impression'),labels):
                     label=tr(*pair)
                     out.append('<p><b>'+label+'</b> '+l(im[key])+'</p>')
@@ -118,7 +126,7 @@ aside h3,aside p{margin:0 0 8px}summary{padding:10px 0;font-weight:650;cursor:po
                     if not im.get('afterStep'): show_study(im)
             if not focused:
                 case=a['case']
-                out.append('<aside><h3>'+tr('Клінічний випадок','Clinical case')+'</h3><p>'+l(case['question'])+'</p><details><summary>'+tr('Розбір випадку','Case discussion')+'</summary><p>'+l(case['answer'])+'</p></details></aside>')
+                out.append('<aside><h3>'+tr('Клінічний випадок','Clinical case')+'</h3><p>'+l(case['question'])+'</p><details><summary>'+tr('Тактика й обґрунтування','Management and rationale')+'</summary><p>'+l(case['answer'])+'</p></details></aside>')
             out.append('<details><summary>'+tr('Першоджерела','References')+'</summary><ul>')
             for ref in a['sources']:
                 out.append(f'<li><a href="{escape(ref["url"])}">{escape(ref["label"])}</a></li>')

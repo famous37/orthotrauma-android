@@ -263,7 +263,8 @@ internal data class Guide(
     val sources: List<GuideSource>,
     val reviewed: String,
     val example: GuideCase? = null,
-    val studies: List<GuideStudy> = emptyList()
+    val studies: List<GuideStudy> = emptyList(),
+    val decision: List<LibraryText> = emptyList()
 ) {
     // The contents, jump buttons and list must use the same item positions.
     val parts: List<GuidePart> = buildList {
@@ -342,8 +343,12 @@ internal fun loadLibrary(context: Context): ClinicalLibrary {
         val keywords = obj.getJSONArray("keywords").strings().joinToString(" ")
         val studies = obj.optJSONArray("studies")?.mapObjects { it.study() }?.filterNotNull()
             ?: listOfNotNull(obj.optJSONObject("imaging")?.study())
+        val decision = obj.getJSONArray("decision").mapObjects {
+            LibraryText(it.getString("uk"), it.getString("en"))
+        }
         val example = obj.optJSONObject("case")?.let { GuideCase(it.localized("question"), it.localized("answer")) }
         val body = buildString {
+            decision.forEach { append(" ").append(it.both()) }
             for (section in sections) {
                 append(" ").append(section.title.both()).append(" ").append(section.body.both())
                 section.figure?.let { fig ->
@@ -359,7 +364,7 @@ internal fun loadLibrary(context: Context): ClinicalLibrary {
         }
         LibraryItem("article:" + obj.getString("id"), title, null,
             normalizeLibraryText("${obj.getString("id")} ${title.both()} $keywords $body"),
-            Guide(sections, sources, obj.getString("reviewed"), example, studies))
+            Guide(sections, sources, obj.getString("reviewed"), example, studies, decision))
     }
     val systems = context.assets.open("atlas.json").bufferedReader(Charsets.UTF_8).use { reader ->
         val atlas = JSONObject(reader.readText())
@@ -441,6 +446,28 @@ internal fun medicationProtocolFor(articleId: String): String = when (articleId)
     "child-supracondylar-fracture" -> "paediatric-analgesia"
     "ankle-fracture" -> "vte"
     else -> "multimodal-analgesia"
+}
+
+@Composable
+private fun DecisionSummary(rows: List<LibraryText>, lang: String) {
+    val type = MaterialTheme.typography
+    val colors = MaterialTheme.colorScheme
+    val labels = if (lang == "uk") listOf("Первинна оцінка", "Тактика", "Контроль")
+        else listOf("Initial assessment", "Management", "Reassessment")
+    OrthoCard {
+        SelectionContainer {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                labels.zip(rows).forEachIndexed { index, (label, detail) ->
+                    if (index > 0) HorizontalDivider(color = colors.outlineVariant)
+                    Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                        Text(label, style = type.labelLarge, color = colors.primary,
+                            fontWeight = FontWeight.SemiBold)
+                        Text(detail.get(lang), style = type.bodyLarge)
+                    }
+                }
+            }
+        }
+    }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -578,7 +605,8 @@ internal fun OfflineReader(
                 OutlinedButton(onClick = { onRelated("meds/p/$medicationProtocol") }) {
                     OrthoIcon(R.drawable.nav_bottom_meds, null, size = 18.dp)
                     Spacer(Modifier.width(6.dp))
-                    Text(if (uk) "Медикаменти" else "Medications")
+                    val linkedTitle = entries["meds/p/$medicationProtocol"]?.title?.get(lang)
+                    Text(linkedTitle ?: if (uk) "Протокол" else "Protocol", Modifier.weight(1f, fill = false))
                 }
                 if (guide.studies.size > 1) {
                     FilledTonalButton(onClick = { jump(guide.parts.indexOfFirst { it is GuideStudy } + 1) }) {
@@ -603,6 +631,10 @@ internal fun OfflineReader(
                             OrthoIcon(R.drawable.ic_chevron, null, size = 17.dp)
                         }
                     }
+                }
+                if (guide.decision.isNotEmpty()) {
+                    Spacer(Modifier.height(12.dp))
+                    DecisionSummary(guide.decision, lang)
                 }
             }
             items(guide.parts) { section ->
@@ -656,8 +688,8 @@ internal fun OfflineReader(
                             Text(if (uk) "Клінічний випадок" else "Clinical case", style = type.titleSmall)
                             Text(example.question.get(lang), style = type.bodyLarge)
                             TextButton(onClick = { expanded = !expanded }) {
-                                Text(if (expanded) (if (uk) "Сховати відповідь" else "Hide answer")
-                                    else (if (uk) "Показати відповідь" else "Show answer"))
+                                Text(if (expanded) (if (uk) "Згорнути розбір" else "Collapse discussion")
+                                    else (if (uk) "Тактика й обґрунтування" else "Management and rationale"))
                             }
                             if (expanded) Text(example.answer.get(lang), style = type.bodyLarge)
                         }
@@ -770,7 +802,7 @@ private fun StudyPanel(study: GuideStudy, lang: String, pictures: List<PictureOp
                 Text(if (study.operative) (if (uk) "Орієнтири" else "Landmarks")
                     else (if (uk) "Знахідки" else "Findings"), style = type.titleSmall)
                 Text(study.findings.get(lang), style = type.bodyLarge)
-                Text(if (study.operative) (if (uk) "Що перевірити" else "Check")
+                Text(if (study.operative) (if (uk) "Контроль втручання" else "Intraoperative checks")
                     else (if (uk) "Висновок" else "Impression"), style = type.titleSmall)
                 Text(study.impression.get(lang), style = type.bodyLarge)
             }

@@ -53,6 +53,7 @@ fs.mkdirSync('review',{recursive:true});
       const article=page.locator('#'+lang+'-'+i);
       const title=await article.locator('h2').textContent();
       const src=data.articles.find(a=>a.title[lang]===title);
+      assert.deepEqual(await article.locator('dl dd').allTextContents(),src.decision.map(v=>v[lang]));
       assert.equal(await article.locator('.study img').count(),series(src).length);
       for(const [j,im] of series(src).entries()){
         const panel=article.locator('.study').nth(j);
@@ -239,6 +240,12 @@ fs.mkdirSync('review',{recursive:true});
     for(const a of data.articles){
       await page.evaluate(id=>{const m=document.getElementById('main');m.replaceChildren();appearance();article(m,id,false)},a.id);
       assert.equal(await page.locator('article h1').textContent(),a.title[locale]);
+      const summary=page.locator('article dl.guide-decision');
+      assert.deepEqual(await summary.locator('dd').allTextContents(),a.decision.map(v=>v[locale]));
+      assert.equal(await summary.locator('dt').count(),3);
+      assert.ok(await summary.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+      if(a.id==='open-fracture'&&(width===390||width===768))
+        await summary.screenshot({scale:'css',style:'header,nav,.reader-tools{visibility:hidden}',path:'review/decision-'+width+'-'+locale+'.png'});
       assert.deepEqual(await page.locator('article .prose').allTextContents(),a.sections.map(s=>s.body[locale]));
       assert.deepEqual(await page.locator('article > p a').evaluateAll(ns=>ns.map(n=>n.getAttribute('href'))),a.sources.map(s=>s.url));
       assert.deepEqual(await page.locator('article .prose strong').allTextContents(),

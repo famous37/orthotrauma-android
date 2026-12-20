@@ -806,3 +806,14 @@ main[data-view=tool] .result{border-radius:var(--radius);padding:16px 18px;scrol
 .marker-canvas{flex:none;position:relative;margin:auto;line-height:0}
 .marker-canvas .landmark-ring{pointer-events:none;position:absolute;transform:translate(-50%,-50%);
  width:9.4%;aspect-ratio:1;border-radius:50%;border:3px solid #ffb940;box-shadow:0 0 0 1.5px #0b3242,inset 0 0 0 1.5px #0b3242}
+
+/* Keep section jumps adjacent to the title and the decision summary outside the section index. */
+.guide-jumps a.button{min-width:0;white-space:normal;text-align:start;line-height:1.32}
+.guide-jumps a.button span{min-width:0;overflow-wrap:anywhere}
+.guide-decision{background:var(--surface);border:1px solid var(--card-edge);border-radius:var(--radius);
+ margin:18px 0;padding:0 16px;font-size:1rem;line-height:1.48;break-inside:avoid;overflow-wrap:anywhere}
+.guide-decision>div{display:grid;gap:3px;padding:13px 0}
+.guide-decision>div+div{border-top:1px solid var(--card-edge)}
+.guide-decision dt{color:var(--accent);font-size:.92rem;font-weight:680}
+.guide-decision dd{margin:0}
+@media(min-width:680px){.guide-decision>div{grid-template-columns:9.5rem minmax(0,1fr);gap:16px}}

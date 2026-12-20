@@ -67,8 +67,8 @@
         "en": "Group II describes location alone. Assess coracoclavicular ligament integrity and stability separately."
       },
       "safety": {
-        "uk": "Загроза перфорації шкіри, судинно-нервовий дефіцит або заднє зміщення за груднину потребують негайної оцінки травматологічною командою. Перевірте дихальні шляхи й перфузію руки.",
-        "en": "Threatened skin, neurovascular compromise or retrosternal displacement warrants immediate trauma team assessment. Check the airway and arm perfusion."
+        "uk": "За загрози некрозу шкіри, нейроваскулярного дефіциту чи загруднинного зміщення негайно оцініть показання до операції. При медіяльному зміщенні назад перевірте прохідність дихальних шляхів і зіставте пульс на обох руках.",
+        "en": "Threatened skin, neurovascular deficit or retrosternal displacement requires immediate operative assessment. With posterior displacement of the medial fragment, assess airway patency and compare upper limb pulses."
       },
       "keywords": [
         "ключиця",
@@ -83,7 +83,7 @@
         "sternoclavicular",
         "acromioclavicular"
       ],
-      "reviewed": "2026-12-19",
+      "reviewed": "2026-12-20",
       "sources": [
         {
           "label": "Allman · 1967",
@@ -254,8 +254,8 @@
         "en": "Fracture line count does not determine part count. Neer thresholds are descriptive. Report the direction and magnitude of even small greater tuberosity displacements."
       },
       "safety": {
-        "uk": "Перевірте перфузію кисті й чутливість над дельтоподібним м’язом. За відкритого перелому, переломовивиху або судинно-нервового дефіциту негайно залучіть ортопеда.",
-        "en": "Check hand perfusion and sensation over the deltoid. Open fracture, fracture-dislocation or neurovascular deficit warrants immediate orthopaedic assessment."
+        "uk": "Документуйте пульс, перфузію кисті та чутливість у зоні пахвового нерва до й після маніпуляції. За відкритої травми, переломовивиху чи нейроваскулярного дефіциту негайно визначте тактику репозиції й хірургічного втручання.",
+        "en": "Document pulses, hand perfusion and axillary nerve sensation before and after manipulation. Open injury, fracture-dislocation or neurovascular compromise requires an immediate reduction and operative plan."
       },
       "keywords": [
         "Нір",
@@ -272,7 +272,7 @@
         "four-part",
         "shoulder"
       ],
-      "reviewed": "2026-12-19",
+      "reviewed": "2026-12-20",
       "sources": [
         {
           "label": "Neer · Classification and evaluation, 1970",
@@ -490,8 +490,8 @@
         "en": "Grade describes translation. Record angulation separately and add Salter–Harris for physeal injury. Report conflicting measurements without assigning a grade."
       },
       "safety": {
-        "uk": "Перевірте пульс, чутливість і рухи кисті, а також чутливість над дельтоподібним м’язом у зоні пахвового нерва. За відкритого перелому, судинно-нервового дефіциту або переломовивиху негайно залучіть дитячого ортопеда.",
-        "en": "Check pulses, hand sensation and movement, and axillary nerve sensation over the lateral deltoid. An open fracture, neurovascular deficit or fracture-dislocation requires immediate paediatric orthopaedic assessment."
+        "uk": "Документуйте пульс, рухи й чутливість кисті, чутливість над дельтоподібним м’язом. Відкритий перелом, переломовивих або нейроваскулярний дефіцит потребують негайного визначення хірургічної тактики з дитячим ортопедом.",
+        "en": "Document pulses, hand motor and sensory function and sensation over the deltoid. Agree an immediate surgical plan with paediatric orthopaedics for open injury, fracture-dislocation or neurovascular compromise."
       },
       "keywords": [
         "Нір",
@@ -513,7 +513,7 @@
         "physis",
         "Salter-Harris"
       ],
-      "reviewed": "2026-12-19",
+      "reviewed": "2026-12-20",
       "sources": [
         {
           "label": "Neer & Horwitz · 1965",
@@ -656,8 +656,8 @@
             "en": "Translation exceeds two-thirds of shaft width."
           },
           "check": {
-            "uk": "Терміново обговоріть із дитячим ортопедом. Перевірте контакт уламків і судинно-нервовий статус. Врахуйте вік та кутову деформацію.",
-            "en": "Seek prompt paediatric orthopaedic review. Recheck fragment contact and neurovascular status. Consider age and angulation."
+            "uk": "Терміново оцініть контакт уламків, кутову деформацію й перфузію. Вибір між іммобілізацією та репозицією залежить від залишкового росту й величини зміщення.",
+            "en": "Urgently assess fragment contact, angulation and perfusion. Base the choice between immobilisation and reduction on remaining growth and displacement."
           }
         }
       ]
@@ -684,8 +684,8 @@
         "en": "Displacement thresholds come from later modifications. Pain or haemarthrosis can mimic a mechanical block to rotation."
       },
       "safety": {
-        "uk": "Невправлений вивих або порушена перфузія кисті потребують невідкладного втручання. За кожного перелому головки променевої кістки перевірте міжкісткову перетинку й дистальний променево-ліктьовий суглоб, навіть якщо зап’ясток не болить.",
-        "en": "An unreduced dislocation or impaired hand perfusion requires emergency care. Assess the interosseous membrane and distal radioulnar joint in every radial head fracture, even without wrist pain."
+        "uk": "За вивиху терміново відновіть конґруентність і повторно оцініть перфузію кисті. При ішемії дійте негайно. Для виключення ушкодження Ессекса–Лопресті перевірте міжкісткову перетинку й дистальний променево-ліктьовий суглоб навіть за відсутности болю в зап’ястку.",
+        "en": "Reduce a dislocated elbow urgently and repeat the perfusion examination. Treat hand ischaemia as an emergency. Assess the interosseous membrane and distal radioulnar joint for an Essex–Lopresti injury even without wrist pain."
       },
       "keywords": [
         "Мейсон",
@@ -705,7 +705,7 @@
         "Ессекс",
         "Лопресті"
       ],
-      "reviewed": "2026-12-19",
+      "reviewed": "2026-12-20",
       "sources": [
         {
           "label": "Mason · 1954",
@@ -888,8 +888,8 @@
         "en": "Triceps pull can separate fragments in a stable joint. Restored alignment after reduction does not establish stability."
       },
       "safety": {
-        "uk": "Огляньте шкіру над відростком, перевірте перфузію кисті й функцію ліктьового нерва. Відкрита рана над переломом, ішемія чи невправлений вивих потребують негайної допомоги.",
-        "en": "Inspect the overlying skin, hand perfusion and ulnar nerve function. A wound over the fracture, ischaemia or unreduced dislocation requires immediate assessment."
+        "uk": "Рану над переломом розцінюйте як можливий відкритий перелом. За вивиху відновіть конґруентність негайно. До й після вправлення документуйте стан шкіри, перфузію кисті й функцію ліктьового нерва. За стійкої ішемії негайно залучіть судинного хірурга.",
+        "en": "Treat an overlying wound as a possible open fracture. Reduce a dislocation immediately. Record skin status, hand perfusion and ulnar nerve function before and after reduction. Persistent ischaemia requires immediate vascular surgical involvement."
       },
       "keywords": [
         "ліктьовий відросток",
@@ -904,7 +904,7 @@
         "proximal ulna",
         "triceps"
       ],
-      "reviewed": "2026-12-19",
+      "reviewed": "2026-12-20",
       "sources": [
         {
           "label": "Classifications in Brief · Mayo",
@@ -1185,8 +1185,8 @@
         "en": "A posterior fat pad suggests an effusion but cannot establish fracture type. Type IV is diagnosed intraoperatively."
       },
       "safety": {
-        "uk": "Відсутність пульсу на променевій артерії, гіпоперфузія кисті, відкрита травма чи загроза шкірі потребують невідкладної хірургічної оцінки.",
-        "en": "An absent radial pulse, poor hand perfusion, an open injury or threatened skin requires urgent surgical assessment."
+        "uk": "Відсутній променевий пульс, гіпоперфузія кисті, відкрита травма чи загроза некрозу шкіри — показання до термінової операції. Після репозиції повторіть нейроваскулярний огляд. За стійкої ішемії виконайте ревізію плечової артерії. За достатньої перфузії ізольована відсутність пульсу потребує моніторингу.",
+        "en": "An absent radial pulse, hand hypoperfusion, open injury or threatened skin indicates urgent surgery. Reassess neurovascular status after reduction. Explore the brachial artery for persistent ischaemia. Monitor a well-perfused hand closely if the pulse remains absent."
       },
       "keywords": [
         "Гартланд",
@@ -1202,7 +1202,7 @@
         "capitellum",
         "AIN"
       ],
-      "reviewed": "2026-12-19",
+      "reviewed": "2026-12-20",
       "sources": [
         {
           "label": "Gartland classification · CORR",
@@ -1416,8 +1416,8 @@
         "en": "Plain films poorly show unossified cartilage. A gap below 2 mm does not guarantee stability. Gap width alone cannot distinguish types II and III."
       },
       "safety": {
-        "uk": "Навіть за мінімального набряку терміново залучіть дитячого ортопеда. Перевірте шкіру, перфузію та функцію нервів кисти. За ознак ішемії дійте негайно.",
-        "en": "Seek prompt paediatric orthopaedic review even with little swelling. Check skin, hand perfusion and nerve function. Escalate immediately if ischaemia is suspected."
+        "uk": "Оцініть шкіру, перфузію й функцію нервів кисті. За ішемії втручайтеся негайно. Навіть за мінімального набряку визначте стабільність під час первинного огляду. Якщо перелом без зміщення лікуєте іммобілізацією, повторіть знімки впродовж тижня.",
+        "en": "Check skin, perfusion and nerve function. Hand ischaemia requires immediate intervention. Assess stability at presentation even with minimal swelling. Repeat radiographs within a week for an immobilised undisplaced fracture."
       },
       "keywords": [
         "Вайс",
@@ -1438,7 +1438,7 @@
         "arthrogram",
         "pediatric"
       ],
-      "reviewed": "2026-12-19",
+      "reviewed": "2026-12-20",
       "sources": [
         {
           "label": "Weiss et al. · Original classification (2009)",
@@ -1542,8 +1542,8 @@
             "en": "The articular cartilage remains continuous despite separation of the bony fragments."
           },
           "check": {
-            "uk": "Перевірте ротацію відламка та стабільність. Обговоріть з ортопедом спосіб репозиції й фіксації.",
-            "en": "Check fragment rotation and stability. Discuss reduction and fixation options with orthopaedics."
+            "uk": "Оцініть ротацію та цілість хрящового шарніра. За діастазу понад 2 мм або кутової деформації плануйте оперативну репозицію й фіксацію.",
+            "en": "Assess rotation and integrity of the cartilage hinge. Plan operative reduction and fixation for a gap over 2 mm or angulation."
           }
         },
         {
@@ -1558,8 +1558,8 @@
             "en": "Displacement is accompanied by confirmed disruption of the articular surface."
           },
           "check": {
-            "uk": "Оцініть сходинку суглобової поверхні й ротацію відламка. Узгодьте відновлення конґруентности з дитячим ортопедом.",
-            "en": "Assess the articular step and fragment rotation. Plan restoration of congruence with paediatric orthopaedics."
+            "uk": "Виміряйте суглобову сходинку й оцініть ротацію фраґмента. Потрібні анатомічна репозиція суглобової поверхні й стабільна фіксація.",
+            "en": "Measure articular step-off and assess fragment rotation. Restore articular congruence anatomically and secure stable fixation."
           }
         }
       ]
@@ -1586,8 +1586,8 @@
         "en": "Type does not encode shortening, tilt or displacement. A styloid fracture alone does not establish instability."
       },
       "safety": {
-        "uk": "Перевірте шкіру, перфузію та чутливість пальців. Наростання болю й оніміння в зоні серединного нерва потребує негайної оцінки щодо гострого синдрому зап’ясткового каналу.",
-        "en": "Assess skin, perfusion and digital sensation. Progressive pain and numbness in the median distribution require immediate assessment for acute carpal tunnel syndrome."
+        "uk": "До й після репозиції документуйте стан шкіри, перфузію та чутливість пальців. При наростанні болю й гіпестезії в зоні серединного нерва негайно оцініть показання до декомпресії зап’ясткового каналу.",
+        "en": "Document skin integrity, perfusion and digital sensation before and after reduction. Progressive pain and sensory loss in the median nerve territory require immediate assessment for carpal tunnel decompression."
       },
       "keywords": [
         "променева кістка",
@@ -1606,7 +1606,7 @@
         "sigmoid notch",
         "DRUJ"
       ],
-      "reviewed": "2026-12-19",
+      "reviewed": "2026-12-20",
       "sources": [
         {
           "label": "Frykman · 1967",
@@ -1977,8 +1977,8 @@
         "en": "A minimally displaced complete fracture may mimic a buckle on the lateral view. Check the opposite cortex on the AP view."
       },
       "safety": {
-        "uk": "Відкрита рана, порушення чутливості чи кровообігу або наростання болю після іммобілізації потребують негайного повторного огляду ортопеда.",
-        "en": "An open wound, altered sensation, poor perfusion or increasing pain after immobilisation requires immediate orthopaedic reassessment."
+        "uk": "За рани над переломом виключіть відкриту травму. При наростанні болю, порушенні чутливости чи перфузії після іммобілізації негайно перевірте стискання пов’язкою й оцініть ознаки компартмент-синдрому.",
+        "en": "Exclude open injury if a wound overlies the fracture. Escalating pain, altered sensation or impaired perfusion after immobilisation requires immediate assessment for cast compression and compartment syndrome."
       },
       "keywords": [
         "зелена гілка",
@@ -1999,7 +1999,7 @@
         "cortex",
         "metaphysis"
       ],
-      "reviewed": "2026-12-19",
+      "reviewed": "2026-12-20",
       "sources": [
         {
           "label": "AO Surgery Reference · Torus and greenstick",
@@ -2143,8 +2143,8 @@
         "en": "Types I and II are difficult to distinguish. If uncertain, describe impaction and displacement in words. The AP view can miss posterior tilt."
       },
       "safety": {
-        "uk": "За стійкої підозри попри негативні знімки забезпечте знеболення й організуйте МРТ. Якщо МРТ протипоказана або недоступна впродовж 24 годин, розгляньте КТ.",
-        "en": "If suspicion persists despite negative radiographs, provide analgesia and arrange MRI. Consider CT if MRI is contraindicated or unavailable within 24 hours."
+        "uk": "За збереження клінічної підозри попри негативні знімки забезпечте аналгезію та виконайте МРТ. Якщо МРТ протипоказана або недоступна впродовж 24 годин, розгляньте КТ.",
+        "en": "If suspicion persists despite negative radiographs, provide analgesia and obtain MRI. Consider CT if MRI is contraindicated or unavailable within 24 hours."
       },
       "keywords": [
         "Гарден",
@@ -2165,7 +2165,7 @@
         "posterior tilt",
         "varus"
       ],
-      "reviewed": "2026-12-19",
+      "reviewed": "2026-12-20",
       "sources": [
         {
           "label": "Garden · Low-angle fixation in fractures of the femoral neck (1961)",
@@ -2320,8 +2320,8 @@
             "en": "The head is displaced, often in varus, with residual contact at the neck."
           },
           "check": {
-            "uk": "Уточніть ротацію на бічному знімку й терміново обговоріть зміщений перелом з ортопедом.",
-            "en": "Assess rotation on the lateral view and discuss the displaced fracture urgently with orthopaedics."
+            "uk": "Оцініть ротацію та задній нахил на бічному знімку. Терміново визначте тактику з огляду на вік, вихідну рухливість і стан суглоба.",
+            "en": "Assess rotation and posterior tilt on the lateral view. Establish the operative plan urgently using age, pre-injury mobility and joint status."
           }
         },
         {
@@ -2336,8 +2336,8 @@
             "en": "The fracture surfaces of the head and neck have lost all contact."
           },
           "check": {
-            "uk": "Підтвердьте зміщення у двох проєкціях. Через ризик порушення кровопостачання головки потрібна термінова оцінка ортопеда.",
-            "en": "Confirm displacement in two views. The risk to femoral head perfusion warrants urgent orthopaedic review."
+            "uk": "Підтвердьте повне зміщення у двох проєкціях. Врахуйте ризик ішемії головки й терміново визначте показання до збереження головки або ендопротезування.",
+            "en": "Confirm complete displacement in two views. Account for the risk to femoral head perfusion and urgently assess suitability for head preservation versus arthroplasty."
           }
         }
       ]
@@ -2364,8 +2364,8 @@
         "en": "Rotation and abduction alter the apparent angle. Following AO, both 30° and 50° are type II here. Published boundaries vary. Record the measured angle."
       },
       "safety": {
-        "uk": "За зміщення терміново залучіть ортопеда. Не відкладайте допомогу заради вимірювання кута.",
-        "en": "Displacement warrants urgent orthopaedic review. Do not delay care to measure the angle."
+        "uk": "За зміщення плануйте операцію невідкладно. Уточнення кута після репозиції не має затримувати втручання. Вибір фіксації залежить також від якости кістки та стабільности репозиції.",
+        "en": "Plan surgery urgently for a displaced fracture. Refine the angle after reduction without delaying intervention. Bone quality and reduction stability also inform implant selection."
       },
       "keywords": [
         "Паувельс",
@@ -2385,7 +2385,7 @@
         "vertical fracture",
         "Pauwels angle"
       ],
-      "reviewed": "2026-12-19",
+      "reviewed": "2026-12-20",
       "sources": [
         {
           "label": "AO Surgery Reference · Transcervical fractures, Pauwels angles",
@@ -2537,8 +2537,8 @@
         "en": "Displacement of the neck relative to the head does not establish dislocation. Locate the head relative to the acetabulum."
       },
       "safety": {
-        "uk": "Виключіть навантаження й негайно залучіть дитячого ортопеда навіть за відсутності зміщення. Після високоенергетичної травми виключіть супутні ушкодження.",
-        "en": "Keep the limb non-weight-bearing and involve paediatric orthopaedics immediately, even without displacement. Screen for associated injuries after high-energy trauma."
+        "uk": "Виключіть навантаження. Після високоенергетичної травми проведіть повний травматологічний огляд. Разом із дитячим ортопедом негайно сплануйте стабілізацію навіть за відсутности зміщення. Зміщені переломи репонуйте в операційній.",
+        "en": "Maintain non-weight-bearing. Perform a full trauma survey after high-energy injury. Plan stabilisation immediately with paediatric orthopaedics even if undisplaced. Reduce displaced fractures in theatre."
       },
       "keywords": [
         "Дельбе",
@@ -2556,7 +2556,7 @@
         "intertrochanteric",
         "AVN"
       ],
-      "reviewed": "2026-12-19",
+      "reviewed": "2026-12-20",
       "sources": [
         {
           "label": "RCH Melbourne · Neck of femur",
@@ -2694,8 +2694,8 @@
             "en": "The separated femoral head lies outside the acetabulum."
           },
           "check": {
-            "uk": "Визначте напрямок вивиху й негайно узгодьте репозицію з дитячим ортопедом. Ризик остеонекрозу особливо високий.",
-            "en": "Identify dislocation direction and coordinate reduction immediately with paediatric orthopaedics. Osteonecrosis risk is particularly high."
+            "uk": "Визначте напрямок вивиху. Негайно організуйте репозицію в операційній за участю дитячого ортопеда. Особливо високий ризик остеонекрозу головки.",
+            "en": "Determine the direction of dislocation. Arrange immediate reduction in theatre with paediatric orthopaedics. The risk of femoral head osteonecrosis is particularly high."
           }
         },
         {
@@ -2770,8 +2770,8 @@
         "en": "The AP view may miss a posterior shear fragment. Describe it separately. If the pattern does not fit a classic type, document the CT morphology."
       },
       "safety": {
-        "uk": "Повторно оцінюйте кровообіг, нерви й м’язові футляри. Асиметрія пульсу, непропорційний біль чи біль за пасивного розтягнення потребують негайної оцінки хірурга.",
-        "en": "Repeat neurovascular and compartment examinations. Asymmetric pulses, disproportionate pain or pain on passive stretch warrant immediate surgical review."
+        "uk": "Порівняйте пульс до й після репозиції. Стійка асиметрія потребує негайної судинної оцінки й КТ-ангіографії без затримки реваскуляризації. За ризику компартмент-синдрому оглядайте щогодини. При непропорційному болю чи болю під час пасивного розтягнення негайно оцініть показання до фасціотомії.",
+        "en": "Compare pulses before and after reduction. Persistent asymmetry requires immediate vascular assessment and CT angiography without delaying revascularisation. Examine hourly while at risk of compartment syndrome. Disproportionate pain or pain on passive stretch warrants immediate assessment for fasciotomy."
       },
       "keywords": [
         "Шацкер",
@@ -2793,7 +2793,7 @@
         "bicondylar",
         "metaphyseal diaphyseal dissociation"
       ],
-      "reviewed": "2026-12-19",
+      "reviewed": "2026-12-20",
       "sources": [
         {
           "label": "Schatzker et al. · The Toronto experience (1979)",
@@ -3058,8 +3058,8 @@
         "en": "An AP view can miss the avulsion. Describe rotation separately. In this version, type IV requires both displacement and comminution."
       },
       "safety": {
-        "uk": "Організуйте огляд дитячого ортопеда в стаціонарі в день звернення. За блоку розгинання терміново виключіть перешкоду з боку відламка чи защемленого меніска.",
-        "en": "Arrange same-day hospital assessment by paediatric orthopaedics. An extension block warrants urgent assessment for fragment impingement or meniscal entrapment."
+        "uk": "Госпіталізуйте в день звернення для визначення тактики дитячим ортопедом. За блоку розгинання терміново виключіть інтерпозицію меніска або механічну перешкоду з боку фраґмента.",
+        "en": "Admit on presentation for paediatric orthopaedic management. An extension block requires urgent assessment for meniscal interposition or fragment impingement."
       },
       "keywords": [
         "Меєрс",
@@ -3082,7 +3082,7 @@
         "meniscal entrapment",
         "pediatric"
       ],
-      "reviewed": "2026-12-19",
+      "reviewed": "2026-12-20",
       "sources": [
         {
           "label": "Meyers & McKeever · Intercondylar eminence fractures (1959)",
@@ -3201,8 +3201,8 @@
             "en": "The fragment remains seated without distinct angulation."
           },
           "check": {
-            "uk": "Перевірте розгинання й наявність супутньої травми меніска. За блокування перегляньте знімки з ортопедом.",
-            "en": "Check extension and assess for meniscal injury. Review imaging with orthopaedics if the knee locks."
+            "uk": "Оцініть повноту розгинання та стан менісків. За механічного блоку повторно перевірте зміщення на бічному знімку й виключіть інтерпозицію меніска.",
+            "en": "Assess extension and meniscal injury. If extension is blocked, reassess displacement on the lateral view and exclude meniscal interposition."
           }
         },
         {
@@ -3233,8 +3233,8 @@
             "en": "A single fragment is completely displaced with loss of the posterior hinge, with or without rotation."
           },
           "check": {
-            "uk": "Уточніть ротацію та можливе защемлення меніска. Обговоріть із дитячим ортопедом відновлення положення відламка.",
-            "en": "Assess rotation and possible meniscal entrapment. Discuss reduction with paediatric orthopaedics."
+            "uk": "Уточніть ротацію відламка. Для планування репозиції й фіксації перевірте, чи перешкоджає репозиції інтерпозиція меніска.",
+            "en": "Assess fragment rotation. When planning reduction and fixation, determine whether meniscal interposition impedes reduction."
           }
         },
         {
@@ -3277,8 +3277,8 @@
         "en": "Fracture level alone does not determine mortise stability. Assess the medial and posterior malleoli, deltoid ligament and syndesmosis separately."
       },
       "safety": {
-        "uk": "За явної деформації терміново виконайте репозицію й шинування. За загрози шкірі або перфузії не чекайте знімків. Перевірте кровообіг і нерви до та після репозиції.",
-        "en": "Urgently reduce and splint a clinically deformed ankle. Do not wait for imaging if skin or perfusion is threatened. Check neurovascular status before and after reduction."
+        "uk": "За деформації терміново виконайте репозицію та шинування. При загрозі шкірі чи перфузії не чекайте знімків. Документуйте нейроваскулярний статус до й після репозиції, підтвердьте конґруентність вилки на контрольних знімках.",
+        "en": "Reduce and splint a deformed ankle urgently. Do not delay for imaging if skin or perfusion is threatened. Document neurovascular status before and after reduction and confirm mortise congruence on repeat radiographs."
       },
       "keywords": [
         "Вебер",
@@ -3301,7 +3301,7 @@
         "Maisonneuve",
         "mortise"
       ],
-      "reviewed": "2026-12-19",
+      "reviewed": "2026-12-20",
       "sources": [
         {
           "label": "Lateral Malleolar Fracture · Danis–Weber classification",
@@ -3441,16 +3441,16 @@
         "en": "Adolescents with a partially closing distal tibial physis. This pathway covers juvenile Tillaux and triplane patterns."
       },
       "imaging": {
-        "uk": "Пряма, бічна та проєкція суглобової вилки. За підозри на перехідний перелом обговоріть з ортопедом КТ із багатоплощинними реконструкціями.",
-        "en": "Obtain AP, lateral and mortise views. Discuss multiplanar CT with orthopaedics when a transitional fracture is suspected."
+        "uk": "Виконайте пряму, бічну й mortise-проєкції. За підозри на перехідний перелом уточніть на КТ із багатоплощинними реконструкціями залучення суглоба та ступінь зміщення.",
+        "en": "Obtain AP, lateral and mortise views. For a suspected transitional fracture, use multiplanar CT to define articular involvement and displacement."
       },
       "pitfall": {
         "uk": "На прямому знімку триплощинний перелом може нагадувати Salter–Harris III, на бічному — II. Кількість площин не дорівнює кількості фраґментів.",
         "en": "A triplane fracture can resemble Salter–Harris III on the AP view and II on the lateral. Plane count does not predict fragment count."
       },
       "safety": {
-        "uk": "До огляду ортопеда виключіть навантаження. За загрози шкірі, порушення перфузії чи наростання болю терміново оцініть кінцівку без очікування КТ.",
-        "en": "Keep the limb non-weight-bearing pending orthopaedic review. Threatened skin, poor perfusion or escalating pain requires immediate reassessment without waiting for CT."
+        "uk": "Іммобілізуйте без навантаження. При загрозі шкірі або гіпоперфузії негайно оцініть потребу в репозиції. При наростанні болю виключіть компартмент-синдром. Не затримуйте втручання заради КТ.",
+        "en": "Immobilise without weight bearing. Assess the need for immediate reduction if skin or perfusion is threatened. Exclude compartment syndrome for escalating pain. CT must not delay intervention."
       },
       "keywords": [
         "Тілло",
@@ -3468,7 +3468,7 @@
         "Tillaux-Chaput",
         "AITFL"
       ],
-      "reviewed": "2026-12-19",
+      "reviewed": "2026-12-20",
       "sources": [
         {
           "label": "AO Surgery Reference · Tillaux",
@@ -3576,8 +3576,8 @@
             "en": "Three fracture planes involve the metaphysis, physis and epiphysis with extension to the joint."
           },
           "check": {
-            "uk": "Визначте кількість фраґментів і максимальні діастаз та сходинку на КТ. Зміщення в суглобі понад 2 мм потребує термінового обговорення репозиції.",
-            "en": "Map fragments and measure maximum gap and step-off on CT. Articular displacement over 2 mm warrants prompt discussion of reduction."
+            "uk": "На КТ визначте кількість фраґментів, максимальний діастаз і суглобову сходинку. При внутрішньосуглобовому зміщенні понад 2 мм зазвичай показана оперативна репозиція.",
+            "en": "Map fragments and measure maximum gap and step-off on CT. Articular displacement over 2 mm usually warrants operative reduction."
           }
         },
         {
@@ -3620,8 +3620,8 @@
         "en": "Normal films neither exclude type I nor establish type V. Growth arrest alone cannot identify the injury mechanism."
       },
       "safety": {
-        "uk": "За відкритої рани, порушення перфузії чи загрози шкірі негайно залучіть ортопеда. Уникайте повторних силових репозицій.",
-        "en": "An open wound, impaired perfusion or threatened skin requires immediate orthopaedic assessment. Avoid repeated forceful reductions."
+        "uk": "За рани над переломом виключіть відкриту травму. Порушення перфузії або загроза шкірі потребують негайної хірургічної оцінки. Уникайте повторних силових маніпуляцій. Якщо перша ощадна репозиція неуспішна, оцініть показання до відкритої репозиції.",
+        "en": "Exclude open injury if a wound overlies the fracture. Compromised perfusion or threatened skin requires immediate surgical assessment. Avoid repeated forceful manipulation. Consider open reduction if the first gentle attempt fails."
       },
       "keywords": [
         "Сальтер",
@@ -3641,7 +3641,7 @@
         "physeal bar",
         "Thurston Holland"
       ],
-      "reviewed": "2026-12-19",
+      "reviewed": "2026-12-20",
       "sources": [
         {
           "label": "Salter & Harris · JBJS 1963",
@@ -3811,8 +3811,8 @@
             "en": "The line connects the physis to the joint and spares the metaphysis."
           },
           "check": {
-            "uk": "Виміряйте діастаз і сходинку. Узгодьте з ортопедом потребу в КТ для оцінки конгруентності.",
-            "en": "Measure the gap and step-off. Discuss CT with orthopaedics to assess congruity."
+            "uk": "Виміряйте діастаз і суглобову сходинку. За непевної конґруентности уточніть зміщення на КТ. Зміщення суглобового фраґмента потребує анатомічної репозиції.",
+            "en": "Measure the gap and articular step-off. Use CT to define displacement if congruence is uncertain. Restore the anatomy of a displaced articular fragment."
           }
         },
         {
@@ -3843,8 +3843,8 @@
             "en": "Axial compression injures the physis. Recognition is often retrospective."
           },
           "check": {
-            "uk": "Перевірте вісь і довжину кінцівки в динаміці. За підозри на кістковий місток обговоріть МРТ з дитячим ортопедом.",
-            "en": "Follow limb alignment and length over time. Discuss MRI with paediatric orthopaedics if a physeal bar is suspected."
+            "uk": "Серійно оцінюйте вісь і довжину кінцівки. За підозри на кістковий місток через зону росту розгляньте МРТ для уточнення локалізації й протяжности.",
+            "en": "Monitor limb alignment and length serially. Consider MRI to delineate the site and extent of a suspected physeal bar."
           }
         }
       ]

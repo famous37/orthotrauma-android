@@ -336,7 +336,7 @@ globalThis.MedicationReader=(()=>{
    a.steps.forEach(s=>{
     const item=E('li'),copy=E('span'),text=L(s);
     const lead=text.match(/^([^.!?]{3,54}[.!?])\s+(.+)$/u);
-    if(lead&&(cards.has(a.id)||pathways.has(a.id)))add(copy,E('strong',lead[1]+' '),lead[2]);
+    if(lead)add(copy,E('strong',lead[1]+' '),lead[2]);
     else copy.textContent=text;
     list.append(add(item,copy));
    });root.append(list);
@@ -345,6 +345,23 @@ globalThis.MedicationReader=(()=>{
     const head=h2(t('Пов’язані схеми','Related regimens'));
     head.className='rx-regimens';head.tabIndex=-1;
     const advice={
+     'open-fracture':t('Виберіть антибіотик за типом перелому, контамінацією, віком та алергологічним анамнезом. Профілактику правця визначте окремо за характером рани та вакцинальним статусом.','Select antibiotic prophylaxis by injury pattern, contamination, age and allergy history. Determine tetanus prophylaxis separately from wound type and immunisation history.'),
+     'surgical-prophylaxis':t('Зіставте препарат і час введення з часом розрізу й накладання турнікета. Врахуйте носійство MRSA та показання до повторної дози.','Time prophylaxis against incision and tourniquet inflation. Account for MRSA carriage and intraoperative redosing.'),
+     osteomyelitis:t('Розрізняйте емпіричне покриття і цільову терапію. Після ідентифікації збудника звузьте спектр відповідно до антибіотикограми.','Distinguish empiric coverage from targeted treatment. Narrow to culture and susceptibility results.'),
+     fri:t('За збереженого імплантата й чутливого стафілокока рифампіцин додають до активного антибіотика після герметичного закриття рани та видалення дренажів.','With retained hardware and susceptible staphylococci, add rifampicin to an active agent once the wound has sealed and drains are out.'),
+     pji:t('Вибір залежить від збудника й стратегії щодо імплантата. За показаннями до рифампіцину оберіть активний препарат для комбінації.','Match treatment to microbiology and implant strategy. If rifampicin is indicated, select an active companion drug.'),
+     'septic-joint':t('Нижче наведено дози для стафілококової інфекції. Емпіричне покриття визначте за результатом фарбування за Грамом та ризиком резистентних збудників.','The linked doses cover staphylococcal infection. Base empiric coverage on Gram stain and risk of resistant organisms.'),
+     nsti:t('Для емпіричного покриття MRSA оберіть ванкоміцин або лінезолід. Додайте покриття грамнегативної й анаеробної флори за протоколом вище.','Choose vancomycin or linezolid for empiric MRSA coverage. Include Gram-negative and anaerobic coverage as detailed above.'),
+     'multimodal-analgesia':t('Звірте сумарні дози за останні 24 год. Налоксон застосовують для усунення опіоїдної дихальної депресії.','Review cumulative doses over 24 h. Reserve naloxone for reversal of opioid-induced respiratory depression.'),
+     'paediatric-analgesia':t('Вибір аналгетика та шляху введення залежить від віку, маси, інтенсивности болю і наявности венозного доступу. Налоксон — для реверсії опіоїдів.','Use age, weight, pain severity and IV access to select drug and route. Naloxone is for opioid reversal.'),
+     vte:t('Це профілактичні дози. Оберіть одну схему для конкретного втручання з відповідними терміном початку та тривалістю.','Prophylaxis doses. Choose one procedure-specific regimen with its own start time and duration.'),
+     haemorrhage:t('Для транексамової кислоти зважайте на час від травми й догоспітальне введення. Корекцію фібриногену та іонізованого кальцію проводьте за окремими показаннями.','Check injury time and prehospital tranexamic acid. Base fibrinogen and ionised calcium replacement on their respective indications.'),
+     reversal:t('Варфарин потребує окремої схеми реверсії. Не застосовуйте таблицю доз КПК за МНВ до інгібіторів Xa. Ідаруцизумаб специфічний для дабігатрану.','Use the INR-based PCC table for warfarin only. Idarucizumab specifically reverses dabigatran.'),
+     tetanus:t('Потребу в бустерній дозі вакцини й протиправцевому імуноглобуліні оцінюйте окремо. Для чистої малої рани імуноглобулін не показаний.','Assess vaccine booster and immune globulin indications separately. Clean minor wounds do not require tetanus immune globulin.'),
+     rabies:t('Звірте попередню вакцинацію й імунний статус. Для першої дози вакцини та імуноглобуліну використовуйте різні шприци й анатомічні ділянки.','Check vaccination history and immune status. Use separate syringes and anatomical sites for immune globulin and the first vaccine dose.'),
+     'secondary-prevention':t('Плануйте послідовність антиостеопоротичної терапії за ризиком переломів. До початку деносумабу визначте дату наступної дози й тактику при припиненні.','Sequence osteoporosis therapy by fracture risk. Before denosumab, document the next dose date and a transition plan if treatment stops.'),
+     dmpain:t('Для старту оберіть один засіб. При титруванні повторно оцініть біль, сон, дистанцію ходьби й побічні ефекти.','Start with one agent. During titration reassess pain, sleep, walking distance and adverse effects.'),
+
      'bite-hand':t('Спершу відрізніть профілактику від лікування. За потреби поєднуйте доксициклін або цефуроксим із метронідазолом за відповідною схемою NICE.','Distinguish prophylaxis from treatment. Pair doxycycline or cefuroxime with metronidazole as specified in the applicable NICE regimen.'),
      'vte-treatment':t('Оберіть один антикоагулянт лише після перевірки гемостазу, функції нирок і нейроаксіальних процедур. Це лікувальні дози.','Treatment doses. Select one anticoagulant after checking haemostasis, renal function and neuraxial procedures.'),
      'gout-flare':t('Спочатку виключіть інфекцію. Оберіть один протизапальний засіб. Не поєднуйте два НПЗП. Омепразол потрібен лише за показаннями до гастропротекції.','Exclude infection first. Select one anti-inflammatory treatment. Do not combine NSAIDs. Omeprazole is for gastroprotection when indicated.'),
@@ -361,7 +378,8 @@ globalThis.MedicationReader=(()=>{
      hypo:t('Шлях введення залежить від свідомости, безпеки ковтання й венозного доступу. Оберіть один засіб для початкової корекції.',
        'Choose one initial rescue option according to alertness, swallowing and IV access.')
     };
-    root.append(head,muted(advice[a.id]||t('Перевірте показання й сумісність перед поєднанням препаратів.','Check indications and compatibility before combining medicines.')));
+    root.append(head);
+    if(advice[a.id])root.append(muted(advice[a.id]));
     const groupTitles={
      flucloxacillin:t('Легка інфекція','Mild infection'),
      'amoxicillin-clavulanate':t('Помірна інфекція','Moderate infection'),
@@ -385,8 +403,10 @@ globalThis.MedicationReader=(()=>{
    if(previous&&d.context?.[via])d={...d,...d.context[via]};
    const doses=previous?d.doses.filter(q=>q.protocols?.includes(via)):d.doses;
    const head=add(E('div',null,'rx-line'),previous?back('p/'+via,t('До протоколу','Back to protocol')):back('',drugTab),pin('d/'+id,L(d.name)));
+   const limits=warn(L(d.avoid));
+   limits.prepend(E('strong',t('Протипоказання та застереження','Contraindications and precautions'),'rx-caution-label'));
    add(root,head,h1(L(d.name)),previous&&muted(L(previous.title)),p(L(d.use)),muted(L(d.forms)),
-     warn(L(d.avoid)),block(h2(t('Нирки й печінка','Kidney and liver')),p(L(d.organ)),h2(t('Контроль','Monitoring')),p(L(d.watch))));
+     limits,block(h2(t('Ниркова й печінкова функція','Renal and hepatic function')),p(L(d.organ)),h2(t('Моніторинг','Monitoring')),p(L(d.watch))));
    const jump=btn(t('До дозування','Jump to doses'),()=>{
     const target=root.querySelector('.rx-dose-start');
     target.focus({preventScroll:true});target.scrollIntoView({block:'start'});
@@ -418,7 +438,7 @@ globalThis.MedicationReader=(()=>{
      patient=M.patient(data.kg,data.age,data.scale,data.inr,data.day);
      const ok=patient&&controls.some(x=>fits(x.q,patient));
      for(const {q,panel} of panels)panel.hidden=!fits(q,patient);
-     note.textContent=ok?t('Оберіть відповідне показання нижче. Звірте протипоказання та функцію органів.','Select the matching indication below. Check contraindications and organ function.'):
+     note.textContent=ok?t('Відбір за віком і масою. Перед розрахунком звірте показання, протипоказання й потребу в корекції дози.','Filtered by age and weight. Verify indication, contraindications and dose adjustments before calculating.'):
        patient?t('Немає автоматичної схеми для цього віку й маси. Не екстраполюйте інші дози.','No automated regimen for this age and weight. Do not extrapolate.'):
        t('Перевірте вік і масу. До 1 місяця автоматичний розрахунок обмежений першими 28 днями.','Enter a valid age and weight. Before one month, calculations are limited to the first 28 days.');
      for(const x of controls){
@@ -447,7 +467,7 @@ globalThis.MedicationReader=(()=>{
      const run=btn(t('Розрахувати дозу','Calculate dose'),()=>{
       const dose=M.dose(c,patient,tick.checked,rate?.value);
       if(!dose){
-       result.replaceChildren(warn(t('Звірте призначену дозу з межами схеми.','Check the prescribed dose against this regimen.')));
+       result.replaceChildren(warn(t('Доза поза межами схеми. Звірте одиниці та дозу на кг.','Dose outside regimen limits. Verify units and dose per kg.')));
        return;
       }
       const component=c.component?' · '+L(c.component):'';
@@ -471,7 +491,7 @@ globalThis.MedicationReader=(()=>{
     }
     if(q.manual){
      const tool=tools.find(a=>a[0]===q.manual.split('/')[0]);
-     panel.append(row(t('Розрахунок за призначенням','Calculate from prescription'),'t/'+q.manual,tool[1]));
+     panel.append(row(t('Розрахунок дози або швидкости введення','Dose or infusion rate calculation'),'t/'+q.manual,tool[1]));
     }
     const source=E('a',t('Джерело ','Source ')+(q.ref+1),'rx-ref');
     source.href=d.refs[q.ref][1];source.rel='noopener noreferrer';if(!window.rxNative)source.target='_blank';

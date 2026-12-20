@@ -214,10 +214,12 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
    paint('diabetes');fit('diabetes');
    for(const d of drugs){
     paint('d/'+d.id);fit(d.id);
+    if(!host.querySelector('.rx-caution-label')||!host.querySelector('.rx-warn').textContent.includes(d.avoid[language==='uk'?0:1]))failures.push('precautions '+d.id);
     if(host.querySelectorAll('.rx-ref').length!==d.doses.length||host.querySelector('.rx-confirm')?.offsetWidth)failures.push(d.id);
    }
    for(const p of protocols){
     paint('p/'+p.id);fit(p.id);
+    if(p.drugs.length>1&&!host.querySelector('.rx-regimens + .rx-note'))failures.push('regimen selection '+p.id);
     if(host.querySelectorAll('.rx-steps li').length!==p.steps.length)failures.push(p.id);
     for(const d of p.drugs){
      paint('d/'+d+'/'+p.id);

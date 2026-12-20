@@ -181,8 +181,9 @@ private val sections=listOf(
  val calculatorItems = remember(library) { library.orEmpty().filter { it.atlasId == null && it.guide == null } }
  val favoriteIds = remember(favorites) { favorites.toSet() }
  var medicationIndex by remember(references) { mutableStateOf(references.medications.loadedOrNull()) }
- LaunchedEffect(references, query.isNotBlank()) {
-  if (query.isBlank() || medicationIndex != null) return@LaunchedEffect
+ val needProtocolNames = query.isNotBlank() || page == "reading"
+ LaunchedEffect(references, needProtocolNames) {
+  if (!needProtocolNames || medicationIndex != null) return@LaunchedEffect
   try {
    medicationIndex = withContext(Dispatchers.IO) { references.medications.value }
   } catch (cancelled: CancellationException) { throw cancelled }
@@ -882,7 +883,7 @@ private val sections=listOf(
    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
     OfflineReader(article, lang, padding, article.key in favorites, bars, edge,
      guides=guides, shortcuts=reference?.shortcuts?.get(article.key).orEmpty(),
-     entries=entriesByKey, onRelated=::openRelated,
+     entries=remember(homeDirectory) { homeDirectory.associateBy { it.key } }, onRelated=::openRelated,
      onBack = ::back, onToggle = { toggleFavorite(article.key) }, onDock = { dockVisible=it },
      onSource = { context.openExternal(it) })
    }
@@ -1116,7 +1117,7 @@ private val sections=listOf(
      }
     }
     item{OrthoListRow(R.drawable.ic_info,t("Політика конфіденційності","Privacy policy")){privacyDialog=true}}
-    item{Text(t("Професійний освітній ресурс. Не є медичним виробом і не призначений для діагностики, лікування, виліковування чи профілактики захворювань. За медичною порадою звертайтеся до кваліфікованого фахівця.","Professional educational resource. Not a medical device; does not diagnose, treat, cure or prevent any medical condition. Consult a qualified healthcare professional for medical advice."),style=MaterialTheme.typography.bodySmall)}
+    item{Text(t("Клінічний довідник з ортопедії та травматології для лікарів. Не є медичним виробом.","Orthopaedic and trauma reference for clinicians. Not a medical device."),style=MaterialTheme.typography.bodySmall)}
    }
    }
    }
