@@ -1,35 +1,62 @@
-[Сайт / Website](https://famous37.github.io/orthotrauma-android/about/) · [Google Play](https://play.google.com/store/apps/details?id=com.drshlemko.orthotrauma) · [Браузерна версія / Web](https://famous37.github.io/orthotrauma-android/) · [GitHub](https://github.com/famous37/orthotrauma-android)
+## Українська
 
-## OrthoTrauma 1.3.0 · Українська
+**OrthoTrauma 1.3.0 · збірка 157** — клінічний довідник з ортопедії та травматології українською й англійською. Основні матеріали доступні без інтернету.
 
-OrthoTrauma — двомовний клінічний довідник з ортопедії та травматології. У версії 1.3.0 можна переглядати ілюстровані етапи операцій, переходити від протоколу до препарату й виконувати розрахунки безпосередньо у статтях.
+### Як користуватися
 
-- 27 ілюстрованих статей про оперативні доступи, техніку втручань і реабілітацію.
-- 152 препарати, 86 протоколів і 362 схеми дозування.
-- Розрахунки безпосередньо у статтях, зокрема для кетаміну.
-- Атлас класифікацій переломів у дорослих і дітей.
-- «Чергування» з алгоритмами невідкладної допомоги й нейроваскулярного огляду.
-- Швидший пошук, закладки та зручна навігація в обох темах.
-- Українська й англійська мови. Основні матеріали доступні офлайн.
+| Варіант | Посилання |
+| --- | --- |
+| Android через Google Play | [Відкрити в Google Play](https://play.google.com/store/apps/details?id=com.drshlemko.orthotrauma) |
+| Android через GitHub | [Завантажити підписаний APK](https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/OrthoTrauma-157.apk) · [APK в архіві ZIP](https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/OrthoTrauma-157.zip) |
+| У браузері без встановлення | [Відкрити довідник](https://famous37.github.io/orthotrauma-android/) · [Про застосунок](https://famous37.github.io/orthotrauma-android/about/?lang=uk) |
+| У браузері без інтернету | [Завантажити офлайн-версію ZIP](https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/OrthoTrauma-Web-1.3.0.zip) |
 
-Для оновлення GitHub-версії встановіть **OrthoTrauma-157.apk** поверх наявного застосунку. OrthoTrauma Test залишається окремим застосунком. Для роботи без мережі розпакуйте **OrthoTrauma-Web-1.3.0.zip** і відкрийте HTML у браузері.
+Оновлюйте застосунок із того самого джерела, з якого його встановили. Для версії з GitHub відкрийте APK та підтвердьте оновлення. Якщо завантажили ZIP, спочатку розпакуйте його. Для роботи офлайн у браузері відкрийте файл `OrthoTrauma-1.3.0-offline.html` із розпакованого вебархіву.
 
-Матеріали призначені для медичних фахівців. Звіряйте розрахунки з чинними локальними протоколами й інструкціями до препаратів.
+### Що нового
 
-## OrthoTrauma 1.3.0 · English
+- 27 ілюстрованих статей про хірургічні доступи, етапи операцій і реабілітацію. Калькулятори доступні безпосередньо у статтях, зокрема в матеріалі про кетамін.
+- 152 препарати, 86 протоколів і 362 схеми дозування. З протоколу можна перейти до картки препарату.
+- Атлас класифікацій переломів у дорослих і дітей, розділи «Чергування» та «Діабет і стопа».
+- Оновлено пошук, закладки та навігацію у світлій і темній темах.
 
-OrthoTrauma is a clinical reference for orthopaedic and trauma surgery in Ukrainian and English. Version 1.3.0 lets you follow illustrated surgical steps, open medication entries from protocols and use calculators directly in articles.
+Довідник призначений для медичних фахівців. Звіряйте розрахунки з чинними локальними протоколами й інструкціями до препаратів.
 
-- 27 illustrated articles covering surgical approaches, operative techniques and rehabilitation.
-- 152 medicines, 86 protocols and 362 dosing regimens.
-- In-article calculators, including ketamine dosing.
-- Fracture classification atlas for adults and children.
-- On call guides for emergencies and neurovascular assessment.
-- Faster search, bookmarks and updated navigation in light and dark themes.
-- Ukrainian and English, with offline access to core content.
+---
 
-To update the GitHub edition, install **OrthoTrauma-157.apk** over your existing app. OrthoTrauma Test remains separate. For offline use, extract **OrthoTrauma-Web-1.3.0.zip** and open the HTML file in a browser.
+## English
+
+**OrthoTrauma 1.3.0 · build 157** is an orthopaedic and trauma surgery reference in English and Ukrainian. Core content works offline.
+
+### Choose your edition
+
+| Edition | Link |
+| --- | --- |
+| Android via Google Play | [Open in Google Play](https://play.google.com/store/apps/details?id=com.drshlemko.orthotrauma) |
+| Android via GitHub | [Download the signed APK](https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/OrthoTrauma-157.apk) · [APK in a ZIP archive](https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/OrthoTrauma-157.zip) |
+| Web, no installation | [Open the reference](https://famous37.github.io/orthotrauma-android/) · [About the app](https://famous37.github.io/orthotrauma-android/about/?lang=en) |
+| Offline web edition | [Download the offline ZIP](https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/OrthoTrauma-Web-1.3.0.zip) |
+
+Use the same source you originally installed the app from. For the GitHub edition, open the APK and confirm the update. Extract ZIP files first. To use the offline web edition, open `OrthoTrauma-1.3.0-offline.html` in your browser after extracting the archive.
+
+### What’s new
+
+- 27 illustrated articles on surgical approaches, operative steps and rehabilitation. Use calculators directly within articles, including the ketamine guide.
+- 152 medicines, 86 protocols and 362 dosing regimens. Open medicine entries directly from protocols.
+- Fracture classification atlas for adults and children, plus the On call and Diabetes & foot care sections.
+- Updated search, bookmarks and navigation in light and dark themes.
 
 For healthcare professionals. Check calculations against current local protocols and product information.
 
-**Dr. Vasyl Shlemko** · Orthopaedic and Trauma Surgeon · App Developer
+---
+
+### Для розробників / Developer downloads
+
+AAB призначений для завантаження в Google Play Console. Для встановлення на телефон використовуйте APK.  
+The AAB is for Google Play Console. Use the APK for direct installation on Android.
+
+[Android App Bundle (AAB)](https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/OrthoTrauma-Play-157.aab) · [AAB, скриншоти й описи / AAB, screenshots and release notes (ZIP)](https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/OrthoTrauma-Play-157.zip) · [Скриншоти / Screenshots (ZIP)](https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/OrthoTrauma-Play-screenshots.zip) · [SHA-256](https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/SHA256SUMS.txt)
+
+[Усі випуски / All releases](https://github.com/famous37/orthotrauma-android/releases) · [Попередня стабільна версія / Previous stable release 1.0.3](https://github.com/famous37/orthotrauma-android/releases/tag/v1.0.3) · [GitHub](https://github.com/famous37/orthotrauma-android)
+
+**Dr. Vasyl Shlemko** · Лікар-ортопед-травматолог, розробник застосунку / Orthopaedic and Trauma Surgeon, App Developer
