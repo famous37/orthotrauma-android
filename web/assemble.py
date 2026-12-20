@@ -26,12 +26,20 @@ for size in (192,512):
 icons=ui_icons(src/"drawable")
 library=json.loads((root/"app/src/main/assets/library.json").read_text(encoding="utf-8"))
 atlas=json.loads((root/"app/src/main/assets/atlas.json").read_text(encoding="utf-8"))
+def study_sizes():
+    sizes = {}
+    for path in (src/"drawable-nodpi").glob("study_*.webp"):
+        with Image.open(path) as study:
+            sizes[path.stem] = study.size
+    return sizes
+
 def compact(value):
     return json.dumps(value,ensure_ascii=False,separators=(",",":"))
 (out/"library.js").write_text(
     "globalThis.orthoLibrary="+compact(library)+";\n"+
     "globalThis.orthoAtlas="+compact(atlas)+";\n"+
     "globalThis.orthoIcons="+compact(icons)+";\n"+
+    "globalThis.orthoStudySizes="+compact(study_sizes())+";\n"+
     "globalThis.orthoStudies="+compact(study_art(src/"drawable-nodpi"))+";\n"+
     "globalThis.orthoFigures="+compact(guide_art(src/"drawable"))+";\n", encoding="utf-8"
 )

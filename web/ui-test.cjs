@@ -41,7 +41,10 @@ async function exercise(browser,url,standalone){
     // The atlas and home both have a search input. Wait for hashchange to
     // replace the previous view before filling the new page's field.
     const oldHeading=await page.locator('main h1').first().elementHandle();
-    await click('nav a[href="#'+route+'"]');
+    if(route==='settings'){
+      await click('#actions');
+      await click('#options a[href="#settings"]');
+    } else await click('nav a[href="#'+route+'"]');
     await page.waitForFunction(({node,route})=>!node.isConnected && location.hash==='#'+route,{node:oldHeading,route});
     await oldHeading.dispose();
   };
@@ -139,6 +142,9 @@ async function exercise(browser,url,standalone){
     await page.waitForSelector('#atlas-question');
     assert.equal(await page.locator('#atlas-result').count(),0);
     await click('.toolbar button[aria-pressed="true"]');
+    await click('.toolbar a[href="#saved"]');
+    await page.waitForSelector('main[data-view=saved]');
+    await nav('home');
     await click('a[href="#atlas"]');
     await click('#atlas-clear');
     assert.equal(await page.locator('.atlas-list a').count(),atlas.systems.length);
@@ -209,7 +215,7 @@ async function exercise(browser,url,standalone){
     assert.notEqual(await page.textContent('main h1'),examTitle);
     assert.equal(await page.locator('.nv-table .changed').count(),1);
     await click('#language');
-    await click('.toolbar a[href="#duty"]');
+    await click('.section-heading a[href="#duty"]');
     await click('a[href="#exam"]');
     await page.waitForSelector('.nv-table .changed');
     page.once('dialog',d=>d.dismiss());
@@ -239,7 +245,7 @@ async function exercise(browser,url,standalone){
     await click('.toolbar [aria-pressed="false"]');
     await click('#language');
     assert.notEqual(await page.textContent('article h1'),title);
-    assert.equal(await page.locator('.toolbar button').getAttribute('aria-pressed'),'true');
+    assert.equal(await page.locator('.toolbar button[aria-pressed]').getAttribute('aria-pressed'),'true');
     await width();
     await nav('saved');
     await page.waitForSelector('.saved-row a[href="#article/open-fracture"]');
