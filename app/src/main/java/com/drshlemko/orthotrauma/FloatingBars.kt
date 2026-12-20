@@ -109,7 +109,7 @@ internal fun isReadingPath(path: String): Boolean {
 @Composable
 internal fun rememberBarPosition(visible: Boolean): State<Float> =
     animateFloatAsState(if (visible) 1f else 0f,
-        animationSpec = tween(if (visible) 190 else 210), label = "reading controls")
+        animationSpec = tween(if (visible) 210 else 230, easing = androidx.compose.animation.core.FastOutSlowInEasing), label = "reading controls")
 
 /** Changing the dock must not resize a WebView or change the scroll position. */
 internal class DockMotion(density: Float) {
@@ -233,7 +233,7 @@ internal fun ObserveDockScroll(state: LazyListState, setVisible: (Boolean) -> Un
  */
 internal fun Modifier.panelShade(
     base: Color, atTop: Boolean, progress: State<Float>? = null,
-    readerTravel: Dp = 0.dp, cutout: Dp = 0.dp
+    readerTravel: Dp = 0.dp, cutout: Dp = 0.dp, compactHeight: Dp = 0.dp
 ): Modifier = drawWithCache {
     val dark = base.luminance() < .5f
     val outer = lerp(base, Color.Black, if (dark) .32f else .065f)
@@ -242,18 +242,21 @@ internal fun Modifier.panelShade(
     val travel = readerTravel.toPx()
     val inset = if (reader) cutout.toPx() else 0f
     val tail = if (reader) 10.dp.toPx() else 15.dp.toPx()
-    val stops = listOf(outer, cool.copy(alpha = .82f), base.copy(alpha = .42f), base.copy(alpha = 0f))
+    val compact = compactHeight.toPx()
+    val stops = listOf(outer.copy(alpha = .86f), cool.copy(alpha = .68f), base.copy(alpha = .36f), base.copy(alpha = 0f))
     // Use one shader at the expanded height. Read the animation in the draw
     // callback so that this cache and its colour stops survive every frame.
     val full = Size(size.width, size.height + inset + travel + tail)
     val tint = Brush.verticalGradient(if (atTop) stops else stops.asReversed(), endY = full.height)
     onDrawBehind {
-        val alpha = progress?.value ?: 1f
-        val extra = inset + travel * alpha
+        val fraction = progress?.value ?: 1f
+        val alpha = if (reader || compact > 0f) .62f + .38f * fraction else fraction
+        val extra = inset + travel * fraction
         val start = if (atTop) -extra else -tail
         // Keep the same translucent shade above articles and calculator forms.
         if (alpha > 0f) {
-            val ratio = (size.height + extra + tail) / full.height
+            val height = if (compact > 0f) compact + (size.height - compact) * fraction else size.height
+            val ratio = (height + extra + tail) / full.height
             withTransform({
                 translate(top = start)
                 if (ratio != 1f) scale(1f, ratio, Offset.Zero)
@@ -295,10 +298,12 @@ internal fun ReadingLayout(
     val right = insets.calculateEndPadding(direction)
     val bottom = WindowInsets.navigationBars.union(WindowInsets.displayCutout)
         .asPaddingValues().calculateBottomPadding()
-    Column(Modifier.fillMaxSize().padding(top = cutout, bottom = bottom)
-        .consumeWindowInsets(PaddingValues(bottom = bottom)),
-        horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(Modifier.fillMaxWidth().zIndex(1f).graphicsLayer {
+    // Put the controls over the scroller, never above its viewport. The list
+    // padding also protects jump targets without clipping content on a drag.
+    val rail = OrthoUi.TouchTarget + 13.dp
+    Box(Modifier.fillMaxSize().padding(bottom = bottom)
+        .consumeWindowInsets(PaddingValues(bottom = bottom)), contentAlignment = Alignment.TopCenter) {
+        Box(Modifier.fillMaxWidth().padding(top = cutout).zIndex(1f).graphicsLayer {
             translationY = travel.toPx() * bars.value
         }.panelShade(MaterialTheme.colorScheme.background, atTop = true, progress = bars,
             readerTravel = travel, cutout = cutout)
@@ -306,9 +311,9 @@ internal fun ReadingLayout(
                 top = 4.dp, bottom = 5.dp), contentAlignment = Alignment.Center) {
             toolbar()
         }
-        Column(Modifier.weight(1f).padding(start = left, end = right).fillMaxWidth(),
+        Column(Modifier.fillMaxSize().padding(start = left, end = right),
             horizontalAlignment = Alignment.CenterHorizontally) {
-            content(travel, PaddingValues(bottom = (insets.calculateBottomPadding() - bottom).coerceAtLeast(0.dp)))
+            content(travel, PaddingValues(top = cutout + rail, bottom = (insets.calculateBottomPadding() - bottom).coerceAtLeast(0.dp)))
         }
     }
 }

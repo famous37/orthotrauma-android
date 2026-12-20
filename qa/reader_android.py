@@ -179,8 +179,15 @@ def browser_article(theme):
     y=min(bounds(node)[1] for node in n if node["class"]=="android.webkit.WebView")
     button=bounds(pick(n,"Назад","Back"))
     print("WebView begins",y,"back arrow bounds",button,flush=True)
-    assert y >= button[3], "toolbar covers WebView"
-    assert y <= max(56*density,camera[3])+2, "unused space above WebView"
+    assert y == 0, "native inset masks scrolling web content"
+    # Inspect away from the control surfaces, excluding the status area. The
+    # coloured left border in the fixture must reach behind compact navigation.
+    from PIL import Image
+    with Image.open(out/(theme+"-web-reading.png")) as png:
+        rgb=png.convert("RGB")
+        stripe=[rgb.getpixel((round(5*density),i)) for i in range(button[1],button[3])]
+        assert sum(g-r>32 and g-b>10 for r,g,b in stripe) > len(stripe)*.8, stripe[::20]
+    print("PASS actual WebView pixels behind controls",theme,flush=True)
     # Verify the upper hit area above the original padded Compose header.
     tap(n,"Додати закладку","Add bookmark")
     n=snap(theme+"-saved-reading")

@@ -24,7 +24,7 @@ for section in guide["sections"]:
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OrthoTrauma · WebView</title><style>
 :root{color-scheme:light dark;color:#153338;background:#f5f9f8}
-body{font:17px/1.6 sans-serif;margin:0;padding:16px}
+body{font:17px/1.6 sans-serif;margin:0;padding:16px;border-left:10px solid #00bc72}
 header{background:#103957;color:white;border-radius:16px;padding:20px}
 h1{font-size:24px;margin:10px 0 0;line-height:1.23}
 h2{font-size:20px;color:#125c54;margin-top:24px}

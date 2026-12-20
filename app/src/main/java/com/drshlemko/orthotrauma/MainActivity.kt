@@ -7,7 +7,6 @@ import androidx.core.net.toUri
 import androidx.core.content.edit
 import android.os.Bundle
 import android.webkit.*
-import androidx.webkit.WebViewFeature
 import android.view.View
 import android.widget.FrameLayout
 import androidx.activity.ComponentActivity
@@ -260,7 +259,6 @@ private val sections=listOf(
  var moreMenu by remember{mutableStateOf(false)}
  var canForward by remember{mutableStateOf(false)}
  val chrome=colors.surface.copy(alpha=if(dark)OrthoUi.DarkChromeAlpha else OrthoUi.LightChromeAlpha)
- val earlyWebInsets=remember { runCatching { WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT) }.getOrDefault(false) }
  val activeTool = directTool.takeIf { page == "calculators" }
  LaunchedEffect(page, article?.key, activeTool) {
   if(page=="reading") article?.let { access.visit(it.key) }
@@ -299,7 +297,7 @@ private val sections=listOf(
      .only(WindowInsetsSides.Top+WindowInsetsSides.Horizontal)
  val edge=if(canCollapse) currentReaderEdge() else ReaderEdge()
  val statusHeight=topInsets.asPaddingValues().calculateTopPadding()
- val webGap=4.dp
+ val webGap=6.dp
  val webRowHeight=edge.top + OrthoUi.TouchTarget + webGap * 2
  DisposableEffect(lifecycle){
   val observer=LifecycleEventObserver{_,event->
@@ -505,7 +503,8 @@ private val sections=listOf(
   topBar={
    if(!immersive) key(page, canCollapse, activeTool) {
     Box(Modifier.fillMaxWidth()
-      .then(if(readingLayout) Modifier else Modifier.panelShade(bg,atTop=true,progress=bars))) {
+      .then(if(page=="reading") Modifier else Modifier.panelShade(bg,atTop=true,progress=bars,
+        compactHeight=if(page=="web"&&canCollapse) webRowHeight else 0.dp))) {
      val webPage=page=="web"
      val favoritePage=saved.any{it.url==currentUrl}
      val bookmarkIcon=if(favoritePage) R.drawable.ic_bookmark_on else R.drawable.ic_bookmark
@@ -658,24 +657,25 @@ private val sections=listOf(
    Box(if (page == "atlas" || page == "blocks") Modifier.fillMaxSize() else Modifier.fillMaxSize().screenEntrance(page)) {
   if(page=="web"){
    val ownSite=isOwnWebOrigin(webUri.scheme,webUri.host)
-   val overlay=ownSite&&earlyWebInsets
+   val overlay=ownSite
    // Fixed geometry from the first frame. Do not wait for onPageFinished or CSS callbacks.
    val top=if(immersive)0.dp else padding.calculateTopPadding()
    val systemBottom=WindowInsets.navigationBars.union(WindowInsets.displayCutout)
        .only(WindowInsetsSides.Bottom).asPaddingValues().calculateBottomPadding()
-   // The page always starts below the compact controls. Only the *additional*
-   // space for the expanded brand scrolls away. Never inject CSS on a gesture.
-   val shelf=if(immersive || !webArticle) 0.dp else webRowHeight.coerceAtMost(top)
-   val extra=top-shelf
+   // The initial space belongs to the document. An inset on the native
+   // viewport would leave an opaque shelf behind the compact controls.
    val bottom=if(immersive)0.dp else OrthoUi.DockClearance
-   val clearance=BrowserClearance(extra.value,bottom.value)
+   val clearance=BrowserClearance(top.value,bottom.value)
+   val latestClearance by rememberUpdatedState(clearance)
    val latestLang by rememberUpdatedState(lang)
    val viewport=when {
     immersive -> Modifier
-    overlay -> Modifier.padding(top=shelf,bottom=systemBottom)
+    overlay -> Modifier.padding(bottom=systemBottom)
     !webArticle -> Modifier.padding(top=top,bottom=padding.calculateBottomPadding())
-    else -> Modifier.padding(top=shelf,bottom=systemBottom+(bottom-extra).coerceAtLeast(0.dp))
-       .offset { IntOffset(0,(extra.toPx()*bars.value).toInt()) }
+    // Non-owned sites keep their own HTML and CSS. Move the native viewport
+    // as one layer, leaving the first line clear when the brand is visible.
+    else -> Modifier.padding(bottom=systemBottom+(bottom-top).coerceAtLeast(0.dp))
+       .offset { IntOffset(0,(top.toPx()*bars.value).toInt()) }
    }
    Box(Modifier.fillMaxSize()
      .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
@@ -761,6 +761,12 @@ private val sections=listOf(
        if(web!==view || !BrowserPolicy.embedded(url) || view.url!=url)return
        currentUrl=url;request=url;canForward=view.canGoForward();progress=100
        if(browserError==null){
+        val uri=url.toUri()
+        if(isOwnWebOrigin(uri.scheme,uri.host)) {
+         // Reapply on legacy engines and after history restores. Never execute
+         // this on an external host or update the DOM during scroll.
+         view.evaluateJavascript(latestClearance.script(),null)
+        }
         currentTitle=view.title?.takeIf{it.isNotBlank()}?.take(256)?:url
         history=(listOf(SavedPage(currentTitle,url))+history.filterNot{it.url==url}).take(100)
         prefs.edit { putString("web_history",encodeSaved(history)) }
@@ -811,7 +817,7 @@ private val sections=listOf(
      v.setBackgroundColor(bg.toArgb())
      val state=(v.tag as? BrowserLoadState)?:BrowserLoadState().also{v.tag=it}
      val newNavigation=state.serial!=serial
-     if(earlyWebInsets && state.clearance!=clearance){
+     if(state.clearance!=clearance){
       state.install(v,clearance)
       if(!newNavigation && isOwnWebOrigin(v.url.orEmpty().toUri().scheme,v.url.orEmpty().toUri().host)){
        v.evaluateJavascript(clearance.script(),null)
@@ -837,7 +843,7 @@ private val sections=listOf(
       frame.release(v,rendererLost=false)
      }
     })
-    if(!immersive&&progress<100)LinearProgressIndicator(progress={progress/100f},modifier=Modifier.align(Alignment.TopCenter).padding(top=if(overlay)extra else 0.dp).fillMaxWidth().height(2.dp))
+    if(!immersive&&progress<100)LinearProgressIndicator(progress={progress/100f},modifier=Modifier.align(Alignment.TopCenter).padding(top=if(overlay)top else 0.dp).fillMaxWidth().height(2.dp))
     browserError?.let { issue ->
      val message=when(issue){
       "provider"->t("Вбудований браузер недоступний. Перевірте Android System WebView.","The embedded browser is unavailable. Check Android System WebView.")
@@ -847,7 +853,7 @@ private val sections=listOf(
       else->t("Сторінка недоступна","Page unavailable")+" · "+issue
      }
      Surface(modifier=Modifier.fillMaxSize(),color=bg) {
-      Column(Modifier.fillMaxSize().padding(top=if(overlay)extra else 0.dp,
+      Column(Modifier.fillMaxSize().padding(top=if(overlay)top else 0.dp,
         bottom=if(overlay)bottom else 0.dp).verticalScroll(rememberScrollState())
         .padding(horizontal=20.dp,vertical=24.dp),verticalArrangement=Arrangement.spacedBy(14.dp)){
        OrthoIcon(R.drawable.nav_web,null,tint=colors.primary,size=36.dp)

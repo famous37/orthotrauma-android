@@ -26,6 +26,8 @@ internal data class BrowserClearance(val top: Float, val bottom: Float) {
   if(!root)return false;
   let style=document.getElementById(id);
   if(!style){style=document.createElement('style');style.id=id;}
+  if(style.isConnected&&style.dataset.insets==='${t}:${b}')return true;
+  style.dataset.insets='${t}:${b}';
   // Root padding keeps the site's existing body typography, margins and padding intact.
   style.textContent='html{padding-top:${t}px!important;padding-bottom:${b}px!important;box-sizing:border-box;scroll-padding-top:${t}px;scroll-padding-bottom:${b}px}';
   if(!style.isConnected)(document.head||root).appendChild(style);
@@ -48,7 +50,10 @@ internal class BrowserLoadState {
     private var script: ScriptHandler? = null
 
     fun install(view: WebView, next: BrowserClearance) {
-        if (!WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) return
+        if (!WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+            clearance = next
+            return
+        }
         script?.remove()
         script = WebViewCompat.addDocumentStartJavaScript(view, next.script(), ownOrigins)
         clearance = next
