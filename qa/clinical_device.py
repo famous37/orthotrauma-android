@@ -370,8 +370,37 @@ def run():
     go_back()
     tap("Шкали й калькулятори")
     tap("SI")
-    snapshot("21-shock-index")
+    capture("Шоковий індекс у дорослих", "21-shock-index")
     go_back()
+    _, gcs = seek(frame(), "GCS")
+    click(gcs)
+    nodes = capture("Шкала коми Глазго", "21a-gcs-uk")
+    def check_heading(ns, title):
+        arrow = find(ns, "Назад", "Back", attr="content-desc")
+        name = find(ns, title, attr="text")
+        pin = next(n for n in ns if n.get("content-desc", "").endswith(" · GCS"))
+        assert arrow is not None and name is not None
+        left, center, right = [rect(n) for n in (arrow, name, pin)]
+        assert left[2] <= center[0] and center[2] <= right[0], (left, center, right)
+        assert abs((left[3]+left[1])-(right[3]+right[1])) < 6
+        assert find(ns, "0 / 3", attr="text") is not None
+        assert find(ns, "До результату", "View result") is not None
+        assert find(ns, "Скинути", "Reset") is not None
+    check_heading(nodes, "Шкала коми Глазго")
+    tap("Switch to English")
+    nodes = capture("Glasgow Coma Scale", "21b-gcs-en")
+    check_heading(nodes, "Glasgow Coma Scale")
+    shell("input","swipe",x,int(height*.71),x,int(height*.25),550)
+    time.sleep(.9)
+    nodes = capture("Reset", "21c-gcs-compact")
+    assert find(nodes, "Back", attr="content-desc") is not None
+    assert find(nodes, "View result", attr="content-desc") is not None
+    tap("Reset")
+    nodes = capture("Glasgow Coma Scale", "21d-gcs-reset")
+    check_heading(nodes, "Glasgow Coma Scale")
+    tap("Перемкнути українською")
+    tap("Назад")
+    print("PASS medicine-style calculator heading, both languages, compact actions and reset", flush=True)
     tap("Головна")
     print("PASS tourniquet shortcuts, exam, atlas, settings and calculator", flush=True)
     shell("cmd", "uimode", "night", "yes")

@@ -3,6 +3,9 @@ package com.drshlemko.orthotrauma
 import android.content.Intent
 import androidx.core.net.toUri
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -376,56 +379,68 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
    val showTitle=with(density) { room >= (titleWidth+countWidth).toDp()+10.dp &&
        titleStyle.lineHeight.toDp() <= 36.dp }
    val showCount=with(density) { room >= countWidth.toDp() && countStyle.lineHeight.toDp() <= 36.dp }
-   ReadingLayout(insets,bars,edge,toolbar={
-    ReadingPanels(edge,leading={
-     OrthoBack(lang, onDirectBack, embedded = true)
-     Column(Modifier.weight(1f).padding(horizontal=6.dp).semantics(mergeDescendants=true) {
-      contentDescription=calc.title+" · "+count
-     },verticalArrangement=Arrangement.spacedBy(4.dp)){
-      if(showCount) Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,
-          horizontalArrangement=if(showTitle) Arrangement.SpaceBetween else Arrangement.Center){
-       if(showTitle)Text(calc.title,style=titleStyle,maxLines=1)
-       Text(count,style=countStyle,color=colors.primary,maxLines=1)
-      }
-      Box(Modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(50))
-          .background(colors.primary.copy(alpha=.14f))) {
-       Box(Modifier.fillMaxHeight().fillMaxWidth(answered.toFloat()/required)
-           .clip(RoundedCornerShape(50)).background(colors.primary))
-      }
-     }
-    },trailing={
+   val collapsed by remember(listState){derivedStateOf{
+    // Including contentPadding here avoids two sets of actions on a slow drag.
+    val first=listState.layoutInfo.visibleItemsInfo.firstOrNull()
+    first!=null && first.index>0
+   }}
+   val fraction=animateFloatAsState(answered.toFloat()/required, tween(180),label="answered fields")
+   val resultButton: @Composable () -> Unit = {
      IconButton(enabled=result!=null,colors=IconButtonDefaults.iconButtonColors(
       containerColor=colors.primary,contentColor=colors.onPrimary,
       disabledContainerColor=Color.Transparent,disabledContentColor=colors.onSurfaceVariant.copy(alpha=.48f)
      ),onClick={
       pulse();focus.clearFocus();keyboard?.hide()
-      scope.launch { listState.animateScrollToItem(resultIndex) }
+      scope.launch {
+       listState.animateScrollToItem(resultIndex)
+       onDock(false)
+      }
      }){OrthoIcon(R.drawable.ic_down,t("До результату","View result"))}
-     FavoriteButton(calc.title,calc.id in favoriteIds,lang){onFavorite(calc.id)}
-     IconButton(onClick={
+   }
+   val resetButton: @Composable () -> Unit = {
+     IconButton(colors=IconButtonDefaults.iconButtonColors(contentColor=colors.primary),onClick={
       pulse();focus.clearFocus();keyboard?.hide()
       values=ArrayList(List(calc.fields.size){""});resetEpoch++;showLimit=false;rustBaseline=null
       listState.requestScrollToItem(0)
       onDock(true)
      }){OrthoIcon(R.drawable.ic_reload,t("Скинути","Reset"))}
-    })
-   }) { travel, safe ->
-    LazyColumn(Modifier.weight(1f).widthIn(max=OrthoUi.ContentWidth).fillMaxWidth().imePadding(),state=listState,
-      contentPadding=orthoScrollPadding(safe,bottomGap=16.dp,includeBottom=!keyboardVisible),
+   }
+   Box(Modifier.fillMaxSize(),contentAlignment=Alignment.TopCenter){
+    // Keep the full heading and progress in the document. The compact row
+    // only appears once these have scrolled past the reading position.
+    LazyColumn(Modifier.widthIn(max=OrthoUi.ContentWidth).fillMaxSize().imePadding(),state=listState,
+      contentPadding=orthoScrollPadding(insets,bottomGap=16.dp,includeBottom=!keyboardVisible),
       verticalArrangement=Arrangement.spacedBy(12.dp)){
     item{
-     Spacer(Modifier.height(travel))
-     Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
-     if(!showTitle) Text(calc.title, style=MaterialTheme.typography.titleLarge)
-     if(!showCount) Text(count, style=countStyle, color=colors.primary)
-     Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(10.dp)){
-      Surface(shape=RoundedCornerShape(OrthoUi.CardRadius),color=colors.primaryContainer){
-       Box(Modifier.size(48.dp),contentAlignment=Alignment.Center){OrthoIcon(groupIcon(calc.id),null,size=28.dp,tint=colors.primary)}
+     DirectoryHeading(calc.subtitle.get(lang),lang,onDirectBack){
+      Surface(shape=RoundedCornerShape(50),color=colors.surface,border=BorderStroke(1.dp,colors.outlineVariant),
+              modifier=Modifier.size(OrthoUi.TouchTarget)){
+       FavoriteButton(calc.title,calc.id in favoriteIds,lang){onFavorite(calc.id)}
       }
-      Text(calc.subtitle.get(lang),Modifier.weight(1f),style=MaterialTheme.typography.titleMedium)
      }
-     Text(purposeFor(calc.id).get(lang),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant);CalculatorIntro(calc,lang,context)}}
-    item{var showExample by rememberSaveable{mutableStateOf(false)};TextButton(onClick={showExample=!showExample}){OrthoIcon(R.drawable.ic_info,null,size=OrthoUi.SmallIcon);Spacer(Modifier.width(8.dp));Text(t("Приклад розрахунку","Worked example"));OrthoIcon(if(showExample)R.drawable.ic_up else R.drawable.ic_down,null,size=OrthoUi.SmallIcon)};AnimatedVisibility(showExample,enter=fadeIn(),exit=fadeOut()){Text(exampleFor(calc.id).get(lang),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}}
+     Spacer(Modifier.height(10.dp))
+     Row(Modifier.fillMaxWidth().heightIn(min=OrthoUi.TouchTarget),
+       verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(6.dp)){
+      Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(5.dp)){
+       Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){
+        OrthoIcon(groupIcon(calc.id),null,size=OrthoUi.SmallIcon,tint=colors.primary)
+        Text(calc.title,Modifier.weight(1f),style=titleStyle)
+        Text(count,style=countStyle,color=colors.primary)
+       }
+       Box(Modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(50)).background(colors.primary.copy(alpha=.14f))){
+        Box(Modifier.fillMaxHeight().fillMaxWidth(fraction.value).background(colors.primary))
+       }
+      }
+      resultButton()
+      resetButton()
+     }
+    }
+    item{
+     Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
+      Text(purposeFor(calc.id).get(lang),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)
+      CalculatorIntro(calc,lang,context)
+     }
+     var showExample by rememberSaveable{mutableStateOf(false)};TextButton(onClick={showExample=!showExample}){OrthoIcon(R.drawable.ic_info,null,size=OrthoUi.SmallIcon);Spacer(Modifier.width(8.dp));Text(t("Приклад розрахунку","Worked example"));OrthoIcon(if(showExample)R.drawable.ic_up else R.drawable.ic_down,null,size=OrthoUi.SmallIcon)};AnimatedVisibility(showExample,enter=fadeIn(),exit=fadeOut()){Text(exampleFor(calc.id).get(lang),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}}
    items(calc.fields.size){i->
      val f=calc.fields[i]
      val action=if(i==calc.fields.lastIndex || (calc.id=="traction" && i==1 && !showLimit))
@@ -510,6 +525,41 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
     item{if(caution.isNotEmpty())Text(caution,style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)}
     item{TextButton(onClick={details=!details}){Text(t("Формула та першоджерела","Formula and references"));Spacer(Modifier.width(8.dp));OrthoIcon(if(details)R.drawable.ic_up else R.drawable.ic_down,null,size=OrthoUi.SmallIcon)}}
     if(details)item{Text(t("Формула","Formula"),style=MaterialTheme.typography.titleMedium);Text(calc.formula,style=MaterialTheme.typography.bodyMedium);Spacer(Modifier.height(8.dp));Text(t("Застосування та обмеження","Use and limitations"),style=MaterialTheme.typography.titleMedium);Text(calc.note.get(lang),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant);Spacer(Modifier.height(8.dp));Text(t("Першоджерела","References"),style=MaterialTheme.typography.titleMedium);calc.sources.forEach{(label,url)->TextButton(onClick={runCatching{context.startActivity(Intent(Intent.ACTION_VIEW,url.toUri()))}}){Text(label)}}}
+    }
+    val insetTop=insets.calculateTopPadding()
+    val reveal=animateFloatAsState(if(collapsed)1f else 0f,tween(170),label="compact calculator actions")
+    if(collapsed || reveal.value>0f){
+     Box(Modifier.fillMaxWidth().padding(top=edge.top)
+       .graphicsLayer {
+        translationY=(insetTop-edge.top).toPx()*bars.value-(1f-reveal.value)*8.dp.toPx()
+        alpha=reveal.value
+       }
+       .panelShade(colors.background,atTop=true,compactHeight=61.dp)
+       .padding(start=insets.calculateStartPadding(direction)+edge.start+8.dp,
+        end=insets.calculateEndPadding(direction)+edge.end+8.dp,top=4.dp,bottom=5.dp),
+       contentAlignment=Alignment.Center){
+    ReadingPanels(edge,leading={
+     OrthoBack(lang, onDirectBack, embedded = true)
+     Column(Modifier.weight(1f).padding(horizontal=6.dp).semantics(mergeDescendants=true) {
+      contentDescription=calc.title+" · "+count
+     },verticalArrangement=Arrangement.spacedBy(4.dp)){
+      if(showCount) Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,
+          horizontalArrangement=if(showTitle) Arrangement.SpaceBetween else Arrangement.Center){
+       if(showTitle)Text(calc.title,style=titleStyle,maxLines=1)
+       Text(count,style=countStyle,color=colors.primary,maxLines=1)
+      }
+      Box(Modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(50))
+          .background(colors.primary.copy(alpha=.14f))) {
+       Box(Modifier.fillMaxHeight().fillMaxWidth(fraction.value)
+           .clip(RoundedCornerShape(50)).background(colors.primary))
+      }
+     }
+    },trailing={
+     resultButton()
+     FavoriteButton(calc.title,calc.id in favoriteIds,lang){onFavorite(calc.id)}
+     resetButton()
+    })
+     }
     }
    }
   }

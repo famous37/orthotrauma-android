@@ -101,13 +101,13 @@ def compare():
     shell('cmd','uimode','night','no')
     (OUT/'graphics.txt').write_text('\n'.join(x for x in shell('dumpsys','SurfaceFlinger').splitlines()
                                      if any(k in x for k in ['GLES:', 'SwiftShader','refreshRate=']))[:4000])
-    for label,folder in [('144','previous'),('150','candidate')]:
+    for label,folder in [('144','previous'),('151','candidate')]:
         apk,=Path(folder).glob('*.apk')
         print(adb('install','-r',str(apk)))
         launch()
         nodes=tourniquet()
         profile(label+'-tq',nodes)
-        if label=='150':
+        if label=='151':
             trace(nodes)
         tap('Шкали й калькулятори','content-desc')
         nodes=wait_for('calculator list',lambda n:find(n,'Клінічні калькулятори') is not None)
@@ -123,7 +123,7 @@ def compare():
     shell('wm','density','216')
     time.sleep(2)
     launch()
-    profile('150-tq-quarter-pixels',tourniquet())
+    profile('151-tq-quarter-pixels',tourniquet())
     print('PASS paired scroll comparison and pixel workload control',flush=True)
 
 if __name__=='__main__':
