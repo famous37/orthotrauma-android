@@ -188,7 +188,8 @@ def medication(theme,n):
     # The medication WebView reserves the full top inset. Both buttons
     # must clear the camera and retain their entire touch area.
     back=pick(n,"Назад","Back")
-    pin=next(node for node in n if node["content-desc"].endswith((" · Enoxaparin"," · Еноксапарин")))
+    pin=pick(n,"Saved · Enoxaparin","Обране · Еноксапарин")
+    assert back and pin, "Missing medication controls"
     for node in (back,pin):
         x,y,r,b=bounds(node)
         assert camera[3]<=y<=camera[3]+16*density and min(r-x,b-y)>=47*density, node
