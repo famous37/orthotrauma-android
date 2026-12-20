@@ -133,7 +133,10 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   assert.doesNotMatch(await page.evaluate(()=>JSON.stringify(localStorage)),/12[,.]375|6[,.]1875/);
   await l('.rx-back').tap();
   await l('.rx-diabetes .rx-back').tap();
+  await l('.rx-tabs a[aria-current=page][href="#meds"]').waitFor();
   await l('.rx-tabs a[href="#meds/protocols"]').tap();
+  // Both tabs have a diabetes option. Wait for the protocol filter to replace the drug filter.
+  await l('.rx-tabs a[aria-current=page][href="#meds/protocols"]').waitFor();
   await l('select[name=group]').selectOption('diabetes');
   assert.equal(await l('.rx-row').count(),10);
   await l('.rx input[type=search]').fill('шарко');

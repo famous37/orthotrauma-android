@@ -258,3 +258,44 @@ for(const p of protocols.filter(x=>['dfi','dfo','dmperi','dka','hypo','dfprevent
 for(const entry of [...drugs,...protocols])assert.match(entry.id,/^[a-z0-9-]+$/);
 console.log('PASS',combinations,'infection inputs, ulcer thresholds, adult-only indications');
 console.log('PASS',drugs.length,'drugs',count,'regimens',rules,'weight rules',cases,'boundary cases',protocols.length,'protocols',refs.size,'source URLs',Object.keys(figures).length,'figures, 15 tools');
+// Adult treatment must never silently fall through to a paediatric dose, a different
+// infection or the arthroplasty prevention regimen from the full drug card.
+const adultPathways=['compartment','arterial-injury','knee-dislocation','hip-fracture','bite-hand','flexor-sheath',
+ 'flexor-tendon','delirium','opioid-constipation','dvt-workup','pe-workup','vte-treatment','gout-flare',
+ 'gout-ult','knee-oa','decolonisation','ponv'];
+for(const id of adultPathways){
+ const p=protocols.find(p=>p.id===id);
+ assert.equal(p.minMonths,216,id);
+ assert.ok(p.keywords&&p.steps.length>=6&&p.refs.length>=2,id);
+ for(const name of p.drugs)for(const q of linked(id,name)){
+  assert.equal(q.age,'adult',id+'/'+name);
+  assert.ok(!q.calc&&!q.manual,id+'/'+name);
+ }
+}
+for(const id of ['dvt-workup','pe-workup']){
+ const p=protocols.find(p=>p.id===id);
+ assert.deepEqual(p.drugs,[]);
+ assert.ok(p.steps.some(s=>s[1].includes('before interim therapeutic anticoagulation')));
+}
+for(const name of ['apixaban','rivaroxaban']){
+ const treatment=linked('vte-treatment',name);
+ assert.equal(treatment.length,1);
+ assert.equal(treatment[0].route,'PO');
+ assert.ok(!linked('vte',name).includes(treatment[0]));
+ assert.ok(treatment[0].dose[1].includes('3 months'));
+ assert.ok(drugs.find(d=>d.id===name).context['vte-treatment'].avoid);
+}
+assert.deepEqual(linked('knee-oa','diclofenac').map(q=>q.route),['Topical']);
+assert.deepEqual(linked('knee-oa','triamcinolone').map(q=>q.route),['IA']);
+assert.deepEqual(linked('bite-hand','metronidazole').map(q=>q.route).sort(),['IV','PO']);
+assert.deepEqual(linked('decolonisation','mupirocin').map(q=>q.route),['IN']);
+assert.deepEqual(linked('decolonisation','chlorhexidine-wash').map(q=>q.route),['Topical']);
+assert.equal(linked('ponv','amisulpride-iv').length,2);
+assert.equal(linked('ponv','ondansetron').length,2);
+assert.notEqual(linked('gout-flare','colchicine')[0],linked('gout-ult','colchicine')[0]);
+assert.ok(drugs.find(d=>d.id==='colchicine').avoid[1].includes('14 days'));
+assert.equal(Object.keys(figures).length,12);
+assert.equal(articleLinks['acute-compartment-syndrome'],'compartment');
+for(const id of ['femoral-neck','trochanteric-fracture'])assert.equal(articleLinks[id],'hip-fracture');
+assert.equal(protocols.reduce((sum,p)=>sum+p.drugs.reduce((n,id)=>n+linked(p.id,id).length,0),0),132);
+console.log('PASS 17 adult pathways, indication-specific dose separation and article shortcuts');

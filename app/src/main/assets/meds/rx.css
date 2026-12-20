@@ -125,3 +125,4 @@
 .rx .rx-options.rx-incomplete legend{color:var(--danger)}
 .rx .rx-options.rx-incomplete span{border-color:var(--danger)}
 .rx .rx-actions button.rx-view-map{background:var(--panel);color:var(--accent);border-color:var(--card-edge)}
+.rx-ortho .rx-tiles:first-child{margin-top:14px}

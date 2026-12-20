@@ -126,8 +126,8 @@ globalThis.MedicationReader=(()=>{
    root.classList.add('rx-ortho');
    add(root,back('protocols',protoTab),h1(orthoTitle));
    const search=E('input');search.type='search';search.autocomplete='off';
-   search.placeholder=t('Стан, симптом або препарат','Condition, symptom or medicine');
-   search.setAttribute('aria-label',search.placeholder);
+   search.placeholder=t('Стан або препарат','Condition or drug');
+   search.setAttribute('aria-label',t('Стан, симптом або препарат','Condition, symptom or medicine'));
    const nav=E('div',null,'rx-sections');
    nav.setAttribute('role','group');nav.setAttribute('aria-label',t('Клінічна група','Clinical group'));
    const body=E('div'),count=E('span',null,'rx-count');
@@ -155,11 +155,14 @@ globalThis.MedicationReader=(()=>{
       tiles.append(shortcut('p/'+key+'/ortho',name,sub,glyph));
       n++;
      }
-     if(tiles.childNodes.length)add(body,h2(title),tiles);
+     if(tiles.childNodes.length){
+      if(selected)tiles.setAttribute('aria-label',title);
+      add(body,!selected&&h2(title),tiles);
+     }
     }
     if(!n)body.append(p(t('Збігів немає. Виберіть «Усі» або змініть запит.','No matches. Choose All or edit the query.')));
     if(!q&&(!selected||selected==='clot'||selected==='ward'))add(body,h2(t('Клінічні шкали','Clinical scores')),fast);
-    if(q||selected){
+    if(q){
      const reset=btn(t('Скинути фільтри','Reset filters'),()=>{state.area='';state.find='';search.value='';draw();search.focus()},'rx-reset');
      count.textContent=protoTab+' · '+n;
      body.prepend(add(E('div',null,'rx-line rx-total'),count,reset));
