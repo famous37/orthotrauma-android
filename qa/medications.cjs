@@ -308,7 +308,7 @@ assert.equal(adultPathways.length,30);
 assert.deepEqual(details('crush-k').drugs,['salbutamol','szc']);
 const emergency=details('crush-k').steps.map(row=>row[1]).join(' ');
 for(const token of ['30 mL of 10% calcium gluconate IV over 10 min','10 mL of 10% calcium chloride IV over 5 min',
- '10 units','25 g glucose','50 mL of 50%','50 mL/h for 5 h','0, 30, 60, 90, 120, 180, 240, 300 and 360','1, 2, 4, 6 and 24 h'])
+ '10 units','25 g glucose','50 mL of 50%','once over 15 min into a large vein','50 mL/h for 5 h','0, 30, 60, 90, 120, 180, 240, 300 and 360','1, 2, 4, 6 and 24 h'])
  assert.ok(emergency.includes(token),token);
 assert.deepEqual(linked('crush-k','salbutamol').map(q=>q.route),['Neb']);
 assert.match(course('crush-k','szc'),/at most 48 h/);
@@ -328,3 +328,9 @@ for(const id of details('cellulitis-prevention').drugs){
 assert.match(course('acute-soft-pain','dexketoprofen'),/75 mg.*50 mg.*≤59/);
 assert.deepEqual(details('hip-oa').drugs,['aceclofenac','omeprazole']);
 console.log('PASS electrolyte emergency monitoring, culture-directed treatment, NSAID limits and relapse prevention');
+
+// UKKA's general algorithm and its specific concentrated glucose example overlap at 15 minutes.
+const crushGuide=guides.find(g=>g.id==='crush').sections.map(s=>s.body.en).join(' ');
+assert.match(crushGuide,/10 units.*25 g of glucose IV over 15–30 minutes/);
+for(const guide of ['ankle-fracture','distal-radius'])assert.equal(articleLinks[guide],guide);
+assert.equal(articleLinks['scaphoid-fracture'],'scaphoid');

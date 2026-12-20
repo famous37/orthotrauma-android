@@ -14407,8 +14407,8 @@ globalThis.medCatalog={
      "For toxic ECG changes outside peri-arrest give 30 mL of 10% calcium gluconate IV over 10 min. In peri-arrest use 10 mL of 10% calcium chloride IV over 5 min instead via secure access. Reassess ECG and consider another dose if toxicity persists after 5 min."
     ],
     [
-     "Скоригуйте наявну гіпоглікемію. За схемою UKKA наберіть інсуліновим шприцом 10 одиниць розчинного людського інсуліну короткої дії, незалежно перевірте дозу. Змішайте з 25 г глюкози у 50 мл 50% розчину. Введіть суміш в/в одноразово за 5–15 хв у велику вену під наглядом за місцем інфузії.",
-     "Correct existing hypoglycaemia. Per UKKA draw up 10 units of soluble regular human insulin with an insulin syringe and independently double-check. Mix with 25 g glucose in 50 mL of 50% solution. Give the mixture IV once over 5–15 min into a large vein with site surveillance."
+     "Скоригуйте наявну гіпоглікемію. За схемою UKKA наберіть інсуліновим шприцом 10 одиниць розчинного людського інсуліну короткої дії, незалежно перевірте дозу. Змішайте з 25 г глюкози у 50 мл 50% розчину. Введіть суміш в/в одноразово за 15 хв у велику вену під наглядом за місцем інфузії.",
+     "Correct existing hypoglycaemia. Per UKKA draw up 10 units of soluble regular human insulin with an insulin syringe and independently double-check. Mix with 25 g glucose in 50 mL of 50% solution. Give the mixture IV once over 15 min into a large vein with site surveillance."
     ],
     [
      "Якщо вихідна глікемія <7 ммоль/л, після суміші додайте 10% глюкозу в/в зі швидкістю 50 мл/год упродовж 5 год. Контролюйте глюкозу на 0, 30, 60, 90, 120, 180, 240, 300 і 360-й хвилинах. Лікуйте гіпоглікемію негайно.",
