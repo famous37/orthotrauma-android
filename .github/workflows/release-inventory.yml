@@ -1,0 +1,16 @@
+name: Review OrthoTrauma releases
+on:
+  push:
+    branches: [editorial/1.3-illustrated-guides]
+    paths: ['.github/workflows/release-inventory.yml']
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - name: List release IDs, channels and file names
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | ["RELEASE",.id,.tag_name,.prerelease,.draft,.name,([.assets[].name]|join(","))] | @tsv'
