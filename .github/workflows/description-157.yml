@@ -1,0 +1,28 @@
+name: Sync OrthoTrauma 1.3.0 release notes
+on:
+  push:
+    branches: [editorial/1.3-illustrated-guides]
+    paths: ['release/1.3.0/release.md', '.github/workflows/description-157.yml']
+permissions:
+  contents: write
+jobs:
+  notes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Update only the bilingual description and verify release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          notes=release/1.3.0/release.md
+          assets() { gh release view v1.3.0 --json assets --jq '.assets[] | [.id,.name,.size,.digest] | @tsv' | sort; }
+          assets > "$RUNNER_TEMP/before"
+          grep -F 'OrthoTrauma-157.apk' "$RUNNER_TEMP/before"
+          gh release edit v1.3.0 --notes-file "$notes"
+          gh release view v1.3.0 --json body --jq .body > "$RUNNER_TEMP/body"
+          python3 -c "import pathlib,sys; assert len({pathlib.Path(p).read_text().strip() for p in sys.argv[1:]})==1" "$notes" "$RUNNER_TEMP/body"
+          assets > "$RUNNER_TEMP/after"
+          diff "$RUNNER_TEMP/before" "$RUNNER_TEMP/after"

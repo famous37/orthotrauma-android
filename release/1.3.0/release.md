@@ -1,6 +1,8 @@
-[OrthoTrauma Web · Українська / English](https://orthotrauma.leftolm5.chatgpt.site/)
+[Сайт / Website](https://orthotrauma.leftolm5.chatgpt.site/about/index.html) · [Google Play](https://play.google.com/store/apps/details?id=com.drshlemko.orthotrauma) · [Браузерна версія / Web](https://orthotrauma.leftolm5.chatgpt.site/) · [GitHub](https://github.com/famous37/orthotrauma-android)
 
 ## OrthoTrauma 1.3.0 · Українська
+
+OrthoTrauma — двомовний клінічний довідник з ортопедії та травматології. У версії 1.3.0 можна переглядати ілюстровані етапи операцій, переходити від протоколу до препарату й виконувати розрахунки безпосередньо у статтях.
 
 - 27 ілюстрованих статей про оперативні доступи, техніку втручань і реабілітацію.
 - 152 препарати, 86 протоколів і 362 схеми дозування.
@@ -15,6 +17,8 @@
 Матеріали призначені для медичних фахівців. Звіряйте розрахунки з чинними локальними протоколами й інструкціями до препаратів.
 
 ## OrthoTrauma 1.3.0 · English
+
+OrthoTrauma is a clinical reference for orthopaedic and trauma surgery in Ukrainian and English. Version 1.3.0 lets you follow illustrated surgical steps, open medication entries from protocols and use calculators directly in articles.
 
 - 27 illustrated articles covering surgical approaches, operative techniques and rehabilitation.
 - 152 medicines, 86 protocols and 362 dosing regimens.

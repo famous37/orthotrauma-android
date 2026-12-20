@@ -2,7 +2,13 @@
 
 ## 1.3.0 · Android 157 · UA / EN
 
-[OrthoTrauma Web](https://orthotrauma.leftolm5.chatgpt.site/) · [Android APK](https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/OrthoTrauma-157.apk) · [Web offline ZIP](https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/OrthoTrauma-Web-1.3.0.zip) · [Release notes / Опис оновлення](release/1.3.0/release.md)
+[Сайт / Website](https://orthotrauma.leftolm5.chatgpt.site/about/index.html) · [Google Play](https://play.google.com/store/apps/details?id=com.drshlemko.orthotrauma) · [Браузерна версія / Web](https://orthotrauma.leftolm5.chatgpt.site/) · [GitHub](https://github.com/famous37/orthotrauma-android)
+
+OrthoTrauma — двомовний клінічний довідник з ортопедії та травматології. У версії 1.3.0 можна переглядати ілюстровані етапи операцій, переходити від протоколу до препарату й виконувати розрахунки безпосередньо у статтях. Довідник містить 27 статей, 152 препарати, 86 протоколів і 362 схеми дозування.
+
+OrthoTrauma is a clinical reference for orthopaedic and trauma surgery in Ukrainian and English. Version 1.3.0 lets you follow illustrated surgical steps, open medication entries from protocols and use calculators directly in articles. Browse 27 articles, 152 medicines, 86 protocols and 362 dosing regimens.
+
+[Android APK](https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/OrthoTrauma-157.apk) · [Web offline ZIP](https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/OrthoTrauma-Web-1.3.0.zip) · [Release notes / Опис оновлення](release/1.3.0/release.md)
 
 Для Android завантажте APK з GitHub або скористайтеся Google Play. Застосунок OrthoTrauma Test має окремі дані. Для роботи в браузері без інтернету розпакуйте ZIP і відкрийте HTML. На сайті мову можна змінити кнопкою UA / EN.
 
