@@ -1,6 +1,6 @@
 # OrthoTrauma — Clinical Reference
 
-**[Медикаменти / Medications · 1.3](docs/medications.md)** · [100 препаратів, 20 протоколів, 10 розрахунків / Drug and protocol sources](docs/medications/sources.md)
+**[Медикаменти / Medications · 1.3](docs/medications.md)** · [108 препаратів, 30 протоколів, 12 інструментів / Medicines, protocols and tools](docs/medications/sources.md)
 
 [Лікоть, п’ята й кисть / Elbow, heel and hand](docs/OrthoTrauma-guides-07.html) · [Схеми, знімки й джерела / Diagrams, images and credits](docs/illustrated-operations.md)
 

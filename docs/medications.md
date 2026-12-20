@@ -1,8 +1,15 @@
 # Медикаменти / Medications · OrthoTrauma 1.3
 
-[Дози й першоджерела / Regimens and references](medications/sources.md) · [Android та браузер / Android and browser](https://github.com/famous37/orthotrauma-android/actions/runs/50604086503) · [Перевірка статей / Guide checks](https://github.com/famous37/orthotrauma-android/actions/runs/50604086517)
+[Дози й першоджерела / Regimens and references](medications/sources.md) · [Перевірки / Checks](https://github.com/famous37/orthotrauma-android/actions/workflows/interface-review.yml?query=branch%3Aeditorial%2F1.3-illustrated-guides)
 
 ## Українською
+
+**Діабет і стопа** відкривається з головного екрана або з розділу «Медикаменти». На одному екрані зібрано 10 протоколів для дорослих. Є окремі маршрути для виразки й розвантаження, інфекції м’яких тканин, остеомієліту, ішемії, стопи Шарко, профілактики рецидиву, болісної нейропатії, операції, гіпоглікемії та перших дій при кетоацидозі.
+
+- У головному пошуку введіть «діабетична стопа», «Шарко», «DFO», «SGLT2» або назву препарату. На вкладці «Протоколи» можна вибрати групу й перейти до схем лікування. Фільтри препаратів і протоколів незалежні.
+- Оцінка IWGDF/IDSA враховує місцеві прояви, глибину інфекції, підтверджене ураження кістки й системні ознаки. Невідомі дані не прирівнюються до норми. Підозра на сепсис чи загрозу кінцівці потребує негайної оцінки незалежно від результату.
+- Для оцінки динаміки введіть площу тієї самої виразки на початку та через 4 тижні у см². Використовуйте однаковий метод. За погіршення дійте негайно.
+- Дозування в картці інсуліну стосується конкретної стаціонарної схеми ДКА. Автоматичного розрахунку інсуліну немає.
 
 Тестовий розділ для лікаря. Кнопка з капсулою відкриває довідник. Зі статті можна перейти до пов’язаного протоколу. У протоколі відображаються переходи до окремих схем за показаннями. Повна картка доступна окремо.
 
@@ -14,6 +21,13 @@
 **Межі застосування.** Вік у днях обмежено першими 28 днями життя. Автоматичні неонатальні схеми вимагають підтвердження доношеності. Для недоношених дітей, межових випадків, діалізу, нестабільної функції нирок і схем із терапевтичним моніторингом потрібна індивідуальна оцінка. Немає автоматичної перевірки всіх взаємодій чи алергій. Перед клінічним використанням потрібні незалежна лікарська й фармацевтична рецензія та звірка з локальними протоколами. Схеми різних настанов не слід комбінувати.
 
 ## English
+
+**Diabetes & foot care** opens from Home or Medications. Ten adult pathways cover ulcer care and offloading, soft tissue infection, osteomyelitis, ischaemia, Charcot foot, recurrence prevention, painful neuropathy, perioperative care, hypoglycaemia and initial DKA management.
+
+- Search Home in either language for a medicine, Charcot, DFO or SGLT2. Filter protocols by clinical group and jump to indication-specific regimens. Medicine and protocol filters are independent.
+- IWGDF/IDSA grading uses clinical findings, depth, confirmed bone infection and systemic signs. Unknown findings are never counted as normal. Escalate suspected sepsis or a threatened limb regardless of the result.
+- Compare the same ulcer in cm² at baseline and week 4 using the same method. Deterioration requires immediate review.
+- The regular insulin card is limited to a monitored inpatient DKA regimen. There is no automatic insulin calculation.
 
 This is an internal clinician reference. Use the capsule icon, search in either language, or follow a guide to a related protocol. A protocol links to selected regimens. Open the full monograph separately to review other indications. A star saves the entry.
 
@@ -27,13 +41,13 @@ This is an internal clinician reference. Use the capsule icon, search in either 
 
 | Показник / Measure | Кількість / Count |
 |---|---:|
-| Препарати / Medicines | 100 |
-| Схеми з джерелами / Sourced regimens | 236 |
-| Протоколи / Protocols | 20 |
-| Кроки / Steps | 90 |
+| Препарати / Medicines | 108 |
+| Схеми з джерелами / Sourced regimens | 257 |
+| Протоколи / Protocols | 30 |
+| Кроки / Steps | 159 |
 | Інтерактивні схеми на основі ілюстрацій статей / Interactive diagrams adapted from existing guides | 9 |
-| Прямі переходи з протоколів до препаратів / Protocol-to-drug links | 60 |
-| Окремі калькулятори / Standalone medication tools | 10 |
+| Прямі переходи з протоколів до препаратів / Protocol-to-drug links | 79 |
+| Клінічні інструменти / Clinical tools | 12 |
 | Вбудовані розрахунки за масою / Embedded weight rules | 85 |
 | Переходи до арифметики за призначенням / Prescription arithmetic links | 37 |
 
@@ -62,11 +76,11 @@ node qa/medication-reader.cjs
 node qa/dose-inputs.cjs
 ```
 
-The data checks compare bilingual numeric tokens, routes, sources, article and protocol links and 660 weight-band boundary cases. The offline reader checks 130 screens per configuration using the standalone HTML and local Android asset paths in Chrome. The input suite exercises each rule and band, with 110 examples per language. These checks cover arithmetic and user interaction. They cannot establish the clinical appropriateness of a prescription or replace physical device testing.
+The data checks compare bilingual numeric tokens, routes, sources, article and protocol links, 405 IWGDF/IDSA input combinations, ulcer-area thresholds and 660 weight-band boundary cases. The offline reader checks 151 screens per configuration using the standalone HTML and local Android asset paths in Chrome. The input suite exercises each rule and band, with 110 examples per language. These checks cover arithmetic and user interaction. They cannot establish the clinical appropriateness of a prescription or replace physical device testing.
 
 Regenerate the [review index](medications/sources.md) with `node qa/medication-index.cjs` after a reviewed change to the catalogue.
 
-## Перевірений файл / Verified offline file
+## Попередня збірка / Earlier verified file
 
 [5f8c3f1](https://github.com/famous37/orthotrauma-android/commit/5f8c3f172cb6a68dc2fc6864f10e4dcf52a52f72) · [Interface-Offline](https://github.com/famous37/orthotrauma-android/actions/runs/50604086503/artifacts/17357585691)
 
@@ -74,6 +88,6 @@ Regenerate the [review index](medications/sources.md) with `node qa/medication-i
 - The browser job tested both languages, the existing 21 clinical forms, offline navigation and the new medication screens. The editorial check covered all 27 articles.
 - The downloaded HTML was retested with both reader and dose input suites. All ten medication tools passed form submission, numeric display and reset checks in both languages. All 110 dose input examples per language passed.
 - The downloaded file contains the exact Android catalogue, arithmetic, medication reader, tool definitions and shared medication stylesheet. Library, atlas, shortcuts, 71 diagrams and 55 clinical images also matched the repository.
-- The catalogue and protocols link to 185 distinct source URLs. Some professional sites challenge direct automated access. Online full text may require opening a publisher or bibliographic record. Automated checks do not certify clinical content.
+- That earlier catalogue and its protocols linked to 185 distinct source URLs. Some professional sites challenge direct automated access. Online full text may require opening a publisher or bibliographic record. Automated checks do not certify clinical content.
 
 SHA-256 · `9d32302d049213cd0390fd293286d21de79726a8d60d93e9bcdb5b9e8ed6bc61`

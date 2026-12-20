@@ -26,7 +26,7 @@ for(const d of drugs){
  '| Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |',
  '|---|---|---|---|---|');
  for(const q of d.doses){
-  const calc=q.calc?q.calc.bands?'Таблиця / Band':q.calc.ceiling?'Межа / Limit':'За масою / Weight':q.manual?'Призначення / Prescription':'—';
+  const calc=q.monitoredInfusion?'Під моніторингом / Monitored infusion':q.calc?q.calc.bands?'Таблиця / Band':q.calc.ceiling?'Межа / Limit':'За масою / Weight':q.manual?'Призначення / Prescription':'—';
   out.push('| '+[q.for.map(clean).join('<br>'),q.route,q.dose.map(clean).join('<br>'),calc,link(d.refs[q.ref])].join(' | ')+' |');
  }
  out.push('');

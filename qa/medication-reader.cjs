@@ -32,7 +32,7 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   }
   const l=q=>page.locator(q);
   await l('.rx-row').first().waitFor();
-  assert.equal(await l('.rx-row').count(),107);
+  assert.equal(await l('.rx-row').count(),108);
   // Test actual deep links, radio labels, input reset, translated search and context isolation.
   await l('.rx-feature').tap();
   await l('.rx-diabetes').waitFor();
@@ -43,9 +43,13 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   };
   await capture('hub');
   await l('a[href="#meds/p/dfi/diabetes"]').tap();
+  await l('.rx-actions button').waitFor();
+  await capture('infection');
   await l('.rx-actions button').tap();
+  await capture('regimens');
   await l('a[href="#meds/d/flucloxacillin/dfi"]').tap();
   await l('.rx-ref').first().waitFor();
+  await capture('dose');
   assert.equal(await l('.rx-ref').count(),1);
   assert.match(await l('.rx-kicker').textContent(),/PO|перорально/);
   await l('.rx-back').tap();
@@ -142,6 +146,11 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
     if(host.querySelectorAll('.rx-steps li').length!==p.steps.length)failures.push(p.id);
     for(const d of p.drugs){
      paint('d/'+d+'/'+p.id);
+     const active=drugs.find(item=>item.id===d);
+     const targeted=active.doses.filter(q=>q.protocols?.includes(p.id));
+     if(host.querySelectorAll('.rx-ref').length!==targeted.length||
+        targeted.some(q=>!host.textContent.includes(q.dose[language==='uk'?0:1])))failures.push('dose context '+d);
+     if(p.id==='dka'&&host.querySelector('form,.rx-confirm,.rx-primary'))failures.push('DKA automation');
      if(!host.querySelector('.rx-ref')||!host.querySelector('.rx-back[href="#meds/p/'+p.id+'"]'))failures.push(p.id+'/'+d);
     }
    }
@@ -159,7 +168,7 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   await l('[name=stock]').fill('0');
   assert.equal(await l('.rx output:visible').count(),0);
   assert.deepEqual(errors,[]);
-  console.log('PASS',native?'Android assets in Chrome':'Offline browser',lang,theme,width,height,font+'%', '150 screens, linked doses and touch workflow');
+  console.log('PASS',native?'Android assets in Chrome':'Offline browser',lang,theme,width,height,font+'%', '151 screens, linked doses and touch workflow');
   await page.close();
  }
 }

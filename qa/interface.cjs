@@ -463,14 +463,14 @@ async function audit(browser,lang,[width,height,font,theme]) {
   fs.mkdirSync('review',{recursive:true});
   const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome'});
   try{
-    for(const lang of ['uk','en'])for(const size of screens)await audit(browser,lang,size);
-    await require('./interface-quick.cjs')(browser);
-    await require('./landmarks.cjs')(browser);
     await require('./medication-reader.cjs')(browser);
     const runCheck=(...args)=>require('node:child_process').execFileSync(process.execPath,args,{stdio:'inherit'});
     runCheck('qa/medications.cjs');
     runCheck('qa/medication-index.cjs','--check');
     runCheck('qa/dose-inputs.cjs');
+    for(const lang of ['uk','en'])for(const size of screens)await audit(browser,lang,size);
+    await require('./interface-quick.cjs')(browser);
+    await require('./landmarks.cjs')(browser);
   }
   finally{await browser.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});

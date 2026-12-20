@@ -209,10 +209,26 @@ globalThis.MedicationReader=(()=>{
    if(a.drugs.length){
     const head=h2(t('Пов’язані схеми','Related regimens'));
     head.className='rx-regimens';head.tabIndex=-1;
-    root.append(head,muted(t('Перевірте показання кожної схеми. Це окремі варіанти, не перелік одночасних призначень.','Check each indication. These are separate options, not a list of concurrent orders.')));
+    const advice={
+     dfi:t('Врахуйте тяжкість і посіви. Цефтріаксон і метронідазол становлять одну комбіновану схему. Додаткове покриття MRSA залежить від ризику та чутливости.',
+       'Use severity and cultures to choose treatment. Ceftriaxone with metronidazole is one combination regimen. Add MRSA coverage according to risk and susceptibility.'),
+     dfo:t('Альтернативи лише для підтвердженої моноінфекції MSSA. Врахуйте стан країв резекції.','Alternatives for confirmed monomicrobial MSSA only. Check resection margins.'),
+     dka:t('Регідратація, інсулін і контроль електролітів є частинами єдиного протоколу ДКА. До інсуліну перевірте калій.',
+       'Fluids, insulin and electrolyte management are components of one DKA pathway. Check potassium before insulin.'),
+     hypo:t('Шлях введення залежить від свідомости, безпеки ковтання й венозного доступу. Оберіть один засіб для початкової корекції.',
+       'Choose one initial rescue option according to alertness, swallowing and IV access.')
+    };
+    root.append(head,muted(advice[a.id]||t('Перевірте показання й сумісність перед поєднанням препаратів.','Check indications and compatibility before combining medicines.')));
+    const groupTitles={
+     flucloxacillin:t('Легка інфекція','Mild infection'),
+     'amoxicillin-clavulanate':t('Помірна інфекція','Moderate infection'),
+     ceftriaxone:t('Помірна або тяжка · комбінація','Moderate or severe · combination'),
+     'piperacillin-tazobactam':t('За ризику Pseudomonas або MRSA','Pseudomonas or MRSA risk')
+    };
     for(const key of a.drugs){
      const d=drugs.find(x=>x.id===key);
      if(d){
+      if(a.id==='dfi'&&groupTitles[key])root.append(E('h3',groupTitles[key],'rx-group-title'));
       const choices=d.doses.filter(q=>q.protocols?.includes(a.id));
       root.append(row(L(d.name),'d/'+key+'/'+a.id,choices.length===1?L(choices[0].for):null));
      }
@@ -223,10 +239,12 @@ globalThis.MedicationReader=(()=>{
   }
   function drug(d){
    const previous=protocols.find(a=>a.id===via&&a.drugs.includes(id));
+   if(previous&&d.context?.[via])d={...d,...d.context[via]};
    const doses=previous?d.doses.filter(q=>q.protocols?.includes(via)):d.doses;
    const head=add(E('div',null,'rx-line'),previous?back('p/'+via,t('До протоколу','Back to protocol')):back('',drugTab),pin('d/'+id,L(d.name)));
    add(root,head,h1(L(d.name)),previous&&muted(L(previous.title)),p(L(d.use)),muted(L(d.forms)),
      warn(L(d.avoid)),block(h2(t('Нирки й печінка','Kidney and liver')),p(L(d.organ)),h2(t('Контроль','Monitoring')),p(L(d.watch))));
+   if(id==='regular-insulin')root.append(row(t('Перевірити етапи лікування ДКА','Review DKA management steps'),'p/dka/diabetes'));
    const routes={IV:'в/в',IM:'в/м',SC:'п/ш',PO:'перорально',IN:'інтраназально',Local:'місцево',Perineural:'периневрально',IO:'внутрішньокістково',SL:'під язик',PR:'ректально',ID:'внутрішньошкірно',IA:'внутрішньосуглобово',Topical:'місцево',TD:'трансдермально'};
    const ages={adult:t('Дорослі','Adults'),child:t('Діти','Children'),neonate:t('Новонароджені','Neonates'),infant:t('Немовлята','Infants'),all:t('За показанням','By indication')};
    root.append(h2(t('Дози за показаннями','Doses by indication')));
@@ -315,7 +333,7 @@ globalThis.MedicationReader=(()=>{
    if(previous)root.append(row(t('Повна картка препарату','Full drug monograph'),'d/'+id));
    if(related&&(!previous||['surgical-prophylaxis','vte'].includes(via)))root.append(row(tools.find(x=>x[0]===related)[1],'t/'+related));
    root.append(sources(d.refs));
-   const links=protocols.filter(x=>x.drugs.includes(id));
+   const links=protocols.filter(x=>x.drugs.includes(id)&&x!==previous&&id!=='regular-insulin');
    if(links.length)add(root,h2(protoTab),...links.map(x=>row(L(x.title),'p/'+x.id)));
   }
   if(type==='diabetes'){diabetes();return}

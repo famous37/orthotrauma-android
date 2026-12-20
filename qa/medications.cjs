@@ -11,7 +11,7 @@ const textPair=pair=>{
  assert.deepEqual(digits(pair[0]),digits(pair[1]),JSON.stringify(pair));
 };
 const ids=new Set(drugs.map(d=>d.id)),routes=new Set(protocols.map(d=>d.id));
-assert.equal(ids.size,107);assert.equal(drugs.length,107);
+assert.equal(ids.size,108);assert.equal(drugs.length,108);
 assert.equal(routes.size,30);assert.equal(protocols.length,30);
 assert.equal(RxTools((u,e)=>e).length,12);
 const refs=new Set();
@@ -39,6 +39,13 @@ for(const [key,[fig,svg]] of Object.entries(figures)){
 let count=0,rules=0,cases=0;
 for(const drug of drugs){
  for(const field of ['name','use','forms','organ','avoid','watch'])textPair(drug[field]);
+ for(const [id,override] of Object.entries(drug.context||{})){
+  assert.ok(protocols.find(p=>p.id===id)?.drugs.includes(drug.id));
+  for(const [field,pair] of Object.entries(override)){
+   assert.ok(['use','forms','watch','organ','avoid'].includes(field));
+   textPair(pair);
+  }
+ }
  assert.ok(drug.doses.length,drug.id);
  for(const q of drug.doses){
   count++;
@@ -46,7 +53,13 @@ for(const drug of drugs){
   assert.ok(Number.isInteger(q.ref)&&drug.refs[q.ref]&&q.route,drug.id);
   assert.ok(['neonate','infant','child','adult','all'].includes(q.age));
   const c=q.calc;
-  if(q.dose[1].includes('/kg'))assert.ok(c||q.manual,drug.id);
+  if(q.monitoredInfusion){
+   assert.equal(drug.id,'regular-insulin');
+   assert.deepEqual(q.protocols,['dka']);
+   assert.ok(!c&&!q.manual&&q.age==='adult'&&q.route==='IV');
+   assert.match(q.dose[1],/0\.1 units\/kg\/h/);
+   assert.match(q.dose[1],/0\.05 units\/kg\/h/);
+  }else if(q.dose[1].includes('/kg'))assert.ok(c||q.manual,drug.id);
   if(q.manual)assert.ok(RxTools(()=>'',null).some(a=>a[0]===q.manual.split('/')[0]));
   if(!c)continue;
   rules++;
@@ -168,9 +181,9 @@ for(const [baseline,week4,change,excess] of [['2,5',1.25,50,false],[10,5.001,49.
  assert.equal(r.excess,excess);
  assert.equal(r.larger,change<0);
 }
-assert.equal(count,256);
-assert.equal(protocols.reduce((sum,p)=>sum+p.steps.length,0),157);
-assert.equal(protocols.reduce((sum,p)=>sum+p.drugs.length,0),78);
+assert.equal(count,257);
+assert.equal(protocols.reduce((sum,p)=>sum+p.steps.length,0),159);
+assert.equal(protocols.reduce((sum,p)=>sum+p.drugs.length,0),79);
 assert.deepEqual(linked('dfi','flucloxacillin').map(q=>q.route),['PO']);
 assert.deepEqual(linked('dfo','flucloxacillin').map(q=>q.route),['IV']);
 assert.equal(linked('dfi','cefazolin').length,0);

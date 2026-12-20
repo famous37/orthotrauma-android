@@ -1775,7 +1775,19 @@ globalThis.medCatalog={
      ]
     }
    ],
-   "keywords": "діабетична стопа цукровий діабет остеомієліт стопи diabetes diabetic foot osteomyelitis DFO MSSA"
+   "keywords": "діабетична стопа цукровий діабет остеомієліт стопи diabetes diabetic foot osteomyelitis DFO MSSA",
+   "context": {
+    "dfo": {
+     "use": [
+      "Цільова терапія за виділення MSSA з кістки.",
+      "Targeted treatment after isolation of MSSA from bone."
+     ],
+     "watch": [
+      "Звірте посів кістки, стан краю резекції, кліренс креатиніну й час попередньої дози.",
+      "Review bone cultures, resection margins, creatinine clearance and last dose timing."
+     ]
+    }
+   }
   },
   {
    "id": "cefuroxime",
@@ -1974,7 +1986,15 @@ globalThis.medCatalog={
      ]
     }
    ],
-   "keywords": "діабетична стопа цукровий діабет інфекція діабетичної стопи diabetes diabetic foot infection DFI"
+   "keywords": "діабетична стопа цукровий діабет інфекція діабетичної стопи diabetes diabetic foot infection DFI",
+   "context": {
+    "dfi": {
+     "use": [
+      "Складова комбінованої схеми з метронідазолом.",
+      "Part of a combination regimen with metronidazole."
+     ]
+    }
+   }
   },
   {
    "id": "cefotaxime",
@@ -2511,7 +2531,19 @@ globalThis.medCatalog={
      ]
     }
    ],
-   "keywords": "діабетична стопа цукровий діабет інфекція діабетичної стопи diabetes diabetic foot infection DFI"
+   "keywords": "діабетична стопа цукровий діабет інфекція діабетичної стопи diabetes diabetic foot infection DFI",
+   "context": {
+    "dfi": {
+     "use": [
+      "Варіант для змішаної інфекції. Не діє на MRSA й Pseudomonas.",
+      "An option for mixed infection. No MRSA or Pseudomonas coverage."
+     ],
+     "watch": [
+      "Пероральну форму приймайте на початку їди. Звірте час останньої в/в дози перед переходом на таблетки.",
+      "Take oral doses at the start of meals. Reconcile the last IV dose before oral step-down."
+     ]
+    }
+   }
   },
   {
    "id": "ampicillin-sulbactam",
@@ -3033,7 +3065,15 @@ globalThis.medCatalog={
      ]
     }
    ],
-   "keywords": "діабетична стопа цукровий діабет інфекція діабетичної стопи diabetes diabetic foot infection DFI"
+   "keywords": "діабетична стопа цукровий діабет інфекція діабетичної стопи diabetes diabetic foot infection DFI",
+   "context": {
+    "dfi": {
+     "use": [
+      "Анаеробний компонент схеми з цефтріаксоном. Піперацилін із тазобактамом уже діє на анаероби.",
+      "Anaerobic component of the ceftriaxone combination. Piperacillin with tazobactam already covers anaerobes."
+     ]
+    }
+   }
   },
   {
    "id": "gentamicin",
@@ -3799,7 +3839,15 @@ globalThis.medCatalog={
      ]
     }
    ],
-   "keywords": "діабетична стопа цукровий діабет інфекція діабетичної стопи diabetes diabetic foot infection DFI"
+   "keywords": "діабетична стопа цукровий діабет інфекція діабетичної стопи diabetes diabetic foot infection DFI",
+   "context": {
+    "dfi": {
+     "use": [
+      "Пероральна альтернатива при легкій інфекції за чутливости збудника.",
+      "Oral alternative for mild infection if the pathogen is susceptible."
+     ]
+    }
+   }
   },
   {
    "id": "rifampicin",
@@ -8808,7 +8856,29 @@ globalThis.medCatalog={
      ]
     }
    ],
-   "keywords": "діабетична стопа цукровий діабет інфекція діабетичної стопи diabetes diabetic foot infection DFI діабетична стопа цукровий діабет остеомієліт стопи diabetes diabetic foot osteomyelitis DFO MSSA"
+   "keywords": "діабетична стопа цукровий діабет інфекція діабетичної стопи diabetes diabetic foot infection DFI діабетична стопа цукровий діабет остеомієліт стопи diabetes diabetic foot osteomyelitis DFO MSSA",
+   "context": {
+    "dfo": {
+     "forms": [
+      "В/в форма у флаконах по 1 г.",
+      "IV formulation in 1 g vials."
+     ],
+     "use": [
+      "Остеомієліт із підтвердженим MSSA. Не діє на MRSA.",
+      "Confirmed MSSA osteomyelitis. No MRSA activity."
+     ]
+    },
+    "dfi": {
+     "forms": [
+      "Капсули 500 мг за 1 год до їди або через 2 год після неї. Запийте склянкою води й не лягайте одразу.",
+      "Take 500 mg capsules 1 h before or 2 h after food with a full glass of water. Remain upright afterwards."
+     ],
+     "use": [
+      "Легка інфекція за ймовірної чутливости стрептококів і MSSA. Не діє на MRSA.",
+      "Mild infection with likely susceptible streptococci and MSSA. No MRSA activity."
+     ]
+    }
+   }
   },
   {
    "id": "clarithromycin",
@@ -8934,8 +9004,8 @@ globalThis.medCatalog={
      "age": "adult",
      "route": "IV",
      "dose": [
-      "20 г в/в за 15 хв. Оберіть один розчин, 10% — 200 мл або 20% — 100 мл. Через 10 хв після інфузії перевірте глікемію. Якщо <4,0 ммоль/л, повторіть під наглядом із невідкладною переоцінкою.",
-      "Give 20 g IV over 15 min. Choose one solution, 10% at 200 mL or 20% at 100 mL. Recheck glucose 10 min after infusion. If <4.0 mmol/L, repeat under supervision with urgent reassessment."
+      "20 г глюкози в/в за 15 хв. Для периферичної вени оберіть 200 мл 10% розчину. Альтернатива — 100 мл 20% розчину через центральну вену. Для зазначеного 20% препарату виняток щодо доступу можливий лише при невідкладному лікуванні тяжкої гіпоглікемії. Через 10 хв після інфузії перевірте глікемію. Якщо <4,0 ммоль/л, повторіть дозу й терміново переоцініть стан.",
+      "Give 20 g glucose IV over 15 min. For a peripheral line prefer 200 mL of 10% glucose. Alternatively give 100 mL of 20% via a central vein. For the cited 20% product, only emergency treatment of severe hypoglycaemia permits an exception to central access. Recheck glucose 10 min after infusion. If <4.0 mmol/L, repeat the dose and urgently reassess."
      ],
      "ref": 0,
      "protocols": [
@@ -9184,6 +9254,64 @@ globalThis.medCatalog={
      "ref": 0,
      "protocols": [
       "dmpain"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "regular-insulin",
+   "group": "diabetes",
+   "name": [
+    "Інсулін людський короткої дії",
+    "Regular human insulin"
+   ],
+   "keywords": "regular insulin soluble Humulin R хумулін розчинний інсулін ДКА DKA",
+   "use": [
+    "Гіперглікемічний ДКА у невагітних дорослих. Тільки стаціонарний протокол з інфузійною помпою, контролем глюкози й калію.",
+    "Hyperglycaemic DKA in nonpregnant adults. Requires an inpatient protocol, infusion pump, blood glucose and potassium monitoring."
+   ],
+   "avoid": [
+    "Не застосовуйте при гіпоглікемії або гіперчутливості. Перевірте K⁺ до початку. При K⁺ <3,5 ммоль/л відкладіть інсулін, коригуйте калій під моніторингом до >3,5 ммоль/л. Для еуглікемічного ДКА, гіперосмолярного стану чи вагітности потрібен окремий протокол.",
+    "Contraindicated in hypoglycaemia or hypersensitivity. Check K⁺ before starting. If K⁺ <3.5 mmol/L, defer insulin and replace potassium with monitoring until >3.5 mmol/L. Use a separate pathway for euglycaemic DKA, hyperosmolar states or pregnancy."
+   ],
+   "organ": [
+    "Ниркова або печінкова недостатність підвищує ризик гіпоглікемії. Потрібні індивідуальна швидкість і частіший контроль. За діалізу цю схему не застосовуйте.",
+    "Kidney or liver impairment increases hypoglycaemia risk. Individualise the rate and intensify monitoring. This pathway excludes dialysis."
+   ],
+   "watch": [
+    "Перевіряйте глюкозу щогодини. Повторіть K⁺ через 2 год від початку інсуліну й далі щонайменше кожні 4 год. Кожні 4 год оцінюйте електроліти, β-гідроксибутират і венозний pH. Звірте препарат, одиниці, концентрацію та помпу з другим фахівцем.",
+    "Check glucose hourly. Recheck K⁺ 2 h after starting insulin and at least every 4 h thereafter. Review electrolytes, β-hydroxybutyrate and venous pH every 4 h. Independently double-check product, units, strength and pump settings."
+   ],
+   "forms": [
+    "Humulin R U-100, флакон 100 одиниць/мл. Для інфузії за інструкцією — 0,1–1 одиниця/мл у 0,9% натрію хлориді. Використовуйте стандартну концентрацію відділення. Не вводьте U-500 в/в.",
+    "Humulin R U-100, vial strength 100 units/mL. Labelled infusion concentration 0.1–1 unit/mL in 0.9% sodium chloride. Use the unit’s standard concentration. Never give U-500 IV."
+   ],
+   "refs": [
+    [
+     "ADA/EASD/JBDS/AACE/DTS 2024 · Insulin therapy, potassium, resolution",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/"
+    ],
+    [
+     "DailyMed · HUMULIN R U-100 §§2.2, 4, 5",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=81199e55-ade9-46de-a5a3-c0415acee403"
+    ]
+   ],
+   "doses": [
+    {
+     "for": [
+      "ДКА · початкова глюкоза ≥13,9 ммоль/л, калій перевірено",
+      "DKA · initial glucose ≥13.9 mmol/L and potassium checked"
+     ],
+     "age": "adult",
+     "route": "IV",
+     "ref": 0,
+     "protocols": [
+      "dka"
+     ],
+     "monitoredInfusion": true,
+     "dose": [
+      "Після початку регідратації та перевірки калію розпочніть безперервну інфузію 0,1 одиниці/кг/год. Коли глюкоза <13,9 ммоль/л, додайте 5–10% глюкозу та зменште швидкість до 0,05 одиниці/кг/год. Далі підтримуйте глікемію близько 11,1 ммоль/л до усунення ДКА. Забезпечте перекриття з базальним підшкірним інсуліном упродовж 1–2 год до зупинки інфузії.",
+      "After starting fluids and checking potassium, begin a continuous infusion at 0.1 units/kg/h. When glucose falls below 13.9 mmol/L add 5–10% dextrose and reduce to 0.05 units/kg/h. Then titrate to about 11.1 mmol/L until DKA resolves. Ensure basal subcutaneous insulin overlaps the infusion for 1–2 h before stopping IV insulin."
      ]
     }
    ]
@@ -10526,8 +10654,12 @@ globalThis.medCatalog={
      "For moderate or severe infection consider excision of infected and nonviable tissue within 24–48 h. Deep pus or necrotising infection requires immediate action. Do not wait for MRI."
     ],
     [
-     "Погіршення вимагає негайного огляду. Без поліпшення за 24–48 год шукайте абсцес, ішемію чи остеомієліт. За посівом звузьте спектр і оцініть перехід на пероральну форму. Типовий курс — 1–2 тижні. Після обробки помірної або тяжкої інфекції без ураження кістки можна розглянути 10 днів за умови позитивної динаміки.",
-     "Reassess deterioration immediately. Without improvement in 24–48 h look for abscess, ischaemia or osteomyelitis. Narrow to cultures and review for oral switch. Treatment usually lasts 1–2 weeks. After debridement of moderate or severe soft tissue infection without bone involvement, consider 10 days if improving."
+     "За погіршення повторіть огляд негайно. Без поліпшення за 24–48 год шукайте абсцес, ішемію чи остеомієліт. Звузьте спектр за посівом та оцініть перехід на пероральну форму. Після обробки помірної або тяжкої інфекції м’яких тканин без ураження кістки за поліпшення можна розглянути 10 днів лікування.",
+     "Reassess deterioration immediately. Without improvement in 24–48 h look for abscess, ischaemia or osteomyelitis. Narrow to cultures and review for oral switch. After debridement of moderate or severe soft tissue infection without bone involvement, consider 10 days of therapy if improving."
+    ],
+    [
+     "За рекомендацією 12 IWGDF/IDSA звичайний курс при інфекції м’яких тканин становить 1–2 тижні. Якщо є поліпшення, але поширена інфекція регресує повільно або є тяжка артеріальна недостатність, розгляньте продовження до 3–4 тижнів. Якщо за 4 тижні прояви зберігаються, перегляньте діягноз і лікування.",
+     "IWGDF/IDSA recommendation 12 advises a usual soft tissue course of 1–2 weeks. If improving but extensive infection resolves slowly or severe peripheral arterial disease is present, consider extending to 3–4 weeks. Persistent infection at 4 weeks warrants diagnostic and treatment review."
     ]
    ],
    "drugs": [
@@ -10714,16 +10846,16 @@ globalThis.medCatalog={
    ],
    "steps": [
     [
-     "Оцініть дихання й кровообіг, виміряйте глікемію. Зупиніть в/в інфузію інсуліну на час корекції. Якщо хворий отримує інсулін через кетоацидоз, негайно залучіть відповідальну команду й дійте за протоколом кетоацидозу.",
-     "Assess breathing and circulation and check glucose. Pause IV insulin during rescue. If insulin is being infused for ketoacidosis, contact the treating team immediately and follow the ketoacidosis protocol."
+     "Оцініть дихання й кровообіг, виміряйте глікемію. Якщо інсулін вводять для лікування ДКА, негайно залучіть відповідальну команду й коригуйте глюкозу та інсулін за протоколом ДКА. За іншої в/в інсулінотерапії призупиніть інфузію інсуліну на час невідкладної корекції.",
+     "Assess breathing, circulation and glucose. If treating DKA, involve the responsible team now and adjust dextrose and insulin under the DKA protocol. For other IV insulin regimens pause the insulin infusion during rescue."
     ],
     [
      "При свідомості, ковтає безпечно, їсти дозволено. Дайте 15–20 г глюкози через рот. Перевірте глікемію за 10–15 хв. Якщо <4,0 ммоль/л, повторіть, загалом до 3 прийомів. За погіршення стану негайно перейдіть на в/в введення.",
      "Alert, swallowing safely and oral intake permitted. Give 15–20 g oral glucose. Recheck in 10–15 min. If <4.0 mmol/L, repeat up to 3 doses in total. Deterioration requires immediate IV rescue."
     ],
     [
-     "Не може ковтати, має залишатися натще або пероральна корекція не допомогла. Введіть 20 г глюкози в/в за 15 хв, обравши 200 мл 10% або 100 мл 20% розчину. Через 10 хв після введення повторіть вимірювання. Якщо <4,0 ммоль/л, повторіть дозу й терміново переоцініть стан.",
-     "Unsafe swallow, nil by mouth or failed oral treatment. Give 20 g glucose IV over 15 min using either 200 mL of 10% or 100 mL of 20% solution. Recheck 10 min after treatment. If <4.0 mmol/L, repeat and urgently reassess."
+     "Ковтати небезпечно, пацієнт натще або приймання глюкози через рот не допомогло. 20 г глюкози в/в за 15 хв. Для периферичної вени оберіть 200 мл 10% розчину. Альтернатива — 100 мл 20% розчину через центральну вену. Для зазначеного 20% препарату виняток щодо доступу можливий лише при невідкладному лікуванні тяжкої гіпоглікемії. Через 10 хв після інфузії перевірте глікемію. Якщо <4,0 ммоль/л, повторіть дозу й терміново переоцініть стан.",
+     "Unsafe swallowing, nil by mouth or failed oral treatment. Give 20 g glucose IV over 15 min. For a peripheral line prefer 200 mL of 10% glucose. Alternatively give 100 mL of 20% via a central vein. For the cited 20% product, only emergency treatment of severe hypoglycaemia permits an exception to central access. Recheck glucose 10 min after infusion. If <4.0 mmol/L, repeat the dose and urgently reassess."
     ],
     [
      "Немає венозного доступу, тяжка гіпоглікемія на тлі інсулінотерапії. Введіть глюкагон 1 мг в/м і продовжуйте встановлювати доступ. Без відповіді за 10 хв потрібна глюкоза в/в. За виснаження запасів глікогену глюкагон може не подіяти. Готові засоби в картках мають окремі схеми.",
@@ -10807,6 +10939,10 @@ globalThis.medCatalog={
      "Check potassium before insulin infusion. If K⁺ <3.5 mmol/L, correct hypokalaemia under monitoring and delay insulin infusion until K⁺ >3.5 mmol/L. Continue with the full inpatient DKA pathway for insulin, fluids and electrolytes."
     ],
     [
+     "У стаціонарі оберіть протокол інфузії інсуліну короткої дії. Для типової гіперглікемічної форми див. картку людського інсуліну. Якщо K⁺ знизився до <5,0 ммоль/л, за достатнього діурезу та збереженої функції нирок поповнюйте калій за протоколом до цілі 4–5 ммоль/л. Калій в/в струминно не вводьте.",
+     "Use a monitored inpatient short-acting insulin infusion protocol. See the regular insulin card for typical hyperglycaemic DKA. When K⁺ falls below 5.0 mmol/L, with adequate urine output and preserved renal function, replace potassium per protocol to target 4–5 mmol/L. Never give potassium by IV push."
+    ],
+    [
      "Контролюйте глюкозу кожні 1–2 год, калій через 2 год від початку інсуліну, далі кожні 4 год. Кожні 4 год визначайте електроліти, фосфат, креатинін, кетони крові та венозний pH. Коли глюкоза знизиться до <13,9 ммоль/л, додайте 5–10% глюкозу, якщо її ще не вводять, і скоригуйте інфузію інсуліну за протоколом.",
      "Check glucose every 1–2 h and potassium 2 h after insulin starts, then every 4 h. Repeat electrolytes, phosphate, creatinine, blood ketones and venous pH every 4 h. When glucose falls to <13.9 mmol/L, add 5–10% dextrose if not already running and adjust the insulin infusion per protocol."
     ],
@@ -10816,7 +10952,8 @@ globalThis.medCatalog={
     ]
    ],
    "drugs": [
-    "sodium-chloride"
+    "sodium-chloride",
+    "regular-insulin"
    ],
    "refs": [
     [
@@ -10830,6 +10967,14 @@ globalThis.medCatalog={
     [
      "MHRA · SGLT2 inhibitors, perioperative ketone monitoring and restart",
      "https://www.gov.uk/drug-safety-update/sglt2-inhibitors-monitor-ketones-in-blood-during-treatment-interruption-for-surgical-procedures-or-acute-serious-medical-illness"
+    ],
+    [
+     "ADA/EASD/JBDS/AACE/DTS 2024 · Insulin therapy, potassium, resolution",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/"
+    ],
+    [
+     "DailyMed · HUMULIN R U-100 §§2.2, 4, 5",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=81199e55-ade9-46de-a5a3-c0415acee403"
     ]
    ]
   },
