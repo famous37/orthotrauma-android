@@ -434,7 +434,15 @@ async function audit(browser,lang,[width,height,font,theme]) {
     assert.ok(!report.clips.length && report.overflow<=1 && !report.covered && !report.outside,info);
     if(['home','library','website','atlas','calc/gcs','atlas/garden','settings','duty','exam','saved','calculators'].includes(route))
       await capture(route.replace('/','-'));
-    if(route==='settings')await scaleSweep(page);
+    if(route==='settings'){
+      const version=page.locator('details.app-version');
+      assert.ok(await version.locator('p').isHidden());
+      await version.locator('summary').click();
+      assert.ok(await version.locator('p').isVisible());
+      await version.locator('summary').click();
+      await page.evaluate(()=>window.scrollTo(0,0));
+      await scaleSweep(page);
+    }
     if(route==='article/distal-radius'){
       await capture('reader');
       await page.locator('.plate-open').first().click();

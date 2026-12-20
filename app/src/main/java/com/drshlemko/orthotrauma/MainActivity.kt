@@ -1039,8 +1039,22 @@ private val sections=listOf(
      }
     }
     item { AccessSettings(lang=="uk") }
-    item{HorizontalDivider(color=colors.outline.copy(alpha=.18f));Spacer(Modifier.height(8.dp));Text("OrthoTrauma "+BuildConfig.VERSION_NAME +
-     (if(BuildConfig.VERSION_NAME.contains("-")) t(" · Внутрішнє тестування"," · Internal testing") else ""),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}
+    item {
+     var showVersion by rememberSaveable { mutableStateOf(false) }
+     HorizontalDivider(color=colors.outline.copy(alpha=.18f))
+     TextButton(onClick={ showVersion = !showVersion }) {
+      OrthoIcon(R.drawable.ic_info, null, size=OrthoUi.SmallIcon)
+      Spacer(Modifier.width(8.dp))
+      Text(t("Версія застосунку","App version"))
+      Spacer(Modifier.width(8.dp))
+      OrthoIcon(if(showVersion) R.drawable.ic_up else R.drawable.ic_down, null, size=OrthoUi.SmallIcon)
+     }
+     if (showVersion) {
+      val channel = if (BuildConfig.VERSION_NAME.contains("-")) t(" · Внутрішнє тестування"," · Internal testing") else ""
+      Text("OrthoTrauma " + BuildConfig.VERSION_NAME + channel,
+       style=MaterialTheme.typography.bodyMedium, color=colors.onSurfaceVariant)
+     }
+    }
     if(BuildConfig.GITHUB_UPDATES)item{
      Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
       Text(t("Оновлення","Updates"),style=MaterialTheme.typography.titleMedium)

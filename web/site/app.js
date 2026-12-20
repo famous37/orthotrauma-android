@@ -1697,8 +1697,9 @@ function settings(m){
  clear.className='clear-saved';
  clear.disabled=saved.length===0;
  const about=append(card(),append(h('h2'),image('ic_info'),t('Про застосунок','About')),
-  h('p','OrthoTrauma 1.3 · '+t('Внутрішнє тестування','Internal testing'),'version'),
   h('p','Dr. Vasyl Shlemko','version'),
+  append(h('details',null,'app-version'),h('summary',t('Версія застосунку','App version')),
+   h('p','OrthoTrauma 1.3 · '+t('Внутрішнє тестування','Internal testing'),'version')),
   append(h('details'),h('summary',t('Як встановити','Installation')),h('p',t('Встановлення: у меню браузера оберіть «Додати на головний екран» або «Встановити застосунок», якщо доступно.','Installation: choose Add to Home Screen or Install App in your browser menu, when available.'))),
   append(h('details'),h('summary',t('Зберігання даних','Data storage')),h('p',t('Налаштування й закладки зберігаються на пристрої. Браузер може кешувати застосунок, калькулятори та статті для роботи без мережі. Дані обчислень і порівняння RUST існують тільки в пам’яті відкритого модуля. Нейроваскулярні огляди зберігаються лише в пам’яті цієї вкладки до очищення або перезавантаження. Відповіді в атласі очищаються при виході з класифікації. Пошук на пристрої працює локально. Кнопка пошуку на drshlemko.com надсилає запит на сайт. Не вводьте ідентифікаційних даних пацієнтів. Зовнішні сайти мають власні політики.','Settings and bookmarks are stored on this device. The browser may cache the app, calculators and articles for offline use. Calculations and RUST comparisons stay in memory only while the tool is open. Neurovascular findings stay in memory in this tab until reset or reload. Atlas answers clear when you leave a classification. Local search runs on the device. Selecting Search drshlemko.com sends your query to the website. Do not enter patient identifiers. External sites have their own policies.'))),
   append(link(t('Політика конфіденційності Android','Android privacy policy'),repo+'/blob/editorial/1.3-illustrated-guides/PRIVACY_POLICY.md','privacy-link'),image('ic_external')),
