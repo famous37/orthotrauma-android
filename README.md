@@ -1,5 +1,13 @@
 # OrthoTrauma — Clinical Reference
 
+## OrthoTrauma Test · 1.3.0-internal.24 (153)
+
+[Перевірка інтерфейсу / Interface audit](docs/internal-153.md) · [Android UA/EN](https://github.com/famous37/orthotrauma-android/actions/runs/50670646723) · [Web UA/EN](https://github.com/famous37/orthotrauma-android/actions/runs/50670387092) · [WebView](https://github.com/famous37/orthotrauma-android/actions/runs/50670679857)
+
+Зміни кнопок у картках медикаментів доступні у вихідному коді та новій офлайн-версії Web. Підписаний APK 153 залишився без змін.
+
+The updated medication controls are in source and the new offline Web build. The signed 153 APK is unchanged.
+
 ## OrthoTrauma Test · 1.3.0-internal.21 (150)
 
 [Збірка, підпис і тести / Build and verification](docs/internal-150.md) · [Клінічна перевірка / Clinical review](docs/clinical-148/README.md) · [Android](https://github.com/famous37/orthotrauma-android/actions/runs/50658954572) · [Браузер / Browser](https://github.com/famous37/orthotrauma-android/actions/runs/50658954586)
