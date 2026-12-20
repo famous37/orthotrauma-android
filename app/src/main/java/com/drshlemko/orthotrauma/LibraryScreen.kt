@@ -7,6 +7,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.key
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -209,7 +210,8 @@ internal fun JSONObject.localized(key: String) = getJSONObject(key).let {
     LibraryText(it.getString("uk"), it.getString("en"))
 }
 
-internal data class ClinicalLibrary(val entries: List<LibraryItem>, val duty: DutyConfig)
+internal data class ClinicalLibrary(val entries: List<LibraryItem>, val duty: DutyConfig,
+    val shortcuts: Map<String, List<String>>)
 internal fun loadLibrary(context: Context): ClinicalLibrary {
     val root = context.assets.open("library.json").bufferedReader(Charsets.UTF_8).use {
         JSONObject(it.readText())
@@ -274,7 +276,12 @@ internal fun loadLibrary(context: Context): ClinicalLibrary {
                 normalizeLibraryText("$id $name ${title.both()} $region $age $keywords"))
         }
     }
-    return ClinicalLibrary(tools + articles + systems, parseDuty(root.getJSONObject("duty")))
+    val links = context.assets.open("shortcuts.json").bufferedReader().use { JSONObject(it.readText()) }
+    val destinations = (tools + systems).map { it.key }.toSet() + "exam"
+    val shortcuts = articles.associate { article ->
+        article.key to links.optJSONArray(article.key.substringAfter(':'))?.strings().orEmpty().filter { it in destinations }
+    }
+    return ClinicalLibrary(tools + articles + systems, parseDuty(root.getJSONObject("duty")), shortcuts)
 }
 
 internal fun readFavoriteIds(raw: String?): List<String> =
@@ -321,10 +328,12 @@ internal fun LazyListScope.libraryRows(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun OfflineReader(
     entry: LibraryItem, lang: String, insets: PaddingValues, favorite: Boolean, bars: State<Float>,
-    edge: ReaderEdge,
+    edge: ReaderEdge, guides: List<LibraryItem>, shortcuts: List<String>,
+    entries: Map<String, LibraryItem>, onRelated: (String) -> Unit,
     onBack: () -> Unit, onToggle: () -> Unit, onDock: (Boolean) -> Unit, onSource: (String) -> Unit
 ) {
     val guide = entry.guide ?: return
@@ -338,7 +347,10 @@ internal fun OfflineReader(
     }
     val colors = MaterialTheme.colorScheme
     val type = MaterialTheme.typography
-    val scroll = rememberLazyListState()
+    val pictures = remember(guides, entry.key) { pictureOptions(guides, entry.key) }
+    val count = 2 + guide.sections.size + guide.sources.size +
+        (if (guide.imaging == null) 0 else 1) + (if (guide.example == null) 0 else 1)
+    val scroll = rememberArticlePosition(entry.key, count)
     ObserveDockScroll(scroll, onDock)
     val scope = rememberCoroutineScope()
     // Header, sections, optional study and case, then the references heading.
@@ -441,6 +453,17 @@ internal fun OfflineReader(
                 Spacer(Modifier.height(6.dp))
                 Text((if (uk) "Офлайн · Переглянуто " else "Offline · Reviewed ") + date,
                     style = type.bodySmall, color = colors.onSurfaceVariant)
+                if (shortcuts.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    shortcuts.forEach { id ->
+                        val label = if (id == "exam") (if (uk) "Нейроваскулярний огляд" else "Neurovascular exam")
+                            else entries[id]?.title?.get(lang) ?: return@forEach
+                        OutlinedButton(onClick = { onRelated(id) }, contentPadding = PaddingValues(horizontal = 12.dp)) {
+                            OrthoIcon(entries[id]?.icon ?: R.drawable.ic_exam, null, size = 18.dp)
+                            Spacer(Modifier.width(6.dp))
+                            Text(label, Modifier.weight(1f, fill = false))
+                        }
+                    }
+                }
                 guide.sections.forEachIndexed { index, section ->
                     val caption = when (section.target) {
                         "operative" -> if (uk) "Операційна тактика" else "Operative planning"
@@ -487,13 +510,13 @@ internal fun OfflineReader(
                                 .clip(MaterialTheme.shapes.medium)
                                 .clickable(onClickLabel = enlarge) { open = true })
                         PlateKey(figure, lang)
-                        if (open) StudyViewer(illustration, figure.title.get(lang), uk, figure) { open = false }
+                        if (open) StudyViewer(illustration, figure.title.get(lang), uk, figure.drawable, pictures, figure) { open = false }
                         }
                     }
                 }
             }
             guide.imaging?.let { study ->
-                item(key = "study:" + entry.key) { OrthoCard { StudyPanel(study, lang, onSource) } }
+                item(key = "study:" + entry.key) { OrthoCard { StudyPanel(study, lang, pictures, onSource) } }
             }
             guide.example?.let { example ->
                 item(key = "case:" + entry.key) {
@@ -580,7 +603,7 @@ private fun PlateKey(figure: GuidePlate, lang: String) {
 }
 
 @Composable
-private fun StudyPanel(study: GuideStudy, lang: String, onSource: (String) -> Unit) {
+private fun StudyPanel(study: GuideStudy, lang: String, pictures: List<PictureOption>, onSource: (String) -> Unit) {
     val uk = lang == "uk"
     val type = MaterialTheme.typography
     val painter = painterResource(study.drawable)
@@ -608,15 +631,154 @@ private fun StudyPanel(study: GuideStudy, lang: String, onSource: (String) -> Un
         TextButton(onClick = { onSource(study.source.url) }) { Text(study.source.label) }
         TextButton(onClick = { onSource(study.licence.url) }) { Text(study.licence.label) }
     }
-    if (open) StudyViewer(painter, study.technique.get(lang), uk) { open = false }
+    if (open) StudyViewer(painter, study.title.get(lang), uk, study.drawable, pictures) { open = false }
 }
 
 @Composable
-private fun StudyViewer(painter: Painter, description: String, uk: Boolean, figure: GuidePlate? = null, dismiss: () -> Unit) {
+private fun StudyViewer(painter: Painter, description: String, uk: Boolean, drawable: Int,
+                        pictures: List<PictureOption>, figure: GuidePlate? = null, dismiss: () -> Unit) {
     Dialog(onDismissRequest = dismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        val lang = if (uk) "uk" else "en"
+        val choices = remember(pictures, drawable) { pictures.filter { it.drawable != drawable } }
+        var second by rememberSaveable(drawable) { mutableStateOf<Int?>(null) }
+        var choosing by rememberSaveable(drawable) { mutableStateOf(false) }
+        val comparison = choices.firstOrNull { it.drawable == second }
+        val compare = if (uk) "Порівняти" else "Compare"
         var zoom by remember { mutableFloatStateOf(1f) }
         var pan by remember { mutableStateOf(Offset.Zero) }
         var showLabels by rememberSaveable { mutableStateOf(false) }
+        val picture: @Composable (Modifier) -> Unit = { modifier ->
+            ZoomPane(painter, description, modifier, zoom, pan) { scale, shift -> zoom = scale; pan = shift }
+        }
+        val labelsPane: @Composable (Modifier) -> Unit = { modifier ->
+            if (showLabels && figure != null) {
+                Column(modifier.verticalScroll(rememberScrollState()).padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(description, style = MaterialTheme.typography.titleSmall)
+                    PlateKey(figure, if (uk) "uk" else "en")
+                }
+            }
+        }
+        if (choosing) Dialog(onDismissRequest = { choosing = false }) {
+            Surface(shape = MaterialTheme.shapes.large) {
+                Column(Modifier.fillMaxWidth().heightIn(max = 600.dp).padding(14.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(compare, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                        IconButton(onClick = { choosing = false }) {
+                            OrthoIcon(R.drawable.ic_close, if (uk) "Закрити" else "Close")
+                        }
+                    }
+                    LazyColumn(Modifier.weight(1f, fill = false)) {
+                        items(choices, key = { it.drawable }) { option ->
+                            TextButton(onClick = {
+                                second = option.drawable
+                                showLabels = false
+                                choosing = false
+                                zoom = 1f
+                                pan = Offset.Zero
+                            }, modifier = Modifier.fillMaxWidth()) {
+                                Column(Modifier.fillMaxWidth()) {
+                                    Text(option.title.get(lang))
+                                    Text(option.guide.get(lang), style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        Surface(Modifier.fillMaxSize()) {
+            Column(Modifier.safeDrawingPadding()) {
+                HandedRow(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
+                    Arrangement.SpaceBetween) {
+                    IconButton(onClick = {
+                        zoom = if (zoom > 1f) 1f else 2f
+                        pan = Offset.Zero
+                    }) {
+                        if (zoom > 1f) OrthoIcon(R.drawable.ic_exit_fullscreen, if (uk) "Умістити" else "Fit")
+                        else OrthoIcon(R.drawable.ic_zoom_in, if (uk) "Збільшити 2×" else "Zoom 2×")
+                    }
+                    if (choices.isNotEmpty()) IconToggleButton(checked = comparison != null, onCheckedChange = {
+                        if (it) choosing = true else second = null
+                        zoom = 1f
+                        pan = Offset.Zero
+                    }) {
+                        OrthoIcon(R.drawable.ic_compare, if (comparison == null) compare
+                            else if (uk) "Одне зображення" else "Single image")
+                    }
+                    if (figure != null && comparison == null) FilledTonalButton(onClick = {
+                        showLabels = !showLabels
+                        pan = Offset.Zero
+                    }, modifier = Modifier.weight(1f, fill = false).semantics { selected = showLabels }) {
+                        Text(if (uk) "Підписи" else "Labels")
+                    }
+                    IconButton(onClick = dismiss) {
+                        OrthoIcon(R.drawable.ic_close, if (uk) "Закрити" else "Close")
+                    }
+                }
+                BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
+                    if (comparison != null) {
+                        Row(Modifier.fillMaxSize().background(Color.Black), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Column(Modifier.weight(1f).fillMaxHeight()) {
+                                PictureTitle(description)
+                                key(comparison.drawable) { picture(Modifier.weight(1f).fillMaxWidth()) }
+                            }
+                            Column(Modifier.weight(1f).fillMaxHeight()) {
+                                PictureTitle(comparison.title.get(lang)) { choosing = true }
+                                key(comparison.drawable) { ComparisonPane(comparison, lang, Modifier.weight(1f).fillMaxWidth()) }
+                            }
+                        }
+                    } else if (maxWidth > maxHeight && maxWidth >= 540.dp) {
+                        Row(Modifier.fillMaxSize()) {
+                            picture(Modifier.weight(1f).fillMaxHeight())
+                            labelsPane(Modifier.weight(.68f).fillMaxHeight())
+                        }
+                    } else {
+                        Column(Modifier.fillMaxSize()) {
+                            picture(Modifier.fillMaxWidth().weight(1f))
+                            labelsPane(Modifier.fillMaxWidth().weight(.55f, fill = false))
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+private data class PictureOption(val drawable: Int, val title: LibraryText, val guide: LibraryText)
+
+private fun pictureOptions(guides: List<LibraryItem>, current: String) =
+    guides.sortedBy { it.key != current }.flatMap { entry ->
+        val guide = entry.guide ?: return@flatMap emptyList()
+        guide.sections.mapNotNull { it.figure?.let { fig -> PictureOption(fig.drawable, fig.title, entry.title) } } +
+            listOfNotNull(guide.imaging?.let { PictureOption(it.drawable, it.title, entry.title) })
+    }.distinctBy { it.drawable }
+
+@Composable
+private fun PictureTitle(text: String, change: (() -> Unit)? = null) {
+    Row(Modifier.fillMaxWidth().height(60.dp).background(MaterialTheme.colorScheme.surface)
+        .then(if (change == null) Modifier else Modifier.clickable(onClick = change)).padding(horizontal = 6.dp),
+        verticalAlignment = Alignment.CenterVertically) {
+        Text(text, Modifier.weight(1f), maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+            style = MaterialTheme.typography.bodySmall)
+        if (change != null) OrthoIcon(R.drawable.ic_down, null)
+    }
+}
+
+@Composable
+private fun ComparisonPane(item: PictureOption, lang: String, modifier: Modifier) {
+    var zoom by remember { mutableFloatStateOf(1f) }
+    var pan by remember { mutableStateOf(Offset.Zero) }
+    ZoomPane(painterResource(item.drawable), item.title.get(lang), modifier, zoom, pan) { a, b -> zoom = a; pan = b }
+}
+
+@Composable
+private fun ZoomPane(painter: Painter, description: String, modifier: Modifier, scale: Float, shift: Offset,
+                     onChange: (Float, Offset) -> Unit) {
+        val zoom by androidx.compose.runtime.rememberUpdatedState(scale)
+        val pan by androidx.compose.runtime.rememberUpdatedState(shift)
+        val change by androidx.compose.runtime.rememberUpdatedState(onChange)
         val image = painter.intrinsicSize
         fun transform(centre: Offset, movement: Offset, factor: Float, width: Int, height: Int) {
             if (width <= 0 || height <= 0 || image.width <= 0 || image.height <= 0) return
@@ -626,10 +788,8 @@ private fun StudyViewer(painter: Painter, description: String, uk: Boolean, figu
             val fit = minOf(width / image.width, height / image.height)
             val x = ((image.width * fit * next - width) / 2f).coerceAtLeast(0f)
             val y = ((image.height * fit * next - height) / 2f).coerceAtLeast(0f)
-            pan = Offset(requested.x.coerceIn(-x, x), requested.y.coerceIn(-y, y))
-            zoom = next
+            change(next, Offset(requested.x.coerceIn(-x, x), requested.y.coerceIn(-y, y)))
         }
-        val picture: @Composable (Modifier) -> Unit = { modifier ->
             Box(modifier.background(Color.Black).clipToBounds()
                 .pointerInput(painter) {
                     detectTapGestures(onDoubleTap = { point ->
@@ -648,51 +808,4 @@ private fun StudyViewer(painter: Painter, description: String, uk: Boolean, figu
                     translationY = pan.y
                 })
             }
-        }
-        val key: @Composable (Modifier) -> Unit = { modifier ->
-            if (showLabels && figure != null) {
-                Column(modifier.verticalScroll(rememberScrollState()).padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(description, style = MaterialTheme.typography.titleSmall)
-                    PlateKey(figure, if (uk) "uk" else "en")
-                }
-            }
-        }
-        Surface(Modifier.fillMaxSize()) {
-            Column(Modifier.safeDrawingPadding()) {
-                Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = {
-                        zoom = if (zoom > 1f) 1f else 2f
-                        pan = Offset.Zero
-                    }) {
-                        if (zoom > 1f) OrthoIcon(R.drawable.ic_exit_fullscreen, if (uk) "Умістити" else "Fit")
-                        else OrthoIcon(R.drawable.ic_zoom_in, if (uk) "Збільшити 2×" else "Zoom 2×")
-                    }
-                    if (figure != null) FilledTonalButton(onClick = {
-                        showLabels = !showLabels
-                        pan = Offset.Zero
-                    }, modifier = Modifier.weight(1f, fill = false).semantics { selected = showLabels }) {
-                        Text(if (uk) "Підписи" else "Labels")
-                    }
-                    IconButton(onClick = dismiss) {
-                        OrthoIcon(R.drawable.ic_close, if (uk) "Закрити" else "Close")
-                    }
-                }
-                BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
-                    if (maxWidth > maxHeight && maxWidth >= 540.dp) {
-                        Row(Modifier.fillMaxSize()) {
-                            picture(Modifier.weight(1f).fillMaxHeight())
-                            key(Modifier.weight(.68f).fillMaxHeight())
-                        }
-                    } else {
-                        Column(Modifier.fillMaxSize()) {
-                            picture(Modifier.fillMaxWidth().weight(1f))
-                            key(Modifier.fillMaxWidth().weight(.55f, fill = false))
-                        }
-                    }
-                }
-            }
-        }
-    }
 }

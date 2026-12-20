@@ -129,6 +129,7 @@ internal fun DutyScreen(
     }
     val tools = config.tools.mapNotNull(byKey::get)
     val articles = config.articles.mapNotNull(byKey::get)
+    TrackList(state)
     LazyColumn(Modifier.fillMaxHeight().widthIn(max = OrthoUi.ContentWidth).fillMaxWidth().imePadding(),
         state = state, contentPadding = OrthoScrollPadding(insets),
         verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -339,6 +340,7 @@ internal fun ExamScreen(
     }
     Column(Modifier.fillMaxHeight().widthIn(max = 760.dp).fillMaxWidth()
         .padding(bottom = insets.calculateBottomPadding())) {
+    TrackList(state)
     LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = state,
         contentPadding = OrthoScrollPadding(insets, includeBottom = false),
         verticalArrangement = Arrangement.spacedBy(12.dp)) {

@@ -1,0 +1,18 @@
+{
+  "open-fracture": ["exam", "api"],
+  "acute-compartment-syndrome": ["exam", "delta"],
+  "limb-arterial-injury": ["exam", "api"],
+  "child-supracondylar-fracture": ["atlas:gartland", "exam"],
+  "fri": ["follow"],
+  "ankle-fracture": ["atlas:weber", "exam"],
+  "distal-radius": ["atlas:wrist", "exam", "QuickDASH"],
+  "tibial-rust": ["rust", "follow"],
+  "polytrauma": ["shock", "rts", "gcs", "iss"],
+  "pelvis": ["shock", "rts"],
+  "amputation": ["exam", "shock"],
+  "crush": ["exam", "delta"],
+  "septic-joint": ["follow"],
+  "nsti": ["lrinec", "shock"],
+  "dislocations": ["exam"],
+  "spine": ["gcs", "rts"]
+}

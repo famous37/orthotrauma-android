@@ -24,6 +24,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -251,10 +252,13 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
 ){
  val context=LocalContext.current
  val catalog=remember{catalogForUi()}
+ val access=LocalAccess.current
+ val pulse=LocalPulse.current
  val colors=MaterialTheme.colorScheme
  val calc=catalog.firstOrNull{it.id==selected}
  fun t(uk:String,en:String)=tr(lang,uk,en)
  if(calc==null){
+  TrackList(directoryState)
   val matchingIds=remember(query,libraryItems,catalog){
    when {
     query.isBlank() -> catalog.map { it.id }.toSet()
@@ -268,13 +272,25 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
   LazyColumn(Modifier.widthIn(max=OrthoUi.ContentWidth).fillMaxSize().imePadding(),state=directoryState,contentPadding=OrthoScrollPadding(insets),verticalArrangement=Arrangement.spacedBy(OrthoUi.CardGap)){
    item{DirectoryHeading(t("Клінічні калькулятори","Clinical calculators"),lang,onDirectBack)}
    item{OutlinedTextField(query,{onQuery(it);directoryState.requestScrollToItem(0)},Modifier.fillMaxWidth(),singleLine=true,textStyle=MaterialTheme.typography.bodyLarge,shape=RoundedCornerShape(OrthoUi.FieldRadius),leadingIcon={OrthoIcon(R.drawable.ic_search,null)},placeholder={Text(t("Знайти шкалу","Find a score"))},trailingIcon={if(query.isNotEmpty())IconButton(onClick={onQuery("");directoryState.requestScrollToItem(0)}){OrthoIcon(R.drawable.ic_close,t("Очистити","Clear"))}})}
-   groups.forEach{group->
+   val visibleGroups=if(query.isBlank() && access.tools.isNotEmpty())
+    listOf(Group(l("Закріплені інструменти","Pinned tools"),access.tools)) +
+     groups.map{it.copy(ids=it.ids-access.tools.toSet())} else groups
+   visibleGroups.forEach{group->
     val matches=group.ids.filter { it in matchingIds }.mapNotNull{id->catalog.firstOrNull{it.id==id}}
     if(matches.isNotEmpty()){
      item{Spacer(Modifier.height(15.dp));Text(group.name.get(lang),style=MaterialTheme.typography.labelLarge,color=colors.primary)}
      items(matches,key={it.id}){c->
       OrthoListRow(groupIcon(c.id),c.title,c.subtitle.get(lang),accessory={
-       FavoriteButton(c.title,c.id in favoriteIds,lang){onFavorite(c.id)}
+       Row {
+        val pin = c.id in access.tools
+        val label = if(pin)t("Відкріпити","Unpin") else t("Закріпити","Pin")
+        IconToggleButton(checked=pin,onCheckedChange={
+         pulse();access.pin(c.id)
+        },colors=IconButtonDefaults.iconToggleButtonColors(checkedContainerColor=colors.primaryContainer)){
+         OrthoIcon(R.drawable.ic_pin,"$label · "+c.title)
+        }
+        FavoriteButton(c.title,c.id in favoriteIds,lang){onFavorite(c.id)}
+       }
       }){onSelect(c.id)}
      }
     }
@@ -291,6 +307,8 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
   var showLimit by rememberSaveable{mutableStateOf(false)}
   val listState=rememberLazyListState()
   val scope=rememberCoroutineScope()
+  TrackList(listState)
+  LaunchedEffect(calc.id) { access.visit(calc.id) }
   ObserveDockScroll(listState, onDock)
   val requiredIndices=remember(calc) {
    calc.fields.indices.filterNot { (calc.id=="renal"&&it==3)||(calc.id=="traction"&&it==2) }
@@ -308,8 +326,15 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
   val direction=LocalLayoutDirection.current
   val keyboardVisible=WindowInsets.ime.getBottom(density)>0
   val keyboard=androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
+  val focus=androidx.compose.ui.platform.LocalFocusManager.current
+  val done=androidx.compose.foundation.text.KeyboardActions(onDone={ focus.clearFocus();keyboard?.hide() })
   val functional=calc.id=="DASH" || calc.id=="QuickDASH" || calc.id=="lefs"
   val extraCount=if(functional)1 else 0
+  val caution=when {
+   calc.id=="traction" -> t("Контроль: вісь, довжина, шкіра, нейроваскулярний статус.","Monitor alignment, length, skin and neurovascular status.")
+   calc.id in dutyTools || calc.id in setOf("gcs","mess","lrinec","renal","rust","caprini","infant") -> resultSafety(calc.id,lang)
+   else -> ""
+  }
   val resultIndex=2+calc.fields.size+extraCount
   val count="$answered / $required"
   val titleStyle=MaterialTheme.typography.titleMedium
@@ -350,12 +375,12 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
       containerColor=colors.primary,contentColor=colors.onPrimary,
       disabledContainerColor=Color.Transparent,disabledContentColor=colors.onSurfaceVariant.copy(alpha=.48f)
      ),onClick={
-      keyboard?.hide()
+      pulse();focus.clearFocus();keyboard?.hide()
       scope.launch { listState.animateScrollToItem(resultIndex) }
      }){OrthoIcon(R.drawable.ic_down,t("До результату","View result"))}
      FavoriteButton(calc.title,calc.id in favoriteIds,lang){onFavorite(calc.id)}
      IconButton(onClick={
-      keyboard?.hide()
+      pulse();focus.clearFocus();keyboard?.hide()
       values=ArrayList(List(calc.fields.size){""});resetEpoch++;showLimit=false;rustBaseline=null
       listState.requestScrollToItem(0)
       onDock(true)
@@ -380,6 +405,8 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
     item{var showExample by rememberSaveable{mutableStateOf(false)};TextButton(onClick={showExample=!showExample}){OrthoIcon(R.drawable.ic_info,null,size=OrthoUi.SmallIcon);Spacer(Modifier.width(8.dp));Text(t("Приклад розрахунку","Worked example"));OrthoIcon(if(showExample)R.drawable.ic_up else R.drawable.ic_down,null,size=OrthoUi.SmallIcon)};AnimatedVisibility(showExample,enter=fadeIn(),exit=fadeOut()){Text(exampleFor(calc.id).get(lang),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}}
    items(calc.fields.size){i->
      val f=calc.fields[i]
+     val action=if(i==calc.fields.lastIndex || (calc.id=="traction" && i==1 && !showLimit))
+      ImeAction.Done else ImeAction.Next
      val withUnits=(calc.id=="renal"&&i==2)||(calc.id=="lrinec"&&i in listOf(2,4,5))
      val label=if(withUnits)f.label.get(lang).substringBefore(',') else f.label.get(lang)
      val set:(String)->Unit={v->values=ArrayList(values).apply{this[i]=v;if(calc.id=="mess"&&i==1){if(v=="0")this[2]="0" else if(this[2]=="0")this[2]=""};if(calc.id=="rust"&&i==0&&values[0]!=v){rustBaseline=null;for(j in 1..4)this[j]=""}}}
@@ -393,7 +420,7 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
        if(calc.id=="mess"&&i==2&&values[1].isNotBlank()&&values[1]!="0"&&values[2].replace(',','.').toDoubleOrNull()?.let{it>6}==true)Text(t("Ішемічний компонент ×2","Ischemia component ×2"),style=MaterialTheme.typography.labelLarge,color=colors.primary)
       if(calc.id=="traction"&&i==2){
        TextButton(onClick={showLimit=!showLimit}){Text(if(showLimit)t("Приховати межу","Hide limit")else t("Додати межу вантажу","Add load limit"));OrthoIcon(if(showLimit)R.drawable.ic_up else R.drawable.ic_down,null,size=OrthoUi.SmallIcon)}
-       if(showLimit)NumberEntry(f,values[i],lang,set,true)
+       if(showLimit)NumberEntry(f,values[i],lang,set,true,action,done)
       }else if(f.date){
        OutlinedButton(onClick={
         val date=runCatching{java.time.LocalDate.parse(values[i])}.getOrDefault(java.time.LocalDate.now())
@@ -401,7 +428,7 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
        },modifier=Modifier.fillMaxWidth(),shape=RoundedCornerShape(OrthoUi.FieldRadius)){OrthoIcon(R.drawable.ic_calendar,null,size=OrthoUi.ActionIcon);Spacer(Modifier.width(10.dp));Text(values[i].ifBlank{t("Оберіть дату","Choose date")})}
       }else if(calc.id=="follow"&&i==1){
        FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){listOf(14 to t("2 тижні","2 weeks"),42 to t("6 тижнів","6 weeks"),90 to t("90 днів","90 days"),180 to t("180 днів","180 days")).forEach{(n,label)->OrthoChoiceChip(selected=values[i]==n.toString(),onClick={set(n.toString())},label={Text(label)})}}
-       NumberEntry(f,values[i],lang,set,false)
+       NumberEntry(f,values[i],lang,set,false,action,done)
       }else if(calc.id in setOf("iss","niss")){
        FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp)){(0..6).forEach{n->OrthoChoiceChip(selected=values[i]==n.toString(),onClick={set(n.toString())},label={Text(aisLabels[n].get(lang))})}}
       }else if(calc.id=="mess"&&i==2&&values[1]=="0"){
@@ -410,7 +437,7 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
        FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp)){f.choices.forEach{choice->OrthoChoiceChip(selected=values[i]==choice.value,onClick={set(choice.value)},label={Text(choice.name.get(lang))})}
         if(values[i].isNotBlank()&&values[i]!="skip")Text(selectedResponse(calc.id,i,values[i],lang),style=MaterialTheme.typography.bodySmall,color=colors.primary)}
       }else if(calc.id=="caprini"){
-       CountEntry(f,values[i],lang,set)
+       CountEntry(f,values[i],lang,set,action,done)
       }else if(f.choices.isNotEmpty()){
        if(calc.id=="renal"&&i==1){
         FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){f.choices.forEach{c->OrthoChoiceChip(selected=values[i]==c.value,onClick={set(c.value)},label={Text(c.name.get(lang))})}}
@@ -422,7 +449,7 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
          }
         }
        }
-      }else if(withUnits) key(resetEpoch){UnitEntry(calc.id,i,f,values[i],lang,set)} else NumberEntry(f,values[i],lang,set,(calc.id=="renal"&&i==3)||(calc.id=="traction"&&i==2))
+      }else if(withUnits) key(resetEpoch){UnitEntry(calc.id,i,f,values[i],lang,set,action,done)} else NumberEntry(f,values[i],lang,set,(calc.id=="renal"&&i==3)||(calc.id=="traction"&&i==2),action,done)
       if(calc.id=="lrinec"&&validity[i])Text(t("Бал цього показника: ","Points for this value: ")+labPoints(i,values[i].replace(',' , '.').toDouble()),style=MaterialTheme.typography.labelLarge,color=colors.primary)
      }
     }
@@ -431,6 +458,7 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
      Text(t("Результат","Result"),style=MaterialTheme.typography.titleMedium)
      if(result!=null){Text(result.substringBefore("\n"),style=MaterialTheme.typography.headlineSmall,color=colors.primary);val extra=result.substringAfter("\n","");if(extra.isNotBlank())Text(extra,style=MaterialTheme.typography.bodyMedium);val meaning=resultMeaning(calc.id,values,lang);if(meaning.isNotBlank())Text(meaning,style=MaterialTheme.typography.bodyMedium,color=if(calc.id=="traction"&&values[2].replace(',' , '.').toDoubleOrNull()?.let{ClinicalMath.tractionReference(d(values,1))>it}==true)colors.error else colors.onSurface)}
      else Text(when{complete->t("Перевірте введені значення","Check entered values");valid->t("Недостатньо відповідей","Not enough responses");else->t("Введіть дані","Enter data")},style=MaterialTheme.typography.bodyMedium)
+      if(result!=null) CopyScore(lang=="uk",scoreText(calc.title,result,resultMeaning(calc.id,values,lang),caution))
       if(calc.id=="rust") {
        val previous=rustBaseline
        if(previous!=null && previous[0]==values[0]){
@@ -454,7 +482,7 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
        }
       }
     }}}
-    item{if(calc.id=="traction")Text(t("Контроль: вісь, довжина, шкіра, нейроваскулярний статус.","Monitor alignment, length, skin and neurovascular status."),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant) else if(calc.id in dutyTools || calc.id in setOf("gcs","mess","lrinec","renal","rust","caprini","infant"))Text(resultSafety(calc.id,lang),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)}
+    item{if(caution.isNotEmpty())Text(caution,style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)}
     item{TextButton(onClick={details=!details}){Text(t("Формула та першоджерела","Formula and references"));Spacer(Modifier.width(8.dp));OrthoIcon(if(details)R.drawable.ic_up else R.drawable.ic_down,null,size=OrthoUi.SmallIcon)}}
     if(details)item{Text(t("Формула","Formula"),style=MaterialTheme.typography.titleMedium);Text(calc.formula,style=MaterialTheme.typography.bodyMedium);Spacer(Modifier.height(8.dp));Text(t("Застосування та обмеження","Use and limitations"),style=MaterialTheme.typography.titleMedium);Text(calc.note.get(lang),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant);Spacer(Modifier.height(8.dp));Text(t("Першоджерела","References"),style=MaterialTheme.typography.titleMedium);calc.sources.forEach{(label,url)->TextButton(onClick={runCatching{context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(url)))}}){Text(label)}}}
     }
@@ -464,7 +492,7 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
 }
 
 @OptIn(ExperimentalLayoutApi::class)
-@Composable private fun UnitEntry(id:String,i:Int,f:Field,value:String,lang:String,set:(String)->Unit){
+@Composable private fun UnitEntry(id:String,i:Int,f:Field,value:String,lang:String,set:(String)->Unit,action:ImeAction,actions:KeyboardActions){
  val units=when{
   id=="renal"->Triple("mg/dL","µmol/L",88.4)
   i==2->Triple("g/dL","g/L",10.0)
@@ -480,14 +508,14 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
  }
  val number=value.replace(',','.').toDoubleOrNull()
  val invalid=(value.isNotBlank()&&(number==null||!number.isFinite()||number !in f.min..f.max))||(alt&&raw.isNotBlank()&&number==null)
- OutlinedTextField(value=if(alt)raw else value,onValueChange={s->raw=s;set(if(alt)s.replace(',','.').toDoubleOrNull()?.let{(it/units.third).toString()}?:s else s)},modifier=Modifier.fillMaxWidth(),singleLine=true,textStyle=MaterialTheme.typography.bodyLarge,isError=invalid,shape=RoundedCornerShape(OrthoUi.FieldRadius),placeholder={Text(tr(lang,"Введіть значення","Enter value"))},suffix={Text(if(alt)units.second else units.first)},keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Decimal,imeAction=ImeAction.Next))
+ OutlinedTextField(value=if(alt)raw else value,onValueChange={s->raw=s;set(if(alt)s.replace(',','.').toDoubleOrNull()?.let{(it/units.third).toString()}?:s else s)},modifier=Modifier.fillMaxWidth(),singleLine=true,textStyle=MaterialTheme.typography.bodyLarge,isError=invalid,shape=RoundedCornerShape(OrthoUi.FieldRadius),placeholder={Text(tr(lang,"Введіть значення","Enter value"))},suffix={Text(if(alt)units.second else units.first)},keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Decimal,imeAction=action),keyboardActions=actions)
  if(alt&&number!=null&&number.isFinite())Text(tr(lang,"Для формули: ","For calculation: ")+String.format(Locale.ROOT,"%.3f",number)+" "+units.first,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
  if(invalid)Text(tr(lang,"Перевірте число та одиниці вимірювання","Check the value and units"),color=MaterialTheme.colorScheme.error,style=MaterialTheme.typography.bodySmall)
 }
-@Composable private fun NumberEntry(f:Field,value:String,lang:String,onChange:(String)->Unit,optional:Boolean){
+@Composable private fun NumberEntry(f:Field,value:String,lang:String,onChange:(String)->Unit,optional:Boolean,action:ImeAction,actions:KeyboardActions){
  val parsed=value.replace(',','.').toDoubleOrNull()
  val invalid=value.isNotBlank()&&(parsed==null||!parsed.isFinite()||parsed !in f.min..f.max||(f.whole&&value.toIntOrNull()==null))
- OutlinedTextField(value=value,onValueChange=onChange,modifier=Modifier.fillMaxWidth(),singleLine=true,textStyle=MaterialTheme.typography.bodyLarge,shape=RoundedCornerShape(OrthoUi.FieldRadius),isError=invalid,placeholder={Text(if(optional)tr(lang,"Необов’язково","Optional")else tr(lang,"Введіть значення","Enter value"))},supportingText=if(invalid){{Text(tr(lang,"Допустимий діапазон: ","Allowed range: ")+f.min.toString()+"–"+f.max.toString())}}else null,keyboardOptions=KeyboardOptions(keyboardType=if(f.whole)KeyboardType.Number else KeyboardType.Decimal,imeAction=ImeAction.Next))
+ OutlinedTextField(value=value,onValueChange=onChange,modifier=Modifier.fillMaxWidth(),singleLine=true,textStyle=MaterialTheme.typography.bodyLarge,shape=RoundedCornerShape(OrthoUi.FieldRadius),isError=invalid,placeholder={Text(if(optional)tr(lang,"Необов’язково","Optional")else tr(lang,"Введіть значення","Enter value"))},supportingText=if(invalid){{Text(tr(lang,"Допустимий діапазон: ","Allowed range: ")+f.min.toString()+"–"+f.max.toString())}}else null,keyboardOptions=KeyboardOptions(keyboardType=if(f.whole)KeyboardType.Number else KeyboardType.Decimal,imeAction=action),keyboardActions=actions)
 }
 
 private val aisLabels=listOf(l("0 — ушкодження відсутнє","0 — no injury"),l("1 — незначне","1 — minor"),l("2 — помірне","2 — moderate"),l("3 — серйозне","3 — serious"),l("4 — тяжке","4 — severe"),l("5 — критичне","5 — critical"),l("6 — максимальна тяжкість","6 — maximal severity"))
@@ -755,11 +783,11 @@ private fun fieldHelp(id:String,i:Int):L?=when(id){
   else->Unit
  }
 }
-@Composable private fun CountEntry(f:Field,value:String,lang:String,set:(String)->Unit){
+@Composable private fun CountEntry(f:Field,value:String,lang:String,set:(String)->Unit,action:ImeAction,actions:KeyboardActions){
  val n=value.toIntOrNull()
  Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){
   OutlinedButton(onClick={set(((n?:0)-1).coerceAtLeast(0).toString())},enabled=n!=null&&n>0){Text("−")}
-  OutlinedTextField(value=value,onValueChange={set(it)},modifier=Modifier.weight(1f),singleLine=true,textStyle=MaterialTheme.typography.bodyLarge,shape=RoundedCornerShape(OrthoUi.FieldRadius),placeholder={Text(tr(lang,"Кількість","Count"))},isError=value.isNotBlank()&&(n==null||n<0||n>f.max.toInt()),keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Number))
+  OutlinedTextField(value=value,onValueChange={set(it)},modifier=Modifier.weight(1f),singleLine=true,textStyle=MaterialTheme.typography.bodyLarge,shape=RoundedCornerShape(OrthoUi.FieldRadius),placeholder={Text(tr(lang,"Кількість","Count"))},isError=value.isNotBlank()&&(n==null||n<0||n>f.max.toInt()),keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Number,imeAction=action),keyboardActions=actions)
   OutlinedButton(onClick={set(((n?:0)+1).coerceAtMost(f.max.toInt()).toString())},enabled=n==null||n<f.max.toInt()){Text("+")}
   TextButton(onClick={set("0")}){Text("0")}
  }

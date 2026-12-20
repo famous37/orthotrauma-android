@@ -92,6 +92,7 @@ internal fun SavedDirectory(
         state.requestScrollToItem(0)
     }
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+        TrackList(state)
         LazyColumn(
             Modifier.fillMaxHeight().widthIn(max = OrthoUi.ContentWidth).fillMaxWidth().imePadding(),
             state = state, contentPadding = OrthoScrollPadding(padding),

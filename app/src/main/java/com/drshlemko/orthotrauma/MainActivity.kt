@@ -137,6 +137,14 @@ private val sections=listOf(
 @Composable private fun OrthoApp(session: DutySession, browserSession: BrowserSession, references: ReferenceData){
  val context=LocalContext.current
  val prefs=remember{context.getSharedPreferences("ortho_settings",Context.MODE_PRIVATE)}
+ val access = remember { QuickAccess(prefs) }
+ val view = androidx.compose.ui.platform.LocalView.current
+ val pulse: () -> Unit = remember(view, access) { {
+  if(access.feedback) view.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY)
+  Unit
+ } }
+ val topList = remember { mutableStateOf<androidx.compose.foundation.lazy.LazyListState?>(null) }
+ var webScrolled by remember { mutableStateOf(false) }
  val sys=LocalConfiguration.current.locales[0].language
  var mode by remember{mutableStateOf(prefs.getString("language",null)?.takeIf{it=="uk"||it=="en"}?:systemLanguage(sys))}
  val lang=mode
@@ -183,6 +191,7 @@ private val sections=listOf(
  }
  var articleKey by rememberSaveable { mutableStateOf("") }
  var directTool by rememberSaveable { mutableStateOf<String?>(null) }
+ var linkedFromArticle by rememberSaveable { mutableStateOf(false) }
  var returnPage by rememberSaveable { mutableStateOf("home") }
  val article = guides.firstOrNull { it.key == articleKey }
  val homeState = rememberLazyListState()
@@ -200,7 +209,10 @@ private val sections=listOf(
   favorites = keys
   prefs.edit().putString("clinical_favorites_v1", JSONArray(favorites).toString()).apply()
  }
- fun toggleFavorite(key: String) = storeFavorites(if (key in favorites) favorites - key else listOf(key) + favorites)
+ fun toggleFavorite(key: String) {
+  pulse()
+  storeFavorites(if (key in favorites) favorites - key else listOf(key) + favorites)
+ }
  var request by rememberSaveable{mutableStateOf(SITE)}
  var serial by rememberSaveable{mutableIntStateOf(0)}
  var currentUrl by rememberSaveable{mutableStateOf(SITE)}
@@ -226,6 +238,12 @@ private val sections=listOf(
  }
  val earlyWebInsets=remember { runCatching { WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT) }.getOrDefault(false) }
  val activeTool = directTool.takeIf { page == "calculators" }
+ LaunchedEffect(page, article?.key, activeTool) {
+  if(page=="reading") article?.let { access.visit(it.key) }
+ }
+ LaunchedEffect(page) {
+  if (page !in listOf("calculators", "atlas", "exam", "settings")) linkedFromArticle=false
+ }
  val readingLayout = page == "reading" || activeTool != null
  var dockVisible by remember(page, immersive, activeTool) { mutableStateOf(true) }
  val webUri = remember(currentUrl) { Uri.parse(currentUrl) }
@@ -335,7 +353,16 @@ private val sections=listOf(
    page = "reading"
   }
  }
- fun calculatorList() { directTool = null; keyboard?.hide(); page = "calculators" }
+ fun openRelated(id: String) {
+  keyboard?.hide()
+  linkedFromArticle=true
+  when {
+   id=="exam" -> page="exam"
+   id.startsWith("atlas:") -> openAtlas(id.substringAfter(':'))
+   else -> { directTool=id; page="calculators" }
+  }
+ }
+ fun calculatorList() { linkedFromArticle=false; directTool = null; keyboard?.hide(); page = "calculators" }
  fun goHome() {
   keyboard?.hide()
   if(page=="home"){query="";scope.launch{homeState.animateScrollToItem(0)}}
@@ -354,11 +381,11 @@ private val sections=listOf(
    page == "calculators" && directTool != null -> {
     keyboard?.hide()
     directTool = null
-    page = returnPage
+    page = if(linkedFromArticle) "reading" else returnPage
    }
    page == "reading" -> page = returnPage
    page == "atlas" -> page = atlasOrigin
-   page == "exam" -> page = "duty"
+   page == "exam" -> page = if(linkedFromArticle) "reading" else "duty"
    page == "home" -> query = ""
    else -> page = "home"
   }
@@ -413,7 +440,8 @@ private val sections=listOf(
    dismissButton={TextButton(onClick={clearHistoryDialog=false}){Text(t("Скасувати","Cancel"))}}
   )
  }
- CompositionLocalProvider(LocalContentColor provides colors.onSurface){
+ CompositionLocalProvider(LocalContentColor provides colors.onSurface, LocalAccess provides access,
+    LocalPulse provides pulse, LocalTopList provides topList){
  Box(Modifier.fillMaxSize().background(bg)){
  Scaffold(
   containerColor=Color.Transparent,
@@ -440,11 +468,11 @@ private val sections=listOf(
      Box(Modifier.widthIn(max=OrthoUi.ContentWidth - OrthoUi.ScreenPadding * 2).fillMaxWidth()
        .height(OrthoUi.TouchTarget),contentAlignment=Alignment.CenterEnd) {
      if(brandVisible) {
-     Row(Modifier.fillMaxWidth().graphicsLayer {
+     HandedRow(Modifier.fillMaxWidth().graphicsLayer {
        alpha=bars.value
        translationY=(bars.value-1f)*(size.height+16.dp.toPx()+statusHeight.toPx())
-     },verticalAlignment=Alignment.CenterVertically) {
-      Box(Modifier.weight(1f),contentAlignment=Alignment.CenterStart) {
+     }) {
+      Box(Modifier.weight(1f),contentAlignment=if(access.left)Alignment.CenterEnd else Alignment.CenterStart) {
        FloatingPanel(chrome) {
         val gesture=if(webPage)Modifier.historySwipe(::historyStep) else Modifier.clickable { goHome() }
         Row(gesture.height(48.dp).padding(start=5.dp,end=if(iconOnly)5.dp else 14.dp),verticalAlignment=Alignment.CenterVertically,
@@ -460,7 +488,7 @@ private val sections=listOf(
       Spacer(Modifier.width(8.dp))
       FloatingPanel(chrome) {
        Row(verticalAlignment=Alignment.CenterVertically) {
-        TextButton(onClick={mode=if(lang=="uk")"en" else "uk";prefs.edit().putString("language",mode).apply()},
+        TextButton(onClick={pulse();mode=if(lang=="uk")"en" else "uk";prefs.edit().putString("language",mode).apply()},
           contentPadding=PaddingValues(0.dp),modifier=Modifier.size(48.dp)
            .semantics{contentDescription=if(lang=="uk")"Switch to English" else "Перемкнути українською"}) {
          Text(if(lang=="uk")"UA" else "EN",fontSize=minOf(15f,20f/fontScale).sp,fontWeight=FontWeight.Bold,maxLines=1)
@@ -531,7 +559,19 @@ private val sections=listOf(
   },
   bottomBar={
    if(!immersive) {
+    val currentList=topList.value
+    val pastStart by remember(currentList) { derivedStateOf {
+     currentList != null && (currentList.firstVisibleItemIndex > 0 ||
+       currentList.firstVisibleItemScrollOffset > currentList.layoutInfo.viewportSize.height / 2)
+    } }
     FloatingDock(page,lang,chrome,progress=bars,home=::goHome,
+       showTop=if(page=="web")webScrolled else pastStart,
+       toTop={
+        keyboard?.hide()
+        if(page=="web")web?.scrollTo(0,0)
+        else currentList?.requestScrollToItem(0)
+        dockVisible=true
+       },
        browser={keyboard?.hide();if(page=="browser")scope.launch{browserState.animateScrollToItem(0)};page="browser"},
        saved={keyboard?.hide();if(page=="saved")scope.launch{savedState.animateScrollToItem(0)};page="saved"},
        tools={if(page!="calculators" || directTool!=null)calculatorList() else scope.launch { calculatorState.animateScrollToItem(0) }})
@@ -605,6 +645,7 @@ private val sections=listOf(
       false
      }
      setOnScrollChangeListener{v,_,y,_,_->
+      if (web === v) webScrolled=y > v.height/2
       if(articlePage && web === v && !full && !moreMenu) motion.scrolled(y)?.let { dockVisible=it }
      }
      CookieManager.getInstance().setAcceptThirdPartyCookies(this,false)
@@ -694,6 +735,7 @@ private val sections=listOf(
      setDownloadListener{url,_,_,_,_->
       if(web===this && url!=null && Uri.parse(url).scheme=="https" && BrowserPolicy.external(url))externalLink=url
      }
+     webScrolled=false
      web=this
     })
     frame
@@ -818,6 +860,8 @@ private val sections=listOf(
   } else if (page == "reading" && article != null) {
    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
     OfflineReader(article, lang, padding, article.key in favorites, bars, edge,
+     guides=guides, shortcuts=reference?.shortcuts?.get(article.key).orEmpty(),
+     entries=entriesByKey, onRelated=::openRelated,
      onBack = ::back, onToggle = { toggleFavorite(article.key) }, onDock = { dockVisible=it },
      onSource = { context.openExternal(it) })
    }
@@ -830,6 +874,7 @@ private val sections=listOf(
     else -> otherState
    }
    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+   TrackList(state)
    LazyColumn(Modifier.fillMaxHeight().widthIn(max=OrthoUi.ContentWidth).fillMaxWidth().imePadding(),
     state=state,contentPadding=OrthoScrollPadding(padding),verticalArrangement=Arrangement.spacedBy(OrthoUi.CardGap)){
    if (libraryFailed && page in setOf("home","articles","reading")) item {
@@ -866,6 +911,25 @@ private val sections=listOf(
       onAtlas = { keyboard?.hide(); openAtlas(null) },
       onTools = { calculatorList() },
       onLibrary = { keyboard?.hide(); page="articles" })
+    }
+    val resume=if(access.track) access.last?.let(entriesByKey::get)?.takeIf { it.guide!=null } else null
+    if(resume!=null) item(key="continue") {
+     OrthoListRow(R.drawable.ic_library,t("Продовжити читання","Continue reading"),
+      resume.title.get(lang),highlighted=true){openEntry(resume)}
+    }
+    val quickTools=access.tools.mapNotNull(entriesByKey::get).filter{it in calculatorItems}
+    if(quickTools.isNotEmpty()) item(key="pinned") {
+     Text(t("Закріплені інструменти","Pinned tools"),style=typography.labelLarge,color=colors.primary)
+     FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+      quickTools.forEach { tool -> FilledTonalButton(onClick={ openEntry(tool) }) { Text(tool.title.get(lang)) } }
+     }
+    }
+    val recent=if(access.track)access.recent.mapNotNull(entriesByKey::get).filter { it.key!=resume?.key && it !in quickTools } else emptyList()
+    if(recent.isNotEmpty()){
+     item { Text(t("Нещодавно відкриті","Recently opened"),style=typography.labelLarge,color=colors.primary) }
+     items(recent,key={"recent:"+it.key}){entry->
+      OrthoListRow(entry.icon,entry.title.get(lang),entry.rowSubtitle(lang)){openEntry(entry)}
+     }
     }
     if(pinned.isNotEmpty()) {
      item {
@@ -966,6 +1030,7 @@ private val sections=listOf(
       }
      }
     }
+    item { AccessSettings(lang=="uk") }
     item{HorizontalDivider(color=colors.outline.copy(alpha=.18f));Spacer(Modifier.height(8.dp));Text("OrthoTrauma "+BuildConfig.VERSION_NAME +
      (if(BuildConfig.VERSION_NAME.contains("-")) t(" · Внутрішнє тестування"," · Internal testing") else ""),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}
     if(BuildConfig.GITHUB_UPDATES)item{

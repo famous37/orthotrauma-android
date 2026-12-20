@@ -346,7 +346,7 @@ internal fun ReadingPanels(
 @Composable
 internal fun FloatingDock(
     page: String, lang: String, glass: Color, progress: State<Float>,
-    home: () -> Unit, browser: () -> Unit, saved: () -> Unit, tools: () -> Unit
+    showTop: Boolean, toTop: () -> Unit, home: () -> Unit, browser: () -> Unit, saved: () -> Unit, tools: () -> Unit
 ) {
     val colors = MaterialTheme.colorScheme
     val uk = lang == "uk"
@@ -359,7 +359,8 @@ internal fun FloatingDock(
             .padding(horizontal = 12.dp, vertical = OrthoUi.DockGap),
         contentAlignment = Alignment.Center
     ) {
-        val width = ((maxWidth + 24.dp) * .72f).coerceIn(240.dp, 336.dp).coerceAtMost(maxWidth)
+        val pulse = LocalPulse.current
+        val width = ((maxWidth + 24.dp) * .72f).coerceIn(if (showTop) 256.dp else 240.dp, 336.dp).coerceAtMost(maxWidth)
         if (gone) {
             Spacer(Modifier.height(OrthoUi.DockHeight))
             return@BoxWithConstraints
@@ -371,8 +372,8 @@ internal fun FloatingDock(
             scaleX = .95f + .05f * position
             scaleY = scaleX
         }) {
-            Row(Modifier.fillMaxSize().padding(4.dp).selectableGroup(),
-                horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+            HandedRow(Modifier.fillMaxSize().padding(4.dp).selectableGroup(),
+                arrangement = Arrangement.spacedBy(2.dp)) {
                 @Composable
                 fun RowScope.tab(icon: Int, selectedIcon: Int, title: String, active: Boolean, action: () -> Unit) {
                     val tint = if (active) colors.primary else colors.onSurfaceVariant
@@ -380,7 +381,7 @@ internal fun FloatingDock(
                         tween(150), label = "tab selection")
                     val fill = colors.primaryContainer.copy(alpha = highlight)
                     Box(Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(50))
-                        .background(fill).selectable(active, role = Role.Tab, onClick = action),
+                        .background(fill).selectable(active, role = Role.Tab, onClick = { pulse(); action() }),
                         contentAlignment = Alignment.Center) {
                         OrthoIcon(if (active) selectedIcon else icon, title,
                             size = OrthoUi.NavigationIcon, tint = tint)
@@ -397,6 +398,11 @@ internal fun FloatingDock(
                 tab(R.drawable.nav_bottom_calc, R.drawable.nav_selected_calc,
                     if (uk) "Шкали й калькулятори" else "Scores and calculators",
                     page == "calculators", tools)
+                if (showTop) {
+                    IconButton(onClick = { pulse(); toTop() }, modifier = Modifier.weight(1f).fillMaxHeight()) {
+                        OrthoIcon(R.drawable.ic_top, if (uk) "На початок" else "Back to top", tint = colors.primary)
+                    }
+                }
             }
         }
     }

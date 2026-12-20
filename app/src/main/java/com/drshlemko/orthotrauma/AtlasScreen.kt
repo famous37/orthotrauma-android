@@ -137,6 +137,7 @@ internal fun AtlasScreen(
         keyboard?.hide()
         when {
             path.isNotEmpty() -> path = ArrayList(path.dropLast(1))
+            currentId.isNotEmpty() && currentId == initialSystemId -> onBack()
             currentId.isNotEmpty() -> currentId = ""
             query.isNotEmpty() -> query = ""
             region.isNotEmpty() -> region = ""
@@ -196,6 +197,7 @@ private fun AtlasDirectory(
         val usable = maxWidth - insets.calculateLeftPadding(androidx.compose.ui.unit.LayoutDirection.Ltr) -
             insets.calculateRightPadding(androidx.compose.ui.unit.LayoutDirection.Ltr)
         val columns = ((usable.value - 22) / (146 * scale.coerceAtLeast(1f))).toInt().coerceIn(1, 4)
+        TrackList(state)
         LazyColumn(Modifier.fillMaxSize(), state = state, contentPadding = OrthoScrollPadding(insets),
             verticalArrangement = Arrangement.spacedBy(10.dp)) {
             item {
@@ -308,7 +310,11 @@ private fun AtlasGuide(
     } else Modifier
     val scopeTitle = t("Коли застосовувати", "When to use")
     val imagingTitle = t("Візуалізація", "Imaging")
-    LazyColumn(modifier, contentPadding = OrthoScrollPadding(insets, topGap = 4.dp),
+    val access = LocalAccess.current
+    LaunchedEffect(system.id) { access.visit("atlas:" + system.id) }
+    val state = rememberLazyListState()
+    TrackList(state)
+    LazyColumn(modifier, state = state, contentPadding = OrthoScrollPadding(insets, topGap = 4.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
