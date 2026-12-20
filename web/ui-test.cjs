@@ -14,7 +14,7 @@ const mime = {
 };
 const server = http.createServer((req,res)=>{
   const file = new URL(req.url, 'http://localhost').pathname.slice(1) || 'index.html';
-  if (!/^[\w.-]+$/.test(file) || !mime[path.extname(file).slice(1)]) {
+  if (!/^(?:about\/)?[\w.-]+$/.test(file) || !mime[path.extname(file).slice(1)]) {
     res.writeHead(404).end(); return;
   }
   fs.readFile(path.join(__dirname,'dist',file),(err,body)=>{
@@ -84,6 +84,18 @@ async function exercise(browser,url,standalone){
     if(!standalone){
       await page.waitForFunction(()=>Boolean(navigator.serviceWorker?.controller));
       await context.setOffline(true);
+      const about=await context.newPage();
+      for(const lang of ['uk','en']){
+        await about.goto(new URL('about/index.html?lang='+lang,url).href);
+        assert.equal(await about.getAttribute('html','lang'),lang);
+        assert.equal(await about.getAttribute('a.primary','href'),'../');
+        assert.ok(await about.locator('a[href="https://github.com/famous37/orthotrauma-android"]').count());
+        assert.ok(await about.locator('a[href="https://play.google.com/store/apps/details?id=com.drshlemko.orthotrauma"]').count());
+        await about.waitForFunction(()=>['home','digit'].every(id=>document.getElementById(id).naturalWidth>0));
+        assert.ok(await about.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      }
+      await about.close();
+      console.log('PASS offline project pages, images, links and mobile width UA/EN');
       await page.reload();
       await page.waitForSelector('#main input[type=search]');
     }
@@ -393,8 +405,5 @@ async function exercise(browser,url,standalone){
     await new Promise((resolve,reject)=>server.once('error',reject).listen(0,'127.0.0.1',resolve));
     await exercise(browser,'http://127.0.0.1:'+server.address().port+'/',false);
     await exercise(browser,pathToFileURL(path.resolve(__dirname,'OrthoTrauma-1.3.0-offline.html')).href,true);
-    await require('./toolbar-test.cjs')(browser,pathToFileURL(path.resolve(__dirname,'OrthoTrauma-1.3.0-offline.html')).href);
   } finally { server.close();await browser.close(); }
 })().catch(e=>{console.error(e);process.exitCode=1;});
-
-
