@@ -20,7 +20,7 @@ html[data-theme=dark],html[data-theme=amoled]{
 }
 html[data-theme=amoled]{
  --bg:#000;--surface:#0a1219;--panel:#13242e;--tint:#11272b;--card-edge:#263942;--highlight:#103731;
- --glass:rgba(12,22,30,.92);
+ --glass:rgba(12,22,30,.78);
 }
 html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--text);font-kerning:normal}
@@ -419,7 +419,9 @@ body:has(.reader-sheet[open]){overflow:hidden}
   transition:height .25s cubic-bezier(.22,.75,.25,1),opacity .21s ease;
  }
  body::after{
-  --inward:to top;opacity:.36;
+  --inward:to top;
+  /* Alpha belongs to the gradient. The layer itself animates from 0 to 1. */
+  background:linear-gradient(to top,color-mix(in srgb,var(--edge) 34%,transparent),transparent);
   top:auto;bottom:0;height:calc(94px + var(--safe-bottom));
  }
  body:has(main:is([data-view=reader],[data-view=tool])):not(.dock-away)::before{height:calc(139px + var(--safe-top))}
@@ -431,6 +433,9 @@ body:has(.reader-sheet[open]){overflow:hidden}
    background:linear-gradient(var(--inward),var(--edge),var(--mist) 38%,var(--bg) 74%);
    backdrop-filter:blur(8px) saturate(1.15);-webkit-backdrop-filter:blur(8px) saturate(1.15);
    mask-image:var(--fade);-webkit-mask-image:var(--fade)
+  }
+  body::after{
+   --fade:linear-gradient(to top,#00000057,#0000003d 33%,#0000001f 66%,transparent)
   }
  }
  .brand,.actions,nav{background-image:linear-gradient(150deg,var(--gleam),transparent 42%,var(--glint))}
