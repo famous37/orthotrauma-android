@@ -20,8 +20,32 @@ const assert=require('node:assert/strict');
     el.value=String(value);el.dispatchEvent(new Event('input',{bubbles:true}));
    };
    const demand=(ok,msg)=>{if(!ok)throw Error(msg)};
+   // Independent worked examples. Exercise form submission, output formatting and clear.
+   const examples=[
+    ['single',{kg:'12,5',rate:10,max:400,conc:25},[125,5]],
+    ['daily',{kg:20,rate:45,parts:3,max:500,dayMax:900},[300,900]],
+    ['renal',{age:80,sex:'f',kg:50,unit:'mg',cr:2},[17.708333,15,30,30,24]],
+    ['local',{kg:80,pct:1,used:100},[300,200,20]],
+    ['infusion',{kg:60,rate:'0,05',stock:4,final:50},[2.25]],
+    ['dilute',{stock:10,target:2,final:50},[10,40]],
+    ['mme',{drug:'oxycodone',amount:20},[30]],
+    ['redose',{drug:'cefazolin',start:'21:40'},[1,40,4]],
+    ['xa',{risk:'high',elapsed:56},[60,68,4]],
+    ['steroid',{from:'hydrocortisone',to:'dexamethasone',amount:20},[0.75]]
+   ];
    const checked={uk:0,en:0};
    for(const lang of Object.keys(checked)){
+    for(const [key,fields,expected] of examples){
+     MedicationReader.paint(host,lang,'t/'+key,()=>{});
+     const form=host.querySelector('form');
+     for(const [field,value] of Object.entries(fields))input(form,field,value);
+     const output=form.querySelector('output');
+     form.requestSubmit();
+     const actual=(output.textContent.replaceAll(',','.').match(/\d+(?:\.\d+)?/g)||[]).map(Number);
+     demand(JSON.stringify(actual)===JSON.stringify(expected),lang+' '+key+' '+output.textContent);
+     form.querySelector('button[type=button]').click();
+     demand(output.textContent===''&&[...new FormData(form).values()].every(value=>!value),key+' reset');
+    }
     for(const drug of medCatalog.drugs){
      const render=()=>MedicationReader.paint(host,lang,'d/'+drug.id,()=>{});
      for(const [i,q] of drug.doses.entries()){
@@ -59,7 +83,6 @@ const assert=require('node:assert/strict');
   });
   assert.deepEqual(errors,[]);
   assert.ok(checked.uk>=100&&checked.uk===checked.en);
-  console.log('PASS medication form inputs, displayed dose, drug name, confirmation and reset',checked);
+  console.log('PASS 10 calculators in both languages and dose controls, displayed dose, drug name, confirmation and reset',checked);
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
-

@@ -66,3 +66,14 @@ The data checks compare bilingual numeric tokens, routes, sources, article and p
 
 Regenerate the [review index](medications/sources.md) with `node qa/medication-index.cjs` after a reviewed change to the catalogue.
 
+## Перевірений файл / Verified offline file
+
+[5f8c3f1](https://github.com/famous37/orthotrauma-android/commit/5f8c3f172cb6a68dc2fc6864f10e4dcf52a52f72) · [Interface-Offline](https://github.com/famous37/orthotrauma-android/actions/runs/50604086503/artifacts/17357585691)
+
+- Android compile, lint, 93 JVM tests passed. The job checked that no APK or AAB was produced. No physical Android device or emulator run for this change.
+- The browser job tested both languages, the existing 21 clinical forms, offline navigation and the new medication screens. The editorial check covered all 27 articles.
+- The downloaded HTML was retested with both reader and dose input suites. All ten medication tools passed form submission, numeric display and reset checks in both languages. All 110 dose input examples per language passed.
+- The downloaded file contains the exact Android catalogue, arithmetic, medication reader, tool definitions and shared medication stylesheet. Library, atlas, shortcuts, 71 diagrams and 55 clinical images also matched the repository.
+- The catalogue and protocols link to 185 distinct source URLs. Some professional sites challenge direct automated access. Online full text may require opening a publisher or bibliographic record. Automated checks do not certify clinical content.
+
+SHA-256 · `9d32302d049213cd0390fd293286d21de79726a8d60d93e9bcdb5b9e8ed6bc61`

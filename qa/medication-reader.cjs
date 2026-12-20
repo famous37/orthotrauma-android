@@ -105,4 +105,3 @@ if(require.main===module)(async()=>{
  const b=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome'});
  try{await check(b,process.argv[2])}finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
-

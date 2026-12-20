@@ -34,4 +34,3 @@ for(const d of drugs){
 const dest='docs/medications/sources.md',source=out.join('\n');
 if(process.argv.includes('--check'))require('node:assert/strict').ok(fs.readFileSync(dest,'utf8')===source,'Stale medication review index');
 else fs.writeFileSync(dest,source);
-
