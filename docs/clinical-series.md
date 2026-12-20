@@ -12,6 +12,27 @@ Teaching copies in WebP preserve orientation, aspect ratio and original annotati
 
 [Публікація серії кисті / Original wrist series · Jarraya et al.](https://doi.org/10.1155/2013/370169)
 
+## Офлайн-порівняння · Offline comparison
+
+Скриншоти вебверсії в Chromium. Підписи розрізняють контроль того самого пацієнта та зображення різних пацієнтів. Автори, ліцензії й посилання на повнорозмірні оригінали наведені нижче.
+
+Screenshots from the offline web edition in Chromium. The titles distinguish follow-up images from separate cases. See the corresponding source tables below for image attribution and licensing.
+
+| Шийка стегнової кістки · Femoral neck | Човноподібна кістка · Scaphoid |
+|---|---|
+| [![Знімки та КТ](clinical-series/uk-femoral-neck.png)](clinical-series/uk-femoral-neck.png) | [![Знімки з інтервалом 12 днів](clinical-series/uk-scaphoid.png)](clinical-series/uk-scaphoid.png) |
+| **Вертлюгова ділянка · Trochanteric region** | **Ключиця · Clavicle** |
+| [![Overview and dedicated views](clinical-series/en-trochanteric.png)](clinical-series/en-trochanteric.png) | [![Separate cases of clavicle fracture](clinical-series/en-clavicle.png)](clinical-series/en-clavicle.png) |
+
+### Перевірки · Verification
+
+- [Android JVM and lint](https://github.com/famous37/orthotrauma-android/actions/runs/50593730497/job/156113049716) · 89/89 tests, 0 lint errors, 106 warnings. No APK or AAB. Native display and gestures on a physical device still require verification.
+- [Editorial review](https://github.com/famous37/orthotrauma-android/actions/runs/50593730485) · 20 bilingual guides, 177 sections, 60 diagrams and 21 clinical images. Captions, source links, licences, numeric consistency and image hashes were checked. This does not constitute independent clinical peer review.
+- The offline Chromium test in `qa/quick-offline.cjs` exercised all 42 related links with return navigation, 81 distinct images and the initial comparison for every new image in each language. The other images from the same article must appear first in the selector.
+- [Web interface](https://github.com/famous37/orthotrauma-android/actions/runs/50593730497/job/156113049883) · 67 routes in 12 viewport, language and theme combinations (804 checks), 46 text sizes, all 21 forms completed and reset per language.
+
+Offline HTML · GitHub Actions · SHA-256 `61c311744213a1b0b8703a773839486b4978b1e123672d526914a3d4a8003fea`
+
 ## Перелом шийки стегнової кістки в літньому віці · Femoral neck fracture in older adults
 
 | Знімок / Image | Джерело / Original | Автор / Author | Ліцензія / Licence | Зміни / Changes |
