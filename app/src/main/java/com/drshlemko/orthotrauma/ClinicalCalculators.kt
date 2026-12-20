@@ -240,7 +240,8 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
  lang:String, modifier:Modifier=Modifier, insets:PaddingValues=PaddingValues(0.dp),
  initialId:String?=null, favoriteIds:Set<String> = emptySet(),
  onFavorite:(String)->Unit={}, onDirectBack:()->Unit={}, libraryItems:List<LibraryItem> = emptyList(),
- directoryState:androidx.compose.foundation.lazy.LazyListState=rememberLazyListState()
+ directoryState:androidx.compose.foundation.lazy.LazyListState=rememberLazyListState(),
+ comparison:MutableState<List<String>?>
 ){
  val context=LocalContext.current
  val catalog=remember{catalogForUi()}
@@ -249,7 +250,7 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
  var query by rememberSaveable{mutableStateOf("")}
  val calc=catalog.firstOrNull{it.id==selected}
  fun t(uk:String,en:String)=tr(lang,uk,en)
- fun closeTool(){if(initialId!=null)onDirectBack() else selected=null}
+ fun closeTool(){comparison.value=null;if(initialId!=null)onDirectBack() else selected=null}
  BackHandler(calc!=null){closeTool()}
  if(calc==null){
   val matchingIds=remember(query,libraryItems,catalog){
@@ -263,7 +264,7 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
   }
   LazyColumn(modifier.fillMaxSize().imePadding(),state=directoryState,contentPadding=OrthoScrollPadding(insets),verticalArrangement=Arrangement.spacedBy(OrthoUi.CardGap)){
    item{DirectoryHeading(t("Клінічні калькулятори","Clinical calculators"),lang,onDirectBack)}
-   item{OutlinedTextField(query,{query=it;directoryState.requestScrollToItem(0)},Modifier.fillMaxWidth(),singleLine=true,textStyle=MaterialTheme.typography.bodyLarge,shape=RoundedCornerShape(OrthoUi.FieldRadius),leadingIcon={OrthoIcon(R.drawable.ic_search,null)},placeholder={Text(t("Знайти шкалу","Find a score"))},trailingIcon={if(query.isNotEmpty())IconButton(onClick={query=""}){OrthoIcon(R.drawable.ic_close,t("Очистити","Clear"))}})}
+   item{OutlinedTextField(query,{query=it;directoryState.requestScrollToItem(0)},Modifier.fillMaxWidth(),singleLine=true,textStyle=MaterialTheme.typography.bodyLarge,shape=RoundedCornerShape(OrthoUi.FieldRadius),leadingIcon={OrthoIcon(R.drawable.ic_search,null)},placeholder={Text(t("Знайти шкалу","Find a score"))},trailingIcon={if(query.isNotEmpty())IconButton(onClick={query="";directoryState.requestScrollToItem(0)}){OrthoIcon(R.drawable.ic_close,t("Очистити","Clear"))}})}
    groups.forEach{group->
     val matches=group.ids.filter { it in matchingIds }.mapNotNull{id->catalog.firstOrNull{it.id==id}}
     if(matches.isNotEmpty()){
@@ -280,7 +281,7 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
  }else key(calc.id){
   var values by rememberSaveable{mutableStateOf<List<String>>(ArrayList(List(calc.fields.size){""}))}
   // A reference exam belongs only to this comparison, never to saved state or bookmarks.
-  var rustBaseline by remember { mutableStateOf<List<String>?>(null) }
+  var rustBaseline by comparison
   var resetEpoch by rememberSaveable{mutableIntStateOf(0)}
   var details by rememberSaveable{mutableStateOf(false)}
   var showLimit by rememberSaveable{mutableStateOf(false)}
@@ -300,14 +301,22 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
   val resultIndex=2+calc.fields.size+extraCount
   val controls: @Composable ()->Unit = {
    Column {
-    FloatingPanel(colors.surface,Modifier.fillMaxWidth()){
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+     val titleStyle = MaterialTheme.typography.titleMedium
+     val stacked = stackedToolTitle(maxWidth.value, titleStyle.fontSize.value, density.fontScale, calc.title.length)
+     Column {
+     FloatingPanel(colors.surface,Modifier.fillMaxWidth()){
      Row(Modifier.fillMaxWidth().padding(3.dp),verticalAlignment=Alignment.CenterVertically){
       IconButton(onClick={keyboard?.hide();closeTool()}){OrthoIcon(R.drawable.ic_back,t("Назад","Back"))}
-      Text(calc.title,Modifier.weight(1f),style=MaterialTheme.typography.titleMedium)
+      if(stacked) Spacer(Modifier.weight(1f))
+      else Text(calc.title,Modifier.weight(1f),style=titleStyle)
       FavoriteButton(calc.title,calc.id in favoriteIds,lang){onFavorite(calc.id)}
       IconButton(onClick={values=ArrayList(List(calc.fields.size){""});resetEpoch++;showLimit=false;rustBaseline=null}){
        OrthoIcon(R.drawable.ic_reload,t("Скинути","Reset"))
       }
+     }
+    }
+     if(stacked) Text(calc.title, Modifier.padding(start=4.dp,top=8.dp), style=MaterialTheme.typography.titleLarge)
      }
     }
     // Reserve the result action before completion so the last answer never moves the form.
@@ -327,7 +336,9 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
     start=insets.calculateStartPadding(layoutDirection),end=insets.calculateEndPadding(layoutDirection)).imePadding()){
    // A fixed title and progress bar can exhaust the viewport above the keyboard.
    // Share the first list item with the intro so field and result indices stay stable.
-   val inline=maxHeight<360.dp || density.fontScale*MaterialTheme.typography.bodyLarge.fontSize.value>21f || maxWidth<340.dp
+   val inline=maxHeight<360.dp || density.fontScale*MaterialTheme.typography.bodyLarge.fontSize.value>21f ||
+       maxWidth<340.dp || stackedToolTitle((maxWidth-OrthoUi.ScreenPadding*2).value,
+           MaterialTheme.typography.titleMedium.fontSize.value,density.fontScale,calc.title.length)
    Column(Modifier.fillMaxSize()){
     if(!inline)Box(Modifier.padding(horizontal=OrthoUi.ScreenPadding,vertical=4.dp)){controls()}
     LazyColumn(Modifier.weight(1f).fillMaxWidth(),state=listState,

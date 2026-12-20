@@ -68,6 +68,7 @@ internal class DutySession : ViewModel() {
     val entries = mutableStateMapOf<ExamKey, DutyChoice>()
     val history = mutableStateListOf<ExamSnapshot>()
     var reviewIndex by mutableIntStateOf(-1)
+    val reviewMode = mutableStateOf(false)
     val locked get() = history.isNotEmpty() || entries.isNotEmpty()
     val active get() = locked || region != null || affected != null || stage != null
     fun chooseRegion(new: ExamRegion) { if (!locked) region = new }
@@ -89,6 +90,7 @@ internal class DutySession : ViewModel() {
         side = null
         stage = null
         reviewIndex = -1
+        reviewMode.value = false
     }
 }
 
@@ -288,7 +290,7 @@ internal fun ExamScreen(
     val type = MaterialTheme.typography
     val scope = rememberCoroutineScope()
     var confirmClear by remember { mutableStateOf(false) }
-    var reviewing by remember { mutableStateOf(false) }
+    var reviewing by session.reviewMode
     val region = session.region
     val affected = session.affected
     val current = session.side

@@ -111,7 +111,7 @@ private fun populationLabel(value: String, lang: String) = when (value) {
 @Composable
 internal fun AtlasScreen(
     references: ReferenceData, lang: String, insets: PaddingValues, onBack: () -> Unit,
-    initialSystemId: String? = null, favoriteIds: Set<String> = emptySet(),
+    search: MutableState<String>, initialSystemId: String? = null, favoriteIds: Set<String> = emptySet(),
     onFavorite: (String) -> Unit = {}, onSource: (String) -> Unit
 ) {
     var catalog by remember(references) { mutableStateOf(references.atlas.loadedOrNull()) }
@@ -125,7 +125,7 @@ internal fun AtlasScreen(
     val keyboard = LocalSoftwareKeyboardController.current
     var population by rememberSaveable { mutableStateOf("all") }
     var region by rememberSaveable { mutableStateOf("") }
-    var query by remember { mutableStateOf("") }
+    var query by search
     var currentId by rememberSaveable(initialSystemId) { mutableStateOf(initialSystemId.orEmpty()) }
     var path by rememberSaveable(currentId) { mutableStateOf<List<Int>>(arrayListOf()) }
     val directoryState = rememberLazyListState()

@@ -37,6 +37,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
@@ -526,6 +527,16 @@ private val sections=listOf(
    }
   }
  ){padding->
+  // Drop this holder on a real destination change. Keep the current visit
+  // suspended only while Settings is open, including the original scroll state.
+  key(screenVisit(page, settingsOrigin, articleKey, directTool, initialSystem)) {
+   val visit = rememberSaveableStateHolder()
+   val comparison = remember { mutableStateOf<List<String>?>(null) }
+   val atlasSearch = remember { mutableStateOf("") }
+   // A temporary loading screen must not consume the restored reader's state.
+   if (page == "reading" && article == null && !libraryFailed) {
+    LinearProgressIndicator(Modifier.padding(padding).fillMaxWidth())
+   } else visit.SaveableStateProvider(page) {
   if(page=="web"){
    val ownSite=isOwnWebOrigin(webUri.scheme,webUri.host)
    val overlay=ownSite&&earlyWebInsets
@@ -743,7 +754,7 @@ private val sections=listOf(
     }
    }
   } else if(page=="atlas") {
-   AtlasScreen(references, lang, padding, ::back, initialSystem, favoriteIds, ::toggleFavorite) {
+   AtlasScreen(references, lang, padding, ::back, atlasSearch, initialSystem, favoriteIds, ::toggleFavorite) {
     context.openExternal(it)
    }
   } else if(page=="duty" || page=="exam") {
@@ -761,7 +772,7 @@ private val sections=listOf(
   } else if(page=="calculators") {
    Box(Modifier.fillMaxSize(),contentAlignment=Alignment.TopCenter){
    ClinicalCalculators(lang,Modifier.widthIn(max=OrthoUi.ContentWidth).fillMaxSize(),padding,initialId=directTool,
-    favoriteIds=favoriteIds,onFavorite=::toggleFavorite,onDirectBack=::back,libraryItems=calculatorItems,directoryState=calculatorState)
+    favoriteIds=favoriteIds,onFavorite=::toggleFavorite,onDirectBack=::back,libraryItems=calculatorItems,directoryState=calculatorState,comparison=comparison)
    }
   } else if (page == "reading" && article != null) {
    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
@@ -969,6 +980,8 @@ private val sections=listOf(
     item{Text(t("Професійний освітній ресурс. Не є медичним виробом і не призначений для діагностики, лікування, виліковування чи профілактики захворювань. За медичною порадою звертайтеся до кваліфікованого фахівця.","Professional educational resource. Not a medical device; does not diagnose, treat, cure or prevent any medical condition. Consult a qualified healthcare professional for medical advice."),style=MaterialTheme.typography.bodySmall)}
    }
    }
+   }
+  }
    }
   }
  }
