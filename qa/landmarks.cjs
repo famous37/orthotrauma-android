@@ -3,7 +3,7 @@
 const {chromium}=require('playwright-core');
 const assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url');
-const url=pathToFileURL(process.argv[2]||'web/OrthoTrauma-1.3.0-offline.html').href;
+const url=pathToFileURL((require.main===module&&process.argv[2])||'web/OrthoTrauma-1.3.0-offline.html').href;
 async function test(browser,lang,width,height,font,theme){
  const page=await browser.newPage({viewport:{width,height},hasTouch:true,isMobile:true,offline:true});
  const errors=[];
@@ -84,10 +84,12 @@ async function test(browser,lang,width,height,font,theme){
  console.log('PASS',lang,width,height,font,theme,counts);
  await page.close();
 }
-(async()=>{
+async function checkLandmarks(browser){
+ await test(browser,'uk',320,680,130,'light');
+ await test(browser,'en',844,390,100,'dark');
+}
+module.exports=checkLandmarks;
+if(require.main===module)(async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome'});
- try{
-  await test(browser,'uk',320,680,130,'light');
-  await test(browser,'en',844,390,100,'dark');
- }finally{await browser.close()}
+ try{await checkLandmarks(browser)}finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -456,6 +456,7 @@ async function audit(browser,lang,[width,height,font,theme]) {
   try{
     for(const lang of ['uk','en'])for(const size of screens)await audit(browser,lang,size);
     await require('./interface-quick.cjs')(browser);
+    await require('./landmarks.cjs')(browser);
   }
   finally{await browser.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});
