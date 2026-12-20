@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.draw.clip
@@ -1083,7 +1084,7 @@ private fun StudyViewer(painter: Painter, description: String, uk: Boolean, draw
         val compare = if (uk) "Порівняти" else "Compare"
         val firstZoom = remember(drawable) { PictureZoom() }
         val secondZoom = remember(comparison?.drawable) { PictureZoom() }
-        var active by rememberSaveable(drawable) { mutableStateOf(initialMarker) }
+        var active by rememberSaveable(drawable) { mutableIntStateOf(initialMarker) }
         var showLabels by rememberSaveable(drawable) { mutableStateOf(initialMarker >= 0) }
         val selectedPoint = if (showLabels && comparison == null) figure?.markers?.getOrNull(active) else null
         val picture: @Composable (Modifier) -> Unit = { modifier ->

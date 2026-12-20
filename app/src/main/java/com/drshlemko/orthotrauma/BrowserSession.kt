@@ -3,6 +3,7 @@ package com.drshlemko.orthotrauma
 import android.content.Context
 import android.os.Bundle
 import android.webkit.WebView
+import android.view.MotionEvent
 import android.widget.FrameLayout
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -44,8 +45,18 @@ internal class BrowserSession : ViewModel() {
 internal class BrowserFrame(context: Context) : FrameLayout(context) {
     val browser: WebView? get() = getChildAt(0) as? WebView
 
+    // Observe motion on the parent without intercepting the child's clicks,
+    // long presses, selection, scrolling or accessibility actions.
+    var observeMotion: ((WebView, MotionEvent) -> Unit)? = null
+
+    override fun dispatchTouchEvent(event: MotionEvent): Boolean {
+        browser?.let { observeMotion?.invoke(it, event) }
+        return super.dispatchTouchEvent(event)
+    }
+
     fun release(view: WebView, rendererLost: Boolean) {
         if (browser !== view) return
+        observeMotion = null
         removeView(view)
         if (!rendererLost) {
             runCatching { (view.tag as? BrowserLoadState)?.dispose() }

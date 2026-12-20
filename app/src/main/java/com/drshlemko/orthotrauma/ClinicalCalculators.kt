@@ -1,7 +1,7 @@
 package com.drshlemko.orthotrauma
 
 import android.content.Intent
-import android.net.Uri
+import androidx.core.net.toUri
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -509,7 +509,7 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
     }}}
     item{if(caution.isNotEmpty())Text(caution,style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)}
     item{TextButton(onClick={details=!details}){Text(t("Формула та першоджерела","Formula and references"));Spacer(Modifier.width(8.dp));OrthoIcon(if(details)R.drawable.ic_up else R.drawable.ic_down,null,size=OrthoUi.SmallIcon)}}
-    if(details)item{Text(t("Формула","Formula"),style=MaterialTheme.typography.titleMedium);Text(calc.formula,style=MaterialTheme.typography.bodyMedium);Spacer(Modifier.height(8.dp));Text(t("Застосування та обмеження","Use and limitations"),style=MaterialTheme.typography.titleMedium);Text(calc.note.get(lang),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant);Spacer(Modifier.height(8.dp));Text(t("Першоджерела","References"),style=MaterialTheme.typography.titleMedium);calc.sources.forEach{(label,url)->TextButton(onClick={runCatching{context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(url)))}}){Text(label)}}}
+    if(details)item{Text(t("Формула","Formula"),style=MaterialTheme.typography.titleMedium);Text(calc.formula,style=MaterialTheme.typography.bodyMedium);Spacer(Modifier.height(8.dp));Text(t("Застосування та обмеження","Use and limitations"),style=MaterialTheme.typography.titleMedium);Text(calc.note.get(lang),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant);Spacer(Modifier.height(8.dp));Text(t("Першоджерела","References"),style=MaterialTheme.typography.titleMedium);calc.sources.forEach{(label,url)->TextButton(onClick={runCatching{context.startActivity(Intent(Intent.ACTION_VIEW,url.toUri()))}}){Text(label)}}}
     }
    }
   }
@@ -842,14 +842,14 @@ private fun fieldHelp(id:String,i:Int):L?=when(id){
  when(calc.id){
   "iss","niss"->{
    Text(t("AIS за однією редакцією; 0 — немає травми.","AIS from one edition; 0 = no injury."),style=MaterialTheme.typography.bodySmall)
-   TextButton(onClick={runCatching{context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("https://www.aaam.org/ais/about")))}}){Text(t("Довідка AIS (AAAM)","AIS reference (AAAM)"))}
+   TextButton(onClick={runCatching{context.startActivity(Intent(Intent.ACTION_VIEW,"https://www.aaam.org/ais/about".toUri()))}}){Text(t("Довідка AIS (AAAM)","AIS reference (AAAM)"))}
   }
   "DASH","QuickDASH","lefs","caprini"->{
    Text(when(calc.id){"caprini"->t("Перенесіть кількість факторів з форми 2013, включно з нулем.","Enter factor counts from the 2013 form, including zero.");"DASH"->t("Перенесіть бали; мінімум 27 із 30.","Transfer scores; at least 27 of 30.");"QuickDASH"->t("Перенесіть бали; мінімум 10 із 11.","Transfer scores; at least 10 of 11.");else->t("Перенесіть усі 20 балів.","Transfer all 20 scores.")},style=MaterialTheme.typography.bodySmall)
    if(calc.id in setOf("DASH","QuickDASH","lefs"))Text(if(calc.id=="lefs")t("Оцінюється стан сьогодні. Назви пунктів — орієнтири для перенесення балів з оригіналу, а не заміна анкети.","Assess current function today. Topic labels identify scores to transfer from the original form, not a replacement questionnaire.")else t("Оцінюється останній тиждень. Назви пунктів — орієнтири для перенесення балів з офіційної форми, незалежно від того, якою рукою виконується дія.","Assess the past week. Topic labels identify scores from the official form, regardless of which arm performs the activity."),style=MaterialTheme.typography.bodySmall)
    val url=when(calc.id){"caprini"->"https://pmc.ncbi.nlm.nih.gov/articles/PMC6714938/";"lefs"->"https://www.emoryhealthcare.org/-/media/Project/EH/Emory/ui/pdfs/msk-pt-forms/hip-lefs.pdf";"QuickDASH"->"https://dash.iwh.on.ca/sites/dash/files/downloads/quickdash_questionnaire_2010.pdf";else->"https://dash.iwh.on.ca/sites/dash/files/downloads/DASH_questionnaire_2010.pdf"}
-   FilledTonalButton(onClick={runCatching{context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(url))) }},modifier=Modifier.fillMaxWidth()){Text(t("Відкрити анкету та інструкції","Open questionnaire and instructions"))}
-   if(calc.id=="DASH"||calc.id=="QuickDASH"){if(lang=="uk")TextButton(onClick={runCatching{context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("https://dash.iwh.on.ca/translations")))}}){Text("Офіційні переклади IWH")};TextButton(onClick={runCatching{context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("https://dash.iwh.on.ca/scoring-instructions")))}}){Text(t("Офіційні правила підрахунку IWH","Official IWH scoring instructions"))};}
+   FilledTonalButton(onClick={runCatching{context.startActivity(Intent(Intent.ACTION_VIEW,url.toUri())) }},modifier=Modifier.fillMaxWidth()){Text(t("Відкрити анкету та інструкції","Open questionnaire and instructions"))}
+   if(calc.id=="DASH"||calc.id=="QuickDASH"){if(lang=="uk")TextButton(onClick={runCatching{context.startActivity(Intent(Intent.ACTION_VIEW,"https://dash.iwh.on.ca/translations".toUri()))}}){Text("Офіційні переклади IWH")};TextButton(onClick={runCatching{context.startActivity(Intent(Intent.ACTION_VIEW,"https://dash.iwh.on.ca/scoring-instructions".toUri()))}}){Text(t("Офіційні правила підрахунку IWH","Official IWH scoring instructions"))};}
   }
   "gcs"->Text(t("Оберіть найкращу зафіксовану відповідь для кожного компонента. NT — неможливо перевірити, не нуль балів.","Choose the best observed response for each component. NT means not testable, not zero points."),style=MaterialTheme.typography.bodyMedium)
   "lrinec"->Unit

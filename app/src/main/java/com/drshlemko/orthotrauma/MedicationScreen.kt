@@ -91,17 +91,14 @@ internal fun MedicationScreen(navigation: MedicationNavigation, lang: String, pa
                     .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(context)).build()
                 WebView(context).apply {
                     preferSmoothMotion()
+                    android.webkit.CookieManager.getInstance().setAcceptThirdPartyCookies(this, false)
                     reader = this
                     navigation.attach(this)
                     setBackgroundColor(sheetColor)
                     isVerticalScrollBarEnabled = false
                     isSaveEnabled = false
                     settings.apply {
-                        javaScriptEnabled = true
-                        domStorageEnabled = true
-                        allowFileAccess = false
-                        allowContentAccess = false
-                        blockNetworkLoads = true
+                        configureReader(ReaderSource.BUNDLED)
                         textZoom = font
                     }
                     webViewClient = object : WebViewClient() {
@@ -111,8 +108,10 @@ internal fun MedicationScreen(navigation: MedicationNavigation, lang: String, pa
 
                         override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse {
                             val u = request.url
-                            if (u.scheme == "https" && u.authority == MED_HOST && u.path?.startsWith(MED_PATH) == true &&
-                                u.path.orEmpty().removePrefix(MED_PATH) in files) {
+                            if (request.method == "GET" && u.scheme == "https" && u.encodedAuthority == MED_HOST &&
+                                u.encodedPath == u.path && u.path?.startsWith(MED_PATH) == true &&
+                                u.path.orEmpty().removePrefix(MED_PATH) in files &&
+                                (!request.isForMainFrame || u.path == MED_PATH + "index.html")) {
                                 loader.shouldInterceptRequest(u)?.let { return it }
                             }
                             return WebResourceResponse("text/plain", "UTF-8", 403, "Blocked", emptyMap(), null)
@@ -121,9 +120,9 @@ internal fun MedicationScreen(navigation: MedicationNavigation, lang: String, pa
                         override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                             val u = request.url
                             if (!request.isForMainFrame || u.scheme != "https") return true
-                            if (u.authority == MED_HOST) {
+                            if (u.encodedAuthority == MED_HOST) {
                                 if (u.path == "/exit") leave()
-                                return u.path != MED_PATH + "index.html"
+                                return u.encodedPath != MED_PATH + "index.html"
                             }
                             if (request.hasGesture()) open(u.toString())
                             return true

@@ -3,6 +3,8 @@ package com.drshlemko.orthotrauma
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import androidx.core.net.toUri
+import androidx.core.content.edit
 import android.os.Bundle
 import android.webkit.*
 import androidx.webkit.WebViewFeature
@@ -72,7 +74,7 @@ internal const val SITE = "https://www.drshlemko.com/"
 private fun trusted(uri: Uri) = BrowserPolicy.embedded(uri.toString())
 private fun Context.openExternal(url: String) {
  if (!BrowserPolicy.external(url)) return
- val uri = Uri.parse(url)
+ val uri = url.toUri()
  val action = when (uri.scheme) {
   "tel" -> Intent.ACTION_DIAL
   "mailto" -> Intent.ACTION_SENDTO
@@ -81,7 +83,7 @@ private fun Context.openExternal(url: String) {
  runCatching { startActivity(Intent(action, uri)) }
 }
 private fun decodeSaved(raw:String?):List<SavedPage> = runCatching {
- val a=JSONArray(raw?:"[]");(0 until a.length()).map{a.getJSONObject(it)}.map{SavedPage(it.getString("title"),it.getString("url"))}.filter{trusted(Uri.parse(it.url))}.distinctBy { it.url }
+ val a=JSONArray(raw?:"[]");(0 until a.length()).map{a.getJSONObject(it)}.map{SavedPage(it.getString("title"),it.getString("url"))}.filter{trusted(it.url.toUri())}.distinctBy { it.url }
 }.getOrDefault(emptyList())
 private fun encodeSaved(items:List<SavedPage>)=JSONArray().apply{items.forEach{put(JSONObject().put("title",it.title).put("url",it.url))}}.toString()
 class MainActivity:ComponentActivity(){
@@ -234,7 +236,7 @@ private val sections=listOf(
  var calculatorQuery by rememberSaveable { mutableStateOf("") }
  fun storeFavorites(keys: List<String>) {
   favorites = keys
-  prefs.edit().putString("clinical_favorites_v1", JSONArray(favorites).toString()).apply()
+  prefs.edit { putString("clinical_favorites_v1", JSONArray(favorites).toString()) }
  }
  fun toggleFavorite(key: String) {
   pulse()
@@ -269,7 +271,7 @@ private val sections=listOf(
  }
  val readingLayout = page == "reading" || activeTool != null
  var dockVisible by remember(page, immersive, activeTool) { mutableStateOf(true) }
- val webUri = remember(currentUrl) { Uri.parse(currentUrl) }
+ val webUri = remember(currentUrl) { currentUrl.toUri() }
  val webArticle = remember(webUri) { isReadingPath(webUri.path.orEmpty()) }
  val canCollapse = readingLayout || (page=="web" && webArticle && browserError==null)
  val barMode = barMode(immersive, canCollapse, dockVisible, moreMenu)
@@ -326,7 +328,7 @@ private val sections=listOf(
   val now=System.currentTimeMillis()
   if(!manual && (!autoUpdates || !updateCheckDue(now,prefs.getLong("last_update_check",0L)))) return
   // Record attempts, including network failures, to avoid repeated automatic requests.
-  prefs.edit().putLong("last_update_check",now).apply()
+  prefs.edit { putLong("last_update_check",now) }
   status="checking"
   val job=scope.launch {
    try {
@@ -449,10 +451,10 @@ private val sections=listOf(
  BackHandler(page!="home" || full || customView!=null || query.isNotEmpty()) { back() }
  fun storeBookmarks(pages: List<SavedPage>) {
   saved=pages
-  prefs.edit().putString("web_bookmarks",encodeSaved(saved)).apply()
+  prefs.edit { putString("web_bookmarks",encodeSaved(saved)) }
  }
  fun togglePage(url: String, title: String) {
-  if(!trusted(Uri.parse(url)))return
+  if(!trusted(url.toUri()))return
   storeBookmarks(if(saved.any{it.url==url})saved.filterNot{it.url==url} else listOf(SavedPage(title,url))+saved)
  }
  fun bookmark()=togglePage(currentUrl,currentTitle)
@@ -489,7 +491,7 @@ private val sections=listOf(
     history=emptyList()
     browserSession.discard()
     currentUrl=SITE;request=SITE;currentTitle="OrthoTrauma";browserError=null;serial++
-    prefs.edit().remove("web_history").apply()
+    prefs.edit { remove("web_history") }
     clearHistoryDialog=false
    }){Text(t("Очистити","Clear"),color=colors.error)}},
    dismissButton={TextButton(onClick={clearHistoryDialog=false}){Text(t("Скасувати","Cancel"))}}
@@ -544,7 +546,7 @@ private val sections=listOf(
       Spacer(Modifier.width(8.dp))
       FloatingPanel(chrome) {
        Row(verticalAlignment=Alignment.CenterVertically) {
-        TextButton(onClick={pulse();mode=if(lang=="uk")"en" else "uk";prefs.edit().putString("language",mode).apply()},
+        TextButton(onClick={pulse();mode=if(lang=="uk")"en" else "uk";prefs.edit { putString("language",mode) }},
           contentPadding=PaddingValues(0.dp),modifier=Modifier.size(48.dp)
            .semantics{contentDescription=if(lang=="uk")"Switch to English" else "Перемкнути українською"}) {
          Text(if(lang=="uk")"UA" else "EN",fontSize=minOf(15f,20f/fontScale).sp,fontWeight=FontWeight.Bold,maxLines=1)
@@ -573,7 +575,7 @@ private val sections=listOf(
           }
           DropdownMenuItem(text={Text(if(dark)t("Світла тема","Light theme") else t("Темна тема","Dark theme"))},
            leadingIcon={OrthoIcon(if(dark)R.drawable.ic_sun else R.drawable.ic_moon,null)},
-           onClick={moreMenu=false;theme=if(dark)"light" else "dark";prefs.edit().putString("theme",theme).apply()})
+           onClick={moreMenu=false;theme=if(dark)"light" else "dark";prefs.edit { putString("theme",theme) }})
           DropdownMenuItem(text={Text(t("Налаштування","Settings"))},
            leadingIcon={OrthoIcon(R.drawable.nav_bottom_settings,null)},
            onClick={moreMenu=false;keyboard?.hide();if(page!="settings"){settingsOrigin=page;page="settings"}})
@@ -689,19 +691,14 @@ private val sections=listOf(
      isSaveEnabled=false
      setBackgroundColor(bg.toArgb())
      isVerticalScrollBarEnabled=false
-     settings.javaScriptEnabled=true
-     settings.domStorageEnabled=true
-     settings.allowFileAccess=false;settings.allowContentAccess=false
-     settings.mixedContentMode=WebSettings.MIXED_CONTENT_NEVER_ALLOW
-     settings.setSupportMultipleWindows(false)
-     settings.javaScriptCanOpenWindowsAutomatically=false
+     settings.configureReader(ReaderSource.TRUSTED_HTTPS)
      settings.setSupportZoom(true)
      settings.useWideViewPort=true
      settings.builtInZoomControls=true;settings.displayZoomControls=false;settings.textZoom=fontPercent;settings.standardFontFamily="sans-serif";settings.sansSerifFontFamily="sans-serif"
      settings.cacheMode=WebSettings.LOAD_DEFAULT
      val motion=WebDockMotion(resources.displayMetrics.density)
-     var articlePage=isReadingPath(Uri.parse(currentUrl).path.orEmpty())
-     setOnTouchListener{v,event->
+     var articlePage=isReadingPath(currentUrl.toUri().path.orEmpty())
+     frame.observeMotion = { v, event ->
       if (!articlePage || web !== v || full || moreMenu || event.pointerCount>1 ||
           event.actionMasked==MotionEvent.ACTION_CANCEL) {
        motion.reset()
@@ -710,7 +707,6 @@ private val sections=listOf(
        MotionEvent.ACTION_MOVE, MotionEvent.ACTION_UP ->
         motion.move(event.x,event.y,v.canScrollVertically(1))?.let { dockVisible=it }
       }
-      false
      }
      val scrollAction = WebScrollAction(this) { visible ->
       if (web === this) webScrolled = visible
@@ -759,7 +755,7 @@ private val sections=listOf(
        if(!BrowserPolicy.embedded(url)) {
         view.stopLoading();browserError="blocked";progress=100;dockVisible=true;return
        }
-       articlePage=isReadingPath(Uri.parse(url).path.orEmpty())
+       articlePage=isReadingPath(url.toUri().path.orEmpty())
        currentUrl=url;request=url;browserError=null;progress=0;dockVisible=true;motion.reset()
       }
       override fun onPageFinished(view:WebView,url:String){
@@ -768,15 +764,15 @@ private val sections=listOf(
        if(browserError==null){
         currentTitle=view.title?.takeIf{it.isNotBlank()}?.take(256)?:url
         history=(listOf(SavedPage(currentTitle,url))+history.filterNot{it.url==url}).take(100)
-        prefs.edit().putString("web_history",encodeSaved(history)).apply()
+        prefs.edit { putString("web_history",encodeSaved(history)) }
        }
       }
       override fun doUpdateVisitedHistory(view:WebView,url:String,isReload:Boolean){
        if(web!==view)return
        canForward=view.canGoForward()
        if(BrowserPolicy.embedded(url)){
-        if(Uri.parse(currentUrl).path!=Uri.parse(url).path){
-         articlePage=isReadingPath(Uri.parse(url).path.orEmpty())
+        if(currentUrl.toUri().path!=url.toUri().path){
+         articlePage=isReadingPath(url.toUri().path.orEmpty())
          motion.reset();dockVisible=true
         }
         currentUrl=url;request=url
@@ -804,7 +800,7 @@ private val sections=listOf(
       }
      }
      setDownloadListener{url,_,_,_,_->
-      if(web===this && url!=null && Uri.parse(url).scheme=="https" && BrowserPolicy.external(url))externalLink=url
+      if(web===this && url!=null && url.toUri().scheme=="https" && BrowserPolicy.external(url))externalLink=url
      }
      webScrolled=false
      web=this
@@ -818,7 +814,7 @@ private val sections=listOf(
      val newNavigation=state.serial!=serial
      if(earlyWebInsets && state.clearance!=clearance){
       state.install(v,clearance)
-      if(!newNavigation && isOwnWebOrigin(Uri.parse(v.url.orEmpty()).scheme,Uri.parse(v.url.orEmpty()).host)){
+      if(!newNavigation && isOwnWebOrigin(v.url.orEmpty().toUri().scheme,v.url.orEmpty().toUri().host)){
        v.evaluateJavascript(clearance.script(),null)
       }
      }
@@ -1120,7 +1116,7 @@ private val sections=listOf(
      OrthoListRow(section?.icon ?: R.drawable.nav_web,title,accessory={
       ChromeIcon(R.drawable.ic_close,t("Видалити","Remove")+" · "+title){
        history=history.filterNot{it.url==s.url}
-       prefs.edit().putString("web_history",encodeSaved(history)).apply()
+       prefs.edit { putString("web_history",encodeSaved(history)) }
       }
      }){open(s.url)}
     }
@@ -1130,7 +1126,7 @@ private val sections=listOf(
      ThemeChoices(lang=="uk", theme, dark) { selected ->
       if (theme!=selected) {
        theme=selected
-       prefs.edit().putString("theme",selected).apply()
+       prefs.edit { putString("theme",selected) }
       }
      }
     }
@@ -1138,7 +1134,7 @@ private val sections=listOf(
      TextScaleControls(lang=="uk",fontPercent) { size ->
       if (fontPercent!=size) {
        fontPercent=size
-       prefs.edit().putInt("font_percent",size).apply()
+       prefs.edit { putInt("font_percent",size) }
       }
      }
     }
@@ -1170,7 +1166,7 @@ private val sections=listOf(
        }
        Switch(checked=autoUpdates,onCheckedChange={enabled->
         autoUpdates=enabled
-        prefs.edit().putBoolean("updates_enabled",enabled).apply()
+        prefs.edit { putBoolean("updates_enabled",enabled) }
         if(!enabled && autoJob?.isActive==true){autoJob?.cancel();status="idle"}
        },modifier=Modifier.semantics{contentDescription=t("Автоматична перевірка оновлень","Automatic update checks")})
       }
