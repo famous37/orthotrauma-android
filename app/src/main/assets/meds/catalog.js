@@ -10781,7 +10781,8 @@ globalThis.medCatalog={
      "https://jbji.copernicus.org/articles/8/29/2023/"
     ]
    ],
-   "minMonths": 216
+   "minMonths": 216,
+   "keywords": "гарячий суглоб набряк гарячка біль при русі hot swollen joint fever"
   },
   {
    "id": "nsti",
@@ -12196,7 +12197,7 @@ globalThis.medCatalog={
     "Дорослі після травми, операції чи відновлення кровоплину. Особливий ризик при переломі великогомілкової кістки та розчавленні.",
     "Adults after trauma, surgery or reperfusion. Be particularly vigilant after tibial fracture or crush injury."
    ],
-   "keywords": "ACS compartment syndrome fasciotomy pressure delta ΔP ICP passive stretch ischaemia ischemia crush compartmental leg tibia forearm компартмент синдром компартмент-синдром фасціальний футляр фасціотомія декомпресія ішемія тиск ложе гомілка передпліччя",
+   "keywords": "ACS compartment syndrome fasciotomy pressure delta ΔP ICP passive stretch ischaemia ischemia crush compartmental leg tibia forearm компартмент синдром компартмент-синдром фасціальний футляр фасціотомія декомпресія ішемія тиск ложе гомілка передпліччя непропорційний біль посилення болю пасивне розтягнення тугий гіпс напруження м’язів pain out of proportion passive stretch tight cast",
    "alert": [
     "Біль, непропорційний травмі, його посилення при пасивному розтягненні чи зростання потреби в анальгетиках вимагають негайного огляду хірурга. Пульс може зберігатися. За переконливої клінічної картини негайно виконайте фасціотомію, не чекаючи вимірювання тиску.",
     "Disproportionate pain, pain with passive stretch or escalating analgesic requirements demand immediate surgical review. Pulses may persist. A clear acute clinical diagnosis requires fasciotomy now, without waiting for pressure measurements."
@@ -12262,7 +12263,7 @@ globalThis.medCatalog={
     "Дорослі з переломом, вивихом чи травмою м’яких тканин і підозрою на ушкодження артерії.",
     "Adults with suspected arterial injury after fracture, dislocation or soft-tissue trauma."
    ],
-   "keywords": "vascular trauma arterial injury limb ischaemia ischemia tourniquet shunt revascularisation revascularization reperfusion CTA ABI popliteal graft arterial repair турнікет ішемія судинна травма артерії кінцівок КТА ангіографія шунт шунтування реваскуляризація реперфузія",
+   "keywords": "vascular trauma arterial injury limb ischaemia ischemia tourniquet shunt revascularisation revascularization reperfusion CTA ABI popliteal graft arterial repair турнікет ішемія судинна травма артерії кінцівок КТА ангіографія шунт шунтування реваскуляризація реперфузія холодна стопа бліда нога відсутній пульс кровотеча пульсуюча гематома cold foot pale limb absent pulse bleeding expanding haematoma hematoma",
    "alert": [
     "Шок із неконтрольованою кровотечею потребує одночасної реанімації й операції. При загрозі кінцівці відновлюйте кровоплин негайно. Орієнтир BOASt — розпочати реваскуляризацію в межах 1 год після прибуття до лікарні. Безпечного часу ішемії немає.",
     "Shock with uncontrolled bleeding requires simultaneous resuscitation and surgery. Restore flow immediately in a threatened limb. BOASt targets initiation of revascularisation within 1 h of hospital arrival. No duration of ischaemia is safe."
@@ -12332,7 +12333,7 @@ globalThis.medCatalog={
     "Дорослі з тибіофеморальним вивихом або підозрою на самовільне вправлення. Значний набряк і груба нестабільність після епізоду деформації важливі навіть за нормальної осі на знімку.",
     "Adults with tibiofemoral dislocation or suspected spontaneous reduction. Marked swelling and gross instability after transient deformity matter even with normal radiographic alignment."
    ],
-   "keywords": "knee dislocation tibiofemoral MLKI KD multiligament ligament popliteal artery peroneal nerve foot drop ABI ABPI CTA вивих коліна гомілки колінного суглоба зв’язки ушкодження кількох зв’язок підколінна артерія малогомілковий нерв КПІ КТА",
+   "keywords": "knee dislocation tibiofemoral MLKI KD multiligament ligament popliteal artery peroneal nerve foot drop ABI ABPI CTA вивих коліна гомілки колінного суглоба зв’язки ушкодження кількох зв’язок підколінна артерія малогомілковий нерв КПІ КТА нестабільне коліно звих коліна деформація після вправлення зміщення unstable knee popliteal injury spontaneous reduction",
    "alert": [
     "Негайно вправте вивих. Навіть тепла стопа зі збереженим пульсом не виключає ушкодження підколінної артерії або відстроченого тромбозу. Зникнення пульсу, похолодання стопи чи новий неврологічний дефіцит вимагають негайного огляду хірурга.",
     "Reduce a persisting dislocation immediately. A warm foot with palpable pulses cannot exclude popliteal injury or delayed thrombosis. Pulse loss, a cool foot or a new neurological deficit requires immediate surgical review."
@@ -12411,7 +12412,7 @@ globalThis.medCatalog={
   {
    "id": "bite-hand",
    "minMonths": 216,
-   "keywords": "укушена рана укус кисті людини кота собаки зуб кулак human cat dog animal bite hand fight bite clenched fist Eikenella Pasteurella MCP п’ястково-фаланговий правець сказ tetanus rabies",
+   "keywords": "укушена рана укус кисті людини кота собаки зуб кулак human cat dog animal bite hand fight bite clenched fist Eikenella Pasteurella MCP п’ястково-фаланговий правець сказ tetanus rabies рана після бійки кулак зуби подряпина котячий укус собаки cat dog bite fight wound over knuckle",
    "title": [
     "Укуси кисті · людина, кіт, собака",
     "Hand bites · human, cat and dog"
@@ -12482,7 +12483,7 @@ globalThis.medCatalog={
   {
    "id": "flexor-sheath",
    "minMonths": 216,
-   "keywords": "кисть палець згинач інфекція сухожилкова піхва гнійний тендовагініт теносиновіт Канавела Канавеля Kanavel pyogenic flexor sheath infection PFT hand finger",
+   "keywords": "кисть палець згинач інфекція сухожилкова піхва гнійний тендовагініт теносиновіт Канавела Канавеля Kanavel pyogenic flexor sheath infection PFT hand finger набряк пальця біль при пасивному розгинанні веретеноподібний зігнутий палець swollen finger painful passive extension fusiform swelling",
    "title": [
     "Гнійний теносиновіт згиначів пальця",
     "Pyogenic flexor tenosynovitis"
@@ -12548,7 +12549,7 @@ globalThis.medCatalog={
   {
    "id": "flexor-tendon",
    "minMonths": 216,
-   "keywords": "кисть пальці палець згинач сухожилок сухожилля поріз рана розрив шов FDP FDS DIP PIP flexor tendon laceration repair volar zone II hand finger",
+   "keywords": "кисть пальці палець згинач сухожилок сухожилля поріз рана розрив шов FDP FDS DIP PIP flexor tendon laceration repair volar zone II hand finger не згинається палець не може зігнути палець поріз долоні cannot flex finger palm cut",
    "title": [
     "Відкрите ушкодження сухожилків згиначів",
     "Open flexor tendon injury"
@@ -12630,7 +12631,7 @@ globalThis.medCatalog={
     "Перелом проксимального відділу стегна",
     "Hip fracture · older adults"
    ],
-   "keywords": "старший вік ортогеріатрія шийка стегна перелом шийки стегнової кістки вертлюговий остеосинтез ендопротезування кульшовий суглоб прихований перелом МРТ рентген рентґен пулюївський hip fracture fragility neck of femur NOF extracapsular intracapsular occult trochanteric THA DHS CMN orthogeriatrics",
+   "keywords": "старший вік ортогеріатрія шийка стегна перелом шийки стегнової кістки вертлюговий остеосинтез ендопротезування кульшовий суглоб прихований перелом МРТ рентген рентґен пулюївський hip fracture fragility neck of femur NOF extracapsular intracapsular occult trochanteric THA DHS CMN orthogeriatrics біль у пахвині в паху кульшовому суглобі після падіння не може стати на ногу коротша нога негативний знімок groin hip pain after fall unable to bear weight negative xray",
    "scope": [
     "Літні люди після низькоенергетичної травми. Запишіть, як людина ходила, обслуговувала себе та спілкувалася до падіння.",
     "Older adults after low-energy trauma. Record walking ability, independence and cognition before the fall."
@@ -12700,7 +12701,7 @@ globalThis.medCatalog={
     "Післяопераційний делірій",
     "Postoperative delirium"
    ],
-   "keywords": "делірій деліріум сплутаність свідомости свідомості сонливість збудження дезорієнтація деменція галюцинації ортогеріатрія 4AT CAM ICU ICDSC confusion cognition dementia agitation sleepy hypoactive hyperactive",
+   "keywords": "делірій деліріум сплутаність свідомости свідомості сонливість збудження дезорієнтація деменція галюцинації ортогеріатрія 4AT CAM ICU ICDSC confusion cognition dementia agitation sleepy hypoactive hyperactive сплутаність свідомості дезорієнтація сонливість збудження галюцинації confusion agitation disorientation drowsiness",
    "scope": [
     "Дорослі в ортопедичному відділенні. Особливо високий ризик за перелому стегна, деменції, тяжкого стану або віку ≥65 років.",
     "Adults on an orthopaedic ward. Hip fracture, dementia, severe illness or age ≥65 years increases risk."
@@ -12770,7 +12771,7 @@ globalThis.medCatalog={
     "Закреп на тлі опіоїдів",
     "Opioid-induced constipation"
    ],
-   "keywords": "закреп запор опіоїд морфін оксикодон трамадол випорожнення каловий завал парез кишківника кишкова непрохідність проносні послаблювальні OIC constipation laxatives PAMORA ileus faecal impaction fecal impaction",
+   "keywords": "закреп запор опіоїд морфін оксикодон трамадол випорожнення каловий завал парез кишківника кишкова непрохідність проносні послаблювальні OIC constipation laxatives PAMORA ileus faecal impaction fecal impaction немає випорожнень затримка калу no bowel movement constipation",
    "scope": [
     "Дорослі після ортопедичної операції, які отримують опіоїди. Схеми для пацієнтів, яким дозволено приймати ліки через рот і які безпечно ковтають.",
     "Adults receiving opioids after orthopaedic surgery. Oral regimens require safe swallowing and permission to take oral medicines."
@@ -12841,7 +12842,7 @@ globalThis.medCatalog={
   {
    "id": "dvt-workup",
    "minMonths": 216,
-   "keywords": "ВТЕ ТГВ ТЕЛА венозний тромбоз тромбоемболія антикоагуляція VTE DVT PE venous thrombosis pulmonary embolism anticoagulation Wells D-dimer duplex ultrasound D-димер Д-димер УЗД компресія набряк флегмазія phlegmasia",
+   "keywords": "ВТЕ ТГВ ТЕЛА венозний тромбоз тромбоемболія антикоагуляція VTE DVT PE venous thrombosis pulmonary embolism anticoagulation Wells D-dimer duplex ultrasound D-димер Д-димер УЗД компресія набряк флегмазія phlegmasia набряк литки гомілки ноги однобічний біль у литці calf pain swollen leg swelling unilateral",
    "title": [
     "Підозра на тромбоз глибоких вен ноги",
     "Suspected lower limb DVT"
@@ -12923,7 +12924,7 @@ globalThis.medCatalog={
   {
    "id": "pe-workup",
    "minMonths": 216,
-   "keywords": "ВТЕ ТГВ ТЕЛА венозний тромбоз тромбоемболія антикоагуляція VTE DVT PE venous thrombosis pulmonary embolism anticoagulation задишка емболія легеневої артерії гіпоксемія шок Wells D-димер КТ-ангіографія CTPA VQ D-dimer PERT shock thrombolysis тромболізис",
+   "keywords": "ВТЕ ТГВ ТЕЛА венозний тромбоз тромбоемболія антикоагуляція VTE DVT PE venous thrombosis pulmonary embolism anticoagulation задишка емболія легеневої артерії гіпоксемія шок Wells D-димер КТ-ангіографія CTPA VQ D-dimer PERT shock thrombolysis тромболізис задишка біль у грудях кровохаркання синкопе тахікардія гіпоксія бракує повітря dyspnea dyspnoea shortness of breath chest pain haemoptysis hemoptysis syncope",
    "title": [
     "Підозра на ТЕЛА після травми чи операції",
     "Suspected PE after trauma or surgery"
@@ -13098,7 +13099,7 @@ globalThis.medCatalog={
     "Дорослі з гострим артритом нативного суглоба. Для протезованого суглоба застосуйте окремий протокол.",
     "Adults with acute arthritis in a native joint. Use the separate pathway for a prosthetic joint."
    ],
-   "keywords": "подагра подагричний артрит кристали моноартрит сечова кислота пункція gout acute arthritis podagra monoarthritis arthrocentesis crystals",
+   "keywords": "подагра подагричний артрит кристали моноартрит сечова кислота пункція gout acute arthritis podagra monoarthritis arthrocentesis crystals гарячий суглоб набряк почервоніння біль великий палець стопи red hot swollen joint big toe pain",
    "alert": [
     "Насамперед виключіть септичний артрит. Кристали уратів або відсутність гарячки не виключають інфекції. При підозрі на інфекцію потрібна невідкладна допомога. Не вводьте стероїд у суглоб.",
     "Exclude septic arthritis first. Urate crystals or absence of fever cannot rule out infection. Suspected infection needs emergency assessment. Withhold intra-articular steroids."
@@ -13240,7 +13241,7 @@ globalThis.medCatalog={
     "Дорослі з болем у коліні під час навантаження. Мета лікування — відновлення ходьби й повсякденної активности.",
     "Adults with activity-related knee pain. Aim to restore walking and daily function."
    ],
-   "keywords": "гонартроз артроз остеоартроз коліна колінного суглоба коліно ендопротезування ін’єкції knee OA osteoarthritis gonarthrosis arthroplasty TKA",
+   "keywords": "гонартроз артроз остеоартроз коліна колінного суглоба коліно ендопротезування ін’єкції knee OA osteoarthritis gonarthrosis arthroplasty TKA біль у коліні при ходьбі рух скутість knee pain stiffness walking",
    "alert": [
     "Раптово гаряче набрякле коліно потребує термінового виключення інфекції. За підозри на інфекцію не вводьте стероїд. Недавня травма або швидка деформація потребують окремого обстеження.",
     "An acutely hot swollen knee requires urgent assessment for infection. Withhold steroid injection if infection is suspected. Evaluate recent trauma or rapidly progressive deformity separately."
@@ -13380,7 +13381,7 @@ globalThis.medCatalog={
     "Postoperative nausea and vomiting"
    ],
    "minMonths": 216,
-   "keywords": "післяопераційне блювання антиеметики ПОНБ профілактика апфель апфеля PONV Apfel rescue nausea vomiting prophylaxis",
+   "keywords": "післяопераційне блювання антиеметики ПОНБ профілактика апфель апфеля PONV Apfel rescue nausea vomiting prophylaxis нудить блювота після наркозу блювання після операції sick after anaesthesia postoperative emesis",
    "scope": [
     "Дорослі. Оцініть ризик перед операцією та перевірте попередні дози перед лікуванням у палаті пробудження.",
     "Adults. Assess risk before surgery and check previous doses before rescue in recovery."

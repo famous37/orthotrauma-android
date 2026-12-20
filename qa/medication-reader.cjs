@@ -71,7 +71,11 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   await l('a[href="#meds/d/rivaroxaban/vte-treatment"]').tap();
   await l('.rx-jump').tap();
   assert.equal(await l('.rx-ref').count(),1);
-  assert.ok((await l('.rx-panel').last().textContent()).includes('21'));
+  const treatment=await l('section.rx-panel:has(.rx-ref)').textContent();
+  assert.match(treatment,/1–21/);
+  assert.match(treatment,/15 (мг|mg)/);
+  assert.match(treatment,/20 (мг|mg)/);
+  assert.doesNotMatch(treatment,/10 (мг|mg)/);
   await captureOrtho('treatment');
   await l('.rx-back').tap();
   await l('.rx-actions a[href="#meds/ortho"]').tap();
@@ -139,7 +143,7 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   if(!native){
    await l('#nav a[href="#home"]').tap();
    const q=l('main[data-view=home] input[type=search]');
-   for(const [term,path] of [['діабетична стопа','diabetes'],['glucagon','d/glucagon'],['DFO','p/dfo'],['Шарко','p/charcot'],['апфель','t/apfel'],['Wells DVT','t/wells-dvt'],['aprepitant','d/aprepitant'],['ортоПЕДІЯ','ortho'],['Wells PE','t/wells-pe']]){
+   for(const [term,path] of [['діабетична стопа','diabetes'],['glucagon','d/glucagon'],['DFO','p/dfo'],['Шарко','p/charcot'],['апфель','t/apfel'],['Wells DVT','t/wells-dvt'],['aprepitant','d/aprepitant'],['ортоПЕДІЯ','ortho'],['задишка','p/pe-workup'],['cold foot','p/arterial-injury'],['Wells PE','t/wells-pe']]){
     await q.fill(term);
     assert.ok(await l('.results a[href="#meds/'+path+'"]').isVisible(),term);
    }

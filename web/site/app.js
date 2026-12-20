@@ -566,13 +566,16 @@ const clinicalTools=[
  ['dfi','ic_ankle','DFI IWGDF IDSA ступінь інфекції діабетична стопа інфекція тяжкість класифікація diabetic foot infection grade SIRS'],
  ['ulcer','ic_score','виразка площа рани діабетична стопа динаміка загоєння ulcer area wound area diabetic foot healing progress']
 ];
-const medIndex=[
+// The independent article reader can run without the pharmacy bundle.
+const toolNames=typeof globalThis.RxTools==='function'?
+ [0,1].map(i=>new Map(RxTools((...pair)=>pair[i]).map(([id,name])=>[id,name]))):[];
+const medIndex=globalThis.medCatalog?[
  catalogEntry('hub',orthoPath,['Ортопедія і травма','Orthopaedics & trauma','ортопедія','травма','травматологія','orthopaedics','orthopedics','ortho','trauma'],
   normalize('Ортопедія і травма травматологія ортопедія та травматологія невідкладна допомога операція операційна відділення чергування стаціонар переломи протоколи orthopaedics orthopedics orthopaedic orthopedic trauma ortho emergency emergencies surgery ward care on call inpatient fractures protocols')),
  catalogEntry('hub',diabetesPath,['Діабет і стопа','Diabetes & foot care','діабетична стопа','діабет','цукровий діабет','diabetic foot','diabetes','цд'],
   normalize('Діабет і стопа Diabetes & foot care діабетична стопа діабетичної стопи цукровий діабет diabetic foot diabetes цд iwgdf')),
- ...clinicalTools.map(([id,icon,aliases])=>{
-  const titles=[0,1].map(i=>RxTools((...pair)=>pair[i]).find(x=>x[0]===id)[1]);
+ ...clinicalTools.filter(([id])=>toolNames.length===2&&toolNames.every(m=>m.has(id))).map(([id,icon,aliases])=>{
+  const titles=toolNames.map(m=>m.get(id));
   return {...catalogEntry('rx-tool','meds/t/'+id,[...titles,id,...aliases.split(' ').filter(a=>/^[A-ZА-ЯІЇЄ]{2,}$/.test(a))],normalize([...titles,id,aliases,'шкала score'].join(' '))),titles,icon};
  }),
  ...['protocols','drugs'].flatMap(kind=>(globalThis.medCatalog?.[kind]||[]).map(item=>{
@@ -580,7 +583,7 @@ const medIndex=[
   const key='meds/'+(item.title?'p/':'d/')+item.id;
   return {...catalogEntry(kind,key,[...titles,item.id],normalize([...titles,item.id,item.keywords||''].join(' '))),titles};
  }))
-];
+]:[];
 function medicationRow(item){
  if(item.key===orthoPath)return row(t('Ортопедія і травма','Orthopaedics & trauma'),
   t('Невідкладна допомога, операція, відділення','Emergencies, surgery and ward care'),'#'+orthoPath,'ic_bone');
@@ -608,7 +611,7 @@ function home(m){
    primaryRow(t('Клінічні калькулятори','Clinical calculators'),t('Шкали, індекси й розрахунки','Scores, indices and calculations'),'#calculators','nav_calc'),
    primaryRow(t('Статті','Articles'),t('Техніка операцій і реабілітація','Surgical techniques and rehabilitation'),'#library','ic_library')));
   body.append(row(t('Медикаменти','Medications'),t('Дози, протоколи й розрахунки','Doses, protocols and calculations'),'#meds','nav_bottom_meds'));
-  body.append(medicationRow(medIndex[0]),medicationRow(medIndex[1]));
+  if(medIndex.length)body.append(medicationRow(medIndex[0]),medicationRow(medIndex[1]));
   quickHome(body);
   const shortcuts=saved.filter(key=>byResource.has(key));
   if(shortcuts.length){
