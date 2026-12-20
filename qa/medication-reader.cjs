@@ -38,6 +38,14 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   };
   await l('.rx-row').first().waitFor();
   assert.equal(await l('.rx-row').count(),152);
+  async function checkSearchClear(count){
+   const search=l('.rx input[type=search]');
+   for(const [value,expected] of [['%',0],['   ',count],['///',0],['',count]]){
+    await search.fill(value);
+    await expectCount('.rx-row',expected);
+   }
+  }
+  await checkSearchClear(152);
   // Test actual deep links, radio labels, input reset, translated search and context isolation.
   const captureOrtho=async name=>{
    if(!native&&require('node:fs').existsSync('review'))
@@ -220,6 +228,7 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
   await l('.rx-tabs a[href="#meds/protocols"]').tap();
   // Both tabs have a diabetes option. Wait for the protocol filter to replace the drug filter.
   await l('.rx-tabs a[aria-current=page][href="#meds/protocols"]').waitFor();
+  await checkSearchClear(86);
   await l('select[name=group]').selectOption('diabetes');
   assert.equal(await l('.rx-row').count(),11);
   await l('.rx input[type=search]').fill('шарко');

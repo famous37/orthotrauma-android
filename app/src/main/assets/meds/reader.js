@@ -949,10 +949,12 @@ globalThis.MedicationReader=(()=>{
   function update(){
    const onlySaved=!!state[savedKey];
    fav.setAttribute('aria-pressed',String(onlySaved));
-   launch.hidden=!!(onlySaved||group.value||query.value.trim());
-   const token=norm(query.value),words=token.split(' ').filter(Boolean);
+   const search=query.value.trim();
+   launch.hidden=!!(onlySaved||group.value||search);
+   const token=norm(search),words=token.split(' ').filter(Boolean);
    const exact=[],prefix=[],rest=[];
-   for(const item of entries){
+   // A symbols-only query is not the same as clearing the search box.
+   for(const item of search&&!token?[]:entries){
     if(onlySaved&&!pins.has((protocolList?'p/':'d/')+item.id))continue;
     if(group.value&&!(protocolList?categories[group.value].includes(item.id):group.value===item.group))continue;
     if(!token){rest.push(item);continue}

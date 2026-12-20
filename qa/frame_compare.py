@@ -121,7 +121,7 @@ def compare():
     from reader_display import bounds as cutout
     camera=cutout()
     density=int(shell("wm","density").split()[-1])/160
-    for label,folder in [('154','previous'),('155','candidate')]:
+    for label,folder in [('154','previous'),('156','candidate')]:
         apk,=Path(folder).glob('*.apk')
         assert b'Success' in adb('install','-r',str(apk))
         for search,title in [('enoxaparin','Еноксапарин'),('amisulpride','Амісульприд в/в'),
@@ -129,14 +129,14 @@ def compare():
             name=label+'-'+search
             nodes=medication(search,title,name)
             positions=json.loads((OUT/(name+'-position.json')).read_text())
-            if label=='155':
+            if label=='156':
                 for x,y,r,b in positions.values():
                     assert min(r-x,b-y)>=48*density-1,positions
                     assert y>=camera[3] or x>=camera[2] or r<=camera[0],(camera,positions)
                     assert y<=max(0,camera[3]-56*density)+12*density,(camera,positions)
             if search=='enoxaparin':
                 profile(name,nodes)
-                if label=='155': trace(nodes)
+                if label=='156': trace(nodes)
     print('PASS paired medication scroll comparison, identical display profile and camera bounds',flush=True)
 
 if __name__=='__main__':
