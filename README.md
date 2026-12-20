@@ -1,6 +1,14 @@
 # OrthoTrauma — Clinical Reference
 
-## Після збірки 153 · Розрахунки у статтях / In-article calculations
+## OrthoTrauma Test · 1.3.0-internal.25 (154)
+
+[Підписаний APK у ZIP / Signed APK in ZIP](https://github.com/famous37/orthotrauma-android/actions/runs/50675836026/artifacts/17386047343) · [Перевірки / Build and tests](https://github.com/famous37/orthotrauma-android/actions/runs/50675836026) · [Сертифікат і контрольна сума / Certificate and checksum](docs/article-calculators.md#android-154)
+
+Розпакуйте ZIP і встановіть APK поверх OrthoTrauma Test 153. Розрахунки доступні в статтях українською й англійською без підключення до мережі.
+
+Extract the ZIP and install the APK over OrthoTrauma Test 153. The Ukrainian and English in-article calculators work offline.
+
+## Розрахунки у статтях / In-article calculations
 
 [Інструменти, межі застосування й перевірка / Tools, scope and verification](docs/article-calculators.md)
 

@@ -73,3 +73,18 @@ SHA-256 of `OrthoTrauma-1.3.0-offline.html`
 
 The clinical rules and chart coordinates are shared through Kotlin and Kotlin/JS. Android and Web present the same values with locale-specific decimal separators. The existing signed 153 artifact predates this work. No new release or deployment to the public site is implied.
 
+## Android 154
+
+[OrthoTrauma Test 1.3.0-internal.25](https://github.com/famous37/orthotrauma-android/actions/runs/50675836026/artifacts/17386047343) · [Вихідний код / Source](https://github.com/famous37/orthotrauma-android/commit/880d1cc68e07c71b12aedc5de0691a372ff8a0b6) · [GitHub Actions](https://github.com/famous37/orthotrauma-android/actions/runs/50675836026)
+
+| Перевірка / Check | Результат / Result |
+|---|---|
+| Package | `com.drshlemko.orthotrauma.internal` |
+| [Android tests and Lint](https://github.com/famous37/orthotrauma-android/actions/runs/50675836026/job/156370159826) | 131/131 PASS · No lint issues |
+| [Upgrade and offline reader](https://github.com/famous37/orthotrauma-android/actions/runs/50675836026/job/156371910991) | PASS · Android 15, 153 → 154, UA/EN navigation, diagrams, zoom, local WebView |
+| [Offline article calculator](https://github.com/famous37/orthotrauma-android/actions/runs/50675836026/job/156371910970) | PASS · Android 15, signed APK, ketamine IV, reset and paediatric timing in EN light and UA dark |
+| Android signing | v2 + v3 · Same signing certificate as internal.24 (153) |
+| Certificate SHA-256 | `5de203fe3edd88344108d5889698418a588648f87bb8379c301f4c29619b4c6e` |
+| APK SHA-256 | `d5436861b3a1243ba104ec093714de5df008cead7ffb9b79aacd9ea558e5ab3b` |
+
+Розпакуйте архів і перевіряйте контрольну суму самого APK. / Verify the extracted APK. GitHub Actions retains the ZIP for a limited time.
