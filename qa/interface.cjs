@@ -61,6 +61,84 @@ async function measureViewer(page){
   await cdp.detach();
 }
 
+async function savedChecks(page,go,settle,capture){
+  const field=page.locator('main input[type=search]');
+  const visibleKeys=()=>page.locator('.saved-row a').evaluateAll(nodes=>nodes.map(n=>n.href));
+  const stored=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('ortho.saved')));
+  const checkSize=async()=>{
+    const bad=await page.evaluate(()=>Array.from(document.querySelectorAll('main :is(a,button,h1,strong)'))
+      .filter(el=>el.clientWidth && (el.scrollWidth>el.clientWidth+2 ||
+        (el.matches('button,a') && (el.offsetHeight<47||el.offsetWidth<47)) ||
+        el.getBoundingClientRect().right>innerWidth+1)).map(el=>[el.outerHTML.slice(0,95),el.offsetWidth,el.offsetHeight]));
+    assert.deepEqual(bad,[]);
+  };
+  await go('website','main[data-view=website]');
+  await page.locator('.online-row .pin').first().click();
+  await go('home','main[data-view=home]');
+  for(const [term,link] of [['GCS','calc/gcs'],['Garden','atlas/garden'],['compound fracture','article/open-fracture'],
+      ['QuickDASH','calc/QuickDASH'],['distal radius','article/distal-radius']]){
+    await field.fill(term);
+    const pin=page.locator('.entry-row:has(a[href="#'+link+'"]) .pin');
+    await pin.click();
+    assert.equal(await pin.getAttribute('aria-pressed'),'true');
+  }
+  await field.fill('X-ray');
+  await field.press('Enter');
+  await page.evaluate(()=>scrollTo(0,0));
+  await settle();
+  await checkSize();
+  await capture('search');
+  await page.locator('.clear-search').click();
+  assert.equal(await field.inputValue(),'');
+  await page.locator('.shortcut-heading a').click();
+  await page.waitForSelector('main[data-view=saved] .saved-row');
+  await settle();
+  const all=await visibleKeys(),before=await stored();
+  assert.equal(all.length,6);
+  await checkSize();
+  await capture('saved-list');
+  const filter=kind=>page.locator('[data-saved-kind="'+kind+'"]');
+  for(const [kind,count] of [['web',1],['atlas',1],['score',2],['article',2]]){
+    await filter(kind).click();
+    assert.equal((await visibleKeys()).length,count);
+  }
+  await field.fill('compound fracture');
+  await field.press('Enter');
+  assert.equal((await visibleKeys()).length,1);
+  const open=page.locator('.saved-row a[href="#article/open-fracture"]');
+  await open.scrollIntoViewIfNeeded();
+  const from=await page.evaluate(()=>scrollY);
+  await open.click();
+  await page.waitForSelector('.reader-tools');
+  await page.locator('.reader-tools .back-link').click();
+  await page.waitForSelector('main[data-view=saved]');
+  await settle();
+  assert.equal(await field.inputValue(),'compound fracture');
+  assert.equal(await filter('article').getAttribute('aria-pressed'),'true');
+  assert.ok(Math.abs(await page.evaluate(()=>scrollY)-from)<2,'Lost filtered bookmark position');
+  await page.locator('.saved-row .pin').click();
+  assert.deepEqual(await stored(),before.filter(key=>key!=='article:open-fracture'));
+  assert.equal((await visibleKeys()).length,0);
+  await checkSize();
+  await page.locator('.undo-bookmark').click();
+  assert.deepEqual(await stored(),before);
+  assert.ok(await page.locator('.saved-row .pin').evaluate(el=>el===document.activeElement));
+  await page.locator('.clear-search').click();
+  await filter('all').click();
+  assert.deepEqual(await visibleKeys(),all);
+  await page.locator('.saved-row .pin').last().click();
+  assert.equal((await stored()).length,5);
+  await page.locator('.undo-bookmark').click();
+  assert.deepEqual(await stored(),before);
+  await page.locator('.saved-row .pin').last().click();
+  await page.locator('.saved-row .pin').first().click();
+  assert.equal(await page.locator('.undo-bookmark').count(),1);
+  assert.equal(await filter('web').count(),0);
+  await page.locator('.undo-bookmark').click();
+  assert.deepEqual(await stored(),before.filter(key=>!key.startsWith('site:')));
+  await page.evaluate(()=>scrollTo(0,0));
+}
+
 async function exercise(page,width,height,capture) {
   const go=async(route,selector)=>{
     await page.evaluate(r=>{location.hash=r},route);
@@ -166,6 +244,8 @@ async function exercise(page,width,height,capture) {
   await page.locator('#actions').click();
   await capture('menu');
   await page.locator('#actions').click();
+
+  await savedChecks(page,go,settle,capture);
 
   // Test inset geometry separately. The phone captures above use the original production CSS.
   const [left,right,topInset,bottom]=width>height?[48,24,0,14]:[0,0,36,22];

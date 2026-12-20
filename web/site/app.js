@@ -7,7 +7,7 @@ const play='https://play.google.com/store/apps/details?id=com.drshlemko.orthotra
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('ortho.'+k))??d}catch{return d}};
 const put=(k,v)=>{try{localStorage.setItem('ortho.'+k,JSON.stringify(v))}catch{}};
 let lang=get('lang',navigator.language.startsWith('uk')?'uk':'en'),theme=get('theme','system'),font=get('font',100),saved=get('saved',[]),icons=globalThis.orthoIcons||{},active='',draft=[];
-if(!Array.isArray(saved))saved=[];
+saved=Array.isArray(saved)?[...new Set(saved.filter(key=>typeof key==='string'))]:[];
 if(!['system','light','dark','amoled'].includes(theme))theme='system';
 font=Number.isFinite(font)?Math.max(85,Math.min(130,font)):100;
 if(!['uk','en'].includes(lang))lang='en';
@@ -55,7 +55,7 @@ function searchBox(placeholder,onInput){const i=h('input');i.type='search';i.pla
 
 const library=globalThis.orthoLibrary;
 const articles=library?.articles || [];
-const queries={home:'',website:'', library:'', calculators:'',duty:'',atlas:''};
+const queries={home:'',saved:'',website:'', library:'', calculators:'',duty:'',atlas:''};
 // Keep the user's original spelling visible. Only searchable index tokens are expanded.
 const foldSearch=s=>s.normalize('NFKC').toLowerCase().replace(/ґ/g,'г')
  .replace(/[’ʼ'‘`]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
@@ -1025,20 +1025,92 @@ function website(m){
 }
 function toggle(key){saved=saved.includes(key)?saved.filter(x=>x!==key):[key,...saved];put('saved',saved)}
 
+// The query, filter and one reversible deletion live only for the current visit.
+// Keep the stored order even when viewing a subset of the bookmarks.
+let savedKind='all', removedBookmark=null;
+const bookmarkIndex=new Map(byResource);
+for(const [id,uk,en] of sections){
+ const key='site:'+id;
+ bookmarkIndex.set(key,{kind:'web',key,index:normalize(uk+' '+en+' drshlemko.com')});
+}
 function bookmarks(m){
  sectionHeading(m,t('Обране','Saved'));
- let count=0;
- for(const key of saved){
-  const a=resource(key);
-  if(!a)continue;
-  const remove=append(button(null,()=>{toggle(key);render()}),image('ic_close'));
-  remove.setAttribute('aria-label',t('Видалити закладку ','Remove bookmark ')+a.querySelector('strong').textContent);
-  m.append(append(h('div',null,'saved-row'),a,remove));count++;
+ const keys=saved.slice();
+ if(removedBookmark)keys.splice(removedBookmark.index,0,removedBookmark.key);
+ const items=keys.map(k=>bookmarkIndex.get(k)).filter(Boolean)
+  .sort((a,b)=>Number(a.kind==='web')-Number(b.kind==='web'));
+ if(!items.length){
+  queries.saved='';savedKind='all';
+  append(m,append(h('section',null,'empty-state'),image('ic_bookmark'),
+   h('strong',t('Поки що немає закладок','No saved resources yet')),
+   h('p',t('Натисніть значок закладки біля статті, шкали або класифікації.','Tap the bookmark beside an article, score or classification.'),'muted'),
+   link(t('Перейти до статей','Browse articles'),'#library','button')));
+  return;
  }
- if(!count)append(m,append(h('section',null,'empty-state'),image('ic_bookmark'),
-  h('strong',t('Поки що немає закладок','No saved resources yet')),
-  h('p',t('Натисніть значок закладки біля статті, шкали або класифікації.','Tap the bookmark beside an article, score or classification.'),'muted'),
-  link(t('Перейти до статей','Browse articles'),'#library','button')));
+ const kinds=new Set(items.map(item=>item.kind));
+ if(kinds.size<2||!kinds.has(savedKind))savedKind='all';
+ const input=searchBox(t('Пошук в обраному','Search saved items'),refresh);
+ input.autocomplete='off';input.value=queries.saved;
+ const filters=h('div',null,'saved-filters');
+ filters.setAttribute('role','group');
+ filters.setAttribute('aria-label',t('Тип матеріалу','Resource type'));
+ if(kinds.size>1){
+  for(const [id,uk,en] of [['all','Усі','All'],['article','Статті','Articles'],['score','Шкали','Scores'],
+      ['atlas','Атлас','Atlas'],['web','Веб','Web']]){
+   if(id!=='all'&&!kinds.has(id))continue;
+   const choice=button(t(uk,en),()=>{savedKind=id;refresh()});
+   choice.dataset.savedKind=id;
+   filters.append(choice);
+  }
+ }
+ const body=h('div',null,'results'),status=h('span',null,'sr-only');
+ status.setAttribute('role','status');
+ append(m,searchField(input),kinds.size>1?filters:null,status,body);
+ function refresh(){
+  queries.saved=input.value;
+  const search=catalogSearch(input.value);
+  const hits=items.filter(item=>(savedKind==='all'||savedKind===item.kind)&&search.test(item.index));
+  for(const choice of filters.children)choice.setAttribute('aria-pressed',String(choice.dataset.savedKind===savedKind));
+  body.replaceChildren();
+  let count=0;
+  for(const item of hits){
+   const key=item.key, a=resource(key),title=a.querySelector('strong').textContent;
+   if(!saved.includes(key)){
+    if(removedBookmark?.key!==key)continue;
+    const savedPosition=count;
+    const undo=button(t('Повернути','Undo'),()=>{
+     saved.splice(removedBookmark.index,0,key);
+     removedBookmark=null;put('saved',saved);
+     refresh();
+     body.querySelectorAll('.pin')[savedPosition]?.focus({preventScroll:true});
+    });
+    undo.className='undo-bookmark';
+    undo.setAttribute('aria-label',t('Повернути закладку','Restore bookmark')+' · '+title);
+    body.append(append(h('div',null,'bookmark-removed'),append(h('div'),h('strong',title),
+      h('small',t('Закладку вилучено','Bookmark removed'))),undo));
+    continue;
+   }
+   count++;
+   const remove=iconButton('ic_bookmark_on',t('Вилучити з обраного','Remove from saved')+' · '+title,()=>{
+    // Discard the previous placeholder, including its now-empty category.
+    const replacing=removedBookmark!==null;
+    removedBookmark={key,index:saved.indexOf(key)};
+    toggle(key);
+    if(replacing){m.replaceChildren();bookmarks(m)}else refresh();
+    const undo=m.querySelector('.undo-bookmark');
+    undo.focus({preventScroll:true});
+    undo.scrollIntoView({block:'nearest'});
+    m.querySelector('[role=status]').textContent=t('Закладку вилучено','Bookmark removed')+' · '+title;
+   });
+   remove.classList.add('pin');
+   remove.setAttribute('aria-pressed','true');
+   a.lastElementChild.remove();
+   body.append(append(h('div',null,'saved-row entry-row'),a,remove));
+  }
+  status.textContent=t('Знайдено — ','Results — ')+count;
+  if(!body.childElementCount)body.append(h('p',t('Нічого не знайдено','No matches'),'muted'));
+ }
+ refresh();
 }
 function calculators(m){
  sectionHeading(m,t('Клінічні калькулятори','Clinical calculators'));
@@ -1247,7 +1319,7 @@ function settings(m){
  const scale=append(h('div',null,'text-scale'),smaller,range,larger);
  const reset=button(t('Стандартний розмір','Default size'),()=>setSize(100));
  syncSize();
- const clear=button(t('Очистити локальні закладки','Clear local bookmarks'),()=>{if(confirm(t('Видалити всі закладки?','Remove all bookmarks?'))){saved=[];put('saved',saved);render()}});
+ const clear=button(t('Очистити локальні закладки','Clear local bookmarks'),()=>{if(confirm(t('Видалити всі закладки?','Remove all bookmarks?'))){saved=[];removedBookmark=null;queries.saved='';savedKind='all';put('saved',saved);render()}});
  clear.className='clear-saved';
  clear.disabled=saved.length===0;
  const about=append(card(),append(h('h2'),image('ic_info'),t('Про застосунок','About')),
@@ -1372,6 +1444,7 @@ function render(){
  }
  const page=route.startsWith('atlas/')?'atlas':route.startsWith('calc/')?'calculators':route.startsWith('article/')?'library':route;
  m.dataset.view=route.startsWith('article/')?'reader':route.startsWith('calc/')?'tool':route.startsWith('atlas/')?'classification':page;
+ if(page!=='saved'&&page!=='settings')removedBookmark=null;
  resetDock(m.dataset.view==='reader');
  nav(fromDuty||['atlas','duty','exam','library'].includes(page)?'home':page);
  document.querySelector('.skip').textContent=t('До вмісту','Skip to content');

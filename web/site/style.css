@@ -690,3 +690,15 @@ main[data-view=tool] .result{border-radius:var(--radius);padding:16px 18px;scrol
 .local-search .clear-search:focus-visible{outline-offset:-4px}
 .shortcut-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .shortcut-heading a{min-height:var(--target);min-width:var(--target);display:grid;place-items:center;text-decoration:none}
+
+/* Wrapping filter controls keep all bookmark types reachable in large print. */
+.saved-filters{display:flex;flex-wrap:wrap;gap:4px 6px;margin:-6px 0 12px}
+.saved-filters button{min-width:var(--target);min-height:var(--target);padding:0 11px;font-size:.9rem;
+ background:var(--surface);border:1px solid var(--card-edge);color:var(--text);border-radius:16px}
+.saved-filters button[aria-pressed=true]{color:var(--accent);background:var(--highlight);border-color:var(--accent)}
+.bookmark-removed{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:70px;
+ border-radius:var(--radius);padding:9px 12px;margin:0 0 10px;background:var(--panel)}
+.bookmark-removed>div{display:grid;gap:2px;flex:1 1 125px;min-width:0}
+.bookmark-removed small{color:var(--muted)}
+.undo-bookmark{min-height:var(--target);color:var(--accent);background:var(--surface);
+ border:0;margin-left:auto;scroll-margin-block:var(--bar-top) var(--bottom-clear)}

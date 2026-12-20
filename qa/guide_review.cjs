@@ -245,7 +245,7 @@ fs.mkdirSync('review',{recursive:true});
         await panel.locator('img').evaluate(img=>img.decode());
         assert.equal(await panel.locator('h3').textContent(),f.title[locale]);
         assert.deepEqual(await panel.locator('li').allTextContents(),f.legend.map(x=>x[locale]));
-        assert.ok(await page.evaluate(q=>matches(articleIndex,q.id,q.word),{id:a.id,word:f.legend[1][locale]}));
+        assert.ok(await page.evaluate(q=>catalogSearch(q.word).test(articleIndex.get(q.id)),{id:a.id,word:f.legend[1][locale]}));
         if(width===390 || width===320 || width===768)await panel.screenshot({scale:'css',style:"body > nav{visibility:hidden}",path:'review/'+width+'-'+locale+'-'+f.id+'.png'});
       }
       for(const [i,section] of a.sections.filter(s=>s.target).entries()){
@@ -271,7 +271,7 @@ fs.mkdirSync('review',{recursive:true});
         for(const key of ['title','findings','impression','changes']){
           assert.ok((await panel.textContent()).includes(im[key][locale]));
         }
-        assert.ok(await page.evaluate(q=>matches(articleIndex,q.id,q.word),{id:a.id,word:im.findings[locale]}));
+        assert.ok(await page.evaluate(q=>catalogSearch(q.word).test(articleIndex.get(q.id)),{id:a.id,word:im.findings[locale]}));
         if((width===320 && locale==='uk')||(width===768 && locale==='en'))
           await panel.screenshot({scale:'css',style:'body > nav{visibility:hidden}',path:'review/'+width+'-'+locale+'-'+im.id+'.png'});
         await panel.locator('.study-open').click();
