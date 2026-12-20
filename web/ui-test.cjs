@@ -393,6 +393,7 @@ async function exercise(browser,url,standalone){
     await new Promise((resolve,reject)=>server.once('error',reject).listen(0,'127.0.0.1',resolve));
     await exercise(browser,'http://127.0.0.1:'+server.address().port+'/',false);
     await exercise(browser,pathToFileURL(path.resolve(__dirname,'OrthoTrauma-1.3.0-offline.html')).href,true);
+    await require('./toolbar-test.cjs')(browser,pathToFileURL(path.resolve(__dirname,'OrthoTrauma-1.3.0-offline.html')).href);
   } finally { server.close();await browser.close(); }
 })().catch(e=>{console.error(e);process.exitCode=1;});
 

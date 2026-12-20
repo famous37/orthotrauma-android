@@ -1001,10 +1001,13 @@ function glyph(name){
   function update(){
    frame=0;
    const box=slot.getBoundingClientRect();
-   const inset=webBar?(document.body.classList.contains('dock-away')?0:webBar.getBoundingClientRect().bottom):
-     parseFloat(document.documentElement.style.getPropertyValue('--rx-top'))||0;
-   // Swap before Back and Bookmark become clipped, even for wrapping titles.
-   const next=box.top+box.height/2<=inset+18;
+   // Use the final header position, independent of its animated transform.
+   // The safe area remains even when the browser controls slide off screen.
+   const inset=webBar?(document.body.classList.contains('dock-away')?
+     parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--safe-top'))||0:
+     webBar.offsetHeight):parseFloat(document.documentElement.style.getPropertyValue('--rx-top'))||0;
+   // Keep the full 48px Back and Bookmark targets clear on short drags.
+   const next=box.top+box.height/2<=inset+24;
    if(next===compact)return;
    compact=next;
    slot.style.height=next?slot.offsetHeight+'px':'';
