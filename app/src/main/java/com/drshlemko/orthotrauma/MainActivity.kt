@@ -256,8 +256,13 @@ private val sections=listOf(
  val webArticle = remember(webUri) { isReadingPath(webUri.path.orEmpty()) }
  val canCollapse = readingLayout || (page=="web" && webArticle && browserError==null)
  val barMode = barMode(immersive, canCollapse, dockVisible, moreMenu)
- val bars = key(page, immersive, activeTool) { rememberBarPosition(barMode != BarMode.READING) }
- val brandVisible by remember(bars){derivedStateOf{bars.value > 0f}}
+ // A directory must never depend on the last frame of a disposed reader animation.
+ // Keep this state independent of page-scoped bar and gesture state.
+ val pinnedBars: State<Float> = remember { mutableFloatStateOf(1f) }
+ val bars: State<Float> = if (canCollapse && !immersive) {
+  key(page, activeTool) { rememberBarPosition(barMode != BarMode.READING) }
+ } else pinnedBars
+ val brandVisible by remember(bars, canCollapse){derivedStateOf{!canCollapse || bars.value > 0f}}
  val webControls by remember(bars){derivedStateOf{bars.value < .625f}}
  var saved by remember{mutableStateOf(decodeSaved(prefs.getString("web_bookmarks",null)))}
  var history by remember{mutableStateOf(decodeSaved(prefs.getString("web_history",null)))}
@@ -458,7 +463,7 @@ private val sections=listOf(
   containerColor=Color.Transparent,
   contentWindowInsets=WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal),
   topBar={
-   if(!immersive) {
+   if(!immersive) key(page, canCollapse, activeTool) {
     Box(Modifier.fillMaxWidth()
       .then(if(readingLayout) Modifier else Modifier.panelShade(bg,atTop=true,progress=bars))) {
      val webPage=page=="web"
@@ -569,7 +574,7 @@ private val sections=listOf(
    }
   },
   bottomBar={
-   if(!immersive) {
+   if(!immersive) key(page, canCollapse, activeTool) {
     val currentList=topList.value
     val pastStart by remember(currentList) { derivedStateOf {
      currentList != null && (currentList.firstVisibleItemIndex > 0 ||

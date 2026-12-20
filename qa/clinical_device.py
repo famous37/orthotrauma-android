@@ -188,8 +188,11 @@ def run():
           "toolbar bottom", bar_bottom, "heading top", title_top, flush=True)
 
     shell("input", "keyevent", "KEYCODE_BACK")
-    nodes = wait_for("article list after Back", lambda n: find(n, "Статті") is not None
+    nodes = wait_for("article list with both panels after Back", lambda n: find(n, "Статті") is not None
+                     and find(n, "Switch to English", attr="content-desc") is not None
                      and find(n, "Медикаменти", attr="content-desc") is not None)
+    snapshot("08b-list-restored-uk")
+    print("PASS restored language action and medications tab after leaving collapsed reader", flush=True)
     click(find(nodes, "Медикаменти", attr="content-desc"))
     time.sleep(1.5)
     # Chromium may expose its host alone to UIAutomator. Browser CI checks
@@ -202,6 +205,12 @@ def run():
     wait_for("home after medication reader", lambda n: find(n, "Клінічна практика") is not None
              or find(n, "Протоколи й дози") is not None)
     snapshot("10-home-return-uk")
+    shell("cmd", "uimode", "night", "yes")
+    time.sleep(1.5)
+    nodes = wait_for("dark home with language and bottom bar", lambda n:
+        find(n, "Switch to English", attr="content-desc") is not None
+        and find(n, "Медикаменти", attr="content-desc") is not None)
+    snapshot("11-home-dark-uk")
     print("PASS signed application navigation, UA/EN, native reader and local WebView", flush=True)
 
 
