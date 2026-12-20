@@ -4,11 +4,11 @@ import xml.etree.ElementTree as ET
 root = pathlib.Path("app/src/main/res/drawable")
 ns = "{http://schemas.android.com/apk/res/android}"
 files = sorted(p for p in root.glob("*.xml") if p.name.startswith(("ic_", "nav_")) and p.name != "ic_launcher.xml")
-selected = {f"nav_selected_{name}" for name in ("home","web","saved","calc")}
+selected = {f"nav_selected_{name}" for name in ("home","web","saved","calc","meds")}
 assert {p.stem for p in files if p.stem.startswith("nav_selected_")} == selected
-assert len(files) == 72 + len(selected), f"Expected 72 outlines and four selected icons, found {len(files)}"
+assert len(files) == 73 + len(selected), f"Expected 73 outlines and five selected icons, found {len(files)}"
 assert {"ic_sun", "ic_moon", "ic_top", "ic_pin", "ic_copy", "ic_compare"} <= {p.stem for p in files}
-assert len([p for p in files if p.name.startswith("nav_bottom_")]) == 5
+assert len([p for p in files if p.name.startswith("nav_bottom_")]) == 6
 for file in files:
     tree = ET.parse(file).getroot()
     assert tree.tag == "vector", file
@@ -27,4 +27,4 @@ for file in files:
         assert path.get(ns + "pathData"), file
 for key in ["home","web","saved","settings","calc"]:
     assert (root/f"nav_bottom_{key}.xml").read_bytes() == (root/f"nav_{key}.xml").read_bytes()
-print(f"Verified {len(files)} shared icons including four solid tab states.")
+print(f"Verified {len(files)} shared icons including five solid tab states.")

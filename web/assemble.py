@@ -49,6 +49,13 @@ def compact(value):
     "globalThis.orthoFigures="+compact(guide_art(src/"drawable"))+";\n", encoding="utf-8"
 )
 shutil.copyfile(root/"PRIVACY_POLICY.md",out/"privacy.txt")
+# The clinical reader is shared with the sandboxed Android asset origin.
+meds=root/'app/src/main/assets/meds'
+with (out/'library.js').open('a',encoding='utf-8') as js:
+    for f in ['catalog.js','math.js','tools.js','reader.js']:
+        js.write('\n'+(meds/f).read_text(encoding='utf-8')+'\n')
+with (out/'style.css').open('a',encoding='utf-8') as css:
+    css.write('\n'+(meds/'rx.css').read_text(encoding='utf-8'))
 h=hashlib.sha256()
 for p in sorted(out.iterdir()):
     if p.is_file():h.update(p.read_bytes())

@@ -1,6 +1,7 @@
 'use strict';
 // Run after web/assemble.py. Exercise the production clinical engine offline.
 const {chromium} = require('playwright-core');
+require('./medications.cjs');
 const testAllForms = require('./interface-scores.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');

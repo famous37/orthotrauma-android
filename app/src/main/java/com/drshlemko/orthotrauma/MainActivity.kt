@@ -189,6 +189,7 @@ private val sections=listOf(
   initialSystem = id
   page = "atlas"
  }
+ var medsStart by rememberSaveable { mutableStateOf("meds") }
  var articleKey by rememberSaveable { mutableStateOf("") }
  var directTool by rememberSaveable { mutableStateOf<String?>(null) }
  var linkedFromArticle by rememberSaveable { mutableStateOf(false) }
@@ -243,7 +244,7 @@ private val sections=listOf(
   if(page=="reading") article?.let { access.visit(it.key) }
  }
  LaunchedEffect(page) {
-  if (page !in listOf("calculators", "atlas", "exam", "settings")) linkedFromArticle=false
+  if (page !in listOf("calculators", "atlas", "exam", "settings", "meds")) linkedFromArticle=false
  }
  val readingLayout = page == "reading" || activeTool != null
  var dockVisible by remember(page, immersive, activeTool) { mutableStateOf(true) }
@@ -358,6 +359,7 @@ private val sections=listOf(
   keyboard?.hide()
   linkedFromArticle=true
   when {
+   id.startsWith("meds/") -> { medsStart=id; page="meds" }
    id=="exam" -> page="exam"
    id.startsWith("atlas:") -> openAtlas(id.substringAfter(':'))
    else -> { directTool=id; page="calculators" }
@@ -384,6 +386,7 @@ private val sections=listOf(
     directTool = null
     page = if(linkedFromArticle) "reading" else returnPage
    }
+   page == "meds" -> page = if(linkedFromArticle) "reading" else "home"
    page == "reading" -> page = returnPage
    page == "atlas" -> page = atlasOrigin
    page == "exam" -> page = if(linkedFromArticle) "reading" else "duty"
@@ -575,6 +578,7 @@ private val sections=listOf(
        },
        browser={keyboard?.hide();if(page=="browser")scope.launch{browserState.animateScrollToItem(0)};page="browser"},
        saved={keyboard?.hide();if(page=="saved")scope.launch{savedState.animateScrollToItem(0)};page="saved"},
+       meds={keyboard?.hide(); linkedFromArticle=false; medsStart="meds"; page="meds"},
        tools={if(page!="calculators" || directTool!=null)calculatorList() else scope.launch { calculatorState.animateScrollToItem(0) }})
    }
   }
@@ -807,6 +811,9 @@ private val sections=listOf(
      }
     }
    }
+  } else if(page=="meds") {
+   MedicationScreen(lang, if(theme=="amoled") theme else if(dark) "dark" else "light",
+       fontPercent, padding, medsStart, ::back) { context.openExternal(it) }
   } else if(page=="atlas") {
    AtlasScreen(references, lang, padding, ::back, atlasSearch, initialSystem, favoriteIds, ::toggleFavorite) {
     context.openExternal(it)
@@ -912,6 +919,12 @@ private val sections=listOf(
       onAtlas = { keyboard?.hide(); openAtlas(null) },
       onTools = { calculatorList() },
       onLibrary = { keyboard?.hide(); page="articles" })
+    }
+    item {
+     OrthoListRow(R.drawable.nav_bottom_meds,t("Медикаменти","Medications"),
+       t("Дози, протоколи й розрахунки","Doses, protocols and calculations")) {
+      keyboard?.hide(); linkedFromArticle=false; medsStart="meds"; page="meds"
+     }
     }
     val resume=if(access.track) access.last?.let(entriesByKey::get)?.takeIf { it.guide!=null } else null
     if(resume!=null) item(key="continue") {

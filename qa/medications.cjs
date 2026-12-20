@@ -1,0 +1,106 @@
+'use strict';
+const assert=require('node:assert/strict');
+const base='../app/src/main/assets/meds/';
+for(const file of ['catalog','tools','math'])require(base+file+'.js');
+const {drugs,protocols,articleLinks,figures}=medCatalog;
+const {compute,patient,eligible,dose}=RxMath;
+const textPair=pair=>{
+ assert.equal(pair.length,2);
+ for(const s of pair)assert.ok(typeof s==='string'&&s.trim().length);
+ const digits=s=>s.replaceAll(',','.').match(/\d+(?:\.\d+)?/g)||[];
+ assert.deepEqual(digits(pair[0]),digits(pair[1]),JSON.stringify(pair));
+};
+const ids=new Set(drugs.map(d=>d.id)),routes=new Set(protocols.map(d=>d.id));
+assert.equal(ids.size,100);assert.equal(drugs.length,100);
+assert.equal(routes.size,20);assert.equal(protocols.length,20);
+assert.equal(RxTools((u,e)=>e).length,10);
+const refs=new Set();
+for(const d of [...drugs,...protocols]){
+ assert.ok(d.refs.length);
+ for(const [title,url] of d.refs){
+  assert.ok(title&&new URL(url).protocol==='https:',url);refs.add(url);
+ }
+}
+for(const p of protocols){
+ for(const pair of [p.title,p.scope,p.alert,...p.steps])textPair(pair);
+ assert.ok(p.steps.length>=4);
+ for(const id of p.drugs)assert.ok(ids.has(id),id);
+}
+const guides=require('../app/src/main/assets/library.json').articles;
+for(const a of guides)assert.ok(routes.has(articleLinks[a.id]),a.id);
+for(const [key,[fig,svg]] of Object.entries(figures)){
+ assert.ok(routes.has(key)&&svg.startsWith('<svg'));
+ assert.equal(fig.markers.length,fig.legend.length);
+ assert.deepEqual(fig,guides.flatMap(a=>a.sections).find(s=>s.figure?.id===fig.id).figure);
+}
+let count=0,rules=0,cases=0;
+for(const drug of drugs){
+ for(const field of ['name','use','forms','organ','avoid','watch'])textPair(drug[field]);
+ assert.ok(drug.doses.length,drug.id);
+ for(const q of drug.doses){
+  count++;
+  textPair(q.dose);textPair(q.for);
+  assert.ok(Number.isInteger(q.ref)&&drug.refs[q.ref]&&q.route,drug.id);
+  assert.ok(['neonate','infant','child','adult','all'].includes(q.age));
+  const c=q.calc;if(!c)continue;
+  rules++;
+  assert.ok(['mg','mcg','mL','units'].includes(c.unit));
+  assert.ok(c.minKg>0&&c.maxKg>=c.minKg&&c.maxMonths>c.minMonths);
+  assert.ok(q.age!=='adult'||c.minMonths>=216,drug.id);
+  assert.ok(q.age!=='child'||c.maxMonths<=216,drug.id);
+  if(c.minMonths===0)assert.ok(c.neonatal,drug.id);
+  if(c.component)textPair(c.component);
+  const numbers=(q.dose[1].match(/\d+(?:\.\d+)?/g)||[]).map(Number);
+  if(!c.bands)assert.ok(numbers.includes(c.per),drug.id);
+  const p={kg:c.minKg,months:c.minMonths,days:c.minMonths?null:0,inr:[2,4,7][c.inrBand],day:1};
+  assert.equal(dose(c,p,false),null);
+  for(const bad of [{months:c.maxMonths},{months:c.minMonths-1},{kg:c.minKg-.001},{kg:c.maxKg+.001}]){
+   assert.equal(dose(c,{...p,...bad},true),null,drug.id);
+  }
+  for(const [lo,hi,value,next] of c.bands||[[c.minKg,c.maxKg]]){
+   for(const kg of [lo,hi])for(const day of [1,7,8]){
+    const got=dose(c,{...p,kg,day},true);
+    assert.ok(got,drug.id);
+    const expected=c.bands?(day>7&&next?next:value):Math.min(c.cap??Infinity,c.per*kg);
+    assert.ok(Math.abs(got.amount-expected)<1e-8,drug.id);
+    if(c.bands)assert.ok(numbers.includes(expected)||numbers.includes(expected/1000),drug.id);
+    cases++;
+   }
+  }
+ }
+}
+const one=(id,index,p)=>dose(drugs.find(x=>x.id===id).doses[index].calc,p,true)?.amount;
+assert.equal(patient('3,5','28','days'),null);
+assert.equal(patient('50','0','days'),null);
+assert.equal(patient('70','0','months'),null);
+assert.equal(patient('-2','10','years'),null);
+assert.equal(patient('3.01','1.2','years'),null);
+assert.equal(one('cefazolin',1,patient('24,5',7,'years')),735);
+assert.equal(one('cefazolin',2,patient(120,18,'years')),3000);
+assert.equal(one('paracetamol',3,patient(3.5,12,'days')),26.25);
+assert.equal(one('paracetamol',3,patient(10,12,'months')),75);
+assert.equal(one('paracetamol',4,patient(10,12,'months')),undefined);
+assert.equal(one('adrenaline',1,patient(60,13,'years')),500);
+assert.equal(one('pcc',0,patient(70,75,'years',4)),undefined);
+assert.equal(one('pcc',1,patient(70,75,'years',6)),2450);
+assert.equal(one('pcc',2,patient(120,75,'years',6.1)),5000);
+assert.equal(one('apixaban',2,patient(5,2,'months',null,7)),1);
+assert.equal(one('apixaban',2,patient(5,2,'months',null,8)),.5);
+assert.equal(one('rivaroxaban',1,patient(9.95,7,'months')),undefined);
+assert.equal(one('rivaroxaban',1,patient(5,4,'months')),undefined);
+assert.deepEqual(compute('single',{kg:'12,5',rate:10,max:400,conc:25}),{amount:125,volume:5});
+assert.deepEqual(compute('daily',{kg:20,rate:45,max:500,parts:3}),{amount:300,daily:900});
+assert.ok(compute('single',{kg:50,rate:15,max:600}).excess);
+assert.equal(compute('daily',{kg:10,rate:25,parts:1.5,max:500}),null);
+assert.equal(compute('renal',{age:80,sex:'m',kg:60,unit:'umol',cr:120}).clearance.toFixed(0),'37');
+assert.equal(compute('renal',{age:80,sex:'f',kg:50,unit:'mg',cr:2}).band,'severe');
+assert.equal(compute('local',{kg:80,pct:1,used:100}).volume,20);
+assert.ok(compute('local',{kg:80,pct:1,used:301}).excess);
+assert.equal(compute('infusion',{kg:60,rate:.05,final:50,stock:4}).speed,2.25);
+assert.deepEqual(compute('dilute',{stock:10,target:2,final:50}),{draw:10,diluent:40});
+assert.equal(compute('mme',{drug:'oxycodone',amount:20}).mme,30);
+assert.deepEqual(compute('redose',{drug:'cefazolin',start:'21:40'}),{clock:'01:40',day:1,interval:4});
+assert.equal(compute('xa',{risk:'high',elapsed:56}).short,4);
+assert.equal(compute('steroid',{from:'hydrocortisone',to:'dexamethasone',amount:20}).amount,.75);
+for(const [id] of RxTools(()=>''))assert.equal(compute(id,{}),null);
+console.log('PASS',drugs.length,'drugs',count,'regimens',rules,'weight rules',cases,'boundary cases',protocols.length,'protocols',refs.size,'source URLs',Object.keys(figures).length,'figures, 10 tools');

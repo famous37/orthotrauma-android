@@ -548,6 +548,19 @@ internal fun OfflineReader(
                         }
                     }
                 }
+                val medicationProtocol = when (entry.key.removePrefix("article:")) {
+                    "open-fracture", "septic-joint", "crush", "nsti", "fri" -> entry.key.removePrefix("article:")
+                    "polytrauma", "pelvis" -> "haemorrhage"
+                    "dislocations" -> "sedation"
+                    "child-supracondylar-fracture" -> "paediatric-analgesia"
+                    "ankle-fracture", "femoral-neck", "trochanteric-fracture" -> "vte"
+                    else -> "multimodal-analgesia"
+                }
+                OutlinedButton(onClick = { onRelated("meds/p/$medicationProtocol") }) {
+                    OrthoIcon(R.drawable.nav_bottom_meds, null, size = 18.dp)
+                    Spacer(Modifier.width(6.dp))
+                    Text(if (uk) "Медикаменти" else "Medications")
+                }
                 if (guide.studies.size > 1) {
                     FilledTonalButton(onClick = { jump(guide.parts.indexOfFirst { it is GuideStudy } + 1) }) {
                         OrthoIcon(R.drawable.ic_zoom_in, null, size = 18.dp)

@@ -144,9 +144,9 @@ fs.mkdirSync('review',{recursive:true});
     await page.evaluate(()=>{render();window.scrollTo(0,0)});
     const verifyDock=async id=>{
      const tabs=page.locator('#nav a');
-     assert.deepEqual(await tabs.allTextContents(),['','','','']);
+     assert.deepEqual(await tabs.allTextContents(),['','','','','']);
      assert.deepEqual(await tabs.evaluateAll(as=>as.map(a=>a.getAttribute('aria-label'))),locale==='uk'?
-      ['Головна','Браузер','Обране','Шкали й калькулятори']:['Home','Browser','Saved','Scores and calculators']);
+      ['Головна','Браузер','Обране','Медикаменти','Шкали й калькулятори']:['Home','Browser','Saved','Medications','Scores and calculators']);
      assert.ok(await tabs.evaluateAll((as,id)=>as.every(a=>{
       const selected=a.hash==='#'+id, glyph=a.querySelector('.glyph');
       return (a.getAttribute('aria-current')==='page')===selected && a.children.length===1 &&
@@ -161,7 +161,7 @@ fs.mkdirSync('review',{recursive:true});
     };
     assert.equal(await page.locator('.launchers .row').count(),4);
     assert.equal(await page.locator('main a[href^="http"]').count(),0);
-    assert.equal(await page.locator('#nav a').count(),4);
+    assert.equal(await page.locator('#nav a').count(),5);
     await verifyDock('home');
     assert.ok(await page.evaluate(()=>{
       const rect=q=>document.querySelector(q).getBoundingClientRect();
@@ -234,7 +234,7 @@ fs.mkdirSync('review',{recursive:true});
     await page.locator('.pin').nth(1).click();
     await page.fill('.web-search input','');
     await go('home');
-    console.log('PASS brand left, actions right, four icon-only tabs, local menu and saved links',width,locale);
+    console.log('PASS brand left, actions right, five icon-only tabs, local menu and saved links',width,locale);
     await internal.review(page,width,locale,check);
     for(const a of data.articles){
       await page.evaluate(id=>{const m=document.getElementById('main');m.replaceChildren();appearance();article(m,id,false)},a.id);

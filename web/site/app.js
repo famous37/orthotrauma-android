@@ -574,6 +574,7 @@ function home(m){
    primaryRow(atlasTitle(),t('Переломи в дорослих і дітей','Adult and paediatric fractures'),'#atlas','ic_atlas'),
    primaryRow(t('Клінічні калькулятори','Clinical calculators'),t('Шкали, індекси й розрахунки','Scores, indices and calculations'),'#calculators','nav_calc'),
    primaryRow(t('Статті','Articles'),t('Техніка операцій і реабілітація','Surgical techniques and rehabilitation'),'#library','ic_library')));
+  body.append(row(t('Медикаменти','Medications'),t('Дози, протоколи й розрахунки','Doses, protocols and calculations'),'#meds','nav_bottom_meds'));
   quickHome(body);
   const shortcuts=saved.filter(key=>byResource.has(key));
   if(shortcuts.length){
@@ -1031,6 +1032,10 @@ function article(m,id,fromDuty=false){
   images.className='study-jump';
   jumps.prepend(images);
  }
+ if(globalThis.medCatalog){
+  const protocol=medCatalog.articleLinks[id];
+  if(protocol)jumps.append(append(link('','#meds/p/'+protocol,'button'),image('nav_bottom_meds'),t('Медикаменти','Medications')));
+ }
  if(a.case)appendGuideCase(text,a.case);
  append(text,h('h2',t('Першоджерела','References')),
   h('p',t('Переглянуто ','Reviewed ')+new Intl.DateTimeFormat(lang==='uk'?'uk-UA':'en-GB',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(a.reviewed)),'muted'));
@@ -1286,6 +1291,7 @@ function nav(page){
   ['home','Головна','Home','home'],
   ['website','Браузер','Browser','web'],
   ['saved','Обране','Saved','saved'],
+  ['meds','Медикаменти','Medications','meds'],
   ['calculators','Шкали й калькулятори','Scores and calculators','calc']
  ]){
   const a=link('','#'+id);
@@ -1828,7 +1834,7 @@ function render(){
   if(!route.startsWith('calc/'))resetCalculator();
   if(route!=='atlas/'+branch?.id)branch=null;
  }
- const page=route.startsWith('atlas/')?'atlas':route.startsWith('calc/')?'calculators':route.startsWith('article/')?'library':route;
+ const page=route.startsWith('meds/')?'meds':route.startsWith('atlas/')?'atlas':route.startsWith('calc/')?'calculators':route.startsWith('article/')?'library':route;
  m.dataset.view=route.startsWith('article/')?'reader':route.startsWith('calc/')?'tool':route.startsWith('atlas/')?'classification':page;
  if(page!=='saved'&&page!=='settings')removedBookmark=null;
  resetDock(m.dataset.view==='reader'||m.dataset.view==='tool');
@@ -1837,6 +1843,7 @@ function render(){
  $('language').textContent=lang==='uk'?'UA':'EN';
  $('language').setAttribute('aria-label',t('Switch to English','Перемкнути українською'));
  switch(page){
+  case 'meds':MedicationReader.paint(m,lang,route.slice(5),()=>location.hash='home');break;
   case 'atlas':route.startsWith('atlas/')?atlasDetail(m,route.slice(6)):atlasList(m);break;
   case 'duty':onCall(m);break;
   case 'exam':neuroExam(m);break;

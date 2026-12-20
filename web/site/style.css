@@ -42,7 +42,7 @@ header>*{pointer-events:auto}
 #options .glyph{width:22px;height:22px;color:var(--accent)}
 main,footer{max-width:820px;margin:auto;padding-left:var(--left);padding-right:var(--right)}
 main{padding-top:calc(var(--bar-top) + 16px);padding-bottom:24px;min-height:72svh}
-nav{bottom:calc(12px + var(--safe-bottom));left:var(--safe-left);right:var(--safe-right);margin:auto;width:min(336px,max(72%,240px),calc(100% - 24px - var(--safe-left) - var(--safe-right)));padding:4px;gap:2px}
+nav{bottom:calc(12px + var(--safe-bottom));left:var(--safe-left);right:var(--safe-right);margin:auto;width:min(360px,max(72%,262px),calc(100% - 24px - var(--safe-left) - var(--safe-right)));padding:4px;gap:2px}
 nav a{display:grid;flex:1 1 0;min-width:0;place-items:center;height:48px;color:var(--muted);border-radius:999px;-webkit-tap-highlight-color:transparent}
 nav a .glyph{width:26px;height:26px}
 nav a[aria-current=page]{background:var(--active);color:var(--ink)}
@@ -736,7 +736,7 @@ main[data-view=tool] .result{border-radius:var(--radius);padding:16px 18px;scrol
 #to-top[hidden],.study-controls [hidden]{display:none}
 #to-top{border:0;border-radius:50%;padding:0;min-width:0;width:auto;flex:1 1 0;background:transparent;box-shadow:none}
 #to-top .glyph{width:24px;height:24px}
-#nav:has(#to-top:not([hidden])){min-width:min(260px,calc(100vw - 24px - var(--safe-left) - var(--safe-right)))}
+#nav:has(#to-top:not([hidden])){gap:0;min-width:min(306px,calc(100vw - 20px - var(--safe-left) - var(--safe-right)))}
 #to-top:active,.entry-row .pin-tool[aria-pressed=true],.study-controls .compare-images[aria-pressed=true]{background:var(--highlight)}
 .entry-row .pin-tool{flex:none;border-radius:50%;border:0;background:none;box-shadow:none}
 .entry-row .pin-tool .glyph{width:21px;height:21px}

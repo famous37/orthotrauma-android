@@ -346,7 +346,7 @@ internal fun ReadingPanels(
 @Composable
 internal fun FloatingDock(
     page: String, lang: String, glass: Color, progress: State<Float>,
-    showTop: Boolean, toTop: () -> Unit, home: () -> Unit, browser: () -> Unit, saved: () -> Unit, tools: () -> Unit
+    showTop: Boolean, toTop: () -> Unit, home: () -> Unit, browser: () -> Unit, saved: () -> Unit, meds: () -> Unit, tools: () -> Unit
 ) {
     val colors = MaterialTheme.colorScheme
     val uk = lang == "uk"
@@ -360,7 +360,7 @@ internal fun FloatingDock(
         contentAlignment = Alignment.Center
     ) {
         val pulse = LocalPulse.current
-        val width = ((maxWidth + 24.dp) * .72f).coerceIn(if (showTop) 256.dp else 240.dp, 336.dp).coerceAtMost(maxWidth)
+        val width = ((maxWidth + 24.dp) * .72f).coerceIn(if (showTop) 306.dp else 262.dp, 360.dp).coerceAtMost(maxWidth)
         if (gone) {
             Spacer(Modifier.height(OrthoUi.DockHeight))
             return@BoxWithConstraints
@@ -373,7 +373,7 @@ internal fun FloatingDock(
             scaleY = scaleX
         }) {
             HandedRow(Modifier.fillMaxSize().padding(4.dp).selectableGroup(),
-                arrangement = Arrangement.spacedBy(2.dp)) {
+                arrangement = Arrangement.spacedBy(if (showTop && width < 306.dp) 0.dp else 2.dp)) {
                 @Composable
                 fun RowScope.tab(icon: Int, selectedIcon: Int, title: String, active: Boolean, action: () -> Unit) {
                     val tint = if (active) colors.primary else colors.onSurfaceVariant
@@ -395,6 +395,8 @@ internal fun FloatingDock(
                     page in setOf("browser", "web", "history"), browser)
                 tab(R.drawable.nav_bottom_saved, R.drawable.nav_selected_saved,
                     if (uk) "Обране" else "Saved", page == "saved", saved)
+                tab(R.drawable.nav_bottom_meds, R.drawable.nav_selected_meds,
+                    if (uk) "Медикаменти" else "Medications", page == "meds", meds)
                 tab(R.drawable.nav_bottom_calc, R.drawable.nav_selected_calc,
                     if (uk) "Шкали й калькулятори" else "Scores and calculators",
                     page == "calculators", tools)

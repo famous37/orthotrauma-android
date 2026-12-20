@@ -1,0 +1,104 @@
+'use strict';
+// One pure arithmetic layer, executed unchanged in the local Android reader and browser.
+globalThis.RxMath=(()=>{
+ const num=(text,lo=0,hi=1e6,places=6)=>{
+  const s=String(text??'').trim().replace(',','.');
+  if(!/^\d+(?:\.\d+)?$/.test(s)||(s.split('.')[1]||'').length>places)return null;
+  const n=Number(s);
+  return Number.isFinite(n)&&n>=lo&&n<=hi?n:null;
+ };
+ function patient(weight,age,scale,inr,day){
+  const kg=num(weight,.2,400,3);
+  const n=num(age,0,{days:27,months:215,years:129}[scale],0);
+  if(kg===null||n===null||!['days','months','years'].includes(scale))return null;
+  if(scale==='months'&&n===0||scale==='years'&&n===0)return null;
+  const months=scale==='years'?12*n:scale==='days'?0:n;
+  // Outlier gate for entry errors, not an indication or a growth reference.
+  if((months===0&&kg>10)||(months<12&&kg>35)||(months<24&&kg>55)||
+     (months<60&&kg>90)||(months>=216&&kg<20))return null;
+  return {kg,months,days:scale==='days'?n:null,inr:num(inr,0,30,2),day:num(day,1,3650,0)};
+ }
+ function eligible(c,p){
+  if(!p||!c||![c.minMonths,c.maxMonths,c.minKg,c.maxKg].every(Number.isFinite))return false;
+  if(c.inrBand!=null&&(!Number.isFinite(p.inr)||p.inr<2||c.inrBand!==(p.inr<4?0:p.inr<=6?1:2)))return false;
+  const band=c.bands?.find(([lo,hi])=>p.kg>=lo&&p.kg<=hi);
+  const valid=c.bands?band&&(band.length===3||Number.isInteger(p.day)&&p.day>0):
+   Number.isFinite(c.per)&&c.per>0&&(c.cap===null||Number.isFinite(c.cap)&&c.cap>0);
+  return !!valid &&
+   p.months>=c.minMonths && p.months<c.maxMonths && p.kg>=c.minKg && p.kg<=c.maxKg &&
+   (p.days===null||c.neonatal===true&&p.days>=(c.minDays??0)&&p.days<=(c.maxDays??27));
+ }
+ function dose(c,p,confirmed){
+  if(!confirmed||!eligible(c,p))return null;
+  if(c.bands){
+   const b=c.bands.find(([lo,hi])=>p.kg>=lo&&p.kg<=hi);
+   const amount=b.length===4&&p.day>7?b[3]:b[2];
+   const interval=c.interval|| (c.unit==='mg'&&c.minMonths===6?(p.kg<30?12:24):0);
+   return {amount,unit:c.unit,interval};
+  }
+  const raw=c.per*p.kg, amount=Math.min(raw,c.cap??Infinity);
+  return {amount,capped:amount<raw,unit:c.unit};
+ }
+ function time(start,hours){
+  if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(start)||!Number.isInteger(hours))return null;
+  const h=Number(start.slice(0,2))+hours;
+  return {clock:String(h%24).padStart(2,'0')+start.slice(2),day:Math.floor(h/24)};
+ }
+ const opioids={morphine:1,oxycodone:1.5,hydromorphone:5};
+ const steroids={hydrocortisone:20,prednisolone:5,methylprednisolone:4,dexamethasone:.75};
+ function compute(id,v){
+  const val=(key,min=.000001,max=1e6,dec=6)=>{
+   const x=num(v[key],min,max,dec);if(x===null)throw RangeError(key);return x;
+  };
+  const pick=(key,dict)=>{
+   if(!Object.prototype.hasOwnProperty.call(dict,v[key]))throw RangeError(key);
+   return dict[v[key]];
+  };
+  const kg=()=>val('kg',.2,400,3);
+  try{
+   switch(id){
+    case 'single':case 'daily':{
+     const n=id==='daily'?val('parts',1,24,0):1,raw=kg()*val('rate')/n;
+     const max=val('max');
+     if(raw>max+1e-10)return {excess:true};
+     const result={amount:raw};
+     if(id==='daily')result.daily=raw*n;
+     if(String(v.conc??'').trim())result.volume=raw/val('conc');
+     return result;
+    }
+    case 'renal':{
+     const cr=val('cr',.05,3000)*pick('unit',{mg:1,umol:1/88.4});
+     if(cr<.1||cr>35)throw RangeError('cr');
+     const clearance=(140-val('age',18,120,0))*val('kg',25,250,3)*pick('sex',{m:1,f:.85})/(72*cr);
+     return {clearance,band:clearance<15?'specialist':clearance<30?'severe':'standard'};
+    }
+    case 'local':{
+     const max=Math.min(4.5*val('kg',30,200,3),300);
+     const given=val('used',0,5000);
+     const pct=pick('pct',{'0.5':.5,'1':1,'2':2});
+     return given>=max?{excess:true}:{limit:max,remaining:max-given,volume:(max-given)/(10*pct)};
+    }
+    case 'infusion':return {speed:kg()*val('rate')*60*val('final')/(1000*val('stock'))};
+    case 'dilute':{
+     const initial=val('stock'),target=val('target'),final=val('final');
+     if(target>=initial)throw RangeError('target');
+     return {draw:target*final/initial,diluent:final*(1-target/initial)};
+    }
+    case 'mme':return {mme:val('amount')*pick('drug',opioids)};
+    case 'redose':{
+     const interval=pick('drug',{cefazolin:4,clindamycin:6});
+     const result=time(v.start,interval);
+     return result?{...result,interval}:null;
+    }
+    case 'xa':{
+     const min=pick('risk',{moderate:30,high:60});
+     const elapsed=val('elapsed',0,720,2);
+     return {short:Math.max(0,min-elapsed),min,max:min===30?36:68};
+    }
+    case 'steroid':return {amount:val('amount')*pick('to',steroids)/pick('from',steroids)};
+    default:return null;
+   }
+  }catch(e){if(e instanceof RangeError)return null;throw e}
+ }
+ return {num,patient,eligible,dose,time,compute};
+})();

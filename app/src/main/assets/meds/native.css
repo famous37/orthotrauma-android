@@ -1,0 +1,4 @@
+html{color-scheme:light;font:100%/1.5 system-ui,sans-serif;--bg:#f5f9f8;--surface:#fff;--panel:#e8f1ef;--text:#142b29;--muted:#3e5855;--accent:#0d645c;--highlight:#d6ebe5;--danger:#a22323;--line:#b3c9c5;--card-edge:#d7e5e2;background:var(--bg)}
+html[data-theme=dark],html[data-theme=amoled]{color-scheme:dark;--bg:#101c20;--surface:#15262b;--panel:#192b30;--text:#e5f0ee;--muted:#b8cfcc;--accent:#9ee4d4;--highlight:#244b47;--line:#536f72;--card-edge:#30484c;--danger:#ffb4ab}
+html[data-theme=amoled]{--bg:#000;--surface:#0b1315;--card-edge:#263c39;--panel:#122322}
+body{margin:0;padding:8px clamp(12px,4.3vw,18px);color:var(--text);background:var(--bg)}
