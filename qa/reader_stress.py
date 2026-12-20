@@ -28,7 +28,17 @@ def exercise():
     first = "Acute limb compartment syndrome"
     ui.wait_for(first, lambda ns: ui.find(ns, first) is not None)
     checkpoint("catalogue")
-    for i, title in enumerate([first, "Arterial injury in limb trauma", "Open long bone fracture"] * 4):
+    if "studies" in sys.argv:
+        tap("Find an article")
+        ui.shell("input", "text", "olecranon")
+        time.sleep(.6)
+        if "mInputShown=true" in ui.shell("dumpsys", "input_method"):
+            ui.shell("input", "keyevent", "KEYCODE_BACK")
+        first = "Olecranon fracture · K-wires and cerclage compression"
+        titles = [first] * 8
+    else:
+        titles = [first, "Arterial injury in limb trauma", "Open long bone fracture"] * 4
+    for i, title in enumerate(titles):
         tap(title)
         ns = ui.frame()
         assert ui.find(ns, "Find an article") is None and ui.find(ns, title, prefix=True) is not None, title
@@ -49,7 +59,7 @@ def exercise():
         time.sleep(.55)
     ui.wait_for(first, lambda ns: ui.find(ns, first) is not None)
     checkpoint("finished")
-    print("PASS 12 article visits and 192 swipes")
+    print("PASS", len(titles), "article visits and", len(titles) * 16, "swipes")
 
 try:
     exercise()

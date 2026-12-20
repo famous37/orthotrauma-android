@@ -75,7 +75,7 @@ jobs:
           adb shell cmd connectivity airplane-mode enable
           adb logcat -c
           trap 'adb logcat -b crash -d | tee screen-check/crash.log || true; adb shell dumpsys activity exit-info "$PACKAGE" || true; adb emu kill || true' EXIT
-          python3 -u qa/reader_stress.py "$PACKAGE"
+          python3 -u qa/reader_stress.py "$PACKAGE" studies
       - uses: actions/upload-artifact@v7
         if: always()
         with:
