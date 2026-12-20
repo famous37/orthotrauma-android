@@ -39,7 +39,13 @@ async function exercise(browser,url,standalone){
   const click = async css=>{
     if(css==='#actions'||css==='#language'||css.startsWith('nav a')){
       // Reveal the glass bars with the same short reversal used on a phone.
-      await page.evaluate(()=>{if(document.body.classList.contains('dock-away'))scrollBy(0,-72)});
+      await page.evaluate(async()=>{
+        // A radio selection near the end of a long form may still have a pending scroll.
+        // Deliver it before the reverse gesture so the browser cannot combine both moves.
+        await new Promise(requestAnimationFrame);
+        await new Promise(requestAnimationFrame);
+        if(document.body.classList.contains('dock-away'))scrollBy(0,-72);
+      });
       await page.waitForSelector('body:not(.dock-away)');
     }
     await page.locator(css).first().click();

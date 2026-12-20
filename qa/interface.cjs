@@ -178,6 +178,7 @@ async function calculatorChrome(page,go,settle,capture){
   await page.evaluate(()=>scrollBy(0,-75));
   const reverse=await check(false,'0 / 4');
   assert.equal(reverse.formTop,initial.formTop);
+  assert.equal(reverse.barTop,initial.barTop);
   await page.evaluate(()=>scrollBy(0,75));
   await check(true,'0 / 4');
   for(const [i,n] of [115,105,120,125].entries())await fields.nth(i).fill(String(n));
