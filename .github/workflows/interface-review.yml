@@ -2,7 +2,7 @@ name: Interface checks without Android packaging
 on:
   push:
     branches: ['editorial/1.3-illustrated-guides']
-    paths: ['.github/workflows/interface-review.yml', 'app/src/**', 'qa/interface*', 'web/**']
+    paths: ['.github/workflows/interface-review.yml', 'app/src/**', 'qa/interface*', 'qa/article-math.cjs', 'qa/procedure-reader.cjs', 'web/**']
 permissions:
   contents: read
 jobs:
@@ -74,6 +74,7 @@ jobs:
           node qa/trauma_checks.cjs web/dist/clinical.js
           node qa/calc-dose-audit.cjs
           node qa/dose-inputs.cjs
+          node qa/article-math.cjs web/dist/clinical.js
           node qa/procedure-reader.cjs
           node qa/calc-units-ui.cjs
           node qa/guide-directory.cjs

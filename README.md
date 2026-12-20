@@ -1,5 +1,15 @@
 # OrthoTrauma — Clinical Reference
 
+## Після збірки 153 · Розрахунки у статтях / In-article calculations
+
+[Інструменти, межі застосування й перевірка / Tools, scope and verification](docs/article-calculators.md)
+
+На Android та у Web додано 12 варіантів розрахунку в шести клінічних розділах. Для кетаміну відкрийте **Статті → Знеболення при репозиції → Кетамін**. Виберіть вікову групу, показання і шлях введення.
+
+Android and Web now share 12 calculations across six clinical topics. Open **Articles → Analgesia for reduction → Ketamine** and select the age group, indication and route.
+
+**Dr. Vasyl Shlemko** · Orthopaedic and Trauma Surgeon · App Developer
+
 ## OrthoTrauma Test · 1.3.0-internal.24 (153)
 
 [Перевірка інтерфейсу / Interface audit](docs/internal-153.md) · [Android UA/EN](https://github.com/famous37/orthotrauma-android/actions/runs/50670646723) · [Web UA/EN](https://github.com/famous37/orthotrauma-android/actions/runs/50670387092) · [WebView](https://github.com/famous37/orthotrauma-android/actions/runs/50670679857)
