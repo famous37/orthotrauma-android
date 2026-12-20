@@ -34,6 +34,7 @@ def render(uk_title,en_title,guides,groups=None,*,focused=False,technique=False)
 <style>
 *{box-sizing:border-box}html{--ink:#12283b;--pine:#006c67;--bg:#f4f7fa;--rule:#d9e4eb;--well:#dcf3ee;--sub:#476174;color:var(--ink);background:var(--bg);font:100%/1.55 system-ui,sans-serif;scroll-padding-top:16px}
 body{max-width:44rem;margin:auto;padding:18px clamp(14px,4vw,36px);overflow-wrap:anywhere}
+.quick{padding:14px 16px;margin:12px 0 20px;background:var(--well);border-radius:16px}.quick h3{margin:0}.quick p{margin:10px 0 0}.quick p+p{border-top:1px solid var(--rule);padding-top:10px}
 .paths{margin:15px 0 20px;padding:0 16px;background:var(--well);border-radius:16px}
 .paths details+details{border-top:1px solid var(--rule)}
 .paths summary{min-height:48px;display:list-item;padding:12px 0;color:var(--ink)}
@@ -82,6 +83,15 @@ aside h3,aside p{margin:0 0 8px}summary{padding:10px 0;font-weight:650;cursor:po
             out.append(f'<article id="{lang}-{i}"><div><a href="#{lang}">{tr("↑ Зміст","↑ Contents")}</a><a href="#{other}-{i}">{tr("English","Українська")}</a></div><h2>{l(a["title"])}</h2>')
             out.append(f'<div class="jumps"><a href="#{lang}-{i}-operative">{tr("Операційна тактика","Operative planning")}</a><a href="#{lang}-{i}-rehab">{tr("Реабілітація","Rehabilitation")}</a></div>')
             if not focused:
+                out.append('<section class="quick"><h3>'+tr('Швидкі дії','Quick actions')+'</h3>')
+                labels=[('Не пропустіть','Do not miss'),('Перші дії','First steps'),('Вибір тактики','Decision'),('Контроль','Reassessment')]
+                for label,point in zip(labels,a['onCall']):
+                    idx=point['source']
+                    source=a['sources'][idx]
+                    target=a['sections'][point['section']]
+                    dest=target.get('target','part-'+str(point['section']))
+                    out.append(f'<p><a href="#{lang}-{i}-{dest}"><b>{tr(*label)} ›</b></a> {l(point)} <a href="{escape(source["url"])}" title="{escape(source["label"])}">[{idx+1}]</a></p>')
+                out.append('</section>')
                 out.append('<dl>')
                 for label,pair in zip([('Первинна оцінка','Initial assessment'),('Тактика','Management'),('Контроль','Reassessment')],a['decision']):
                     out.append('<div><dt>'+tr(*label)+'</dt><dd>'+l(pair)+'</dd></div>')
