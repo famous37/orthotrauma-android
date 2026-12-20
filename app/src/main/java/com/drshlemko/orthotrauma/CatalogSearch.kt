@@ -4,6 +4,7 @@ import java.text.Normalizer
 import java.util.Locale
 
 private val radiography = Regex("""(?<![\p{L}\p{N}])(?:рентген[а-яіїє]*|пулю[йїя][а-яіїє]*|x *rays?|radiograph[a-z]*)(?![\p{L}\p{N}])""")
+private val imagingToken = Regex("""(?:^| )xray(?: |$)""")
 private val punctuation = Regex("""[^\p{L}\p{N}]+""")
 private val apostrophe = Regex("[’ʼ'‘`]")
 
@@ -22,7 +23,9 @@ internal class CatalogSearch(query: String) {
     private val folded = foldSearchText(query)
     private val words = radiography.replace(folded, "xray").split(' ').distinct()
     val blank = query.isBlank()
-    fun matches(index: String): Boolean = blank || (folded.isNotEmpty() && words.all { it in index })
+    fun matches(index: String): Boolean = blank || (folded.isNotEmpty() && words.all {
+        if (it == "xray") imagingToken.containsMatchIn(index) else it in index
+    })
     fun rank(entry: LibraryItem): Int = when {
         entry.key.equals(folded, ignoreCase = true) || folded in entry.exactTitles -> 0
         matches(entry.titleIndex) -> 1

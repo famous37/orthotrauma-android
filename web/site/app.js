@@ -56,23 +56,28 @@ function searchBox(placeholder,onInput){const i=h('input');i.type='search';i.pla
 const library=globalThis.orthoLibrary;
 const articles=library?.articles || [];
 const queries={home:'',website:'', library:'', calculators:'',duty:'',atlas:''};
-const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/ґ/g,'г')
- .replace(/[’ʼ'‘]/g,'').replace(/x[‐‑–—\- ]?ray/g,'xray')
- .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+// Keep the user's original spelling visible. Only searchable index tokens are expanded.
+const foldSearch=s=>s.normalize('NFKC').toLowerCase().replace(/ґ/g,'г')
+ .replace(/[’ʼ'‘`]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const radiography=/(^| )(рентген[а-яіїє]*|пулю[йїя][а-яіїє]*|x *rays?|radiograph[a-z]*)(?= |$)/gu;
+const normalize=s=>foldSearch(s).replace(radiography,'$1$2 xray');
+function catalogSearch(q){
+ const folded=foldSearch(q);
+ const words=[...new Set(folded.replace(radiography,'$1xray').split(' '))];
+ const blank=!q.trim();
+ const test=text=>blank||Boolean(folded&&text&&words.every(w=>w==='xray'?/(?:^| )xray(?: |$)/.test(text):text.includes(w)));
+ return {test,rank:item=>item.names.includes(folded)?0:test(item.title)?1:item.kind==='article'?3:2};
+}
 const both=x=>[x.uk,x.en].join(' ');
 const scoreIndex=new Map(all.map(c=>[c.id,normalize([
  c.id,c.title,both(c.subtitle),...(library?.tools?.[c.id]||[])
 ].join(' '))]));
 const articleIndex=new Map(articles.map(a=>[a.id,normalize([
- both(a.title),...a.keywords,...a.sections.flatMap(s=>[
+ a.id,both(a.title),...a.keywords,...a.sections.flatMap(s=>[
   both(s.title),both(s.body),...(s.figure?[both(s.figure.title),both(s.figure.alt),...s.figure.legend.map(both)]:[])
  ]),...(a.imaging?['title','technique','findings','impression'].map(key=>both(a.imaging[key])):[]),
  ...(a.case?[both(a.case.question),both(a.case.answer)]:[])
 ].join(' '))]));
-function matches(index,id,q){
- const text=index.get(id);
- return normalize(q).split(' ').every(w=>text.includes(w));
-}
 function scoreRow(c){return row(c.title,l(c.subtitle),'#calc/'+c.id,iconMap[c.id])}
 function articleRow(a){
  const figures=a.sections.filter(s=>s.figure).length;
@@ -127,7 +132,26 @@ function pinRow(a,key){
  a.lastElementChild.remove();
  return append(h('div',null,'entry-row'),a,pin);
 }
-function searchField(input){return append(h('div',null,'search-field'),image('ic_search'),input)}
+function searchField(input,local=true){
+ const field=append(h('div',null,'search-field'),image('ic_search'),input);
+ if(!local)return field;
+ field.classList.add('local-search');
+ const clear=iconButton('ic_close',t('Очистити пошук','Clear search'),()=>{
+  input.value='';
+  input.dispatchEvent(new Event('input',{bubbles:true}));
+  input.focus({preventScroll:true});
+ });
+ clear.classList.add('clear-search');
+ const sync=()=>{clear.hidden=!input.value};
+ input.addEventListener('input',sync);
+ input.addEventListener('keydown',e=>{
+  if(e.isComposing)return;
+  if(e.key==='Enter'){e.preventDefault();input.blur()}
+  if(e.key==='Escape'&&input.value){e.preventDefault();clear.click()}
+ });
+ sync();field.append(clear);
+ return field;
+}
 function searchView(m,id,label,filter){
  const body=h('div',null,'results'), status=h('span',null,'sr-only');
  status.setAttribute('role','status');
@@ -172,8 +196,18 @@ const atlasRegion=s=>atlas.regions.find(r=>r.id===s.region);
 const populationLabel=id=>id==='adult'?t('Дорослі','Adults'):id==='child'?t('Діти','Children'):t('Усі','All');
 const atlasIndex=new Map(atlas.systems.map(s=>[s.id,normalize([
  s.name,s.id,both(s.title),both(atlasRegion(s)),...s.keywords,
- s.population==='child'?'діти дитячі children pediatric paediatric':'дорослі adult'
+ s.population==='child'?'child children pediatric paediatric діти дитячий дитячі':'дорослі adult'
 ].join(' '))]));
+// Cache the searchable metadata once per load. Build DOM rows only for matches.
+function catalogEntry(kind,key,titles,index){
+ return {kind,key,index,title:normalize(titles.join(' ')),names:[key,...titles].map(foldSearch)};
+}
+const directory=[
+ ...all.map(c=>catalogEntry('score',c.id,[c.title],scoreIndex.get(c.id))),
+ ...articles.map(a=>catalogEntry('article','article:'+a.id,[a.title.uk,a.title.en],articleIndex.get(a.id))),
+ ...atlas.systems.map(s=>catalogEntry('atlas','atlas:'+s.id,[s.name],atlasIndex.get(s.id)))
+];
+const byResource=new Map(directory.map(item=>[item.key,item]));
 const atlasTitle=()=>t('Атлас класифікацій','Classification atlas');
 const filters={region:'all',population:'all'};
 let branch=null;
@@ -206,14 +240,15 @@ function atlasList(m){
   return parent;
  }
  const clear=button(t('Скинути','Clear filters'),()=>{
-  filters.region=filters.population='all';input.value='';refresh();input.focus();
+  filters.region=filters.population='all';input.value='';input.dispatchEvent(new Event('input'));input.focus();
  });
  clear.id='atlas-clear';
  function refresh(){
   queries.atlas=input.value;
   for(const {key,b} of controls)b.setAttribute('aria-pressed',String(b.dataset[key]===filters[key]));
+  const search=catalogSearch(input.value);
   const available=atlas.systems.filter(s=>(filters.population==='all'||filters.population===s.population)&&
-   matches(atlasIndex,s.id,input.value));
+   search.test(atlasIndex.get(s.id)));
   const totals=new Map([['all',available.length]]);
   for(const system of available)totals.set(system.region,(totals.get(system.region)||0)+1);
   const found=available.filter(s=>filters.region==='all'||filters.region===s.region);
@@ -325,22 +360,25 @@ function home(m){
   h('p',t('Ортопедія та травматологія','Orthopaedic & trauma surgery'),'muted'));
  searchView(m,'home',t('Шкала, стаття чи класифікація','Score, article or classification'),(body,q)=>{
   if(q){
-   const systems=atlas.systems.filter(s=>matches(atlasIndex,s.id,q));
-   if(systems.length)append(body,h('h2',atlasTitle()),...systems.map(systemRow));
-   const scores=all.filter(c=>matches(scoreIndex,c.id,q));
-   const found=articles.filter(a=>matches(articleIndex,a.id,q));
-   if(scores.length)append(body,h('h2',t('Калькулятори','Calculators')),...scores.map(scoreRow));
-   if(found.length)append(body,h('h2',t('Офлайн-статті','Offline articles')),...found.map(articleRow));
-   if(!systems.length&&!scores.length&&!found.length)body.append(h('p',t('На пристрої збігів немає.','No matches on this device.'),'muted'));
-   return systems.length+scores.length+found.length;
+   const search=catalogSearch(q);
+   const hits=directory.filter(item=>search.test(item.index)).sort((a,b)=>search.rank(a)-search.rank(b));
+   if(hits.length)append(body,h('h2',t('На пристрої','On device')+' · '+hits.length),
+    ...hits.map(item=>pinRow(resource(item.key),item.key)));
+   else body.append(h('p',t('Збігів немає. Спробуйте іншу назву або скорочення.',
+     'No matches. Try a different term or abbreviation.'),'muted'));
+   return hits.length;
   }
   body.append(append(h('div',null,'launchers'),
    primaryRow(t('Чергування','On call'),session.exams.length?t('Продовжити огляд кінцівок','Continue limb assessment'):t('Невідкладні стани й огляд кінцівок','Emergencies and limb assessment'),'#duty','ic_heart'),
    primaryRow(atlasTitle(),t('Переломи в дорослих і дітей','Adult and paediatric fractures'),'#atlas','ic_atlas'),
    primaryRow(t('Клінічні калькулятори','Clinical calculators'),t('Шкали, індекси й розрахунки','Scores, indices and calculations'),'#calculators','nav_calc'),
    primaryRow(t('Статті','Articles'),t('Техніка операцій і реабілітація','Surgical techniques and rehabilitation'),'#library','ic_library')));
-  const shortcuts=saved.filter(key=>!key.startsWith('site:')).slice(0,4).map(resource).filter(Boolean);
-  if(shortcuts.length)append(body,h('h2',t('Обране','Saved')),...shortcuts);
+  const shortcuts=saved.filter(key=>byResource.has(key));
+  if(shortcuts.length){
+   const title=h('h2',t('Обране','Saved'),'shortcut-heading');
+   if(shortcuts.length>4)title.append(link(t('Усі','View all'),'#saved'));
+   append(body,title,...shortcuts.slice(0,4).map(resource));
+  }
   return 0;
  });
 }
@@ -351,7 +389,9 @@ function articleList(m){
   return;
  }
  searchView(m,'library',t('Знайти статтю','Find an article'),(body,q)=>{
-  const found=articles.filter(a=>matches(articleIndex,a.id,q));
+  const search=catalogSearch(q);
+  const found=articles.filter(a=>search.test(articleIndex.get(a.id)));
+  if(q)found.sort((a,b)=>search.rank(byResource.get('article:'+a.id))-search.rank(byResource.get('article:'+b.id)));
   if(found.length)append(body,h('h2',t('На пристрої','On device')+' · '+found.length),
    ...found.map(a=>pinRow(articleRow(a),'article:'+a.id)));
   else body.append(h('p',t('Нічого не знайдено','No matches'),'muted'));
@@ -717,8 +757,9 @@ function onCall(m){
  const tools=duty.tools.map(id=>all.find(c=>c.id===id)).filter(Boolean);
  const guides=duty.articles.map(id=>articles.find(a=>a.id===id)).filter(Boolean);
  searchView(m,'duty',t('Знайти алгоритм або шкалу','Find a guide or score'),(body,q)=>{
-  const scores=tools.filter(c=>matches(scoreIndex,c.id,q));
-  const found=guides.filter(a=>matches(articleIndex,a.id,q));
+  const search=catalogSearch(q);
+  const scores=tools.filter(c=>search.test(scoreIndex.get(c.id)));
+  const found=guides.filter(a=>search.test(articleIndex.get(a.id)));
   if(scores.length){
    const grid=h('div',null,'quick-tools');
    for(const c of scores){
@@ -967,7 +1008,7 @@ function website(m){
  submit.type='submit';
  submit.setAttribute('aria-label',t('Шукати на сайті','Search website'));
  submit.disabled=!search.value.trim();
- const form=append(h('form',null,'web-search'),searchField(search),submit);
+ const form=append(h('form',null,'web-search'),searchField(search,false),submit);
  form.onsubmit=e=>{
   e.preventDefault();
   const q=search.value.trim();
@@ -1004,8 +1045,9 @@ function calculators(m){
  if(!api){m.append(h('p',t('Не вдалося завантажити модуль. Оновіть сторінку.','Clinical module failed to load. Reload this page.'),'warning'));return}
  searchView(m,'calculators',t('Знайти шкалу','Find a score'),(body,q)=>{
   let n=0;
+  const search=catalogSearch(q);
   for(const g of catalog){
-   const found=g.items.filter(c=>matches(scoreIndex,c.id,q));
+   const found=g.items.filter(c=>search.test(scoreIndex.get(c.id)));
    if(found.length)append(body,h('h2',l(g.name)),...found.map(c=>pinRow(scoreRow(c),c.id)));
    n+=found.length;
   }

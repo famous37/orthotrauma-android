@@ -270,10 +270,24 @@ async function exercise(browser,url,standalone){
     await nav('saved');
     await page.waitForSelector('.saved-row a[href="#article/open-fracture"]');
     await nav('home');
-    for(const term of ['рентґен','рентген','X-ray','Пулюй']){
+    let imaging;
+    const searchHits=()=>page.locator('.results a.row').evaluateAll(rows=>rows.map(a=>a.hash));
+    for(const term of ['рентґен','рентген','X-ray','Пулюй','пулюївський','X‑rays','radiographs']){
       await search(term);
-      assert.ok(await page.locator('a[href="#calc/rust"]').count()>=1,term);
+      const hits=await searchHits();
+      assert.ok(hits.includes('#calc/rust'),term);
+      assert.deepEqual(hits,imaging??=hits,term);
+      assert.equal(await page.locator('.results .pin').count(),hits.length);
     }
+    await search('---');
+    assert.deepEqual(await searchHits(),[]);
+    await search('GCS');
+    assert.equal((await searchHits())[0],'#calc/gcs');
+    await search('ＱｕｉｃｋＤＡＳＨ');
+    assert.equal((await searchHits())[0],'#calc/QuickDASH');
+    await page.locator('input[type=search]').press('Escape');
+    assert.equal(await page.inputValue('input[type=search]'),'');
+    assert.ok(await page.locator('.clear-search').isHidden());
     await search('compound fracture');
     await page.waitForSelector('a[href="#article/open-fracture"]');
     await search('креатинін');

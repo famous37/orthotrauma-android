@@ -680,3 +680,13 @@ main[data-view=tool] .result{border-radius:var(--radius);padding:16px 18px;scrol
  body::before,body::after{display:none}
  .brand,.actions,#options,nav,.reader-tools{background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}
 }
+
+/* Local search has a consistent 48 px clear target. The website keeps its submit action. */
+.search-field.local-search input::-webkit-search-cancel-button{-webkit-appearance:none}
+.search-field.local-search input:not(:placeholder-shown){padding-right:50px}
+.local-search .clear-search{position:absolute;right:0;top:50%;transform:translateY(-50%);background:transparent;border:0;box-shadow:none;color:var(--muted)}
+.local-search .clear-search[hidden]{display:none}
+.local-search .clear-search .glyph{position:static;width:20px;height:20px}
+.local-search .clear-search:focus-visible{outline-offset:-4px}
+.shortcut-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.shortcut-heading a{min-height:var(--target);min-width:var(--target);display:grid;place-items:center;text-decoration:none}
