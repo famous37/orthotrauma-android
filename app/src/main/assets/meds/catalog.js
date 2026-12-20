@@ -1870,14 +1870,14 @@ globalThis.medCatalog={
      "age": "adult",
      "route": "IV",
      "for": [
-      "Піоміозит, підтверджений MSSA, нормальний кліренс",
-      "Pyomyositis, confirmed MSSA, normal clearance"
+      "Піоміозит MSSA як ускладнена інфекція, CrCl >30 мл/хв поза діалізом",
+      "MSSA pyomyositis as complicated infection, CrCl >30 mL/min off dialysis"
      ],
      "dose": [
       "2 г в/в кожні 8 год. Після дренування й за неускладненого перебігу загальний курс 2–3 тижні включно з пероральним етапом за критеріями IDSA.",
       "2 g IV every 8 h. With drainage and uncomplicated disease treat for 2–3 weeks total including oral step-down when IDSA criteria are met."
      ],
-     "ref": 13,
+     "ref": 11,
      "protocols": [
       "pyomyositis"
      ]
@@ -1913,6 +1913,10 @@ globalThis.medCatalog={
      "watch": [
       "Контролюйте формулу крові, функцію нирок, печінкові проби та елімінацію бактеріємії.",
       "Monitor blood counts, renal function, liver tests and clearance of bacteraemia."
+     ],
+     "organ": [
+      "Для ускладненої інфекції поза діалізом за UCSF при CrCl 10–29 мл/хв застосовують 2 г в/в кожні 12 год, при CrCl <10 мл/хв — 1 г в/в кожні 24 год. За нестабільного кліренсу переглядайте режим щодня.",
+      "For complicated infection off dialysis at CrCl 10–29 mL/min UCSF uses 2 g IV every 12 h. At CrCl <10 mL/min use 1 g IV every 24 h. Review daily with unstable clearance."
      ]
     }
    }
@@ -14721,8 +14725,8 @@ globalThis.medCatalog={
      "Drain abscesses promptly. Consider image-guided drainage for accessible unilocular collections. Loculation, necrosis or inadequate drainage warrants open exploration. Culture the pus."
     ],
     [
-     "Емпірично покрийте MRSA ванкоміцином. При імуносупресії або відкритій травмі м’яза додайте покриття ентеральних грамнегативних бактерій. Після підтвердження MSSA перейдіть на один із наведених β-лактамів.",
-     "Cover MRSA empirically with vancomycin. Add enteric Gram-negative coverage for immunocompromise or open muscle trauma. Once MSSA is confirmed switch to one listed beta-lactam."
+     "Емпірично покрийте MRSA ванкоміцином. При імуносупресії або відкритій травмі м’яза додайте покриття ентеральних грамнегативних бактерій. Після підтвердження MSSA перейдіть на один із наведених β-лактамів. Доза цефазоліну відповідає схемі UCSF для ускладненої грампозитивної інфекції.",
+     "Cover MRSA empirically with vancomycin. Add enteric Gram-negative coverage for immunocompromise or open muscle trauma. Once MSSA is confirmed switch to one listed beta-lactam. The cefazolin dose follows the UCSF regimen for complicated Gram-positive infection."
     ],
     [
      "При бактеріємії повторіть гемокультури до елімінації збудника. Персистенція потребує повторної візуалізації для пошуку недренованих вогнищ та оцінки ендокардиту.",
@@ -14745,6 +14749,10 @@ globalThis.medCatalog={
     [
      "IDSA · SSTI, tables 2 and 4",
      "https://academic.oup.com/cid/article/59/2/e10/2895845"
+    ],
+    [
+     "UCSF · Cefazolin, complicated Gram-positive infection by creatinine clearance",
+     "https://idmp.ucsf.edu/content/cefazolin"
     ]
    ],
    "keywords": "абсцес м’яза піоміозит muscle abscess pyomyositis MSSA diabetes гарячка",

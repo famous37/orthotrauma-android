@@ -760,7 +760,7 @@
 1. Картуйте болючий м’яз, порівняйте активні й пасивні рухи в суміжних суглобах, оцініть фасціяльні футляри та дистальну перфузію.
 2. Візьміть гемокультури. МРТ визначає межі набряку, порожнини й ураження кістки. За браку МРТ виконайте КТ або УЗД доступних поверхневих м’язів.
 3. Якнайшвидше дренуйте абсцес. Для доступної однокамерної колекції розгляньте прицільне дренування. Багатокамерність, некроз чи неефективність дренажу вимагають відкритої ревізії. Надішліть гній на посів.
-4. Емпірично покрийте MRSA ванкоміцином. При імуносупресії або відкритій травмі м’яза додайте покриття ентеральних грамнегативних бактерій. Після підтвердження MSSA перейдіть на один із наведених β-лактамів.
+4. Емпірично покрийте MRSA ванкоміцином. При імуносупресії або відкритій травмі м’яза додайте покриття ентеральних грамнегативних бактерій. Після підтвердження MSSA перейдіть на один із наведених β-лактамів. Доза цефазоліну відповідає схемі UCSF для ускладненої грампозитивної інфекції.
 5. При бактеріємії повторіть гемокультури до елімінації збудника. Персистенція потребує повторної візуалізації для пошуку недренованих вогнищ та оцінки ендокардиту.
 6. Пероральний етап можливий при клінічному поліпшенні, швидкому очищенні крові та відсутності ендокардиту й метастатичних абсцесів. Неускладнений курс загалом 2–3 тижні. При ураженні кістки перегляньте тривалість.
 
@@ -768,6 +768,7 @@
 
 - [IDSA · SSTI §§ VIII–IX](<https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/>)
 - [IDSA · SSTI, tables 2 and 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
+- [UCSF · Cefazolin, complicated Gram-positive infection by creatinine clearance](<https://idmp.ucsf.edu/content/cefazolin>)
 
 #### Оксацилін
 
@@ -813,17 +814,17 @@
 
 **Функція нирок і печінки**
 
-При нирковій недостатності перегляньте повторні дози. Кумуляція може спричинити судоми.
+Для ускладненої інфекції поза діалізом за UCSF при CrCl 10–29 мл/хв застосовують 2 г в/в кожні 12 год, при CrCl &lt;10 мл/хв — 1 г в/в кожні 24 год. За нестабільного кліренсу переглядайте режим щодня.
 
 **Моніторинг**
 
 Контролюйте формулу крові, функцію нирок, печінкові проби та елімінацію бактеріємії.
 
-**Піоміозит, підтверджений MSSA, нормальний кліренс · в/в**
+**Піоміозит MSSA як ускладнена інфекція, CrCl >30 мл/хв поза діалізом · в/в**
 
 2 г в/в кожні 8 год. Після дренування й за неускладненого перебігу загальний курс 2–3 тижні включно з пероральним етапом за критеріями IDSA.
 
-[IDSA · SSTI, tables 2 and 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
+[UCSF · Cefazolin, complicated Gram-positive infection by creatinine clearance](<https://idmp.ucsf.edu/content/cefazolin>)
 
 <details><summary>Усі джерела картки</summary>
 
@@ -1902,7 +1903,7 @@ Adults with focal muscle pain, swelling and fever after injury or with diabetes 
 1. Localise the muscle, compare active and passive adjacent joint motion and assess compartments and distal perfusion.
 2. Obtain blood cultures. MRI delineates oedema, collections and bone involvement. Where unavailable use CT or ultrasound for accessible superficial muscle.
 3. Drain abscesses promptly. Consider image-guided drainage for accessible unilocular collections. Loculation, necrosis or inadequate drainage warrants open exploration. Culture the pus.
-4. Cover MRSA empirically with vancomycin. Add enteric Gram-negative coverage for immunocompromise or open muscle trauma. Once MSSA is confirmed switch to one listed beta-lactam.
+4. Cover MRSA empirically with vancomycin. Add enteric Gram-negative coverage for immunocompromise or open muscle trauma. Once MSSA is confirmed switch to one listed beta-lactam. The cefazolin dose follows the UCSF regimen for complicated Gram-positive infection.
 5. Repeat positive blood cultures until clearance. Persistent bacteraemia requires repeat imaging for undrained foci and assessment for endocarditis.
 6. Oral switch requires clinical improvement, prompt blood culture clearance and exclusion of endocarditis and metastatic abscesses. Treat uncomplicated disease for 2–3 weeks total. Extend assessment for bone involvement.
 
@@ -1910,6 +1911,7 @@ Adults with focal muscle pain, swelling and fever after injury or with diabetes 
 
 - [IDSA · SSTI §§ VIII–IX](<https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/>)
 - [IDSA · SSTI, tables 2 and 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
+- [UCSF · Cefazolin, complicated Gram-positive infection by creatinine clearance](<https://idmp.ucsf.edu/content/cefazolin>)
 
 #### Oxacillin
 
@@ -1955,17 +1957,17 @@ Cefazolin allergy. Check for severe delayed β-lactam reactions. Avoid probeneci
 
 **Renal and hepatic function**
 
-Review repeat doses in renal impairment. Accumulation may precipitate seizures.
+For complicated infection off dialysis at CrCl 10–29 mL/min UCSF uses 2 g IV every 12 h. At CrCl &lt;10 mL/min use 1 g IV every 24 h. Review daily with unstable clearance.
 
 **Monitoring**
 
 Monitor blood counts, renal function, liver tests and clearance of bacteraemia.
 
-**Pyomyositis, confirmed MSSA, normal clearance · IV**
+**MSSA pyomyositis as complicated infection, CrCl >30 mL/min off dialysis · IV**
 
 2 g IV every 8 h. With drainage and uncomplicated disease treat for 2–3 weeks total including oral step-down when IDSA criteria are met.
 
-[IDSA · SSTI, tables 2 and 4](<https://academic.oup.com/cid/article/59/2/e10/2895845>)
+[UCSF · Cefazolin, complicated Gram-positive infection by creatinine clearance](<https://idmp.ucsf.edu/content/cefazolin>)
 
 <details><summary>All monograph references</summary>
 

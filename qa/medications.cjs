@@ -334,3 +334,10 @@ const crushGuide=guides.find(g=>g.id==='crush').sections.map(s=>s.body.en).join(
 assert.match(crushGuide,/10 units.*25 g of glucose IV over 15–30 minutes/);
 for(const guide of ['ankle-fracture','distal-radius'])assert.equal(articleLinks[guide],guide);
 assert.equal(articleLinks['scaphoid-fracture'],'scaphoid');
+// IDSA covers MSSA drug selection and duration. The deep infection dose follows UCSF.
+const deep=linked('pyomyositis','cefazolin')[0];
+const cfz=drugs.find(d=>d.id==='cefazolin');
+assert.equal(cfz.refs[deep.ref][1],'https://idmp.ucsf.edu/content/cefazolin');
+assert.match(deep.for[1],/CrCl >30 mL\/min off dialysis/);
+assert.match(deep.dose[1],/^2 g IV every 8 h/);
+assert.ok(details('pyomyositis').refs.some(r=>r[1]===cfz.refs[deep.ref][1]));
