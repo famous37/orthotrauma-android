@@ -10,8 +10,8 @@ android {
   applicationId = if (internalApk) "com.drshlemko.orthotrauma.internal" else "com.drshlemko.orthotrauma"
   minSdk = 26
   targetSdk = 37
-  versionCode = if (internalApk) 156 else 130
-  versionName = if (internalApk) "1.3.0-internal.27" else "1.3.0-internal.1"
+  versionCode = if (internalApk) 156 else 157
+  versionName = if (internalApk) "1.3.0-internal.27" else "1.3.0"
   manifestPlaceholders["orthoLabel"] = if (internalApk) "OrthoTrauma Test" else "OrthoTrauma"
   buildConfigField("boolean", "GITHUB_UPDATES", (distribution == "github").toString())
  }
@@ -30,8 +30,8 @@ android {
  buildTypes {
   release {
    signingConfig = signingConfigs.findByName("permanent")
-   isMinifyEnabled = internalApk
-   if (internalApk) proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+   isMinifyEnabled = true
+   proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
   }
  }
  compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
