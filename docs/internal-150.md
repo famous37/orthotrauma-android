@@ -22,7 +22,7 @@ Install the internal APK over verified build 147, or open the standalone HTML of
 
 ## Файли / Files
 
-[Чернетка GitHub Releases / Unpublished GitHub draft](https://github.com/famous37/orthotrauma-android/releases/tag/untagged-f24e5a52a4f4f16e9313) · [SHA256SUMS.txt](clinical-148/SHA256SUMS.txt)
+[Чернетка GitHub Releases / Unpublished GitHub draft](https://github.com/famous37/orthotrauma-android/releases/tag/untagged-f24e5a52a4f4f16e9313) · [SHA256SUMS.txt](clinical-148/SHA256SUMS.txt) · [Архівація / Archive](https://github.com/famous37/orthotrauma-android/actions/runs/50660367398) · [Звірка трьох файлів / Three-file verification](https://github.com/famous37/orthotrauma-android/actions/runs/50660737944)
 
 | Файл / Item | Розмір / Bytes | SHA-256 |
 |---|---:|---|
