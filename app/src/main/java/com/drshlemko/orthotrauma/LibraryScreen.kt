@@ -63,12 +63,15 @@ internal data class LibraryText(val uk: String, val en: String) {
     fun both() = "$uk $en"
 }
 internal data class GuidePlate(val drawable: Int, val title: LibraryText, val alt: LibraryText, val legend: List<LibraryText>)
+internal sealed interface GuidePart { val title: LibraryText }
+
 internal data class GuideStudy(
     val drawable: Int,
-    val title: LibraryText, val technique: LibraryText, val findings: LibraryText,
+    override val title: LibraryText, val technique: LibraryText, val findings: LibraryText,
     val impression: LibraryText, val changes: LibraryText,
-    val source: GuideSource, val licence: GuideSource
-)
+    val source: GuideSource, val licence: GuideSource,
+    val afterStep: Int = 0, val operative: Boolean = false
+) : GuidePart
 
 private fun JSONObject.study(): GuideStudy? {
     val drawable = when (getString("id")) {
@@ -95,21 +98,27 @@ private fun JSONObject.study(): GuideStudy? {
         "study_scaph_arrow" -> R.drawable.study_scaph_arrow
         else -> return null
     }
-    val source = getString("url").takeIf { it.startsWith("https://commons.wikimedia.org/wiki/File:") } ?: return null
+    val source = getString("url").takeIf {
+        it.startsWith("https://commons.wikimedia.org/wiki/File:") ||
+            it.startsWith("https://link.springer.com/article/") ||
+            it.startsWith("https://www.frontiersin.org/journals/surgery/articles/")
+    } ?: return null
     val licence = getString("licenseUrl").takeIf { it.startsWith("https://creativecommons.org/") } ?: return null
     return GuideStudy(drawable, localized("title"), localized("technique"), localized("findings"),
         localized("impression"), localized("changes"),
-        GuideSource(getString("author"), source), GuideSource(getString("license"), licence))
+        GuideSource(getString("author"), source), GuideSource(getString("license"), licence),
+        optInt("afterStep", 0), optString("kind") == "operative")
 }
 
 internal data class GuideCase(val question: LibraryText, val answer: LibraryText)
 internal data class GuideSection(
-    val title: LibraryText,
+    override val title: LibraryText,
     val body: LibraryText,
     val figure: GuidePlate? = null,
     val emphasis: List<LibraryText> = emptyList(),
-    val target: String = ""
-) {
+    val target: String = "",
+    val step: Int = 0
+) : GuidePart {
     fun annotatedBody(lang: String) = buildAnnotatedString {
         val raw = body.get(lang)
         append(raw)
@@ -197,7 +206,16 @@ internal data class Guide(
     val reviewed: String,
     val example: GuideCase? = null,
     val studies: List<GuideStudy> = emptyList()
-)
+) {
+    // The contents, jump buttons and list must use the same item positions.
+    val parts: List<GuidePart> = buildList {
+        sections.forEach { section ->
+            add(section)
+            if (section.step > 0) addAll(studies.filter { it.afterStep == section.step })
+        }
+        addAll(studies.filter { it.afterStep == 0 })
+    }
+}
 internal data class LibraryItem(
     val key: String,
     val title: LibraryText,
@@ -245,7 +263,7 @@ internal fun loadLibrary(context: Context): ClinicalLibrary {
                 it.optJSONArray("emphasis")?.mapObjects { pair ->
                     LibraryText(pair.getString("uk"), pair.getString("en"))
                 }.orEmpty(),
-                it.optString("target")
+                it.optString("target"), it.optInt("step", 0)
             )
         }
         val sources = obj.getJSONArray("sources").mapObjects {
@@ -320,7 +338,7 @@ internal fun FavoriteButton(title: String, active: Boolean, lang: String, toggle
 
 internal fun LibraryItem.rowSubtitle(lang: String): String? {
     val content = guide ?: return subtitle?.get(lang)
-    val figures = content.sections.count { it.figure != null }
+    val figures = content.sections.count { it.figure != null } + content.studies.size
     val count = content.sections.size.toString() + if (lang == "uk") " розд." else " sections"
     return if (figures == 0) count else count + (if (lang == "uk") "  /  Ілюстрації · " else "  /  Figures · ") + figures
 }
@@ -361,18 +379,16 @@ internal fun OfflineReader(
     val colors = MaterialTheme.colorScheme
     val type = MaterialTheme.typography
     val pictures = remember(guides, entry.key) { pictureOptions(guides, entry.key) }
-    val count = 2 + guide.sections.size + guide.sources.size +
-        guide.studies.size + (if (guide.example == null) 0 else 1)
+    val count = 2 + guide.parts.size + guide.sources.size + (if (guide.example == null) 0 else 1)
     val scroll = rememberArticlePosition(entry.key, count)
     ObserveDockScroll(scroll, onDock)
     val scope = rememberCoroutineScope()
-    // Header, sections, optional studies and case, then the references heading.
+    // Header, sections interleaved with studies, optional case, then the references heading.
     // Each destination corresponds to one LazyColumn item, including the header.
     val labels = remember(guide, lang) {
         buildList {
             add(if (uk) "На початок" else "Back to top")
-            guide.sections.forEach { add(it.title.get(lang)) }
-            guide.studies.forEach { add(it.title.get(lang)) }
+            guide.parts.forEach { add(it.title.get(lang)) }
             if (guide.example != null) add(if (uk) "Клінічний випадок" else "Clinical case")
             add(if (uk) "Джерела онлайн" else "Online references")
         }
@@ -478,13 +494,14 @@ internal fun OfflineReader(
                     }
                 }
                 if (guide.studies.size > 1) {
-                    FilledTonalButton(onClick = { jump(guide.sections.size + 1) }) {
+                    FilledTonalButton(onClick = { jump(guide.parts.indexOfFirst { it is GuideStudy } + 1) }) {
                         OrthoIcon(R.drawable.ic_zoom_in, null, size = 18.dp)
                         Spacer(Modifier.width(6.dp))
                         Text((if (uk) "Клінічні знімки" else "Clinical images") + " · " + guide.studies.size)
                     }
                 }
-                guide.sections.forEachIndexed { index, section ->
+                guide.parts.forEachIndexed { index, section ->
+                    if (section !is GuideSection) return@forEachIndexed
                     val caption = when (section.target) {
                         "operative" -> if (uk) "Операційна тактика" else "Operative planning"
                         "rehab" -> if (uk) "Реабілітація" else "Rehabilitation"
@@ -501,7 +518,12 @@ internal fun OfflineReader(
                     }
                 }
             }
-            items(guide.sections) { section ->
+            items(guide.parts) { section ->
+                if (section is GuideStudy) {
+                    OrthoCard { StudyPanel(section, lang, pictures, onSource) }
+                    return@items
+                }
+                if (section !is GuideSection) return@items
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(section.title.get(lang), Modifier.semantics { heading() },
                         style = type.titleMedium.copy(fontWeight = FontWeight.SemiBold,
@@ -534,9 +556,6 @@ internal fun OfflineReader(
                         }
                     }
                 }
-            }
-            guide.studies.forEach { study ->
-                item(key = "study:" + entry.key + ":" + study.drawable) { OrthoCard { StudyPanel(study, lang, pictures, onSource) } }
             }
             guide.example?.let { example ->
                 item(key = "case:" + entry.key) {
@@ -639,11 +658,14 @@ private fun StudyPanel(study: GuideStudy, lang: String, pictures: List<PictureOp
         TextButton(onClick = { open = true }) { Text(enlarge) }
         SelectionContainer {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(if (uk) "Техніка" else "Technique", style = type.titleSmall)
+                Text(if (study.operative) (if (uk) "Етап" else "Stage")
+                    else (if (uk) "Техніка" else "Technique"), style = type.titleSmall)
                 Text(study.technique.get(lang), style = type.bodyLarge)
-                Text(if (uk) "Знахідки" else "Findings", style = type.titleSmall)
+                Text(if (study.operative) (if (uk) "Орієнтири" else "Landmarks")
+                    else (if (uk) "Знахідки" else "Findings"), style = type.titleSmall)
                 Text(study.findings.get(lang), style = type.bodyLarge)
-                Text(if (uk) "Висновок" else "Impression", style = type.titleSmall)
+                Text(if (study.operative) (if (uk) "Що перевірити" else "Check")
+                    else (if (uk) "Висновок" else "Impression"), style = type.titleSmall)
                 Text(study.impression.get(lang), style = type.bodyLarge)
             }
         }

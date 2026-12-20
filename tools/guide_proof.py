@@ -76,6 +76,15 @@ aside h3,aside p{margin:0 0 8px}summary{padding:10px 0;font-weight:650;cursor:po
                     key='operative' if item['step']==1 else 'step-'+str(item['step'])
                     out.append(f'<a href="#{lang}-{i}-{key}">{l(item["title"])}</a>')
                 out.append('</nav>')
+            studies_for_guide=a.get('studies',[a['imaging']] if a.get('imaging') else [])
+            def show_study(im):
+                out.append('<section class="study"><h3>'+l(im["title"])+'</h3>')
+                out.append('<img alt="'+l(im["technique"])+'" src="'+studies[im["id"]]+'">')
+                labels=(('Етап','Stage'),('Орієнтири','Landmarks'),('Що перевірити','Check')) if im.get('kind')=='operative' else (('Техніка','Technique'),('Знахідки','Findings'),('Висновок','Impression'))
+                for key,pair in zip(('technique','findings','impression'),labels):
+                    label=tr(*pair)
+                    out.append('<p><b>'+label+'</b> '+l(im[key])+'</p>')
+                out.append(f'<small><a href="{escape(im["url"])}">{escape(im["author"])}</a> · <a href="{escape(im["licenseUrl"])}">{escape(im["license"])}</a> · {l(im["changes"])}</small></section>')
             for s in a['sections']:
                 if focused and 'target' not in s and 'step' not in s: continue
                 anchor=f' id="{lang}-{i}-{s["target"]}"' if s.get('target') else ''
@@ -97,13 +106,12 @@ aside h3,aside p{margin:0 0 8px}summary{padding:10px 0;font-weight:650;cursor:po
                     out.append('<figure><b>'+l(f['title'])+'</b>'+art[f['id']].replace('<svg ','<svg aria-hidden="true" ')+'<figcaption><ol>')
                     out.extend('<li>'+l(v)+'</li>' for v in f['legend'])
                     out.append('</ol>'+l(f['alt'])+'</figcaption></figure>')
-            studies_for_guide=a.get('studies',[a['imaging']] if a.get('imaging') else [])
-            for im in ([] if focused else studies_for_guide):
-                out.append('<section class="study"><h3>'+l(im["title"])+'</h3>')
-                out.append('<img alt="'+l(im["technique"])+'" src="'+studies[im["id"]]+'">')
-                for key,label in [('technique',tr('Техніка','Technique')),('findings',tr('Знахідки','Findings')),('impression',tr('Висновок','Impression'))]:
-                    out.append('<p><b>'+label+'</b> '+l(im[key])+'</p>')
-                out.append(f'<small><a href="{escape(im["url"])}">{escape(im["author"])}</a> · <a href="{escape(im["licenseUrl"])}">{escape(im["license"])}</a> · {l(im["changes"])}</small></section>')
+                if s.get('step'):
+                    for im in studies_for_guide:
+                        if im.get('afterStep')==s['step']: show_study(im)
+            if not focused:
+                for im in studies_for_guide:
+                    if not im.get('afterStep'): show_study(im)
             if not focused:
                 case=a['case']
                 out.append('<aside><h3>'+tr('Клінічний випадок','Clinical case')+'</h3><p>'+l(case['question'])+'</p><details><summary>'+tr('Розбір випадку','Case discussion')+'</summary><p>'+l(case['answer'])+'</p></details></aside>')

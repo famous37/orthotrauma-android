@@ -81,7 +81,7 @@ const articleIndex=new Map(articles.map(a=>[a.id,normalize([
 ].join(' '))]));
 function scoreRow(c){return row(c.title,l(c.subtitle),'#calc/'+c.id,iconMap[c.id])}
 function articleRow(a){
- const figures=a.sections.filter(s=>s.figure).length;
+ const figures=a.sections.filter(s=>s.figure).length+guideStudies(a).length;
  const meta=[a.sections.length+' '+t('розд.','sections')];
  if(figures)meta.push(t('Ілюстрації','Figures')+' · '+figures);
  return row(l(a.title),meta.join('  /  '),'#article/'+a.id,'ic_library');
@@ -841,7 +841,11 @@ function appendStudy(root,study){
  open.setAttribute('aria-label',zoomLabel+' · '+l(study.technique));
  append(open,img,h('span',zoomLabel));
  append(box,h('h2',l(study.title)),open);
- for(const [label,key] of [[t('Техніка','Technique'),'technique'],[t('Знахідки','Findings'),'findings'],[t('Висновок','Impression'),'impression']]){
+ const labels=study.kind==='operative'
+  ?[t('Етап','Stage'),t('Орієнтири','Landmarks'),t('Що перевірити','Check')]
+  :[t('Техніка','Technique'),t('Знахідки','Findings'),t('Висновок','Impression')];
+ for(const [index,key] of ['technique','findings','impression'].entries()){
+  const label=labels[index];
   box.append(append(h('p'),h('strong',label+' '),l(study[key])));
  }
  box.append(append(h('p',null,'muted'),link(study.author,study.url),' · ',
@@ -964,6 +968,7 @@ function article(m,id,fromDuty=false){
  relatedTools(text,id,fromDuty);
  const jumps=h('div',null,'links guide-jumps');
  text.append(jumps);
+ const studies=guideStudies(a);
  for(const s of a.sections){
   const heading=h('h2',l(s.title));
   if(s.target==='operative'||s.target==='rehab'){
@@ -976,9 +981,9 @@ function article(m,id,fromDuty=false){
   }
   append(text,heading,guideParagraph(s));
   if(s.figure)appendGuidePlate(text,s.figure);
+  if(s.step)for(const study of studies)if(study.afterStep===s.step)appendStudy(text,study);
  }
- const studies=guideStudies(a);
- for(const study of studies)appendStudy(text,study);
+ for(const study of studies)if(!study.afterStep)appendStudy(text,study);
  const firstImage=text.querySelector('.study h2');
  if(firstImage&&studies.length>1){
   firstImage.tabIndex=-1;
