@@ -1,37 +1,50 @@
-# OrthoTrauma — Clinical Reference
+# OrthoTrauma 1.3.0
 
-**Orthopaedics and trauma surgery | Ортопедія і травматологія**
+**Ортопедія та травматологія · Orthopaedic and trauma surgery**
 
-[![Google Play](https://img.shields.io/badge/Google%20Play-Download-34A853?logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.drshlemko.orthotrauma)
+[**Відкрити довідник / Open in browser**](https://famous37.github.io/orthotrauma-android/)
 
-[Google Play](https://play.google.com/store/apps/details?id=com.drshlemko.orthotrauma) · [Download APK / Завантажити APK](https://github.com/famous37/orthotrauma-android/releases/latest) · [Official website / Офіційний сайт](https://www.drshlemko.com/)
+[Google Play](https://play.google.com/store/apps/details?id=com.drshlemko.orthotrauma) · [Android APK](https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/OrthoTrauma-157.apk) · [APK у ZIP / APK ZIP](https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/OrthoTrauma-157.zip)
 
-## English
-
-OrthoTrauma is a free bilingual clinical and educational reference for orthopaedic and trauma surgeons, physicians, residents and medical students. Developed by **Dr. Vasyl Shlemko, Orthopaedic & Trauma Surgeon**.
-
-- Clinical articles, practical management algorithms and educational resources.
-- Orthopaedics, traumatology, anatomy and rehabilitation.
-- Offline clinical calculators and assessment tools: GCS, ISS/NISS, MESS, Caprini, LRINEC, renal function estimation, DASH/QuickDASH, LEFS and RUST.
-- English and Ukrainian navigation, search, bookmarks and comfortable reading modes.
-- Light, dark and AMOLED themes. No account required.
-
-Online reference materials require an internet connection; native clinical calculators work offline.
+[Офлайн-версія / Offline web ZIP](https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/OrthoTrauma-Web-1.3.0.zip) · [Реліз / Release 1.3.0](https://github.com/famous37/orthotrauma-android/releases/tag/v1.3.0)
 
 ## Українська
 
-OrthoTrauma — безкоштовний двомовний клінічний та освітній довідник для ортопедів-травматологів, лікарів інших спеціальностей, інтернів і студентів медичних закладів. Автор — **д-р Василь Шлемко, лікар ортопед-травматолог**.
+OrthoTrauma — безкоштовний двомовний клінічний довідник для ортопедів-травматологів, лікарів інших спеціальностей, інтернів і студентів. Основні матеріали доступні без інтернету та реєстрації.
 
-- Клінічні статті, практичні алгоритми ведення пацієнтів та навчальні матеріали.
-- Ортопедія, травматологія, анатомія та реабілітація.
-- Автономні клінічні калькулятори й шкали: GCS, ISS/NISS, MESS, Caprini, LRINEC, оцінка функції нирок, DASH/QuickDASH, LEFS та RUST.
-- Українська й англійська навігація, пошук, закладки та зручний режим читання.
-- Світла, темна й AMOLED теми. Без обов'язкової реєстрації.
+- **На чергуванні** можна швидко знайти алгоритм невідкладної допомоги, провести нейроваскулярний огляд і переглянути класифікації переломів у дорослих та дітей.
+- **27 ілюстрованих статей** пояснюють хірургічні доступи, анатомічні орієнтири, етапи операцій і реабілітацію.
+- **152 препарати, 86 протоколів і 362 схеми дозування.** Відкривайте картки препаратів із протоколів і виконуйте розрахунки безпосередньо у статтях.
+- **Клінічні шкали й калькулятори** охоплюють GCS, ISS/NISS, MESS, Caprini, LRINEC, DASH/QuickDASH, LEFS і RUST.
 
-Для перегляду онлайн-матеріалів потрібне підключення до інтернету. Вбудовані клінічні калькулятори працюють офлайн.
+Вибирайте українську або англійську мову, змінюйте розмір тексту, додавайте закладки й перемикайтеся між світлою, темною та AMOLED-темами.
 
----
+**Оновлення Android.** Використовуйте те саме джерело, з якого встановили застосунок. Для версії з GitHub відкрийте підписаний APK. Для автономної роботи в браузері розпакуйте вебархів і відкрийте HTML-файл.
 
-**Clinical use / Клінічне використання:** The application is an educational reference and does not replace independent clinical judgment, current clinical guidelines or professional assessment. / Застосунок має освітньо-довідкове призначення та не замінює самостійного клінічного рішення, чинних клінічних настанов і професійного обстеження.
+[Про застосунок і скриншоти](https://famous37.github.io/orthotrauma-android/about/?lang=uk) · [Сайт розробника](https://www.drshlemko.com/)
 
-[Privacy policy / Політика конфіденційності](PRIVACY_POLICY.md) · [Feedback / Зворотний зв'язок](https://github.com/famous37/orthotrauma-android/issues)
+## English
+
+OrthoTrauma is a free bilingual clinical reference for orthopaedic and trauma surgeons, physicians, residents and medical students. Core content works offline without an account.
+
+- **On call** brings together emergency care algorithms, neurovascular assessment and access to the adult and paediatric fracture classification atlas.
+- **27 illustrated articles** cover surgical approaches, anatomical landmarks, operative steps and rehabilitation.
+- **152 medicines, 86 protocols and 362 dosing regimens.** Open medicine entries from protocols and use calculators directly within articles.
+- **Clinical scores and calculators** include GCS, ISS/NISS, MESS, Caprini, LRINEC, DASH/QuickDASH, LEFS and RUST.
+
+Switch between English and Ukrainian, adjust text size, bookmark resources and choose a light, dark or AMOLED theme.
+
+**Android updates.** Use the same source you installed the app from. For the GitHub edition, open the signed APK. To use the offline web edition, extract the web ZIP and open the HTML file in your browser.
+
+[About the app and screenshots](https://famous37.github.io/orthotrauma-android/about/?lang=en) · [Developer website](https://www.drshlemko.com/)
+
+## Файли випуску / Release files
+
+[Google Play AAB](https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/OrthoTrauma-Play-157.aab) · [AAB + матеріали / Play kit ZIP](https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/OrthoTrauma-Play-157.zip) · [Скриншоти / Screenshots ZIP](https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/OrthoTrauma-Play-screenshots.zip) · [SHA-256](https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/SHA256SUMS.txt)
+
+[Усі випуски / All releases](https://github.com/famous37/orthotrauma-android/releases) · [Політика конфіденційності / Privacy](PRIVACY_POLICY.md) · [Зворотний зв’язок / Feedback](https://github.com/famous37/orthotrauma-android/issues)
+
+**Dr. Vasyl Shlemko** · Лікар-ортопед-травматолог, розробник застосунку / Orthopaedic and Trauma Surgeon, App Developer
+
+Довідник не замінює клінічного рішення лікаря та чинних протоколів.  
+This reference does not replace professional clinical judgement or current clinical protocols.
