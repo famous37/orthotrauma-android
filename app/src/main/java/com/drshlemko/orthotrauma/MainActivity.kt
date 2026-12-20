@@ -147,6 +147,7 @@ private val sections=listOf(
  val prefs=remember{context.getSharedPreferences("ortho_settings",Context.MODE_PRIVATE)}
  val access = remember { QuickAccess(prefs) }
  val view = androidx.compose.ui.platform.LocalView.current
+ LaunchedEffect(view) { view.preferSmoothMotion() }
  val pulse: () -> Unit = remember(view, access) { {
   if(access.feedback) view.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY)
   Unit
@@ -199,7 +200,9 @@ private val sections=listOf(
   catch (_: Exception) { medicationIndex = emptyList() }
  }
  val homeDirectory = remember(library, medicationIndex) { library.orEmpty() + medicationIndex.orEmpty() }
- val results = remember(query, homeDirectory) { homeDirectory.matching(query) }
+ val results = remember(query, homeDirectory) {
+  if(query.isBlank()) emptyList() else homeDirectory.matching(query)
+ }
  val guides = remember(library) { library.orEmpty().filter { it.guide != null } }
  var initialSystem by rememberSaveable { mutableStateOf<String?>(null) }
  var atlasOrigin by rememberSaveable { mutableStateOf("home") }
@@ -214,7 +217,7 @@ private val sections=listOf(
  var directTool by rememberSaveable { mutableStateOf<String?>(null) }
  var linkedFromArticle by rememberSaveable { mutableStateOf(false) }
  var returnPage by rememberSaveable { mutableStateOf("home") }
- val article = guides.firstOrNull { it.key == articleKey }
+ val article = entriesByKey[articleKey]?.takeIf { it.guide != null }
  val homeState = rememberLazyListState()
  val browserState = rememberLazyListState()
  val articlesState = rememberLazyListState()
@@ -521,6 +524,7 @@ private val sections=listOf(
        .height(OrthoUi.TouchTarget),contentAlignment=Alignment.CenterEnd) {
      if(brandVisible) {
      HandedRow(Modifier.fillMaxWidth().graphicsLayer {
+       compositingStrategy=androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha
        alpha=bars.value
        translationY=(bars.value-1f)*(size.height+16.dp.toPx()+statusHeight.toPx())
      }) {
@@ -595,8 +599,10 @@ private val sections=listOf(
         .windowInsetsPadding(topInsets.only(WindowInsetsSides.Horizontal))
         .padding(start=edge.start+12.dp,end=edge.end+12.dp,top=edge.top+webGap)
         .widthIn(max=560.dp).fillMaxWidth()
-        .offset { IntOffset(0, ((statusHeight-edge.top+OrthoUi.HeaderGap-webGap).toPx()*bars.value).toInt()) }
-        .graphicsLayer { alpha=(1f-bars.value*1.6f).coerceIn(0f,1f) },
+        .graphicsLayer {
+         translationY=(statusHeight-edge.top+OrthoUi.HeaderGap-webGap).toPx()*bars.value
+         alpha=(1f-bars.value*1.6f).coerceIn(0f,1f)
+        },
         horizontalArrangement=if(edge.gap>0.dp) Arrangement.SpaceBetween else Arrangement.Center) {
        if(edge.gap>0.dp) {
         FloatingPanel(chrome) { Row { historyButtons() } }
@@ -679,6 +685,7 @@ private val sections=listOf(
      if(browserView==null) {
       browserError="provider";progress=100;full=false;canForward=false
      } else frame.addView(browserView.apply{
+     preferSmoothMotion()
      isSaveEnabled=false
      setBackgroundColor(bg.toArgb())
      isVerticalScrollBarEnabled=false
@@ -1044,7 +1051,7 @@ private val sections=listOf(
     item {
      OrthoListRow(R.drawable.nav_web,t("Усі публікації","All publications"),"drshlemko.com",highlighted=true){open(SITE)}
     }
-    items(sections,key={it.path}){section->
+    items(sections,key={it.path},contentType={"browser-section"}){section->
      val title=if(lang=="uk")section.uk else section.en
      val url=SITE+section.path
      OrthoListRow(section.icon,title,accessory={
@@ -1104,7 +1111,7 @@ private val sections=listOf(
       Text(t("Поки що порожньо","Nothing here yet"),style=typography.titleMedium)
      }
     }
-    items(history,key={it.url}){s->
+    items(history,key={it.url},contentType={"history-row"}){s->
      val section=sections.firstOrNull { SITE+it.path==s.url }
      val title=if(section==null)s.title else if(lang=="uk")section.uk else section.en
      OrthoListRow(section?.icon ?: R.drawable.nav_web,title,accessory={

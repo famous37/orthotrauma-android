@@ -7,6 +7,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.ui.layout.layout
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -167,11 +169,13 @@ internal fun OrthoCard(
     content: @Composable ColumnScope.() -> Unit
 ) {
     val colors = MaterialTheme.colorScheme
-    Surface(modifier = modifier.fillMaxWidth(), shape = RoundedCornerShape(OrthoUi.CardRadius),
-        color = colors.surface, contentColor = colors.onSurface,
-        border = BorderStroke(1.dp, colors.outlineVariant)) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp),
-            content = content)
+    val shape = RoundedCornerShape(OrthoUi.CardRadius)
+    // Static, inset card content cannot intersect the corners. Avoid
+    // creating a separate outline clip and pointer handler for each card.
+    androidx.compose.runtime.CompositionLocalProvider(LocalContentColor provides colors.onSurface) {
+        Column(modifier.fillMaxWidth().background(colors.surface,shape)
+            .border(1.dp,colors.outlineVariant,shape).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp), content = content)
     }
 }
 
@@ -183,17 +187,15 @@ internal fun Modifier.screenEntrance(destination: Any?): Modifier {
         Animatable(if (android.animation.ValueAnimator.areAnimatorsEnabled()) 0f else 1f)
     }
     LaunchedEffect(progress) {
-        if (progress.value < 1f) progress.animateTo(1f, tween(180, easing = LinearOutSlowInEasing))
+        if (progress.value < 1f) progress.animateTo(1f, tween(160, easing = LinearOutSlowInEasing))
     }
     // Release the full-screen layer once the entrance has settled. Only
     // this Boolean transition triggers composition, not animation frames.
     val settled = remember(progress) { androidx.compose.runtime.derivedStateOf { progress.value >= 1f } }
     if (settled.value) return this
     return graphicsLayer {
-        compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha
-        val remaining = 1f - progress.value
-        alpha = 1f - .28f * remaining
-        translationY = 6.dp.toPx() * remaining
+        // Keep opaque cards and text opaque while moving the destination.
+        translationY = 9.dp.toPx() * (1f - progress.value)
     }
 }
 
@@ -276,8 +278,7 @@ internal fun OrthoSearchField(
 @Composable
 private fun ModuleIcon(icon: Int, highlighted: Boolean) {
     val colors = MaterialTheme.colorScheme
-    Surface(shape = RoundedCornerShape(12.dp),
-        color = if (highlighted) colors.primary else colors.surfaceVariant) {
+    Box(Modifier.background(if (highlighted) colors.primary else colors.surfaceVariant, RoundedCornerShape(12.dp))) {
         OrthoListIcon(icon, if (highlighted) colors.onPrimary else colors.primary)
     }
 }
@@ -307,24 +308,28 @@ internal fun OrthoListRow(
         color = if (highlighted) colors.primaryContainer else colors.surface,
         border = BorderStroke(1.dp, if (highlighted) colors.primary.copy(alpha = .24f) else colors.outlineVariant),
         contentColor = colors.onSurface) {
-        BoxWithConstraints(Modifier.fillMaxWidth()) {
-            // Keep both controls reachable on compact screens. Sacrifice only the
-            // decorative icon when enlarged type would leave a few letters per line.
-            val controls = if (accessory != null) 96.dp else OrthoUi.Chevron
-            val showIcon = maxWidth >= OrthoUi.ListDividerInset + 16.dp + controls + labelSize * 8f
-            Row(Modifier.fillMaxWidth().padding(end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                Row(Modifier.weight(1f).clickable(onClick = onClick).heightIn(min = OrthoUi.ListMinHeight)
-                    .padding(start = OrthoUi.ListHorizontalPadding, end = 8.dp,
-                        top = OrthoUi.ListVerticalPadding, bottom = OrthoUi.ListVerticalPadding),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(OrthoUi.ListIconGap)) {
-                    if (showIcon) ModuleIcon(icon, highlighted)
-                    ModuleLabel(title, subtitle)
-                    if (accessory == null) OrthoIcon(R.drawable.ic_chevron, null,
-                        tint = colors.onSurfaceVariant, size = OrthoUi.Chevron)
-                }
-                accessory?.invoke()
+        Row(Modifier.fillMaxWidth().padding(end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.weight(1f).clickable(onClick = onClick).heightIn(min = OrthoUi.ListMinHeight)
+                .padding(start = OrthoUi.ListHorizontalPadding, end = 8.dp,
+                    top = OrthoUi.ListVerticalPadding, bottom = OrthoUi.ListVerticalPadding),
+                verticalAlignment = Alignment.CenterVertically) {
+                // The weighted row already excludes the real accessory width.
+                // Decide while measuring, without subcomposing every visible row.
+                val required = OrthoUi.ListIconSlot + OrthoUi.ListIconGap + labelSize * 8f +
+                    if (accessory == null) OrthoUi.Chevron + OrthoUi.ListIconGap else 0.dp
+                Box(Modifier.layout { measurable, constraints ->
+                    if (constraints.maxWidth < required.roundToPx()) layout(0,0) {}
+                    else {
+                        val p = measurable.measure(constraints)
+                        layout(p.width,p.height) { p.placeRelative(0,0) }
+                    }
+                }.padding(end=OrthoUi.ListIconGap)) { ModuleIcon(icon, highlighted) }
+                ModuleLabel(title, subtitle)
+                if (accessory == null) OrthoIcon(R.drawable.ic_chevron, null,
+                    modifier=Modifier.padding(start=OrthoUi.ListIconGap),
+                    tint = colors.onSurfaceVariant, size = OrthoUi.Chevron)
             }
+            accessory?.invoke()
         }
     }
 }

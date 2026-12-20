@@ -14,6 +14,14 @@ import androidx.compose.ui.unit.dp
 internal fun preferredHz(rates: List<Float>): Float =
     rates.filter { it.isFinite() && it in 60f..120.5f }.maxOrNull()?.takeIf { it > 61f } ?: 0f
 
+// An explicit vote is effective while Compose or the WebView is drawing.
+// The system still chooses the actual rate and can idle on static content.
+internal fun android.view.View.preferSmoothMotion() {
+    if (Build.VERSION.SDK_INT >= 35) {
+        setRequestedFrameRate(android.view.View.REQUESTED_FRAME_RATE_CATEGORY_HIGH)
+    }
+}
+
 // Do not select a physical mode ID or change resolution. The OS retains power,
 // thermal, battery saver and user display policy.
 internal fun Window.updateRefreshPreference() {
@@ -22,12 +30,24 @@ internal fun Window.updateRefreshPreference() {
     val rates = screen.supportedModes.filter {
         it.physicalWidth == active.physicalWidth && it.physicalHeight == active.physicalHeight
     }.map { it.refreshRate } + if (Build.VERSION.SDK_INT >= 31) active.alternativeRefreshRates.toList() else emptyList()
-    val request = preferredHz(rates)
+    // ARR panels can expose render rates in addition to physical display modes.
+    val request = if (Build.VERSION.SDK_INT >= 36 && screen.hasArrSupport())
+        preferredHz(rates + screen.supportedRefreshRates.toList()) else preferredHz(rates)
     val params = attributes
     if (params.preferredRefreshRate != request) {
         params.preferredRefreshRate = request
         attributes = params
     }
+}
+
+internal fun frameBin(ns: Long) = ((ns.coerceIn(0L,500_000_000L)+999_999L)/1_000_000L).toInt()
+
+internal fun percentile95(histogram: IntArray, total: Int): String {
+    if (total <= 0) return "—"
+    val threshold = (total * 95L + 99) / 100
+    var sum = 0L
+    val p = histogram.indexOfFirst { sum += it; sum >= threshold }
+    return when (p) { -1 -> "—"; 500 -> ">499"; else -> p.toString() }
 }
 
 // Opt-in measurement. No periodic UI updates or per-frame allocations.
@@ -41,6 +61,8 @@ internal class FrameSample(private val window: Window) {
     private var worst = 0L
     private var within120 = 0
     private val bins = IntArray(501)
+    private val uiBins = IntArray(501)
+    private val renderBins = IntArray(501)
     private var generation = 0
     var running by mutableStateOf(false)
         private set
@@ -52,6 +74,8 @@ internal class FrameSample(private val window: Window) {
             samples = 0; late = 0; dropped = 0; worst = 0L
             within120 = 0
             bins.fill(0)
+            uiBins.fill(0)
+            renderBins.fill(0)
             ++generation
         }
         val thread = HandlerThread("OrthoFrameSample").apply { start() }
@@ -64,8 +88,17 @@ internal class FrameSample(private val window: Window) {
                     if (deadline > 0 && duration >= 0 && frame.getMetric(FrameMetrics.FIRST_DRAW_FRAME) == 0L) {
                         samples++
                         if (duration <= 1_000_000_000L / 120) within120++
-                        bins[((duration + 999_999L) / 1_000_000L).coerceAtMost(500L).toInt()]++
-                        if (duration > deadline) late++
+                        bins[frameBin(duration)]++
+                        val ui = frame.getMetric(FrameMetrics.INPUT_HANDLING_DURATION) +
+                            frame.getMetric(FrameMetrics.ANIMATION_DURATION) +
+                            frame.getMetric(FrameMetrics.LAYOUT_MEASURE_DURATION) +
+                            frame.getMetric(FrameMetrics.DRAW_DURATION)
+                        val render = frame.getMetric(FrameMetrics.SYNC_DURATION) +
+                            frame.getMetric(FrameMetrics.COMMAND_ISSUE_DURATION) +
+                            frame.getMetric(FrameMetrics.SWAP_BUFFERS_DURATION)
+                        uiBins[frameBin(ui)]++
+                        renderBins[frameBin(render)]++
+                        if (duration >= deadline) late++
                         worst = maxOf(worst, duration)
                     }
                 }
@@ -85,16 +118,11 @@ internal class FrameSample(private val window: Window) {
         worker = null
         result = synchronized(lock) {
             generation++
-            val threshold = (samples * 95L + 99) / 100
-            var seen = 0L
-            val percentile = bins.indexOfFirst { seen += it; seen >= threshold }
-            val p95 = when {
-                samples == 0 -> "—"
-                percentile >= 500 -> "≥500"
-                else -> percentile.toString()
-            }
+            val p95 = percentile95(bins,samples)
+            val ui = percentile95(uiBins,samples)
+            val draw = percentile95(renderBins,samples)
             val inBudget = if (samples > 0) "${within120 * 100L / samples}%" else "—"
-            "$late / $samples  ·  max ${worst / 1000000} ms  ·  Δ $dropped\np95 $p95 ms  ·  ≤ 8.33 ms   $inBudget"
+            "$late / $samples  ·  max ${worst / 1000000} ms  ·  Δ $dropped\np95 $p95 ms  ·  ≤ 8.33 ms   $inBudget\np95 UI $ui ms  ·  Render $draw ms"
         }
         running = false
     }
@@ -116,8 +144,8 @@ internal fun MotionSettings(uk: Boolean, sample: FrameSample) {
         }
         if (sample.result.isNotEmpty()) {
             Text(sample.result, style = MaterialTheme.typography.titleMedium)
-            Text(if (uk) "Запізнілі кадри / виміряні · найдовший кадр · Δ пропущені звіти. p95 — час для 95% кадрів. Частка до 8,33 мс показує запас часу для 120 Гц. Фактична частота залежить від дисплея."
-                 else "Late / measured frames · longest frame · Δ missed reports. p95 is the 95th percentile. The share within 8.33 ms reflects the 120 Hz time budget. Actual refresh depends on the display.",
+            Text(if (uk) "Запізнілі кадри / виміряні · найдовший кадр · Δ пропущені звіти. p95 — час для 95% кадрів. Частка до 8,33 мс показує запас часу для 120 Гц. UI — підготовка кадру. Render — синхронізація, команди малювання й обмін буферів. Значення не підсумовують."
+                 else "Late / measured frames · longest frame · Δ missed reports. p95 is the 95th percentile. The share within 8.33 ms reflects the 120 Hz time budget. UI covers input through drawing. Render covers sync, commands and buffer swap. These percentiles are not additive.",
                  style = MaterialTheme.typography.bodySmall)
         }
     }

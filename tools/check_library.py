@@ -47,6 +47,13 @@ for item in lib['articles']:
         refs = pivot['evidence']
         assert refs and len(set(refs)) == len(refs)
         assert all(isinstance(n, int) and 0 <= n < len(item['sources']) for n in refs), ident
+    assert len(item['onCall']) == 4, ident
+    for point in item['onCall']:
+        bilingual({lang: point[lang] for lang in ('uk','en')})
+        assert all(0 < len(point[lang]) <= 200 for lang in ('uk','en')), (ident,point)
+        assert clinical_numbers(point['uk']) == clinical_numbers(point['en']), (ident,point)
+        assert 0 <= point['section'] < len(item['sections']), (ident,point)
+        assert 0 <= point['source'] < len(item['sources']), (ident,point)
     assert item['sources']
     for source in item['sources']:
         url = urlsplit(source['url'])

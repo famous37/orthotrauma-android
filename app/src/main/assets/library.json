@@ -433,8 +433,8 @@
             "en": "BOASt timing of debridement"
           },
           "body": {
-            "uk": "Одразу узгодьте з ортопедом і пластичним хірургом обробку, фіксацію й покриття дефекту. Якщо такої допомоги немає, організуйте термінове переведення. За BOAST терміни хірургічної обробки відлічують від моменту травми.\n\nНегайно — при ішемії, компартмент-синдромі або значному забрудненні, зокрема ґрунтом на фермі, водою з водойми чи стічними водами.\nДо 12 годин — при інших ізольованих високоенергетичних відкритих переломах.\nДо 24 годин — при решті низькоенергетичних відкритих переломів.\n\nУ направленні вкажіть механізм, середовище контамінації та найраніше показання до операції. Якщо на тлі очікування виникла ішемія, попередній план для низькоенергетичної травми втрачає чинність. Активуйте операційну й судинну бригаду одночасно.",
-            "en": "Plan debridement, fixation and cover with orthopaedic and plastic surgeons from the start. Arrange urgent transfer if combined care is unavailable. BOAST timings run from injury.\n\nImmediately for ischaemia, compartment syndrome or heavy contamination, including agricultural, aquatic or sewage exposure.\nWithin 12 hours for other isolated high-energy open fractures.\nWithin 24 hours for remaining low-energy open fractures.\n\nRecord the mechanism, contamination source and most urgent indication for surgery in the referral. New ischaemia while awaiting surgery overrides the low-energy injury timetable. Activate theatre and vascular surgery concurrently."
+            "uk": "Ці строки BOASt стосуються відкритих переломів довгих кісток, заднього й середнього відділів стопи. Для кисти, зап’ястка, переднього відділу стопи й пальців узгодьте лікування з профільним хірургом.\n\nОдразу узгодьте з ортопедом і пластичним хірургом обробку, фіксацію й покриття дефекту. Якщо такої допомоги немає, організуйте термінове переведення. За BOAST терміни хірургічної обробки відлічують від моменту травми.\n\nНегайно — при ішемії, компартмент-синдромі або значному забрудненні, зокрема ґрунтом на фермі, водою з водойми чи стічними водами.\nДо 12 годин — при інших ізольованих високоенергетичних відкритих переломах.\nДо 24 годин — при решті низькоенергетичних відкритих переломів.\n\nУ направленні вкажіть механізм, середовище контамінації та найраніше показання до операції. Якщо на тлі очікування виникла ішемія, попередній план для низькоенергетичної травми втрачає чинність. Активуйте операційну й судинну бригаду одночасно.",
+            "en": "These BOASt timings cover open fractures of long bones, hindfoot and midfoot. For the hand, wrist, forefoot or digits agree the plan with the appropriate specialist.\n\nPlan debridement, fixation and cover with orthopaedic and plastic surgeons from the start. Arrange urgent transfer if combined care is unavailable. BOAST timings run from injury.\n\nImmediately for ischaemia, compartment syndrome or heavy contamination, including agricultural, aquatic or sewage exposure.\nWithin 12 hours for other isolated high-energy open fractures.\nWithin 24 hours for remaining low-energy open fractures.\n\nRecord the mechanism, contamination source and most urgent indication for surgery in the referral. New ischaemia while awaiting surgery overrides the low-energy injury timetable. Activate theatre and vascular surgery concurrently."
           },
           "emphasis": [
             {
@@ -625,6 +625,32 @@
           "evidence": [
             2
           ]
+        }
+      ],
+      "onCall": [
+        {
+          "uk": "Спершу зупиніть масивну кровотечу. При відкритому переломі негайно введіть антибіотик в/в, бажано в межах 1 год від травми. Не чекайте переведення.",
+          "en": "Control major bleeding first. For an open fracture give IV antibiotic prophylaxis immediately, ideally within 1 hour of injury. Do not wait for transfer.",
+          "section": 0,
+          "source": 0
+        },
+        {
+          "uk": "Видаліть грубий бруд без промивання. Накрийте рану марлею з фізрозчином і герметичною плівкою. Перевірте пульс, рухи й чутливість до репозиції та після шинування.",
+          "en": "Remove gross debris without irrigation. Apply saline-soaked gauze and an occlusive film. Check pulses, movement and sensation before realignment and after splinting.",
+          "section": 2,
+          "source": 0
+        },
+        {
+          "uk": "Дебридмент негайно за ішемії, компартмент-синдрому чи грубого забруднення. Інші ізольовані відкриті переломи довгих кісток — до 12 год при високій енергії, до 24 год при низькій.",
+          "en": "Debride immediately for ischaemia, compartment syndrome or heavy contamination. For other isolated open long bone fractures debride within 12 h of high-energy or 24 h of low-energy injury.",
+          "section": 3,
+          "source": 0
+        },
+        {
+          "uk": "Забезпечте остаточне покриття рани до 72 год від травми. Остаточну внутрішню фіксацію виконуйте лише за можливості відразу закрити дефект.",
+          "en": "Ensure definitive wound cover within 72 hours of injury. Use definitive internal fixation only if definitive cover can follow immediately.",
+          "section": 4,
+          "source": 0
         }
       ]
     },
@@ -1280,6 +1306,32 @@
             2
           ]
         }
+      ],
+      "onCall": [
+        {
+          "uk": "Непропорційно сильний біль або біль при пасивному розтягненні м’язів потребує негайного огляду хірурга. Не чекайте зникнення пульсу.",
+          "en": "Disproportionate pain or pain on passive muscle stretch warrants immediate surgical assessment. Do not wait for loss of pulse.",
+          "section": 0,
+          "source": 0
+        },
+        {
+          "uk": "Розсічіть усі циркулярні шари пов’язки до шкіри. Якщо діагноз ще неясний, повторіть огляд у межах 30 хв, за погіршення негайно.",
+          "en": "Split all circumferential dressings and padding down to skin. If the diagnosis remains uncertain, reassess within 30 minutes or immediately if symptoms worsen.",
+          "section": 1,
+          "source": 0
+        },
+        {
+          "uk": "При клінічно очевидному гострому синдромі негайно виконайте фасціотомію всіх уражених лож. Відсутність манометра не має затримувати операцію.",
+          "en": "For clinically clear acute compartment syndrome, perform immediate fasciotomy of all affected compartments. Do not wait for pressure measurements.",
+          "section": 0,
+          "source": 0
+        },
+        {
+          "uk": "Після фасціотомії залучіть пластичного хірурга в межах 24 год. Виконайте повторну ревізію в межах 72 год або раніше за показаннями.",
+          "en": "After fasciotomy, involve plastic surgery within 24 hours. Re-explore within 72 hours or sooner if clinically indicated.",
+          "section": 5,
+          "source": 0
+        }
       ]
     },
     {
@@ -1604,6 +1656,32 @@
           "evidence": [
             0
           ]
+        }
+      ],
+      "onCall": [
+        {
+          "uk": "Притисніть рану, за потреби застосуйте тампонаду або турнікет. При неконтрольованій кровотечі й нестабільній гемодинаміці проводьте реанімацію та операцію одночасно.",
+          "en": "Apply direct pressure, packing or a tourniquet as needed. In an unstable patient with uncontrolled bleeding, resuscitate and operate simultaneously.",
+          "section": 0,
+          "source": 0
+        },
+        {
+          "uk": "За деформації без дистального пульсу негайно відновіть вісь і накладіть шину. Повторно перевірте пульс, рухи й чутливість. Вкажіть час кожного огляду.",
+          "en": "Urgently realign and splint a deformed pulseless limb. Recheck pulses, movement and sensation. Record the time of each examination.",
+          "section": 1,
+          "source": 0
+        },
+        {
+          "uk": "У дорослого після репозиції будь-яка з трьох ознак вимагає негайної ревізії — пульс не пальпується, кровотеча триває або гематома збільшується. Не чекайте ангіографії.",
+          "en": "In adults, any of three signs after reduction requires immediate exploration — absent palpable pulse, ongoing bleeding or expanding haematoma. Do not wait for angiography.",
+          "section": 2,
+          "source": 1
+        },
+        {
+          "uk": "Передайте судинній бригаді час травми та прибуття. При ішемії почніть реваскуляризацію негайно, у межах 1 год від госпіталізації. Запишіть час відновлення кровоплину.",
+          "en": "Hand over injury and arrival times to the vascular team. For limb ischaemia start revascularisation immediately, within 1 hour of hospital arrival. Record when flow returns.",
+          "section": 3,
+          "source": 0
         }
       ]
     },
@@ -2266,6 +2344,32 @@
             4
           ]
         }
+      ],
+      "onCall": [
+        {
+          "uk": "У дитини зі зміщенням і відсутнім променевим пульсом терміново репонуйте та стабілізуйте перелом, навіть якщо кисть тепла й рожева.",
+          "en": "A displaced fracture with no radial pulse requires urgent reduction and stabilisation even when the child’s hand is warm and pink.",
+          "section": 0,
+          "source": 0
+        },
+        {
+          "uk": "При надходженні й перед операцією запишіть пульс, капілярне наповнення пальців та функцію променевого, серединного, переднього міжкісткового й ліктьового нервів.",
+          "en": "On arrival and immediately before surgery record radial pulse, digital capillary refill and radial, median, anterior interosseous and ulnar nerve function.",
+          "section": 1,
+          "source": 0
+        },
+        {
+          "uk": "За стійкої ішемії після репозиції негайно ревізуйте плечову артерію. При добрій перфузії без пульсу можливий пильний нагляд у стаціонарі без рутинної ревізії.",
+          "en": "If ischaemia persists after reduction, explore the brachial artery immediately. A well-perfused pulseless hand can be closely monitored in hospital without routine exploration.",
+          "section": 4,
+          "source": 0
+        },
+        {
+          "uk": "Після фіксації продовжуйте огляди до зникнення судинного ризику й ризику компартмент-синдрому. Якщо кисть холоне або капілярне наповнення сповільнюється, негайно залучіть хірурга.",
+          "en": "After fixation continue checks until vascular compromise and compartment syndrome are no longer a concern. A cooler hand or slower refill demands immediate surgical reassessment.",
+          "section": 9,
+          "source": 0
+        }
       ]
     },
     {
@@ -2596,6 +2700,32 @@
             1,
             6
           ]
+        }
+      ],
+      "onCall": [
+        {
+          "uk": "За ознак сепсису після остеосинтезу негайно розпочніть в/в антибіотикотерапію. Візьміть гемокультури до першої дози, якщо це не затримує лікування.",
+          "en": "For sepsis after fixation, start IV antibiotics immediately. Obtain blood cultures before the first dose if this causes no delay.",
+          "section": 0,
+          "source": 3
+        },
+        {
+          "uk": "У стабільного пацієнта під час ревізії до антибіотика візьміть 5 глибоких проб на посів. Для кожної використовуйте окремий стерильний інструмент.",
+          "en": "In a stable patient collect 5 deep specimens for culture during revision before starting antibiotics. Use a separate sterile instrument for each sample.",
+          "section": 2,
+          "source": 3
+        },
+        {
+          "uk": "Після зрощення розгляньте видалення імплантата під час санації. Якщо перелом не зрісся й фіксація нестабільна, сплануйте заміну конструкції з відновленням стабільності.",
+          "en": "After union consider implant removal at debridement. If the fracture is unhealed and fixation is unstable, plan implant exchange to restore stability.",
+          "section": 3,
+          "source": 1
+        },
+        {
+          "uk": "Через 48 год перегляньте антибіотики з мікробіологом за попередніми посівами. Звузьте спектр, щойно отримаєте дані про чутливість.",
+          "en": "Review antibiotics with microbiology at 48 hours using preliminary cultures. Narrow treatment as soon as susceptibilities are available.",
+          "section": 4,
+          "source": 3
         }
       ]
     },
@@ -3353,6 +3483,32 @@
             6
           ]
         }
+      ],
+      "onCall": [
+        {
+          "uk": "За явної деформації оцініть шкіру, пульс і чутливість стопи. Терміново вправте суглоб і накладіть шину. Не чекайте знімків, якщо це затримає вправлення.",
+          "en": "For a visibly deformed ankle, check skin, pulses and sensation. Reduce and splint urgently. Skip pre-reduction films if they would delay reduction.",
+          "section": 0,
+          "source": 0
+        },
+        {
+          "uk": "У шині повторно перевірте кровопостачання, рухи й чутливість. До переведення підтвердьте репозицію на знімках у проєкції вилки та строгій бічній.",
+          "en": "Recheck perfusion, movement and sensation in the splint. Confirm reduction on mortise and true lateral views before transfer.",
+          "section": 0,
+          "source": 0
+        },
+        {
+          "uk": "За стабільної вилки дозвольте опору за переносимістю в шині. За нестабільної узгодьте ранню фіксацію, особливо якщо репозиція не утримується.",
+          "en": "For a stable mortise, allow weight bearing as tolerated in a splint. Discuss early fixation for an unstable mortise, particularly if reduction cannot be maintained.",
+          "section": 4,
+          "source": 0
+        },
+        {
+          "uk": "Якщо стабільність сумнівна, призначте огляд і контрольні знімки впродовж 2 тижнів, за можливості під навантаженням. Перевірте, чи таранна кістка залишається центрованою.",
+          "en": "If stability is uncertain, arrange review and repeat radiographs within 2 weeks, weight bearing if possible. Confirm that the talus remains centred.",
+          "section": 3,
+          "source": 0
+        }
       ]
     },
     {
@@ -4033,6 +4189,32 @@
             7,
             8
           ]
+        }
+      ],
+      "onCall": [
+        {
+          "uk": "Наростають біль та оніміння 1–3 пальців? Розсічіть тісний ґіпс, усуньте зміщення. Якщо ознаки гострої компресії зберігаються, терміново декомпресуйте карпальний канал.",
+          "en": "Increasing pain and numbness in digits 1–3? Split any tight cast and reduce displacement. If signs of acute compression persist, arrange emergency carpal tunnel release.",
+          "section": 0,
+          "source": 3
+        },
+        {
+          "uk": "Після репозиції змоделюйте ґіпс із триточковою опорою. Утримуйте зап’ясток у нейтральному положенні, уникайте примусового долонного згинання.",
+          "en": "After reduction, use three-point moulding to maintain alignment in the cast. Keep the wrist neutral and avoid forced palmar flexion.",
+          "section": 4,
+          "source": 1
+        },
+        {
+          "uk": "У дорослих до 65 років обговоріть фіксацію, якщо після репозиції вкорочення променевої кістки >3 мм, тильний нахил >10° або суглобова сходинка чи зміщення >2 мм.",
+          "en": "In adults under 65, discuss fixation if post-reduction radial shortening is >3 mm, dorsal tilt is >10°, or articular step-off or displacement is >2 mm.",
+          "section": 2,
+          "source": 0
+        },
+        {
+          "uk": "Організуйте огляд травматолога протягом 72 год. Повторіть знімки за 1–2 тижні, якщо перелом нестабільний і вторинне зміщення стане показанням до операції.",
+          "en": "Arrange fracture clinic review within 72 hours. Repeat radiographs at 1–2 weeks if the fracture appears unstable and loss of reduction would prompt surgery.",
+          "section": 4,
+          "source": 1
         }
       ]
     },
@@ -4716,6 +4898,32 @@
             4
           ]
         }
+      ],
+      "onCall": [
+        {
+          "uk": "При виділеннях із рани перевірте ознаки інфекції незалежно від RUST. За ознак сепсису візьміть кров на посів і негайно розпочніть внутрішньовенну антибіотикотерапію.",
+          "en": "Wound drainage warrants assessment for infection at any RUST score. If septic, draw blood cultures without delaying immediate IV antibiotics.",
+          "section": 5,
+          "source": 4
+        },
+        {
+          "uk": "На прямій проєкції оцініть медіальний і латеральний кортикальні шари, на бічній — передній і задній. Запишіть усі 4 бали в цьому порядку.",
+          "en": "On the AP view score the medial and lateral cortices. On the lateral view score the anterior and posterior cortices. Record all 4 scores in that order.",
+          "section": 1,
+          "source": 3
+        },
+        {
+          "uk": "Без мозоля ставте 1 бал, за щілини в мозолі — 2, за суцільного містка — 3, навіть якщо під ним видно стару лінію перелому. Сума становить 4–12 балів.",
+          "en": "Score 1 for no callus, 2 for a gap in the callus and 3 for a continuous bridge even if the original fracture line remains visible beneath it. Total range 4–12.",
+          "section": 2,
+          "source": 1
+        },
+        {
+          "uk": "Якщо через 4 місяці після введення стрижня немає жодного містка, перевірте стабільність фіксації та виключіть інфекцію. Сам бал RUST не є показанням до ревізії.",
+          "en": "If no cortex has bridged by 4 months after nailing, assess fixation stability and investigate infection. A RUST score alone does not justify revision.",
+          "section": 5,
+          "source": 9
+        }
       ]
     },
     {
@@ -5080,6 +5288,32 @@
             9
           ]
         }
+      ],
+      "onCall": [
+        {
+          "uk": "За підозри на напружений пневмоторакс із шоком або тяжким розладом дихання негайно виконайте декомпресію грудної клітки до візуалізації.",
+          "en": "If you suspect tension pneumothorax with shock or severe respiratory compromise, decompress the chest immediately, before imaging.",
+          "section": 0,
+          "source": 0
+        },
+        {
+          "uk": "За геморагічного шоку активуйте протокол масивної кровотечі. Забезпечте периферичний венозний доступ. У разі невдачі розгляньте внутрішньокістковий.",
+          "en": "Activate the major haemorrhage protocol for haemorrhagic shock. Establish peripheral IV access. If this fails, consider intraosseous access.",
+          "section": 2,
+          "source": 0
+        },
+        {
+          "uk": "Якщо шок через кровотечу не минає попри реанімацію, організуйте негайний хірургічний гемостаз. За стійкої відповіді розгляньте КТ. Негативна FAST не виключає кровотечі.",
+          "en": "If haemorrhagic shock persists despite resuscitation, arrange immediate damage control surgery. Consider CT after a sustained response. A negative FAST cannot rule out bleeding.",
+          "section": 4,
+          "source": 0
+        },
+        {
+          "uk": "До переведення повідомте час і механізм травми, підозрювані ушкодження, динаміку тиску й ШКГ, обсяг трансфузії, час прибуття та потребу в операційній.",
+          "en": "Before transfer, report injury time and mechanism, suspected injuries, BP and GCS trends, blood products given, expected arrival time and need for theatre.",
+          "section": 5,
+          "source": 3
+        }
       ]
     },
     {
@@ -5428,6 +5662,32 @@
             9
           ]
         }
+      ],
+      "onCall": [
+        {
+          "uk": "При шоку й підозрі на тазову кровотечу після високоенергетичної тупої травми негайно накладіть тазовий бандаж і розпочніть трансфузію за протоколом масивної кровотечі.",
+          "en": "For shock with suspected pelvic bleeding after high-energy blunt trauma, apply a pelvic binder immediately and start transfusion under the major haemorrhage protocol.",
+          "section": 0,
+          "source": 0
+        },
+        {
+          "uk": "Центруйте бандаж на великих вертлюгах. За відсутності бандажа використайте складене простирадло. Перехрестіть кінці над симфізом і закріпіть, залишивши пахові ділянки доступними.",
+          "en": "Centre the binder over both greater trochanters. If unavailable, use a folded sheet. Cross the ends over the pubic symphysis and secure them clear of groin access sites.",
+          "section": 1,
+          "source": 3
+        },
+        {
+          "uk": "За активної артеріальної кровотечі в тазу організуйте термінову емболізацію. Якщо травма живота потребує невідкладної лапаротомії, виконайте тампонаду таза під час операції.",
+          "en": "Arrange urgent embolisation for active pelvic arterial bleeding. If an abdominal injury requires emergency laparotomy, perform pelvic packing during surgery.",
+          "section": 3,
+          "source": 1
+        },
+        {
+          "uk": "Запишіть час накладання. Зніміть бандаж щойно це безпечно, у межах 24 год від накладання. За нестабільного кільця спочатку узгодьте подальшу стабілізацію з хірургом таза.",
+          "en": "Record application time. Remove the binder as soon as safe, within 24 hours of application. For an unstable ring, first agree on further stabilisation with the pelvic surgeon.",
+          "section": 4,
+          "source": 1
+        }
       ]
     },
     {
@@ -5755,6 +6015,32 @@
             2,
             5
           ]
+        }
+      ],
+      "onCall": [
+        {
+          "uk": "Негайно притисніть рану. Якщо пряма компресія не зупиняє загрозливу для життя кровотечу з кінцівки, накладіть турнікет і перевірте, чи кровотеча припинилась.",
+          "en": "Apply direct pressure immediately. If life-threatening limb bleeding continues despite pressure, apply a tourniquet and confirm that bleeding has stopped.",
+          "section": 0,
+          "source": 0
+        },
+        {
+          "uk": "Загорніть відокремлений сегмент у стерильну марлю, злегка змочену 0,9% NaCl. Герметично закрийте в пакеті й занурте пакет у воду з льодом. Без льоду бережіть від тепла.",
+          "en": "Wrap the detached part in sterile gauze lightly moistened with 0.9% saline. Seal in a waterproof bag and immerse the bag in ice water. If ice is unavailable, protect it from heat.",
+          "section": 2,
+          "source": 3
+        },
+        {
+          "uk": "Ампутацію великого пальця кисті, кількох пальців або будь-якого пальця кисті в дитини терміново обговоріть із мікрохірургом. Урахуйте очікувану функцію після реплантації.",
+          "en": "Seek urgent microsurgical advice for loss of a thumb, multiple digits or any finger in a child. Consider expected hand function when deciding on replantation.",
+          "section": 3,
+          "source": 6
+        },
+        {
+          "uk": "Одразу зв’яжіться з центром реплантації й узгодьте переведення. Цільові строки від травми до реплантації на кисті за BSSH — до 4 год для сегмента з м’язами, до 24 год для пальця.",
+          "en": "Call the replantation centre now to agree transfer. BSSH targets for hand injuries are reattachment within 4 hours of injury for a part containing muscle and 24 hours for a digit.",
+          "section": 4,
+          "source": 2
         }
       ]
     },
@@ -6098,6 +6384,32 @@
           "evidence": [
             6
           ]
+        }
+      ],
+      "onCall": [
+        {
+          "uk": "У дорослого за K⁺ ≥6,5 ммоль/л навіть із нормальною ЕКГ або за ЕКГ-ознак гіперкаліємії негайно почніть лікування й безперервний моніторинг ритму.",
+          "en": "In adults, treat hyperkalaemia immediately and start continuous cardiac monitoring for K⁺ ≥6.5 mmol/L even with a normal ECG, or for ECG changes suggesting hyperkalaemia.",
+          "section": 2,
+          "source": 3
+        },
+        {
+          "uk": "Організуйте якнайшвидше безпечне вивільнення. За ризику масивної кровотечі підготуйте турнікет. Затягуйте його лише для зупинки критичної кровотечі.",
+          "en": "Arrange the earliest safe release. If major bleeding is likely, have a tourniquet ready. Tighten it only to control catastrophic bleeding.",
+          "section": 0,
+          "source": 0
+        },
+        {
+          "uk": "За гострого компартмент-синдрому негайно розкрийте всі уражені ложа. За пізнього звернення й імовірного некрозу рішення про операцію мають ухвалити двоє досвідчених хірургів.",
+          "en": "Acute compartment syndrome requires immediate release of all affected compartments. For late presentation with suspected necrosis, two senior surgeons should decide together.",
+          "section": 7,
+          "source": 6
+        },
+        {
+          "uk": "Після лікування помірної чи тяжкої гіперкаліємії перевірте K⁺ через 1, 2, 4, 6 і 24 год. Виміряйте глюкозу до інсуліну, далі кожні 30 хв до 2 год і щогодини до 6 год.",
+          "en": "After treating moderate or severe hyperkalaemia, check K⁺ at 1, 2, 4, 6 and 24 hours. Check glucose before insulin, every 30 minutes for 2 hours, then hourly to 6 hours.",
+          "section": 4,
+          "source": 3
         }
       ]
     },
@@ -6829,6 +7141,32 @@
             0
           ]
         }
+      ],
+      "onCall": [
+        {
+          "uk": "При гострому болючому випоті з ознаками сепсису негайно розпочніть антибіотикотерапію за протоколом сепсису й організуйте санацію. Не чекайте пункції.",
+          "en": "For an acutely painful effusion with sepsis, start antibiotics immediately under the sepsis protocol and arrange urgent drainage. Do not wait for aspiration.",
+          "section": 0,
+          "source": 0
+        },
+        {
+          "uk": "Якщо немає сепсису, терміново пунктуйте суглоб до антибіотика. При малому об’ємі спершу направте рідину на посів, потім на підрахунок лейкоцитів із формулою та пошук кристалів.",
+          "en": "Without sepsis, aspirate urgently before antibiotics. If fluid is scarce, prioritise culture, then white cell count with differential, then crystal analysis.",
+          "section": 2,
+          "source": 0
+        },
+        {
+          "uk": "При інфекції великого нативного суглоба в дорослого організуйте термінову артроскопічну санацію. За щільних спайок або руйнування хряща чи кістки розгляньте артротомію.",
+          "en": "Arrange urgent arthroscopic washout for an infected large native joint in an adult. Consider open surgery for dense adhesions or cartilage or bone destruction.",
+          "section": 3,
+          "source": 0
+        },
+        {
+          "uk": "Якщо після санації біль зберігається, функція погіршується або СРБ не знижується, перевірте, чи немає прилеглого абсцесу. Розгляньте повторну пункцію та ревізію.",
+          "en": "Persistent pain, worsening function or a failure of CRP to fall after washout warrants a search for an adjacent abscess. Consider repeat aspiration and surgical review.",
+          "section": 5,
+          "source": 0
+        }
       ]
     },
     {
@@ -7223,6 +7561,32 @@
             1,
             5
           ]
+        }
+      ],
+      "onCall": [
+        {
+          "uk": "Непропорційно сильний біль або болючість поза межами еритеми дають підстави підозрювати глибоку некротизувальну інфекцію. Негайно викличте хірурга.",
+          "en": "Disproportionate pain or tenderness beyond the erythema suggests a deep necrotising infection. Call the surgeon immediately.",
+          "section": 0,
+          "source": 1
+        },
+        {
+          "uk": "Одразу введіть в/в антибіотики широкого спектра за місцевим протоколом. Паралельно готуйте операційну. Не відкладайте доступну на місці операцію заради КТ чи переведення.",
+          "en": "Give broad-spectrum IV antibiotics immediately per local protocol while preparing theatre. If surgery is available locally, do not delay it for CT or transfer.",
+          "section": 2,
+          "source": 0
+        },
+        {
+          "uk": "Негайно ревізуйте фасції та м’язи, видаліть нежиттєздатні тканини. Надішліть кілька глибоких проб на мікроскопію та посів. Залиште рану відкритою.",
+          "en": "Explore fascia and muscle immediately, excise nonviable tissue and send multiple deep samples for microscopy and culture. Leave the wound open.",
+          "section": 3,
+          "source": 0
+        },
+        {
+          "uk": "Повторно оцініть стан у межах 6 год від діагнозу або операції. Якщо після висічення немає поліпшення чи наростає шок, негайно поверніть пацієнта в операційну.",
+          "en": "Reassess within 6 hours of diagnosis or surgery. If the patient fails to improve after debridement or shock worsens, return to theatre immediately.",
+          "section": 4,
+          "source": 0
         }
       ]
     },
@@ -7910,7 +8274,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/38464507/"
         },
         {
-          "label": "EFORT Open Reviews · Irreducible knee dislocation and soft-tissue entrapment (2026)",
+          "label": "EFORT Open Reviews · Multiligament-injured knee (2026)",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13150330/"
         },
         {
@@ -8002,6 +8366,32 @@
             3,
             15
           ]
+        }
+      ],
+      "onCall": [
+        {
+          "uk": "У дорослого після вправлення пульс не пальпується, триває кровотеча або наростає гематома — негайно залучіть судинного хірурга для ревізії. Не чекайте ангіографії.",
+          "en": "In adults after reduction, an absent palpable pulse, ongoing bleeding or an expanding haematoma warrants immediate vascular exploration. Do not delay for angiography.",
+          "section": 0,
+          "source": 6
+        },
+        {
+          "uk": "До вправлення плеча й після кожної спроби запишіть пульс, капілярне наповнення пальців, чутливість над дельтоподібним м’язом та функцію променевого, серединного й ліктьового нервів.",
+          "en": "Before shoulder reduction and after each attempt, record pulses, finger capillary refill, sensation over the lateral deltoid and radial, median and ulnar nerve function.",
+          "section": 0,
+          "source": 5
+        },
+        {
+          "uk": "При вивиху гомілки огляньте шкіру над присереднім виростком стегна. Втягнення шкіри вказує на защемлення тканин. Уникайте закритих спроб, терміново вправте відкрито.",
+          "en": "In tibiofemoral dislocation, inspect the medial femoral condyle. Skin dimpling suggests trapped tissue. Avoid closed attempts and arrange urgent open reduction.",
+          "section": 1,
+          "source": 14
+        },
+        {
+          "uk": "Після вправлення заднього вивиху стегна у власному суглобі повторно оцініть сідничий нерв. Підтвердьте вправлення знімками. На КТ перевірте переломи й вільні фрагменти.",
+          "en": "After reducing a posterior dislocation of a native hip, reassess sciatic nerve function. Confirm reduction on radiographs and obtain CT to look for fractures and loose fragments.",
+          "section": 3,
+          "source": 3
         }
       ]
     },
@@ -8793,6 +9183,32 @@
             1
           ]
         }
+      ],
+      "onCall": [
+        {
+          "uk": "Нова слабкість або втрата чутливості після травми може свідчити про ураження спинного мозку. Обмежте рухи хребта й негайно зв’яжіться зі спінальним хірургом або нейрохірургом.",
+          "en": "New weakness or sensory loss after trauma may indicate spinal cord injury. Restrict spinal movement and immediately contact the on-call spine surgeon or neurosurgeon.",
+          "section": 0,
+          "source": 0
+        },
+        {
+          "uk": "Дорослому з підозрою на травму спинного мозку терміново виконайте КТ. Якщо неврологічний дефіцит може бути спінального походження, далі потрібна МРТ навіть за нормальної КТ.",
+          "en": "Obtain urgent CT in adults with suspected traumatic cord injury. If the neurological deficit could arise from the cord, proceed to MRI even if CT is normal.",
+          "section": 2,
+          "source": 0
+        },
+        {
+          "uk": "За показань до декомпресії при гострій травмі спинного мозку в дорослого запропонуйте операцію у перші 24 год від травми, якщо дозволяє стан пацієнта.",
+          "en": "For adults with acute traumatic spinal cord injury requiring decompression, offer surgery within 24 hours of injury when medically feasible.",
+          "section": 4,
+          "source": 2
+        },
+        {
+          "uk": "Підготовлений лікар має заповнити карту ISNCSCI протягом 2 год від госпіталізації. Повторюйте оцінку до та після значних втручань і щотижня у стаціонарі.",
+          "en": "A trained clinician should complete the ISNCSCI chart within 2 hours of admission. Repeat the assessment before and after major interventions and weekly in hospital.",
+          "section": 1,
+          "source": 1
+        }
       ]
     },
     {
@@ -8949,8 +9365,8 @@
             "en": "Mobilisation, fixation surveillance and osteonecrosis"
           },
           "body": {
-            "uk": "Наступного дня після операції фізіотерапевт оцінює пересаджування й ходьбу з опорою. За стабільної реконструкції й відсутности медичних протипоказань призначте повне навантаження за переносимістю. Щодня оцінюйте мобільність, біль і делірій. Узгодьте профілактику тромбозу та повторних падінь. До виписки визначте, хто відповідатиме за оцінку здоров’я кісткової тканини та вторинну профілактику переломів.\n\nПісля остеосинтезу перевірте рану й функцію через 10–14 днів, положення уламків на знімках через 3–6 тижнів, динаміку зрощення ще через 6 тижнів.\n\nЗа збереженої головки оцініть її стан через 6 місяців і 1 рік. Новий пахвинний біль чи втрата опороздатности вимагають позапланового огляду та візуалізації.",
-            "en": "The day after surgery, physiotherapy should assess transfers and assisted walking. Prescribe full weight bearing as tolerated if the reconstruction is stable and there is no medical contraindication. Review mobility, pain and delirium daily. Plan thromboprophylaxis and prevention of further falls. Before discharge assign responsibility for bone health assessment and secondary fracture prevention.\n\nAfter fixation, review the wound and function at 10–14 days, alignment on radiographs at 3–6 weeks and progression of union another 6 weeks later.\n\nWhen the head is preserved, reassess at 6 months and 1 year. New groin pain or loss of weight-bearing ability warrants earlier examination and imaging."
+            "uk": "Наступного дня після операції фізіотерапевт оцінює пересаджування й ходьбу з опорою. У літніх пацієнтів після стабільної фіксації ґвинтами дозволяйте навантаження за переносимістю з допоміжними засобами, якщо немає протипоказань. У молодих після такої фіксації спершу обмежте опору й перегляньте режим через 6 тижнів. Щодня оцінюйте мобільність, біль і делірій. Узгодьте профілактику тромбозу та повторних падінь. До виписки визначте, хто відповідатиме за оцінку здоров’я кісткової тканини та вторинну профілактику переломів.\n\nПісля остеосинтезу перевірте рану й функцію через 10–14 днів, положення уламків на знімках через 3–6 тижнів, динаміку зрощення ще через 6 тижнів.\n\nЗа збереженої головки оцініть її стан через 6 місяців і 1 рік. Новий пахвинний біль чи втрата опороздатности вимагають позапланового огляду та візуалізації.",
+            "en": "The day after surgery, physiotherapy should assess transfers and assisted walking. In older adults after stable screw fixation allow weight bearing as tolerated with walking aids unless contraindicated. In younger adults after screw fixation restrict weight bearing initially and reassess at 6 weeks. Review mobility, pain and delirium daily. Plan thromboprophylaxis and prevention of further falls. Before discharge assign responsibility for bone health assessment and secondary fracture prevention.\n\nAfter fixation, review the wound and function at 10–14 days, alignment on radiographs at 3–6 weeks and progression of union another 6 weeks later.\n\nWhen the head is preserved, reassess at 6 months and 1 year. New groin pain or loss of weight-bearing ability warrants earlier examination and imaging."
           },
           "emphasis": [
             {
@@ -8966,7 +9382,11 @@
               "en": "When the head is preserved"
             }
           ],
-          "target": "rehab"
+          "target": "rehab",
+          "evidence": [
+            0,
+            2
+          ]
         }
       ],
       "sources": [
@@ -9142,6 +9562,32 @@
           "evidence": [
             6
           ]
+        }
+      ],
+      "onCall": [
+        {
+          "uk": "Якщо підозра на перелом зберігається попри негативні знімки, призначте МРТ. За протипоказань до МРТ або її недоступності впродовж 24 годин розгляньте КТ.",
+          "en": "If a fracture is still suspected despite negative radiographs, request MRI. Consider CT if MRI is contraindicated or unavailable within 24 hours.",
+          "section": 2,
+          "source": 0
+        },
+        {
+          "uk": "Знеболіть одразу, навіть за когнітивних порушень. Повторно оцініть біль упродовж 30 хвилин і далі щогодини до стабілізації стану у відділенні.",
+          "en": "Give analgesia immediately, including for patients with cognitive impairment. Reassess pain within 30 minutes and hourly until settled on the ward.",
+          "section": 0,
+          "source": 0
+        },
+        {
+          "uk": "У літнього пацієнта зі зміщенням віддайте перевагу ендопротезуванню. За стабільного вколоченого перелому розгляньте фіксацію, геміартропластику або консервативне лікування.",
+          "en": "In older adults, favour arthroplasty for displaced fractures. For a stable impacted fracture, consider fixation, hemiarthroplasty or selected nonoperative care.",
+          "section": 3,
+          "source": 1
+        },
+        {
+          "uk": "Після стабільної фіксації гвинтами літнім дозволяйте опору за переносимістю з ходунками наступного дня. Молодим спочатку обмежте опору й перегляньте режим через 6 тижнів.",
+          "en": "After stable screw fixation, older adults may bear weight as tolerated with walking aids the next day. In younger adults restrict loading initially and reassess at 6 weeks.",
+          "section": 4,
+          "source": 2
         }
       ]
     },
@@ -9492,6 +9938,32 @@
             4
           ]
         }
+      ],
+      "onCall": [
+        {
+          "uk": "За гіпотензії шукайте джерело крововтрати й негайно коригуйте гіповолемію. Повідомте анестезіологу рівень гемоглобіну, назву антикоагулянту й час останньої дози.",
+          "en": "With hypotension, look for blood loss and correct hypovolaemia immediately. Tell the anaesthetist the haemoglobin, anticoagulant and time of the last dose.",
+          "section": 0,
+          "source": 0
+        },
+        {
+          "uk": "Підтримайте кінцівку без рутинного витягнення. Застосуйте мультимодальне знеболення з передопераційною блокадою, якщо є підготовлений фахівець.",
+          "en": "Support the limb without routine traction. Use multimodal analgesia including a preoperative nerve block if a trained clinician is available.",
+          "section": 0,
+          "source": 1
+        },
+        {
+          "uk": "За стабільного перелому оберіть динамічний стегновий гвинт із пластиною або цефаломедулярний стрижень. За нестабільного чи зворотно-косого — цефаломедулярний стрижень.",
+          "en": "For a stable pattern choose a sliding hip screw or a cephalomedullary nail. Use a cephalomedullary nail for unstable or reverse obliquity fractures.",
+          "section": 3,
+          "source": 1
+        },
+        {
+          "uk": "Після фіксації стрижнем перевірте рану й ходу через 10–14 днів. На знімках через 3–6 тижнів оцініть вісь і положення шийкового гвинта. Ще через 6 тижнів перевірте зрощення.",
+          "en": "After nailing, review the wound and gait at 10–14 days. Check alignment and cephalic implant position on films at 3–6 weeks. Reassess healing 6 weeks later.",
+          "section": 4,
+          "source": 4
+        }
       ]
     },
     {
@@ -9837,6 +10309,32 @@
             4,
             1
           ]
+        }
+      ],
+      "onCall": [
+        {
+          "uk": "Якщо шкіра над уламком натягнута й бліда, рана відкрита або кисть холодна, негайно залучіть травматолога. За ознак ішемії одночасно викличте судинного хірурга.",
+          "en": "Blanched, tented skin over a fragment, an open wound or a cold hand requires immediate orthopaedic review. Call vascular surgery at the same time if the hand is ischaemic.",
+          "section": 0,
+          "source": 3
+        },
+        {
+          "uk": "За стабільного закритого перелому підтримайте лікоть і передпліччя косинкою. Перевірте натяг шкіри над уламком. Восьмиподібна пов’язка зазвичай зайва.",
+          "en": "For a stable closed fracture, support the elbow and forearm in a sling. Recheck the skin over the fragment. A figure-of-eight brace is rarely needed.",
+          "section": 2,
+          "source": 0
+        },
+        {
+          "uk": "У дорослого з ізольованим зміщеним переломом обговоріть обидва варіанти. Фіксація підвищує частоту зрощення й прискорює відновлення, але віддалена функція часто подібна.",
+          "en": "In adults with an isolated displaced fracture, discuss both options. Fixation improves union and early recovery but long-term function is often similar.",
+          "section": 3,
+          "source": 0
+        },
+        {
+          "uk": "Через 6 тижнів після повного зміщення перегляньте тактику за наявності ≥2 ознак ризику незрощення — QuickDASH ≥40, рухомість уламків, відсутність мозоля на знімку.",
+          "en": "At 6 weeks after a fully displaced fracture, reconsider treatment if ≥2 nonunion predictors are present — QuickDASH ≥40, fracture mobility or no callus on radiographs.",
+          "section": 4,
+          "source": 4
         }
       ]
     },
@@ -10201,6 +10699,32 @@
             0,
             1
           ]
+        }
+      ],
+      "onCall": [
+        {
+          "uk": "За зміщення >2 мм терміново виключіть перилунарний переломовивих і залучіть хірурга кисті. На бічному знімку перевірте вісь променевої, півмісяцевої та головчастої кісток.",
+          "en": "Displacement >2 mm warrants urgent hand surgery review to exclude a perilunate fracture-dislocation. Check radius–lunate–capitate alignment on the lateral film.",
+          "section": 0,
+          "source": 0
+        },
+        {
+          "uk": "Якщо підозра зберігається попри негативні знімки в 4 проєкціях, накладіть шину на зап’ясток. Скеруйте на МРТ або, якщо вона недоступна, до фахівця протягом тижня.",
+          "en": "If suspicion persists despite 4 negative views, splint the wrist. Arrange early MRI or specialist assessment within a week if MRI is unavailable.",
+          "section": 2,
+          "source": 0
+        },
+        {
+          "uk": "За стабільного перелому талії зі зміщенням <2 мм накладіть ґіпс до ліктя, залишивши великий палець вільним. За зміщення талії >2 мм або проксимального полюса плануйте фіксацію.",
+          "en": "Cast a stable waist fracture displaced <2 mm below the elbow with the thumb free. Plan fixation for waist displacement >2 mm or any proximal pole displacement.",
+          "section": 3,
+          "source": 0
+        },
+        {
+          "uk": "За консервативного лікування через 6–8 тижнів від травми зробіть знімки без ґіпсу або КТ. Якщо болючість зберігається й на знімках немає динаміки зрощення, потрібна КТ.",
+          "en": "With nonoperative care, obtain out-of-cast films or CT at 6–8 weeks after injury. If tenderness persists and films show no healing progress, obtain CT.",
+          "section": 4,
+          "source": 0
         }
       ]
     },
@@ -10729,6 +11253,32 @@
             0
           ]
         }
+      ],
+      "onCall": [
+        {
+          "uk": "Якщо після знеболення пацієнт не може підняти випрямлену ногу, запідозріть розрив розгинального апарату й терміново залучіть ортопеда.",
+          "en": "If a straight leg raise remains impossible after analgesia, suspect disruption of the extensor mechanism and arrange urgent orthopaedic assessment.",
+          "section": 0,
+          "source": 1
+        },
+        {
+          "uk": "Огляньте шкіру над наколінком. На прямому й бічному знімках окремо виміряйте діастаз уламків і суглобову сходинку. Для транспортування зафіксуйте коліно в розгинанні.",
+          "en": "Inspect the skin over the patella. Measure the fracture gap and articular step separately on AP and lateral views. Splint the knee in extension for transfer.",
+          "section": 0,
+          "source": 1
+        },
+        {
+          "uk": "Закритий перелом без зміщення зі збереженим активним розгинанням лікуйте в ортезі. Розрив розгинального апарату або значна суглобова сходинка потребують оперативного лікування.",
+          "en": "Brace a closed, undisplaced fracture if active extension is intact. Extensor disruption or a substantial articular step warrants surgery.",
+          "section": 1,
+          "source": 1
+        },
+        {
+          "uk": "Після фіксації петлею оглядайте рану протягом перших 2 тижнів. На контролі через 2, 6 і 12 тижнів оцініть розгинання коліна, репозицію та положення спиць на знімках.",
+          "en": "After cerclage compression wiring, check the wound during the first 2 weeks. At 2, 6 and 12 weeks assess active extension and check reduction and wire position on radiographs.",
+          "section": 10,
+          "source": 0
+        }
       ]
     },
     {
@@ -11222,6 +11772,32 @@
             4
           ]
         }
+      ],
+      "onCall": [
+        {
+          "uk": "Холодна кисть зі слабким пульсом потребує негайної участі судинного хірурга. За відкритого перелому з парезом променевого нерва організуйте його ранню ревізію.",
+          "en": "A cold hand with a weak pulse requires immediate vascular surgery input. Arrange early radial nerve exploration for an open fracture with radial palsy.",
+          "section": 1,
+          "source": 2
+        },
+        {
+          "uk": "До й після накладання U-подібної шини перевірте пульс, розгинання кисті, пальців і великого пальця та чутливість першого тильного міжпальцевого проміжку. Підтримайте руку косинкою.",
+          "en": "Before and after applying a coaptation splint, check pulses, wrist, finger and thumb extension and sensation in the first dorsal web space. Support the arm in a sling.",
+          "section": 0,
+          "source": 2
+        },
+        {
+          "uk": "За закритого перелому з прийнятною віссю, яку вдається втримати, розгляньте функціональний ортез. Якщо ортез не втримує репозицію або є нестабільний перелом передпліччя, плануйте фіксацію.",
+          "en": "Consider functional bracing for a closed fracture if acceptable alignment can be maintained. Plan fixation for loss of reduction in the brace or an associated unstable forearm fracture.",
+          "section": 1,
+          "source": 2
+        },
+        {
+          "uk": "При лікуванні ортезом через 6 тижнів порівняйте вісь і ширину щілини з попередніми знімками. Збільшення діастазу або відсутність мозоля потребує перегляду тактики.",
+          "en": "At 6 weeks in a brace, compare alignment and fracture gap with prior films. A widening gap or absent callus warrants reassessment for possible fixation.",
+          "section": 1,
+          "source": 2
+        }
       ]
     },
     {
@@ -11523,6 +12099,10 @@
         {
           "label": "Zhang et al. · Anteromedial support in selected fractures, Figs. 1–3",
           "url": "https://link.springer.com/article/10.1186/s12893-021-01388-9"
+        },
+        {
+          "label": "AO · Clinical and radiographic assessment of proximal humeral fractures",
+          "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-humerus/further-reading/clinical-and-radiographic-assessment-of-patients-with-suspected-proximal-humeral-fractures"
         }
       ],
       "reviewed": "2026-12-20",
@@ -11763,6 +12343,32 @@
           "evidence": [
             1
           ]
+        }
+      ],
+      "onCall": [
+        {
+          "uk": "Відкрита рана, загроза прориву шкіри чи ознаки судинної травми потребують невідкладного огляду хірурга. За порушеної перфузії залучіть судинного хірурга негайно.",
+          "en": "An open wound, threatened skin or signs of vascular injury require urgent surgical assessment. Involve vascular surgery immediately if perfusion is impaired.",
+          "section": 0,
+          "source": 0
+        },
+        {
+          "uk": "Підтримайте руку косинкою. До блокади перевірте пульс, чутливість над дельтоподібним м’язом і його скорочення, якщо можливо. Підтвердьте положення головки у двох проєкціях.",
+          "en": "Support the arm in a sling. Before a block, check distal pulses, sensation over the deltoid and its contraction if possible. Confirm humeral head position in orthogonal views.",
+          "section": 1,
+          "source": 4
+        },
+        {
+          "uk": "У дорослого з неускладненим низькоенергетичним переломом оберіть консервативне лікування навіть за зміщення. Переломовивих або розкол головки потребує термінової оцінки для операції.",
+          "en": "Offer nonoperative care for uncomplicated low-energy fractures in adults even when displaced. Seek urgent surgical assessment for a fracture-dislocation or head split.",
+          "section": 0,
+          "source": 0
+        },
+        {
+          "uk": "Через 3–6 тижнів після фіксації перевірте знімки. Якщо горбки стабільні й є ознаки зрощення, нарощуйте рухи з допомогою. Уникайте опору до загоєння місць прикріплення манжети.",
+          "en": "Review films at 3–6 weeks after fixation. If the tuberosities remain aligned and healing is evident, progress assisted motion. Avoid resistance until the cuff insertions heal.",
+          "section": 10,
+          "source": 1
         }
       ]
     },
@@ -12279,6 +12885,32 @@
           "evidence": [
             0
           ]
+        }
+      ],
+      "onCall": [
+        {
+          "uk": "Наростання болю при пасивному розтягненні й напружені м’язові ложа потребують негайної оцінки на компартмент-синдром. Збережений пульс його не виключає.",
+          "en": "Escalating pain on passive stretch and tense compartments require immediate assessment for compartment syndrome. Palpable pulses do not exclude it.",
+          "section": 0,
+          "source": 0
+        },
+        {
+          "uk": "До й після шинування запишіть пульс на стопі, чутливість її тилу та тильне згинання. За погіршення перфузії або нового парезу негайно залучіть хірурга.",
+          "en": "Before and after splinting, document pedal pulses, dorsal foot sensation and ankle dorsiflexion. Worsening perfusion or new weakness requires emergency surgical assessment.",
+          "section": 0,
+          "source": 0
+        },
+        {
+          "uk": "За мінімального зміщення, збереженої осі й стабільного коліна розгляньте шарнірний ортез. Вальгусна нестабільність або розширення виростка схиляють до репозиції та фіксації.",
+          "en": "Consider a hinged brace if displacement is minimal, alignment preserved and the knee stable. Valgus instability or condylar widening favours reduction and fixation.",
+          "section": 1,
+          "source": 0
+        },
+        {
+          "uk": "Серійно оцінюйте м’язові ложа гомілки перші 48 годин після травми й повторно після операції. Після фіксації перевірте рану впродовж 2 тижнів, знімки — через 6 і 12 тижнів.",
+          "en": "Monitor leg compartments closely for 48 hours after injury and again after surgery. After fixation, review the wound within 2 weeks and obtain radiographs at 6 and 12 weeks.",
+          "section": 10,
+          "source": 0
         }
       ]
     },
@@ -12825,6 +13457,32 @@
           "evidence": [
             0
           ]
+        }
+      ],
+      "onCall": [
+        {
+          "uk": "За холодної кисті або зникнення пульсу негайно залучіть судинного хірурга й травматолога. Порушення конгруентності плечоліктьового суглоба вказує на нестабільний переломовивих.",
+          "en": "A cold hand or loss of pulse requires immediate vascular and orthopaedic input. Loss of ulnohumeral congruity suggests an unstable fracture-dislocation.",
+          "section": 0,
+          "source": 2
+        },
+        {
+          "uk": "Перевірте розгинання ліктя проти сили тяжіння, чутливість мізинця й розведення пальців. На прямому та бічному знімках оцініть вінцевий відросток і головку променевої кістки.",
+          "en": "Test elbow extension against gravity, little finger sensation and finger abduction. Check the coronoid and radial head on AP and lateral elbow views.",
+          "section": 0,
+          "source": 2
+        },
+        {
+          "uk": "У віці ≥75 років за ізольованого закритого стабільного перелому зі зміщенням розгляньте косинку й ранні рухи. Якщо для пересаджування потрібне сильне розгинання, обговоріть фіксацію.",
+          "en": "At age ≥75 with an isolated, closed, stable displaced fracture, consider a sling and early motion. Discuss fixation if the patient depends on active elbow extension for transfers.",
+          "section": 1,
+          "source": 3
+        },
+        {
+          "uk": "Після фіксації спицями огляньте рану, перевірте положення спиць і розгинання через 10–14 днів. Уникайте опори на лікоть і відштовхування рукою 6–8 тижнів.",
+          "en": "After wire fixation, review the wound, wire position and active extension at 10–14 days. Avoid loading the elbow or pushing up through the arm for 6–8 weeks.",
+          "section": 10,
+          "source": 0
         }
       ]
     },
@@ -13392,6 +14050,32 @@
             2
           ]
         }
+      ],
+      "onCall": [
+        {
+          "uk": "Якщо зміщений горб натягує шкіру й вона блідне, негайно усуньте тиск, репонуйте та стабілізуйте уламок. Не відкладайте вправлення заради КТ.",
+          "en": "If the displaced tuberosity tents and blanches the posterior heel skin, relieve pressure, reduce and stabilise the fragment urgently. Do not wait for CT.",
+          "section": 0,
+          "source": 1
+        },
+        {
+          "uk": "Якщо загрози шкірі немає, накладіть шину з м’якою підкладкою без тиску на п’яту. Підніміть кінцівку, забороніть опору й повторно перевірте шкіру.",
+          "en": "If skin is viable and unthreatened, apply a padded splint without heel pressure. Elevate the limb, keep the foot non-weight bearing and reassess the skin.",
+          "section": 1,
+          "source": 5
+        },
+        {
+          "uk": "За зміщення задньої фасетки <2 мм і збереженої осі зазвичай достатньо консервативного лікування. При зміщенні >2 мм зважте можливість репозиції та ризик ранових ускладнень.",
+          "en": "Posterior facet displacement <2 mm with preserved alignment usually favours nonoperative care. For displacement >2 mm weigh the chance of anatomic reduction against wound risk.",
+          "section": 1,
+          "source": 5
+        },
+        {
+          "uk": "Після фіксації пластиною зробіть бічний та аксіальний знімки через 6, 12 і 26 тижнів. Опору зазвичай відкладають на 8–12 тижнів залежно від уламковості та міцності фіксації.",
+          "en": "After plate fixation, obtain lateral and axial views at 6, 12 and 26 weeks. Usually defer weight bearing for 8–12 weeks according to comminution and fixation stability.",
+          "section": 10,
+          "source": 3
+        }
       ]
     },
     {
@@ -13906,6 +14590,32 @@
           "evidence": [
             3
           ]
+        }
+      ],
+      "onCall": [
+        {
+          "uk": "Якщо підвивих основи I п’ясткової кістки не вдається усунути закрито, терміново залучіть хірурга кисти для відкритої репозиції. До переведення зафіксуйте великий палець шиною.",
+          "en": "If closed reduction cannot correct first metacarpal base subluxation, involve the hand surgeon urgently for open reduction. Immobilise the thumb before transfer.",
+          "section": 4,
+          "source": 1
+        },
+        {
+          "uk": "Накладіть шину з відведенням великого пальця. Захистіть прокладкою перший міжпальцевий проміжок, залиште міжфаланговий суглоб вільним. Не перерозгинайте п’ястково-фаланговий суглоб.",
+          "en": "Apply a thumb spica with the thumb abducted. Pad the first web space, leave the interphalangeal joint free and avoid hyperextending the metacarpophalangeal joint.",
+          "section": 9,
+          "source": 0
+        },
+        {
+          "uk": "Стабільний перелом без зміщення й підвивиху можна лікувати шиною. Якщо після анатомічної закритої репозиції основа нестабільна, зафіксуйте її черезшкірними спицями.",
+          "en": "Splint a stable undisplaced fracture without subluxation. Use percutaneous K-wires if the base remains unstable after an anatomical closed reduction.",
+          "section": 1,
+          "source": 1
+        },
+        {
+          "uk": "За лікування без операції зробіть знімки в шині одразу й через тиждень. Якщо утримання репозиції сумнівне, повторіть на другому тижні. Перед зняттям шини оцініть зрощення.",
+          "en": "With nonoperative care check films in the splint immediately and after one week. Repeat the following week if stability is uncertain. Verify union before splint removal.",
+          "section": 1,
+          "source": 0
         }
       ]
     }

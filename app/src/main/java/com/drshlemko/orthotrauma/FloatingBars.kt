@@ -23,7 +23,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.zIndex
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.drawBehind
@@ -110,7 +109,7 @@ internal fun isReadingPath(path: String): Boolean {
 @Composable
 internal fun rememberBarPosition(visible: Boolean): State<Float> =
     animateFloatAsState(if (visible) 1f else 0f,
-        animationSpec = tween(if (visible) 210 else 260), label = "reading controls")
+        animationSpec = tween(if (visible) 190 else 210), label = "reading controls")
 
 /** Changing the dock must not resize a WebView or change the scroll position. */
 internal class DockMotion(density: Float) {
@@ -271,20 +270,12 @@ internal fun FloatingPanel(
 ) {
     val colors = MaterialTheme.colorScheme
     val dark = glass.luminance() < .5f
-    val highlight = Color.White.copy(alpha = if (dark) .065f else .31f)
-    val film = remember(highlight, colors.primary) {
-        Brush.linearGradient(listOf(highlight, Color.Transparent,
-            colors.primary.copy(alpha = if (dark) .04f else .03f)))
-    }
-    val rim = remember(dark, colors.onSurface) {
-        Brush.verticalGradient(listOf(
-            Color.White.copy(alpha = if (dark) .22f else .84f),
-            colors.onSurface.copy(alpha = .085f), colors.onSurface.copy(alpha = .15f)
-        ))
-    }
+    // A single translucent fill. The full-width edge shade already provides
+    // separation from the scrolling content, so no blurred hardware shadows.
+    val rim = colors.onSurface.copy(alpha = if (dark) .18f else .12f)
     Surface(modifier = modifier, shape = RoundedCornerShape(50), color = glass,
-        contentColor = colors.onSurface, border = BorderStroke(1.dp, rim), shadowElevation = 2.dp) {
-        Box(Modifier.background(film), propagateMinConstraints = true) { content() }
+        contentColor = colors.onSurface, border = BorderStroke(1.dp, rim)) {
+        content()
     }
 }
 
@@ -307,8 +298,8 @@ internal fun ReadingLayout(
     Column(Modifier.fillMaxSize().padding(top = cutout, bottom = bottom)
         .consumeWindowInsets(PaddingValues(bottom = bottom)),
         horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(Modifier.fillMaxWidth().zIndex(1f).offset {
-            IntOffset(0, (travel.toPx() * bars.value).toInt())
+        Box(Modifier.fillMaxWidth().zIndex(1f).graphicsLayer {
+            translationY = travel.toPx() * bars.value
         }.panelShade(MaterialTheme.colorScheme.background, atTop = true, progress = bars,
             readerTravel = travel, cutout = cutout)
             .padding(start = left + edge.start + 8.dp, end = right + edge.end + 8.dp,
@@ -393,10 +384,8 @@ internal fun FloatingDock(
         }
         FloatingPanel(glass, Modifier.width(width).height(OrthoUi.DockHeight).graphicsLayer {
             val position = progress.value
-            alpha = position
+            // Slide the dock as one unit without resampling the icon glyphs.
             translationY = (1f - position) * (size.height + 28.dp.toPx())
-            scaleX = .95f + .05f * position
-            scaleY = scaleX
         }) {
             HandedRow(Modifier.fillMaxSize().padding(4.dp).selectableGroup(),
                 arrangement = Arrangement.spacedBy(if (narrowDock) 0.dp else 2.dp)) {

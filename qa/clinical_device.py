@@ -157,8 +157,11 @@ def run():
     nodes, button = seek(nodes, title)
     snapshot("04-articles-uk")
     click(button)
-    nodes = wait_for("reader", lambda n: find(n, "Наступний розділ") is not None
-                     and find(n, "Первинна оцінка") is not None)
+    nodes = wait_for("quick action view", lambda n: find(n, "Наступний розділ") is not None
+                     and find(n, "Не пропустіть") is not None)
+    snapshot("05-actions-uk")
+    click(find(nodes, "Огляд"))
+    nodes = wait_for("reader",lambda n: find(n, "Первинна оцінка") is not None)
     snapshot("05-reader-uk")
 
     nodes, button = seek(nodes, trigger, center=True)

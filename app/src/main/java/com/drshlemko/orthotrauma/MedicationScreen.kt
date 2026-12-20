@@ -85,6 +85,7 @@ internal fun MedicationScreen(navigation: MedicationNavigation, lang: String, pa
                 val loader = WebViewAssetLoader.Builder()
                     .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(context)).build()
                 WebView(context).apply {
+                    preferSmoothMotion()
                     reader = this
                     navigation.attach(this)
                     setBackgroundColor(android.graphics.Color.TRANSPARENT)

@@ -18,7 +18,11 @@ let pending=null;
 document.addEventListener('click',event=>{
  const link=event.target.closest('a[href^="#meds"]');
  if(!link||link.hash===location.hash||event.defaultPrevented)return;
- history.replaceState({...history.state,offset:scrollY},'');
+ // An estimate for a skipped, wrapping row is not an exact scroll coordinate.
+ // Save the visible result's internal route and position, never its search text.
+ const anchor=scrollY>0 && link.matches('.native-results > .rx-row')
+  ? {row:link.hash,top:link.getBoundingClientRect().top}:null;
+ history.replaceState({...history.state,offset:scrollY,anchor},'');
  pending={from:location.hash,to:link.hash};
 });
 // Paths match the 24 dp Android vector resources.
@@ -67,6 +71,12 @@ function directory(host,lang){
   field.append(glyph('search'),search);
   const filter=root.querySelector('.rx-filter button');
   if(!filter)return;
+  const results=root.querySelector('.rx-total')?.parentElement;
+  if(results){
+   results.classList.add('native-results');
+   // Measure every wrapping row when restoring a deep history entry.
+   if(!history.state?.offset)results.classList.add('native-defer');
+  }
   filter.textContent=filter.textContent.replace(/^★\s*/,'');
   filter.prepend(glyph('bookmark'));
  }
@@ -86,11 +96,13 @@ function paintMeds(change){
   back.onclick=event=>{event.preventDefault();history.back()};
  }
  directory(host,lang);
+ const {offset=0,anchor}=history.state||{};
+ const row=anchor && [...host.querySelectorAll('.native-results > .rx-row')].find(a=>a.hash===anchor.row);
+ window.scrollTo(0,row?scrollY+row.getBoundingClientRect().top-anchor.top:offset);
  if(change && allowMotion()){
   host.firstElementChild.animate([{opacity:.72,transform:'translateY(6px)'},{opacity:1,transform:'none'}],
    {duration:180,easing:'cubic-bezier(0,0,.2,1)'});
  }
- window.scrollTo(0,history.state?.offset||0);
 }
 window.addEventListener('hashchange',paintMeds);
 paintMeds();

@@ -47,6 +47,18 @@ class MotionAndBlockTest {
             assertEquals(9,ketamineCards(3).first())
         }
     }
+    @Test fun frameHistogram() {
+        assertEquals(0,frameBin(-1))
+        assertEquals(9,frameBin(8_333_333))
+        assertEquals(500,frameBin(Long.MAX_VALUE))
+        val bins=IntArray(501)
+        assertEquals("—",percentile95(bins,0))
+        bins[3]=19
+        bins[500]=1
+        assertEquals("3",percentile95(bins,20))
+        bins[500]++
+        assertEquals(">499",percentile95(bins,21))
+    }
     @Test fun blockTerms() {
         listOf("блокада","вивих","Діти","LAST","lidocaine","fracture reduction","кетамін діти","ketamine sedation").forEach { assertTrue(blockMatch(it)) }
         assertFalse(blockMatch("unrelated search"))

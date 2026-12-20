@@ -265,6 +265,7 @@ internal data class GuidePivot(
     val trigger: LibraryText, val action: LibraryText, val section: Int, val evidence: List<Int>
 )
 
+internal data class OnCallPoint(val action: LibraryText, val section: Int, val source: Int)
 internal data class Guide(
     val sections: List<GuideSection>,
     val sources: List<GuideSource>,
@@ -272,7 +273,8 @@ internal data class Guide(
     val example: GuideCase? = null,
     val studies: List<GuideStudy> = emptyList(),
     val decision: List<LibraryText> = emptyList(),
-    val pivots: List<GuidePivot> = emptyList()
+    val pivots: List<GuidePivot> = emptyList(),
+    val onCall: List<OnCallPoint> = emptyList()
 ) {
     // The contents, jump buttons and list must use the same item positions.
     val parts: List<GuidePart> = buildList {
@@ -364,11 +366,18 @@ internal fun loadLibrary(context: Context): ClinicalLibrary {
         val decision = obj.getJSONArray("decision").mapObjects {
             LibraryText(it.getString("uk"), it.getString("en"))
         }
+        val onCall = obj.optJSONArray("onCall")?.mapObjects {
+            OnCallPoint(LibraryText(it.getString("uk"), it.getString("en")),
+                it.getInt("section"), it.getInt("source"))
+        }.orEmpty().takeIf { points -> points.size == 4 && points.all {
+            it.section in sections.indices && it.source in sources.indices
+        } }.orEmpty()
         val pivots = obj.optJSONArray("pivot")?.mapObjects {
             GuidePivot(it.localized("trigger"), it.localized("action"), it.getInt("section"), it.evidenceIndices())
         }.orEmpty()
         val example = obj.optJSONObject("case")?.let { GuideCase(it.localized("question"), it.localized("answer")) }
         val body = buildString {
+            onCall.forEach { append(" ").append(it.action.both()) }
             decision.forEach { append(" ").append(it.both()) }
             pivots.forEach { append(" ").append(it.trigger.both()).append(" ").append(it.action.both()) }
             for (section in sections) {
@@ -386,7 +395,7 @@ internal fun loadLibrary(context: Context): ClinicalLibrary {
         }
         LibraryItem("article:" + obj.getString("id"), title, null,
             normalizeLibraryText("${obj.getString("id")} ${title.both()} $keywords $body"),
-            Guide(sections, sources, obj.getString("reviewed"), example, studies, decision, pivots))
+            Guide(sections, sources, obj.getString("reviewed"), example, studies, decision, pivots, onCall))
     }
     val systems = context.assets.open("atlas.json").bufferedReader(Charsets.UTF_8).use { reader ->
         val atlas = JSONObject(reader.readText())
@@ -472,6 +481,49 @@ internal fun medicationProtocolFor(articleId: String): String = when (articleId)
 }
 
 @Composable
+private fun ClinicalStart(id: String, guide: Guide, lang: String, jump: (Int) -> Unit, onSource: (String) -> Unit) {
+    val uk = lang == "uk"
+    val colors = MaterialTheme.colorScheme
+    val type = MaterialTheme.typography
+    var rapid by rememberSaveable(id) { mutableStateOf(true) }
+    if (guide.onCall.isNotEmpty()) {
+        Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+            OrthoChoiceChip(rapid, { rapid = true }) { Text(if(uk) "Швидкі дії" else "Quick actions") }
+            OrthoChoiceChip(!rapid, { rapid = false }) { Text(if(uk) "Огляд" else "Overview") }
+        }
+        Spacer(Modifier.height(6.dp))
+    }
+    if (!rapid || guide.onCall.isEmpty()) {
+        DecisionSummary(guide.decision,lang)
+        return
+    }
+    val labels = if (uk) listOf("Не пропустіть","Перші дії","Вибір тактики","Контроль")
+        else listOf("Do not miss","First steps","Decision","Reassessment")
+    val references = remember(guide) { guide.onCall.map { it.source }.distinct() }
+    OrthoCard {
+        guide.onCall.forEachIndexed { i, point ->
+            if(i > 0) HorizontalDivider(color=colors.outlineVariant)
+            val accent = if(i == 0) colors.error else colors.primary
+            val target = guide.sections[point.section].title.get(lang)
+            Row(Modifier.fillMaxWidth().clickable(role=Role.Button, onClickLabel=target) {
+                guide.headingIndex(point.section)?.let(jump)
+            }.heightIn(min=OrthoUi.TouchTarget).padding(vertical=3.dp),
+                verticalAlignment=Alignment.CenterVertically, horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                Column(Modifier.weight(1f), verticalArrangement=Arrangement.spacedBy(3.dp)) {
+                    Row(verticalAlignment=Alignment.CenterVertically) {
+                        Text(labels[i], Modifier.weight(1f), style=type.titleSmall, color=accent)
+                        Text("[${point.source+1}]", style=type.labelMedium, color=colors.onSurfaceVariant)
+                    }
+                    Text(point.action.get(lang), style=type.bodyMedium)
+                }
+                OrthoIcon(R.drawable.ic_chevron, null, tint=accent, size=18.dp)
+            }
+        }
+        EvidenceLinks(references,guide,uk,onSource)
+    }
+}
+
+@Composable
 private fun DecisionSummary(rows: List<LibraryText>, lang: String) {
     val type = MaterialTheme.typography
     val colors = MaterialTheme.colorScheme
@@ -504,9 +556,9 @@ private fun DecisionSummary(rows: List<LibraryText>, lang: String) {
 
 @Composable
 private fun EvidenceLinks(indices: List<Int>, guide: Guide, uk: Boolean, onSource: (String) -> Unit) {
-    val valid = indices.filter { it in guide.sources.indices }
+    val valid = remember(guide,indices) { indices.filter { it in guide.sources.indices } }
     if (valid.isEmpty()) return
-    var open by rememberSaveable(guide.reviewed, indices.joinToString()) { mutableStateOf(false) }
+    var open by rememberSaveable(guide.reviewed, indices) { mutableStateOf(false) }
     val colors = MaterialTheme.colorScheme
     val type = MaterialTheme.typography
     Column(Modifier.fillMaxWidth()) {
@@ -697,7 +749,7 @@ internal fun OfflineReader(
                 Text(title, Modifier.semantics { heading() }, style = type.headlineSmall)
                 if (guide.decision.isNotEmpty()) {
                     Spacer(Modifier.height(12.dp))
-                    DecisionSummary(guide.decision, lang)
+                    ClinicalStart(entry.key,guide,lang, { jump(it) },onSource)
                 }
                 ClinicalPivots(entry.key, guide, lang, { jump(it) }, onSource)
                 Spacer(Modifier.height(12.dp))
