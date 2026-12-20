@@ -8,7 +8,8 @@ permissions:
 jobs:
   review:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    # The full bilingual proof now captures 126 illustrations at several widths.
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
