@@ -2445,7 +2445,13 @@ function render(){
   }
  }
  document.title=m.querySelector('h1').textContent+' · OrthoTrauma';
- $('footer').replaceChildren(h('span','Dr. Vasyl Shlemko'));
+ const foot=$('footer');
+ foot.replaceChildren(h('span','Dr. Vasyl Shlemko'));
+ if(page==='home'){
+  const about=(location.protocol==='file:'?'https://orthotrauma.leftolm5.chatgpt.site/':'./')+'about/?lang='+lang;
+  foot.prepend(append(h('div',null,'project-links'),link(t('Про застосунок','About the app'),about),
+   link('Google Play',play),link('GitHub',repo)));
+ }
 }
 $('language').onclick=()=>{
  const overview=document.querySelector('.guide-switch button:last-child')?.getAttribute('aria-pressed')==='true';

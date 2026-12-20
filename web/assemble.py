@@ -58,7 +58,7 @@ with (out/'library.js').open('a',encoding='utf-8') as js:
 with (out/'style.css').open('a',encoding='utf-8') as css:
     css.write('\n'+(meds/'rx.css').read_text(encoding='utf-8'))
 h=hashlib.sha256()
-for p in sorted(out.iterdir()):
+for p in sorted(out.rglob("*")):
     if p.is_file():h.update(p.read_bytes())
 p=out/"sw.js";p.write_text(p.read_text().replace("__BUILD__",h.hexdigest()[:16]))
 (out/".nojekyll").touch()

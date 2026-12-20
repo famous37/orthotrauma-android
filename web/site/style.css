@@ -1019,3 +1019,6 @@ figure.sedation-bands{margin-inline:0}
 .urine-axis i,.urine-axis b{position:absolute;top:-3px;height:9px;background:var(--accent)}
 .urine-axis b{width:16px;height:16px;top:-7px;margin-left:-8px;background:var(--text);border:3px solid var(--highlight);border-radius:50%}
 .urine-axis+small{display:block;margin-bottom:10px}
+
+.project-links{display:flex;align-items:center;flex-wrap:wrap;gap:0 20px;border-top:1px solid var(--card-edge);margin:8px 0 4px}
+.project-links a{display:flex;align-items:center;min-height:48px;color:var(--accent);font-size:.95rem;font-weight:650;text-underline-offset:4px}
