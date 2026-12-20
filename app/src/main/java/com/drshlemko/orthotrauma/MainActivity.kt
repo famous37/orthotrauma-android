@@ -927,28 +927,19 @@ private val sections=listOf(
    }else{
     item { DirectoryHeading(t("Налаштування","Settings"),lang,::back) }
     item {
-     OrthoCard {
-      Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(10.dp)){
-       OrthoIcon(if(dark)R.drawable.ic_moon else R.drawable.ic_sun,null,tint=accent)
-       Text(t("Оформлення","Appearance"),style=typography.titleMedium)
-      }
-      FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp)){
-       listOf("system" to t("Система","System"),"light" to t("Світла","Light"),
-        "dark" to t("Темна","Dark"),"amoled" to "AMOLED").forEach{(v,label)->
-        OrthoChoiceChip(theme==v,{theme=v;prefs.edit().putString("theme",v).apply()}){Text(label)}
-       }
+     ThemeChoices(lang=="uk", theme, dark) { selected ->
+      if (theme!=selected) {
+       theme=selected
+       prefs.edit().putString("theme",selected).apply()
       }
      }
     }
     item {
-     OrthoCard {
-      Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
-       Text(t("Розмір шрифту","Font size"),Modifier.weight(1f),style=typography.titleMedium)
-       Text("$fontPercent%",color=accent,style=typography.titleMedium)
+     TextScaleControls(lang=="uk",fontPercent) { size ->
+      if (fontPercent!=size) {
+       fontPercent=size
+       prefs.edit().putInt("font_percent",size).apply()
       }
-      Slider(value=fontPercent.toFloat(),onValueChange={fontPercent=it.toInt();prefs.edit().putInt("font_percent",fontPercent).apply()},valueRange=85f..130f,steps=8)
-      Text(t("Оцінка стану пацієнта","Patient assessment"),style=typography.bodyLarge)
-      TextButton(onClick={fontPercent=100;prefs.edit().putInt("font_percent",100).apply()}){Text(t("Стандартний розмір","Default size"))}
      }
     }
     item{HorizontalDivider(color=colors.outline.copy(alpha=.18f));Spacer(Modifier.height(8.dp));Text("OrthoTrauma "+BuildConfig.VERSION_NAME +

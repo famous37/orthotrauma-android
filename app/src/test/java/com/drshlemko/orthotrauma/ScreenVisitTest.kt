@@ -36,4 +36,16 @@ class ScreenVisitTest {
         session.clear()
         assertFalse(session.reviewMode.value)
     }
+    @Test fun themeSamplesRespondToTextScaleAndWindowWidth() {
+        assertEquals(1,appearanceColumns(258f,19.5f))
+        assertEquals(2,appearanceColumns(326f,15f))
+        assertEquals(4,appearanceColumns(706f,19.5f))
+    }
+    @Test fun textStepsReachBothEndsAndStayInBounds() {
+        assertEquals(85,textScaleStep(85,false))
+        assertEquals(130,textScaleStep(130,true))
+        assertEquals(105,textScaleStep(100,true))
+        assertEquals(95,textScaleStep(100,false))
+        assertEquals(130,textScaleStep(129,true))
+    }
 }
