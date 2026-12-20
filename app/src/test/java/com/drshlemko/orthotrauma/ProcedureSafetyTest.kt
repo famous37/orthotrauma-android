@@ -31,6 +31,20 @@ class ProcedureSafetyTest {
         }
     }
 
+    @Test fun avoidFloatingPointLossAtExactWholeMilligrams() {
+        assertEquals(32, lidocaineLeft(10.67, 0.01))
+        assertEquals(128, lidocaineLeft(42.67, 0.01))
+        assertEquals(31, lidocaineLeft(10.67, 0.02))
+        assertNull(lidocaineLeft(10.671, 0.01))
+        assertNull(lidocaineLeft(10.67, 0.009))
+        for (hundredths in 1000..25000) {
+            for (given in listOf(0, 1, 350, 987, 5000, 20000, 25000)) {
+                val left = maxOf(0, minOf(20000, hundredths * 3) - given)
+                assertEquals(left / 100, lidocaineLeft(hundredths / 100.0, given / 100.0))
+            }
+        }
+    }
+
     @Test fun lidocaineCeilingIncludesPriorDoseAndWeightLimits() {
         assertEquals(30, lidocaineLeft(10.0, 0.0))
         assertEquals(0, lidocaineLeft(50.0, 150.0))

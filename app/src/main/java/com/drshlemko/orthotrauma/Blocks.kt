@@ -31,7 +31,13 @@ internal fun BlockRow(lang: String, open: () -> Unit) {
 
 internal fun lidocaineLeft(kg: Double, priorMg: Double): Int? {
     if (!kg.isFinite() || kg !in 10.0..250.0 || !priorMg.isFinite() || priorMg < 0) return null
-    return floor(minOf(3.0 * kg, 200.0) - priorMg).toInt().coerceAtLeast(0)
+    if (priorMg >= 200.0) return 0
+    // Inputs accept two decimal places. Subtract in hundredths of a mg
+    // before rounding the remaining ceiling down to whole milligrams.
+    val weight100 = floor(kg * 100 + 0.5).toInt()
+    val prior100 = floor(priorMg * 100 + 0.5).toInt()
+    if (weight100 / 100.0 != kg || prior100 / 100.0 != priorMg) return null
+    return (minOf(3 * weight100, 20000) - prior100).coerceAtLeast(0) / 100
 }
 
 @Composable

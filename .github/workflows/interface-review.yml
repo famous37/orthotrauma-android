@@ -70,6 +70,8 @@ jobs:
           python3 qa/verify-medication-bundle.py
           node qa/calc-safety.cjs web/dist/clinical.js
           node qa/calc-clinical-148.cjs web/dist/clinical.js
+          node qa/clinical-integration-149.cjs web/dist/clinical.js
+          node qa/trauma_checks.cjs web/dist/clinical.js
           node qa/calc-dose-audit.cjs
           node qa/dose-inputs.cjs
           node qa/procedure-reader.cjs
