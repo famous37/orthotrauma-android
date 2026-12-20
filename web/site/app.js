@@ -1242,6 +1242,7 @@ function calculator(m,id,fromDuty=false){
  status.style.minWidth=(String(progress.max).length*2+2)+'ch';
  scoreSize?.observe(meter);
  m.append(append(h('details'),h('summary',t('Приклад розрахунку','Worked example')),h('p',l(c.example))));
+ let pendingMessage=null;
  function update(){
   const r=api.calculate(id,draft.slice(),lang);
   let n=0;
@@ -1251,12 +1252,20 @@ function calculator(m,id,fromDuty=false){
    if(el&&draft[i]!==''&&!v)el.setAttribute('aria-invalid','true');
    else el?.removeAttribute('aria-invalid');
   });
-  progress.value=n;status.textContent=n+' / '+progress.max;
-  out.replaceChildren(h('h2',t('Результат','Result')));
+  if(!status.textContent||progress.value!==n){
+   progress.value=n;
+   status.textContent=n+' / '+progress.max;
+  }
   const ready=r.complete&&Boolean(r.result);
+  const message=ready?null:n===progress.max?t('Перевірте введені значення','Check entered values'):t('Введіть дані','Enter data');
+  // Preserve the live region while typing an incomplete response. RUST also
+  // displays the individual previous/current values before the total is ready.
+  if(!ready&&id!=='rust'&&message===pendingMessage)return;
+  pendingMessage=message;
+  out.replaceChildren(h('h2',t('Результат','Result')));
   jump.disabled=!ready;out.classList.toggle('ready',ready);
   if(ready)append(out,h('strong',r.result),h('p',r.meaning),r.safety?h('p',r.safety,'warning'):null);
-  else append(out,h('p',n===progress.max?t('Перевірте введені значення','Check entered values'):t('Введіть дані','Enter data'),'muted'));
+  else append(out,h('p',message,'muted'));
   if(id==='rust')rustComparison(out,c,ready);
  }
  c.fields.forEach((f,i)=>{

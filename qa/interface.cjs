@@ -1,6 +1,7 @@
 'use strict';
 // Run after web/assemble.py. Exercise the production clinical engine offline.
 const {chromium} = require('playwright-core');
+const testAllForms = require('./interface-scores.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const {pathToFileURL} = require('node:url');
@@ -437,6 +438,7 @@ async function audit(browser,lang,[width,height,font,theme]) {
       await page.waitForSelector('dialog[open]',{state:'detached'});
     }
   }
+  if(width===320)await testAllForms(page);
   await exercise(page,width,height,capture);
   assert.deepEqual(errors,[]);
   console.log('PASS',lang,width,height,font,theme,routes.length,'routes, 46 text sizes');

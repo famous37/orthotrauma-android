@@ -7,6 +7,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
@@ -230,22 +231,28 @@ internal fun Modifier.panelShade(
     val outer = lerp(base, Color.Black, if (dark) .53f else .145f)
     val cool = lerp(base, if (dark) Color.Black else Color(0xFF345C63), if (dark) .24f else .085f)
     val reader = readerTravel > 0.dp
-    val extra = if (reader) readerTravel.toPx() * (progress?.value ?: 1f) + cutout.toPx() else 0f
+    val travel = readerTravel.toPx()
+    val inset = if (reader) cutout.toPx() else 0f
     val tail = if (reader) 10.dp.toPx() else 15.dp.toPx()
-    // A short, evenly spaced ramp keeps the shader simple on older GLES drivers.
     val stops = listOf(outer, cool.copy(alpha = .95f), base.copy(alpha = .58f), base.copy(alpha = 0f))
-    val start = if (atTop) -extra else -tail
-    val tint = Brush.verticalGradient(
-        if (atTop) stops else stops.asReversed(),
-        startY = start, endY = if (atTop) size.height + tail else size.height
-    )
-    val origin = Offset(0f, start)
-    val extent = Size(size.width, size.height + extra + tail)
+    // Use one shader at the expanded height. Read the animation in the draw
+    // callback so that this cache and its colour stops survive every frame.
+    val full = Size(size.width, size.height + inset + travel + tail)
+    val tint = Brush.verticalGradient(if (atTop) stops else stops.asReversed(), endY = full.height)
     onDrawBehind {
-        // The mask covers previous lines only above the toolbar, never a whole line below it.
-        if (reader) drawRect(base, origin, Size(size.width, size.height + extra))
         val alpha = progress?.value ?: 1f
-        if (alpha > 0f) drawRect(tint, origin, extent, alpha = alpha)
+        val extra = inset + travel * alpha
+        val start = if (atTop) -extra else -tail
+        if (reader) drawRect(base, Offset(0f, start), Size(size.width, size.height + extra))
+        if (alpha > 0f) {
+            val ratio = (size.height + extra + tail) / full.height
+            withTransform({
+                translate(top = start)
+                if (ratio != 1f) scale(1f, ratio, Offset.Zero)
+            }) {
+                drawRect(tint, size = full, alpha = alpha)
+            }
+        }
     }
 }
 

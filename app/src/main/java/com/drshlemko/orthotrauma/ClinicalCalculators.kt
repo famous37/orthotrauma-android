@@ -308,7 +308,8 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
   val direction=LocalLayoutDirection.current
   val keyboardVisible=WindowInsets.ime.getBottom(density)>0
   val keyboard=androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
-  val extraCount=if(calc.id in setOf("DASH","QuickDASH","lefs"))1 else 0
+  val functional=calc.id=="DASH" || calc.id=="QuickDASH" || calc.id=="lefs"
+  val extraCount=if(functional)1 else 0
   val resultIndex=2+calc.fields.size+extraCount
   val count="$answered / $required"
   val titleStyle=MaterialTheme.typography.titleMedium
@@ -345,7 +346,10 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
       }
      }
     },trailing={
-     IconButton(enabled=result!=null,onClick={
+     IconButton(enabled=result!=null,colors=IconButtonDefaults.iconButtonColors(
+      containerColor=colors.primary,contentColor=colors.onPrimary,
+      disabledContainerColor=Color.Transparent,disabledContentColor=colors.onSurfaceVariant.copy(alpha=.48f)
+     ),onClick={
       keyboard?.hide()
       scope.launch { listState.animateScrollToItem(resultIndex) }
      }){OrthoIcon(R.drawable.ic_down,t("До результату","View result"))}
@@ -381,7 +385,7 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
      val set:(String)->Unit={v->values=ArrayList(values).apply{this[i]=v;if(calc.id=="mess"&&i==1){if(v=="0")this[2]="0" else if(this[2]=="0")this[2]=""};if(calc.id=="rust"&&i==0&&values[0]!=v){rustBaseline=null;for(j in 1..4)this[j]=""}}}
      OrthoCard {
       if(calc.id!="traction"||i!=2)Text(label,style=MaterialTheme.typography.titleMedium,color=colors.onSurface) else if(values[i].isNotBlank())Text(t("Задана межа: ","Set limit: ")+values[i]+t(" кг"," kg"),style=MaterialTheme.typography.labelLarge,color=colors.onSurfaceVariant)
-      if(calc.id in setOf("DASH","QuickDASH","lefs")&&(i==0||(calc.id!="lefs"&&responseMeaning(calc.id,i)!=responseMeaning(calc.id,i-1))))Text(responseMeaning(calc.id,i).get(lang),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)
+      if(functional&&(i==0||(calc.id!="lefs"&&responseMeaning(calc.id,i)!=responseMeaning(calc.id,i-1))))Text(responseMeaning(calc.id,i).get(lang),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)
       if(calc.id=="rust" && i>0)rustBaseline?.let{prior->
        Text(t("Попередній бал","Previous score")+" · "+prior[i],style=MaterialTheme.typography.labelLarge,color=colors.primary)
       }
@@ -402,7 +406,7 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
        FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp)){(0..6).forEach{n->OrthoChoiceChip(selected=values[i]==n.toString(),onClick={set(n.toString())},label={Text(aisLabels[n].get(lang))})}}
       }else if(calc.id=="mess"&&i==2&&values[1]=="0"){
        Text(t("Ішемії немає — 0 год","No ischemia — 0 h"),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)
-      }else if(calc.id in setOf("DASH","QuickDASH","lefs")){
+      }else if(functional){
        FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp)){f.choices.forEach{choice->OrthoChoiceChip(selected=values[i]==choice.value,onClick={set(choice.value)},label={Text(choice.name.get(lang))})}
         if(values[i].isNotBlank()&&values[i]!="skip")Text(selectedResponse(calc.id,i,values[i],lang),style=MaterialTheme.typography.bodySmall,color=colors.primary)}
       }else if(calc.id=="caprini"){
@@ -422,7 +426,7 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
       if(calc.id=="lrinec"&&validity[i])Text(t("Бал цього показника: ","Points for this value: ")+labPoints(i,values[i].replace(',' , '.').toDouble()),style=MaterialTheme.typography.labelLarge,color=colors.primary)
      }
     }
-    if(calc.id in setOf("DASH","QuickDASH","lefs"))item{Text(t("Враховано відповідей: ","Responses counted: ")+values.count{it.isNotBlank()&&it!="skip"}+" / "+calc.fields.size,style=MaterialTheme.typography.bodyMedium,color=colors.primary)}
+    if(functional)item{Text(t("Враховано відповідей: ","Responses counted: ")+values.count{it.isNotBlank()&&it!="skip"}+" / "+calc.fields.size,style=MaterialTheme.typography.bodyMedium,color=colors.primary)}
     item{Surface(color=if(result!=null)colors.primaryContainer else colors.surfaceVariant,shape=RoundedCornerShape(18.dp),contentColor=colors.onSurface){Column(Modifier.fillMaxWidth().padding(16.dp),verticalArrangement=Arrangement.spacedBy(7.dp)){
      Text(t("Результат","Result"),style=MaterialTheme.typography.titleMedium)
      if(result!=null){Text(result.substringBefore("\n"),style=MaterialTheme.typography.headlineSmall,color=colors.primary);val extra=result.substringAfter("\n","");if(extra.isNotBlank())Text(extra,style=MaterialTheme.typography.bodyMedium);val meaning=resultMeaning(calc.id,values,lang);if(meaning.isNotBlank())Text(meaning,style=MaterialTheme.typography.bodyMedium,color=if(calc.id=="traction"&&values[2].replace(',' , '.').toDoubleOrNull()?.let{ClinicalMath.tractionReference(d(values,1))>it}==true)colors.error else colors.onSurface)}
