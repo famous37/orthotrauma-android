@@ -17,7 +17,7 @@ globalThis.MedicationReader=(()=>{
   const {drugs,protocols,figures}=globalThis.medCatalog;
   const uk=language==='uk',t=(u,e)=>uk?u:e,L=x=>x[uk?0:1];
   const [type='',id='',via='']=route.split('/'),tools=RxTools(t,via);
-  const f=n=>new Intl.NumberFormat(uk?'uk-UA':'en-GB',{maximumFractionDigits:6,useGrouping:false}).format(n);
+  const f=n=>new Intl.NumberFormat(uk?'uk-UA':'en-GB',{maximumFractionDigits:n>0&&n<.0001?15:6,useGrouping:false}).format(n);
   const root=E('div',null,'rx');
   host.replaceChildren(root);
   const back=(target,label)=>target===null?btn('← '+label,exit,'rx-back'):go('← '+label,target,'rx-back');
@@ -106,25 +106,36 @@ globalThis.MedicationReader=(()=>{
    a.steps.forEach(s=>list.append(E('li',L(s))));root.append(list);
    if(figures[a.id])root.append(diagram(figures[a.id]));
    if(a.drugs.length){
-    root.append(h2(t('Препарати й дози','Drugs and doses')));
+    root.append(h2(t('Пов’язані схеми','Related regimens')),muted(t('Перевірте показання кожної схеми. Це окремі варіанти, не перелік одночасних призначень.','Check each indication. These are separate options, not a list of concurrent orders.')));
     for(const key of a.drugs){
      const d=drugs.find(x=>x.id===key);
-     if(d)root.append(row(L(d.name),'d/'+key+'/'+a.id));
+     if(d){
+      const choices=d.doses.filter(q=>q.protocols?.includes(a.id));
+      root.append(row(L(d.name),'d/'+key+'/'+a.id,choices.length===1?L(choices[0].for):null));
+     }
     }
    }
    root.append(sources(a.refs));
   }
   function drug(d){
-   const previous=protocols.find(a=>a.id===via);
+   const previous=protocols.find(a=>a.id===via&&a.drugs.includes(id));
+   const doses=previous?d.doses.filter(q=>q.protocols?.includes(via)):d.doses;
    const head=add(E('div',null,'rx-line'),previous?back('p/'+via,t('До протоколу','Back to protocol')):back('',drugTab),pin('d/'+id,L(d.name)));
-   add(root,head,h1(L(d.name)),p(L(d.use)),muted(L(d.forms)),
+   add(root,head,h1(L(d.name)),previous&&muted(L(previous.title)),p(L(d.use)),muted(L(d.forms)),
      warn(L(d.avoid)),block(h2(t('Нирки й печінка','Kidney and liver')),p(L(d.organ)),h2(t('Контроль','Monitoring')),p(L(d.watch))));
    const routes={IV:'в/в',IM:'в/м',SC:'п/ш',PO:'перорально',IN:'інтраназально',Local:'місцево',Perineural:'периневрально',IO:'внутрішньокістково',SL:'під язик',PR:'ректально',ID:'внутрішньошкірно',IA:'внутрішньосуглобово',Topical:'місцево',TD:'трансдермально'};
    const ages={adult:t('Дорослі','Adults'),child:t('Діти','Children'),neonate:t('Новонароджені','Neonates'),infant:t('Немовлята','Infants'),all:t('За показанням','By indication')};
    root.append(h2(t('Дози за показаннями','Doses by indication')));
    let patient=null;
-   const controls=[];
-   if(d.doses.some(q=>q.calc)){
+   const controls=[],panels=[];
+   const fits=(q,p)=>{
+    if(!p)return true;
+    if(q.age==='all'&&!q.calc&&id==='paracetamol'&&p.kg<=50)return false;
+    if(p.months<(previous?.minMonths??0)||p.months>=(previous?.maxMonths??1560))return false;
+    if(q.calc)return M.eligible(q.calc,p);
+    return q.age==='all'||(q.age==='adult'?p.months>=216:q.age==='neonate'?p.days!=null:q.age==='infant'?p.months<12:p.months<216);
+   };
+   if(doses.some(q=>q.calc)){
     const grid=add(E('div',null,'rx-fields'),input('scale',t('Вік у','Age in'),{days:t('днях · 0–27','days · 0–27'),months:t('місяцях · 1–215','months · 1–215'),years:t('роках · від 1','years · from 1')}),input('age',t('Повний вік','Completed age')),input('kg',t('Маса, кг','Weight, kg')));
     if(id==='pcc')grid.append(input('inr',t('МНВ до введення','Pre-treatment INR')));
     if(id==='apixaban')grid.append(input('day',t('День лікування апіксабаном','Apixaban treatment day')));
@@ -134,51 +145,62 @@ globalThis.MedicationReader=(()=>{
     const refresh=()=>{
      const data=Object.fromEntries(new FormData(form));
      patient=M.patient(data.kg,data.age,data.scale,data.inr,data.day);
-     const ok=patient&&controls.some(x=>M.eligible(x.calc,patient));
+     const ok=patient&&controls.some(x=>fits(x.q,patient));
+     for(const {q,panel} of panels)panel.hidden=!fits(q,patient);
      note.textContent=ok?t('Оберіть відповідне показання нижче. Звірте протипоказання та функцію органів.','Select the matching indication below. Check contraindications and organ function.'):
        patient?t('Немає автоматичної схеми для цього віку й маси. Не екстраполюйте інші дози.','No automated regimen for this age and weight. Do not extrapolate.'):
        t('Перевірте вік і масу. До 1 місяця автоматичний розрахунок обмежений першими 28 днями.','Enter a valid age and weight. Before one month, calculations are limited to the first 28 days.');
      for(const x of controls){
-      x.box.hidden=!M.eligible(x.calc,patient);
+      x.box.hidden=!patient||!fits(x.q,patient);
+      if(x.rate)x.rate.value='';
       x.tick.checked=false;x.run.disabled=true;x.result.replaceChildren();
-      x.confirm.textContent=patient?.days!=null?t('Доношений новонароджений. Перевірено вік, показання та обмеження.','Term newborn. Age, indication and restrictions verified.'):
-       t('Звірено показання, вік, масу, функцію органів та обмеження схеми.','Indication, age, weight, organ function and regimen restrictions verified.');
+      x.confirm.textContent=(patient?f(patient.kg)+t(' кг · ',' kg · ')+data.age+' '+({days:t('дн.','d'),months:t('міс.','mo'),years:t('р.','yr')})[data.scale]+' · ':'')+(patient?.days!=null?t('Доношений новонароджений. Перевірено вік, показання та обмеження.','Term newborn. Age, indication and restrictions verified.'):
+       t('Звірено показання, вік, масу, функцію органів та обмеження схеми.','Indication, age, weight, organ function and regimen restrictions verified.'));
      }
     };
     form.oninput=e=>{if(e.target.name==='scale')form.elements.namedItem('age').value='';refresh()};
     root.append(block(add(E('div',null,'rx-line'),h2(t('Розрахунок за масою','Weight-based calculation')),reset),form,note));
    }
-   for(const q of d.doses){
+   for(const q of doses){
     const route=uk?q.route.split('/').map(r=>routes[r]||r).join(' / '):q.route;
     const panel=block(E('small',[ages[q.age],route].join(' · '),'rx-kicker'),h2(L(q.for)),p(L(q.dose)));
+    panels.push({panel,q});
     if(q.calc){
      const c=q.calc;
+     const rateLabel=c.perMax?input('prescribed',t('Призначена початкова доза, ','Prescribed initial dose, ')+(c.unit==='mcg'?t('мкг/кг','mcg/kg'):t('мг/кг','mg/kg'))):null;
+     const rate=rateLabel?.lastChild;
      const unit=c.unit==='units'?(id==='calcitonin'?t('ОД USP','USP units'):t('МО','IU')):(uk?{units:'ОД',mg:'мг',mcg:'мкг',mL:'мл'}:{units:'units'})[c.unit]||c.unit;
      const tick=E('input');tick.type='checkbox';
      const confirm=E('span');
      const result=E('output');result.setAttribute('aria-live','polite');
      const run=btn(t('Розрахувати дозу','Calculate dose'),()=>{
-      const dose=M.dose(c,patient,tick.checked);
-      if(!dose)return;
+      const dose=M.dose(c,patient,tick.checked,rate?.value);
+      if(!dose){
+       result.replaceChildren(warn(t('Звірте призначену дозу з межами схеми.','Check the prescribed dose against this regimen.')));
+       return;
+      }
       const component=c.component?' · '+L(c.component):'';
       const equation=c.bands?f(patient.kg)+t(' кг · за таблицею',' kg · weight band')+(dose.interval?t(' · кожні ',' · every ')+dose.interval+t(' год',' h'):''):
-       f(patient.kg)+' × '+f(c.per)+' '+unit+t('/кг','/kg');
+       f(patient.kg)+' × '+f(dose.per)+' '+unit+t('/кг','/kg');
       const volume=c.strength?' · '+f(dose.amount/c.strength)+t(' мл при ',' mL at ')+f(c.strength)+' '+unit+t('/мл','/mL'):'';
-      const prefix=c.ceiling?t('Верхня межа · ','Ceiling · '):'';
+      const prefix=c.ceiling?t('Верхня межа · ','Ceiling · '):c.initial?t('Початкова доза · ','Initial dose · '):'';
       const amount=f(dose.amount)+' '+unit;
-      result.replaceChildren(E('strong',prefix+amount+component+' · '+route+volume),
-       E('small',equation+(dose.capped?t(' · застосовано максимальну дозу',' · capped at maximum'):'')+
-       (!c.bands&&c.cap==null?t(' · окрему верхню межу не задано',' · no separate cap applied'):'') ));
+      result.replaceChildren(E('strong',prefix+amount+' · '+route+volume+component),E('small',L(d.name)),
+       E('small',equation+(c.roundToTenth?t(' · округлено до 0,1 мг',' · rounded to 0.1 mg'):'')+(dose.capped?t(' · застосовано максимальну дозу',' · capped at maximum'):'')+
+       (!c.bands&&c.cap==null&&!c.totalPer&&!c.ceiling?t(' · окрему верхню межу не задано',' · no separate cap applied'):'') ));
+      if(dose.maintenance)result.append(E('small',t('Далі інфузія · ','Then infuse · ')+f(dose.maintenance)+t(' мг/год',' mg/h')));
+      if(c.infusionPerMinute)result.append(E('small',t('Інфузія · ','Infusion · ')+f(patient.kg*c.infusionPerMinute)+t(' мл/хв. Загальна межа з болюсами · ',' mL/min. Total limit including boluses · ')+f(patient.kg*c.totalPer)+t(' мл',' mL')));
+      result.scrollIntoView({block:'nearest'});
      },'rx-primary');
+     if(rate)rate.oninput=()=>{tick.checked=false;run.disabled=true;result.replaceChildren()};
      tick.onchange=()=>{run.disabled=!tick.checked;result.replaceChildren()};
-     const box=add(E('div'),add(E('label',null,'rx-confirm'),tick,confirm),run,result);
+     const box=add(E('div'),rateLabel,add(E('label',null,'rx-confirm'),tick,confirm),run,result);
      box.hidden=true;run.disabled=true;
-     controls.push({calc:c,box,tick,run,confirm,result});panel.append(box);
+     controls.push({q,box,tick,run,confirm,result,rate});panel.append(box);
     }
-    if(!q.calc && /\/kg/.test(q.dose[1])){
-     const key=/\/kg\/day|\/kg PER DAY/.test(q.dose[1])?'daily':/mcg\/kg\/min/.test(q.dose[1])?'infusion':'single';
-     const units=/mcg\/kg/.test(q.dose[1])?'/mcg':/units\/kg|IU\/kg/.test(q.dose[1])?'/units':'';
-     if(!/mL\/kg/.test(q.dose[1])||/mg\/kg/.test(q.dose[1]))panel.append(row(t('Розрахунок за призначенням','Calculate from prescription'),'t/'+key+(key==='single'?units:''),tools.find(a=>a[0]===key)[1]));
+    if(q.manual){
+     const tool=tools.find(a=>a[0]===q.manual.split('/')[0]);
+     panel.append(row(t('Розрахунок за призначенням','Calculate from prescription'),'t/'+q.manual,tool[1]));
     }
     const source=E('a',t('Джерело ','Source ')+(q.ref+1),'rx-ref');
     source.href=d.refs[q.ref][1];source.rel='noopener noreferrer';if(!window.rxNative)source.target='_blank';
@@ -186,7 +208,8 @@ globalThis.MedicationReader=(()=>{
    }
    const related={lidocaine:'local',enoxaparin:'renal',cefazolin:'redose',clindamycin:'redose',rivaroxaban:'xa',edoxaban:'xa',apixaban:'xa',
     oxycodone:'mme',morphine:'mme',hydromorphone:'mme',dexamethasone:'steroid',methylprednisolone:'steroid',prednisolone:'steroid',hydrocortisone:'steroid'}[id];
-   if(related)root.append(row(tools.find(x=>x[0]===related)[1],'t/'+related));
+   if(previous)root.append(row(t('Повна картка препарату','Full drug monograph'),'d/'+id));
+   if(related&&(!previous||['surgical-prophylaxis','vte'].includes(via)))root.append(row(tools.find(x=>x[0]===related)[1],'t/'+related));
    root.append(sources(d.refs));
    const links=protocols.filter(x=>x.drugs.includes(id));
    if(links.length)add(root,h2(protoTab),...links.map(x=>row(L(x.title),'p/'+x.id)));

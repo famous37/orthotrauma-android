@@ -550,8 +550,7 @@ internal fun OfflineReader(
                 }
                 val medicationProtocol = when (entry.key.removePrefix("article:")) {
                     "open-fracture", "septic-joint", "crush", "nsti", "fri" -> entry.key.removePrefix("article:")
-                    "polytrauma", "pelvis" -> "haemorrhage"
-                    "dislocations" -> "sedation"
+                    "polytrauma", "pelvis", "limb-arterial-injury" -> "haemorrhage"
                     "child-supracondylar-fracture" -> "paediatric-analgesia"
                     "ankle-fracture", "femoral-neck", "trochanteric-fracture" -> "vte"
                     else -> "multimodal-analgesia"

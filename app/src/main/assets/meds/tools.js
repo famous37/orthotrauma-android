@@ -8,12 +8,12 @@ globalThis.RxTools=(t,via)=>{
  const max=['max',t('Дозволений максимум за раз, мг','Prescribed ceiling per dose, mg')],conc=['conc',t('Концентрація, мг/мл · необов’язково','Strength, mg/mL · optional')];
  const vol=['final',t('Кінцевий об’єм, мл','Final volume, mL')];
  const show=(x,n)=>x+' '+n;
- const dose=(r,f)=>r.excess?t('Розрахунок перевищує разову межу. Перевірте призначення.','Above the single-dose ceiling. Recheck the prescription.'):
+ const dose=(r,f)=>r.excess?t('Перевищено разову або добову межу. Перевірте призначення.','The single or daily limit is exceeded. Recheck the prescription.'):
   [show(f(r.amount),r.daily?unit:single)+t(' за раз',' per dose'),r.volume?show(f(r.volume),ml):'',r.daily?show(f(r.daily),unit)+t('/добу','/day'):''].filter(Boolean).join(' · ');
  return [
  ['single',t('Разова доза за масою','Single weight-based dose'),caution,[kg,['rate',t('За раз, ','Per dose, ')+single+t('/кг','/kg')],['max',t('Максимум за раз, ','Single-dose limit, ')+single],['conc',t('Концентрація, ','Strength, ')+single+t('/мл · необов’язково','/mL · optional')]],dose,
   t('Маса × норма на кг. Для об’єму поділіть дозу на концентрацію.','Weight × dose per kg. Divide by concentration to obtain volume.')],
- ['daily',t('Добова доза в дітей','Paediatric daily dose'),caution,[kg,['rate',t('Призначено, мг/кг/добу','Prescribed mg/kg/day')],['parts',t('Кількість рівних доз за 24 год','Equal doses per 24 h')],max,conc],dose,
+ ['daily',t('Добова доза в дітей','Paediatric daily dose'),caution,[kg,['rate',t('Призначено, мг/кг/добу','Prescribed mg/kg/day')],['parts',t('Кількість рівних доз за 24 год','Equal doses per 24 h')],max,['dayMax',t('Максимум за 24 год, мг','Limit per 24 h, mg')],conc],dose,
   t('Маса × добова норма ÷ кількість доз. Звірте також максимальну добову дозу.','Weight × daily rate ÷ dose count. Also check the daily ceiling.')],
  ['renal',t('Кліренс і доза еноксапарину','Clearance and enoxaparin dose'),
   t('Профілактика після ендопротезування коліна або кульшового суглоба в дорослих за інструкцією США. Тільки стабільний креатинін. При ГУН, крайніх значеннях маси, ампутації чи діалізі потрібна окрема оцінка.','US prophylaxis regimen after adult knee or hip replacement. Stable creatinine only. Seek individual assessment for AKI, extreme weight, amputation or dialysis.'),
@@ -46,11 +46,11 @@ globalThis.RxTools=(t,via)=>{
   t('Від початку введення, якщо операція ще триває. Цефазолін через 4 год, кліндаміцин через 6 год.','Count from administration start if surgery continues. Cefazolin at 4 h and clindamycin at 6 h.'),
   [['Stanford · Table 2','https://med.stanford.edu/content/dam/sm/bugsanddrugs/documents/clinicalpathways/SHC-Surgical-Prophylaxis-ABX-Guideline.pdf'],['ASHP','https://doi.org/10.2146/ajhp120568']]],
  ['xa',t('Перерва в прийомі інгібіторів Xa','Factor Xa inhibitor interruption'),
-  t('Апіксабан, ривароксабан або едоксабан. Планова операція в дорослого, CrCl ≥30 мл/хв. Виключено невідкладні втручання, нейроаксіальну анестезію та глибокі блокади.','Apixaban, rivaroxaban or edoxaban. Elective surgery in adults, CrCl ≥30 mL/min. Excludes emergencies, neuraxial procedures and deep blocks.'),
-  [['risk',t('Ризик кровотечі','Bleeding risk'),{moderate:t('Низький або помірний','Low or moderate'),high:t('Високий','High')}],['elapsed',t('Годин від останньої дози','Hours since last dose')]],
+  t('Апіксабан, ривароксабан або едоксабан. Перерва в постійній терапії перед плановою операцією в дорослого, CrCl ≥30 мл/хв. Помірний ризик оцінюйте окремо. Для апіксабану за інструкцією США при помірному ризику перерва ≥48 год. Виключено невідкладні втручання, нейроаксіальну анестезію та глибокі блокади.','Apixaban, rivaroxaban or edoxaban. Interruption of chronic therapy for elective adult surgery, CrCl ≥30 mL/min. Assess moderate risk separately. The US apixaban label requires ≥48 h for moderate risk. Excludes emergencies, neuraxial procedures and deep blocks.'),
+  [['risk',t('Ризик кровотечі','Bleeding risk'),{low:t('Низький','Low'),high:t('Високий','High')}],['elapsed',t('Годин від останньої дози','Hours since last dose')]],
   (r,f)=>r.min+'–'+r.max+t(' год. До нижньої межі ще ',' h. Time to lower bound ')+f(r.short)+t(' год',' h'),
   t('Орієнтир для планування. Рішення приймає операційна команда. Відновлення після гемостазу, зазвичай через 1–3 доби, не раніше 24 год.','Planning estimate only. Surgical team decides. Resume after haemostasis, usually at 1–3 days and never before 24 h.'),
-  [['ACC 2024','https://www.acc.org/Latest-in-Cardiology/ten-points-to-remember/2024/08/15/15/36/perioperative-management-of']]],
+  [['Eliquis · §2.4','https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0'],['ACC 2024','https://www.acc.org/Latest-in-Cardiology/ten-points-to-remember/2024/08/15/15/36/perioperative-management-of']]],
  ['steroid',t('Еквіваленти глюкокортикоїдів','Glucocorticoid equivalence'),
   t('Орієнтовна системна протизапальна активність. Виключено місцеве, депо- та внутрішньосуглобове введення.','Approximate systemic anti-inflammatory potency. Excludes topical, depot and intra-articular use.'),
   [['from',t('Початковий препарат','From'),steroids],amount,['to',t('Еквівалент','To'),steroids]],

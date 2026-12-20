@@ -28,16 +28,20 @@ globalThis.RxMath=(()=>{
    p.months>=c.minMonths && p.months<c.maxMonths && p.kg>=c.minKg && p.kg<=c.maxKg &&
    (p.days===null||c.neonatal===true&&p.days>=(c.minDays??0)&&p.days<=(c.maxDays??27));
  }
- function dose(c,p,confirmed){
+ function dose(c,p,confirmed,rate){
   if(!confirmed||!eligible(c,p))return null;
   if(c.bands){
    const b=c.bands.find(([lo,hi])=>p.kg>=lo&&p.kg<=hi);
    const amount=b.length===4&&p.day>7?b[3]:b[2];
-   const interval=c.interval|| (c.unit==='mg'&&c.minMonths===6?(p.kg<30?12:24):0);
+   const interval=c.intervals?c.intervals[c.bands.indexOf(b)]:c.interval;
    return {amount,unit:c.unit,interval};
   }
-  const raw=c.per*p.kg, amount=Math.min(raw,c.cap??Infinity);
-  return {amount,capped:amount<raw,unit:c.unit};
+  const per=c.perMax?num(rate,c.per,c.perMax,3):c.per;
+  if(per==null)return null;
+  const raw=per*p.kg, limited=Math.min(raw,c.cap??Infinity);
+  const amount=c.roundToTenth?Math.round((limited+Number.EPSILON)*10)/10:limited;
+  const maintenance=c.maintenancePerHour?Math.min(c.maintenanceLimit,c.maintenancePerHour*p.kg):null;
+  return {amount,per,capped:limited<raw,unit:c.unit,maintenance};
  }
  function time(start,hours){
   if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(start)||!Number.isInteger(hours))return null;
@@ -62,14 +66,18 @@ globalThis.RxMath=(()=>{
      const max=val('max');
      if(raw>max+1e-10)return {excess:true};
      const result={amount:raw};
-     if(id==='daily')result.daily=raw*n;
+     if(id==='daily'){
+      result.daily=raw*n;
+      if(result.daily>val('dayMax')+1e-10)return {excess:true};
+     }
      if(String(v.conc??'').trim())result.volume=raw/val('conc');
      return result;
     }
     case 'renal':{
      const cr=val('cr',.05,3000)*pick('unit',{mg:1,umol:1/88.4});
      if(cr<.1||cr>35)throw RangeError('cr');
-     const clearance=(140-val('age',18,120,0))*val('kg',25,250,3)*pick('sex',{m:1,f:.85})/(72*cr);
+     const raw=(140-val('age',18,120,0))*val('kg',25,250,3)*pick('sex',{m:1,f:.85})/(72*cr);
+     const clearance=Number(raw.toFixed(10));
      return {clearance,band:clearance<15?'specialist':clearance<30?'severe':'standard'};
     }
     case 'local':{
@@ -91,7 +99,7 @@ globalThis.RxMath=(()=>{
      return result?{...result,interval}:null;
     }
     case 'xa':{
-     const min=pick('risk',{moderate:30,high:60});
+     const min=pick('risk',{low:30,high:60});
      const elapsed=val('elapsed',0,720,2);
      return {short:Math.max(0,min-elapsed),min,max:min===30?36:68};
     }

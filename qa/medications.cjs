@@ -24,7 +24,10 @@ for(const d of [...drugs,...protocols]){
 for(const p of protocols){
  for(const pair of [p.title,p.scope,p.alert,...p.steps])textPair(pair);
  assert.ok(p.steps.length>=4);
- for(const id of p.drugs)assert.ok(ids.has(id),id);
+ for(const id of p.drugs){
+  assert.ok(ids.has(id),id);
+  assert.ok(drugs.find(d=>d.id===id).doses.some(q=>q.protocols?.includes(p.id)),p.id+'/'+id);
+ }
 }
 const guides=require('../app/src/main/assets/library.json').articles;
 for(const a of guides)assert.ok(routes.has(articleLinks[a.id]),a.id);
@@ -42,7 +45,10 @@ for(const drug of drugs){
   textPair(q.dose);textPair(q.for);
   assert.ok(Number.isInteger(q.ref)&&drug.refs[q.ref]&&q.route,drug.id);
   assert.ok(['neonate','infant','child','adult','all'].includes(q.age));
-  const c=q.calc;if(!c)continue;
+  const c=q.calc;
+  if(q.dose[1].includes('/kg'))assert.ok(c||q.manual,drug.id);
+  if(q.manual)assert.ok(RxTools(()=>'',null).some(a=>a[0]===q.manual.split('/')[0]));
+  if(!c)continue;
   rules++;
   assert.ok(['mg','mcg','mL','units'].includes(c.unit));
   assert.ok(c.minKg>0&&c.maxKg>=c.minKg&&c.maxMonths>c.minMonths);
@@ -52,6 +58,7 @@ for(const drug of drugs){
   if(c.component)textPair(c.component);
   const numbers=(q.dose[1].match(/\d+(?:\.\d+)?/g)||[]).map(Number);
   if(!c.bands)assert.ok(numbers.includes(c.per),drug.id);
+  if(c.perMax)assert.ok(numbers.includes(c.perMax),drug.id);
   const p={kg:c.minKg,months:c.minMonths,days:c.minMonths?null:0,inr:[2,4,7][c.inrBand],day:1};
   assert.equal(dose(c,p,false),null);
   for(const bad of [{months:c.maxMonths},{months:c.minMonths-1},{kg:c.minKg-.001},{kg:c.maxKg+.001}]){
@@ -59,7 +66,7 @@ for(const drug of drugs){
   }
   for(const [lo,hi,value,next] of c.bands||[[c.minKg,c.maxKg]]){
    for(const kg of [lo,hi])for(const day of [1,7,8]){
-    const got=dose(c,{...p,kg,day},true);
+    const got=dose(c,{...p,kg,day},true,c.per);
     assert.ok(got,drug.id);
     const expected=c.bands?(day>7&&next?next:value):Math.min(c.cap??Infinity,c.per*kg);
     assert.ok(Math.abs(got.amount-expected)<1e-8,drug.id);
@@ -69,6 +76,26 @@ for(const drug of drugs){
   }
  }
 }
+const linked=(p,d)=>drugs.find(x=>x.id===d).doses.filter(x=>x.protocols?.includes(p));
+assert.deepEqual(linked('sedation','ketamine').map(q=>q.route),['IV']);
+assert.deepEqual(linked('opioid-overdose','naloxone').map(q=>q.route),['IN']);
+assert.deepEqual(protocols.find(x=>x.id==='last').drugs,['lipid-emulsion']);
+assert.deepEqual(protocols.find(x=>x.id==='reversal').drugs,['vitamin-k','pcc','idarucizumab']);
+for(const d of protocols.find(x=>x.id==='vte').drugs){
+ const z=linked('vte',d);
+ assert.ok(z.length===1&&z[0].age==='adult'&&!z[0].calc);
+}
+assert.equal(articleLinks.dislocations,'multimodal-analgesia');
+assert.equal(articleLinks['limb-arterial-injury'],'haemorrhage');
+const k=linked('sedation','ketamine')[0].calc,p=patient(24,8,'years');
+for(const rate of [undefined,0.9,1.51,4])assert.equal(dose(k,p,true,rate),null);
+assert.equal(dose(k,p,true,'1,5').amount,36);
+const txa=drugs.find(d=>d.id==='tranexamic-acid').doses[1].calc;
+assert.equal(dose(txa,p,true).maintenance,48);
+assert.equal(dose(txa,patient(70,15,'years'),true).maintenance,125);
+const nal=linked('paediatric-analgesia','naloxone')[0].calc;
+assert.equal(dose(nal,p,true,5).amount,100);
+assert.equal(dose(nal,p,true,10),null);
 const one=(id,index,p)=>dose(drugs.find(x=>x.id===id).doses[index].calc,p,true)?.amount;
 assert.equal(patient('3,5','28','days'),null);
 assert.equal(patient('50','0','days'),null);
@@ -86,12 +113,21 @@ assert.equal(one('pcc',1,patient(70,75,'years',6)),2450);
 assert.equal(one('pcc',2,patient(120,75,'years',6.1)),5000);
 assert.equal(one('apixaban',2,patient(5,2,'months',null,7)),1);
 assert.equal(one('apixaban',2,patient(5,2,'months',null,8)),.5);
+assert.equal(one('fondaparinux',1,patient('17,7',5,'years')),1.8);
+const riv=drugs.find(x=>x.id==='rivaroxaban').doses[2].calc;
+for(const [kg,interval] of [[12,12],[29.9,12],[30,24],[50,24]])assert.equal(dose(riv,patient(kg,10,'years'),true).interval,interval);
 assert.equal(one('rivaroxaban',1,patient(9.95,7,'months')),undefined);
 assert.equal(one('rivaroxaban',1,patient(5,4,'months')),undefined);
 assert.deepEqual(compute('single',{kg:'12,5',rate:10,max:400,conc:25}),{amount:125,volume:5});
-assert.deepEqual(compute('daily',{kg:20,rate:45,max:500,parts:3}),{amount:300,daily:900});
+assert.deepEqual(compute('daily',{kg:20,rate:45,max:500,dayMax:900,parts:3}),{amount:300,daily:900});
+assert.ok(compute('daily',{kg:20,rate:45,max:500,dayMax:800,parts:3}).excess);
 assert.ok(compute('single',{kg:50,rate:15,max:600}).excess);
 assert.equal(compute('daily',{kg:10,rate:25,parts:1.5,max:500}),null);
+for(const [cr,clearance,band] of [[262.99,30,'standard'],[525.98,15,'severe']]){
+ const result=compute('renal',{age:21,kg:54,unit:'umol',sex:'m',cr});
+ assert.equal(result.clearance,clearance);assert.equal(result.band,band);
+}
+assert.equal(compute('xa',{risk:'moderate',elapsed:34}),null);
 assert.equal(compute('renal',{age:80,sex:'m',kg:60,unit:'umol',cr:120}).clearance.toFixed(0),'37');
 assert.equal(compute('renal',{age:80,sex:'f',kg:50,unit:'mg',cr:2}).band,'severe');
 assert.equal(compute('local',{kg:80,pct:1,used:100}).volume,20);

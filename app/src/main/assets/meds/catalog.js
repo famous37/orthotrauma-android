@@ -60,7 +60,10 @@ globalThis.medCatalog={
       "unit": "mg",
       "term": true,
       "neonatal": true
-     }
+     },
+     "protocols": [
+      "paediatric-analgesia"
+     ]
     },
     {
      "for": [
@@ -82,7 +85,10 @@ globalThis.medCatalog={
       "minMonths": 1,
       "maxMonths": 216,
       "unit": "mg"
-     }
+     },
+     "protocols": [
+      "paediatric-analgesia"
+     ]
     },
     {
      "for": [
@@ -95,7 +101,10 @@ globalThis.medCatalog={
       "1 г 3–4 рази на добу за потреби, максимум 4 г/добу.",
       "1 g 3–4 times daily as needed, maximum 4 g/day."
      ],
-     "ref": 1
+     "ref": 1,
+     "protocols": [
+      "multimodal-analgesia"
+     ]
     },
     {
      "for": [
@@ -143,7 +152,10 @@ globalThis.medCatalog={
       "maxMonths": 1560,
       "unit": "mg",
       "strength": 10
-     }
+     },
+     "protocols": [
+      "multimodal-analgesia"
+     ]
     },
     {
      "for": [
@@ -166,7 +178,10 @@ globalThis.medCatalog={
       "maxMonths": 1560,
       "unit": "mg",
       "strength": 10
-     }
+     },
+     "protocols": [
+      "multimodal-analgesia"
+     ]
     },
     {
      "for": [
@@ -179,7 +194,10 @@ globalThis.medCatalog={
       "1 г за ≥15 хв. До 4 г/добу, при ризику гепатотоксичності до 3 г/добу.",
       "1 g over ≥15 min. Limit 4 g/day or 3 g/day with hepatotoxicity risk factors."
      ],
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "multimodal-analgesia"
+     ]
     }
    ]
   },
@@ -232,7 +250,10 @@ globalThis.medCatalog={
       "400 мг кожні 4–6 год за потреби найкоротшим курсом. За цією схемою не більше 2400 мг/добу.",
       "400 mg every 4–6 h as needed for the shortest course. This schedule gives at most 2400 mg/day."
      ],
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "multimodal-analgesia"
+     ]
     },
     {
      "for": [
@@ -254,7 +275,10 @@ globalThis.medCatalog={
       "minMonths": 4,
       "maxMonths": 216,
       "unit": "mg"
-     }
+     },
+     "protocols": [
+      "paediatric-analgesia"
+     ]
     }
    ]
   },
@@ -776,7 +800,10 @@ globalThis.medCatalog={
       "unit": "mg",
       "term": true,
       "neonatal": true
-     }
+     },
+     "protocols": [
+      "paediatric-analgesia"
+     ]
     },
     {
      "for": [
@@ -798,7 +825,10 @@ globalThis.medCatalog={
       "minMonths": 1,
       "maxMonths": 7,
       "unit": "mg"
-     }
+     },
+     "protocols": [
+      "paediatric-analgesia"
+     ]
     },
     {
      "for": [
@@ -824,7 +854,11 @@ globalThis.medCatalog={
        "одна частина, оцініть через 10 хв",
        "one increment, reassess in 10 min"
       ]
-     }
+     },
+     "protocols": [
+      "multimodal-analgesia",
+      "paediatric-analgesia"
+     ]
     }
    ]
   },
@@ -917,10 +951,15 @@ globalThis.medCatalog={
       "maxMonths": 216,
       "unit": "mcg",
       "component": [
-       "перша доза, лише 300 мкг/мл",
-       "first dose, 300 mcg/mL only"
-      ]
-     }
+       "об’єм на обидві ніздрі",
+       "total for both nostrils"
+      ],
+      "strength": 300,
+      "initial": true
+     },
+     "protocols": [
+      "paediatric-analgesia"
+     ]
     }
    ]
   },
@@ -1026,7 +1065,10 @@ globalThis.medCatalog={
       "5 мг, за потреби повторити один раз через 30 хв, сумарно до 10 мг. Це не інтервал подальших доз.",
       "5 mg, may repeat once after 30 min if needed, maximum total 10 mg. This interval is for one repeat only."
      ],
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "multimodal-analgesia"
+     ]
     },
     {
      "for": [
@@ -1039,7 +1081,10 @@ globalThis.medCatalog={
       "2,5 мг, за потреби повторити один раз через 30 хв, сумарно до 5 мг. Це не інтервал подальших доз.",
       "2.5 mg, may repeat once after 30 min if needed, maximum total 5 mg. This interval is for one repeat only."
      ],
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "multimodal-analgesia"
+     ]
     },
     {
      "for": [
@@ -1052,7 +1097,8 @@ globalThis.medCatalog={
       "0,05–0,1 мг/кг кожні 4 год за потреби, максимум 0,6 мг/кг/добу. Короткочасно під наглядом педіатра.",
       "0.05–0.1 mg/kg every 4 h as needed, maximum 0.6 mg/kg/day. Short use with paediatric supervision."
      ],
-     "ref": 2
+     "ref": 2,
+     "manual": "single"
     },
     {
      "for": [
@@ -1065,7 +1111,8 @@ globalThis.medCatalog={
       "0,1–0,2 мг/кг кожні 4 год за потреби, до 1,2 мг/кг/добу. Не перевищуйте відповідну дорослу дозу. Контроль педіатра.",
       "0.1–0.2 mg/kg every 4 h as needed, up to 1.2 mg/kg/day. Do not exceed the appropriate adult dose. Paediatric supervision."
      ],
-     "ref": 2
+     "ref": 2,
+     "manual": "single"
     }
    ]
   },
@@ -1176,7 +1223,8 @@ globalThis.medCatalog={
       "2–6 мкг/кг кожні 4–6 год за потреби. Не повторюйте через 30–60 хв. Перевірте одиниці й дихання перед кожною дозою.",
       "2–6 mcg/kg every 4–6 h if needed. Do not repeat after 30–60 min. Check units and ventilation before each dose."
      ],
-     "ref": 0
+     "ref": 0,
+     "manual": "single/mcg"
     }
    ]
   },
@@ -1502,7 +1550,10 @@ globalThis.medCatalog={
       "2 г негайно, далі кожні 8 год, усього 3 дози. За більшої маси дотримуйтеся локального протоколу травми.",
       "2 g immediately, then every 8 h for 3 doses in total. For higher weights use the local trauma protocol."
      ],
-     "ref": 1
+     "ref": 1,
+     "protocols": [
+      "open-fracture"
+     ]
     },
     {
      "age": "child",
@@ -1524,7 +1575,10 @@ globalThis.medCatalog={
       "maxKg": 100,
       "minMonths": 3,
       "maxMonths": 216
-     }
+     },
+     "protocols": [
+      "open-fracture"
+     ]
     },
     {
      "age": "adult",
@@ -1557,7 +1611,10 @@ globalThis.medCatalog={
        ]
       ],
       "interval": 0
-     }
+     },
+     "protocols": [
+      "surgical-prophylaxis"
+     ]
     },
     {
      "age": "child",
@@ -1592,7 +1649,8 @@ globalThis.medCatalog={
       "30 мг/кг протягом 60 хв до розрізу. За потреби повторіть через 4 год з неонатологом. Лише після підтвердження зрілості й функції нирок.",
       "30 mg/kg within 60 min before incision. If needed, redose at 4 h with neonatology. Confirm maturity and renal function first."
      ],
-     "ref": 3
+     "ref": 3,
+     "manual": "single"
     },
     {
      "age": "adult",
@@ -1605,7 +1663,12 @@ globalThis.medCatalog={
       "2 г кожні 8 год. Для глибокої інфекції з нестабільною гемодинамікою узгодьте початкову дозу з інфекціоністом.",
       "2 g every 8 h. Discuss initial dosing for deep infection with haemodynamic instability with infectious diseases."
      ],
-     "ref": 5
+     "ref": 5,
+     "protocols": [
+      "osteomyelitis",
+      "pji",
+      "septic-joint"
+     ]
     },
     {
      "age": "child",
@@ -1776,7 +1839,10 @@ globalThis.medCatalog={
       "2 г негайно за локальним протоколом. До повторення через 24 год перевірте, чи подальша профілактика показана.",
       "2 g immediately if indicated locally. Check whether further prophylaxis is warranted before any repeat at 24 h."
      ],
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "open-fracture"
+     ]
     },
     {
      "age": "child",
@@ -1885,7 +1951,8 @@ globalThis.medCatalog={
       "50–180 мг/кг ЗА ДОБУ в 4–6 рівних дозах. Діапазон залежить від тяжкості. Від 50 кг застосовуйте дорослу схему.",
       "50–180 mg/kg PER DAY in 4–6 equal doses according to severity. At ≥50 kg use the adult regimen."
      ],
-     "ref": 0
+     "ref": 0,
+     "manual": "daily"
     }
    ]
   },
@@ -1946,7 +2013,11 @@ globalThis.medCatalog={
       "2 г кожні 8 год короткою інфузією. Уточніть спектр і тривалість за посівами та вогнищем.",
       "2 g every 8 h by short infusion. Refine therapy and duration to culture results and source."
      ],
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "osteomyelitis",
+      "fri"
+     ]
     },
     {
      "age": "child",
@@ -1981,7 +2052,8 @@ globalThis.medCatalog={
       "50 мг/кг кожні 12 год при нормальній для віку функції нирок. Підтвердьте з неонатологом.",
       "50 mg/kg every 12 h with normal renal function for age. Confirm with neonatology."
      ],
-     "ref": 2
+     "ref": 2,
+     "manual": "single"
     }
    ]
   },
@@ -2178,7 +2250,8 @@ globalThis.medCatalog={
       "Максимум 30 мг/кг/добу у 2 рівних дозах кожні 12 год. За підозри на інвазивну інфекцію потрібна невідкладна оцінка в стаціонарі.",
       "Maximum 30 mg/kg/day in 2 equal doses every 12 h. Suspected invasive infection needs urgent hospital assessment."
      ],
-     "ref": 0
+     "ref": 0,
+     "manual": "daily"
     }
    ]
   },
@@ -2473,7 +2546,10 @@ globalThis.medCatalog={
        "піперациліну",
        "piperacillin"
       ]
-     }
+     },
+     "protocols": [
+      "open-fracture"
+     ]
     },
     {
      "age": "child",
@@ -2576,7 +2652,10 @@ globalThis.medCatalog={
       "900 мг негайно, далі кожні 8 год у межах 24 год профілактики.",
       "900 mg promptly and then every 8 h during 24 h of prophylaxis."
      ],
-     "ref": 1
+     "ref": 1,
+     "protocols": [
+      "open-fracture"
+     ]
     },
     {
      "age": "adult",
@@ -2589,7 +2668,10 @@ globalThis.medCatalog={
       "900 мг одноразово протягом 60 хв до розрізу. Якщо операція триває, повторіть через 6 год від початку дози за нормальної функції нирок.",
       "900 mg once within 60 min before incision. Redose after 6 h from dose initiation if surgery continues and renal function is normal."
      ],
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "surgical-prophylaxis"
+     ]
     },
     {
      "age": "child",
@@ -2624,7 +2706,10 @@ globalThis.medCatalog={
       "900 мг кожні 8 год у комбінації з іншими антибіотиками. Негайно залучіть хірурга.",
       "900 mg every 8 h with companion antibiotics. Involve surgery immediately."
      ],
-     "ref": 2
+     "ref": 2,
+     "protocols": [
+      "nsti"
+     ]
     },
     {
      "age": "child",
@@ -2816,7 +2901,8 @@ globalThis.medCatalog={
       "5 мг/кг одноразово перед операцією. Якщо фактична маса перевищує 120% ідеальної, потрібна скоригована маса. Не повторюйте рутинно.",
       "5 mg/kg once preoperatively. If actual weight exceeds 120% of ideal, use adjusted weight. No routine redosing."
      ],
-     "ref": 0
+     "ref": 0,
+     "manual": "single"
     },
     {
      "age": "child",
@@ -2829,7 +2915,8 @@ globalThis.medCatalog={
       "7 мг/кг кожні 24 год, максимум 1000 мг за раз, за нормальної функції нирок. Контролюйте концентрації з фармацевтом.",
       "7 mg/kg every 24 h, maximum 1000 mg per dose, for normal renal function. Monitor levels with pharmacy."
      ],
-     "ref": 2
+     "ref": 2,
+     "manual": "single"
     },
     {
      "age": "neonate",
@@ -2842,7 +2929,8 @@ globalThis.medCatalog={
       "4 мг/кг кожні 24 год за нормальної функції нирок. При асфіксії чи гіпоксично-ішемічній енцефалопатії потрібен довший інтервал. Контролюйте концентрації.",
       "4 mg/kg every 24 h with normal renal function. Asphyxia or hypoxic-ischaemic encephalopathy requires a longer interval. Monitor levels."
      ],
-     "ref": 3
+     "ref": 3,
+     "manual": "single"
     }
    ]
   },
@@ -2924,7 +3012,10 @@ globalThis.medCatalog={
       "maxKg": 80,
       "minMonths": 216,
       "maxMonths": 1560
-     }
+     },
+     "protocols": [
+      "surgical-prophylaxis"
+     ]
     },
     {
      "age": "adult",
@@ -2959,7 +3050,15 @@ globalThis.medCatalog={
       "15–20 мг/кг за фактичною масою кожні 8–12 год із раннім контролем AUC. У критичному стані розгляньте початкове навантаження 20–35 мг/кг, до 3000 мг, під інтенсивним моніторингом. Не вводьте дві початкові дози разом.",
       "15–20 mg/kg by actual weight every 8–12 h with early AUC monitoring. In critical illness consider an initial loading dose of 20–35 mg/kg, up to 3000 mg, with close monitoring. Do not stack two initial doses."
      ],
-     "ref": 4
+     "ref": 4,
+     "protocols": [
+      "osteomyelitis",
+      "fri",
+      "pji",
+      "septic-joint",
+      "nsti"
+     ],
+     "manual": "single"
     },
     {
      "age": "neonate",
@@ -2972,7 +3071,8 @@ globalThis.medCatalog={
       "До 29 тиж. включно — 10 мг/кг, 30–36 тиж. — 12,5 мг/кг, від 37 до <45 тиж. — 15 мг/кг кожні 12 год. Інтервал і наступні дози лише за функцією нирок і концентраціями.",
       "At ≤29 weeks use 10 mg/kg, at 30–36 weeks 12.5 mg/kg and at 37 to <45 weeks 15 mg/kg every 12 h. Verify interval and further doses against renal function and drug levels."
      ],
-     "ref": 5
+     "ref": 5,
+     "manual": "single"
     },
     {
      "age": "infant",
@@ -2985,7 +3085,8 @@ globalThis.medCatalog={
       "15 мг/кг кожні 8 год. Тільки при нормальній функції нирок і серця. Підтвердьте наступні дози за моніторингом концентрацій.",
       "15 mg/kg every 8 h. Only with normal renal and cardiac function. Confirm subsequent doses with therapeutic monitoring."
      ],
-     "ref": 1
+     "ref": 1,
+     "manual": "single"
     },
     {
      "age": "child",
@@ -3201,7 +3302,10 @@ globalThis.medCatalog={
       "600 мг кожні 12 год протягом 10–14 днів.",
       "600 mg every 12 h for 10–14 days."
      ],
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "nsti"
+     ]
     },
     {
      "age": "child",
@@ -3249,7 +3353,8 @@ globalThis.medCatalog={
       "10 мг/кг кожні 8 год. При народженні до 34 тижнів гестації й віці <7 днів починайте з інтервалу 12 год. Від 7 днів інтервал 8 год. Курс 10–14 днів.",
       "10 mg/kg every 8 h. If born before 34 weeks and aged <7 days, start every 12 h. From day 7 use the 8 h interval. Treat for 10–14 days."
      ],
-     "ref": 0
+     "ref": 0,
+     "manual": "single"
     },
     {
      "age": "neonate",
@@ -3335,7 +3440,10 @@ globalThis.medCatalog={
       "500–750 мг кожні 12 год протягом 4–8 тижнів за інструкцією. Для чутливої P. aeruginosa в UCSF застосовують 750 мг. За наявності імплантата курс визначають окремо.",
       "Label regimen 500–750 mg every 12 h for 4–8 weeks. UCSF uses 750 mg for susceptible P. aeruginosa. Implant infections require a separate duration plan."
      ],
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "fri"
+     ]
     },
     {
      "age": "child",
@@ -3501,7 +3609,11 @@ globalThis.medCatalog={
       "300 мг кожні 12 год. Курс залежить від санації, стану імплантата й препарату-партнера.",
       "300 mg every 12 h. Duration depends on debridement, implant management and companion agent."
      ],
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "fri",
+      "pji"
+     ]
     },
     {
      "age": "child",
@@ -3514,7 +3626,8 @@ globalThis.medCatalog={
       "10–20 мг/кг ЗА ДОБУ в 1–2 приймання, максимум 600 мг/добу. Схему підтверджує дитячий інфекціоніст.",
       "10–20 mg/kg PER DAY in 1–2 doses, maximum 600 mg/day. Confirm with paediatric infectious diseases."
      ],
-     "ref": 2
+     "ref": 2,
+     "manual": "daily"
     }
    ]
   },
@@ -3704,7 +3817,8 @@ globalThis.medCatalog={
       "До 12 років межа 3 мг/кг, інтервал щонайменше 4 год. У 12–17 років межа 4,5 мг/кг, до 200 мг за раз. Немовлятам потрібна окрема оцінка дитячого анестезіолога.",
       "Under 12 years, limit 3 mg/kg at intervals of at least 4 h. Ages 12–17, limit 4.5 mg/kg up to 200 mg per dose. Infants require individual paediatric anaesthesia review."
      ],
-     "ref": 1
+     "ref": 1,
+     "manual": "single"
     }
    ]
   },
@@ -3770,7 +3884,8 @@ globalThis.medCatalog={
       "0,5–2 мг/кг одноразово. При надмірній масі орієнтуйтеся на ідеальну масу. Схема не охоплює великі нервові блокади.",
       "0.5–2 mg/kg once. Base dosing on ideal weight if overweight. This schedule excludes major nerve blocks."
      ],
-     "ref": 1
+     "ref": 1,
+     "manual": "single"
     }
    ]
   },
@@ -3836,7 +3951,8 @@ globalThis.medCatalog={
       "1–1,5 мг/кг (0,5–0,75 мл/кг розчину 2 мг/мл). При надмірній масі розгляньте ідеальну масу. У тяжкохворих знизьте дозу.",
       "1–1.5 mg/kg (0.5–0.75 mL/kg of 2 mg/mL). Consider ideal weight if overweight. Reduce in severe illness."
      ],
-     "ref": 1
+     "ref": 1,
+     "manual": "single"
     }
    ]
   },
@@ -3898,7 +4014,8 @@ globalThis.medCatalog={
       "Інструкція наводить верхню межу 5–6 мг/кг залежно від клінічної оцінки. У віці до 3 років або масі до 13,6 кг застосовуйте концентрацію нижче 2%.",
       "Label ceiling 5–6 mg/kg depending on clinical assessment. In children under 3 years or below 13.6 kg use concentrations below 2%."
      ],
-     "ref": 0
+     "ref": 0,
+     "manual": "single"
     }
    ]
   },
@@ -3951,7 +4068,21 @@ globalThis.medCatalog={
       "1–1,5 мг/кг за 1–2 хв. За потреби додавайте 0,25–0,5 мг/кг кожні 10 хв. За потреби понад 2,5 мг/кг розгляньте припинення процедури. Сумарний максимум 4,5 мг/кг.",
       "1–1.5 mg/kg over 1–2 min. If needed give 0.25–0.5 mg/kg increments every 10 min. Consider stopping the procedure if more than 2.5 mg/kg is needed. Total maximum 4.5 mg/kg."
      ],
-     "ref": 0
+     "ref": 0,
+     "calc": {
+      "unit": "mg",
+      "per": 1,
+      "perMax": 1.5,
+      "cap": null,
+      "minMonths": 12,
+      "maxMonths": 216,
+      "minKg": 7,
+      "maxKg": 50,
+      "initial": true
+     },
+     "protocols": [
+      "sedation"
+     ]
     },
     {
      "for": [
@@ -3961,8 +4092,8 @@ globalThis.medCatalog={
      "age": "child",
      "route": "IM",
      "dose": [
-      "Спочатку 4 мг/кг. За недостатньої седації через 10 хв один раз додайте 2 мг/кг. Сумарний максимум 6 мг/кг.",
-      "Initially 4 mg/kg. If inadequate after 10 min, give one additional 2 mg/kg dose. Total maximum 6 mg/kg."
+      "Спочатку 4 мг/кг. За недостатньої седації через 10 хв один раз додайте 2 мг/кг. Сумарний максимум 6 мг/кг. Не вводьте цю дозу в/в.",
+      "Initially 4 mg/kg. If inadequate after 10 min, give one additional 2 mg/kg dose. Total maximum 6 mg/kg. Never use this dose intravenously."
      ],
      "ref": 0,
      "calc": {
@@ -3976,7 +4107,8 @@ globalThis.medCatalog={
       "component": [
        "Початкова доза",
        "Initial dose"
-      ]
+      ],
+      "initial": true
      }
     },
     {
@@ -3990,7 +4122,8 @@ globalThis.medCatalog={
       "За інструкцією 1–4,5 мг/кг за 60 с, звичайно 2 мг/кг. Дозу індивідуалізуйте за гемодинамікою. Для процедурної седації потрібна окрема схема.",
       "Label range 1–4.5 mg/kg over 60 s, usually 2 mg/kg. Individualise to haemodynamics. Procedural sedation requires a different regimen."
      ],
-     "ref": 1
+     "ref": 1,
+     "manual": "single"
     }
    ]
   },
@@ -4039,7 +4172,8 @@ globalThis.medCatalog={
       "2–2,5 мг/кг, титруйте до втрати свідомості з контролем дихальних шляхів.",
       "2–2.5 mg/kg titrated to induction with airway control."
      ],
-     "ref": 0
+     "ref": 0,
+     "manual": "single"
     },
     {
      "for": [
@@ -4052,7 +4186,8 @@ globalThis.medCatalog={
       "1–1,5 мг/кг, повільно титруйте за ефектом. Контролюйте гіпотензію.",
       "1–1.5 mg/kg titrated slowly to effect. Monitor for hypotension."
      ],
-     "ref": 0
+     "ref": 0,
+     "manual": "single"
     },
     {
      "for": [
@@ -4065,7 +4200,8 @@ globalThis.medCatalog={
       "2,5–3,5 мг/кг, титруйте до індукції. Не застосовуйте цю схему для седації дітей у відділенні інтенсивної терапії.",
       "2.5–3.5 mg/kg titrated to induction. Do not use this schedule for paediatric ICU sedation."
      ],
-     "ref": 0
+     "ref": 0,
+     "manual": "single"
     }
    ]
   },
@@ -4140,7 +4276,8 @@ globalThis.medCatalog={
       "Спочатку 0,05–0,1 мг/кг за 2–3 хв. Ще через 2–3 хв за потреби титруйте малими порціями. Сумарно до 0,6 мг/кг, звичайно до 6 мг.",
       "Initially 0.05–0.1 mg/kg over 2–3 min. After another 2–3 min titrate in small increments if needed. Total up to 0.6 mg/kg, usually no more than 6 mg."
      ],
-     "ref": 0
+     "ref": 0,
+     "manual": "single"
     },
     {
      "for": [
@@ -4153,7 +4290,8 @@ globalThis.medCatalog={
       "Спочатку 0,025–0,05 мг/кг за 2–3 хв. Ще через 2–3 хв за потреби титруйте малими порціями. Сумарно до 0,4 мг/кг, звичайно до 10 мг.",
       "Initially 0.025–0.05 mg/kg over 2–3 min. After another 2–3 min titrate in small increments if needed. Total up to 0.4 mg/kg, usually no more than 10 mg."
      ],
-     "ref": 0
+     "ref": 0,
+     "manual": "single"
     }
    ]
   },
@@ -4202,7 +4340,8 @@ globalThis.medCatalog={
       "Навантажувальна доза 1 мкг/кг за 10 хв, у віці понад 65 років 0,5 мкг/кг за 10 хв. Далі звичайно 0,6 мкг/кг/год, титруйте в межах 0,2–1 мкг/кг/год під час процедури.",
       "Load 1 mcg/kg over 10 min, or if over 65 years, 0.5 mcg/kg over 10 min. Then usually 0.6 mcg/kg/h, titrated within 0.2–1 mcg/kg/h during the procedure."
      ],
-     "ref": 0
+     "ref": 0,
+     "manual": "single/mcg"
     },
     {
      "for": [
@@ -4215,7 +4354,8 @@ globalThis.medCatalog={
       "Від 1 місяця до 2 років навантаження 1,5 мкг/кг, від 2 років 2 мкг/кг. Вводьте за 10 хв. Далі 1,5 мкг/кг/год, титруйте в межах 0,5–1,5 мкг/кг/год на час дослідження.",
       "From 1 month to under 2 years load 1.5 mcg/kg, from age 2 load 2 mcg/kg. Infuse over 10 min. Then 1.5 mcg/kg/h titrated within 0.5–1.5 mcg/kg/h during the procedure."
      ],
-     "ref": 0
+     "ref": 0,
+     "manual": "single/mcg"
     }
    ]
   },
@@ -4264,7 +4404,8 @@ globalThis.medCatalog={
       "Звичайно 0,3 мг/кг одноразово за 30–60 с. Дозу обирає анестезіолог у межах 0,2–0,6 мг/кг. Літнім часто потрібна менша доза.",
       "Usually 0.3 mg/kg once over 30–60 s. The anaesthetist selects a dose within 0.2–0.6 mg/kg. Older adults often need less."
      ],
-     "ref": 0
+     "ref": 0,
+     "manual": "single"
     }
    ]
   },
@@ -4339,7 +4480,8 @@ globalThis.medCatalog={
       "0,6–1,2 мг/кг одноразово залежно від потрібної швидкості початку й тривалості блокади.",
       "0.6–1.2 mg/kg once according to the required onset and duration of blockade."
      ],
-     "ref": 0
+     "ref": 0,
+     "manual": "single"
     },
     {
      "for": [
@@ -4415,7 +4557,8 @@ globalThis.medCatalog={
       "Звичайно 0,6 мг/кг одноразово, індивідуальний діапазон 0,3–1,1 мг/кг. Повторення підвищує ризик брадикардії.",
       "Usually 0.6 mg/kg once, individual range 0.3–1.1 mg/kg. Repeat doses increase bradycardia risk."
      ],
-     "ref": 0
+     "ref": 0,
+     "manual": "single"
     },
     {
      "for": [
@@ -4428,7 +4571,8 @@ globalThis.medCatalog={
       "Немовлятам і малим дітям 2 мг/кг, старшим дітям та підліткам 1 мг/кг одноразово. Межі груп у цій інструкції не уточнено, вибір потребує дитячого анестезіолога.",
       "Infants and small children 2 mg/kg, older children and adolescents 1 mg/kg once. The label does not define a cutoff. A paediatric anaesthetist must select the group."
      ],
-     "ref": 0
+     "ref": 0,
+     "manual": "single"
     }
    ]
   },
@@ -4481,7 +4625,10 @@ globalThis.medCatalog={
       "Негайно введіть 500 мкг (0,5 мл розчину 1 мг/мл). Якщо немає поліпшення, повторіть через 5 хв.",
       "Immediately inject 500 mcg (0.5 mL of 1 mg/mL). Repeat after 5 min if there is no improvement."
      ],
-     "ref": 1
+     "ref": 1,
+     "protocols": [
+      "anaphylaxis"
+     ]
     },
     {
      "for": [
@@ -4509,7 +4656,10 @@ globalThis.medCatalog={
       ],
       "neonatal": true,
       "strength": 1000
-     }
+     },
+     "protocols": [
+      "anaphylaxis"
+     ]
     }
    ]
   },
@@ -4669,13 +4819,21 @@ globalThis.medCatalog={
     "Watch for recurrent respiratory depression, especially after long-acting opioids. Excess reversal after surgery removes analgesia and can raise BP."
    ],
    "forms": [
-    "0,4 мг/мл = 400 мкг/мл. Для малих дитячих доз потрібне точне розведення.",
-    "0.4 mg/mL = 400 mcg/mL. Small paediatric doses require accurate dilution."
+    "0,4 мг/мл = 400 мкг/мл. Для малих дитячих доз потрібне точне розведення. Назальний спрей 4 мг — окрема готова форма.",
+    "0.4 mg/mL = 400 mcg/mL. Small paediatric doses require accurate dilution. The 4 mg nasal spray is a separate ready-to-use product."
    ],
    "refs": [
     [
      "DailyMed · Naloxone hydrochloride 0.4 mg/mL · Dosage and administration, adults, children and neonates",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=21d20dff-6efe-481e-a5a0-9c80ded73ca9"
+    ],
+    [
+     "NARCAN 4 mg · Drug Facts",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a0ebc83d-2892-40de-bc0a-775ce90b30db"
+    ],
+    [
+     "RCH Melbourne · Intranasal fentanyl · Treatment of opioid toxicity",
+     "https://www.rch.org.au/clinicalguide/guideline_index/intranasal_fentanyl/"
     ]
    ],
    "doses": [
@@ -4690,7 +4848,10 @@ globalThis.medCatalog={
       "Вводьте по 0,1–0,2 мг кожні 2–3 хв до достатньої вентиляції. Через 1–2 год можуть знадобитися додаткові дози. При погіршенні негайно відновіть вентиляційну підтримку.",
       "Give 0.1–0.2 mg increments every 2–3 min until ventilation is adequate. Further doses may be needed in 1–2 h. Resume assisted ventilation immediately if the patient deteriorates."
      ],
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "multimodal-analgesia"
+     ]
     },
     {
      "for": [
@@ -4769,6 +4930,49 @@ globalThis.medCatalog={
        "Initial dose"
       ],
       "neonatal": true
+     }
+    },
+    {
+     "age": "all",
+     "route": "IN",
+     "ref": 1,
+     "for": [
+      "Підозра на передозування опіоїдами, готовий спрей 4 мг",
+      "Suspected opioid overdose, ready-to-use 4 mg spray"
+     ],
+     "dose": [
+      "Викличте екстрену допомогу. Одне впорскування 4 мг в одну ніздрю. Якщо дихання не відновилося або знову погіршилося, повторюйте кожні 2–3 хв новим пристроєм, чергуючи ніздрі. Не переривайте вентиляцію або СЛР.",
+      "Activate emergency response. Give a single 4 mg spray in one nostril. If breathing fails to recover or deteriorates again, repeat every 2–3 min with a fresh device, alternating nostrils. Continue ventilation or CPR."
+     ],
+     "protocols": [
+      "opioid-overdose"
+     ]
+    },
+    {
+     "route": "IV/IM",
+     "age": "child",
+     "protocols": [
+      "paediatric-analgesia"
+     ],
+     "ref": 2,
+     "for": [
+      "Надмірна седація після інтраназального фентанілу, UMSS 3, від 12 місяців",
+      "Excess sedation after intranasal fentanyl, UMSS 3, from 12 months"
+     ],
+     "dose": [
+      "Негайно підтримуйте вентиляцію. За протоколом RCH введіть 1–5 мкг/кг, максимум 100 мкг. За потреби повторюйте кожні 2–3 хв. При UMSS 4 дійте за окремим невідкладним алгоритмом.",
+      "Assist ventilation immediately. Under the RCH pathway give 1–5 mcg/kg, maximum 100 mcg. Repeat every 2–3 min if required. UMSS 4 requires a separate emergency regimen."
+     ],
+     "calc": {
+      "unit": "mcg",
+      "minMonths": 12,
+      "maxMonths": 216,
+      "minKg": 6,
+      "maxKg": 100,
+      "per": 1,
+      "perMax": 5,
+      "cap": 100,
+      "initial": true
      }
     }
    ]
@@ -4906,11 +5110,13 @@ globalThis.medCatalog={
       "maxKg": 70,
       "minMonths": 1,
       "maxMonths": 1560,
-      "component": [
-       "Початковий болюс",
-       "Initial bolus"
-      ]
-     }
+      "initial": true,
+      "infusionPerMinute": 0.25,
+      "totalPer": 12
+     },
+     "protocols": [
+      "last"
+     ]
     },
     {
      "for": [
@@ -4923,7 +5129,24 @@ globalThis.medCatalog={
       "Болюс близько 100 мл за 2–3 хв та інфузія близько 250 мл за 15–20 хв. Сумарно до 12 мл/кг.",
       "Bolus about 100 mL over 2–3 min and infuse about 250 mL over 15–20 min. Total maximum 12 mL/kg."
      ],
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "last"
+     ],
+     "calc": {
+      "unit": "mL",
+      "minMonths": 1,
+      "maxMonths": 1560,
+      "minKg": 70.001,
+      "maxKg": 200,
+      "per": 12,
+      "cap": null,
+      "ceiling": true,
+      "component": [
+       "Сумарно з усіма болюсами й інфузією",
+       "Cumulative total including all boluses and infusion"
+      ]
+     }
     }
    ]
   },
@@ -4993,7 +5216,8 @@ globalThis.medCatalog={
       "25–50 мг/кг магнію сульфату, до 2 г за 10–15 хв. За потреби можна повторити один раз.",
       "25–50 mg/kg magnesium sulfate up to 2 g over 10–15 min. May repeat once if needed."
      ],
-     "ref": 1
+     "ref": 1,
+     "manual": "single"
     }
    ]
   },
@@ -5042,7 +5266,10 @@ globalThis.medCatalog={
       "1000–2000 мг повільно, швидкість не більше 200 мг/хв. За симптомами й рівнем кальцію можна повторити через 6 год.",
       "1000–2000 mg slowly, at most 200 mg/min. May repeat after 6 h according to symptoms and calcium level."
      ],
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "haemorrhage"
+     ]
     },
     {
      "for": [
@@ -5055,7 +5282,8 @@ globalThis.medCatalog={
       "29–60 мг/кг повільно, до 100 мг/хв. За симптомами й рівнем кальцію можна повторити через 6 год.",
       "29–60 mg/kg slowly, at most 100 mg/min. May repeat after 6 h according to symptoms and calcium level."
      ],
-     "ref": 0
+     "ref": 0,
+     "manual": "single"
     },
     {
      "for": [
@@ -5068,7 +5296,8 @@ globalThis.medCatalog={
       "100–200 мг/кг повільно, до 100 мг/хв. За симптомами й рівнем кальцію можна повторити через 6 год. Перевірте відсутність цефтріаксону.",
       "100–200 mg/kg slowly, at most 100 mg/min. May repeat after 6 h according to symptoms and calcium level. Confirm no ceftriaxone exposure."
      ],
-     "ref": 0
+     "ref": 0,
+     "manual": "single"
     }
    ]
   },
@@ -5209,7 +5438,10 @@ globalThis.medCatalog={
      ],
      "age": "adult",
      "route": "SC",
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "vte"
+     ]
     },
     {
      "for": [
@@ -5325,7 +5557,10 @@ globalThis.medCatalog={
      ],
      "age": "adult",
      "route": "SC",
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "vte"
+     ]
     },
     {
      "for": [
@@ -5454,7 +5689,8 @@ globalThis.medCatalog={
      ],
      "age": "child",
      "route": "IV",
-     "ref": 0
+     "ref": 0,
+     "manual": "single/units"
     }
    ]
   },
@@ -5503,7 +5739,10 @@ globalThis.medCatalog={
      ],
      "age": "adult",
      "route": "SC",
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "vte"
+     ]
     },
     {
      "for": [
@@ -5524,7 +5763,8 @@ globalThis.medCatalog={
       "minKg": 10,
       "maxKg": 20,
       "minMonths": 12,
-      "maxMonths": 216
+      "maxMonths": 216,
+      "roundToTenth": true
      }
     },
     {
@@ -5612,7 +5852,10 @@ globalThis.medCatalog={
      ],
      "age": "adult",
      "route": "PO",
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "vte"
+     ]
     },
     {
      "for": [
@@ -5712,7 +5955,12 @@ globalThis.medCatalog={
         20
        ]
       ],
-      "interval": 0
+      "interval": 0,
+      "intervals": [
+       12,
+       24,
+       24
+      ]
      }
     }
    ]
@@ -5762,7 +6010,10 @@ globalThis.medCatalog={
      ],
      "age": "adult",
      "route": "PO",
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "vte"
+     ]
     },
     {
      "for": [
@@ -6220,8 +6471,8 @@ globalThis.medCatalog={
      "https://pubmed.ncbi.nlm.nih.gov/36859355/"
     ],
     [
-     "North West Children’s Major Trauma ODN · p. 46",
-     "https://nwchildrenstrauma.nhs.uk/_file/VlLdjsbyeY_318097.pdf#page=46"
+     "North West Children’s Major Trauma ODN · pp. 22, 46",
+     "https://nwchildrenstrauma.nhs.uk/_file/VlLdjsbyeY_318097.pdf#page=22"
     ],
     [
      "CYKLOKAPRON · DailyMed §§ 2.2–2.3, 4–5",
@@ -6240,7 +6491,10 @@ globalThis.medCatalog={
      ],
      "age": "adult",
      "route": "IV",
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "haemorrhage"
+     ]
     },
     {
      "for": [
@@ -6261,7 +6515,10 @@ globalThis.medCatalog={
       "minKg": 3,
       "maxKg": 100,
       "minMonths": 1,
-      "maxMonths": 192
+      "maxMonths": 192,
+      "initial": true,
+      "maintenancePerHour": 2,
+      "maintenanceLimit": 125
      }
     }
    ]
@@ -6315,7 +6572,10 @@ globalThis.medCatalog={
      ],
      "age": "adult",
      "route": "IV",
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "haemorrhage"
+     ]
     },
     {
      "for": [
@@ -6422,7 +6682,10 @@ globalThis.medCatalog={
       "minMonths": 216,
       "maxMonths": 1560,
       "inrBand": 0
-     }
+     },
+     "protocols": [
+      "reversal"
+     ]
     },
     {
      "for": [
@@ -6445,7 +6708,10 @@ globalThis.medCatalog={
       "minMonths": 216,
       "maxMonths": 1560,
       "inrBand": 1
-     }
+     },
+     "protocols": [
+      "reversal"
+     ]
     },
     {
      "for": [
@@ -6468,7 +6734,10 @@ globalThis.medCatalog={
       "minMonths": 216,
       "maxMonths": 1560,
       "inrBand": 2
-     }
+     },
+     "protocols": [
+      "reversal"
+     ]
     }
    ]
   },
@@ -6587,7 +6856,10 @@ globalThis.medCatalog={
      ],
      "age": "adult",
      "route": "IV",
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "reversal"
+     ]
     }
    ]
   },
@@ -6636,7 +6908,10 @@ globalThis.medCatalog={
      ],
      "age": "adult",
      "route": "IV",
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "reversal"
+     ]
     }
    ]
   },
@@ -6796,7 +7071,8 @@ globalThis.medCatalog={
      ],
      "age": "adult",
      "route": "IV",
-     "ref": 0
+     "ref": 0,
+     "manual": "infusion"
     }
    ]
   },
@@ -6849,7 +7125,10 @@ globalThis.medCatalog={
       "70 мг один раз на тиждень в обраний день. За NOGG планувати щонайменше 5 років, далі переоцінити ризик перелому.",
       "70 mg once weekly on the same day. NOGG advises planning at least 5 years before reassessing fracture risk."
      ],
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "secondary-prevention"
+     ]
     }
    ]
   },
@@ -6902,7 +7181,10 @@ globalThis.medCatalog={
       "35 мг один раз на тиждень в обраний день. За NOGG планувати щонайменше 5 років, далі переоцінити ризик перелому.",
       "35 mg once weekly on the same day. NOGG advises planning at least 5 years before reassessing fracture risk."
      ],
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "secondary-prevention"
+     ]
     },
     {
      "for": [
@@ -6968,7 +7250,10 @@ globalThis.medCatalog={
       "5 мг за ≥15 хв один раз на рік. Максимум 5 мг за інфузію. За NOGG планувати щонайменше 3 роки, далі переоцінити ризик.",
       "5 mg over ≥15 min once a year. Maximum 5 mg per infusion. NOGG advises planning at least 3 years before reassessment."
      ],
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "secondary-prevention"
+     ]
     }
    ]
   },
@@ -7021,7 +7306,10 @@ globalThis.medCatalog={
       "60 мг кожні 6 місяців у плече, стегно або живіт. За інструкцією Prolia щодня забезпечити 1000 мг кальцію та ≥400 МО вітаміну D. При тяжкій ХХН склад добавок узгодити з нефрологом.",
       "60 mg every 6 months into the upper arm, thigh or abdomen. The Prolia label specifies daily calcium 1000 mg and vitamin D ≥400 IU. In advanced CKD agree supplementation with nephrology."
      ],
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "secondary-prevention"
+     ]
     }
    ]
   },
@@ -7074,7 +7362,10 @@ globalThis.medCatalog={
       "20 мкг один раз на добу підшкірно в ділянку живота або стегна. Один курс до 24 місяців.",
       "20 micrograms once daily under the skin of the abdomen or thigh. One course of up to 24 months."
      ],
-     "ref": 1
+     "ref": 1,
+     "protocols": [
+      "secondary-prevention"
+     ]
     }
    ]
   },
@@ -7238,7 +7529,10 @@ globalThis.medCatalog={
       "1000 МО щодня з основною їжею. Переглянути потребу під час наступного контролю кальцію й вітаміну D.",
       "1000 IU daily with the main meal. Reassess need at the next calcium and vitamin D review."
      ],
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "secondary-prevention"
+     ]
     },
     {
      "for": [
@@ -7343,7 +7637,10 @@ globalThis.medCatalog={
       "19–50 років і чоловіки 51–70 років — 1000 мг/добу. Жінки 51–70 років і всі старші за 70 років — 1200 мг/добу. Додавати тільки дефіцит, оптимально до 500 мг елементарного кальцію за прийом.",
       "Ages 19–50 and men aged 51–70 need 1000 mg/day. Women aged 51–70 and everyone over 70 need 1200 mg/day. Supplement only the gap, ideally ≤500 mg elemental calcium per dose."
      ],
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "secondary-prevention"
+     ]
     },
     {
      "for": [
@@ -7602,7 +7899,8 @@ globalThis.medCatalog={
       "4 мг/кг при індукції. Якщо операція триває через 6 год, ввести 2 мг/кг. Після операції 2 мг/кг кожні 6 год до переходу на пероральну схему. Уточнити скоригований вік у неонатолога.",
       "4 mg/kg at induction. If still in surgery at 6 hours, give 2 mg/kg. Postoperatively give 2 mg/kg every 6 hours until oral transition. Confirm corrected age with neonatology."
      ],
-     "ref": 1
+     "ref": 1,
+     "manual": "single"
     }
    ]
   },
@@ -7889,7 +8187,11 @@ globalThis.medCatalog={
       "DTaP 0,5 мл одноразово. Якщо дитині ще немає 6 тижнів, оцінити потребу в імуноглобуліні й запланувати початок щеплень із педіатром.",
       "DTaP 0.5 mL once. If under 6 weeks, assess the need for immune globulin and arrange vaccine initiation with paediatrics."
      ],
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "open-fracture",
+      "tetanus"
+     ]
     },
     {
      "for": [
@@ -7902,7 +8204,11 @@ globalThis.medCatalog={
       "Tdap або Td 0,5 мл одноразово. Якщо попередньої Tdap не задокументовано, надати перевагу Tdap. Завершити неповний курс за календарем.",
       "Tdap or Td 0.5 mL once. Prefer Tdap if prior Tdap is undocumented. Complete any missing series doses on schedule."
      ],
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "open-fracture",
+      "tetanus"
+     ]
     }
    ]
   },
@@ -7959,7 +8265,11 @@ globalThis.medCatalog={
       "250 МО глибоко внутрішньом’язово одноразово якомога раніше після травми.",
       "250 IU by deep intramuscular injection once as soon as possible after injury."
      ],
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "open-fracture",
+      "tetanus"
+     ]
     }
    ]
   },
@@ -8020,7 +8330,10 @@ globalThis.medCatalog={
       "HDCV або PCECV по 1 мл у дні 0, 3, 7 і 14. При імунодефіциті додати 1 мл у день 28. Поєднати з одноразовим введенням антирабічного імуноглобуліну.",
       "HDCV or PCECV 1 mL on days 0, 3, 7 and 14. Add 1 mL on day 28 for immunocompromised patients. Combine with one dose of rabies immune globulin."
      ],
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "rabies"
+     ]
     },
     {
      "for": [
@@ -8033,7 +8346,10 @@ globalThis.medCatalog={
       "HDCV або PCECV по 1 мл у дні 0 і 3. Не вводити антирабічний імуноглобулін.",
       "HDCV or PCECV 1 mL on days 0 and 3. Do not give rabies immune globulin."
      ],
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "rabies"
+     ]
     },
     {
      "for": [
@@ -8117,7 +8433,10 @@ globalThis.medCatalog={
       "minMonths": 0,
       "maxMonths": 1560,
       "neonatal": true
-     }
+     },
+     "protocols": [
+      "rabies"
+     ]
     },
     {
      "for": [
@@ -8154,8 +8473,8 @@ globalThis.medCatalog={
     "Open fracture · first dose"
    ],
    "scope": [
-    "Дорослі, кінцівки. Профілактика до появи ознак інфекції.",
-    "Adults with an open limb fracture before established infection."
+    "Відкритий перелом кінцівки без встановленої інфекції. Для дітей окремий алгоритм у кроці 4.",
+    "Open limb fracture without established infection. See step 4 for the separate paediatric pathway."
    ],
    "steps": [
     [
@@ -8163,20 +8482,24 @@ globalThis.medCatalog={
      "Give IV antibiotics immediately, ideally within 1 hour of injury. Record the time. Do not wait for imaging or final grading."
     ],
     [
-     "Gustilo I–II без особливого забруднення. За нормальної функції нирок і маси тіла <120 кг один із варіантів — цефазолін 2 г в/в кожні 8 год упродовж 24 год. При тяжкій алергії на цефалоспорини оцініть можливість застосування кліндаміцину.",
-     "Gustilo I–II without special contamination. One option with normal renal function and weight <120 kg is cefazolin 2 g IV every 8 hours for 24 hours. For severe cephalosporin allergy, assess suitability of clindamycin."
+     "Дорослі. Gustilo I–II без особливого забруднення. За нормальної функції нирок і маси тіла <120 кг один із варіантів — цефазолін 2 г в/в кожні 8 год упродовж 24 год. При тяжкій алергії на цефалоспорини оцініть можливість застосування кліндаміцину.",
+     "Adults. Gustilo I–II without special contamination. One option with normal renal function and weight <120 kg is cefazolin 2 g IV every 8 hours for 24 hours. For severe cephalosporin allergy, assess suitability of clindamycin."
     ],
     [
-     "IIIA–IIIC. AAST радить додатково охопити грамнегативні бактерії, наприклад схемою з піперациліном/тазобактамом. SIS не рекомендує такого розширення рутинно. Застосуйте один узгоджений місцевий протокол та уточніть контакт із ґрунтом, органічними добривами чи водою.",
-     "IIIA–IIIC. AAST advises Gram-negative coverage, for example a piperacillin/tazobactam regimen. SIS advises against routine broadening. Follow one agreed local protocol and check for soil, manure or water exposure."
+     "Дорослі, IIIA–IIIC. AAST радить охопити грамнегативні бактерії, SIS не радить рутинно розширювати спектр. Без грубого забруднення один із варіантів за протоколом Nebraska Medicine — цефтріаксон. У разі контакту із землею, гноєм тварин чи водою потрібен окремий вибір за локальним протоколом.",
+     "Adults, IIIA–IIIC. AAST advises Gram-negative coverage, SIS advises against routine broadening. Without gross contamination ceftriaxone is one Nebraska Medicine option. Soil, manure or water exposure needs a separate choice under local guidance."
+    ],
+    [
+     "Діти, I–II. За протоколом Children’s Minnesota без зовнішнього забруднення застосовують цефазолін, із забрудненням — піперацилін/тазобактам. Дози у відповідних картках. Для типу III, тяжкої алергії або ризику MRSA негайно узгодьте схему з дитячою травматологічною командою.",
+     "Children, I–II. Children’s Minnesota uses cefazolin without external contamination and piperacillin/tazobactam with contamination. See the corresponding dose cards. For type III, severe allergy or MRSA risk, coordinate immediately with the paediatric trauma team."
     ],
     [
      "Перевірте профілактику правця, перфузію та чутливість. Знерухомте кінцівку. За ішемії, компартмент-синдрому чи масивного забруднення потрібне негайне оперативне втручання.",
      "Review tetanus protection, perfusion and sensation. Splint the limb. Ischaemia, compartment syndrome or gross contamination requires immediate surgery."
     ],
     [
-     "Звірте вже введені дози перед операцією. За стандартним алгоритмом AAST завершіть профілактику через 24 год. При ознаках інфекції перейдіть до забору матеріалу й лікування.",
-     "Reconcile prior doses before surgery. End routine AAST prophylaxis at 24 hours. If infection is suspected, switch to a diagnostic sampling and treatment pathway."
+     "Перед операцією звірте час попередніх доз. У дорослих стандартна профілактика за AAST триває 24 год. Дотримуйтеся одного протоколу, не поєднуйте тривалість із різних схем. При підозрі на інфекцію перейдіть до діагностики й лікування.",
+     "Reconcile doses before surgery. Routine adult AAST prophylaxis lasts 24 h. Follow one protocol throughout. Do not combine durations from different pathways. Suspected infection requires diagnostic sampling and treatment."
     ]
    ],
    "alert": [
@@ -8205,8 +8528,12 @@ globalThis.medCatalog={
      "https://www.boa.ac.uk/resource/boast-4-pdf.html"
     ],
     [
-     "Nebraska Medicine · Open fractures, type I–II",
+     "Nebraska Medicine · Open fractures I–III",
      "https://www.unmc.edu/intmed/_documents/id/asp/surgical-antibiotic-prophylaxis-in-open-fractures-guideline.pdf"
+    ],
+    [
+     "Children’s Minnesota · Open fracture prophylaxis, p. 1",
+     "https://www.childrensmn.org/references/CDS/recommendations-for-open-fracture-antibiotic-prophylaxis.pdf"
     ]
    ]
   },
@@ -8256,7 +8583,8 @@ globalThis.medCatalog={
      "SHEA 2022 update · SSI prevention, section 4",
      "https://www.cambridge.org/core/journals/infection-control-and-hospital-epidemiology/article/strategies-to-prevent-surgical-site-infections-in-acutecare-hospitals-2022-update/2F824B9ADD6066B29F89C8A2A127A9DC"
     ]
-   ]
+   ],
+   "minMonths": 216
   },
   {
    "id": "osteomyelitis",
@@ -8293,8 +8621,7 @@ globalThis.medCatalog={
    "drugs": [
     "vancomycin",
     "cefepime",
-    "cefazolin",
-    "ceftriaxone"
+    "cefazolin"
    ],
    "refs": [
     [
@@ -8305,7 +8632,8 @@ globalThis.medCatalog={
      "Musculoskeletal infections in the emergency department",
      "https://pmc.ncbi.nlm.nih.gov/articles/PMC6214631/"
     ]
-   ]
+   ],
+   "minMonths": 216
   },
   {
    "id": "fri",
@@ -8358,7 +8686,8 @@ globalThis.medCatalog={
      "FRI Consensus Group · Systemic antimicrobial therapy",
      "https://pmc.ncbi.nlm.nih.gov/articles/PMC6903362/"
     ]
-   ]
+   ],
+   "minMonths": 216
   },
   {
    "id": "pji",
@@ -8410,7 +8739,8 @@ globalThis.medCatalog={
      "IDSA · Prosthetic joint infection, recommendations 18–23",
      "https://www.idsociety.org/globalassets/idsa/practice-guidelines/diagnosis-and-management-of-prosthetic-joint-infection-clinical-practice-guidelines-by-the-infectious-diseases-society-of-america.pdf"
     ]
-   ]
+   ],
+   "minMonths": 216
   },
   {
    "id": "septic-joint",
@@ -8446,8 +8776,6 @@ globalThis.medCatalog={
    ],
    "drugs": [
     "cefazolin",
-    "ceftriaxone",
-    "amoxicillin-clavulanate",
     "vancomycin"
    ],
    "refs": [
@@ -8455,7 +8783,8 @@ globalThis.medCatalog={
      "EBJIS · SANJO 2023, recommendations 12–13",
      "https://jbji.copernicus.org/articles/8/29/2023/"
     ]
-   ]
+   ],
+   "minMonths": 216
   },
   {
    "id": "nsti",
@@ -8492,8 +8821,6 @@ globalThis.medCatalog={
    "drugs": [
     "vancomycin",
     "linezolid",
-    "piperacillin-tazobactam",
-    "meropenem",
     "clindamycin"
    ],
    "refs": [
@@ -8501,7 +8828,8 @@ globalThis.medCatalog={
      "IDSA · Skin and soft tissue infections, VIII",
      "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
     ]
-   ]
+   ],
+   "minMonths": 216
   },
   {
    "id": "multimodal-analgesia",
@@ -8551,7 +8879,8 @@ globalThis.medCatalog={
      "NICE NG38 · Fractures, 1.1",
      "https://www.nice.org.uk/guidance/ng38/chapter/recommendations"
     ]
-   ]
+   ],
+   "minMonths": 216
   },
   {
    "id": "vte",
@@ -8582,8 +8911,8 @@ globalThis.medCatalog={
     ]
    ],
    "alert": [
-    "Виберіть одну схему й узгодьте тривалість із місцевою інструкцією до препарату. При підозрі на ТГВ чи ТЕЛА негайно перейдіть до діагностичного алгоритму.",
-    "Choose one regimen consistent with local product guidance. Suspected DVT or PE requires immediate diagnostic assessment."
+    "Виберіть одну схему й узгодьте тривалість із місцевою інструкцією до препарату. При підозрі на ТГВ чи ТЕЛА негайно перейдіть до діагностичного алгоритму. Нижче наведено картки з окремими схемами профілактики за інструкціями препаратів. Не поєднуйте їхні дози зі строками NICE.",
+    "Choose one regimen consistent with local product guidance. Suspected DVT or PE requires immediate diagnostic assessment. The cards below describe separate product-labelled prophylaxis regimens. Do not combine their doses with NICE timings."
    ],
    "drugs": [
     "enoxaparin",
@@ -8597,7 +8926,8 @@ globalThis.medCatalog={
      "NICE NG89 · Orthopaedic surgery, 1.11",
      "https://www.nice.org.uk/guidance/ng89/chapter/Recommendations"
     ]
-   ]
+   ],
+   "minMonths": 216
   },
   {
    "id": "haemorrhage",
@@ -8634,7 +8964,6 @@ globalThis.medCatalog={
    "drugs": [
     "tranexamic-acid",
     "fibrinogen",
-    "pcc",
     "calcium-gluconate"
    ],
    "refs": [
@@ -8646,7 +8975,8 @@ globalThis.medCatalog={
      "European trauma bleeding guideline · 6th edition, recommendation 23",
      "https://pubmed.ncbi.nlm.nih.gov/36859355/"
     ]
-   ]
+   ],
+   "minMonths": 216
   },
   {
    "id": "crush",
@@ -8680,15 +9010,14 @@ globalThis.medCatalog={
     "Ранню безсимптомну гіпокальціємію зазвичай не коригують, за винятком потреби в захисті міокарда при тяжкій гіперкаліємії.",
     "Usually avoid treating asymptomatic early hypocalcaemia unless myocardial protection is needed in severe hyperkalaemia."
    ],
-   "drugs": [
-    "calcium-gluconate"
-   ],
+   "drugs": [],
    "refs": [
     [
      "AAST · Rhabdomyolysis consensus",
      "https://tsaco.bmj.com/content/7/1/e000836"
     ]
-   ]
+   ],
+   "minMonths": 216
   },
   {
    "id": "sedation",
@@ -8738,7 +9067,9 @@ globalThis.medCatalog={
      "ACEP · Procedural sedation in the emergency department",
      "https://www.acep.org/siteassets/uploads/uploaded-files/acep/clinical-and-practice-management/clinical-policies/clinical-policy-procedural-sedation-and-analgesia-in-the-emergency-department.pdf"
     ]
-   ]
+   ],
+   "minMonths": 12,
+   "maxMonths": 216
   },
   {
    "id": "reversal",
@@ -8777,13 +9108,9 @@ globalThis.medCatalog={
     "Normal INR cannot exclude direct oral anticoagulant activity. Antidote availability and regulatory restrictions vary by country."
    ],
    "drugs": [
-    "warfarin",
     "vitamin-k",
     "pcc",
-    "dabigatran",
-    "idarucizumab",
-    "apixaban",
-    "rivaroxaban"
+    "idarucizumab"
    ],
    "refs": [
     [
@@ -8806,7 +9133,8 @@ globalThis.medCatalog={
      "NICE NG39 · Major trauma, haemorrhage",
      "https://www.nice.org.uk/guidance/ng39/chapter/recommendations"
     ]
-   ]
+   ],
+   "minMonths": 216
   },
   {
    "id": "tetanus",
@@ -8921,8 +9249,8 @@ globalThis.medCatalog={
      "Stop the local anaesthetic immediately. Activate resuscitation support and bring the LAST kit. Secure oxygenation and ventilation. Prefer a benzodiazepine for seizures."
     ],
     [
-     "Якомога раніше введіть 20% ліпідну емульсію в/в. При масі менш як 70 кг — 1,5 мл/кг за 2–3 хв, потім 0,25 мл/кг/хв. Понад 70 кг — приблизно 100 мл за 2–3 хв, потім приблизно 250 мл за 15–20 хв. При масі рівно 70 кг застосуйте одну схему за локальним протоколом.",
-     "Start IV lipid emulsion 20% early. Below 70 kg give 1.5 mL/kg over 2–3 minutes then 0.25 mL/kg/min. Above 70 kg give about 100 mL over 2–3 minutes then about 250 mL over 15–20 minutes. At exactly 70 kg follow one local boundary convention."
+     "Рано почніть 20% ліпідну емульсію в/в. До 70 кг включно — болюс 1,5 мл/кг за 2–3 хв, потім 0,25 мл/кг/хв. Для маси рівно 70 кг використано вагову формулу RCUK. Понад 70 кг — близько 100 мл за 2–3 хв, потім близько 250 мл за 15–20 хв.",
+     "Start IV lipid emulsion 20% early. Up to and including 70 kg give 1.5 mL/kg over 2–3 min followed by 0.25 mL/kg/min. At exactly 70 kg this uses the RCUK weight formula. Above 70 kg give about 100 mL over 2–3 min, then about 250 mL over 15–20 min."
     ],
     [
      "Якщо нестабільність зберігається, повторіть болюс і подвойте темп інфузії. Після стабілізації продовжуйте щонайменше 15 хв. Загалом з урахуванням болюсів та інфузії не перевищуйте 12 мл/кг.",
@@ -8938,18 +9266,20 @@ globalThis.medCatalog={
     ]
    ],
    "alert": [
-    "Уникайте вазопресину, β-блокаторів, блокаторів кальцієвих каналів і додаткових місцевих анестетиків, включно з лідокаїном проти аритмії.",
-    "Avoid vasopressin, beta blockers, calcium channel blockers and additional local anaesthetics, including lidocaine for arrhythmia."
+    "Уникайте вазопресину, β-блокаторів, блокаторів кальцієвих каналів і додаткових місцевих анестетиків, включно з лідокаїном проти аритмії. Не застосовуйте дози адреналіну для анафілаксії.",
+    "Avoid vasopressin, beta blockers, calcium channel blockers and additional local anaesthetics, including lidocaine for arrhythmia. Do not use anaphylaxis adrenaline doses here."
    ],
    "drugs": [
-    "lipid-emulsion",
-    "midazolam",
-    "adrenaline"
+    "lipid-emulsion"
    ],
    "refs": [
     [
      "ASRA · LAST checklist 2020",
      "https://asra.com/docs/default-source/guidelines-articles/local-anesthetic-systemic-toxicity-rgb.pdf"
+    ],
+    [
+     "RCUK 2025 · Special circumstances · Local anaesthetic systemic toxicity, weight-based dose",
+     "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/special-circumstances-guidelines"
     ]
    ]
   },
@@ -8987,8 +9317,7 @@ globalThis.medCatalog={
    ],
    "drugs": [
     "rabies-vaccine",
-    "rabies-immunoglobulin",
-    "tetanus-vaccine"
+    "rabies-immunoglobulin"
    ],
    "refs": [
     [
@@ -9057,7 +9386,8 @@ globalThis.medCatalog={
      "RCH Melbourne · Intranasal fentanyl",
      "https://www.rch.org.au/clinicalguide/guideline_index/Intranasal_fentanyl/"
     ]
-   ]
+   ],
+   "maxMonths": 192
   },
   {
    "id": "opioid-overdose",
@@ -9163,7 +9493,8 @@ globalThis.medCatalog={
      "NOGG · Duration of treatment",
      "https://www.nogg.org.uk/frequently-asked-questions"
     ]
-   ]
+   ],
+   "minMonths": 216
   }
  ],
  "figures": {
@@ -9587,12 +9918,12 @@ globalThis.medCatalog={
   "polytrauma": "haemorrhage",
   "pelvis": "haemorrhage",
   "child-supracondylar-fracture": "paediatric-analgesia",
-  "dislocations": "sedation",
+  "dislocations": "multimodal-analgesia",
   "ankle-fracture": "vte",
   "femoral-neck": "vte",
   "trochanteric-fracture": "vte",
   "acute-compartment-syndrome": "multimodal-analgesia",
-  "limb-arterial-injury": "multimodal-analgesia",
+  "limb-arterial-injury": "haemorrhage",
   "distal-radius": "multimodal-analgesia",
   "tibial-rust": "multimodal-analgesia",
   "amputation": "multimodal-analgesia",
