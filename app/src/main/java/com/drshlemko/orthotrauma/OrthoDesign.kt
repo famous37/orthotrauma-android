@@ -185,6 +185,10 @@ internal fun Modifier.screenEntrance(destination: Any?): Modifier {
     LaunchedEffect(progress) {
         if (progress.value < 1f) progress.animateTo(1f, tween(180, easing = LinearOutSlowInEasing))
     }
+    // Release the full-screen layer once the entrance has settled. Only
+    // this Boolean transition triggers composition, not animation frames.
+    val settled = remember(progress) { androidx.compose.runtime.derivedStateOf { progress.value >= 1f } }
+    if (settled.value) return this
     return graphicsLayer {
         compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha
         val remaining = 1f - progress.value

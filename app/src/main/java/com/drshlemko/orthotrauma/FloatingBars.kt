@@ -198,9 +198,17 @@ internal fun ObserveDockScroll(state: LazyListState, setVisible: (Boolean) -> Un
         var index = state.firstVisibleItemIndex
         var offset = state.firstVisibleItemScrollOffset
         var extent = 0
-        snapshotFlow { state.firstVisibleItemIndex to state.firstVisibleItemScrollOffset }.collect { (i, y) ->
-            val layout = state.layoutInfo
-            val size = (layout.visibleItemsInfo.firstOrNull { it.index == i }?.size ?: 0) + layout.mainAxisItemSpacing
+        // No Pair or per-pixel layout traversal. Resolve the first item size
+        // on a boundary change only. Same-row deltas need offsets alone.
+        snapshotFlow {
+            (state.firstVisibleItemIndex.toLong() shl 32) or (state.firstVisibleItemScrollOffset.toLong() and 0xffffffffL)
+        }.collect { position ->
+            val i = (position ushr 32).toInt()
+            val y = position.toInt()
+            val size = if (i == index && extent > 0) extent else {
+                val layout = state.layoutInfo
+                (layout.visibleItemsInfo.firstOrNull { it.index == i }?.size ?: 0) + layout.mainAxisItemSpacing
+            }
             val delta = when (i - index) {
                 0 -> y - offset
                 1 -> extent - offset + y
@@ -365,7 +373,7 @@ internal fun FloatingDock(
         val narrowDock = maxWidth < 306.dp
         val separate = maxWidth >= 366.dp
         val width = if (separate) (maxWidth-112.dp).coerceAtMost(360.dp)
-            else ((maxWidth + 24.dp)*.72f).coerceAtLeast(if(showTop) 306.dp else 262.dp).coerceAtMost(maxWidth)
+            else minOf(306.dp,maxWidth)
         val topAlpha = animateFloatAsState(if (showTop) 1f else 0f, tween(150), label = "scroll action")
         val label = if (uk) "На початок" else "Back to top"
         val side = if (LocalAccess.current.left) Alignment.CenterStart else Alignment.CenterEnd

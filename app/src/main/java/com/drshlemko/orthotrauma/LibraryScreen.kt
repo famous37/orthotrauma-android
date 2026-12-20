@@ -447,9 +447,9 @@ internal fun LazyListScope.libraryRows(
     onOpen: (LibraryItem) -> Unit,
     toggle: (String) -> Unit
 ) {
-    items(entries, key = { it.key }) { entry ->
+    items(entries, key = { it.key }, contentType = { if (it.isMedication) "rx" else "library" }) { entry ->
         val label = entry.title.get(lang)
-        val subtitle = entry.rowSubtitle(lang)
+        val subtitle = remember(entry, lang) { entry.rowSubtitle(lang) }
         if (entry.isMedication) {
             OrthoListRow(entry.icon, label, subtitle) { onOpen(entry) }
         } else OrthoListRow(entry.icon, label, subtitle, accessory = {
@@ -743,7 +743,11 @@ internal fun OfflineReader(
                     }
                 }
             }
-            items(guide.parts) { section ->
+            items(guide.parts, contentType = { when {
+                it is GuideStudy -> "study"
+                it is GuideSection && it.figure != null -> "illustration"
+                else -> "text"
+            } }) { section ->
                 if (section is GuideStudy) {
                     OrthoCard { StudyPanel(section, lang, pictures, onSource) }
                     return@items
@@ -754,7 +758,8 @@ internal fun OfflineReader(
                         style = type.titleMedium.copy(fontWeight = FontWeight.SemiBold,
                             fontSize = type.bodyLarge.fontSize * 1.15f, lineHeight = type.bodyLarge.fontSize * 1.5f),
                         color = colors.primary)
-                    SelectionContainer { Text(section.annotatedBody(lang), style = type.bodyLarge.copy(lineHeight = type.bodyLarge.fontSize * 1.63f)) }
+                    val annotated = remember(section,lang) { section.annotatedBody(lang) }
+                    SelectionContainer { Text(annotated, style = type.bodyLarge.copy(lineHeight = type.bodyLarge.fontSize * 1.63f)) }
                     if (section.evidence.isNotEmpty()) {
                         EvidenceLinks(section.evidence, guide, uk, onSource)
                     }
@@ -812,7 +817,7 @@ internal fun OfflineReader(
                 Text((if (uk) "Переглянуто " else "Reviewed ") + date,
                     style = type.bodySmall, color = colors.onSurfaceVariant)
             }
-            items(guide.sources) { source ->
+            items(guide.sources,contentType={"reference"}) { source ->
                 TextButton(onClick = { onSource(source.url) }) {
                     OrthoIcon(R.drawable.ic_external, null, size = OrthoUi.SmallIcon)
                     Spacer(Modifier.width(8.dp))
@@ -930,6 +935,11 @@ private fun StudyPanel(study: GuideStudy, lang: String, pictures: List<PictureOp
         }
     }
     if (open) StudyViewer(painter, study.title.get(lang), uk, study.drawable, pictures) { open = false }
+}
+
+@Composable
+internal fun BlockViewer(painter: Painter, description: String, uk: Boolean, drawable: Int, dismiss: () -> Unit) {
+    StudyViewer(painter, description, uk, drawable, emptyList(), dismiss = dismiss)
 }
 
 @Composable

@@ -13,16 +13,19 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import kotlin.math.floor
 
+internal const val KETAMINE_PAGE = 8
+private val blockWords = Regex("\\s+")
 internal fun blockMatch(query: String): Boolean {
-    val terms = "анестезія анестезії блок блокада знеболення гематома гематоми провідникова місцева репозиція вправлення вивих перелом плече пальця кисть лідокаїн діти дорослі lidocaine block local regional anaesthesia anesthesia reduction fracture dislocation digital finger shoulder radius fascia iliaca last"
-    return query.trim().lowercase().split(Regex("\\s+")).all { it in terms }
+    if (query.isBlank()) return true
+    val terms = "анестезія анестезії блок блокада знеболення гематома гематоми провідникова місцева репозиція вправлення вивих перелом плече пальця кисть лідокаїн діти дорослі lidocaine block local regional anaesthesia anesthesia reduction fracture dislocation digital finger shoulder radius fascia iliaca last ketamine sedation pain analgesia children child forearm wrist ultrasound nerve кетамін кетаміну седація седації анестезія аналгезія блокади нерви передпліччя стегно палець знеболювання узд зап’ясток діти дитина дитячий дітьми дорослих дітей"
+    return query.trim().lowercase().split(blockWords).all { it in terms }
 }
 
 @Composable
 internal fun BlockRow(lang: String, open: () -> Unit) {
     OrthoListRow(R.drawable.ic_library,
         if (lang=="uk") "Знеболення при репозиції" else "Analgesia for reduction",
-        if (lang=="uk") "Місцева та провідникова анестезія · дорослі й діти" else "Local and regional anaesthesia · adults and children",
+        if (lang=="uk") "Блокади й кетамін · дорослі та діти" else "Blocks and ketamine · adults and children",
         onClick = open)
 }
 
@@ -55,9 +58,9 @@ private fun DoseCheck(uk: Boolean) {
     }
 }
 
-private data class Topic(val title: String, val area: String, val parts: List<Pair<String,String>>, val sources: List<Int>)
+internal data class Topic(val title: String, val area: String, val parts: List<Pair<String,String>>, val sources: List<Int>)
 
-private fun topics(uk: Boolean): List<Topic> {
+internal fun topics(uk: Boolean): List<Topic> {
     fun t(a: String,b: String)=if(uk)a else b
     return listOf(
         Topic(t("Перед блокадою","Before the block"),t("Відбір • оснащення • план Б","Selection • equipment • rescue"), listOf(
@@ -112,25 +115,28 @@ private fun topics(uk: Boolean): List<Topic> {
             t("Одноразово • 15–20 хв до вправлення","Single injection • wait 15–20 min") to t(
                 "Лідокаїн 1% без адреналіну 10–20 мл внутрішньосуглобово лише в межах сумарної дози. При 50 кг і межі 3 мг/кг доступно не більше 15 мл до віднімання попередніх доз. Після аналгезії — делікатна методика без важеля. Виражений спазм або біль — припиніть спробу.",
                 "Intra-articular plain 1% lidocaine 10–20 mL only within the cumulative ceiling. At 50 kg and 3 mg/kg at most 15 mL remains before prior doses. Use gentle reduction without leverage once comfortable. Stop for marked spasm or pain.")
-        ),listOf(6)),
-        Topic(t("Кисть • блоки під УЗД","Hand • ultrasound blocks"),t("Дорослі • серединний, ліктьовий, променевий","Adults • median, ulnar, radial"),listOf(
+        ),listOf(6,22)),
+        Topic(t("Кисть • блоки під УЗД","Hand • ultrasound blocks"),t("Серединний, ліктьовий і променевий нерви","Median, ulnar and radial nerves"),listOf(
             t("Виберіть нерв за зоною травми","Match nerve to territory") to t(
                 "Серединний — долонна поверхня I–III та променевої половини IV пальця. На поперечному зрізі передпліччя знайдіть його між поверхневим і глибоким згиначами пальців.\n\nЛіктьовий — V та ліктьова половина IV пальця. Простежте нерв проксимально від ліктьової артерії до місця, де вони розходяться.\n\nПоверхнева гілка променевого — променева частина тилу кисти. Шукайте під плечопроменевим м’язом біля променевої артерії. Блок цієї гілки не знеболює глибокі структури зап’ястка.",
                 "Median • palmar thumb, index, middle and radial half of ring finger. Scan transversely between FDS and FDP.\n\nUlnar • little finger and ulnar half of ring finger. Trace proximally until the nerve separates from the ulnar artery.\n\nSuperficial radial • dorsoradial hand. Look deep to brachioradialis near the radial artery. This branch alone misses deep wrist structures."),
             t("Техніка для підготовленого оператора","For trained ultrasound operators") to t(
-                "Лінійний датчик, стерильний чохол, доплер. Ведіть голку в площині датчика поза судинами, постійно бачте кінчик. Після негативної аспірації введіть пробні 0,5 мл біля нерва. Розчин має відсувати нерв без його набряку. При втраті кінчика, парестезії, болю або опорі негайно припиніть введення.",
-                "Linear probe, sterile cover and Doppler. Approach in plane, avoiding vessels. Keep the tip visible. Aspirate, then test with 0.5 mL adjacent to the nerve. Fluid should displace, never swell, the nerve. Stop for loss of tip view, paraesthesia, pain or resistance."),
+                "Лінійний датчик, стерильний чохол, доплер. Ведіть голку в площині датчика поза судинами, постійно бачте кінчик. У дорослого після негативної аспірації введіть пробні 0,5 мл біля нерва. Розчин має відсувати нерв без його набряку. При втраті кінчика, парестезії, болю або опорі негайно припиніть введення.",
+                "Linear probe, sterile cover and Doppler. Approach in plane, avoiding vessels. Keep the tip visible. In adults aspirate, then test with 0.5 mL adjacent to the nerve. Fluid should displace, never swell, the nerve. Stop for loss of tip view, paraesthesia, pain or resistance."),
+            t("Діти • вибір методики","Children • technique selection") to t(
+                "Звірте зону іннервації з місцем втручання. На екрані перевірте глибину до краю нерва та безпечний шлях. Потрібна нерухомість без примусу. Дозу в мг за педіятричним протоколом розподіліть між потрібними ділянками. Дослідження блокад передпліччя в дітей з травмами кисти невеликі.",
+                "Match innervation to the procedure. Confirm depth to the nerve margin and a safe path on ultrasound. The child must remain still without restraint. Allocate the paediatric protocol dose in mg across all sites. Paediatric ED studies for hand injuries are small."),
             t("Плануйте сумарну дозу","Plan the combined dose") to t(
                 "Приклад для дорослого — лідокаїн 1% без адреналіну по 5 мл периневрально на вибраний нерв, включно з пробою, порціями з повторною аспірацією. Три блоки по 5 мл — вже 150 мг. Не блокуйте всі нерви автоматично. Перевірте кожну потрібну зону перед маніпуляцією. Дітям ці фіксовані об’єми не переносити.",
                 "Adult example • plain 1% lidocaine, 5 mL per selected nerve including the test dose, perineurally in increments with repeat aspiration. Three such blocks total 150 mg. Select only necessary nerves. Test each territory before manipulation. Do not extrapolate fixed adult volumes to children.")
-        ),listOf(7,8,9)),
+        ),listOf(7,8,9,23,24,25)),
         Topic(t("Стегно • fascia iliaca","Femur • fascia iliaca"),t("Аналгезія для шинування й транспортування","Analgesia for splinting and transport"),listOf(
             t("Мета • полегшити біль","Goal • pain relief") to t(
                 "Перелом проксимального стегна в дорослого або ізольований перелом стегнової кістки в дитини. Блок не гарантує релаксації для вправлення вивиху стегна. Не застосовуйте цей алгоритм при судинному дефіциті, підозрі на компартмент-синдром, розчавленні, політравмі, місцевій інфекції чи неприйнятному ризику кровотечі.",
                 "Adult hip fracture or isolated paediatric femur fracture. This block cannot be relied on for hip dislocation reduction. Exclude vascular compromise, suspected compartment syndrome, crush injury, polytrauma, local infection and unacceptable bleeding risk."),
             t("Під пахвинною зв’язкою • УЗД","Infrainguinal ultrasound approach") to t(
-                "Лежачи на спині. Візуалізуйте стегнову артерію, нерв латеральніше, клубовий м’яз і його фасцію. Голка в площині датчика з латерального боку до точки під fascia iliaca на 1–2 см латеральніше нерва. Підтвердьте відшарування фасції фізрозчином. При набуханні м’яза змініть положення. Під контролем кінчика вводьте повільно порціями з аспірацією перед кожною.",
-                "Supine. Identify femoral artery, nerve lateral to it, iliacus and fascia iliaca. Approach in plane from lateral to a point 1–2 cm lateral to the nerve under fascia iliaca. Confirm fascial lift with saline. Reposition for muscle expansion. Inject incrementally with continuous tip view, aspirating before every aliquot."),
+                "Лежачи на спині. Візуалізуйте стегнову артерію, нерв латеральніше, клубовий м’яз і його фасцію. Голка в площині датчика з латерального боку до точки під fascia iliaca латеральніше нерва. Орієнтир 1–2 см стосується дорослого. Підтвердьте відшарування фасції фізрозчином. При набуханні м’яза змініть положення. Під контролем кінчика вводьте повільно порціями з аспірацією перед кожною.",
+                "Supine. Identify femoral artery, nerve lateral to it, iliacus and fascia iliaca. Approach in plane from lateral to a point under fascia iliaca lateral to the nerve (1–2 cm lateral in adults). Confirm fascial lift with saline. Reposition for muscle expansion. Inject incrementally with continuous tip view, aspirating before every aliquot."),
             t("Дорослі • приклад RCEM, додаток 3","Adults • RCEM Appendix 3 example") to t(
                 "Бупівакаїн 0,25% без адреналіну одноразово 0,5 мл/кг ідеальної маси, не більше 40 мл за цією схемою та не більше 2 мг/кг. Для 60 кг ідеальної маси — 30 мл = 75 мг. Оцінка через 30 хв. Не повторюйте блок. Моніторинг щонайменше годину.",
                 "Plain bupivacaine 0.25% once at 0.5 mL/kg ideal weight, capped here at 40 mL and never exceeding 2 mg/kg. At 60 kg ideal weight give 30 mL = 75 mg. Reassess at 30 min. Do not repeat. Monitor for at least one hour."),
@@ -154,6 +160,7 @@ private fun topics(uk: Boolean): List<Topic> {
                 "Новий або проривний біль, біль при пасивному розтягненні, напруження тканин, погіршення перфузії чи прогресивний дефіцит — термінова повторна оцінка. Усуньте зовнішнє стискання, оцініть ішемію та компартмент-синдром. Не чекайте завершення блоку. Захистіть нечутливу кінцівку від тепла й тиску.",
                 "New or breakthrough pain, passive stretch pain, tense swelling, poor perfusion or progressive deficit demand urgent reassessment. Release external compression and assess for ischaemia and compartment syndrome without waiting for the block to wear off. Protect the insensate limb from heat and pressure.")
         ),listOf(11,13)),
+        ketamineTopic(uk),
         Topic("LAST",t("Системна токсичність місцевих анестетиків","Local anaesthetic systemic toxicity"), listOf(
             t("Стоп • допомога • кисень","Stop • help • oxygen") to t(
                 "Оніміння навколо рота, шум у вухах, металевий присмак, збудження, судоми, гіпотензія або аритмія. Колапс можливий без продрому. Припиніть ін’єкцію, викличте реанімаційну команду. Забезпечте дихальні шляхи, оксигенацію й вентиляцію. При зупинці кровообігу почніть СЛР. При судомах надайте перевагу бензодіазепіну за протоколом.",
@@ -168,8 +175,8 @@ private fun topics(uk: Boolean): List<Topic> {
     )
 }
 
-private val blockReferences = listOf(
-    "IAEM · Haematoma block, 2025" to "https://www.iaem.ie/wp-content/uploads/wpfd/preview_files/Haematoma-Block-V1.1%28e7240b5a0b10b78241dc426e1e63921c%29.pdf",
+internal val blockReferences = listOf(
+    "IAEM · Haematoma block, 2025" to "https://iaem.ie/download/198/adult/101802/haematoma-block-v1-1.pdf",
     "RCEM · Fascia iliaca, Appendix 3" to "https://rcem.ac.uk/wp-content/uploads/2026/08/Fascia-Iliaca-Block-in-the-Emergency-Department.pdf",
     "RCH Melbourne · Fascia iliaca" to "https://www.rch.org.au/clinicalguide/guideline_index/Fascia_iliaca_block_of_the_femoral_nerve/",
     "Perth Children’s Hospital · Digital block" to "https://pch.health.wa.gov.au/en/For-health-professionals/Emergency-Department-Guidelines/Digital-nerve-block",
@@ -184,8 +191,21 @@ private val blockReferences = listOf(
     "ASRA · LAST checklist" to "https://asra.com/docs/default-source/guidelines-articles/local-anesthetic-systemic-toxicity-rgb.pdf",
     "BOASt · Compartment syndrome" to "https://www.boa.ac.uk/resource/boast-10-pdf.html",
     "BOASt · Paediatric supracondylar fractures" to "https://www.boa.ac.uk/resource/boast-11-pdf.html"
+) + ketamineRefs + listOf(
+    "RCH · Shoulder dislocations in children" to "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Shoulder_Dislocations_-_Emergency_Department/",
+    "Perth Children’s Hospital · Median nerve" to "https://pch.health.wa.gov.au/For-health-professionals/Emergency-Department-Guidelines/Median-nerve-block",
+    "Perth Children’s Hospital · Ulnar nerve" to "https://pch.health.wa.gov.au/For-health-professionals/Emergency-Department-Guidelines/Ulnar-nerve-block",
+    "Frenkel et al. · Paediatric forearm blocks" to "https://pubmed.ncbi.nlm.nih.gov/25803747/"
 )
 
+internal fun ketamineCards(tab: Int) = when (tab) {
+    1 -> listOf(4, 5, 8, 9, 10, 11)
+    2 -> listOf(6, 7, 8, 9, 10)
+    3 -> listOf(9, 10)
+    else -> listOf(0, 1, 2, 3, 8, 9, 10)
+}
+
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun BlockScreen(lang: String, insets: PaddingValues, exit: () -> Unit, source: (String) -> Unit) {
     val uk = lang=="uk"
@@ -194,8 +214,18 @@ internal fun BlockScreen(lang: String, insets: PaddingValues, exit: () -> Unit, 
     var parent by rememberSaveable { mutableIntStateOf(-1) }
     val indexState = rememberLazyListState()
     val topicState = rememberLazyListState()
+    var currentPlate by rememberSaveable { mutableIntStateOf(0) }
+    var ketamineTab by rememberSaveable { mutableIntStateOf(0) }
+    val isKetamine = selected == KETAMINE_PAGE
+    val plates = remember(selected,uk) { blockPlates(selected,uk) }
+    val detail = remember(ketamineTab) { ketamineCards(ketamineTab) }
     fun open(i: Int) {
         parent = selected.takeIf { it in 0 until pages.lastIndex } ?: -1
+        if (selected < 0) {
+            currentPlate = 0
+            ketamineTab = 0
+            topicState.requestScrollToItem(0)
+        }
         selected = i
     }
     fun back() {
@@ -219,7 +249,7 @@ internal fun BlockScreen(lang: String, insets: PaddingValues, exit: () -> Unit, 
         state=list, contentPadding=OrthoScrollPadding(insets), verticalArrangement=Arrangement.spacedBy(10.dp)) {
         item {
             DirectoryHeading(heading,lang,::back)
-            if (selected != pages.lastIndex) Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(10.dp)) {
+            if (selected != pages.lastIndex && !isKetamine) Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(10.dp)) {
                 if (!dose) OutlinedButton(onClick={open(pages.size)},modifier=Modifier.weight(1f).heightIn(min=48.dp)) {
                     Text(if(uk)"Доза лідокаїну" else "Lidocaine dose")
                 }
@@ -237,22 +267,47 @@ internal fun BlockScreen(lang: String, insets: PaddingValues, exit: () -> Unit, 
             item { Text(if(uk)"До блокади зафіксуйте нейроваскулярний статус. При загрозі ішемії не затримуйте відновлення кровоплину."
                 else "Document neurovascular status before the block. Never delay reperfusion of a threatened limb.",
                 color=MaterialTheme.colorScheme.error) }
-            items(pages.lastIndex,key={ "block-$it" }) { i ->
-                OrthoListRow(if(i==0) R.drawable.ic_exam else R.drawable.ic_library,pages[i].title,pages[i].area,
-                    highlighted=i==0) { topicState.requestScrollToItem(0); open(i) }
+            fun group(title: String, ids: List<Int>) {
+                item(key="heading-${ids.first()}",contentType="heading") { OrthoSectionHeading(title) }
+                items(ids.size,key={ "block-${ids[it]}" },contentType={ "topic" }) { offset ->
+                    val i = ids[offset]
+                    OrthoListRow(if(i==0) R.drawable.ic_exam else R.drawable.ic_library,pages[i].title,pages[i].area,
+                        highlighted=i==0) { open(i) }
+                }
             }
+            group(if(uk)"Підготовка й седація" else "Preparation and sedation", listOf(0, KETAMINE_PAGE))
+            group(if(uk)"Блокади за ділянкою" else "Blocks by region", listOf(1,2,3,4,5))
+            group(if(uk)"Особливі ситуації та контроль" else "Special situations and review", listOf(6,7))
         } else {
             item { Text(section.area,style=MaterialTheme.typography.titleSmall,color=MaterialTheme.colorScheme.primary) }
-            items(section.parts.size,key={"section-$selected-$it"}) { i ->
-                val part=section.parts[i]
+            if (plates.isNotEmpty()) item(key="anatomy-$selected",contentType="anatomy") {
+                BlockAtlas(plates,selected,uk,currentPlate) { currentPlate=it }
+            }
+            if (isKetamine) item(key="sedation-mode",contentType="mode") {
+                FlowRow(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(6.dp)) {
+                    val tabs = if(uk) listOf("Безпека","Дорослі","Діти","Дихальні шляхи")
+                        else listOf("Safety","Adults","Children","Airway rescue")
+                    tabs.forEachIndexed { tab,label ->
+                        OrthoChoiceChip(tab == ketamineTab,{ ketamineTab=tab }) { Text(label) }
+                    }
+                }
+                if (ketamineTab in 1..2) Text(
+                    if(uk)"Лише після перевірки безпеки. Окремий лікар для седації, моніторинг, готовність до вентиляції. Звірте мг/кг, концентрацію та шлях введення."
+                    else "Check safety first. Dedicated sedation clinician, monitoring and immediate ventilation capability. Verify mg/kg, concentration and route.",
+                    style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.error)
+            }
+            items(if(isKetamine) detail.size else section.parts.size,
+                key={"section-$selected-${if(isKetamine) detail[it] else it}"},contentType={"instruction"}) { i ->
+                val index = if (isKetamine) detail[i] else i
+                val part=section.parts[index]
                 OrthoCard {
                     Text(part.first,style=MaterialTheme.typography.titleMedium,
-                        color=if(selected==pages.lastIndex) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary)
+                        color=if(selected==pages.lastIndex || isKetamine && index==9) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary)
                     Text(part.second,style=MaterialTheme.typography.bodyMedium)
                 }
             }
             item { OrthoSectionHeading(if(uk)"Джерела" else "References") }
-            items(section.sources.size) { i ->
+            items(section.sources.size,contentType={"reference"}) { i ->
                 val ref=blockReferences[section.sources[i]]
                 OrthoListRow(R.drawable.ic_external,ref.first) { source(ref.second) }
             }

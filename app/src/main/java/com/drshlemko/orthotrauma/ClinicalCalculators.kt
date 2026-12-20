@@ -255,7 +255,8 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
  val access=LocalAccess.current
  val pulse=LocalPulse.current
  val colors=MaterialTheme.colorScheme
- val calc=catalog.firstOrNull{it.id==selected}
+ val byId=remember(catalog){catalog.associateBy { it.id }}
+ val calc=selected?.let { byId[it] }
  fun t(uk:String,en:String)=tr(lang,uk,en)
  if(calc==null){
   TrackList(directoryState)
@@ -268,6 +269,15 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
     else -> libraryItems.filter { it.guide==null }.matching(query).map { it.key }.toSet()
    }
   }
+  val pins=access.tools
+  val visibleGroups=remember(pins,matchingIds,query.isBlank(),byId) {
+   val order=if(query.isBlank() && pins.isNotEmpty()) {
+    val pinned=pins.toSet()
+    listOf(Group(l("Закріплені інструменти","Pinned tools"),pins)) +
+      groups.map{it.copy(ids=it.ids-pinned)}
+   } else groups
+   order.map { group -> group.name to group.ids.filter { it in matchingIds }.mapNotNull(byId::get) }
+  }
   Box(Modifier.fillMaxSize(), contentAlignment=Alignment.TopCenter) {
   LazyColumn(Modifier.widthIn(max=OrthoUi.ContentWidth).fillMaxSize().imePadding(),state=directoryState,contentPadding=OrthoScrollPadding(insets),verticalArrangement=Arrangement.spacedBy(OrthoUi.CardGap)){
    item{DirectoryHeading(t("Клінічні калькулятори","Clinical calculators"),lang,onDirectBack)}
@@ -275,14 +285,10 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
     OrthoSearchField(query, { onQuery(it); directoryState.requestScrollToItem(0) },
         t("Знайти шкалу","Find a score"), lang)
    }
-   val visibleGroups=if(query.isBlank() && access.tools.isNotEmpty())
-    listOf(Group(l("Закріплені інструменти","Pinned tools"),access.tools)) +
-     groups.map{it.copy(ids=it.ids-access.tools.toSet())} else groups
-   visibleGroups.forEach{group->
-    val matches=group.ids.filter { it in matchingIds }.mapNotNull{id->catalog.firstOrNull{it.id==id}}
+   visibleGroups.forEach{ (name,matches) ->
     if(matches.isNotEmpty()){
-     item{OrthoSectionHeading(group.name.get(lang))}
-     items(matches,key={it.id}){c->
+     item(contentType="heading"){OrthoSectionHeading(name.get(lang))}
+     items(matches,key={it.id},contentType={"calculator"}){c->
       OrthoListRow(groupIcon(c.id),c.title,c.subtitle.get(lang),accessory={
        Row {
         val pin = c.id in access.tools

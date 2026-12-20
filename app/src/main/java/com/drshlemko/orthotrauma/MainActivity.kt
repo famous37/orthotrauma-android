@@ -223,6 +223,8 @@ private val sections=listOf(
  val filteredGuides = remember(guides,guideQuery) {
   if(guideQuery.isBlank())guides else guides.matching(guideQuery)
  }
+ val articleGroups = remember(filteredGuides) { groupArticles(filteredGuides) }
+ var selectedGroup by rememberSaveable { mutableStateOf("") }
  val savedState = rememberLazyListState()
  val savedFilters = remember { SavedFilters() }
  val calculatorState = rememberLazyListState()
@@ -426,6 +428,7 @@ private val sections=listOf(
    page == "calculators" && directTool == null && calculatorQuery.isNotEmpty() -> { keyboard?.hide(); calculatorQuery="" }
    page == "history" -> page = "browser"
    page == "articles" && guideQuery.isNotEmpty() -> guideQuery=""
+   page == "articles" && selectedGroup.isNotEmpty() -> {selectedGroup="";articlesState.requestScrollToItem(0)}
    page == "browser" && webQuery.isNotEmpty() -> webQuery = ""
    page == "calculators" && directTool != null -> {
     keyboard?.hide()
@@ -1053,19 +1056,40 @@ private val sections=listOf(
    } else if (page == "articles" || page == "reading") {
     item { DirectoryHeading(t("Статті","Articles"),lang,::back) }
     item {
-     OrthoSearchField(guideQuery,{ guideQuery=it; articlesState.requestScrollToItem(0) },
+     OrthoSearchField(guideQuery,{ guideQuery=it; selectedGroup=""; articlesState.requestScrollToItem(0) },
       t("Знайти статтю","Find an article"),lang)
     }
     if (library == null && !libraryFailed) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
     val tqGuide=matchesTourniquet(guideQuery)
     val blockGuide=blockMatch(guideQuery)
-    if (library != null) item {
-     OrthoSectionHeading(if(filteredGuides.isEmpty() && !tqGuide && !blockGuide)t("Нічого не знайдено","No matches") else
-       t("На пристрої","On device")+" · "+(filteredGuides.size + listOf(tqGuide,blockGuide).count { it }))
+    val total = filteredGuides.size + (if(tqGuide) 1 else 0) + (if(blockGuide) 1 else 0)
+    if (library != null && total==0) item { OrthoSectionHeading(t("Нічого не знайдено","No matches")) }
+    if (library != null && guideQuery.isBlank()) item(key="article-filters") {
+     fun choose(id:String) {
+      selectedGroup=if(selectedGroup==id) "" else id
+      articlesState.requestScrollToItem(0)
+     }
+     androidx.compose.foundation.lazy.LazyRow(horizontalArrangement=Arrangement.spacedBy(6.dp)) {
+      item { OrthoChoiceChip(selectedGroup.isEmpty(),{choose("")}) { Text(t("Усі","All")+" · "+total) } }
+      item { OrthoChoiceChip(selectedGroup=="quick",{choose("quick")}) { Text(t("Процедури","Procedures")) } }
+      articleGroups.keys.forEach { group ->
+       item(key=group.name) {
+        OrthoChoiceChip(selectedGroup==group.name,{choose(group.name)}) { Text(group.label.get(lang)) }
+       }
+      }
+     }
     }
-    libraryRows(filteredGuides,favorites,lang,::openEntry,::toggleFavorite)
-    if(blockGuide) item(key="blocks") { BlockRow(lang,::openBlocks) }
-    if(tqGuide) item(key="tq") { TourniquetRow(lang,::openTourniquet) }
+    if ((selectedGroup.isEmpty() || selectedGroup=="quick") && (tqGuide || blockGuide)) {
+     item(key="procedure-heading",contentType="group") { OrthoSectionHeading(t("Процедури в ER","ED procedures")) }
+     if(tqGuide) item(key="tq",contentType="quick") { TourniquetRow(lang,::openTourniquet) }
+     if(blockGuide) item(key="blocks",contentType="quick") { BlockRow(lang,::openBlocks) }
+    }
+    articleGroups.forEach { (group,entries) ->
+     if (selectedGroup.isEmpty() || selectedGroup==group.name) {
+      item(key="group-"+group.name,contentType="group") { OrthoSectionHeading(group.label.get(lang)+" · "+entries.size) }
+      libraryRows(entries,favorites,lang,::openEntry,::toggleFavorite)
+     }
+    }
    }else if(page=="history"){
     item {
      DirectoryHeading(t("Історія","History"),lang,::back) {

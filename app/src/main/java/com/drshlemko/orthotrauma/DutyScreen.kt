@@ -122,33 +122,28 @@ internal fun DutyScreen(
     val byKey = remember(library, query) {
         (if (query.isBlank()) library else library.matching(query)).associateBy { it.key }
     }
-    val showBlock = blockMatch(query)
-    val showTq = matchesTourniquet(query)
-    val tools = config.tools.mapNotNull(byKey::get)
-    val articles = config.articles.mapNotNull(byKey::get)
+    val showBlock = remember(query) { blockMatch(query) }
+    val showTq = remember(query) { matchesTourniquet(query) }
+    val tools = remember(config, byKey) { config.tools.mapNotNull(byKey::get) }
+    val articles = remember(config, byKey) { groupArticles(config.articles.mapNotNull(byKey::get)) }
     TrackList(state)
     LazyColumn(Modifier.fillMaxHeight().widthIn(max = OrthoUi.ContentWidth).fillMaxWidth().imePadding(),
         state = state, contentPadding = OrthoScrollPadding(insets),
         verticalArrangement = Arrangement.spacedBy(OrthoUi.CardGap)) {
         item {
             DutyHeader(lang, t("Чергування", "On call"), onBack)
-            Spacer(Modifier.height(8.dp))
-            if (showTq) {
-                TourniquetRow(lang, onTourniquet)
-                Spacer(Modifier.height(OrthoUi.CardGap))
-            }
-            if (showBlock) {
-                BlockRow(lang,onBlocks)
-                Spacer(Modifier.height(OrthoUi.CardGap))
-            }
+        }
+        item(key="duty-find") {
+            OrthoSearchField(query, onQuery, t("Алгоритми та шкали", "Pathways and scores"), lang)
+        }
+        if (showTq) item(key="duty-bleed",contentType="shortcut") { TourniquetRow(lang, onTourniquet) }
+        if (showBlock) item(key="duty-pain",contentType="shortcut") { BlockRow(lang,onBlocks) }
+        item(key="duty-exam",contentType="shortcut") {
             OrthoListRow(R.drawable.ic_exam, t("Нейроваскулярний огляд", "Neurovascular exam"),
                 if (active) t("Продовжити поточний випадок", "Continue current case")
                 else t("Обидві кінцівки · повторні огляди", "Both limbs · serial examinations"), highlighted = true, onClick = onExam)
         }
         item { SafetyNote(config.caution.get(lang)) }
-        item {
-            OrthoSearchField(query, onQuery, t("Алгоритми та шкали", "Pathways and scores"), lang)
-        }
         if (tools.isNotEmpty()) item {
             OrthoSectionHeading(t("Швидкі розрахунки", "Quick calculations"))
             FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -161,11 +156,13 @@ internal fun DutyScreen(
                 }
             }
         }
-        if (articles.isNotEmpty()) item {
-            OrthoSectionHeading(t("Невідкладні стани", "Emergency pathways") + " · " + articles.size)
-        }
-        items(articles, key = { it.key }) { entry ->
-            OrthoListRow(entry.icon, entry.title.get(lang)) { onOpen(entry) }
+        articles.forEach { (category, entries) ->
+            item(key=category.name,contentType="heading") {
+                OrthoSectionHeading(category.label.get(lang) + " · " + entries.size)
+            }
+            items(entries, key = { it.key },contentType={"article"}) { entry ->
+                OrthoListRow(entry.icon, entry.title.get(lang)) { onOpen(entry) }
+            }
         }
         if (tools.isEmpty() && articles.isEmpty() && !showTq && !showBlock) item {
             Text(t("Збігів немає", "No matches"), style = type.bodyLarge)

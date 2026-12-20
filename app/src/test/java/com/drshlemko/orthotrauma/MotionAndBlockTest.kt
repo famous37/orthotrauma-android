@@ -21,8 +21,34 @@ class MotionAndBlockTest {
         assertNull(lidocaineLeft(50.0,-1.0))
         assertNull(lidocaineLeft(Double.NaN,0.0))
     }
+    @Test fun completeGuideGroups() {
+        val keys = GuideGroup.entries.flatMap { it.ids.toList() }
+        assertEquals(27, keys.size)
+        assertEquals(keys.size,keys.toSet().size)
+        val sample = (keys + "new").map { LibraryItem("article:$it",LibraryText(it,it),null,it) }
+        val grouped = groupArticles(sample.reversed())
+        assertEquals(sample,grouped.values.flatten())
+    }
+    @Test fun anatomyAndReferenceIntegrity() {
+        for(uk in listOf(true,false)) {
+            val pages = topics(uk)
+            assertEquals("LAST",pages.last().title)
+            assertEquals(if(uk)"Кетамін" else "Ketamine", pages[KETAMINE_PAGE].title)
+            assertEquals(ketamineRefs, pages[KETAMINE_PAGE].sources.map { blockReferences[it] })
+            assertTrue(pages.all { it.sources.isNotEmpty() && it.sources.all { id -> id in blockReferences.indices } })
+            val diagrams = (1..5).flatMap { blockPlates(it,uk) }
+            assertEquals(12,diagrams.size)
+            assertTrue(diagrams.all { it.legend.lines().size==4 && it.child.isNotEmpty() && it.path.isNotEmpty() })
+            assertTrue(blockPlates(KETAMINE_PAGE,uk).isEmpty())
+            val cards = pages[KETAMINE_PAGE].parts
+            assertEquals(cards.indices.toSet(), (0..3).flatMap { ketamineCards(it) }.toSet())
+            assertFalse(ketamineCards(1).any { it in 6..7 })
+            assertFalse(ketamineCards(2).any { it in listOf(4,5,11) })
+            assertEquals(9,ketamineCards(3).first())
+        }
+    }
     @Test fun blockTerms() {
-        listOf("блокада","вивих","Діти","LAST","lidocaine","fracture reduction").forEach { assertTrue(blockMatch(it)) }
+        listOf("блокада","вивих","Діти","LAST","lidocaine","fracture reduction","кетамін діти","ketamine sedation").forEach { assertTrue(blockMatch(it)) }
         assertFalse(blockMatch("unrelated search"))
     }
 }

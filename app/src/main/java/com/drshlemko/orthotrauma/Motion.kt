@@ -39,6 +39,8 @@ internal class FrameSample(private val window: Window) {
     private var late = 0
     private var dropped = 0
     private var worst = 0L
+    private var within120 = 0
+    private val bins = IntArray(501)
     private var generation = 0
     var running by mutableStateOf(false)
         private set
@@ -48,6 +50,8 @@ internal class FrameSample(private val window: Window) {
         if (running || Build.VERSION.SDK_INT < 31) return
         val token = synchronized(lock) {
             samples = 0; late = 0; dropped = 0; worst = 0L
+            within120 = 0
+            bins.fill(0)
             ++generation
         }
         val thread = HandlerThread("OrthoFrameSample").apply { start() }
@@ -59,6 +63,8 @@ internal class FrameSample(private val window: Window) {
                     dropped += skipped
                     if (deadline > 0 && duration >= 0 && frame.getMetric(FrameMetrics.FIRST_DRAW_FRAME) == 0L) {
                         samples++
+                        if (duration <= 1_000_000_000L / 120) within120++
+                        bins[((duration + 999_999L) / 1_000_000L).coerceAtMost(500L).toInt()]++
                         if (duration > deadline) late++
                         worst = maxOf(worst, duration)
                     }
@@ -79,7 +85,16 @@ internal class FrameSample(private val window: Window) {
         worker = null
         result = synchronized(lock) {
             generation++
-            "$late / $samples  ·  max ${worst / 1000000} ms  ·  Δ $dropped"
+            val threshold = (samples * 95L + 99) / 100
+            var seen = 0L
+            val percentile = bins.indexOfFirst { seen += it; seen >= threshold }
+            val p95 = when {
+                samples == 0 -> "—"
+                percentile >= 500 -> "≥500"
+                else -> percentile.toString()
+            }
+            val inBudget = if (samples > 0) "${within120 * 100L / samples}%" else "—"
+            "$late / $samples  ·  max ${worst / 1000000} ms  ·  Δ $dropped\np95 $p95 ms  ·  ≤ 8.33 ms   $inBudget"
         }
         running = false
     }
@@ -91,7 +106,7 @@ internal fun MotionSettings(uk: Boolean, sample: FrameSample) {
     val view = androidx.compose.ui.platform.LocalView.current
     OrthoCard {
         Text(if (uk) "Плавність інтерфейсу" else "Frame timing", style = MaterialTheme.typography.titleMedium)
-        val hz = view.display?.refreshRate?.toInt()
+        val hz = view.display?.refreshRate?.let { kotlin.math.round(it).toInt() }
         Text(if (uk) "Екран зараз: ${hz ?: "—"} Гц. Запустіть вимірювання, прокрутіть списки та поверніться сюди."
              else "Display now: ${hz ?: "—"} Hz. Start, scroll through lists and return here.",
              style = MaterialTheme.typography.bodySmall)
@@ -101,8 +116,8 @@ internal fun MotionSettings(uk: Boolean, sample: FrameSample) {
         }
         if (sample.result.isNotEmpty()) {
             Text(sample.result, style = MaterialTheme.typography.titleMedium)
-            Text(if (uk) "Запізнілі кадри / виміряні кадри · найдовший кадр · Δ пропущені звіти"
-                 else "Late frames / measured frames · longest frame · Δ missed reports",
+            Text(if (uk) "Запізнілі кадри / виміряні · найдовший кадр · Δ пропущені звіти. p95 — час для 95% кадрів. Частка до 8,33 мс показує запас часу для 120 Гц. Фактична частота залежить від дисплея."
+                 else "Late / measured frames · longest frame · Δ missed reports. p95 is the 95th percentile. The share within 8.33 ms reflects the 120 Hz time budget. Actual refresh depends on the display.",
                  style = MaterialTheme.typography.bodySmall)
         }
     }

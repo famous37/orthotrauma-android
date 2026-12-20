@@ -14,6 +14,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 
 internal fun matchesTourniquet(query: String): Boolean {
+    if (query.isBlank()) return true
     val keywords = "джгут турнікет кровотеча кровотечі гемостаз судини судинна артерія артеріальна ішемія ампутація вороток конверсія tourniquet tq bleeding haemorrhage hemorrhage vascular artery arterial limb control windlass cat conversion"
     return query.trim().lowercase().split(Regex("\\s+")).all { it in keywords }
 }
@@ -63,15 +64,15 @@ internal fun TourniquetScreen(lang: String, insets: PaddingValues, back: () -> U
         item { TqStep(t("Кровотеча з кінцівки загрожує життю", "Life-threatening limb haemorrhage"),
             t("Притисніть джерело. При струменевій кровотечі, швидкому накопиченні крови, масивній кровотечі з кукси або неефективности тиску негайно накладіть турнікет. Паралельно викличте хірурга й анестезіолога, активуйте протокол масивної кровотечі.",
               "Press directly on the source. For uncontrolled major bleeding, spurting blood, rapid pooling or major bleeding from an amputation, apply a tourniquet immediately. Call surgery and anaesthesia and activate the major haemorrhage protocol in parallel."), alert = true) }
-        item { TqStep(t("1   Оголіть кінцівку й знайдіть рану", "1   Expose and locate the wound"),
+        item(contentType="drawing") { TqStep(t("1   Оголіть кінцівку й знайдіть рану", "1   Expose and locate the wound"),
             t("У приймальному відділенні накладіть широкий заводський турнікет на шкіру за 5–7 см проксимальніше від найближчого до тулуба краю рани. Перевірте всю окружність кінцівки. Не накривайте рану або суглоб. Якщо стрічка припадає на лікоть чи коліно, перенесіть її вище суглоба.",
               "In the ED apply a commercial limb tourniquet on skin 5–7 cm proximal to the wound edge nearest the torso. Inspect all sides for other wounds. Keep the strap off the wound and joints. If it would cross the elbow or knee, move proximal to that joint."),
             R.drawable.tq_site,t("Передпліччя. Стрічка між ліктем і раною, відстань до рани 5–7 см.", "Forearm. The strap lies between the elbow and wound, 5–7 cm from the wound.")) }
-        item { TqStep(t("2   Натягніть • закрутіть • зафіксуйте", "2   Pull • twist • lock"),
+        item(contentType="drawing") { TqStep(t("2   Натягніть • закрутіть • зафіксуйте", "2   Pull • twist • lock"),
             t("Протягніть стрічку крізь пряжку, максимально виберіть слабину й закріпіть липучку. Крутіть вороток до повної зупинки крові та зникнення дистального пульсу, якщо кінцівка збережена. Вкладіть вороток у фіксатор, закрийте запобіжну стрічку. Запишіть час на джгуті та в карті. Кількість обертів залежить від результату.",
               "Thread the buckle, pull all slack out and fasten the strap. Twist the windlass until bleeding stops completely and no distal pulse remains in an intact limb. Seat the rod in the clip, secure the retaining strap and record the time on the strap and chart. Use the clinical endpoint, not a fixed turn count."),
             R.drawable.tq_twist,t("Натяг вільного кінця, обертання воротка та його фіксація.", "Pull the free end, turn the windlass, secure it in the clip.")) }
-        item { TqStep(t("3   Кров іде або пульс зберігся", "3   Bleeding or pulse persists"),
+        item(contentType="drawing") { TqStep(t("3   Кров іде або пульс зберігся", "3   Bleeding or pulse persists"),
             t("На схемі 1 — перший турнікет, 2 — додатковий. Стрілка вказує напрямок до тулуба.\n\nДотягніть перший турнікет. Якщо цього замало, одразу додайте другий впритул із проксимального боку, поза суглобом. Залиште перший затягнутим. Знову огляньте рану та перевірте пульс. Якщо кровотеча триває, притискайте й тампонуйте доступне джерело, негайно забезпечте хірургічний контроль. Не затискайте судини наосліп.",
               "The arrow points towards the torso. 1 is the original device and 2 is the additional one.\n\nTighten the first device. If still ineffective, immediately apply a second beside it on the proximal side, clear of the joint. Keep the first tight. Recheck wound and pulse. If bleeding continues, compress and pack the accessible source and proceed to immediate surgical control. Avoid blind clamping."),
             R.drawable.tq_pair,t("Рана біля коліна. Обидві стрічки на стегні. Друга ближче до тулуба.", "Wound near knee. Both bands are on the thigh, the second closer to the torso.")) }
@@ -94,7 +95,7 @@ internal fun TourniquetScreen(lang: String, insets: PaddingValues, back: () -> U
             t("Якщо судинна реконструкція недоступна, узгодьте термінове переведення вже під час гемостазу. Залиште джгути видимими. Передайте бік і рівень травми, час травми й першого затягування, кількість і положення джгутів, рецидиви, гемодинаміку, переливання, чутливість і рухи. Невідомий час так і позначте.",
               "If vascular repair is unavailable, arrange urgent transfer during haemorrhage control. Keep devices visible. Report side and level, injury and first application times, number and sites of devices, rebleeding, haemodynamics, transfusion and motor and sensory findings. Explicitly record unknown times.")) }
         item { OrthoSectionHeading(t("Джерела", "References")) }
-        items(tqSources.size) { i ->
+        items(tqSources.size,contentType={"reference"}) { i ->
             val link = tqSources[i]
             OrthoListRow(R.drawable.ic_external,link.first) { source(link.second) }
         }
