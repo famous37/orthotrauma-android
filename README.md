@@ -4,7 +4,7 @@
 
 [**Відкрити довідник / Open in browser**](https://famous37.github.io/orthotrauma-android/)
 
-[Google Play](https://play.google.com/store/apps/details?id=com.drshlemko.orthotrauma) · [Android APK](https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/OrthoTrauma-157.apk) · [APK у ZIP / APK ZIP](https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/OrthoTrauma-157.zip)
+[Google Play](https://play.google.com/store/apps/details?id=com.drshlemko.orthotrauma) · [Android APK](https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/OrthoTrauma-158.apk) · [APK у ZIP / APK ZIP](https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/OrthoTrauma-158.zip)
 
 [Офлайн-версія / Offline web ZIP](https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/OrthoTrauma-Web-1.3.0.zip) · [Реліз / Release 1.3.0](https://github.com/famous37/orthotrauma-android/releases/tag/v1.3.0)
 
@@ -40,7 +40,7 @@ Switch between English and Ukrainian, adjust text size, bookmark resources and c
 
 ## Файли випуску / Release files
 
-[Google Play AAB](https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/OrthoTrauma-Play-157.aab) · [AAB + матеріали / Play kit ZIP](https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/OrthoTrauma-Play-157.zip) · [Скриншоти / Screenshots ZIP](https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/OrthoTrauma-Play-screenshots.zip) · [SHA-256](https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/SHA256SUMS.txt)
+[Google Play AAB](https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/OrthoTrauma-Play-158.aab) · [AAB + матеріали / Play kit ZIP](https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/OrthoTrauma-Play-158.zip) · [Скриншоти / Screenshots ZIP](https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/OrthoTrauma-Play-screenshots.zip) · [SHA-256](https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/SHA256SUMS.txt)
 
 [Усі випуски / All releases](https://github.com/famous37/orthotrauma-android/releases) · [Політика конфіденційності / Privacy](PRIVACY_POLICY.md) · [Зворотний зв’язок / Feedback](https://github.com/famous37/orthotrauma-android/issues)
 
