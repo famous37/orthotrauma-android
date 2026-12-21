@@ -1,0 +1,100 @@
+name: Replace v1.3.0 Android downloads with 158
+on:
+  push:
+    branches: [editorial/1.3-illustrated-guides]
+    paths: ['.github/workflows/replace-158.yml', 'qa/release158.py']
+permissions:
+  contents: read
+  actions: read
+concurrency: orthotrauma-158-release
+jobs:
+  prepare:
+    if: contains(github.event.head_commit.message, '[publish-158]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check signed build and upgrade test provenance
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          run=50697755971
+          test "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/$run --jq '.head_sha + ":" + .conclusion')" = 'f0c90f22da8b4c5ed8fe10e06c147b0545431c4d:success'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs" --jq '.jobs[] | [.name,.conclusion] | @tsv'
+      - uses: actions/download-artifact@v8
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50697755971
+          name: Android-158
+          path: candidate
+      - name: Verify candidate signatures, bundle manifest and package identity
+        run: |
+          set -euo pipefail
+          (cd candidate && sha256sum -c SHA256SUMS.txt)
+          echo "7e30c950b5e656e6280a8294dc7cb4076d1e0c81f8e4211e68f843a6ec787b51  candidate/OrthoTrauma-1.3.0.apk" | sha256sum -c -
+          echo "38385acbb2152096f8f89709686d55fb9b7d3f3ac98fb98095c1273f67b9917b  candidate/OrthoTrauma-1.3.0.aab" | sha256sum -c -
+          tools="$ANDROID_HOME/build-tools/36.0.0"
+          cert=5de203fe3edd88344108d5889698418a588648f87bb8379c301f4c29619b4c6e
+          apk=candidate/OrthoTrauma-1.3.0.apk
+          bundle=candidate/OrthoTrauma-1.3.0.aab
+          "$tools/apksigner" verify --print-certs "$apk" | grep -i "$cert"
+          "$tools/aapt" dump badging "$apk" > badging.txt
+          grep -F "name='com.drshlemko.orthotrauma' versionCode='158' versionName='1.3.0'" badging.txt
+          jarsigner -verify "$bundle" | grep 'jar verified'
+          keytool -printcert -jarfile "$bundle" | tr -d ':' | grep -i "$cert"
+          curl -fsSL --retry 3 https://github.com/google/bundletool/releases/download/1.18.2/bundletool-all-1.18.2.jar -o bundletool.jar
+          java -jar bundletool.jar validate --bundle="$bundle"
+          java -jar bundletool.jar dump manifest --bundle="$bundle" > manifest.xml
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          root = ET.parse('manifest.xml').getroot()
+          android = '{http://schemas.android.com/apk/res/android}'
+          assert root.get('package') == 'com.drshlemko.orthotrauma'
+          assert root.get(android+'versionCode') == '158'
+          assert root.get(android+'versionName') == '1.3.0'
+          print('Verified Play manifest', root.attrib)
+          PY
+      - name: Verify previous downloads and prepare new archives and hashes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release download v1.3.0 --dir previous
+          (cd previous && sha256sum -c SHA256SUMS.txt)
+          python3 qa/release158.py prepare
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Android-release-swap-158
+          path: |
+            previous/
+            replacement/
+            notes158.md
+          if-no-files-found: error
+          retention-days: 14
+  replace:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: Android-release-swap-158
+      - name: Replace Android assets on existing release and redownload all seven files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 qa/release158.py publish
+          gh release download v1.3.0 --dir verified
+          cmp replacement/SHA256SUMS.txt verified/SHA256SUMS.txt
+          (cd verified && sha256sum -c SHA256SUMS.txt)
+          gh release view v1.3.0 --json url,isDraft,isPrerelease
