@@ -20,7 +20,7 @@ The device also stores pinned tool IDs, handedness and haptic preferences. Up to
 
 The internal test APK has separate storage. Its GitHub updater is disabled. Offline articles are bundled with the app. Local searches stay on the device until you explicitly choose website search. RUST comparison is temporary. No measurements or answers are stored in favorites.
 
-On call. Neurovascular examination entries and their local timestamps remain in volatile memory for the current case. Starting a new case and confirming the reset clears those entries. Ending the session or closing the application process can discard them. There are no patient identifier fields, server uploads or automatic chart exports. Record the findings separately in the clinical record.
+On call. Case timers, checklist marks, neurovascular examination entries and their local timestamps remain in volatile memory for the current case. Starting a new case and confirming the reset clears those entries. Ending the session or closing the application process can discard them. There are no patient identifier fields, server uploads or automatic chart exports. Record the findings separately in the clinical record.
 
 The fracture atlas runs locally. Favorites keep only the classification identifier. Answers may temporarily survive screen recreation. They are not sent to websites or included in bookmarks.
 
@@ -51,7 +51,7 @@ OrthoTrauma — освітній і професійний довідник з �
 
 Тестовий APK має окреме сховище. Перевірку оновлень GitHub у ньому вимкнено. Офлайн-статті входять до складу застосунку. Локальні запити залишаються на пристрої, доки ви явно не виберете пошук на сайті. Порівняння RUST тимчасове. Обране зберігає лише посилання на матеріали й шкали без результатів та відповідей.
 
-У режимі чергування результати нейроваскулярних оглядів із часом запису залишаються в оперативній пам’яті лише для поточного випадку. Щоб видалити їх, почніть новий випадок і підтвердьте очищення. Після завершення сеансу чи закриття процесу застосунку записи можуть зникнути. Полів для ідентифікаторів пацієнта, передавання результатів на сервер і автоматичного експорту до медичної картки немає. Окремо внесіть результати огляду в медичну документацію.
+У режимі чергування таймери, позначки в контрольних списках і результати нейроваскулярних оглядів із часом запису залишаються в оперативній пам’яті лише для поточного випадку. Щоб вилучити їх, почніть новий випадок і підтвердьте очищення. Після завершення сеансу чи закриття процесу застосунку записи можуть зникнути. Полів для ідентифікаторів пацієнта, передавання результатів на сервер і автоматичного експорту до медичної картки немає. Окремо внесіть результати огляду в медичну документацію.
 
 Атлас переломів працює на пристрої. В обраному зберігається лише ідентифікатор класифікації. Відповіді можуть тимчасово зберігатися під час відновлення екрана. Вони не потрапляють до закладок і не передаються на вебсайти.
 

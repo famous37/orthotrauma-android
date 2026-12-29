@@ -242,6 +242,8 @@ private val sections=listOf(
  var progress by remember{mutableIntStateOf(100)}
  var browserError by rememberSaveable { mutableStateOf<String?>(null) }
  var externalLink by remember { mutableStateOf<String?>(null) }
+ var findInPage by remember { mutableStateOf(false) }
+ var invalidAddress by remember { mutableStateOf(false) }
  var showGestures by remember { mutableStateOf(false) }
  var webOrigin by rememberSaveable { mutableStateOf("home") }
  val rendererLost = browserError == "renderer" || browserError == "provider"
@@ -267,7 +269,7 @@ private val sections=listOf(
  val webUri = remember(currentUrl) { currentUrl.toUri() }
  val webArticle = remember(webUri) { isReadingPath(webUri.path.orEmpty()) }
  val canCollapse = readingLayout || (page=="web" && webArticle && browserError==null)
- val barMode = barMode(immersive, canCollapse, dockVisible, moreMenu)
+ val barMode = barMode(immersive, canCollapse, dockVisible, moreMenu || findInPage)
  // A directory must never depend on the last frame of a disposed reader animation.
  // Keep this state independent of page-scoped bar and gesture state.
  val pinnedBars: State<Float> = remember { mutableFloatStateOf(1f) }
@@ -418,6 +420,7 @@ private val sections=listOf(
  fun back() {
   when {
    customView != null -> { val cb=customCallback;customCallback=null;customView=null;cb?.onCustomViewHidden() }
+   page == "web" && findInPage -> { keyboard?.hide(); findInPage = false }
    full -> full = false
    page == "web" && web?.canGoBack() == true -> historyStep(-1)
    page == "web" -> page = webOrigin
@@ -452,20 +455,30 @@ private val sections=listOf(
   storeBookmarks(if(saved.any{it.url==url})saved.filterNot{it.url==url} else listOf(SavedPage(title,url))+saved)
  }
  fun bookmark()=togglePage(currentUrl,currentTitle)
- fun search(){if(webQuery.isNotBlank())open(SITE+"search?q="+Uri.encode(webQuery.trim()))}
+ fun search(){
+  val input=BrowserInput.resolve(webQuery)
+  keyboard?.hide()
+  when(input.action){
+   BrowserInput.Action.OPEN -> open(input.value)
+   BrowserInput.Action.CONFIRM_EXTERNAL -> externalLink=input.value
+   BrowserInput.Action.SEARCH -> open(SITE+"search?q="+Uri.encode(input.value))
+   BrowserInput.Action.INVALID -> invalidAddress=true
+  }
+ }
  fun share(){context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,currentTitle+"\n"+currentUrl),null))}
  val typography=remember(fontPercent){OrthoUi.typography(fontPercent)}
  MaterialTheme(colorScheme=colors,typography=typography){
+ if (foreground) DutyReminderHost(session, lang)
  if (page == "web" && showGestures) {
   AlertDialog(
    onDismissRequest={showGestures=false},
    title={Text(t("Жести у браузері","Browser gestures"))},
-   text={Text(t("Проведіть по назві OrthoTrauma вправо, щоб повернутися, або вліво, щоб перейти вперед. Для зміни масштабу зведіть або розведіть два пальці на сторінці.",
-    "Swipe the OrthoTrauma title right to go back or left to go forward. Pinch or spread two fingers on the page to zoom."))},
+   text={Text(t("На початку сторінки потягніть її верхню частину донизу й відпустіть, коли з’явиться стрілка оновлення. Проведіть по назві OrthoTrauma вправо, щоб повернутися, або вліво, щоб перейти вперед. Для зміни масштабу зведіть або розведіть два пальці на сторінці.",
+    "At the top of a page, pull down from the upper part and release when the reload arrow appears. Swipe the OrthoTrauma title right to go back or left to go forward. Pinch or spread two fingers on the page to zoom."))},
    confirmButton={TextButton(onClick={showGestures=false}){Text(t("Зрозуміло","Got it"))}}
   )
  }
- if (page == "web") externalLink?.let { link ->
+ if (page == "web" || page == "browser") externalLink?.let { link ->
   AlertDialog(onDismissRequest={externalLink=null},
    title={Text(t("Відкрити поза застосунком?","Open outside the app?"))},
    text={Text(link,maxLines=5,overflow=TextOverflow.Ellipsis)},
@@ -518,7 +531,10 @@ private val sections=listOf(
      val iconOnly=brandSpace < (58 + 100 * fontScale.coerceAtLeast(1f)).dp
      Box(Modifier.widthIn(max=OrthoUi.ContentWidth - OrthoUi.ScreenPadding * 2).fillMaxWidth()
        .height(OrthoUi.TouchTarget),contentAlignment=Alignment.CenterEnd) {
-     if(brandVisible && (!webPage || !webControls || moreMenu)) {
+     val findView = web
+     if(webPage && findInPage && findView!=null && browserError==null) {
+      BrowserFindBar(findView,lang){findInPage=false}
+     } else if(brandVisible && (!webPage || !webControls || moreMenu)) {
      HandedRow(Modifier.fillMaxWidth().graphicsLayer {
        compositingStrategy=androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha
        alpha=bars.value
@@ -559,7 +575,22 @@ private val sections=listOf(
            if(!showPin)DropdownMenuItem(text={Text(bookmarkLabel)},leadingIcon={OrthoIcon(bookmarkIcon,null)},onClick={moreMenu=false;bookmark()})
            DropdownMenuItem(text={Text(t("На весь екран","Full screen"))},leadingIcon={OrthoIcon(R.drawable.ic_fullscreen,null)},onClick={moreMenu=false;full=true})
            if(canForward)DropdownMenuItem(text={Text(t("Вперед","Forward"))},leadingIcon={OrthoIcon(R.drawable.ic_forward,null)},onClick={moreMenu=false;historyStep(1)})
-           DropdownMenuItem(text={Text(t("Оновити","Reload"))},leadingIcon={OrthoIcon(R.drawable.ic_reload,null)},onClick=::retryPage)
+           if(progress<100 && web!=null) {
+            DropdownMenuItem(text={Text(t("Зупинити завантаження","Stop loading"))},leadingIcon={OrthoIcon(R.drawable.ic_close,null)},
+              onClick={moreMenu=false;web?.stopLoading();progress=100;dockVisible=true})
+           } else {
+            DropdownMenuItem(text={Text(t("Оновити","Reload"))},leadingIcon={OrthoIcon(R.drawable.ic_reload,null)},onClick=::retryPage)
+           }
+           DropdownMenuItem(text={Text(t("Знайти на сторінці","Find in page"))},leadingIcon={OrthoIcon(R.drawable.ic_search,null)},
+             enabled=web!=null && browserError==null,onClick={moreMenu=false;dockVisible=true;findInPage=true})
+           DropdownMenuItem(text={Text(t("Скопіювати посилання","Copy link"))},leadingIcon={OrthoIcon(R.drawable.ic_copy,null)},
+             enabled=BrowserPolicy.embedded(currentUrl),onClick={
+              moreMenu=false
+              context.getSystemService(android.content.ClipboardManager::class.java)
+               ?.setPrimaryClip(android.content.ClipData.newPlainText(currentTitle,currentUrl))
+              if(android.os.Build.VERSION.SDK_INT<33)android.widget.Toast.makeText(context,
+               t("Посилання скопійовано","Link copied"),android.widget.Toast.LENGTH_SHORT).show()
+             })
            DropdownMenuItem(text={Text(t("Збільшити","Zoom in"))},leadingIcon={OrthoIcon(R.drawable.ic_zoom_in,null)},enabled=browserError==null,onClick={moreMenu=false;web?.zoomIn()})
            DropdownMenuItem(text={Text(t("Зменшити","Zoom out"))},leadingIcon={OrthoIcon(R.drawable.ic_zoom_out,null)},enabled=browserError==null,onClick={moreMenu=false;web?.zoomOut()})
            DropdownMenuItem(text={Text(t("Жести у браузері","Browser gestures"))},leadingIcon={OrthoIcon(R.drawable.ic_gesture,null)},onClick={moreMenu=false;showGestures=true})
@@ -581,7 +612,7 @@ private val sections=listOf(
      }
      }
      }
-     if(webPage && webControls && !moreMenu) {
+     if(webPage && webControls && !moreMenu && !findInPage) {
       val historyButtons: @Composable () -> Unit = {
        OrthoBack(lang, ::back, embedded = true)
        if(canForward) IconButton(onClick={historyStep(1)}) {
@@ -660,6 +691,7 @@ private val sections=listOf(
    val clearance=BrowserClearance(top.value,bottom.value)
    val latestClearance by rememberUpdatedState(clearance)
    val latestLang by rememberUpdatedState(lang)
+   val pullProgress = remember { mutableFloatStateOf(0f) }
    // No native padding at the bottom. For our pages only the last line
    // needs space, so give the document the full dock + gesture inset.
    // Other hosts never receive injected code. Translate a full-size viewport
@@ -696,7 +728,34 @@ private val sections=listOf(
      settings.cacheMode=WebSettings.LOAD_DEFAULT
      val motion=WebDockMotion(resources.displayMetrics.density)
      var articlePage=isReadingPath(currentUrl.toUri().path.orEmpty())
+     val pull = BrowserPull()
+     val dp = resources.displayMetrics.density
+     fun mayPull(v: WebView): Boolean = web === v && !full && customView==null && !moreMenu &&
+         !findInPage && browserError==null && progress==100 && !v.canScrollVertically(-1) &&
+         v.hitTestResult?.type!=WebView.HitTestResult.EDIT_TEXT_TYPE
      frame.observeMotion = { v, event ->
+      if(event.pointerCount!=1 || !mayPull(v)) {
+       pull.cancel()
+      } else {
+       val x = event.x/dp
+       val y = event.y/dp
+       val elapsed = event.eventTime-event.downTime
+       when(event.actionMasked){
+        MotionEvent.ACTION_DOWN -> pull.down(x,y,v.width/dp)
+        MotionEvent.ACTION_MOVE -> pull.move(x,y,elapsed)
+        MotionEvent.ACTION_UP -> if(pull.up(x,y,elapsed)){
+         // Finish delivering the release before starting a new navigation.
+         val before = v.url
+         v.post {
+          if (mayPull(v) && before==v.url && BrowserPolicy.embedded(before.orEmpty())) {
+           progress=0;dockVisible=true;v.reload()
+          }
+         }
+        }
+        else -> pull.cancel()
+       }
+      }
+      pullProgress.floatValue = pull.fraction
       if (!articlePage || web !== v || full || moreMenu || event.pointerCount>1 ||
           event.actionMasked==MotionEvent.ACTION_CANCEL) {
        motion.reset()
@@ -751,6 +810,7 @@ private val sections=listOf(
       }
       override fun onPageStarted(view:WebView,url:String,icon:android.graphics.Bitmap?){
        if(web!==view)return
+       findInPage=false;pull.cancel();pullProgress.floatValue=0f
        if(!BrowserPolicy.embedded(url)) {
         view.stopLoading();browserError="blocked";progress=100;dockVisible=true;return
        }
@@ -788,6 +848,7 @@ private val sections=listOf(
        if(web!==view || !r.isForMainFrame)return
        val url=r.url.toString()
        if(url!=currentUrl && url!=view.url)return
+       findInPage=false;pullProgress.floatValue=0f
        browserError=kind;progress=100;dockVisible=true;full=false;canForward=view.canGoForward()
       }
       override fun onReceivedError(view:WebView,r:WebResourceRequest,e:WebResourceError){
@@ -798,6 +859,7 @@ private val sections=listOf(
       }
       override fun onRenderProcessGone(view:WebView,detail:RenderProcessGoneDetail):Boolean{
        if(web===view){
+        findInPage=false;pullProgress.floatValue=0f
         web=null;customView=null;customCallback=null;full=false;dockVisible=true
         browserSession.discard();progress=100;canForward=false;moreMenu=false;browserError="renderer"
        }
@@ -838,12 +900,16 @@ private val sections=listOf(
      frame.browser?.let { v ->
       if(web===v) {
        if(browserError==null)browserSession.capture(v)
+       findInPage=false;pullProgress.floatValue=0f
        web=null
        val cb=customCallback;customCallback=null;customView=null;cb?.onCustomViewHidden()
       }
       frame.release(v,rendererLost=false)
      }
     })
+    if(!immersive && browserError==null && progress==100) {
+     BrowserPullIndicator(pullProgress,lang,Modifier.align(Alignment.TopCenter).padding(top=if(overlay)top else 0.dp))
+    }
     if(!immersive&&progress<100)LinearProgressIndicator(progress={progress/100f},modifier=Modifier.align(Alignment.TopCenter).padding(top=if(overlay)top else 0.dp).fillMaxWidth().height(2.dp))
     browserError?.let { issue ->
      val message=when(issue){
@@ -904,7 +970,7 @@ private val sections=listOf(
      page=="exam" -> ExamScreen(config,session,lang,padding,examState,::back) { context.openExternal(it) }
      else -> DutyScreen(config,library.orEmpty(),lang,padding,dutyState,dutyQuery,
       onQuery={dutyQuery=it; dutyState.requestScrollToItem(0)},onBlocks=::openBlocks,onTourniquet=::openTourniquet,onBack=::back,onExam={keyboard?.hide();page="exam"},
-      onOpen=::openEntry,active=session.active)
+      onOpen=::openEntry,onSource={context.openExternal(it)},session=session)
     }
    }
   } else if(page=="saved") {
@@ -1050,7 +1116,9 @@ private val sections=listOf(
    } else if (page=="browser") {
     item { DirectoryHeading(t("Браузер","Browser"),lang,::back) }
     item {
-     OrthoSearchField(webQuery,{ webQuery=it },t("Пошук на сайті","Search website"),lang,submit=::search)
+     OrthoSearchField(webQuery,{ webQuery=it;invalidAddress=false },t("Пошук на сайті або адреса","Search site or enter URL"),lang,submit=::search)
+     if(invalidAddress && webQuery.isNotBlank()) Text(t("Перевірте адресу вебсторінки.","Check the page address."),
+       color=colors.error,style=typography.bodySmall)
     }
     if(serial>0 && browserError==null && (currentUrl!=SITE || currentTitle!="OrthoTrauma")) item {
      OrthoListRow(R.drawable.ic_history,t("Продовжити перегляд","Continue browsing"),currentTitle) {

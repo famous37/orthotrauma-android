@@ -43,6 +43,8 @@ def study_sizes():
 def compact(value):
     return json.dumps(value,ensure_ascii=False,separators=(",",":"))
 (out/"library.js").write_text(
+    "globalThis.orthoDutyLists="+compact(json.loads((root/"app/src/main/assets/duty_checklists.json").read_text(encoding="utf-8")))+";\n"+
+    Path("duty.js").read_text(encoding="utf-8")+"\n"+
     "globalThis.orthoLibrary="+compact(library)+";\n"+
     "globalThis.orthoShortcuts="+compact(shortcuts)+";\n"+
     "globalThis.orthoAtlas="+compact(atlas)+";\n"+

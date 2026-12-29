@@ -1,0 +1,529 @@
+{
+  "version": 1,
+  "checklists": [
+    {
+      "id": "polytrauma",
+      "article": "polytrauma",
+      "title": {
+        "uk": "Політравма в дорослих",
+        "en": "Adult polytrauma"
+      },
+      "caution": {
+        "uk": "Якщо шок від кровотечі не минає попри реанімацію, терміново забезпечте гемостаз. Негативний результат FAST не виключає кровотечі.",
+        "en": "Persistent haemorrhagic shock despite resuscitation requires immediate bleeding control. A negative FAST does not rule out bleeding."
+      },
+      "items": [
+        {
+          "id": "bleeding",
+          "uk": "Зупиніть загрозливу для життя зовнішню кровотечу. За масивної крововтрати активуйте відповідний протокол.",
+          "en": "Control life-threatening external bleeding. Activate the major haemorrhage protocol if indicated."
+        },
+        {
+          "id": "airway",
+          "uk": "Забезпечте прохідність дихальних шляхів, захищаючи шийний відділ хребта.",
+          "en": "Secure the airway with cervical spine protection."
+        },
+        {
+          "id": "breathing",
+          "uk": "Оцініть дихання й оксигенацію. Негайно усуньте загрозливі для життя наслідки травми грудної клітки.",
+          "en": "Assess ventilation and oxygenation. Treat immediately life-threatening chest injuries."
+        },
+        {
+          "id": "circulation",
+          "uk": "Забезпечте судинний доступ. Оцініть перфузію, приховану крововтрату й відповідь на реанімацію.",
+          "en": "Establish vascular access. Check perfusion, occult blood loss and response to resuscitation."
+        },
+        {
+          "id": "disability",
+          "uk": "Запишіть оцінку за шкалою коми Ґлазґо та реакцію зіниць. Огляньте все тіло, запобігайте переохолодженню.",
+          "en": "Record Glasgow Coma Scale and pupillary responses. Expose for examination and prevent heat loss."
+        },
+        {
+          "id": "recheck",
+          "uk": "Повторіть первинний огляд після втручань. Передайте бригаді зміни стану та узгодьте подальші дії.",
+          "en": "Repeat the primary survey after interventions. Hand over trends and agree the next steps."
+        }
+      ],
+      "sources": [
+        {
+          "label": "NICE NG39 · Major trauma, §§ 1.4–1.7",
+          "url": "https://www.nice.org.uk/guidance/ng39/chapter/Recommendations"
+        },
+        {
+          "label": "Washington State DOH · Trauma Resuscitation Guideline",
+          "url": "https://doh.wa.gov/sites/default/files/2025-12/530322-TraumaResuscitationGuideline.pdf#page=8"
+        }
+      ]
+    },
+    {
+      "id": "open-fracture",
+      "article": "open-fracture",
+      "title": {
+        "uk": "Відкритий перелом довгої кістки",
+        "en": "Open long bone fracture"
+      },
+      "caution": {
+        "uk": "Ішемія, компартмент-синдром або значне забруднення потребують негайної хірургічної обробки.",
+        "en": "Ischaemia, compartment syndrome or heavy contamination requires immediate operative debridement."
+      },
+      "items": [
+        {
+          "id": "bleeding",
+          "uk": "Зупиніть масивну кровотечу. Запишіть час травми.",
+          "en": "Control major bleeding. Record the time of injury."
+        },
+        {
+          "id": "antibiotic",
+          "uk": "Негайно введіть антибіотик внутрішньовенно, бажано в першу годину від травми. Запишіть час уведення.",
+          "en": "Give IV antibiotic prophylaxis immediately, ideally within one hour of injury. Record the time given."
+        },
+        {
+          "id": "exam",
+          "uk": "До репозиції перевірте й запишіть дистальний пульс, чутливість і рухи.",
+          "en": "Check and record distal pulses, sensation and movement before reduction."
+        },
+        {
+          "id": "wound",
+          "uk": "Усуньте грубе забруднення без промивання. Накрийте рану змоченою фізрозчином марлею та герметичною плівкою.",
+          "en": "Remove gross contamination without irrigation. Cover with saline-soaked gauze and an occlusive film."
+        },
+        {
+          "id": "splint",
+          "uk": "Відновіть вісь, накладіть шину й повторіть нейроваскулярний огляд.",
+          "en": "Realign, splint and repeat the neurovascular examination."
+        },
+        {
+          "id": "plan",
+          "uk": "Перевірте потребу в профілактиці правця. Узгодьте з ортопедом і пластичним хірургом час обробки та закриття рани.",
+          "en": "Assess tetanus prophylaxis. Agree timing of debridement and cover with orthopaedic and plastic surgery teams."
+        }
+      ],
+      "sources": [
+        {
+          "label": "BOAST · Open fractures (2017)",
+          "url": "https://www.boa.ac.uk/resource/boast-4-pdf.html"
+        },
+        {
+          "label": "NICE NG37 · 1.2–1.3",
+          "url": "https://www.nice.org.uk/guidance/ng37/chapter/recommendations"
+        },
+        {
+          "label": "CDC · Tetanus prophylaxis (2026)",
+          "url": "https://www.cdc.gov/tetanus/hcp/clinical-guidance/"
+        }
+      ]
+    },
+    {
+      "id": "compartment",
+      "article": "acute-compartment-syndrome",
+      "title": {
+        "uk": "Гострий компартмент-синдром кінцівки",
+        "en": "Acute limb compartment syndrome"
+      },
+      "caution": {
+        "uk": "За клінічно очевидного гострого синдрому потрібна негайна фасціотомія. Не чекайте вимірювання тиску чи втрати пульсу.",
+        "en": "Clinically established acute compartment syndrome requires immediate fasciotomy. Do not wait for pressure measurements or loss of pulses."
+      },
+      "items": [
+        {
+          "id": "escalate",
+          "uk": "Негайно залучіть досвідченого хірурга. Запишіть час огляду та наростання симптомів.",
+          "en": "Request immediate senior surgical review. Record examination time and symptom progression."
+        },
+        {
+          "id": "release",
+          "uk": "Розсічіть усі циркулярні шари пов’язки до шкіри.",
+          "en": "Release all layers of circumferential dressings down to the skin."
+        },
+        {
+          "id": "pain",
+          "uk": "Оцініть біль у спокої та при пасивному розтягненні, ефект знеболення, чутливість, рухи й кровоплин.",
+          "en": "Document pain at rest and on passive stretch, response to analgesia, sensation, movement and perfusion."
+        },
+        {
+          "id": "decision",
+          "uk": "За підтвердженого діягнозу негайно розкрийте всі уражені ложа. За сумніву розгляньте вимірювання тиску в кожному підозрілому ложі одночасно з артерійним тиском.",
+          "en": "If confirmed, decompress all involved compartments immediately. If uncertain, consider measuring pressures in all suspect compartments alongside blood pressure."
+        },
+        {
+          "id": "reassessment",
+          "uk": "Якщо діягноз неясний, повторіть огляд у межах 30 хв після розсічення пов’язки, за погіршення негайно. Поки зберігається ризик, оглядайте щогодини.",
+          "en": "If uncertain, reassess within 30 minutes of releasing dressings, immediately if worse. Reassess hourly while at risk."
+        }
+      ],
+      "sources": [
+        {
+          "label": "BOAST · Compartment syndrome (2025)",
+          "url": "https://www.boa.ac.uk/resource/boast-10-pdf.html"
+        },
+        {
+          "label": "AO Surgery Reference · Compartment syndrome in the leg, §§ 5–6",
+          "url": "https://surgeryreference.aofoundation.org/cmf/reconstruction/further-reading/compartment-syndrome-in-the-leg"
+        }
+      ]
+    },
+    {
+      "id": "amputation",
+      "article": "amputation",
+      "title": {
+        "uk": "Травматична ампутація кінцівки або пальця",
+        "en": "Traumatic limb or digit amputation"
+      },
+      "caution": {
+        "uk": "Насамперед зупиніть кровотечу. Охолоджуйте лише повністю відокремлений сеґмент. Не допускайте його замерзання.",
+        "en": "Control bleeding first. Cool only a completely detached part. Prevent freezing."
+      },
+      "items": [
+        {
+          "id": "haemostasis",
+          "uk": "Притисніть рану. Якщо небезпечна для життя кровотеча триває, накладіть турнікет, перевірте гемостаз і запишіть час.",
+          "en": "Apply direct pressure. If life-threatening bleeding persists, apply a tourniquet, verify haemostasis and record the time."
+        },
+        {
+          "id": "referral",
+          "uk": "Зв’яжіться з центром реплантації. Повідомте час, механізм і рівень ампутації, узгодьте переведення.",
+          "en": "Contact the replantation centre. Report injury time, mechanism and level, and agree transfer."
+        },
+        {
+          "id": "package",
+          "uk": "Загорніть відокремлену частину в стерильну марлю, злегка змочену фізрозчином. Герметично закрийте в пакеті.",
+          "en": "Wrap the detached part in sterile gauze moistened with saline. Seal in a watertight bag."
+        },
+        {
+          "id": "cooling",
+          "uk": "Занурте закритий пакет у воду з льодом. Тканини не мають безпосередньо торкатися води чи льоду.",
+          "en": "Place the sealed bag in ice water. Keep tissue out of direct contact with water or ice."
+        },
+        {
+          "id": "handover",
+          "uk": "Передайте всі відокремлені частини разом із пацієнтом. Повідомте час початку охолодження.",
+          "en": "Send all detached parts with the patient. Hand over the time cooling began."
+        }
+      ],
+      "sources": [
+        {
+          "label": "NICE NG39 · Major trauma, §§ 1.4–1.7",
+          "url": "https://www.nice.org.uk/guidance/ng39/chapter/Recommendations"
+        },
+        {
+          "label": "BSSH / GIRFT · Digit, hand and wrist amputations",
+          "url": "https://www.bssh.ac.uk/_userfiles/pages/files/professionals/girft/girft-amputations.pdf"
+        },
+        {
+          "label": "Queensland Ambulance Service · Care of an amputated body part",
+          "url": "https://www.ambulance.qld.gov.au/__data/assets/pdf_file/0030/219288/cpp_management-and-care-of-an-amputated-body-part.pdf"
+        }
+      ]
+    },
+    {
+      "id": "vascular",
+      "article": "limb-arterial-injury",
+      "title": {
+        "uk": "Ушкодження артерії при травмі кінцівки",
+        "en": "Arterial injury in limb trauma"
+      },
+      "caution": {
+        "uk": "У дорослого після відновлення осі досі немає пульсу, триває кровотеча чи збільшується гематома? Негайна ревізія без затримки на ангіографію.",
+        "en": "In adults, an absent pulse, ongoing bleeding or expanding haematoma after realignment requires immediate exploration. Do not wait for angiography."
+      },
+      "items": [
+        {
+          "id": "control",
+          "uk": "Зупиніть кровотечу притисненням, тампонадою чи турнікетом. Не накладайте затискачів наосліп.",
+          "en": "Control bleeding with direct pressure, packing or a tourniquet. Avoid blind clamping."
+        },
+        {
+          "id": "team",
+          "uk": "Негайно викличте судинного хірурга й ортопеда. За нестабільної гемодинаміки та неконтрольованої кровотечі оперуйте паралельно з реанімацією.",
+          "en": "Call vascular and orthopaedic surgeons immediately. In an unstable patient with uncontrolled bleeding, operate while resuscitating."
+        },
+        {
+          "id": "assessment",
+          "uk": "Запишіть час травми, огляду й початку ішемії, якщо він відомий. Перевірте пульс, рухи та чутливість.",
+          "en": "Record injury time, examination time and onset of ischaemia if known. Assess pulses, motor function and sensation."
+        },
+        {
+          "id": "realign",
+          "uk": "За деформації без пульсу терміново відновіть вісь і накладіть шину. Повторно запишіть нейроваскулярний статус.",
+          "en": "Urgently realign and splint a deformed pulseless limb. Repeat and document neurovascular findings."
+        },
+        {
+          "id": "revascularise",
+          "uk": "За ішемії негайно розпочніть відновлення кровоплину. Обговоріть потребу у фасціотомії.",
+          "en": "Start revascularisation immediately for limb ischaemia. Discuss the need for fasciotomy."
+        }
+      ],
+      "sources": [
+        {
+          "label": "BOAST · Arterial injuries (2026)",
+          "url": "https://www.boa.ac.uk/resource/diagnosis-and-management-of-arterial-injuries-associated-with-musculoskeletal-trauma.html"
+        },
+        {
+          "label": "NICE NG37 · 1.2–1.3",
+          "url": "https://www.nice.org.uk/guidance/ng37/chapter/recommendations"
+        }
+      ]
+    },
+    {
+      "id": "dislocation",
+      "article": "dislocations",
+      "title": {
+        "uk": "Травматичні вивихи в дорослих",
+        "en": "Traumatic major joint dislocations in adults"
+      },
+      "caution": {
+        "uk": "Після вивиху гомілки навіть збережений пульс на стопі не виключає ушкодження підколінної артерії.",
+        "en": "Palpable foot pulses after tibiofemoral dislocation do not exclude popliteal artery injury."
+      },
+      "items": [
+        {
+          "id": "assessment",
+          "uk": "Перевірте цілість шкіри й загрозу її некрозу. Запишіть пульс, капілярне наповнення, чутливість і рухи.",
+          "en": "Check for open injury and threatened skin. Record pulses, capillary refill, sensation and movement."
+        },
+        {
+          "id": "imaging",
+          "uk": "Перевірте напрямок вивиху й супутні переломи на знимках у двох проєкціях, якщо це не затримає відновлення кровоплину.",
+          "en": "Assess direction and associated fractures on two-view radiographs unless this would delay restoring perfusion."
+        },
+        {
+          "id": "reduce",
+          "uk": "Забезпечте знеболення. Оберіть безпечний спосіб вправлення, за відкритого або невправного вивиху терміново залучіть хірурга.",
+          "en": "Provide analgesia and select a safe reduction technique. Seek urgent surgical management for open or irreducible dislocations."
+        },
+        {
+          "id": "recheck",
+          "uk": "Після кожної спроби перевірте й запишіть нейроваскулярний статус. За стійкої ішемії негайно організуйте судинну ревізію.",
+          "en": "Recheck and record neurovascular findings after each attempt. Arrange immediate vascular exploration if ischaemia persists."
+        },
+        {
+          "id": "confirm",
+          "uk": "Іммобілізуйте суглоб, підтвердьте вправлення на контрольних знимках. Після вивиху гомілки організуйте окреме судинне обстеження.",
+          "en": "Immobilise and confirm reduction on repeat radiographs. Arrange formal vascular assessment after tibiofemoral dislocation."
+        }
+      ],
+      "sources": [
+        {
+          "label": "MSD Manual · Overview of dislocations",
+          "url": "https://www.msdmanuals.com/professional/injuries-poisoning/dislocations/overview-of-dislocations"
+        },
+        {
+          "label": "MSD Manual · Tibiofemoral dislocations",
+          "url": "https://www.msdmanuals.com/professional/injuries-poisoning/dislocations/knee-tibiofemoral-dislocations"
+        },
+        {
+          "label": "NICE NG37 · Vascular injury, recommendations 1.2.1–1.2.5",
+          "url": "https://www.nice.org.uk/guidance/ng37/chapter/recommendations"
+        },
+        {
+          "label": "BOASt · Arterial injuries (2026)",
+          "url": "https://www.boa.ac.uk/resource/diagnosis-and-management-of-arterial-injuries-associated-with-musculoskeletal-trauma.html"
+        }
+      ]
+    },
+    {
+      "id": "septic-joint",
+      "article": "septic-joint",
+      "title": {
+        "uk": "Септичний артрит нативного суглоба в дорослих",
+        "en": "Septic arthritis of a native joint in adults"
+      },
+      "caution": {
+        "uk": "За сепсису або септичного шоку негайно почніть антибіотикотерапію за протоколом сепсису. Не чекайте пункції.",
+        "en": "In sepsis or septic shock, start antibiotics immediately according to the sepsis protocol. Do not wait for aspiration."
+      },
+      "items": [
+        {
+          "id": "sepsis",
+          "uk": "Оцініть ознаки сепсису й терміново залучіть ортопеда для санації суглоба.",
+          "en": "Assess for sepsis and request urgent orthopaedic review for joint drainage."
+        },
+        {
+          "id": "samples",
+          "uk": "За гарячки, підозри на бактеріємію чи сепсис візьміть щонайменше два комплекти гемокультур без затримки лікування.",
+          "en": "In fever, suspected bacteraemia or sepsis, collect at least two sets of blood cultures without delaying treatment."
+        },
+        {
+          "id": "aspirate",
+          "uk": "Терміново пунктуйте суглоб в асептичних умовах. Якщо немає сепсису, зробіть це до першої дози антибіотика.",
+          "en": "Aspirate the joint urgently under aseptic conditions. In the absence of sepsis, do so before the first antibiotic dose."
+        },
+        {
+          "id": "analysis",
+          "uk": "Скеруйте рідину на посів, підрахунок лейкоцитів із формулою та пошук кристалів. За малого об’єму пріоритет має посів.",
+          "en": "Request synovial fluid culture, white cell count with differential and crystal analysis. Prioritise culture when volume is limited."
+        },
+        {
+          "id": "management",
+          "uk": "Перевірте, що емпіричне лікування розпочато. Узгодьте спосіб і час санації. Перегляньте антибіотики за результатами посівів.",
+          "en": "Confirm empiric therapy has started. Agree how and when to drain the joint. Review antibiotics against culture results."
+        }
+      ],
+      "sources": [
+        {
+          "label": "EBJIS · SANJO guideline (2023)",
+          "url": "https://jbji.copernicus.org/articles/8/29/2023/"
+        },
+        {
+          "label": "BOASt · Musculoskeletal soft tissue infections (2025)",
+          "url": "https://www.boa.ac.uk/resource/management-of-musculoskeletal-soft-tissue-infections.html"
+        }
+      ]
+    },
+    {
+      "id": "necrotising-infection",
+      "article": "nsti",
+      "title": {
+        "uk": "Некротизувальна інфекція м’яких тканин",
+        "en": "Necrotising soft tissue infection"
+      },
+      "caution": {
+        "uk": "За підозри на некротизувальну інфекцію негайно готуйте операційну. Не відкладайте доступну операцію заради КТ чи переведення.",
+        "en": "Prepare theatre immediately for suspected necrotising infection. Do not delay available surgery for CT or transfer."
+      },
+      "items": [
+        {
+          "id": "escalate",
+          "uk": "Негайно залучіть хірурга й анестезіолога. Паралельно розпочніть лікування сепсису за показаннями.",
+          "en": "Call surgical and anaesthetic teams immediately. Start sepsis care in parallel when indicated."
+        },
+        {
+          "id": "antibiotics",
+          "uk": "Негайно введіть внутрішньовенно антибіотики широкого спектра за місцевим протоколом.",
+          "en": "Give broad-spectrum IV antibiotics immediately according to local policy."
+        },
+        {
+          "id": "operation",
+          "uk": "Терміново ревізуйте тканини від шкіри до м’язів. Висічіть усі нежиттєздатні тканини.",
+          "en": "Urgently explore tissue layers from skin to muscle. Excise all non-viable tissue."
+        },
+        {
+          "id": "cultures",
+          "uk": "Візьміть кілька глибоких зразків для мікроскопії та посіву. Негайно передайте їх до лабораторії. Рану залиште відкритою.",
+          "en": "Send multiple deep tissue specimens immediately for microscopy and culture. Leave the wound open."
+        },
+        {
+          "id": "follow-up",
+          "uk": "Повторно оцініть стан у межах 6 год від встановлення діягнозу чи операції. За відсутности поліпшення після висічення негайно проведіть повторну ревізію.",
+          "en": "Reassess within 6 hours of diagnosis or surgery. Failure to improve after debridement warrants immediate re-exploration."
+        }
+      ],
+      "sources": [
+        {
+          "label": "BOASt · Musculoskeletal soft tissue infections (2025)",
+          "url": "https://www.boa.ac.uk/resource/management-of-musculoskeletal-soft-tissue-infections.html"
+        },
+        {
+          "label": "IDSA · Skin and soft tissue infections (2014)",
+          "url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
+        }
+      ]
+    },
+    {
+      "id": "pelvis",
+      "article": "pelvis",
+      "title": {
+        "uk": "Травма тазового кільця з гемодинамічною нестабільністю",
+        "en": "Pelvic ring injury with haemodynamic instability"
+      },
+      "caution": {
+        "uk": "Бандаж не зупиняє артерійної кровотечі. Якщо шок триває, терміново забезпечте остаточний гемостаз.",
+        "en": "A pelvic binder does not control arterial bleeding. Persistent shock requires urgent definitive haemorrhage control."
+      },
+      "items": [
+        {
+          "id": "resuscitation",
+          "uk": "За підозри на тазову кровотечу із шоком активуйте протокол масивної кровотечі, розпочніть трансфузію й викличте травматологічну бригаду.",
+          "en": "For suspected pelvic bleeding with shock, activate the major haemorrhage protocol, start transfusion and call the trauma team."
+        },
+        {
+          "id": "binder",
+          "uk": "Негайно накладіть тазовий бандаж на рівні великих вертлюгів. Запишіть час накладання.",
+          "en": "Immediately apply a pelvic binder at the level of the greater trochanters. Record application time."
+        },
+        {
+          "id": "response",
+          "uk": "Повторно оцініть гемодинаміку й перевірте інші можливі джерела кровотечі.",
+          "en": "Reassess haemodynamics and check for additional sources of bleeding."
+        },
+        {
+          "id": "haemostasis",
+          "uk": "За тривалої кровотечі без відповіді на реанімацію організуйте хірургічну тампонаду таза або емболізацію джерела артерійної кровотечі.",
+          "en": "For ongoing bleeding unresponsive to resuscitation, arrange surgical pelvic packing or embolisation of an arterial source."
+        },
+        {
+          "id": "removal",
+          "uk": "Узгодьте з хірургом таза час безпечного зняття бандажа та подальшу стабілізацію тазового кільця.",
+          "en": "Agree safe binder removal and further pelvic ring stabilisation with the pelvic surgeon."
+        }
+      ],
+      "sources": [
+        {
+          "label": "BOAST · Management of patients with pelvic fractures",
+          "url": "https://www.boa.ac.uk/resource/boast-3-pdf.html"
+        },
+        {
+          "label": "NICE NG37 · Complex fractures, § 1.2",
+          "url": "https://www.nice.org.uk/guidance/ng37/chapter/recommendations"
+        },
+        {
+          "label": "NICE NG39 · Major trauma, §§ 1.4–1.7",
+          "url": "https://www.nice.org.uk/guidance/ng39/chapter/Recommendations"
+        },
+        {
+          "label": "NSW Agency for Clinical Innovation · Pelvic binder",
+          "url": "https://aci.health.nsw.gov.au/ecat/appendices/pelvic-binder"
+        }
+      ]
+    },
+    {
+      "id": "spine",
+      "article": "spine",
+      "title": {
+        "uk": "Гостра травма хребта та спинного мозку в дорослих",
+        "en": "Acute spinal column and cord injury in adults"
+      },
+      "caution": {
+        "uk": "Нова слабкість або втрата чутливости після травми потребує негайної оцінки. Нормальна КТ не виключає ушкодження спинного мозку.",
+        "en": "New weakness or sensory loss after injury requires immediate assessment. Normal CT does not exclude spinal cord injury."
+      },
+      "items": [
+        {
+          "id": "protect",
+          "uk": "Під час первинного огляду й забезпечення прохідности дихальних шляхів обмежте рухи хребта.",
+          "en": "Restrict spinal movement during the primary survey and airway management."
+        },
+        {
+          "id": "exam",
+          "uk": "Запишіть час появи симптомів, перевірте силу й чутливість в усіх кінцівках.",
+          "en": "Record symptom onset and assess power and sensation in all limbs."
+        },
+        {
+          "id": "escalate",
+          "uk": "За підозри на травму спинного мозку негайно зв’яжіться зі спінальним хірургом або нейрохірургом.",
+          "en": "Contact the spinal surgeon or neurosurgeon immediately if cord injury is suspected."
+        },
+        {
+          "id": "imaging",
+          "uk": "За підозри на травму спинного мозку терміново виконайте КТ. Якщо дефіцит може бути спінального походження, виконайте МРТ навіть за нормальної КТ. За травми спинного мозку проведіть МРТ усього хребта, щойно це безпечно.",
+          "en": "Obtain urgent CT for suspected cord injury. If neurological deficits may arise from the cord, follow with MRI even if CT is normal. In cord injury obtain whole-spine MRI as soon as safe."
+        },
+        {
+          "id": "serial",
+          "uk": "Доручіть підготовленому лікареві заповнити карту ISNCSCI в межах 2 год від госпіталізації. Повторіть оцінку перед значними втручаннями та після них.",
+          "en": "Arrange ISNCSCI assessment by a trained clinician within 2 hours of admission. Repeat before and after major interventions."
+        }
+      ],
+      "sources": [
+        {
+          "label": "NICE · NG41, sections 1.1 and 1.5–1.6",
+          "url": "https://www.nice.org.uk/guidance/ng41/chapter/Recommendations"
+        },
+        {
+          "label": "BOASt · Traumatic spinal cord injury (2022)",
+          "url": "https://www.boa.ac.uk/resource/boast-the-management-of-traumatic-spinal-cord-injury.html"
+        }
+      ]
+    }
+  ]
+}

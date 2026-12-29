@@ -38,3 +38,27 @@ internal object BrowserPolicy {
         return if (dxDp > 0f) -1 else 1
     }
 }
+
+/** Distinguish an address from text before submitting anything to site search. */
+internal object BrowserInput {
+    enum class Action { OPEN, CONFIRM_EXTERNAL, SEARCH, INVALID }
+    data class Result(val action: Action, val value: String)
+    private val scheme = Regex("^[a-zA-Z][a-zA-Z0-9+.-]*:(?!\\s)")
+    private val bareDomain = Regex("""^[^/\s]+\.[a-zA-Z]{2,}(?:[:/?#]|$)""")
+
+    fun resolve(raw: String): Result {
+        val input = raw.trim()
+        if (input.isEmpty() || input.length > 8192 || input.any { it.isISOControl() })
+            return Result(Action.INVALID, "")
+        val explicit = scheme.containsMatchIn(input) || input.contains("://")
+        if (!explicit && !bareDomain.containsMatchIn(input) && !input.startsWith("www.", true))
+            return Result(Action.SEARCH, input)
+        val url = if (explicit) input else "https://$input"
+        return when {
+            BrowserPolicy.embedded(url) -> Result(Action.OPEN, url)
+            (url.startsWith("https://", true) || url.startsWith("http://", true)) &&
+                BrowserPolicy.external(url) -> Result(Action.CONFIRM_EXTERNAL, url)
+            else -> Result(Action.INVALID, "")
+        }
+    }
+}

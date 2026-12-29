@@ -1022,3 +1022,20 @@ figure.sedation-bands{margin-inline:0}
 
 .project-links{display:flex;align-items:center;flex-wrap:wrap;gap:0 20px;border-top:1px solid var(--card-edge);margin:8px 0 4px}
 .project-links a{display:flex;align-items:center;min-height:48px;color:var(--accent);font-size:.95rem;font-weight:650;text-underline-offset:4px}
+
+/* On-call tools share the case held by the neurovascular examination. */
+.duty-box{padding:0 14px;margin:10px 0;border:1px solid var(--card-edge);border-radius:var(--radius);background:var(--surface);overflow-wrap:anywhere}
+.duty-box summary{padding:12px 0;min-height:var(--target)}
+.duty-box[open]{padding-bottom:14px}
+.duty-box details{margin:0;padding:0;border:0}
+.duty-box .button{margin-top:12px;white-space:normal}
+.duty-events{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:10px;align-items:start}
+.duty-event{background:var(--tint);border-radius:var(--field-radius);display:flex;flex-direction:column;gap:6px;padding:12px;min-width:0}
+.duty-event time{font-size:1.55rem;color:var(--accent);font-variant-numeric:tabular-nums;font-weight:650}
+.duty-event .review-status{font-variant-numeric:tabular-nums}
+.duty-event small,.duty-editor label{color:var(--muted)}
+.duty-editor{display:grid;gap:6px}
+.duty-step{display:flex;gap:12px;padding:12px 0;min-height:var(--target);align-items:flex-start;border-bottom:1px solid var(--card-edge);cursor:pointer}
+.duty-step input[type=checkbox]{appearance:auto;accent-color:var(--accent);width:22px;height:22px;min-height:22px;flex:none;margin:2px 0 0}
+.duty-alert:not([hidden]){position:fixed;z-index:1100;inset:calc(env(safe-area-inset-top) + 10px) 12px auto;max-width:36rem;margin:auto;display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;border:2px solid var(--danger);color:var(--danger);background:var(--surface);padding:12px;border-radius:var(--radius);box-shadow:var(--lift)}
+#duty-reset[hidden],.clock-warning[hidden]{display:none}

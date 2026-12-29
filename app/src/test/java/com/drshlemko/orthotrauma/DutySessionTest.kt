@@ -67,4 +67,27 @@ class DutySessionTest {
         assertTrue(s.entries.isEmpty())
         assertEquals(-1, s.reviewIndex)
     }
+
+    @Test fun timersAreIndependentAndClearWithCaseWithoutLockingExam() {
+        val start = 350_000L
+        val timer = DutyTimer(start, java.time.LocalDateTime.of(2026, 12, 31, 23, 59, 30))
+        val session = DutySession()
+        session.marks["polytrauma/bleeding"] = true
+        session.listsOpen = true
+        session.checklistId = "polytrauma"
+        assertTrue(session.active)
+        DutyEvent.entries.forEachIndexed { i, key -> session.timers[key] = timer.schedule(i + 1) }
+        assertTrue(session.active)
+        assertFalse(session.locked)
+        assertEquals(6, session.timers.size)
+        session.timers[DutyEvent.TOURNIQUET] = timer.stop(start + 100)
+        assertEquals(5, session.timers.values.count { it.running })
+        assertEquals(60_000L, session.timers.getValue(DutyEvent.ANTIBIOTIC).pendingMs(start + 60_000))
+        session.clear()
+        assertFalse(session.active)
+        assertTrue(session.timers.isEmpty())
+        assertTrue(session.marks.isEmpty())
+        assertFalse(session.listsOpen)
+        assertNull(session.checklistId)
+    }
 }

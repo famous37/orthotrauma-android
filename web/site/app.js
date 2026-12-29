@@ -898,7 +898,7 @@ function home(m){
      'No matches. Try a different term or abbreviation.'),'muted'));
    return hits.length;
   }
-  const ongoing=session.region||session.affected||session.stage||session.exams.length||Object.keys(session.values).length;
+  const ongoing=caseActive();
   const launchGroup=(label,cls,...rows)=>{
    const heading=h('h2',label);
    heading.id=cls+'-title';
@@ -908,7 +908,7 @@ function home(m){
    append(body,heading,group);
   };
   launchGroup(t('Клінічна практика','Clinical practice'),'launchers',
-   primaryRow(t('Чергування','On call'),ongoing?t('Продовжити огляд кінцівок','Continue limb assessment'):t('Невідкладні стани й огляд кінцівок','Emergencies and limb assessment'),'#duty','ic_heart'),
+   primaryRow(t('Чергування','On call'),ongoing?t('Продовжити поточний випадок','Resume current case'):t('Невідкладні стани й огляд кінцівок','Emergencies and limb assessment'),'#duty','ic_heart'),
    primaryRow(atlasTitle(),t('Переломи в дорослих і дітей','Adult and paediatric fractures'),'#atlas','ic_atlas'),
    primaryRow(t('Клінічні калькулятори','Clinical calculators'),t('Шкали, індекси й розрахунки','Scores, indices and calculations'),'#calculators','nav_calc'),
    primaryRow(t('Статті','Articles'),t('Техніка операцій і реабілітація','Surgical techniques and rehabilitation'),'#library','ic_library'));
@@ -1541,6 +1541,15 @@ const duty=library?.duty;
 const nv=duty?.nv;
 const emptySession=()=>({region:'',affected:'',side:'',stage:'',values:{},exams:[],review:0});
 let session=emptySession();
+const dutyPanel=createDutyPanel();
+function caseActive(){
+ return Boolean(dutyPanel.active()||session.region||session.affected||session.stage||session.exams.length||Object.keys(session.values).length);
+}
+function newDutyCase(){
+ if(caseActive()&&!confirm(t('Очистити огляди, таймери й позначки в усіх списках?','Clear exams, timers and all checklist marks?')))return;
+ session=emptySession();dutyPanel.reset();render();window.scrollTo(0,0);
+ $('nv-region')?.focus();
+}
 function primaryRow(title,description,url,icon){
  const a=row(title,description,url,icon);
  a.classList.add('primary-row');
@@ -1548,13 +1557,16 @@ function primaryRow(title,description,url,icon){
 }
 function dutyBack(){return backLink(t('Чергування','On call'),'#duty')}
 function onCall(m){
- sectionHeading(m,t('Чергування','On call'));
+ const reset=iconButton('ic_reload',t('Новий випадок','New case'),newDutyCase);
+ reset.id='duty-reset';reset.hidden=!caseActive();
+ sectionHeading(m,t('Чергування','On call'),'#home',reset);
  if(!duty||!nv){m.append(h('p',t('Перезавантажте довідник.','Reload the clinical reference.'),'warning'));return}
  const continuing=session.exams.length||Object.keys(session.values).length;
  const sub=continuing?t('Продовжити поточний випадок','Resume current case'):
   t('Огляд обох кінцівок і порівняння в динаміці','Bilateral findings and serial comparison');
  append(m,primaryRow(t('Нейроваскулярний огляд','Neurovascular exam'),sub,'#exam','ic_exam'),
   h('p',l(duty.caution),'urgent'));
+ dutyPanel.mount(m);
  const tools=duty.tools.map(id=>all.find(c=>c.id===id)).filter(Boolean);
  const guides=duty.articles.map(id=>articles.find(a=>a.id===id)).filter(Boolean);
  searchView(m,'duty',t('Знайти алгоритм або шкалу','Find a guide or score'),(body,q)=>{
@@ -1663,11 +1675,7 @@ function nvHistory(panel){
  panel.append(button(t('До наступного огляду','Go to next exam'),()=>{ $('nv-stage').focus() }));
 }
 function neuroExam(m){
- const clear=button(t('Новий випадок','New case'),()=>{
-  if((session.region||session.affected||session.stage||session.exams.length||Object.keys(session.values).length)&&
-    !confirm(t('Очистити всі огляди й почати новий випадок?','Clear all exams and start a new case?')))return;
-  session=emptySession();render();window.scrollTo(0,0);$('nv-region').focus();
- });
+ const clear=button(t('Новий випадок','New case'),newDutyCase);
  clear.id='nv-reset';
  const resetLabel=clear.textContent;
  clear.className='icon-action';clear.title=resetLabel;clear.setAttribute('aria-label',resetLabel);
@@ -2384,6 +2392,7 @@ document.addEventListener('click',e=>{
  returnTo={source,detail:link.hash,offset:scrollY};
 });
 function render(){
+ dutyPanel.tick();
  applyHand();appearance();
  const hash=location.hash.slice(1)||'home',m=$('main');
  scoreSize?.disconnect();

@@ -61,12 +61,16 @@ internal class DutySession : ViewModel() {
         private set
     var stage by mutableStateOf<DutyChoice?>(null)
     var side by mutableStateOf<DutyChoice?>(null)
+    val marks = mutableStateMapOf<String, Boolean>()
+    var checklistId by mutableStateOf<String?>(null)
+    var listsOpen by mutableStateOf(false)
+    val timers = mutableStateMapOf<DutyEvent, DutyTimer>()
     val entries = mutableStateMapOf<ExamKey, DutyChoice>()
     val history = mutableStateListOf<ExamSnapshot>()
     var reviewIndex by mutableIntStateOf(-1)
     val reviewMode = mutableStateOf(false)
     val locked get() = history.isNotEmpty() || entries.isNotEmpty()
-    val active get() = locked || region != null || affected != null || stage != null
+    val active get() = marks.isNotEmpty() || timers.isNotEmpty() || locked || region != null || affected != null || stage != null
     fun chooseRegion(new: ExamRegion) { if (!locked) region = new }
     fun chooseSide(new: DutyChoice) { if (!locked) { affected = new; side = new } }
     fun record() {
@@ -79,6 +83,10 @@ internal class DutySession : ViewModel() {
         side = affected
     }
     fun clear() {
+        marks.clear()
+        checklistId = null
+        listsOpen = false
+        timers.clear()
         entries.clear()
         history.clear()
         region = null
@@ -110,15 +118,36 @@ private fun SafetyNote(message: String) {
     }
 }
 
+@Composable
+private fun NewDutyCaseDialog(lang: String, dismiss: () -> Unit, confirm: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = dismiss,
+        title = { Text(lang.local("Новий випадок", "New case")) },
+        text = { Text(lang.local("Очистити всі огляди, таймери й позначки в усіх списках? Відновити їх буде неможливо.",
+            "Clear all exams, timers and all checklist marks? This cannot be undone.")) },
+        confirmButton = { TextButton(onClick = confirm) {
+            Text(lang.local("Очистити", "Clear"), color = MaterialTheme.colorScheme.error)
+        } },
+        dismissButton = { TextButton(onClick = dismiss) { Text(lang.local("Скасувати", "Cancel")) } }
+    )
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun DutyScreen(
     config: DutyConfig, library: List<LibraryItem>, lang: String, insets: PaddingValues,
     state: LazyListState, query: String, onQuery: (String) -> Unit, onBack: () -> Unit,
-    onBlocks: () -> Unit, onTourniquet: () -> Unit, onExam: () -> Unit, onOpen: (LibraryItem) -> Unit, active: Boolean
+    onBlocks: () -> Unit, onTourniquet: () -> Unit, onExam: () -> Unit, onOpen: (LibraryItem) -> Unit, onSource: (String) -> Unit, session: DutySession
 ) {
     fun t(uk: String, en: String) = lang.local(uk, en)
     val type = MaterialTheme.typography
+    var confirmClear by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    if (confirmClear) NewDutyCaseDialog(lang, { confirmClear = false }) {
+        session.clear()
+        confirmClear = false
+        scope.launch { state.scrollToItem(0) }
+    }
     val byKey = remember(library, query) {
         (if (query.isBlank()) library else library.matching(query)).associateBy { it.key }
     }
@@ -131,7 +160,8 @@ internal fun DutyScreen(
         state = state, contentPadding = orthoScrollPadding(insets),
         verticalArrangement = Arrangement.spacedBy(OrthoUi.CardGap)) {
         item {
-            DutyHeader(lang, t("Чергування", "On call"), onBack)
+            DutyHeader(lang, t("Чергування", "On call"), onBack,
+                if (session.active) ({ confirmClear = true }) else null)
         }
         item(key="duty-find") {
             OrthoSearchField(query, onQuery, t("Алгоритми та шкали", "Pathways and scores"), lang)
@@ -140,9 +170,11 @@ internal fun DutyScreen(
         if (showBlock) item(key="duty-pain",contentType="shortcut") { BlockRow(lang,onBlocks) }
         item(key="duty-exam",contentType="shortcut") {
             OrthoListRow(R.drawable.ic_exam, t("Нейроваскулярний огляд", "Neurovascular exam"),
-                if (active) t("Продовжити поточний випадок", "Continue current case")
+                if (session.active) t("Продовжити поточний випадок", "Continue current case")
                 else t("Обидві кінцівки · повторні огляди", "Both limbs · serial examinations"), highlighted = true, onClick = onExam)
         }
+        item(key="duty-timers") { DutyTimerPanel(session, lang) }
+        item(key="duty-checklists") { DutyChecklists(session, lang, library, onOpen, onSource) }
         item { SafetyNote(config.caution.get(lang)) }
         if (tools.isNotEmpty()) item {
             OrthoSectionHeading(t("Швидкі розрахунки", "Quick calculations"))
@@ -299,20 +331,10 @@ internal fun ExamScreen(
     }
     val saveTitle = if (count < expected) t("Записати неповний огляд", "Record partial exam")
         else t("Записати огляд", "Record exam")
-    if (confirmClear) {
-        AlertDialog(
-            onDismissRequest = { confirmClear = false },
-            title = { Text(t("Новий випадок", "New case")) },
-            text = { Text(t("Видалити всі огляди й поточні дані? Відновити їх буде неможливо.",
-                "Clear this examination and all previous entries? This cannot be undone.")) },
-            confirmButton = { TextButton(onClick = {
-                session.clear()
-                confirmClear = false
-                reviewing = false
-                resetScroll()
-            }) { Text(t("Очистити", "Clear"), color = MaterialTheme.colorScheme.error) } },
-            dismissButton = { TextButton(onClick = { confirmClear = false }) { Text(t("Скасувати", "Cancel")) } }
-        )
+    if (confirmClear) NewDutyCaseDialog(lang, { confirmClear = false }) {
+        session.clear()
+        confirmClear = false
+        resetScroll()
     }
     val recording = !reviewing && current != null && region != null && session.stage != null
     val stageIndex = if (session.history.isEmpty()) 4 else 5
