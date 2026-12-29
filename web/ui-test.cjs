@@ -104,7 +104,7 @@ async function exercise(browser,url,standalone){
       await page.waitForSelector('#main input[type=search]');
     }
     assert.equal(await page.getAttribute('html','lang'),locale.slice(0,2));
-    assert.equal(await page.evaluate(()=>globalThis.orthoClinical.catalog.flatMap(g=>g.items).length),24);
+    assert.equal(await page.evaluate(()=>globalThis.orthoClinical.catalog.flatMap(g=>g.items).length),27);
     assert.ok(await page.evaluate(()=>globalThis.orthoLibrary.articles.length===27));
     await width();
     const stored=()=>page.evaluate(()=>JSON.stringify([localStorage,sessionStorage]));

@@ -10,7 +10,7 @@ lib = json.loads((root / 'app/src/main/assets/library.json').read_text(encoding=
 src = (root / 'app/src/main/java/com/drshlemko/orthotrauma/ClinicalCalculators.kt').read_text()
 groups = src.split('private val groups=listOf(', 1)[1].split('private fun catalogForUi', 1)[0]
 ids = [item for group in re.findall(r'listOf\((.*?)\)', groups) for item in re.findall(r'"([^"]+)"', group)]
-assert len(ids) == len(set(ids)) == 24 and set(ids) == set(lib['tools']), ids
+assert len(ids) == len(set(ids)) == 27 and set(ids) == set(lib['tools']), ids
 assert all(isinstance(items, list) and items and all(map(str.strip, items)) for items in lib['tools'].values())
 
 def bilingual(pair):
@@ -26,6 +26,7 @@ seen = set()
 for item in lib['articles']:
     ident = item['id']
     assert re.fullmatch('[a-z][a-z0-9-]+', ident) and ident not in seen
+    assert ident not in ids, "Article and tool IDs must be distinct for favourites"
     seen.add(ident)
     bilingual(item['title'])
     date.fromisoformat(item['reviewed'])

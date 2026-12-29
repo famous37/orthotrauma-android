@@ -295,12 +295,31 @@ private fun scoreIssue(id:String,i:Int,value:String):L? {
 }
 
 
+private val infectionForms = listOf(
+ FractureInfection.form, PeriprostheticInfection.form, Ebjis.form
+).associateBy { it.id }
+
+private fun infectionCalc(form:InfectionForm):Calc {
+ val fields=form.fields.map { f ->
+  Field(l(f.uk,f.en),f.options.map { Choice(it.code,l(it.uk,it.en)) })
+ }
+ val model=when(form.id){
+  "fri-criteria"->"FRI Consensus Group · 2018 / 2020"
+  "pji"->"Parvizi et al. · 2018"
+  else->"EBJIS · 2021"
+ }
+ return Calc(form.id,form.title,l(form.uk,form.en),fields,model,l(form.noteUk,form.noteEn),form.sources){v,lang->
+  val finding=form.evaluate(v)
+  tr(lang,finding.summaryUk,finding.summaryEn)
+ }
+}
+
 private data class Group(val name:L,val ids:List<String>)
 private val groups=listOf(
  Group(l("Невідкладна оцінка","Emergency assessment"),listOf("shock","abi","api","delta","rts")),
  Group(l("Травма та зрощення","Trauma & healing"),listOf("gcs","iss","niss","triss","mess","rust","mrust","nuss","traction")),
  Group(l("Загальні розрахунки","General calculations"),listOf("infant","bmi_child","bmi")),
- Group(l("Інфекція","Infection"),listOf("lrinec")),
+ Group(l("Інфекція","Infection"),listOf("fri-criteria","pji","ebjis","lrinec")),
  Group(l("Ниркова функція","Renal function"),listOf("renal")),
  Group(l("Функціональні шкали","Functional scores"),listOf("DASH","QuickDASH","lefs")),
  Group(l("Ризик та спостереження","Risk & follow-up"),listOf("caprini","follow"))
@@ -315,7 +334,7 @@ private fun catalogForUi():List<Calc>{
   val result=e.result(v.take(3),lang)
   result+if(v[3].isBlank())"" else "\nCrCl: "+c.result(v,lang)
  }
- return all.filterNot{it.id=="egfr"||it.id=="crcl"}+listOf(renal,trissCalc(),modifiedRustCalc(),nussCalc())
+ return all.filterNot{it.id=="egfr"||it.id=="crcl"}+listOf(renal,trissCalc(),modifiedRustCalc(),nussCalc())+infectionForms.values.map(::infectionCalc)
 }
 private fun fieldValid(calc:Calc,i:Int,v:String):Boolean{
  val f=calc.fields[i]
@@ -347,7 +366,7 @@ private fun groupIcon(id:String)=when(id){
  "bmi"->R.drawable.ic_scale
  "bmi_child"->R.drawable.ic_growth
  "infant"->R.drawable.ic_infant
- "lrinec"->R.drawable.ic_lab
+ "lrinec","fri-criteria","pji","ebjis"->R.drawable.ic_lab
  "renal"->R.drawable.ic_kidney
  "DASH"->R.drawable.ic_arm
  "QuickDASH"->R.drawable.ic_arm
@@ -438,8 +457,8 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
   TrackList(listState)
   LaunchedEffect(calc.id) { access.visit(calc.id) }
   ObserveDockScroll(listState, onDock)
-  val requiredIndices=remember(calc) {
-   calc.fields.indices.filterNot { (calc.id=="renal"&&it==3)||(calc.id=="traction"&&it==2) }
+  val requiredIndices=remember(calc,values.getOrNull(3)) {
+   calc.fields.indices.filterNot { skipInfectionField(calc.id,values,it)||(calc.id=="renal"&&it==3)||(calc.id=="traction"&&it==2) }
   }
   // Validate each field once per edit. Moving the chrome does not recompute the score.
   val validity=remember(calc,values) { calc.fields.indices.map { fieldValid(calc,it,values[it]) } }
@@ -458,11 +477,12 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
   val keyboard=androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
   val focus=androidx.compose.ui.platform.LocalFocusManager.current
   val done=androidx.compose.foundation.text.KeyboardActions(onDone={ focus.clearFocus();keyboard?.hide() })
+  val infection=calc.id in infectionForms
   val functional=calc.id=="DASH" || calc.id=="QuickDASH" || calc.id=="lefs"
   val extraCount=if(functional)1 else 0
   val caution=when {
    calc.id=="traction" -> t("Контроль: вісь, довжина, шкіра, нейроваскулярний статус.","Monitor alignment, length, skin and neurovascular status.")
-   calc.id in advancedTrauma || calc.id in dutyTools || calc.id in setOf("gcs","mess","lrinec","renal","rust","caprini","infant") -> resultSafety(calc.id,lang)
+   calc.id in infectionForms || calc.id in advancedTrauma || calc.id in dutyTools || calc.id in setOf("gcs","mess","lrinec","renal","rust","caprini","infant") -> resultSafety(calc.id,lang)
    else -> ""
   }
   val interpretation=remember(calc,result,values,lang) {
@@ -540,16 +560,30 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
      Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
       Text(purposeFor(calc.id).get(lang),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)
       CalculatorIntro(calc,lang,context)
+      if(infection && answered in 1 until required){
+       OutlinedButton(onClick={
+        values=ArrayList(values.map { it.ifBlank { "u" } })
+        scope.launch { listState.animateScrollToItem(resultIndex) }
+       },modifier=Modifier.fillMaxWidth()){
+        Text(t("Позначити незаповнені поля як невідомі","Mark unanswered fields as unknown"))
+       }
+      }
      }
-     var showExample by rememberSaveable{mutableStateOf(false)};TextButton(onClick={showExample=!showExample}){OrthoIcon(R.drawable.ic_info,null,size=OrthoUi.SmallIcon);Spacer(Modifier.width(8.dp));Text(t("Приклад розрахунку","Worked example"));OrthoIcon(if(showExample)R.drawable.ic_up else R.drawable.ic_down,null,size=OrthoUi.SmallIcon)};AnimatedVisibility(showExample,enter=fadeIn(),exit=fadeOut()){Text(exampleFor(calc.id).get(lang),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}}
+     var showExample by rememberSaveable{mutableStateOf(false)};TextButton(onClick={showExample=!showExample}){OrthoIcon(R.drawable.ic_info,null,size=OrthoUi.SmallIcon);Spacer(Modifier.width(8.dp));Text(if(infection)t("Клінічний приклад","Clinical example")else t("Приклад розрахунку","Worked example"));OrthoIcon(if(showExample)R.drawable.ic_up else R.drawable.ic_down,null,size=OrthoUi.SmallIcon)};AnimatedVisibility(showExample,enter=fadeIn(),exit=fadeOut()){Text(exampleFor(calc.id).get(lang),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}}
    items(calc.fields.size){i->
      val f=calc.fields[i]
      val action=if(i==calc.fields.lastIndex || (calc.id=="traction" && i==1 && !showLimit))
       ImeAction.Done else ImeAction.Next
      val units=ClinicalMath.labUnits(calc.id,i)
      val label=if(units!=null)f.label.get(lang).substringBefore(',') else f.label.get(lang)
-     val set:(String)->Unit={v->values=ArrayList(values).apply{this[i]=v;if(calc.id=="mess"&&i==1){if(v=="0")this[2]="0" else if(this[2]=="0")this[2]=""};if(unionScale(calc.id)&&i==0&&values[0]!=v){rustBaseline=null;for(j in 1..4)this[j]=""}}}
-     OrthoCard {
+     val set:(String)->Unit={v->
+      values=if(infection)ArrayList(infectionEdit(calc.id,values,i,v)) else ArrayList(values).apply{
+       this[i]=v
+       if(calc.id=="mess"&&i==1){if(v=="0")this[2]="0" else if(this[2]=="0")this[2]=""}
+       if(unionScale(calc.id)&&i==0&&values[0]!=v){rustBaseline=null;for(j in 1..4)this[j]=""}
+      }
+     }
+     if(!skipInfectionField(calc.id,values,i)) OrthoCard {
       if(calc.id!="traction"||i!=2)Text(label,style=MaterialTheme.typography.titleMedium,color=colors.onSurface) else if(values[i].isNotBlank())Text(t("Задана межа: ","Set limit: ")+values[i]+t(" кг"," kg"),style=MaterialTheme.typography.labelLarge,color=colors.onSurfaceVariant)
       if(functional&&(i==0||(calc.id!="lefs"&&responseMeaning(calc.id,i)!=responseMeaning(calc.id,i-1))))Text(responseMeaning(calc.id,i).get(lang),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)
       if(unionScale(calc.id) && i>0)rustBaseline?.let{prior->
@@ -625,8 +659,8 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
       if(result!=null) CopyScore(lang=="uk",scoreText(calc.title,result,interpretation,caution))
     }}}
     item{if(caution.isNotEmpty())Text(caution,style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)}
-    item{TextButton(onClick={details=!details}){Text(t("Формула та першоджерела","Formula and references"));Spacer(Modifier.width(8.dp));OrthoIcon(if(details)R.drawable.ic_up else R.drawable.ic_down,null,size=OrthoUi.SmallIcon)}}
-    if(details)item{Text(t("Формула","Formula"),style=MaterialTheme.typography.titleMedium);Text(calc.formula,style=MaterialTheme.typography.bodyMedium);Spacer(Modifier.height(8.dp));Text(t("Застосування та обмеження","Use and limitations"),style=MaterialTheme.typography.titleMedium);Text(calc.note.get(lang),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant);Spacer(Modifier.height(8.dp));Text(t("Першоджерела","References"),style=MaterialTheme.typography.titleMedium);calc.sources.forEach{(label,url)->TextButton(onClick={runCatching{context.startActivity(Intent(Intent.ACTION_VIEW,url.toUri()))}}){Text(label)}}}
+    item{TextButton(onClick={details=!details}){Text(if(infection)t("Критерії та першоджерела","Criteria and references")else t("Формула та першоджерела","Formula and references"));Spacer(Modifier.width(8.dp));OrthoIcon(if(details)R.drawable.ic_up else R.drawable.ic_down,null,size=OrthoUi.SmallIcon)}}
+    if(details)item{Text(if(infection)t("Визначення","Definition")else t("Формула","Formula"),style=MaterialTheme.typography.titleMedium);Text(calc.formula,style=MaterialTheme.typography.bodyMedium);Spacer(Modifier.height(8.dp));Text(t("Застосування та обмеження","Use and limitations"),style=MaterialTheme.typography.titleMedium);Text(calc.note.get(lang),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant);Spacer(Modifier.height(8.dp));Text(t("Першоджерела","References"),style=MaterialTheme.typography.titleMedium);calc.sources.forEach{(label,url)->TextButton(onClick={runCatching{context.startActivity(Intent(Intent.ACTION_VIEW,url.toUri()))}}){Text(label)}}}
     }
     CompactActions(compactActions,insets,bars,edge,leading={
      OrthoBack(lang, onDirectBack, embedded = true)
@@ -771,6 +805,12 @@ private fun functionalCounts(original:Calc):Calc{
  return original.copy(fields=fields,result={v,_->val scores=v.mapNotNull{it.toIntOrNull()};if(lefs){ClinicalMath.lefs(scores).toString()+" / 80"}else fmt(ClinicalMath.dash(scores.size,scores.sum(),original.id=="QuickDASH"))+" / 100"})
 }
 private fun purposeFor(id:String):L=when(id){
+ "fri-criteria"->l("Оцініть інфекцію, пов’язану з переломом, із фіксатором або без нього. Відрізняйте глибокі зразки від поверхневих мазків.",
+  "Assess infection related to a fracture with or without fixation. Distinguish deep specimens from superficial swabs.")
+ "pji"->l("Критерії Parvizi 2018 для ендопротеза кульшового або колінного суглоба. Виберіть етап обстеження. Парні альтернативні показники враховано один раз.",
+  "Parvizi 2018 criteria for hip or knee arthroplasty. Select the assessment stage. Alternative tests in one item contribute only once.")
+ "ebjis"->l("Зіставте клінічні ознаки, аналізи й дослідження за EBJIS 2021. Окремо позначте чинники, що можуть спотворити результати.",
+  "Review clinical findings and investigations under EBJIS 2021. Identify conditions that could confound interpretation.")
  "triss"->l("Зіставлення результатів лікування дорослих після травми. Введіть остаточний ISS та показники одного огляду при надходженні.",
   "Adult trauma outcome audit. Enter the definitive ISS and observations from the same initial assessment on arrival.")
  "mrust"->l("Оцініть кожен із чотирьох кортикальних шарів на прямому та бічному знимках. Порівнюйте той самий перелом у тих самих проєкціях.",
@@ -830,6 +870,8 @@ private fun responseMeaning(id:String,i:Int):L{
 }
 private fun labPoints(i:Int,x:Double):Int=ClinicalMath.lrinecComponent(i,x)
 private fun resultSafety(id:String,lang:String):String=when(id){
+ in infectionForms->tr(lang,"Відсутність підтвердження не виключає інфекції. Зіставте висновок із перебігом хвороби, якістю зразків і попереднім уживанням антибіотиків.",
+  "Lack of confirmation does not exclude infection. Review the clinical course, specimen quality and prior antibiotic exposure.")
  "triss"->tr(lang,"Для аудиту груп пацієнтів. Не використовуйте для сортування, обмеження допомоги чи прогнозу конкретному пацієнтові.",
   "For cohort audit only. Do not use for triage, limits on care or individual prognosis.")
  "mrust"->tr(lang,"Бал сам собою не підтверджує зрощення й не визначає дозволеного навантаження.",
@@ -851,6 +893,7 @@ private fun resultSafety(id:String,lang:String):String=when(id){
  else->tr(lang,"Профілактика ВТЕ залежить від операції та ризику кровотечі.","VTE prophylaxis depends on procedure and bleeding risk.")
 }
 private fun resultMeaning(id:String,v:List<String>,lang:String):String=when(id){
+ in infectionForms->infectionForms.getValue(id).explanation(v,lang=="uk")
  "triss"->{
   val r=trissReport(v)
   val name=if(r.mechanism=="blunt")tr(lang,"Тупа травма","Blunt trauma")else tr(lang,"Проникна травма","Penetrating trauma")
@@ -950,6 +993,12 @@ private fun resultMeaning(id:String,v:List<String>,lang:String):String=when(id){
 }
 private fun tAIS6(lang:String)=tr(lang,"AIS 6 → 75 за правилом шкали.","AIS 6 → 75 by scoring rule.")
 private fun exampleFor(id:String):L=when(id){
+ "fri-criteria"->l("Один позитивний посів глибокого зразка дає підставу запідозрити FRI. Той самий фенотип збудника у двох окремих глибоких зразках підтверджує FRI.",
+  "One positive deep culture suggests FRI. Phenotypically identical organisms in two separate deep specimens confirm FRI.")
+ "pji"->l("Перед операцією, без великих критеріїв, підвищені сироватковий СРБ, ШОЕ та кількість лейкоцитів синовіяльної рідини дають 2 + 1 + 3 = 6 балів.",
+  "Preoperatively, without major criteria, elevated serum CRP, ESR and synovial white cell count contribute 2 + 1 + 3 = 6 points.")
+ "ebjis"->l("За відсутности чинників, що спотворюють аналіз, та підтверджувальних ознак СРБ 15 мг/л і 2000 лейкоцитів/мкл синовіяльної рідини відповідають категорії ймовірної інфекції.",
+  "Without confounding or confirmatory findings, serum CRP 15 mg/L and a synovial white cell count of 2,000/µL support the infection likely category.")
  "triss"->l("Тупа травма, 54 роки, ISS 25, GCS 12, систолічний АТ 85 мм рт. ст., 8 вдихів за хвилину. Зважена RTS 5,5898. За моделлю Ps 87,89%.",
   "Blunt trauma, age 54, ISS 25, GCS 12, systolic BP 85 mmHg, 8 breaths/min. Weighted RTS 5.5898. Model Ps 87.89%.")
  "mrust"->l("На прямому знимку 4 і 3, на бічному 2 і 1. Сума 10 із 16. Якщо один шар закриває пластина, суму не визначайте.",

@@ -37,16 +37,20 @@ fun main(){
     val catalog=catalogForUi()
     val api=obj()
     api.catalog=groups.map{g->val o=obj();o.name=localized(g.name);o.items=g.ids.map{id->
-        val c=catalog.first{it.id==id};val a=obj();a.id=c.id;a.title=c.title;a.subtitle=localized(c.subtitle);a.purpose=localized(purposeFor(id));a.example=localized(exampleFor(id));a.note=localized(c.note);a.formula=c.formula
+        val c=catalog.first{it.id==id};val a=obj();a.id=c.id;a.infection=id in infectionForms;a.title=c.title;a.subtitle=localized(c.subtitle);a.purpose=localized(purposeFor(id));a.example=localized(exampleFor(id));a.note=localized(c.note);a.formula=c.formula
         a.fields=c.fields.mapIndexed{i,f->field(c,f,i)}.toTypedArray()
         a.sources=c.sources.map{(label,url)->val b=obj();b.label=label;b.url=url;b}.toTypedArray()
         a
     }.toTypedArray();o}.toTypedArray()
+    api.infectionEdit={id:String,values:Array<String>,index:Int,value:String->
+        infectionEdit(id,values.toList(),index,value).toTypedArray()
+    }
     api.calculate={id:String, values:Array<String>,lang:String->
         val c=catalog.first{it.id==id};val v=values.toList();val o=obj()
         require(v.size==c.fields.size)
         val valid=v.mapIndexed{i,x->fieldValid(c,i,x)}
         o.valid=valid.toTypedArray()
+        if(id in infectionForms)o.skipped=v.indices.map { skipInfectionField(id,v,it) }.toTypedArray()
         if(id=="lrinec")o.points=v.indices.map{i->if(valid[i])labPoints(i,d(v,i)) else null}.toTypedArray()
         val issues=v.mapIndexed{i,x->scoreIssue(id,i,x)?.get(lang)}
         o.issues=issues.toTypedArray()
@@ -56,7 +60,8 @@ fun main(){
             runCatching{
                 o.result=c.result(v,lang);o.meaning=resultMeaning(id,v,lang)
                 o.blocked=id=="traction" && overTractionLimit(v)
-                if(id in advancedTrauma || id in dutyTools || id in setOf("gcs","mess","lrinec","renal","rust","caprini","infant"))o.safety=resultSafety(id,lang)
+                infectionForms[id]?.let { o.category=it.evaluate(v).category }
+                if(id in infectionForms || id in advancedTrauma || id in dutyTools || id in setOf("gcs","mess","lrinec","renal","rust","caprini","infant"))o.safety=resultSafety(id,lang)
             }.onFailure{o.result=null;o.complete=false}
         }
         o

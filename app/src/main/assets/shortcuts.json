@@ -3,7 +3,7 @@
   "acute-compartment-syndrome": ["exam", "delta"],
   "limb-arterial-injury": ["exam", "api"],
   "child-supracondylar-fracture": ["atlas:gartland", "exam"],
-  "fri": ["follow"],
+  "fri": ["fri-criteria", "follow"],
   "ankle-fracture": ["atlas:weber", "exam"],
   "distal-radius": ["atlas:wrist", "exam", "QuickDASH"],
   "tibial-rust": ["rust", "mrust", "nuss", "follow"],

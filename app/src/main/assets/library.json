@@ -3,6 +3,9 @@
   "tools": {
     "triss": ["TRISS", "MTOS", "зважена RTS", "тяжкість травми", "виживання", "смертність", "політравма", "тупа травма", "проникна травма", "аудит", "ISS", "AIS", "Trauma and Injury Severity Score", "survival", "blunt", "penetrating", "outcome audit"],
     "mrust": ["mRUST", "модифікована RUST", "рентґен", "x-ray", "зрощення", "кістковий мозоль", "кістковий місток", "ремоделювання", "динаміка", "великогомілкова кістка", "стегнова кістка", "modified RUST", "radiographic union", "callus", "remodelling", "tibia", "femur"],
+    "fri-criteria": ["FRI", "інфекція пов’язана з переломом", "інфекція після остеосинтезу", "остеомієліт", "фіксатор", "нориця", "глибокі зразки", "fracture related infection", "fracture-related infection", "infected nonunion", "fracture fixation", "osteomyelitis"],
+    "pji": ["PJI", "Parvizi", "Парвізі", "перипротезна інфекція", "парапротезна інфекція", "інфекція ендопротеза", "ендопротез", "кульшовий", "колінний", "periprosthetic joint infection", "prosthetic joint infection", "hip knee arthroplasty", "synovial CRP"],
+    "ebjis": ["EBJIS", "PJI", "McNally", "Макнеллі", "перипротезна інфекція", "парапротезна інфекція", "інфекція ендопротеза", "ендопротез", "альфа-дефензин", "сонікація", "periprosthetic joint infection", "prosthetic joint infection", "alpha-defensin", "sonication"],
     "nuss": ["NUSS", "Calori", "Калорі", "незрощення", "несправжній суглоб", "хибний суглоб", "псевдоартроз", "кістковий дефект", "псевдосуглоб", "nonunion", "non-union scoring system", "non union", "pseudarthrosis", "pseudoarthrosis", "bone defect"],
     "gcs": [
       "шкг",

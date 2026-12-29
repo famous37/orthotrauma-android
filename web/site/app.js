@@ -48,7 +48,7 @@ const sections=[
  ['games','Ігри з ортопедії','Orthopaedic Games','search/label/Games','nav_games'],
  ['quiz','Інтерактивні тести','Interactive Tests','p/blog-page_19.html','nav_quiz']
 ];
-const iconMap={shock:'ic_heart',abi:'ic_leg',api:'ic_vte',delta:'ic_mess',rts:'ic_iss',triss:'ic_iss',nuss:'ic_bone',mrust:'ic_bone',gcs:'ic_brain',iss:'ic_iss',niss:'ic_niss',mess:'ic_mess',rust:'ic_bone',traction:'ic_traction',infant:'ic_infant',bmi:'ic_scale',bmi_child:'ic_growth',lrinec:'ic_lab',renal:'ic_kidney',DASH:'ic_arm',QuickDASH:'ic_arm',lefs:'ic_leg',caprini:'ic_vte',follow:'ic_calendar'};
+const iconMap={'fri-criteria':'ic_lab',pji:'ic_lab',ebjis:'ic_lab',shock:'ic_heart',abi:'ic_leg',api:'ic_vte',delta:'ic_mess',rts:'ic_iss',triss:'ic_iss',nuss:'ic_bone',mrust:'ic_bone',gcs:'ic_brain',iss:'ic_iss',niss:'ic_niss',mess:'ic_mess',rust:'ic_bone',traction:'ic_traction',infant:'ic_infant',bmi:'ic_scale',bmi_child:'ic_growth',lrinec:'ic_lab',renal:'ic_kidney',DASH:'ic_arm',QuickDASH:'ic_arm',lefs:'ic_leg',caprini:'ic_vte',follow:'ic_calendar'};
 const catalog=api?.catalog||[],all=catalog.flatMap(g=>g.items);
 function row(title,sub,url,icon){const a=link('',url,'row');const label=append(h('span'),h('strong',title),sub?h('small',sub):null);append(a,append(h('span',null,'icon-well'),image(icon)),label,image(a.target?'ic_external':'ic_chevron'));return a}
 function searchBox(placeholder,onInput){const i=h('input');i.type='search';i.placeholder=placeholder;i.setAttribute('aria-label',placeholder);i.addEventListener('input',()=>onInput(i.value));return i}
@@ -2141,13 +2141,35 @@ function calculator(m,id,fromDuty=false){
  append(m,head,title,h('p',l(c.purpose),'purpose'));
  status.style.minWidth=(String(progress.max).length*2+2)+'ch';
  scoreSize?.observe(meter);
- m.append(append(h('details'),h('summary',t('Приклад розрахунку','Worked example')),h('p',l(c.example))));
+ m.append(append(h('details'),h('summary',c.infection?t('Клінічний приклад','Clinical example'):t('Приклад розрахунку','Worked example')),h('p',l(c.example))));
+ const unknown=c.infection?button(t('Позначити незаповнені поля як невідомі','Mark unanswered fields as unknown'),()=>{
+  draft=draft.map(value=>value||'u');
+  update();
+  out.focus({preventScroll:true});out.scrollIntoView({block:'start'});
+ }):null;
+ if(unknown){
+  unknown.classList.add('mark-unknown');
+  out.classList.add('criteria-result');
+  m.append(unknown);
+ }
  let pendingMessage=null;
  function update(){
   const r=api.calculate(id,draft.slice(),lang);
+  if(c.infection){
+   const boxes=form.querySelectorAll('fieldset');
+   boxes.forEach((box,i)=>{
+    box.hidden=r.skipped[i];
+    for(const radio of box.querySelectorAll('input[type=radio]')){
+     radio.disabled=box.hidden;
+     radio.checked=draft[i]===radio.value;
+    }
+   });
+   unknown.hidden=!draft.some(Boolean)||draft.every(Boolean);
+   progress.max=c.fields.length-r.skipped.filter(Boolean).length;
+  }
   let n=0;
   r.valid.forEach((v,i)=>{
-   if(v&&!c.fields[i].optional&&draft[i]!=='')n++;
+   if(v&&!r.skipped?.[i]&&!c.fields[i].optional&&draft[i]!=='')n++;
    const el=controls[i];
    const issue=r.issues?.[i];
    if(!el){
@@ -2179,7 +2201,7 @@ function calculator(m,id,fromDuty=false){
    hint.className=error?'warning':'muted';
    hint.hidden=!content;
   });
-  if(!status.textContent||progress.value!==n){
+  if(status.textContent!==n+' / '+progress.max){
    progress.value=n;
    status.textContent=n+' / '+progress.max;
   }
@@ -2205,7 +2227,8 @@ function calculator(m,id,fromDuty=false){
   append(box,h('legend',label+(f.optional?' · '+t('необов’язково','optional'):'')),
    f.help?h('p',l(f.help),'muted'):null,f.response?h('p',l(f.response),'muted'):null);
   function set(v){
-   draft[i]=v;
+   if(c.infection)draft=api.infectionEdit(id,draft,i,v);
+   else draft[i]=v;
    if(id==='mess'&&i===1){
     if(v==='0')draft[2]='0';
     else if(draft[2]==='0')draft[2]='';
@@ -2251,7 +2274,7 @@ function calculator(m,id,fromDuty=false){
   form.append(box);
  });
  append(m,form,out,h('h2',t('Застосування та обмеження','Use and limitations')),h('p',l(c.note)));
- const refs=append(h('details'),h('summary',t('Формула та першоджерела','Formula and references')),h('p',c.formula));
+ const refs=append(h('details'),h('summary',c.infection?t('Критерії та першоджерела','Criteria and references'):t('Формула та першоджерела','Formula and references')),h('p',c.formula));
  for(const s of c.sources)append(refs,append(h('p'),link(s.label,s.url)));
  m.append(refs);
  update();
