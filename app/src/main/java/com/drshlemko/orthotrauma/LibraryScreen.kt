@@ -90,8 +90,8 @@ internal data class GuideStudy(
     val afterStep: Int = 0, val operative: Boolean = false
 ) : GuidePart
 
-private fun JSONObject.study(): GuideStudy? {
-    val drawable = when (getString("id")) {
+internal fun studyResource(id: String): Int? =
+    when (id) {
         "study_ole_fracture" -> R.drawable.study_ole_fracture
         "study_ole_plate" -> R.drawable.study_ole_plate
         "study_ole_position" -> R.drawable.study_ole_position
@@ -147,8 +147,11 @@ private fun JSONObject.study(): GuideStudy? {
         "study_plat_view" -> R.drawable.study_plat_view
         "study_plat_men" -> R.drawable.study_plat_men
         "study_plat_fix" -> R.drawable.study_plat_fix
-        else -> return null
+        else -> null
     }
+
+private fun JSONObject.study(): GuideStudy? {
+    val drawable = studyResource(getString("id")) ?: return null
     val source = getString("url").takeIf {
         it.startsWith("https://commons.wikimedia.org/wiki/File:") ||
             it.startsWith("https://link.springer.com/article/") ||

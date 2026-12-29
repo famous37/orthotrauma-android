@@ -1,6 +1,7 @@
 from pathlib import Path
 import shutil, json, hashlib
 from PIL import Image
+from radiology import offline_atlas
 from guide_art import guide_art, study_art, ui_icons, procedure_art
 root=Path("..")
 src=root/"app/src/main/res"
@@ -58,6 +59,7 @@ shutil.copyfile(root/"PRIVACY_POLICY.md",out/"privacy.txt")
 # The clinical reader is shared with the sandboxed Android asset origin.
 meds=root/'app/src/main/assets/meds'
 with (out/'library.js').open('a',encoding='utf-8') as js:
+    js.write(offline_atlas(root/"app/src/main/assets/radiology"))
     for f in ['catalog.js','math.js','tools.js','reader.js']:
         js.write('\n'+(meds/f).read_text(encoding='utf-8')+'\n')
 with (out/'style.css').open('a',encoding='utf-8') as css:

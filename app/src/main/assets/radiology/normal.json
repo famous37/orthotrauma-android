@@ -1,0 +1,338 @@
+[
+  {
+    "id": "normal_elbow_lat",
+    "file": "elbow_lat.jpg",
+    "width": 1086,
+    "height": 1103,
+    "region": "elbow",
+    "url": "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_elbow_by_lateral_projection.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/f/f5/X-ray_of_normal_elbow_by_lateral_projection.jpg",
+    "original": "X-ray of normal elbow by lateral projection.jpg",
+    "author": "Mikael Häggström, M.D.",
+    "date": "2017-10-29",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sha256": "00f9e12ee716e59c709bd6beaf1a91ba52c6ea315394256979b65e40e7b35b63",
+    "title": {
+      "uk": "Ліктьовий суглоб · норма, бічна проєкція",
+      "en": "Normal elbow · lateral view"
+    },
+    "technique": {
+      "uk": "Бічний Пулюївський знимок лівого ліктьового суглоба у згинанні.",
+      "en": "Lateral radiograph of the flexed left elbow."
+    },
+    "findings": {
+      "uk": "Вісь шийки променевої кістки проходить через головочку плечової кістки. Контур ліктьового відростка неперервний.",
+      "en": "The radial neck axis intersects the capitellum. The olecranon cortex is intact."
+    },
+    "impression": {
+      "uk": "Співвідношення суглобових поверхонь збережені. Видимих ознак перелому чи вивиху немає.",
+      "en": "Joint alignment is preserved. No visible fracture or dislocation."
+    },
+    "changes": {
+      "uk": "Авторська версія з Wikimedia Commons, без змін.",
+      "en": "Original Wikimedia Commons file, unchanged."
+    },
+    "marks": [
+      {
+        "x": 637,
+        "y": 811,
+        "uk": "Головка променевої кістки",
+        "en": "Radial head"
+      },
+      {
+        "x": 752,
+        "y": 810,
+        "uk": "Головочка плечової кістки",
+        "en": "Capitellum"
+      },
+      {
+        "x": 760,
+        "y": 960,
+        "uk": "Ліктьовий відросток",
+        "en": "Olecranon"
+      }
+    ],
+    "reading": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3355210/"
+  },
+  {
+    "id": "normal_elbow_ap",
+    "file": "elbow_ap.jpg",
+    "width": 849,
+    "height": 1138,
+    "region": "elbow",
+    "url": "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_elbow_by_anteroposterior_projection.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/3/36/X-ray_of_normal_elbow_by_anteroposterior_projection.jpg",
+    "original": "X-ray of normal elbow by anteroposterior projection.jpg",
+    "author": "Mikael Häggström, M.D.",
+    "date": "2017-10-29",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sha256": "89cd1ca067ecfc2bf52f7b015b563043938b7801194df6cb993279ffae9dee38",
+    "title": {
+      "uk": "Ліктьовий суглоб · норма, пряма проєкція",
+      "en": "Normal elbow · AP view"
+    },
+    "technique": {
+      "uk": "Пулюївський знимок лівого ліктьового суглоба в передньозадній проєкції.",
+      "en": "AP radiograph of the left elbow."
+    },
+    "findings": {
+      "uk": "Головка променевої кістки розташована навпроти головочки плечової кістки. Суглобові поверхні плечоліктьового суглоба конґруентні.",
+      "en": "The radial head faces the humeral capitellum. The ulnohumeral joint is congruent."
+    },
+    "impression": {
+      "uk": "Звичні співвідношення кісток ліктьового суглоба. На цьому знимку ознак перелому немає.",
+      "en": "Normal elbow alignment. No fracture is visible on this view."
+    },
+    "changes": {
+      "uk": "Авторська версія з Wikimedia Commons, без змін.",
+      "en": "Original Wikimedia Commons file, unchanged."
+    },
+    "marks": [
+      {
+        "x": 472,
+        "y": 619,
+        "uk": "Головка променевої кістки",
+        "en": "Radial head"
+      },
+      {
+        "x": 485,
+        "y": 493,
+        "uk": "Головочка плечової кістки",
+        "en": "Capitellum"
+      },
+      {
+        "x": 184,
+        "y": 343,
+        "uk": "Присередній надвиросток плечової кістки",
+        "en": "Medial epicondyle"
+      }
+    ],
+    "reading": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3355210/"
+  },
+  {
+    "id": "normal_wrist_pa",
+    "file": "wrist_pa.jpg",
+    "width": 690,
+    "height": 980,
+    "region": "wrist",
+    "url": "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_wrist_by_dorsoplantar_projection_(crop).jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/5/58/X-ray_of_normal_wrist_by_dorsoplantar_projection_(crop).jpg",
+    "original": "X-ray of normal wrist by dorsoplantar projection (crop).jpg",
+    "author": "Mikael Häggström, M.D.",
+    "date": "2017-10-29",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sha256": "dde7c775544535845aa6195b0419150187e5b79520b4ff5df818f1f8aab2e029",
+    "title": {
+      "uk": "Зап’ясток · норма, пряма проєкція",
+      "en": "Normal wrist · PA view"
+    },
+    "technique": {
+      "uk": "Пулюївський знимок лівого зап’ястка в задньопередній проєкції.",
+      "en": "PA radiograph of the left wrist."
+    },
+    "findings": {
+      "uk": "Дуги Ґілули плавні, без видимої сходинки. Щілина між човноподібною та півмісяцевою кістками не розширена.",
+      "en": "Gilula’s arcs are smooth, with no visible step. The scapholunate interval is not widened."
+    },
+    "impression": {
+      "uk": "Кістки зап’ястка розташовані правильно. На цьому знимку лінії перелому не видно.",
+      "en": "Normal carpal alignment. No fracture line is visible on this view."
+    },
+    "changes": {
+      "uk": "Авторська версія з Wikimedia Commons, без змін.",
+      "en": "Original Wikimedia Commons file, unchanged."
+    },
+    "marks": [
+      {
+        "x": 465,
+        "y": 411,
+        "uk": "Човноподібна кістка",
+        "en": "Scaphoid"
+      },
+      {
+        "x": 332,
+        "y": 480,
+        "uk": "Півмісяцева кістка",
+        "en": "Lunate"
+      },
+      {
+        "x": 377,
+        "y": 353,
+        "uk": "Головчаста кістка",
+        "en": "Capitate"
+      }
+    ],
+    "reading": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10381215/"
+  },
+  {
+    "id": "normal_wrist_lat",
+    "file": "wrist_lat.jpg",
+    "width": 559,
+    "height": 825,
+    "region": "wrist",
+    "url": "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_wrist_by_lateral_projection_(crop).jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/f/fe/X-ray_of_normal_wrist_by_lateral_projection_(crop).jpg",
+    "original": "X-ray of normal wrist by lateral projection (crop).jpg",
+    "author": "Mikael Häggström, M.D.",
+    "date": "2017-10-29",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sha256": "b0394366fa6ead7fa54f389c1333ce468ab352e9405fcbf8acdb3421e3c4a06f",
+    "title": {
+      "uk": "Зап’ясток · норма, бічна проєкція",
+      "en": "Normal wrist · lateral view"
+    },
+    "technique": {
+      "uk": "Бічний Пулюївський знимок лівого зап’ястка.",
+      "en": "Lateral radiograph of the left wrist."
+    },
+    "findings": {
+      "uk": "Півмісяцева кістка лежить у відповідній ямці променевої кістки. Головка головчастої кістки міститься в увігнутій суглобовій поверхні півмісяцевої.",
+      "en": "The lunate sits in the lunate fossa of the radius. The head of the capitate is seated in the concavity of the lunate."
+    },
+    "impression": {
+      "uk": "Нормальне співвідношення променевої, півмісяцевої та головчастої кісток.",
+      "en": "Normal alignment of the radius, lunate and capitate."
+    },
+    "changes": {
+      "uk": "Авторська версія з Wikimedia Commons, без змін.",
+      "en": "Original Wikimedia Commons file, unchanged."
+    },
+    "marks": [
+      {
+        "x": 307,
+        "y": 537,
+        "uk": "Дистальний кінець променевої кістки",
+        "en": "Distal radius"
+      },
+      {
+        "x": 287,
+        "y": 397,
+        "uk": "Півмісяцева кістка",
+        "en": "Lunate"
+      },
+      {
+        "x": 337,
+        "y": 306,
+        "uk": "Головчаста кістка",
+        "en": "Capitate"
+      }
+    ],
+    "reading": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10381215/"
+  },
+  {
+    "id": "normal_shoulder_ap",
+    "file": "shoulder_ap.jpg",
+    "width": 1193,
+    "height": 1800,
+    "region": "shoulder",
+    "url": "https://commons.wikimedia.org/wiki/File:Anteroposterior_glenoid_(Grashey_view)_X-ray_of_a_normal_shoulder.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Anteroposterior_glenoid_(Grashey_view)_X-ray_of_a_normal_shoulder.jpg",
+    "original": "Anteroposterior glenoid (Grashey view) X-ray of a normal shoulder.jpg",
+    "author": "Mikael Häggström, M.D.",
+    "date": "2017-08-27",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sha256": "16927a1303eca61691e1048c3c2545bd4bd44df2060f11fd04b7315658d4c9d4",
+    "title": {
+      "uk": "Плечовий суглоб · нормальне положення головки",
+      "en": "Shoulder · normal glenohumeral alignment"
+    },
+    "technique": {
+      "uk": "Правий плечовий суглоб у прямій проєкції суглобової западини за Ґрашеєм.",
+      "en": "Right shoulder, true AP glenoid projection (Grashey view)."
+    },
+    "findings": {
+      "uk": "Головка плечової кістки центрована відносно суглобової западини лопатки. Суглобова щілина простежується.",
+      "en": "The humeral head is centred on the glenoid. The joint space is visible."
+    },
+    "impression": {
+      "uk": "На цьому знимку немає ознак вивиху. В анамнезі повторні вивихи. Нормальне положення головки на час знимка не виключає нестабільности.",
+      "en": "No dislocation on this view. The source reports recurrent dislocations. Normal alignment at the time of imaging does not exclude instability."
+    },
+    "changes": {
+      "uk": "Авторська версія з Wikimedia Commons, без змін.",
+      "en": "Original Wikimedia Commons file, unchanged."
+    },
+    "marks": [
+      {
+        "x": 623,
+        "y": 537,
+        "uk": "Головка плечової кістки",
+        "en": "Humeral head"
+      },
+      {
+        "x": 864,
+        "y": 553,
+        "uk": "Суглобова западина лопатки",
+        "en": "Glenoid"
+      },
+      {
+        "x": 578,
+        "y": 224,
+        "uk": "Надплечовий відросток лопатки",
+        "en": "Acromion"
+      }
+    ],
+    "reading": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5594016/"
+  },
+  {
+    "id": "normal_ankle_mortise",
+    "file": "ankle_mortise.jpg",
+    "width": 775,
+    "height": 1515,
+    "region": "ankle",
+    "url": "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_ankle_-_15_degrees_internal_rotation.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/f/f7/X-ray_of_normal_ankle_-_15_degrees_internal_rotation.jpg",
+    "original": "X-ray of normal ankle - 15 degrees internal rotation.jpg",
+    "author": "Mikael Häggström, M.D.",
+    "date": "2017-10-24",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sha256": "f613645118488cf4e0c91bc9e280c9552c418101fa8e3c9f66ceda91c7c76e8e",
+    "title": {
+      "uk": "Надп’ятково-гомілковий суглоб · суглобова вилка",
+      "en": "Ankle · mortise view"
+    },
+    "technique": {
+      "uk": "Пулюївський знимок суглобової вилки з внутрішньою ротацією на 15°. Бік у джерелі не зазначено.",
+      "en": "Ankle mortise radiograph with 15° of internal rotation. The source does not specify laterality."
+    },
+    "findings": {
+      "uk": "Блок надп’яткової кістки розташований у вилці. Явного розширення присередньої суглобової щілини немає. Контури кісточок неперервні.",
+      "en": "The talar dome is seated in the mortise. There is no obvious widening of the medial clear space. The malleolar cortices are intact."
+    },
+    "impression": {
+      "uk": "Видимого перелому чи підвивиху немає. Знимок зроблено через біль після травми. Ушкодження зв’язок він не виключає.",
+      "en": "No visible fracture or subluxation. This image was obtained for pain after a sprain. A ligament injury cannot be excluded."
+    },
+    "changes": {
+      "uk": "Авторська версія з Wikimedia Commons, без змін.",
+      "en": "Original Wikimedia Commons file, unchanged."
+    },
+    "marks": [
+      {
+        "x": 159,
+        "y": 998,
+        "uk": "Присередня кісточка",
+        "en": "Medial malleolus"
+      },
+      {
+        "x": 627,
+        "y": 1062,
+        "uk": "Бічна кісточка",
+        "en": "Lateral malleolus"
+      },
+      {
+        "x": 368,
+        "y": 1002,
+        "uk": "Блок надп’яткової кістки",
+        "en": "Talar dome"
+      }
+    ],
+    "reading": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13198512/"
+  }
+]

@@ -419,8 +419,53 @@ function systemRow(s){
  a.dataset.system=s.id;
  return a;
 }
+const radTitle=()=>t('Рентґенологічний атлас','Radiographic atlas');
+const radRow=()=>primaryRow(radTitle(),t('Порівняння знимків і позначення','Compare images and landmarks'),'#radiology','ic_compare');
+const radState={};
+let radViewer=null,radReturn=null,radOrigin='#home';
+function closeRadiology(){
+ if(!radViewer)return;
+ radViewer.destroy();radViewer=null;
+ document.documentElement.classList.remove('rad-lock');
+ document.removeEventListener('keydown',radKey);
+}
+function radKey(e){
+ if(e.key==='Escape'&&radViewer&&radViewer.back())e.preventDefault();
+}
+function radiology(m,id){
+ if(radState.id!==id){radState.compare='';radState.marks=false}
+ Object.assign(radState,{id,lang,font,theme:document.documentElement.dataset.theme,fullscreen:false});
+ const host=h('div');host.id='rad-host';m.append(host);
+ const shadow=host.attachShadow({mode:'open'}),root=h('div');
+ append(shadow,h('style',globalThis.orthoRadCSS),root);
+ shadow.addEventListener('click',e=>{
+  const a=e.target.closest('a');
+  if(a?.hash.startsWith('#article/'))radReturn={detail:a.hash,source:location.hash};
+ });
+ radViewer=OrthoRad.mount(root,{
+  state:radState,articles,normal:globalThis.orthoNormal,
+  src:f=>f.file?globalThis.orthoNormalImages[f.id]:globalThis.orthoStudies[f.id],
+  guide:slug=>'#article/'+slug,exit:()=>{location.hash=radOrigin},
+  route:next=>{
+   const hash='#radiology'+(next?'/'+next:'');
+   if(next&&location.hash.startsWith('#radiology/')){
+    history.replaceState(history.state,'',hash);radState.id=next;
+    radViewer.render();window.scrollTo(0,0);document.title=root.querySelector('h1').textContent+' · OrthoTrauma';
+   }else if(!next&&history.state?.fromRadiology)history.back();
+   else location.hash=hash;
+  },
+  full:()=>{
+   radState.fullscreen=!radState.fullscreen;
+   document.documentElement.classList.toggle('rad-lock',radState.fullscreen);
+   radViewer.size();
+  }
+ });
+ document.addEventListener('keydown',radKey);
+}
+
 function atlasList(m){
  sectionHeading(m,atlasTitle());
+ m.append(radRow());
  const input=searchBox(t('Назва або ділянка','Name or region'),refresh);
  input.autocomplete='off';input.value=queries.atlas;
  const status=h('strong');status.setAttribute('role','status');
@@ -892,11 +937,12 @@ function home(m){
   if(q){
    const search=catalogSearch(q);
    const hits=directory.concat(medIndex,procedureLinks).filter(item=>search.test(item.index)).sort((a,b)=>search.rank(a)-search.rank(b));
-   if(hits.length)append(body,h('h2',t('На пристрої','On device')+' · '+hits.length),
+   const rad=search.test(normalize('рентґенологічний рентген рентґенограма атлас знімки знимки Пулюївські КТ radiology radiographic atlas x-ray compare landmarks'));
+   if(hits.length||rad)append(body,h('h2',t('На пристрої','On device')+' · '+(hits.length+Number(rad))),rad&&radRow(),
     ...hits.map(item=>item.kind==="procedure"?procedureRow(item):item.key.startsWith("meds/")?medicationRow(item):pinRow(resource(item.key),item.key)));
    else body.append(h('p',t('Збігів немає. Спробуйте іншу назву або скорочення.',
      'No matches. Try a different term or abbreviation.'),'muted'));
-   return hits.length;
+   return hits.length+Number(rad);
   }
   const ongoing=caseActive();
   const launchGroup=(label,cls,...rows)=>{
@@ -909,6 +955,7 @@ function home(m){
   };
   launchGroup(t('Клінічна практика','Clinical practice'),'launchers',
    primaryRow(t('Чергування','On call'),ongoing?t('Продовжити поточний випадок','Resume current case'):t('Невідкладні стани й огляд кінцівок','Emergencies and limb assessment'),'#duty','ic_heart'),
+   radRow(),
    primaryRow(atlasTitle(),t('Переломи в дорослих і дітей','Adult and paediatric fractures'),'#atlas','ic_atlas'),
    primaryRow(t('Клінічні калькулятори','Clinical calculators'),t('Шкали, індекси й розрахунки','Scores, indices and calculations'),'#calculators','nav_calc'),
    primaryRow(t('Статті','Articles'),t('Техніка операцій і реабілітація','Surgical techniques and rehabilitation'),'#library','ic_library'));
@@ -2392,6 +2439,7 @@ document.addEventListener('click',e=>{
  returnTo={source,detail:link.hash,offset:scrollY};
 });
 function render(){
+ closeRadiology();
  dutyPanel.tick();
  applyHand();appearance();
  const hash=location.hash.slice(1)||'home',m=$('main');
@@ -2405,16 +2453,17 @@ function render(){
   if(!route.startsWith('calc/'))resetCalculator();
   if(route!=='atlas/'+branch?.id)branch=null;
  }
- const page=route.startsWith('procedure/')?'procedure':route.startsWith('meds/')?'meds':route.startsWith('atlas/')?'atlas':route.startsWith('calc/')?'calculators':route.startsWith('article/')?'library':route;
+ const page=route.startsWith('radiology/')?'radiology':route.startsWith('procedure/')?'procedure':route.startsWith('meds/')?'meds':route.startsWith('atlas/')?'atlas':route.startsWith('calc/')?'calculators':route.startsWith('article/')?'library':route;
  m.dataset.view=route.startsWith('article/')?'reader':route.startsWith('calc/')?'tool':route.startsWith('atlas/')?'classification':page;
  if(page!=='saved'&&page!=='settings')removedBookmark=null;
  resetDock(m.dataset.view==='reader'||m.dataset.view==='tool'||rxDetail(location.hash));
- nav(fromDuty||['procedure','atlas','duty','exam','library'].includes(page)?'home':page);
+ nav(fromDuty||['radiology','procedure','atlas','duty','exam','library'].includes(page)?'home':page);
  document.querySelector('.skip').textContent=t('До вмісту','Skip to content');
  $('language').textContent=lang==='uk'?'UA':'EN';
  $('language').setAttribute('aria-label',t('Switch to English','Перемкнути українською'));
  switch(page){
   case 'meds':MedicationReader.paint(m,lang,route.slice(5),()=>location.hash='home');break;
+  case 'radiology':radiology(m,route.split('/')[1]||'');break;
   case 'atlas':route.startsWith('atlas/')?atlasDetail(m,route.slice(6)):atlasList(m);break;
   case 'procedure':procedures(m,route.slice(10));break;
   case 'duty':onCall(m);break;
@@ -2453,7 +2502,11 @@ function render(){
    back.replaceWith(origin);
   }
  }
- document.title=m.querySelector('h1').textContent+' · OrthoTrauma';
+ if(radReturn?.detail===location.hash){
+  const back=m.querySelector('.toolbar .back-link');
+  if(back)back.replaceWith(backLink(radTitle(),radReturn.source));
+ }
+ document.title=(page==='radiology'?$('rad-host').shadowRoot:m).querySelector('h1').textContent+' · OrthoTrauma';
  const foot=$('footer');
  foot.replaceChildren(h('span','Dr. Vasyl Shlemko'));
  if(page==='home'){
@@ -2483,6 +2536,9 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
 window.addEventListener('hashchange',event=>{
  recordPosition();
  const from=new URL(event.oldURL).hash||'#home',to=location.hash||'#home';
+ if(to==='#radiology'&&['#home','#atlas'].includes(from))radOrigin=from;
+ if(from==='#radiology'&&to.startsWith('#radiology/'))history.replaceState({...history.state,fromRadiology:true},'');
+ if(to!==radReturn?.detail&&to!=='#settings')radReturn=null;
  if(pendingRoute?.from===from&&pendingRoute.to===to){
   history.replaceState({...history.state,orthoParent:from},'');
  }
@@ -2515,7 +2571,7 @@ window.addEventListener('hashchange',event=>{
   else if(restoreMed)resumeVisit(restoreMed);
   else if(readerVisit)resumeVisit(readerVisit);
   else if(!restoreReading()){
-   window.scrollTo(0,offset);
+   window.scrollTo(0,to==='#radiology'&&from.startsWith('#radiology/')?radState.scroll||0:offset);
    lastY=scrollY;travel=0;
   }
   topShortcut();

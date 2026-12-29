@@ -1039,3 +1039,8 @@ figure.sedation-bands{margin-inline:0}
 .duty-step input[type=checkbox]{appearance:auto;accent-color:var(--accent);width:22px;height:22px;min-height:22px;flex:none;margin:2px 0 0}
 .duty-alert:not([hidden]){position:fixed;z-index:1100;inset:calc(env(safe-area-inset-top) + 10px) 12px auto;max-width:36rem;margin:auto;display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;border:2px solid var(--danger);color:var(--danger);background:var(--surface);padding:12px;border-radius:var(--radius);box-shadow:var(--lift)}
 #duty-reset[hidden],.clock-warning[hidden]{display:none}
+
+main[data-view=radiology]{max-width:1120px}
+html.rad-lock,html.rad-lock body{overflow:hidden}
+html.rad-lock #rad-host{position:fixed;inset:0;z-index:1400}
+html.rad-lock body>header,html.rad-lock body>nav,html.rad-lock body>footer{display:none}

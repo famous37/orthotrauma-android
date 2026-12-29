@@ -110,7 +110,7 @@ private fun populationLabel(value: String, lang: String) = when (value) {
 internal fun AtlasScreen(
     references: ReferenceData, lang: String, insets: PaddingValues, onBack: () -> Unit,
     search: MutableState<String>, initialSystemId: String? = null, favoriteIds: Set<String> = emptySet(),
-    onFavorite: (String) -> Unit = {}, onSource: (String) -> Unit
+    onFavorite: (String) -> Unit = {}, onRadiology: () -> Unit, onSource: (String) -> Unit
 ) {
     var catalog by remember(references) { mutableStateOf(references.atlas.loadedOrNull()) }
     LaunchedEffect(references) {
@@ -163,7 +163,7 @@ internal fun AtlasScreen(
                 onPopulation = { population = it; region = ""; directoryState.requestScrollToItem(0) },
                 onRegion = { keyboard?.hide(); directoryState.requestScrollToItem(0); region = it },
                 onQuery = { query = it; if (it.isNotEmpty()) region = ""; directoryState.requestScrollToItem(0) },
-                onOpen = { keyboard?.hide(); currentId = it }
+                onOpen = { keyboard?.hide(); currentId = it }, onRadiology = onRadiology
             )
         }
     }
@@ -176,7 +176,7 @@ private fun AtlasDirectory(
     state: LazyListState, population: String, region: String, query: String,
     onBack: () -> Unit, favoriteIds: Set<String>, onFavorite: (String) -> Unit,
     onPopulation: (String) -> Unit, onRegion: (String) -> Unit,
-    onQuery: (String) -> Unit, onOpen: (String) -> Unit
+    onQuery: (String) -> Unit, onOpen: (String) -> Unit, onRadiology: () -> Unit
 ) {
     fun t(uk: String, en: String) = lang.atlasText(uk, en)
     val type = MaterialTheme.typography
@@ -209,6 +209,8 @@ private fun AtlasDirectory(
                     }
                 }
             }
+            val showRadiology = region.isEmpty() && (query.isBlank() || radiologyMatch(query))
+            if (showRadiology) item(key = "radiology") { RadiologyRow(lang, onRadiology) }
             if (query.isBlank() && region.isEmpty()) {
                 item {
                     OrthoSectionHeading(t("Класифікації", "Systems") + " · " + groups.values.sumOf { it.size })
@@ -238,7 +240,7 @@ private fun AtlasDirectory(
                     }
                 }
             } else {
-                if (groups.isEmpty()) item {
+                if (groups.isEmpty() && !showRadiology) item {
                     Text(t("Нічого не знайдено. Змініть запит або вікову групу.",
                         "No matches. Change the search or age group."), style = type.bodyMedium)
                 }

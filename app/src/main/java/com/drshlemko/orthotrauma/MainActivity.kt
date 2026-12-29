@@ -201,6 +201,9 @@ private val sections=listOf(
  val guides = remember(library) { library.orEmpty().filter { it.guide != null } }
  var initialSystem by rememberSaveable { mutableStateOf<String?>(null) }
  var atlasOrigin by rememberSaveable { mutableStateOf("home") }
+ var radiologyOrigin by rememberSaveable { mutableStateOf("home") }
+ var radiologyFullscreen by rememberSaveable { mutableStateOf(false) }
+ var radiologyFragment by rememberSaveable { mutableStateOf("") }
  fun openAtlas(id: String?) {
   atlasOrigin = if (page == "web") "home" else page
   initialSystem = id
@@ -264,7 +267,7 @@ private val sections=listOf(
  var customView by remember{mutableStateOf<View?>(null)}
  var customCallback by remember{mutableStateOf<WebChromeClient.CustomViewCallback?>(null)}
  var full by rememberSaveable{mutableStateOf(false)}
- val immersive=(page=="web"&&full)||customView!=null
+ val immersive=(page=="web"&&full)||(page=="radiology"&&radiologyFullscreen)||customView!=null
  LaunchedEffect(dark){(context as? MainActivity)?.styleBars(dark)}
  var moreMenu by remember{mutableStateOf(false)}
  var canForward by remember{mutableStateOf(false)}
@@ -425,6 +428,13 @@ private val sections=listOf(
    v.goBackOrForward(step)
   }
  }
+ fun openRadiology() {
+  keyboard?.hide()
+  radiologyOrigin = if (page == "atlas") "atlas" else "home"
+  radiologyFullscreen = false
+  radiologyFragment = ""
+  page = "radiology"
+ }
  fun openEntry(entry: LibraryItem) {
   keyboard?.hide()
   returnPage = page
@@ -500,6 +510,16 @@ private val sections=listOf(
    }
    page == "meds" -> page = if(linkedFromArticle) "reading" else returnPage
    page == "reading" -> page = returnPage
+   page == "radiology" -> {
+    if (radiologyFullscreen) radiologyFullscreen=false else {
+     // A guide opened from this atlas may itself have opened a classification.
+     // Return to the original catalogue without trapping Back in a cycle.
+     if (radiologyOrigin=="atlas" && returnPage=="radiology") {
+      atlasOrigin="home";initialSystem=null
+     }
+     page=radiologyOrigin
+    }
+   }
    page == "atlas" -> page = atlasOrigin
    page == "exam" -> page = if(linkedFromArticle) "reading" else "duty"
    page == "home" -> query = ""
@@ -1053,8 +1073,20 @@ private val sections=listOf(
    MedicationScreen(medsNavigation, lang, if(theme=="amoled") theme else if(dark) "dark" else "light",
        fontPercent, padding, medsStart, linkedFromArticle, if (barMode == BarMode.READING) edge else null,
        onDock = { dockVisible=it }, exit = ::back) { context.openExternal(it) }
+  } else if(page=="radiology") {
+   RadiologyScreen(lang, if(theme=="amoled") theme else if(dark) "dark" else "light",
+    fontPercent, padding, radiologyFullscreen, { radiologyFullscreen = !radiologyFullscreen },
+    radiologyFragment, { radiologyFragment = it }, ::back,
+    onArticle = { id ->
+     val related=entriesByKey["article:$id"]?.takeIf { it.guide != null }
+     if(related!=null) {
+      radiologyFullscreen=false
+      openEntry(related)
+     } else android.widget.Toast.makeText(context,t("Стаття поки недоступна.","Guide unavailable."),
+      android.widget.Toast.LENGTH_SHORT).show()
+    }, onSource = { context.openExternal(it) })
   } else if(page=="atlas") {
-   AtlasScreen(references, lang, padding, ::back, atlasSearch, initialSystem, favoriteIds, ::toggleFavorite) {
+   AtlasScreen(references, lang, padding, ::back, atlasSearch, initialSystem, favoriteIds, ::toggleFavorite, ::openRadiology) {
     context.openExternal(it)
    }
   } else if(page=="blocks") {
@@ -1149,8 +1181,9 @@ private val sections=listOf(
     if (query.isNotBlank()) {
      val tqMatch=matchesTourniquet(query)
      val blockHit=blockMatch(query)
+     val radiologyHit=radiologyMatch(query)
      item {
-      OrthoSectionHeading(t("На пристрої","On device") + " · " + (results.size + listOf(tqMatch,blockHit).count { it }))
+      OrthoSectionHeading(t("На пристрої","On device") + " · " + (results.size + listOf(tqMatch,blockHit,radiologyHit).count { it }))
      }
      if ((library == null && !libraryFailed) || medicationIndex == null) item {
       LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -1158,10 +1191,11 @@ private val sections=listOf(
      if (medicationIndex?.isEmpty() == true) item {
       Text(t("Пошук у медикаментах недоступний.", "Medication search unavailable."), color=colors.error)
      }
-     if (library != null && medicationIndex != null && results.isEmpty() && !tqMatch && !blockHit) item {
+     if (library != null && medicationIndex != null && results.isEmpty() && !tqMatch && !blockHit && !radiologyHit) item {
       Text(t("Збігів немає. Спробуйте іншу назву або скорочення.",
        "No matches. Try a different term or abbreviation."), style=MaterialTheme.typography.bodyMedium)
      }
+     if(radiologyHit) item(key="radiology") { RadiologyRow(lang,::openRadiology) }
      if(tqMatch) item(key="tq") { TourniquetRow(lang,::openTourniquet) }
      if(blockHit) item(key="blocks") { BlockRow(lang,::openBlocks) }
      libraryRows(results,favorites,lang,::openEntry,::toggleFavorite)
@@ -1170,6 +1204,7 @@ private val sections=listOf(
      StartModules(lang, session.active,
       onDuty = { keyboard?.hide(); page="duty" },
       onAtlas = { keyboard?.hide(); openAtlas(null) },
+      onRadiology = ::openRadiology,
       onTools = { calculatorList() },
       onLibrary = { keyboard?.hide(); page="articles" })
     }
