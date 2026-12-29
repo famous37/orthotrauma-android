@@ -17,7 +17,7 @@ import androidx.webkit.WebViewAssetLoader
 
 private const val MED_HOST = "appassets.androidplatform.net"
 private const val MED_PATH = "/assets/meds/"
-private val files = setOf("index.html", "native.css", "rx.css", "native.js", "reader.js", "catalog.js", "math.js", "tools.js")
+private val files = setOf("index.html", "native.css", "rx.css", "native.js", "reader.js", "catalog.js", "math.js", "tools.js", "case.js")
 private val medicationRoute = Regex("meds(/[a-z0-9-]+){0,3}")
 
 internal fun safeMedicationRoute(value: String) = value.takeIf(medicationRoute::matches) ?: "meds"

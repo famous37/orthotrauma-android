@@ -60,7 +60,7 @@ shutil.copyfile(root/"PRIVACY_POLICY.md",out/"privacy.txt")
 meds=root/'app/src/main/assets/meds'
 with (out/'library.js').open('a',encoding='utf-8') as js:
     js.write(offline_atlas(root/"app/src/main/assets/radiology"))
-    for f in ['catalog.js','math.js','tools.js','reader.js']:
+    for f in ['catalog.js','math.js','tools.js','case.js','reader.js']:
         js.write('\n'+(meds/f).read_text(encoding='utf-8')+'\n')
 with (out/'style.css').open('a',encoding='utf-8') as css:
     css.write('\n'+(meds/'rx.css').read_text(encoding='utf-8'))

@@ -2558,7 +2558,7 @@ function render(){
  const fromDuty=hash.startsWith('duty/');
  const route=fromDuty?hash.slice(5):hash;
  m.querySelector('dialog[open]')?.close();
- globalThis.MedicationReader?.leave?.();
+ globalThis.MedicationReader?.leave?.(medicPath(location.hash));
  m.replaceChildren();
  if(route!=='settings'||!settingsVisit){
   if(!route.startsWith('calc/'))resetCalculator();

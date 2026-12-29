@@ -254,3 +254,19 @@
 @media(prefers-reduced-transparency:reduce){
  .rx .rx-compact{background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}
 }
+/* One voluntary case across medication cards. */
+.rx .rx-case-link,.rx .rx-case-review{
+ display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;
+ padding:10px 14px;border-radius:var(--rx-field);text-decoration:none;background:var(--highlight);
+ font-variant-numeric:tabular-nums;font-weight:650;color:var(--accent);line-height:1.35
+}
+.rx .rx-case-link{min-height:48px;margin:10px 0 14px}
+.rx .rx-case-link.rx-case-new{border:1px solid var(--card-edge);background:var(--surface);font-size:.94rem}
+.rx .rx-case-link small{font-size:.85rem}
+.rx .rx-case-link:focus-visible,.rx .rx-case-inline:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rx .rx-case-action,.rx .rx-case-inline{text-decoration:underline;text-underline-offset:.2em}
+.rx .rx-case-review,.rx button.rx-case-weight{font-size:.92rem}
+.rx .rx-case-editor .rx-confirm{margin:0}
+.rx .rx-case-editor button:disabled{background:var(--panel);border-color:var(--card-edge);color:var(--muted);opacity:1}
+.rx .rx-case-review.rx-case-invalid,.rx button.rx-case-end{color:var(--danger);background:var(--surface);border:1px solid var(--danger)}
+.rx .rx-case-question{border-top:1px solid var(--card-edge);margin-top:12px;padding-top:4px}

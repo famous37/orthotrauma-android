@@ -1,6 +1,17 @@
 'use strict';
 globalThis.MedicationReader=(()=>{
  const M=globalThis.RxMath;
+ let activeCase=null;
+ // A document may enter the back/forward cache. Clear values and results
+ // together and rebuild the reader if this same document returns.
+ window.addEventListener('pagehide',()=>{
+  activeCase=null;
+  const root=document.querySelector('.rx');
+  if(root){root.replaceChildren();root.dataset.expired='true'}
+ });
+ window.addEventListener('pageshow',event=>{
+  if(event.persisted&&document.querySelector('.rx[data-expired]'))location.reload();
+ });
  const state={search:'',group:'',saved:false};
  const E=(type,text,cls)=>{const node=document.createElement(type);if(cls)node.className=cls;if(text!=null)node.textContent=text;return node};
  const add=(node,...children)=>{node.append(...children.filter(Boolean));return node};
@@ -38,6 +49,9 @@ globalThis.MedicationReader=(()=>{
   const h1=s=>E('h1',s),h2=s=>E('h2',s),p=(s,c)=>E('p',s,c),muted=s=>p(s,'rx-note'),warn=s=>p(s,'rx-warn');
   const block=(...items)=>add(E('section',null,'rx-panel'),...items);
   const row=(name,path,sub,tag)=>add(go(null,path,'rx-row'),add(E('span'),E('strong',name),sub&&E('small',sub)),E('span',tag||'›','rx-arrow'));
+  const active=activeCase;
+  const profile=RxCaseView({active,save:value=>{activeCase=value},M,t,L,f,E,add,btn,go,back,h1,h2,block,muted,input,root});
+  if(type==='case'){profile.editor();return}
   function sources(items){
    const d=add(E('details',null,'rx-panel'),E('summary',t('Першоджерела','References')));
    for(const [i,[label,link]] of items.entries()){
@@ -517,6 +531,7 @@ globalThis.MedicationReader=(()=>{
    const run=E('button',risk?t('Оцінити','Get score'):grading?t('Оцінити','Grade infection'):t('Розрахувати','Calculate'),'rx-primary');run.type='submit';
    const clear=btn(t('Очистити','Clear'),()=>{form.reset();syncUnits();progress();resetState()});
    add(form,grid,add(E('div',null,'rx-line'),run,clear),result,readback);
+   if(['single','daily','infusion'].includes(key))profile.weight(form);
    if(manual){
     form.prepend(muted(t('Введіть призначену дозу й перевірені межі. Відповідність схемі автоматично не перевіряється.','Enter the prescribed rate and verified limits. The tool does not validate these against the regimen.')));
     if(manual.weight!=null){
@@ -780,17 +795,23 @@ globalThis.MedicationReader=(()=>{
     add(filter,add(E('div',null,'rx-line'),summary,btn(t('Скинути фільтри','Reset filters'),resetFilters,'rx-reset')));
     root.append(filter);
    }
-   if(auto||doses.some(q=>q.limits)){
-    const grid=add(E('div',null,'rx-fields'),input('scale',t('Вік у','Age in'),{days:t('днях · 0–27','days · 0–27'),months:t('місяцях · 1–215','months · 1–215'),years:t('роках · від 2','years · from 2')}),input('age',t('Повний вік','Completed age')),input('kg',t('Маса, кг','Weight, kg')));
+   if(active||auto||doses.some(q=>q.limits)){
+    const grid=active?E('div',null,'rx-fields'):add(E('div',null,'rx-fields'),input('scale',t('Вік у','Age in'),{days:t('днях · 0–27','days · 0–27'),months:t('місяцях · 1–215','months · 1–215'),years:t('роках · від 2','years · from 2')}),input('age',t('Повний вік','Completed age')),input('kg',t('Маса, кг','Weight, kg')));
     if(id==='pcc')grid.append(input('inr',t('МНВ до введення','Pre-treatment INR')));
     if(id==='apixaban')grid.append(input('day',t('День лікування апіксабаном','Apixaban treatment day')));
-    const form=add(E('form'),grid);form.onsubmit=e=>e.preventDefault();
+    const form=add(E('form'),grid);form.autocomplete='off';form.onsubmit=e=>e.preventDefault();
     const note=muted('');
     note.setAttribute('aria-live','polite');
     const reset=btn(t('Очистити','Clear'),()=>{form.reset();resetFilters()});
     const heading=h2(''),frame=block(add(E('div',null,'rx-line'),heading,reset),form,note);
+    if(active){
+     form.hidden=reset.hidden=!grid.childElementCount;
+     reset.textContent=t('Очистити поле','Clear field');
+     heading.after(go(profile.describe(active),'case','rx-case-inline'));
+    }
     const refresh=()=>{
      const data=Object.fromEntries(new FormData(form));
+     if(active)Object.assign(data,{age:active.age,scale:active.scale,kg:active.kg});
      patient=M.patient(data.kg,data.age,data.scale,data.inr,data.day);
      const started=Object.values(data).some(v=>v!=='');
      partial=started&&!patient;
@@ -916,16 +937,24 @@ globalThis.MedicationReader=(()=>{
    const links=protocols.filter(x=>x.drugs.includes(id)&&x!==previous&&id!=='regular-insulin');
    if(links.length)add(root,h2(protoTab),...links.map(x=>row(L(x.title),'p/'+x.id)));
   }
-  if(type==='ortho'){orthopaedics();return}
-  if(type==='diabetes'){diabetes();return}
+  function putCase(){
+   const heading=root.querySelector('h1');
+   (heading.closest('.rx-line')||heading).after(profile.banner());
+  }
+  if(type==='ortho'){orthopaedics();if(active)putCase();return}
+  if(type==='diabetes'){diabetes();if(active)putCase();return}
   const current=type==='d'?drugs.find(d=>d.id===id):type==='p'?protocols.find(p=>p.id===id):type==='t'?tools.find(a=>a[0]===id):null;
-  if(current){({d:drug,p:protocol,t:tool})[type](current);return}
+  if(current){
+   ({d:drug,p:protocol,t:tool})[type](current);
+   if(active||type==='d')putCase();
+   return;
+  }
   add(root,add(E('div',null,'rx-line'),back(null,t('Назад','Back')),h1(title)));
   const tabs=E('div',null,'rx-tabs');
   for(const [key,name] of [['',drugTab],['protocols',protoTab],['tools',toolsTab]]){
    const el=go(name,key);if(type===key)el.setAttribute('aria-current','page');tabs.append(el);
   }
-  root.append(tabs);
+  root.append(tabs,profile.banner());
   const launch=add(E('div',null,'rx-tiles rx-hubs'),
    shortcut('ortho',orthoTitle,null,'bone','rx-tile rx-feature'),
    shortcut('diabetes',dmTitle,null,'foot','rx-tile rx-feature'));
@@ -1096,5 +1125,5 @@ function glyph(name){
    disposeHeading=()=>{};
   };
  }
- return {paint,togglePin,hasPin:key=>pins.has(key),navigation,glyph,leave:()=>disposeHeading()};
+ return {paint,togglePin,hasPin:key=>pins.has(key),navigation,glyph,leave:inside=>{disposeHeading();if(!inside)activeCase=null}};
 })();
