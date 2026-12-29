@@ -270,3 +270,10 @@
 .rx .rx-case-editor button:disabled{background:var(--panel);border-color:var(--card-edge);color:var(--muted);opacity:1}
 .rx .rx-case-review.rx-case-invalid,.rx button.rx-case-end{color:var(--danger);background:var(--surface);border:1px solid var(--danger)}
 .rx .rx-case-question{border-top:1px solid var(--card-edge);margin-top:12px;padding-top:4px}
+.rx .rx-case-section{border-block:1px solid var(--card-edge)}
+.rx .rx-case-section summary{padding-block:13px;min-height:48px;line-height:1.35}
+.rx .rx-case-section[open]{padding-bottom:10px}
+.rx .rx-case-section .rx-confirm{margin:12px 0}
+.rx .rx-case-refs{display:flex;flex-wrap:wrap;gap:12px}
+.rx .rx-case-organ{margin:8px 0;padding:10px 12px;border-radius:var(--rx-field);background:var(--panel)}
+.rx .rx-case-organ small{margin-top:4px}

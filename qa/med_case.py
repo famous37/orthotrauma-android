@@ -17,7 +17,7 @@ def exercise(browser, url, native, lang, width):
     q=page.locator
     case=q('.rx-case-link')
     edit=q('.rx-case-editor')
-    confirm=edit.locator('.rx-confirm input')
+    confirm=edit.locator(':scope > .rx-confirm input')
     save=edit.locator('[type=submit]')
     field=lambda k: edit.locator(f'[name="{k}"]')
 

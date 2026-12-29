@@ -723,7 +723,7 @@ globalThis.MedicationReader=(()=>{
    const limits=warn(L(d.avoid));
    limits.prepend(E('strong',t('Протипоказання та застереження','Contraindications and precautions'),'rx-caution-label'));
    add(root,head,h1(L(d.name)),previous&&muted(L(previous.title)),p(L(d.use)),muted(L(d.forms)),
-     limits,block(h2(t('Ниркова й печінкова функція','Renal and hepatic function')),p(L(d.organ)),h2(t('Моніторинг','Monitoring')),p(L(d.watch))));
+     limits,block(h2(t('Ниркова й печінкова функція','Renal and hepatic function')),profile.renalCard(),p(L(d.organ)),h2(t('Моніторинг','Monitoring')),p(L(d.watch))));
    const jump=btn(t('До дозування','Jump to doses'),()=>{
     const target=root.querySelector('.rx-dose-start');
     target.focus({preventScroll:true});target.scrollIntoView({block:'start'});
@@ -862,6 +862,11 @@ globalThis.MedicationReader=(()=>{
      const confirm=E('span');
      const result=E('output');result.setAttribute('aria-live','polite');
      const run=btn(t('Розрахувати дозу','Calculate dose'),()=>{
+      if(clearance&&active&&!M.matchesCaseRenal(active.renal,clearance.value)){
+       result.replaceChildren(warn(t('CrCl не узгоджується з випадком або ця схема недоступна. Звірте аналіз, одиниці й межі до розрахунку.',
+        'CrCl does not match this case or this regimen is unavailable. Review the lab result, units and thresholds first.')));
+       return;
+      }
       const dose=M.dose(c,clearance?{...patient,crcl:clearance.value}:patient,tick.checked&&fits(q,patient),rate?.value);
       if(!dose&&clearance){
        result.replaceChildren(warn(t('Перевірте CrCl у мл/хв. За CrCl <15 мл/хв, діалізу або нестабільної функції нирок узгодьте альтернативу.',
@@ -897,7 +902,12 @@ globalThis.MedicationReader=(()=>{
      },'rx-primary');
      for(const field of [rate,clearance])if(field)field.oninput=()=>{tick.checked=false;run.disabled=true;result.replaceChildren()};
      tick.onchange=()=>{closeManual();run.disabled=!tick.checked;result.replaceChildren()};
-     const box=add(E('div'),rateLabel,renal,limit,add(E('label',null,'rx-confirm'),tick,confirm),run,result);
+     const renalReview=clearance&&active?profile.renalCard():null;
+     if(renalReview&&!M.matchesCaseRenal(active.renal)){
+      renalReview.append(warn(t('Перевірте дані випадку. Якщо за точности поля CrCl перетинає межу схеми, автоматичний розрахунок недоступний.','Review case suitability. Calculation is unavailable if CrCl crosses a regimen threshold at the available precision.')));
+      clearance.disabled=tick.disabled=true;
+     }
+     const box=add(E('div'),rateLabel,renalReview,renal,limit,add(E('label',null,'rx-confirm'),tick,confirm),run,result);
      box.hidden=true;run.disabled=true;
      controls.push({q,box,tick,run,confirm,result,rate,clearance});panel.append(box);
     }

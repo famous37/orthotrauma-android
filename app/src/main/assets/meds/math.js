@@ -257,5 +257,39 @@ globalThis.RxMath=(()=>{
    return null;
   }
  }
- return {num,patient,eligible,fits,dose,time,compute,apixabanAgeFits};
+ // Optional case estimate, restricted to a confirmed steady state with an
+ // appropriate weight. See https://sps.nhs.uk/articles/calculating-kidney-function/
+ // Return absolute Cockcroft–Gault CrCl only. A case has no drug indication.
+ function caseRenal(p,fields){
+  const invalid=field=>({status:'invalid',field});
+  if(!p||!Number.isInteger(p.months)||p.months<0||!Number.isFinite(p.kg)||p.kg<=0)return invalid('patient');
+  if(p.months<216)return {status:'paediatric'};
+  // RxMath.patient accepts adult ages only in completed years.
+  if(p.months%12||p.days!==null)return invalid('patient');
+  const status=fields?.status??'unknown';
+  if(status==='')return {status:'unknown'};
+  if(['unknown','unstable','dialysis','outside'].includes(status))return {status};
+  if(status!=='stable')return invalid('status');
+  // Screen the shared tool's technical limits before asking for lab data.
+  if(p.months>120*12||num(p.kg,25,250,3)===null)return {status:'outside'};
+  const scalar=x=>typeof x==='string'||typeof x==='number'?x:null;
+  const values={age:p.months/12,kg:p.kg,sex:scalar(fields.sex),unit:scalar(fields.unit),cr:scalar(fields.cr)};
+  let issue;
+  const result=compute('renal',values,field=>{issue=field.key});
+  if(!result)return invalid(issue);
+  return {status:'estimated',clearance:result.clearance};
+ }
+ // Under an active case, verify an independent manual entry for the
+ // adult enoxaparin DVT tool. Never round across its 15/30 mL/min limits.
+ function matchesCaseRenal(r,entry){
+  const v=r?.clearance;
+  if(r?.status!=='estimated'||!Number.isFinite(v)||v<15||v>400)return false;
+  if(v<30&&Number(v.toFixed(3))>=30)return false;
+  if(entry===undefined)return true;
+  const x=num(entry,15,400,3);
+  if(x===null||(x<30)!==(v<30))return false;
+  const places=(String(entry).trim().split(/[.,]/)[1]||'').length;
+  return x===Number(v.toFixed(places));
+ }
+ return {num,patient,eligible,fits,dose,time,compute,apixabanAgeFits,caseRenal,matchesCaseRenal};
 })();
