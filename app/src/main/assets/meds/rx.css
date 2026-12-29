@@ -277,3 +277,17 @@
 .rx .rx-case-refs{display:flex;flex-wrap:wrap;gap:12px}
 .rx .rx-case-organ{margin:8px 0;padding:10px 12px;border-radius:var(--rx-field);background:var(--panel)}
 .rx .rx-case-organ small{margin-top:4px}
+.rx .rx-case-list .rx-line{flex-wrap:nowrap;border-bottom:1px solid var(--card-edge);padding:6px 0}
+.rx .rx-case-list button{width:48px;flex:none;font-size:1.2rem}
+.rx .rx-case-controls{display:grid;gap:6px;margin-top:6px}
+.rx .rx-case-controls .rx-case-add{justify-self:end;background:var(--highlight);padding-inline:24px}
+.rx .rx-case-section + .rx-case-section{border-top:0;margin-top:-12px}
+.rx .rx-case-alert{background:var(--surface);border-inline-start:4px solid var(--danger);border-radius:4px 12px 12px 4px;
+ padding:10px 12px;margin-block:12px;box-shadow:var(--rx-shadow);font-size:.95rem}
+.rx .rx-case-alert strong,.rx .rx-case-findings>strong{display:block;color:var(--danger)}
+.rx .rx-case-findings>strong{margin-top:8px}
+.rx .rx-case-alert p{margin:6px 0}
+.rx .rx-case-alert summary,.rx .rx-case-limits summary{min-height:44px;padding:10px 0}
+.rx .rx-case-total{font-weight:600;font-size:.92rem;color:var(--muted)}
+.rx .rx-case-matches .rx-case-alert:first-child{margin-top:0}
+.rx .rx-case-findings:focus{outline:2px solid var(--accent)}

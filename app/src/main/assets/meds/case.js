@@ -9,7 +9,7 @@ globalThis.RxCaseView=({active,save,M,t,L,f,E,add,btn,go,back,h1,h2,block,muted,
   const badge=go(null,'case','rx-case-link');
   if(!active){
    badge.classList.add('rx-case-new');
-   return add(badge,E('strong',t('＋ Новий випадок','＋ New case')),E('small',t('Вік і маса для кількох карток','Age and weight across drug cards')));
+   return add(badge,E('strong',t('＋ Новий випадок','＋ New case')),E('small',t('Вік, маса, алергії, ліки','Age, weight, allergies, medicines')));
   }
   return add(badge,add(E('span'),E('small',title),E('strong',describe(active))),
     E('span',t('Керувати','Manage'),'rx-case-action'));
@@ -119,6 +119,153 @@ globalThis.RxCaseView=({active,save,M,t,L,f,E,add,btn,go,back,h1,h2,block,muted,
    return r;
   };
  }
+ const drugs=medCatalog.drugs;
+ const names=new Map(drugs.map(d=>[d.id,L(d.name)]));
+ const heading={allergy:t('Алергія','Allergy'),duplicate:t('Повторний запис','Duplicate entry'),overlap:t('Дублювання дії','Overlapping therapy'),interaction:t('Взаємодія','Interaction')};
+ const allergyTitle=t('Алергії на ліки','Drug allergies');
+ const therapyTitle=t('Поточні препарати','Current medicines');
+ function warning(item){
+  const involved=[...new Set([...item.ids,item.allergyId].filter(Boolean))];
+  const box=E('article',null,'rx-case-alert');
+  box.dataset.issue=item.code;
+  add(box,E('strong',heading[item.kind]+' · '+involved.map(id=>names.get(id)).join(' + ')),
+   E('p',L(item.text)));
+  const refs=add(E('details'),E('summary',t('Джерела','Sources')));
+  for(const [label,url] of item.refs){
+   const a=E('a',label);a.href=url;a.rel='noopener noreferrer';if(!window.rxNative)a.target='_blank';
+   refs.append(a);
+  }
+  return add(box,refs);
+ }
+ const limitations=()=>add(E('details',null,'rx-case-limits'),
+  E('summary',t('Що охоплює перевірка','What is checked')),muted(L(RxReview.scope)));
+ const absent=t('Немає відомих алергій','No known drug allergies');
+ const noDrugs=t('Не приймає ліків','No current medicines');
+ const unknown=t('Невідомо','Unknown');
+ const listed=t('Вибрати з каталогу','Select from catalogue');
+ const partial=t('Є ліки поза каталогом','Includes other medicines');
+ function statusLabel(group,isAllergy){
+  if(group.status==='none')return isAllergy?absent:noDrugs;
+  if(group.status==='unknown')return unknown;
+  return String(group.ids.length)+(group.status==='partial'?' · '+partial:'');
+ }
+ // A drug card previews this medicine against the recorded list. Viewing
+ // an existing entry must never add a second copy or mutate the case.
+ function review(id){
+  if(!active)return null;
+  const {medicines,allergies}=active;
+  const already=medicines.ids.includes(id);
+  const ids=already?medicines.ids:[...medicines.ids,id];
+  const issues=RxReview.check(ids,allergies.ids).filter(w=>w.ids.includes(id));
+  const blocked=issues.some(w=>w.kind==='allergy'||w.kind==='duplicate');
+  const body=E('section',null,'rx-panel rx-case-findings');
+  body.tabIndex=-1;
+  add(body,h2(t('Звірка з випадком','Case review')),
+   E('small',allergyTitle+' · '+statusLabel(allergies,true)),
+   E('small',therapyTitle+' · '+statusLabel(medicines,false)));
+  if(already)body.append(E('strong',t('Препарат уже є у списку. Звірте останнє введення.','Already listed. Check the last administration.')));
+  for(const issue of issues)body.append(warning(issue));
+  if(blocked)body.append(E('strong',t('Розрахунок дози в цій картці заблоковано. Звірте записи й клінічні обставини.','Dose calculation in this card is blocked. Review the entries and clinical circumstances.')));
+  if(!issues.length)body.append(muted(t('Перевірка обмежена. Звірте алергії та всі ліки окремо.','Limited checks. Verify allergies and the complete medication list separately.')));
+  body.append(limitations());
+  const shortcut=btn(blocked?t('Розрахунок заблоковано · переглянути','Calculation blocked · review'):
+   t('Застереження · ','Review alerts · ')+issues.length,()=>{
+    body.focus({preventScroll:true});body.scrollIntoView({block:'start'});
+   },'rx-case-end');
+  return {body,blocked,shortcut:issues.length?shortcut:null};
+ }
+ function reconciliation(form,changed){
+  const display=E('div',null,'rx-case-matches');
+  const total=E('div',null,'rx-case-total');
+  total.setAttribute('role','status');
+  const norm=s=>s.toLowerCase().normalize('NFKC').replace(/ґ/g,'г').replace(/[’'ʼ‘`-]+/g,' ').trim();
+  const index=drugs.map(d=>[d.id,norm([...d.name,d.id].join(' '))]).sort(([a],[b])=>names.get(a).localeCompare(names.get(b)));
+  function list(key,isAllergy){
+   const title=isAllergy?allergyTitle:therapyTitle;
+   const summary=E('summary',title);
+   const panel=add(E('details',null,'rx-case-section rx-case-'+key),summary);
+   const status=input(key,t('Відомості','History'),{unknown,none:isAllergy?absent:noDrugs,listed,partial});
+   const select=status.lastChild;
+   const ids=active?[...active[key].ids]:[];
+   select.value=active?active[key].status:'unknown';
+   const search=E('input');
+   search.type='search';search.autocomplete='off';search.spellcheck=false;
+   search.placeholder=t('Пошук · UA / EN','Search · UA / EN');
+   search.setAttribute('aria-label',search.placeholder);
+   search.addEventListener('keydown',event=>{if(event.key==='Enter')event.preventDefault()});
+   const pick=E('select');pick.setAttribute('aria-label',t('Препарат','Medicine'));
+   const addDrug=btn(t('Додати','Add'),()=>{
+    if(!pick.value)return;
+    ids.push(pick.value);
+    search.value='';render();changed();
+    search.focus();
+   },'rx-case-add');
+   const buttons=E('div',null,'rx-case-list');
+   const hint=E('small');hint.setAttribute('role','status');
+   const controls=add(E('div',null,'rx-case-controls'),buttons,search,pick,addDrug,hint);
+   add(panel,status,controls);
+   form.append(panel);
+   const filter=()=>{
+    const query=norm(search.value).split(/\s+/);
+    const matches=index.filter(([id,text])=>(!isAllergy||!ids.includes(id))&&query.every(word=>text.includes(word)));
+    const empty=t('Немає збігів','No matches');
+    pick.replaceChildren(new Option(matches.length?t('Оберіть препарат','Choose medicine'):empty,''));
+    for(const [id] of matches)pick.append(new Option(names.get(id),id));
+    if(matches.length===1)pick.value=matches[0][0];
+    addDrug.disabled=!pick.value;
+   };
+   const render=()=>{
+    buttons.replaceChildren();
+    ids.forEach((id,i)=>{
+     const remove=btn('×',()=>{
+      ids.splice(i,1);render();changed();
+      (buttons.children[i]?.lastChild||search).focus();
+     });
+     remove.setAttribute('aria-label',t('Вилучити ','Remove ')+names.get(id));
+     buttons.append(add(E('div',null,'rx-line'),E('span',names.get(id)),remove));
+    });
+    for(const option of select.options)option.disabled=ids.length>0&&!['listed','partial'].includes(option.value);
+    filter();
+   };
+   search.oninput=filter;
+   pick.oninput=()=>{addDrug.disabled=!pick.value};
+   select.oninput=()=>{search.value='';filter()};
+   render();
+   return ()=>{
+    const value=select.value||'unknown';
+    controls.hidden=!['listed','partial'].includes(value);
+    const pending=!controls.hidden&&(!!search.value.trim()||!!pick.value);
+    const missing=value==='listed'&&!ids.length;
+    hint.textContent=pending?(pick.value?names.get(pick.value)+' · ':'')+t('Додайте препарат або очистіть вибір.','Add the medicine or clear your selection.'):
+     missing?t('Додайте принаймні один препарат.','Add at least one medicine.'):
+     ids.length?t('Щоб змінити статус на «немає» або «невідомо», спершу вилучіть записи.','Remove entries before choosing none or unknown.'):
+     t('Ліки поза каталогом звірте вручну.','Check unlisted medicines manually.');
+    const group=Object.freeze({status:value,ids:Object.freeze([...ids])});
+    summary.textContent=title+' · '+(pending||missing?t('не завершено','incomplete'):statusLabel(group,isAllergy));
+    return pending||missing?null:group;
+   };
+  }
+  const allergy=list('allergies',true),therapy=list('medicines',false);
+  add(form,total,display);
+  let previous='';
+  return ()=>{
+   const allergies=allergy(),medicines=therapy();
+   if(!allergies||!medicines){
+    total.textContent=t('Завершіть вибір препаратів.','Complete the medication selection.');
+    previous='';display.replaceChildren();
+    return null;
+   }
+   const signature=JSON.stringify([allergies,medicines]);
+   if(signature!==previous){
+    previous=signature;
+    const issues=RxReview.check(medicines.ids,allergies.ids);
+    total.textContent=issues.length?t('Потребують перевірки · ','Review required · ')+issues.length:
+     t('Перевірка охоплює лише вибрані поєднання.','Only selected combinations are checked.');
+    display.replaceChildren(...issues.map(warning),limitations());
+   }
+   return {allergies,medicines};
+  };
+ }
  function editor(){
   const cancel=back('',t('Медикаменти','Medications'));
   const finish=data=>{
@@ -153,6 +300,7 @@ globalThis.RxCaseView=({active,save,M,t,L,f,E,add,btn,go,back,h1,h2,block,muted,
   form.append(feedback);
   const renal=kidney(form,get);
   const check=E('input');check.type='checkbox';check.autocomplete='off';
+  const readLists=reconciliation(form,()=>{check.checked=false;update()});
   const ask=add(E('label',null,'rx-confirm'),check,E('span',t('Звірено дані цього пацієнта. Застосувати їх до карток препаратів.','Patient details verified. Use them in drug cards.')));
   const apply=E('button',active?t('Оновити випадок','Update case'):t('Почати випадок','Start case'),'rx-primary');
   apply.type='submit';
@@ -168,10 +316,11 @@ globalThis.RxCaseView=({active,save,M,t,L,f,E,add,btn,go,back,h1,h2,block,muted,
     t('Звірте вік, одиниці та масу. Потрібні повний вік і маса в кг до трьох десяткових знаків.','Check age, units and weight. Enter whole age units and kg with up to three decimal places.');
    feedback.classList.toggle('rx-case-invalid',!p&&(!incomplete||gap));
    const evaluation=renal(p,changed);
-   const valid=p&&evaluation.status!=='invalid';
+   const record=readLists();
+   const valid=p&&evaluation.status!=='invalid'&&record;
    check.disabled=!valid;
    apply.disabled=!valid||!check.checked;
-   return valid?{...base,renal:Object.freeze(evaluation)}:null;
+   return valid?{...base,...record,renal:Object.freeze(evaluation)}:null;
   };
   form.oninput=e=>{
    if(e.target===get('scale'))get('age').value='';
@@ -190,5 +339,5 @@ globalThis.RxCaseView=({active,save,M,t,L,f,E,add,btn,go,back,h1,h2,block,muted,
    muted(t('Дані залишаються в пам’яті цього розділу. Завершіть випадок перед зміною пацієнта. Вихід із розділу або перезавантаження очищає дані.','Data stay in memory in this section. End the case before switching patients. Leaving this section or reloading clears the data.')));
   update();
  }
- return {banner,editor,weight,describe,renalCard,renalText};
+ return {banner,editor,weight,describe,renalCard,review};
 };

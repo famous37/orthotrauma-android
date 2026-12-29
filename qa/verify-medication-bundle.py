@@ -52,7 +52,7 @@ for study in (res / 'drawable-nodpi').glob('study_*.webp'):
 assert len(sizes) == 55 and unpack('StudySizes') == sizes
 print('PASS image dimensions for', len(sizes), 'studies')
 
-ordered = [matched(assets / 'meds' / f) for f in ['catalog.js', 'math.js', 'tools.js', 'case.js', 'reader.js']]
+ordered = [matched(assets / 'meds' / f) for f in ['catalog.js', 'math.js', 'tools.js', 'review.js', 'case.js', 'reader.js']]
 ordered.append(matched(web / 'site/app.js'))
 assert ordered == sorted(ordered)
 matched(assets / 'meds/rx.css')

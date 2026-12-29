@@ -716,6 +716,7 @@ globalThis.MedicationReader=(()=>{
    root.append(sources(a.refs));
   }
   function drug(d){
+   const review=profile.review(id);
    const previous=protocols.find(a=>a.id===via&&a.drugs.includes(id));
    if(previous&&d.context?.[via])d={...d,...d.context[via]};
    const doses=previous?d.doses.filter(q=>q.protocols?.includes(via)):d.doses;
@@ -728,12 +729,14 @@ globalThis.MedicationReader=(()=>{
     const target=root.querySelector('.rx-dose-start');
     target.focus({preventScroll:true});target.scrollIntoView({block:'start'});
    },'rx-jump');
-   root.querySelector('.rx-warn').after(jump);
+   limits.after(jump);
+   if(review)limits.before(review.body);
    if(id==='regular-insulin')root.append(row(t('Перевірити етапи лікування ДКА','Review DKA management steps'),'p/dka/diabetes'));
    const routes={Neb:'через небулайзер',IV:'в/в',IM:'в/м',SC:'п/ш',PO:'перорально',IN:'інтраназально',Local:'місцево',Perineural:'периневрально',IO:'внутрішньокістково',SL:'під язик',PR:'ректально',ID:'внутрішньошкірно',IA:'внутрішньосуглобово',Topical:'місцево',TD:'трансдермально'};
    const ages={adult:t('Дорослі','Adults'),child:t('Діти','Children'),neonate:t('Новонароджені','Neonates'),infant:t('Немовлята','Infants'),all:t('За показанням','By indication')};
    const doseStart=h2(t('Дози за показаннями','Doses by indication'));
    doseStart.className='rx-dose-start';doseStart.tabIndex=-1;root.append(doseStart);
+   if(review?.shortcut)root.append(review.shortcut);
    const routeName=r=>uk?r.split('/').map(k=>routes[k]||k).join(' / '):r==='Neb'?'Nebulised':r;
    let patient=null,partial=false,selected='',query='',recheck=()=>{};
    const controls=[],panels=[],filterButtons=[];
@@ -849,7 +852,7 @@ globalThis.MedicationReader=(()=>{
     panel.classList.add('rx-regimen');
     panels.push({panel,q});
     if(q.specialistSchedule)panel.append(muted(t('Вагова схема під моніторингом. Перевірте масу для розрахунку, ниркову функцію та етап лікування.','Monitored weight-based regimen. Verify dosing weight, renal function and treatment phase.')));
-    if(q.calc){
+    if(q.calc&&!review?.blocked){
      const c=q.calc;
      const rateLabel=c.perMax?input('prescribed',t('Призначена початкова доза, ','Prescribed initial dose, ')+(c.unit==='mcg'?t('мкг/кг','mcg/kg'):t('мг/кг','mg/kg'))):null;
      const rate=rateLabel?.lastChild;
@@ -911,9 +914,9 @@ globalThis.MedicationReader=(()=>{
      box.hidden=true;run.disabled=true;
      controls.push({q,box,tick,run,confirm,result,rate,clearance});panel.append(box);
     }
-    if(id==='ferric-carboxymaltose'||id==='ferric-derisomaltose')
+    if(!review?.blocked&&(id==='ferric-carboxymaltose'||id==='ferric-derisomaltose'))
      panel.append(row(t('Перша інфузія · розрахунок','First infusion calculator'),'t/iv-iron/'+id,t('Від 50 кг · Hb у г/л','From 50 kg · Hb in g/L')));
-    if(q.manual){
+    if(q.manual&&!review?.blocked){
      const [kind,unit='mg']=q.manual.split('/');
      const label=kind==='daily'?t('Добова доза','Daily dose'):t('Разова доза','Single dose');
      const symbol=unit==='units'?t('ОД','units'):unit==='mcg'?t('мкг','mcg'):t('мг','mg');
@@ -942,7 +945,7 @@ globalThis.MedicationReader=(()=>{
    const related={lidocaine:'local',enoxaparin:'renal',cefazolin:'redose',clindamycin:'redose',rivaroxaban:'xa',edoxaban:'xa',apixaban:'xa',
     oxycodone:'mme',morphine:'mme',hydromorphone:'mme',dexamethasone:'steroid',methylprednisolone:'steroid',prednisolone:'steroid',hydrocortisone:'steroid'}[id];
    if(previous)root.append(row(t('Повна картка препарату','Full drug monograph'),'d/'+id));
-   if(related&&(!previous||['surgical-prophylaxis','vte'].includes(via)))root.append(row(tools.find(x=>x[0]===related)[1],'t/'+related));
+   if(!review?.blocked&&related&&(!previous||['surgical-prophylaxis','vte'].includes(via)))root.append(row(tools.find(x=>x[0]===related)[1],'t/'+related));
    root.append(sources(d.refs));
    const links=protocols.filter(x=>x.drugs.includes(id)&&x!==previous&&id!=='regular-insulin');
    if(links.length)add(root,h2(protoTab),...links.map(x=>row(L(x.title),'p/'+x.id)));

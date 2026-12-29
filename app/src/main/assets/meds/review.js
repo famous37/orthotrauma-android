@@ -1,0 +1,152 @@
+'use strict';
+// A focused review of selected catalogue entries. No patient data are retained.
+// Route-, product-, timing- and age-dependent conditions remain in the visible text.
+globalThis.RxReview=(()=>{
+ const known=new Set(medCatalog.drugs.map(d=>d.id));
+ const amox='amoxicillin',combo='amoxicillin-clavulanate';
+ const nsaid=['ibuprofen','naproxen','diclofenac','meloxicam','celecoxib','etoricoxib','indomethacin','aceclofenac','dexketoprofen'];
+ const opioids=['morphine','fentanyl','tramadol','oxycodone','hydromorphone','buprenorphine'];
+ const local=['lidocaine','bupivacaine','ropivacaine','mepivacaine'];
+ const direct=['apixaban','rivaroxaban','dabigatran','edoxaban'];
+ const bleedingGroup=[...direct,'warfarin','enoxaparin','dalteparin','fondaparinux','heparin'];
+ const anticoagulants=[...bleedingGroup,'argatroban','bivalirudin'];
+ const scope=[
+  'Лише вибрані препарати й окремі взаємодії. Перевірка алергій зіставляє назви з каталогу й окремо враховує амоксицилін у комбінації з клавуланатом. Перехресні реакції та допоміжні речовини не перевіряються. Окремо звірте склад, вік, дозу, шлях і час введення. Відсутність попередження не підтверджує безпечности.',
+  'Selected medicines and interactions only. Allergy checks match catalogue entries and also check amoxicillin in co-amoxiclav. Cross-reactivity and excipients are not checked. Verify ingredients, age, dose, route and timing separately. Absence of a warning does not establish safety.'
+ ];
+ const label=(name,id)=>['DailyMed · '+name,'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid='+id];
+ const leaflet=(name,id)=>['DailyMed · '+name,'https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid='+id+'&type=display'];
+ const allergy=['NICE CG183 · 1.2.6','https://www.nice.org.uk/guidance/cg183/resources/drug-allergy-diagnosis-and-management-pdf-35109811020229#page=16'];
+ const reconcile=['NICE NG5 · 1.3','https://www.nice.org.uk/guidance/ng5/resources/medicines-optimisation-the-safe-and-effective-use-of-medicines-to-enable-the-best-possible-outcomes-pdf-51041805253#page=18'];
+ const coamox=leaflet('Amoxicillin / clavulanate','80be54ec-2a38-4125-a1a8-e58f50800dd2');
+ const nsaidData=['Clinard et al. · Eur J Clin Pharmacol','https://pubmed.ncbi.nlm.nih.gov/15103437/'];
+ const diclofenac=label('Diclofenac gel','11e230ba-9fc6-417c-b5c3-8d08dbad10fd');
+ const tramadol=label('Tramadol · §7','6b0b95b2-ae4c-42e8-9f2e-bcdaffda62e2');
+ const linezolid=label('Linezolid','3d630d3d-510d-43a4-8703-8b6234831564');
+ const clopidogrel=label('Plavix · §7','de8b0b67-eb25-4684-83b5-7ad785314227');
+ const sps=['NHS SPS · DOACs','https://sps.nhs.uk/articles/managing-interactions-with-direct-oral-anticoagulants-doacs/'];
+ const warfarin=label('Jantoven · §7','19a69a72-ac5d-45d5-a94d-a5aaecbe4730');
+ const anticoagulantRefs={
+  apixaban:sps,rivaroxaban:sps,dabigatran:sps,edoxaban:sps,warfarin,
+  enoxaparin:label('Lovenox · §7','5017a927-2a24-4f27-89f9-27c805bf7d59'),
+  dalteparin:leaflet('Fragmin','23527b8b-9b28-4e6d-9751-33b143975ac7'),
+  fondaparinux:label('Arixtra','d3b30c68-cf45-4b46-8ba6-72090f7ba01a'),
+  heparin:label('Heparin sodium','a3041c04-0ea8-4d36-81ce-c5091c906316'),
+  argatroban:label('Argatroban','514ad15b-d060-9d65-e063-6294a90a6188'),
+  bivalirudin:label('Bivalirudin','50975be1-6d1f-497c-b989-1825a0fae1a7')
+ };
+ // A pair is unordered and always requires two distinct entries. Where the
+ // two sides are the same group, membership of two different drugs suffices.
+ const rules=[];
+ const rule=(kind,code,left,right,uk,en,refs,byDrug={})=>{
+  const all=[...new Set([...refs,...Object.values(byDrug)])];
+  rules.push({kind,code,left,right,text:[uk,en],refs:all,common:refs,byDrug});
+ };
+ rule('overlap','amoxicillin-component',[amox],[combo],
+  'Обидва препарати містять амоксицилін. Уточніть, чи це заміна препарату, та звірте сумарну дозу.',
+  'Both products contain amoxicillin. Check for a switch and reconcile total exposure.',[coamox,reconcile]);
+ rule('interaction','ceftriaxone-calcium',['ceftriaxone'],['calcium-gluconate'],
+  'Ризик утворення осаду. У новонароджених віком ≤28 днів цефтріаксон протипоказаний, якщо потрібне чи передбачається в/в введення кальцію. У будь-якому віці не вводьте їх одночасно в/в. Перевірте точний вік у днях і схему інфузій.',
+  'Precipitation risk. At ≤28 days ceftriaxone is contraindicated if IV calcium is needed or anticipated. Do not administer simultaneously by IV at any age. Verify exact age in days and the infusion plan.',
+  [label('Ceftriaxone','85ce4f8b-77e0-48bf-9f57-93f1478befa2')]);
+ rule('interaction','ketorolac-nsaid',['ketorolac'],[...nsaid,'aspirin'],
+  'Якщо пацієнт уже отримує аспірин або інший НПЗП, ін’єкційний кеторолак протипоказаний за інструкцією США. Звірте форму й час останньої дози.',
+  'US labelling contraindicates injectable ketorolac in patients already receiving aspirin or another NSAID. Check formulation and last dose.',
+  [leaflet('Ketorolac injection','99c06dde-f218-4d81-91e0-f37a748872d6')]);
+ rule('interaction','colchicine-clarithromycin',['colchicine'],['clarithromycin'],
+  'Кларитроміцин може спричинити смертельну токсичність колхіцину. Поєднання протипоказане за британською інструкцією кларитроміцину. Негайно звірте вже прийняті дози й функцію нирок та печінки.',
+  'Clarithromycin can cause fatal colchicine toxicity. The UK clarithromycin SmPC contraindicates this combination. Urgently review prior doses and renal and hepatic function.',
+  [['Clarithromycin · UK SmPC §§4.3–4.5','https://www.medicines.org.uk/emc/product/15000/smpc'],label('Colchicine','eb509994-6ecc-4599-b87a-98495fef6129')]);
+ rule('interaction','tramadol-linezolid',['tramadol'],['linezolid'],
+  'Лінезолід пригнічує МАО. Через ризик серотонінового синдрому й опіоїдної токсичности інструкція США забороняє трамадол під час приймання лінезоліду та впродовж 14 днів після його припинення.',
+  'Linezolid inhibits MAO. Because of serotonin syndrome and opioid toxicity risk, US labelling precludes tramadol during linezolid treatment and for 14 days after it ends.',[tramadol]);
+ rule('interaction','duloxetine-linezolid',['duloxetine'],['linezolid'],
+  'Не починайте лікування дулоксетином на тлі лінезоліду. Якщо дулоксетин уже приймають, перед лінезолідом терміново узгодьте тактику й нагляд щодо серотонінового синдрому.',
+  'Do not start duloxetine during linezolid treatment. If already taking duloxetine, urgently agree a management and monitoring plan for serotonin syndrome before linezolid.',
+  [label('Duloxetine','31362045-201f-45f3-99f2-a5e322a0c30b'),linezolid]);
+ rule('interaction','rifampicin-doac',['rifampicin'],direct,
+  'Рифампіцин послаблює дію прямого перорального антикоаґулянту. Зростає ризик тромбозу. До спільного застосування узгодьте альтернативу з фахівцем. Не переривайте антикоаґуляції без узгодженого пляну.',
+  'Rifampicin reduces direct oral anticoagulant exposure and may increase thrombosis risk. Review alternatives with a specialist before coadministration. Avoid an unplanned interruption of anticoagulation.',
+  [sps],{apixaban:leaflet('Eliquis','a454cd24-0c6d-46e8-b1e4-197388606175'),rivaroxaban:label('Xarelto','10db92f9-2300-4a80-836b-673e1ae91610')});
+ rule('interaction','clopidogrel-omeprazole',['clopidogrel'],['omeprazole'],
+  'Омепразол послаблює антиаґреґантну дію клопідогрелю. Уникайте поєднання, перегляньте вибір засобу для захисту шлунка.',
+  'Omeprazole reduces the antiplatelet effect of clopidogrel. Avoid coadministration and review the choice of gastroprotection.',[clopidogrel]);
+ rule('overlap','local-anaesthetics',local,local,
+  'Токсичні ефекти місцевих анестетиків додаються. Звірте всі попередні введення з анестезіологом. Не підсумовуйте окремих граничних доз.',
+  'Local anaesthetic toxicity is additive. Review all prior administrations with the anaesthetist. Do not add individual dose ceilings.',
+  [label('Lidocaine · §7.1','fa7dedcd-d78b-45f2-9dd7-f273043167d0'),label('Bupivacaine','49ef92f6-54d0-3d47-e063-6394a90aacec')]);
+ rule('overlap','multiple-nsaids',nsaid,nsaid,
+  'Кілька системних НПЗП підвищують ризик шлунково-кишкової кровотечі й гострого ушкодження нирок. Звірте форми, шляхи введення та можливу заміну одного засобу іншим.',
+  'Multiple systemic NSAIDs increase gastrointestinal bleeding and acute kidney injury risk. Verify formulations, routes and any intended switch.',[nsaidData],{diclofenac});
+ rule('overlap','multiple-anticoagulants',anticoagulants,anticoagulants,
+  'Кілька антикоаґулянтів можуть підвищити ризик кровотечі. До наступної дози перевірте показання, час останнього введення та чи передбачене перекриття під час переходу між препаратами.',
+  'Multiple anticoagulants may increase bleeding risk. Before the next dose check indication, last administration and whether overlap is intended during a switch.',[reconcile],anticoagulantRefs);
+ rule('interaction','anticoagulant-bleeding',bleedingGroup,['aspirin','clopidogrel',...nsaid,'ketorolac'],
+  'НПЗП або антиаґреґант з антикоаґулянтом можуть збільшити ризик кровотечі. Звірте шлях введення, потребу в поєднанні, ознаки кровотечі й плян нагляду.',
+  'An NSAID or antiplatelet with an anticoagulant may increase bleeding risk. Verify route, indication for combined therapy, signs of bleeding and monitoring plan.',[],anticoagulantRefs);
+ rule('interaction','warfarin-rifampicin',['warfarin'],['rifampicin'],
+  'Рифампіцин може послабити дію варфарину. Узгодьте частий контроль МНВ на початку, при зміні дози й після припинення рифампіцину.',
+  'Rifampicin can reduce the effect of warfarin. Arrange close INR monitoring when starting, changing or stopping rifampicin.',[warfarin]);
+ rule('interaction','warfarin-inhibitor',['warfarin'],['metronidazole','trimethoprim-sulfamethoxazole','fluconazole','clarithromycin','erythromycin','ciprofloxacin'],
+  'Можливе посилення дії варфарину та кровотеча. Узгодьте частий контроль МНВ при призначенні, зміні дози й припиненні протимікробної терапії.',
+  'Warfarin effect and bleeding risk may increase. Arrange close INR monitoring when starting, changing or stopping the antimicrobial.',[warfarin]);
+ rule('interaction','opioid-midazolam',opioids,['midazolam'],
+  'Можливі глибока седація та пригнічення дихання. Перед введенням забезпечте моніторинґ вентиляції та готовність негайно підтримати дихання.',
+  'Risk of profound sedation and respiratory depression. Verify ventilation monitoring and immediate access to respiratory support before coadministration.',
+  [leaflet('Midazolam injection','78e28b13-414e-4c34-a42c-caf1c3ba1f54')]);
+ rule('interaction','opioid-gabapentinoid',opioids,['gabapentin','pregabalin'],
+  'Поєднання може пригнічувати дихання, особливо за порушеної функції легень або в літньому віці. Перегляньте потребу в поєднанні й забезпечте нагляд за диханням і рівнем седації.',
+  'Respiratory depression is possible, particularly with impaired lung function or older age. Review the need for both medicines and monitoring of respiration and sedation.',
+  [['FDA · Gabapentin / pregabalin','https://www.fda.gov/safety/medical-product-safety-information/neurontin-gralise-horizant-gabapentin-and-lyrica-lyrica-cr-pregabalin-drug-safety-communication']]);
+ rule('interaction','tramadol-antidepressant',['tramadol'],['duloxetine','amitriptyline'],
+  'Трамадол із цим антидепресантом може спричинити серотоніновий синдром. Перегляньте поєднання та нагляд, особливо на початку лікування й після зміни дози.',
+  'Tramadol with this antidepressant can cause serotonin syndrome. Review the combination and monitoring, particularly at initiation and after dose changes.',[tramadol]);
+ rule('interaction','linezolid-serotonergic',['linezolid'],['amitriptyline',...opioids.filter(id=>id!=='tramadol')],
+  'Лінезолід із цими засобами може спричинити серотоніновий синдром. До введення узгодьте з фахівцем потребу в поєднанні та плян нагляду.',
+  'Linezolid with these medicines may cause serotonin syndrome. Obtain specialist review of the combination and monitoring plan before use.',[linezolid]);
+ function check(ids,allergies){
+  for(const entries of [ids,allergies]){
+   if(!Array.isArray(entries))throw new TypeError('Expected a list of catalogue IDs');
+   for(const id of entries)if(!known.has(id))throw new TypeError('Unknown medication ID');
+  }
+  const counts=new Map(),reported=new Set(allergies),warnings=[];
+  for(const id of ids)counts.set(id,(counts.get(id)||0)+1);
+  for(const id of counts.keys()){
+   if(reported.has(id))warnings.push({
+    kind:'allergy',code:'allergy-match',ids:[id],allergyId:id,refs:[allergy],
+    text:['Препарат є в переліку алергій. До введення звірте склад, тип і тяжкість реакції з пацієнтом або його представником.',
+     'The medicine is on the allergy list. Before administration verify ingredients, reaction type and severity with the patient or carer.']
+   });
+   // An allergy to the combination does not establish which component caused it.
+   else if((id===combo&&reported.has(amox))||(id===amox&&reported.has(combo)))warnings.push({
+    kind:'allergy',code:'allergy-amoxicillin',ids:[id],allergyId:id===combo?amox:combo,refs:[allergy,coamox],
+    text:id===combo?
+     ['У складі є амоксицилін, зазначений у переліку алергій. До введення уточніть попередню реакцію.',
+      'Contains amoxicillin, which is on the allergy list. Clarify the prior reaction before administration.']:
+     ['В анамнезі реакція на комбінацію з клавуланатом. До введення уточніть, який компонент спричинив реакцію.',
+      'A reaction to co-amoxiclav is recorded. Establish the responsible component before administration.']
+   });
+  }
+  for(const [id,count] of counts)if(count>1)warnings.push({
+   kind:'duplicate',code:'repeated-entry',ids:[id],count,refs:[reconcile],
+   text:['Препарат внесено кілька разів. Звірте форму, шлях, сумарну дозу й час введення, щоб уникнути ненавмисного повтору.',
+    'Repeated medicine entry. Reconcile formulation, route, total dose and timing to prevent unintended duplication.']
+  });
+  for(const {kind,code,left,right,text,common,byDrug} of rules){
+   const a=left.filter(id=>counts.has(id)),b=right.filter(id=>counts.has(id));
+   if(!a.length||!b.length)continue;
+   const matched=[...new Set([...a,...b])];
+   if(matched.length<2)continue;
+   const refs=[...new Set([...common,...matched.map(id=>byDrug[id]).filter(Boolean)])];
+   warnings.push({kind,code,ids:matched,text,refs});
+  }
+  return warnings;
+ }
+ // Exposed definitions are shared across screens. A UI sort must never change a rule.
+ function freeze(value){
+  if(typeof value!=='object'||Object.isFrozen(value))return value;
+  Object.values(value).forEach(freeze);
+  return Object.freeze(value);
+ }
+ return freeze({check,rules,scope});
+})();

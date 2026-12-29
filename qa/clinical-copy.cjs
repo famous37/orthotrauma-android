@@ -21,7 +21,7 @@ for(const a of articles){
 }
 assert.equal(decisions.size,articles.length);
 const lay=/(?:зверніться|звертайтеся|звернутися) (?:по медичну|до (?:свого |вашого |кваліфікованого )?(?:лікаря|фахівця|спеціаліста))|(?:з дозволу|за (?:призначенням|порадою)) (?:вашого |свого )?(?:лікаря|фахівця)|(?:talk to|contact|ask|consult|see) (?:a |your )(?:qualified )?(?:doctor|physician|healthcare professional)|seek (?:immediate |urgent )?medical (?:attention|advice)/iu;
-for(const file of [...['atlas.json','library.json','meds/catalog.js','meds/reader.js','meds/case.js','meds/tools.js','meds/native.js'].map(s=>assets+s),
+for(const file of [...['atlas.json','library.json','meds/catalog.js','meds/reader.js','meds/case.js','meds/review.js','meds/tools.js','meds/native.js'].map(s=>assets+s),
  ...['ClinicalCalculators','MainActivity','LibraryScreen','DutyScreen','AtlasScreen','MedicationScreen'].map(s=>kt+s+'.kt'),'web/site/app.js']){
  const match=fs.readFileSync(fromRoot(file),'utf8').match(lay);
  if(match)assert.fail(file+' — '+match[0]);
