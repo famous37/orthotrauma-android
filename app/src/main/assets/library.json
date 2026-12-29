@@ -1,6 +1,13 @@
 {
   "version": "1.3.0",
   "tools": {
+    "tlics": ["TLICS", "thoracolumbar", "burst", "PLC", "грудопоперековий", "хребет", "травма хребта", "вибуховий перелом", "зв’язковий комплекс"],
+    "slic": ["SLIC", "SLICS", "DLC", "cervical", "subaxial", "шийний", "субаксіальний", "травма хребта", "компресія спинного мозку"],
+    "meps": ["MEPS", "elbow", "Mayo", "Mayo elbow performance", "Мейо", "Майо", "лікоть", "ліктьовий суглоб", "функція ліктя"],
+    "spadi": ["SPADI", "shoulder pain and disability", "плече", "плечовий суглоб", "плеча", "біль", "функція плеча"],
+    "lysholm": ["Lysholm", "knee", "knee ligaments", "Lyscholm", "Лісхольм", "Люшольм", "Лісгольм", "коліно", "функція коліна", "колінний суглоб", "зв’язки"],
+    "mhhs": ["mHHS", "modified Harris hip score", "кульша", "кульшовий суглоб", "кульші", "Гарріс", "Харріс", "Гарріса", "Харріса"],
+    "refracture": ["NOGG", "FRAX", "DXA", "FLS", "fragility fracture", "repeat fracture", "osteoporosis", "T-score", "secondary fracture prevention", "перелом хребця", "повторний перелом", "вторинна профілактика", "остеопороз", "низькоенергетичний", "низькоенерґетичний", "денситометрія"],
     "triss": ["TRISS", "MTOS", "зважена RTS", "тяжкість травми", "виживання", "смертність", "політравма", "тупа травма", "проникна травма", "аудит", "ISS", "AIS", "Trauma and Injury Severity Score", "survival", "blunt", "penetrating", "outcome audit"],
     "mrust": ["mRUST", "модифікована RUST", "рентґен", "x-ray", "зрощення", "кістковий мозоль", "кістковий місток", "ремоделювання", "динаміка", "великогомілкова кістка", "стегнова кістка", "modified RUST", "radiographic union", "callus", "remodelling", "tibia", "femur"],
     "fri-criteria": ["FRI", "інфекція пов’язана з переломом", "інфекція після остеосинтезу", "остеомієліт", "фіксатор", "нориця", "глибокі зразки", "fracture related infection", "fracture-related infection", "infected nonunion", "fracture fixation", "osteomyelitis"],

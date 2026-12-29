@@ -3,8 +3,15 @@ require(require('node:path').resolve(process.argv[2]));
 const a=globalThis.orthoClinical;
 assert(a);
 const ids=a.catalog.flatMap(g=>g.items.map(c=>c.id));
-assert.equal(ids.length,27);
+assert.equal(ids.length,34);
 function calc(id,v,expected){for(const lang of ['uk','en']){const r=a.calculate(id,v.map(String),lang);assert(r.complete,id+': '+JSON.stringify(r));assert.match(r.result,expected,id)}}
+calc('tlics',['y','burst','suspect','intact'],/TLICS = 4/);
+calc('slic',['y','rotation','disrupted','intact','na'],/SLIC = 6/);
+calc('refracture',['y','recent','recent','n','u','n','n','u'],/NOGG/);
+calc('meps',['l',30,100,10,4],/75 \/ 100/);
+calc('mhhs',['r',44,11,11,11,4,4,5,1],/100 \/ 100/);
+calc('lysholm',['l',5,5,10,20,15,6,6,4],/71 \/ 100/);
+calc('spadi',['r',5,40,8,16],/50 \/ 100/);
 calc('mrust',['tibia-l',4,3,2,1],/10 \/ 16/);
 calc('triss',[54,'blunt',25,12,85,8,'measured'],/87[.,]89%/);
 calc('nuss',['eligible',0,0,1,1,1,2,1,1,1,0,0,0,0,0,0,0,0,0],/30 \/ 100/);
@@ -51,7 +58,7 @@ assert.equal(a.calculate('follow',['2024-02-30','2'],'en').complete,false);
 assert.equal(a.calculate('gcs',['3','','6'],'en').complete,false);
 assert.equal(a.calculate('QuickDASH',[...Array(9).fill('2'),'skip','skip'],'en').complete,false);
 const additions=['shock','abi','api','delta','rts'];
-assert.equal(new Set(ids).size,27);
+assert.equal(new Set(ids).size,34);
 for (const lang of ['uk','en']) {
     const dec = s=>lang==='uk'?s.replaceAll('.',','):s;
     function run(id,args) {
@@ -98,4 +105,4 @@ for (const lang of ['uk','en']) {
         assert.equal(a.calculate(id,['80','0'],lang).complete,false);
     }
 }
-console.log('All 27 clinical modules passed smoke tests in both languages.');
+console.log('All 34 clinical modules passed smoke tests in both languages.');

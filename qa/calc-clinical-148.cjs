@@ -4,6 +4,10 @@ const assert=require('node:assert/strict');
 require(require('node:path').resolve(process.argv[2]||'web/dist/clinical.js'));
 const api=globalThis.orthoClinical;
 const samples={
+ tlics:[['y','burst','suspect','intact'],'TLICS = 4'],slic:[['y','rotation','disrupted','intact','na'],'SLIC = 6'],
+ refracture:[['y','recent','recent','n','u','n','n','u'],'NOGG'], meps:[['l',30,100,10,4],'75 / 100'],
+ lysholm:[['l',5,5,10,20,15,6,6,4],'71 / 100'],mhhs:[['r',44,11,11,11,4,4,5,1],'100 / 100'],
+ spadi:[['r',5,40,8,16],'50 / 100'],
  'fri-criteria':[['y',...Array(11).fill('u')],'FRI'],
  pji:[['y','n','n','pre','y','y','y','n','n','n','u','u','u'],'PJI'],
  ebjis:[['y','n','n','n','d','n','n','n','d','n','d','d','d','y'],'EBJIS'],
@@ -96,4 +100,4 @@ for(const lang of ['uk','en']){
  assert.ok(run('bmi',35,72.25,170).meaning.includes('25–<30'));
  for(const date of ['0000-01-01','9999-12-31','2024-2-28'])assert.equal(run('follow',date,1).complete,false);
 }
-console.log('PASS 27 bilingual tools, invalid inputs, GCS, AIS, MESS, PROMs, growth, perfusion, renal and calendar boundaries');
+console.log('PASS 34 bilingual tools, invalid inputs, GCS, AIS, MESS, PROMs, growth, perfusion, renal and calendar boundaries');

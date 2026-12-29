@@ -48,7 +48,7 @@ const sections=[
  ['games','Ігри з ортопедії','Orthopaedic Games','search/label/Games','nav_games'],
  ['quiz','Інтерактивні тести','Interactive Tests','p/blog-page_19.html','nav_quiz']
 ];
-const iconMap={'fri-criteria':'ic_lab',pji:'ic_lab',ebjis:'ic_lab',shock:'ic_heart',abi:'ic_leg',api:'ic_vte',delta:'ic_mess',rts:'ic_iss',triss:'ic_iss',nuss:'ic_bone',mrust:'ic_bone',gcs:'ic_brain',iss:'ic_iss',niss:'ic_niss',mess:'ic_mess',rust:'ic_bone',traction:'ic_traction',infant:'ic_infant',bmi:'ic_scale',bmi_child:'ic_growth',lrinec:'ic_lab',renal:'ic_kidney',DASH:'ic_arm',QuickDASH:'ic_arm',lefs:'ic_leg',caprini:'ic_vte',follow:'ic_calendar'};
+const iconMap={tlics:'ic_bone',slic:'ic_bone',refracture:'ic_bone',meps:'ic_elbow',spadi:'ic_arm',mhhs:'ic_hip',lysholm:'ic_knee','fri-criteria':'ic_lab',pji:'ic_lab',ebjis:'ic_lab',shock:'ic_heart',abi:'ic_leg',api:'ic_vte',delta:'ic_mess',rts:'ic_iss',triss:'ic_iss',nuss:'ic_bone',mrust:'ic_bone',gcs:'ic_brain',iss:'ic_iss',niss:'ic_niss',mess:'ic_mess',rust:'ic_bone',traction:'ic_traction',infant:'ic_infant',bmi:'ic_scale',bmi_child:'ic_growth',lrinec:'ic_lab',renal:'ic_kidney',DASH:'ic_arm',QuickDASH:'ic_arm',lefs:'ic_leg',caprini:'ic_vte',follow:'ic_calendar'};
 const catalog=api?.catalog||[],all=catalog.flatMap(g=>g.items);
 function row(title,sub,url,icon){const a=link('',url,'row');const label=append(h('span'),h('strong',title),sub?h('small',sub):null);append(a,append(h('span',null,'icon-well'),image(icon)),label,image(a.target?'ic_external':'ic_chevron'));return a}
 function searchBox(placeholder,onInput){const i=h('input');i.type='search';i.placeholder=placeholder;i.setAttribute('aria-label',placeholder);i.addEventListener('input',()=>onInput(i.value));return i}
@@ -2100,6 +2100,7 @@ function calculator(m,id,fromDuty=false){
  const c=all.find(x=>x.id===id);
  if(!c){resetCalculator();calculators(m);return}
  const unionScore=id==='rust'||id==='mrust';
+ const criteria=c.infection||id==='refracture';
  visitResource(id);
  if(active!==id)resetCalculator(c);
  const form=h('form',null,'score-form'),out=h('section',null,'result'),progress=h('progress',null,'progress'),status=h('span',null,'score-count');
@@ -2141,7 +2142,8 @@ function calculator(m,id,fromDuty=false){
  append(m,head,title,h('p',l(c.purpose),'purpose'));
  status.style.minWidth=(String(progress.max).length*2+2)+'ch';
  scoreSize?.observe(meter);
- m.append(append(h('details'),h('summary',c.infection?t('Клінічний приклад','Clinical example'):t('Приклад розрахунку','Worked example')),h('p',l(c.example))));
+ m.append(append(h('details'),h('summary',criteria?t('Клінічний приклад','Clinical example'):t('Приклад розрахунку','Worked example')),h('p',l(c.example))));
+ if(c.assessment)out.classList.add('criteria-result');
  const unknown=c.infection?button(t('Позначити незаповнені поля як невідомі','Mark unanswered fields as unknown'),()=>{
   draft=draft.map(value=>value||'u');
   update();
@@ -2209,15 +2211,36 @@ function calculator(m,id,fromDuty=false){
   const message=ready?null:r.reason?r.reason:n===progress.max?t('Перевірте введені значення','Check entered values'):t('Введіть дані','Enter data');
   // Preserve the live region while typing an incomplete response. RUST also
   // displays the individual previous/current values before the total is ready.
-  if(!ready&&!unionScore&&message===pendingMessage)return;
+  if(!ready&&!unionScore&&!c.joint&&message===pendingMessage)return;
   pendingMessage=message;
   out.replaceChildren(h('h2',t('Результат','Result')));
   jump.disabled=!ready;out.classList.toggle('ready',ready);
   if(ready){
+   if(c.joint&&baseline&&baseline[0]===draft[0]){
+    const delta=api.jointChange(id,baseline.slice(),draft.slice(),lang);
+    if(delta)r.meaning+='\n'+delta;
+   }
    const result=h('strong',r.result);
    if(r.blocked)result.style.color='var(--danger)';
    append(out,result,h('p',r.meaning),r.safety?h('p',r.safety,'warning'):null);
-  }else append(out,h('p',message,'muted'));
+  }else append(out,h('p',message,r.reason?'warning':'muted'));
+  if(c.joint){
+   if(!ready&&baseline){
+    const before=api.calculate(id,baseline.slice(),lang).result;
+    append(out,h('p',t('Попереднє обстеження','Previous assessment')+' · '+before,'muted'));
+   }
+   if(ready){
+    const compare=button(baseline?t('Оновити основу','Update baseline'):t('Взяти за основу','Use as baseline'),()=>{
+     baseline=draft.slice();
+     draft=draft.map((v,i)=>i===0?v:'');
+     render();
+     document.querySelector('.score-form fieldset:nth-child(2) input')?.focus();
+    });
+    compare.classList.add('compare-joint');
+    append(out,h('p',t('Порівняння діє до зміни боку, виходу зі шкали або скидання.',
+     'Comparison clears on side change, exit or reset.'),'muted'),compare);
+   }
+  }
   if(unionScore)rustComparison(out,c,ready);
   if(ready)out.append(scoreCopy(c,r));
  }
@@ -2226,7 +2249,17 @@ function calculator(m,id,fromDuty=false){
   const label=u?l(f.label).split(',')[0]:l(f.label);
   append(box,h('legend',label+(f.optional?' · '+t('необов’язково','optional'):'')),
    f.help?h('p',l(f.help),'muted'):null,f.response?h('p',l(f.response),'muted'):null);
+  if(c.joint&&i>0&&baseline)box.append(h('p',t('Було','Before')+' · '+baseline[i],'joint-prior'));
   function set(v){
+   if(c.joint&&i===0&&draft[0]&&v!==draft[0]){
+    baseline=null;
+    draft.fill('',1);
+    for(const input of form.querySelectorAll('fieldset:not(:first-child) input')){
+     if(input.type==='radio')input.checked=false;
+     else input.value='';
+    }
+    for(const item of form.querySelectorAll('.joint-prior'))item.remove();
+   }
    if(c.infection)draft=api.infectionEdit(id,draft,i,v);
    else draft[i]=v;
    if(id==='mess'&&i===1){
@@ -2243,6 +2276,7 @@ function calculator(m,id,fromDuty=false){
   }
   if(f.choices.length){
    const ch=h('div',null,'choices'+(f.choices.some(opt=>l(opt.name).length>14)?' stacked':''));
+   if(c.joint&&i>0)ch.classList.add('point-choice');
    for(const opt of f.choices){
     const r=h('input');r.type='radio';r.name='f'+i;r.value=opt.value;r.checked=draft[i]===opt.value;
     r.addEventListener('change',()=>set(r.value));
@@ -2274,7 +2308,7 @@ function calculator(m,id,fromDuty=false){
   form.append(box);
  });
  append(m,form,out,h('h2',t('Застосування та обмеження','Use and limitations')),h('p',l(c.note)));
- const refs=append(h('details'),h('summary',c.infection?t('Критерії та першоджерела','Criteria and references'):t('Формула та першоджерела','Formula and references')),h('p',c.formula));
+ const refs=append(h('details'),h('summary',criteria?t('Критерії та першоджерела','Criteria and references'):t('Формула та першоджерела','Formula and references')),h('p',c.formula));
  for(const s of c.sources)append(refs,append(h('p'),link(s.label,s.url)));
  m.append(refs);
  update();
