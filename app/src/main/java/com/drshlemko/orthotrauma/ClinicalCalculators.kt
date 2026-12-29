@@ -188,10 +188,117 @@ private val calculators:List<Calc> get() = listOf(
  },
  Calc("follow","Follow-up planner",l("Дата контрольного огляду","Follow-up date"),listOf(Field(l("Дата травми / операції (YYYY-MM-DD)","Injury / surgery date (YYYY-MM-DD)"),date=true),num("Інтервал, днів","Interval, days",0.0,3650.0,true)),"Date + days",l("Плануйте огляд за типом перелому, стабільністю фіксації та станом рани. Окремо визначте термін контрольних знімків.","Set the review interval according to fracture pattern, fixation stability and wound status. Specify the timing of repeat imaging separately."),listOf(source("AO Surgery Reference — procedure-specific aftercare","https://surgeryreference.aofoundation.org/"))){v,_->ClinicalMath.followup(v[0],v[1].toLong()).toString()}
 )
+// Shared by Compose and the Kotlin/JS bridge. Unscorable responses
+// carry a reason in both UIs, never a provisional numeric result.
+private val advancedTrauma=setOf("triss","mrust","nuss")
+private fun unionScale(id:String)=id=="rust" || id=="mrust"
+private fun unionTotal(id:String,v:List<String>):Int {
+ val scores = v.drop(1).map { it.toInt() }
+ return if(id=="mrust") ClinicalMath.modifiedRust(scores) else ClinicalMath.rust(scores)
+}
+private fun trissReport(v:List<String>):Triss.Report {
+ require(v.size==7 && v[6]=="measured")
+ return requireNotNull(Triss.calculate(p(v,0),v[1],p(v,2),p(v,3),p(v,4),p(v,5)))
+}
+private fun trissCalc()=Calc("triss","TRISS",l("Виживання за моделлю MTOS 1995","Survival model · MTOS 1995"),
+ listOf(age,pick("Механізм травми","Mechanism of injury",
+  Choice("blunt",l("Тупа","Blunt")),Choice("penetrating",l("Проникна","Penetrating")),
+  Choice("unknown",l("Змішана або невідома","Mixed or unknown"))),
+  measured("ISS, бали","ISS, points",1,75),
+  measured("Сума GCS, 3–15","Total GCS, 3–15",3,15),
+  measured("Систолічний АТ, мм рт. ст.","Systolic BP, mmHg",0),
+  measured("Частота спонтанного дихання, за хвилину","Spontaneous respiratory rate, breaths/min",0,150),
+  pick("Якість вихідних даних","Admission data quality",
+   Choice("measured",l("Достовірні показники при надходженні, без впливу седації чи ШВЛ",
+    "Reliable admission values unaffected by sedation or assisted ventilation")),
+   Choice("unreliable",l("Бракує надійних показників","Reliable observations unavailable")))),
+ "Ps = 1 / (1 + exp(−b))\nb = b₀ + b₁ × RTS + b₂ × ISS + b₃ × A\nA = 0 (<55), 1 (≥55)\n"+
+  "Blunt · −0.4499, 0.8085, −0.0835, −1.7430\nPenetrating · −2.5355, 0.9934, −0.0651, −1.1360",
+ l("Історична модель MTOS 1995 на основі AIS-90. У цій формі лише для дорослих. Зважена RTS обчислюється без проміжного округлення. Інша редакція AIS і відмінності в популяції змінюють калібрування.",
+   "Historic MTOS 1995 model based on AIS-90. This implementation is for adults. Weighted RTS is calculated without intermediate rounding. Calibration may differ with the AIS edition and case mix."),
+ Triss.sources
+){v,lang->
+ val r=trissReport(v)
+ val pct=decimalUnits(kotlin.math.round(r.probability*10000).toInt(),lang,2)
+ tr(lang,"Модельне виживання · ","Modelled survival · ")+pct+"%\n"+
+  tr(lang,"Зважена RTS","Weighted RTS")+" = "+decimalUnits(r.weightedUnits,lang)+" · ISS = "+v[2]+" · A = "+r.ageIndex
+}
+
+private fun modifiedRustCalc():Calc {
+ val cortex=listOf(
+  ch(1,"Лінія перелому видима, мозоля немає","Visible fracture line, no callus"),
+  ch(2,"Мозоль є, кісткового містка немає","Callus present, no bridging"),
+  ch(3,"Кістковий місток, лінію перелому ще видно","Bridging callus, fracture line still visible"),
+  ch(4,"Перебудова кістки, лінії перелому не видно","Remodelled cortex, fracture line no longer visible"),
+  Choice("X",l("Кортикальний шар не видно","Cortex obscured")))
+ val site=pick("Локалізація та бік","Fracture site and side",
+  Choice("tibia-l",l("Ліва великогомілкова кістка","Left tibia")),
+  Choice("tibia-r",l("Права великогомілкова кістка","Right tibia")),
+  Choice("femur-l",l("Ліва стегнова кістка, дистальний відділ","Left distal femur")),
+  Choice("femur-r",l("Права стегнова кістка, дистальний відділ","Right distal femur")))
+ val faces=listOf(l("Присередній шар · AP","Medial cortex · AP"),l("Бічний шар · AP","Lateral cortex · AP"),
+  l("Передній шар · LAT","Anterior cortex · LAT"),l("Задній шар · LAT","Posterior cortex · LAT"))
+ return Calc("mrust","mRUST",l("Модифікована оцінка зрощення","Modified radiographic union score"),
+  listOf(site)+faces.map{Field(it,cortex)},"mRUST = AP₁ + AP₂ + LAT₁ + LAT₂\n4 × (1–4) = 4–16",
+  l("Оцінюйте два взаємно перпендикулярні знимки. За абсолютної стабільности мозоль може бути малим. Дані про відтворюваність залежать від локалізації й способу фіксації.",
+    "Use orthogonal AP and lateral views. Absolute stability may give little visible callus. Reliability depends on fracture site and fixation."),
+  listOf(source("Litrenta et al. · J Orthop Trauma, 2015","https://pubmed.ncbi.nlm.nih.gov/26165265/"),
+   source("Bone & Joint Open · modified RUST, 2021","https://pmc.ncbi.nlm.nih.gov/articles/PMC8558446/"))
+ ){v,lang->
+  "mRUST = "+unionTotal("mrust",v)+" / 16\n"+site.choices.first{it.value==v[0]}.name.get(lang)
+ }
+}
+
+private fun nussCalc():Calc {
+ val scope=pick("Застосовність NUSS","NUSS applicability",
+  Choice("eligible",l("Вік понад 18 років, установлене незрощення довгої кістки, критерії дослідження виконано",
+   "Age over 18, established long-bone non-union, study criteria met")),
+  Choice("outside",l("Поза межами дослідження або невідомо","Outside study scope or uncertain")))
+ val fields=NonunionScore.items.map { item->
+  Field(l(item.uk,item.en),item.choices.mapIndexed { i,option->
+   val prefix=if(option.points<0)"— " else option.points.toString()+" · "
+   Choice(i.toString(),l(prefix+option.uk,prefix+option.en))
+  })
+ }
+ return Calc("nuss","NUSS",l("Складність незрощення довгої кістки","Long-bone non-union complexity"),
+  listOf(scope)+fields,"NUSS = 2 × Σ\nI · 0–25    II · 26–50    III · 51–75    IV · 76–100",
+  l("Шкала Calori 2014. Кожен лабораторний показник та обидві групи препаратів враховують окремо. Збережено опубліковані ваги, зокрема за достатню стабільність і анатомічне положення. Риска позначає неоднозначну або відсутню категорію.",
+   "Calori 2014. Laboratory findings and both drug classes are scored separately. Original weights include points for adequate stability and anatomical alignment. A dash indicates an ambiguous or undefined category."),
+  NonunionScore.sources
+ ){v,lang->
+  require(v.first()=="eligible")
+  val total=requireNotNull(NonunionScore.score(v.drop(1).map{it.toInt()}))
+  val category=when{total<=25->"I";total<=50->"II";total<=75->"III";else->"IV"}
+  "NUSS = $total / 100\n"+tr(lang,"Група ","Group ")+category
+ }
+}
+
+private fun scoreIssue(id:String,i:Int,value:String):L? {
+ if(value.isBlank())return null
+ return when(id){
+  "triss"->when{
+   i==1 && value=="unknown"->l("Немає однозначного набору коефіцієнтів для цього механізму.","No unique coefficient set for this mechanism.")
+   i==2 && !Triss.validIss(value.toIntOrNull())->l("Це значення ISS неможливе. Звірте суму квадратів AIS трьох ділянок і правило AIS 6.","Impossible ISS. Check the sum of squared AIS scores across three regions and the AIS 6 rule.")
+   i==6 && value=="unreliable"->l("TRISS не визначається без достовірних показників при надходженні.","TRISS requires reliable admission observations.")
+   else->null
+  }
+  "mrust"->if(value=="X")l("Для суми потрібні всі чотири видимі кортикальні шари. Пропущений шар не отримує бала.","All four cortices must be visible. An obscured cortex is not scored.")else null
+  "nuss"->when{
+   i==0&&value=="outside"->l("Критерії застосування не підтверджено. NUSS не обчислюється.","Eligibility not established. NUSS is unavailable.")
+   i==3&&value=="0"->l("Без попереднього втручання неможливо оцінити його характер і стабільність за цією таблицею.","Without prior surgery the table cannot grade invasiveness or fixation stability.")
+   i>0&&NonunionScore.items[i-1].choices.getOrNull(value.toIntOrNull()?:-1)?.points==-1->
+    l("У таблиці Calori немає однозначного бала для цієї відповіді. Суму не визначено.","Calori's table does not assign this response a unique weight. No total is shown.")
+   else->null
+  }
+  else->null
+ }
+}
+
+
 private data class Group(val name:L,val ids:List<String>)
 private val groups=listOf(
  Group(l("Невідкладна оцінка","Emergency assessment"),listOf("shock","abi","api","delta","rts")),
- Group(l("Травма та зрощення","Trauma & healing"),listOf("gcs","iss","niss","mess","rust","traction")),
+ Group(l("Травма та зрощення","Trauma & healing"),listOf("gcs","iss","niss","triss","mess","rust","mrust","nuss","traction")),
  Group(l("Загальні розрахунки","General calculations"),listOf("infant","bmi_child","bmi")),
  Group(l("Інфекція","Infection"),listOf("lrinec")),
  Group(l("Ниркова функція","Renal function"),listOf("renal")),
@@ -208,7 +315,7 @@ private fun catalogForUi():List<Calc>{
   val result=e.result(v.take(3),lang)
   result+if(v[3].isBlank())"" else "\nCrCl: "+c.result(v,lang)
  }
- return all.filterNot{it.id=="egfr"||it.id=="crcl"}+renal
+ return all.filterNot{it.id=="egfr"||it.id=="crcl"}+listOf(renal,trissCalc(),modifiedRustCalc(),nussCalc())
 }
 private fun fieldValid(calc:Calc,i:Int,v:String):Boolean{
  val f=calc.fields[i]
@@ -230,12 +337,12 @@ private fun groupIcon(id:String)=when(id){
  "abi"->R.drawable.ic_leg
  "api"->R.drawable.ic_vte
  "delta"->R.drawable.ic_mess
- "rts"->R.drawable.ic_iss
+ "rts","triss"->R.drawable.ic_iss
  "gcs"->R.drawable.ic_brain
  "iss"->R.drawable.ic_iss
  "niss"->R.drawable.ic_niss
  "mess"->R.drawable.ic_mess
- "rust"->R.drawable.ic_bone
+ "rust","mrust","nuss"->R.drawable.ic_bone
  "traction"->R.drawable.ic_traction
  "bmi"->R.drawable.ic_scale
  "bmi_child"->R.drawable.ic_growth
@@ -339,7 +446,9 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
   val answered=requiredIndices.count { validity[it] && values[it].isNotBlank() }
   val valid=validity.all { it }
   val required=requiredIndices.size
-  val complete=valid && countsComplete(calc.id,values)
+  val issues=remember(calc,values) { values.mapIndexed{i,v->scoreIssue(calc.id,i,v)} }
+  val problem=issues.firstOrNull { it!=null }
+  val complete=valid && problem==null && countsComplete(calc.id,values)
   val result=remember(calc,values,lang) {
    if(complete)runCatching { calc.result(values,lang) }.getOrNull() else null
   }
@@ -353,7 +462,7 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
   val extraCount=if(functional)1 else 0
   val caution=when {
    calc.id=="traction" -> t("Контроль: вісь, довжина, шкіра, нейроваскулярний статус.","Monitor alignment, length, skin and neurovascular status.")
-   calc.id in dutyTools || calc.id in setOf("gcs","mess","lrinec","renal","rust","caprini","infant") -> resultSafety(calc.id,lang)
+   calc.id in advancedTrauma || calc.id in dutyTools || calc.id in setOf("gcs","mess","lrinec","renal","rust","caprini","infant") -> resultSafety(calc.id,lang)
    else -> ""
   }
   val interpretation=remember(calc,result,values,lang) {
@@ -439,13 +548,14 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
       ImeAction.Done else ImeAction.Next
      val units=ClinicalMath.labUnits(calc.id,i)
      val label=if(units!=null)f.label.get(lang).substringBefore(',') else f.label.get(lang)
-     val set:(String)->Unit={v->values=ArrayList(values).apply{this[i]=v;if(calc.id=="mess"&&i==1){if(v=="0")this[2]="0" else if(this[2]=="0")this[2]=""};if(calc.id=="rust"&&i==0&&values[0]!=v){rustBaseline=null;for(j in 1..4)this[j]=""}}}
+     val set:(String)->Unit={v->values=ArrayList(values).apply{this[i]=v;if(calc.id=="mess"&&i==1){if(v=="0")this[2]="0" else if(this[2]=="0")this[2]=""};if(unionScale(calc.id)&&i==0&&values[0]!=v){rustBaseline=null;for(j in 1..4)this[j]=""}}}
      OrthoCard {
       if(calc.id!="traction"||i!=2)Text(label,style=MaterialTheme.typography.titleMedium,color=colors.onSurface) else if(values[i].isNotBlank())Text(t("Задана межа: ","Set limit: ")+values[i]+t(" кг"," kg"),style=MaterialTheme.typography.labelLarge,color=colors.onSurfaceVariant)
       if(functional&&(i==0||(calc.id!="lefs"&&responseMeaning(calc.id,i)!=responseMeaning(calc.id,i-1))))Text(responseMeaning(calc.id,i).get(lang),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)
-      if(calc.id=="rust" && i>0)rustBaseline?.let{prior->
+      if(unionScale(calc.id) && i>0)rustBaseline?.let{prior->
        Text(t("Попередній бал","Previous score")+" · "+prior[i],style=MaterialTheme.typography.labelLarge,color=colors.primary)
       }
+      issues[i]?.let{Text(it.get(lang),style=MaterialTheme.typography.bodyMedium,color=colors.error)}
       fieldHelp(calc.id,i)?.let{Text(it.get(lang),style=MaterialTheme.typography.bodySmall,color=colors.onSurfaceVariant)}
        if(calc.id=="mess"&&i==2&&values[1].isNotBlank()&&values[1]!="0"&&ClinicalMath.measurement(values[2])?.let{it>6}==true)Text(t("Ішемічний компонент ×2","Ischemia component ×2"),style=MaterialTheme.typography.labelLarge,color=colors.primary)
       if(calc.id=="traction"&&i==2){
@@ -489,17 +599,17 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
      if(result!=null){
       val blocked=calc.id=="traction"&&overTractionLimit(values)
       Text(result.substringBefore("\n"),style=MaterialTheme.typography.headlineSmall,color=if(blocked)colors.error else colors.primary);val extra=result.substringAfter("\n","");if(extra.isNotBlank())Text(extra,style=MaterialTheme.typography.bodyMedium);if(interpretation.isNotBlank())Text(interpretation,style=MaterialTheme.typography.bodyMedium,color=if(blocked)colors.error else colors.onSurface)}
-     else Text(when{complete->t("Перевірте введені значення","Check entered values");valid->t("Недостатньо відповідей","Not enough responses");else->t("Введіть дані","Enter data")},style=MaterialTheme.typography.bodyMedium)
-      if(calc.id=="rust") {
+     else Text(problem?.get(lang) ?: when{complete->t("Перевірте введені значення","Check entered values");valid->t("Недостатньо відповідей","Not enough responses");else->t("Введіть дані","Enter data")},style=MaterialTheme.typography.bodyMedium)
+      if(unionScale(calc.id)) {
        val previous=rustBaseline
        if(previous!=null && previous[0]==values[0]){
         Text(t("Попереднє → поточне обстеження","Previous → current examination"),style=MaterialTheme.typography.titleMedium)
         for(i in 1..4) {
          Text(calc.fields[i].label.get(lang)+"  "+previous[i]+" → "+values[i].ifBlank{"—"},style=MaterialTheme.typography.bodyMedium)
         }
-        val before=ClinicalMath.rust(previous.drop(1).map{it.toInt()})
-        val after=if(result!=null) ClinicalMath.rust(values.drop(1).map{it.toInt()}).toString() else "—"
-        Text("RUST   $before → $after",style=MaterialTheme.typography.titleMedium)
+        val before=unionTotal(calc.id,previous)
+        val after=if(result!=null) unionTotal(calc.id,values).toString() else "—"
+        Text(calc.title+"   $before → $after",style=MaterialTheme.typography.titleMedium)
        }
        if(result!=null){
         Text(t("Порівнюйте знімки тієї самої кістки з одного боку тіла. Попередні бали доступні лише до виходу зі шкали або скидання.", "Compare the same bone and side. Prior scores are temporary and cleared when you leave the tool or reset."),style=MaterialTheme.typography.bodySmall)
@@ -661,6 +771,12 @@ private fun functionalCounts(original:Calc):Calc{
  return original.copy(fields=fields,result={v,_->val scores=v.mapNotNull{it.toIntOrNull()};if(lefs){ClinicalMath.lefs(scores).toString()+" / 80"}else fmt(ClinicalMath.dash(scores.size,scores.sum(),original.id=="QuickDASH"))+" / 100"})
 }
 private fun purposeFor(id:String):L=when(id){
+ "triss"->l("Зіставлення результатів лікування дорослих після травми. Введіть остаточний ISS та показники одного огляду при надходженні.",
+  "Adult trauma outcome audit. Enter the definitive ISS and observations from the same initial assessment on arrival.")
+ "mrust"->l("Оцініть кожен із чотирьох кортикальних шарів на прямому та бічному знимках. Порівнюйте той самий перелом у тих самих проєкціях.",
+  "Grade four cortices on AP and lateral views. Compare the same fracture in matched projections.")
+ "nuss"->l("Оцінка складности вже встановленого незрощення. Виберіть один варіянт у кожному полі. За відсутности даних залиште поле порожнім.",
+  "Grade the complexity of established non-union. Choose one answer per field. Leave missing observations blank.")
  "shock"->l("Порівняйте одночасно виміряні ЧСС і систолічний АТ у дорослого з травмою.","Use simultaneous heart rate and systolic BP in an adult with trauma.")
  "abi"->l("Оцініть одну ногу в спокої лежачи. Введіть доплерівські систолічні тиски на цій стопі й обох руках.","Assess one leg at rest with the patient supine. Enter Doppler systolic pressures at that ankle and both arms.")
  "api"->l("Допоміжна оцінка за стабільної гемодинаміки. За ішемії або неконтрольованої кровотечі не чекайте розрахунку.",
@@ -714,6 +830,12 @@ private fun responseMeaning(id:String,i:Int):L{
 }
 private fun labPoints(i:Int,x:Double):Int=ClinicalMath.lrinecComponent(i,x)
 private fun resultSafety(id:String,lang:String):String=when(id){
+ "triss"->tr(lang,"Для аудиту груп пацієнтів. Не використовуйте для сортування, обмеження допомоги чи прогнозу конкретному пацієнтові.",
+  "For cohort audit only. Do not use for triage, limits on care or individual prognosis.")
+ "mrust"->tr(lang,"Бал сам собою не підтверджує зрощення й не визначає дозволеного навантаження.",
+  "The score alone cannot confirm union or determine weight-bearing.")
+ "nuss"->tr(lang,"NUSS не встановлює інфекції й не є показанням до ампутації чи конкретного способу лікування.",
+  "NUSS cannot diagnose infection or determine amputation or a specific treatment.")
  "shock"->tr(lang,"Низький SI не виключає кровотечі чи шоку. У травмованих віком ≥65 років систолічний АТ <110 мм рт. ст. є ознакою високого ризику. Для рішення щодо трансфузії оцініть перфузію, ознаки крововтрати й відповідь на реанімаційні заходи.","Low SI cannot exclude bleeding or shock. In injured adults aged ≥65 years, systolic BP <110 mmHg is a high-risk finding. Assess perfusion, evidence of blood loss and response to resuscitation when deciding on transfusion.")
  "abi"->tr(lang,"ABI у спокої не виключає гострого травматичного ушкодження судин. За незагойної рани або підозри на хронічну ішемію, що загрожує кінцівці, терміново оцініть перфузію, зокрема пальцевий тиск і пальце-плечовий індекс із записом пульсових хвиль.","Resting ABI cannot rule out acute traumatic vascular injury. With a nonhealing wound or suspected chronic limb-threatening ischaemia, promptly assess perfusion including toe pressure and toe–brachial index with waveforms.")
  "api"->tr(lang,"Негайно зупиніть масивну кровотечу. За деформації й відсутнього пульсу відновіть вісь, шинуйте й повторіть судинний огляд. Не затримуйте реваскуляризацію.","Control major bleeding immediately. Realign and splint a deformed pulseless limb and repeat the vascular examination. Do not delay revascularisation.")
@@ -729,6 +851,23 @@ private fun resultSafety(id:String,lang:String):String=when(id){
  else->tr(lang,"Профілактика ВТЕ залежить від операції та ризику кровотечі.","VTE prophylaxis depends on procedure and bleeding risk.")
 }
 private fun resultMeaning(id:String,v:List<String>,lang:String):String=when(id){
+ "triss"->{
+  val r=trissReport(v)
+  val name=if(r.mechanism=="blunt")tr(lang,"Тупа травма","Blunt trauma")else tr(lang,"Проникна травма","Penetrating trauma")
+  name+" · MTOS 1995 · "+tr(lang,"вікова межа 55 років. Коефіцієнти залежать від механізму травми.",
+    "age cut-off 55 years. Coefficients depend on the injury mechanism.")
+ }
+ "mrust"->v.drop(1).joinToString(" + ")+" = "+unionTotal(id,v)+tr(lang,
+  " · Кожен шар оцінюють від 1 до 4. Не порівнюйте суму зі звичайною RUST (4–12).",
+  " · Each cortex is scored from 1 to 4. Do not compare totals with standard RUST (4–12).")
+ "nuss"->{
+  val scores=v.drop(1).mapIndexed{i,x->NonunionScore.items[i].choices[x.toInt()].points}
+  val bone=scores.take(8).sum()
+  val soft=scores[8]
+  val patient=scores.drop(9).sum()
+  tr(lang,"Кістка · $bone, м’які тканини · $soft, чинники пацієнта · $patient.",
+   "Bone · $bone, soft tissue · $soft, patient factors · $patient.")+" 2 × ($bone + $soft + $patient) = "+scores.sum()*2
+ }
  "shock"->if(p(v,1)<90)
   tr(lang,"Систолічний АТ <90 мм рт. ст. Високий ризик при травмі незалежно від SI. Негайно оцініть перфузію та зупиніть загрозливу кровотечу.",
    "Systolic BP <90 mmHg. High-risk trauma finding regardless of SI. Assess perfusion immediately and control life-threatening bleeding.")
@@ -811,6 +950,12 @@ private fun resultMeaning(id:String,v:List<String>,lang:String):String=when(id){
 }
 private fun tAIS6(lang:String)=tr(lang,"AIS 6 → 75 за правилом шкали.","AIS 6 → 75 by scoring rule.")
 private fun exampleFor(id:String):L=when(id){
+ "triss"->l("Тупа травма, 54 роки, ISS 25, GCS 12, систолічний АТ 85 мм рт. ст., 8 вдихів за хвилину. Зважена RTS 5,5898. За моделлю Ps 87,89%.",
+  "Blunt trauma, age 54, ISS 25, GCS 12, systolic BP 85 mmHg, 8 breaths/min. Weighted RTS 5.5898. Model Ps 87.89%.")
+ "mrust"->l("На прямому знимку 4 і 3, на бічному 2 і 1. Сума 10 із 16. Якщо один шар закриває пластина, суму не визначайте.",
+  "AP scores 4 and 3, lateral scores 2 and 1. Total 10 out of 16. Withhold the total if a plate obscures a cortex.")
+ "nuss"->l("Кістка 13 балів, м’які тканини 2, чинники пацієнта 0. NUSS = 2 × (13 + 2 + 0) = 30. Група II.",
+  "Bone 13, soft tissue 2, patient factors 0. NUSS = 2 × (13 + 2 + 0) = 30. Group II.")
  "shock"->l("ЧСС 108/хв, систолічний АТ 90 мм рт. ст. SI = 108 / 90 = 1,20.","HR 108/min, systolic BP 90 mmHg. SI = 108 / 90 = 1.20.")
  "abi"->l("На стопі 96 і 108, на руках 120 і 115 мм рт. ст. ABI = 108 / 120 = 0,90.","Ankle pressures 96 and 108, arm pressures 120 and 115 mmHg. ABI = 108 / 120 = 0.90.")
  "api"->l("Дистально 96, на неушкодженій руці 120 мм рт. ст. API = 96 / 120 = 0,80.","Distal pressure 96, uninjured arm pressure 120 mmHg. API = 96 / 120 = 0.80.")
@@ -834,6 +979,20 @@ private fun exampleFor(id:String):L=when(id){
  else->l("Операція 2026-12-02. За інтервалу 14 днів контроль рани заплановано на 2026-12-16.","Surgery on 2026-12-02. A selected 14-day interval places wound review on 2026-12-16.")
 }
 private fun fieldHelp(id:String,i:Int):L?=when(id){
+ "triss"->when(i){
+  2->l("Використовуйте ISS за трьома ділянками, не NISS. За AIS 6 підсумок 75.","Use ISS across three regions, not NISS. Any AIS 6 makes ISS 75.")
+  3->l("За наявности компонента NT суму GCS не підставляйте.","Do not impute a GCS total for an untestable component.")
+  4,5->l("Нуль означає підтверджену відсутність показника. Невідоме значення залиште порожнім.","Zero means observed absence. Leave unknown values blank.")
+  else->null
+ }
+ "mrust"->if(i==0)l("Зміна локалізації або боку очищає обидва огляди.","Changing the site or side clears both examinations.") else null
+ "nuss"->when(i){
+  0->l("У дослідженні Calori виключали вагітність, незрілий скелет, медикаментозну імуносупресію, автоімунні та пухлинні захворювання й психічні розлади. Потрібна можливість подальшого спостереження.",
+    "Calori excluded pregnancy, skeletal immaturity, immunosuppressive treatment, autoimmune disease, neoplasia and mental health conditions. Follow-up had to be feasible.")
+  3->l("Враховуйте втручання для досягнення зрощення цієї кістки.","Count procedures intended to achieve union of this bone.")
+  11->l("Межа HbA1c стосується лише цієї шкали. Це не ціль лікування.","The HbA1c boundary belongs to this score only. It is not a treatment target.")
+  else->null
+ }
  "shock"->if(i==1)l("Якщо тиск не вдається виміряти, не підставляйте число.","Do not impute an unmeasurable pressure.") else null
  "abi"->if(i==0)l("Перші два показники мають стосуватися однієї стопи.","Both ankle readings must come from the same foot.") else null
  "api"->if(i==0)l("Виміряйте систолічний тиск за допомогою доплера. Відсутній сигнал потребує невідкладної оцінки.","Measure Doppler systolic pressure. An absent signal requires urgent assessment.") else null
@@ -884,7 +1043,7 @@ private fun fieldHelp(id:String,i:Int):L?=when(id){
   }
   "gcs"->Text(t("Оберіть найкращу зафіксовану відповідь для кожного компонента. NT — неможливо перевірити, не нуль балів.","Choose the best observed response for each component. NT means not testable, not zero points."),style=MaterialTheme.typography.bodyMedium)
   "lrinec"->Unit
-  "rust"->Text(t("Дві ортогональні рентгенограми: AP і бічна. Якщо хоча б одна поверхня не оцінюється, залиште її без бала. При абсолютній стабільності мозоль може бути мінімальною.","Use AP and lateral orthogonal views. Leave an obscured cortex unscored. With absolute stability, callus may be minimal."),style=MaterialTheme.typography.bodyMedium)
+  "rust","mrust"->Text(t("Дві ортогональні рентгенограми: AP і бічна. Якщо хоча б одна поверхня не оцінюється, залиште її без бала. При абсолютній стабільності мозоль може бути мінімальною.","Use AP and lateral orthogonal views. Leave an obscured cortex unscored. With absolute stability, callus may be minimal."),style=MaterialTheme.typography.bodyMedium)
   else->Unit
  }
 }

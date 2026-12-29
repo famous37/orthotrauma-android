@@ -1,6 +1,9 @@
 {
   "version": "1.3.0",
   "tools": {
+    "triss": ["TRISS", "MTOS", "зважена RTS", "тяжкість травми", "виживання", "смертність", "політравма", "тупа травма", "проникна травма", "аудит", "ISS", "AIS", "Trauma and Injury Severity Score", "survival", "blunt", "penetrating", "outcome audit"],
+    "mrust": ["mRUST", "модифікована RUST", "рентґен", "x-ray", "зрощення", "кістковий мозоль", "кістковий місток", "ремоделювання", "динаміка", "великогомілкова кістка", "стегнова кістка", "modified RUST", "radiographic union", "callus", "remodelling", "tibia", "femur"],
+    "nuss": ["NUSS", "Calori", "Калорі", "незрощення", "несправжній суглоб", "хибний суглоб", "псевдоартроз", "кістковий дефект", "псевдосуглоб", "nonunion", "non-union scoring system", "non union", "pseudarthrosis", "pseudoarthrosis", "bone defect"],
     "gcs": [
       "шкг",
       "глазго",

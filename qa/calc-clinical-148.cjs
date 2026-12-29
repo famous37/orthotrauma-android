@@ -4,6 +4,8 @@ const assert=require('node:assert/strict');
 require(require('node:path').resolve(process.argv[2]||'web/dist/clinical.js'));
 const api=globalThis.orthoClinical;
 const samples={
+ mrust:[['tibia-r',4,3,2,1],'10 / 16'],triss:[[54,'blunt',25,12,85,8,'measured'],'87.89%'],
+ nuss:[['eligible',0,0,1,1,1,2,1,1,1,0,0,0,0,0,0,0,0,0],'30 / 100'],
  shock:[[108,90],'1.20'],abi:[[115,105,120,125],'0.92'],api:[[85,110],'0.7727'],delta:[[65,40],'25'],
  rts:[[15,120,18],'7.8408'],gcs:[[3,4,6],'13 / 15'],iss:[[3,0,4,0,2,0],'29 / 75'],
  niss:[[4,3,3],'34 / 75'],mess:[[2,2,7,1,35],'MESS = 8'],lrinec:[[180,18,12,132,100,8],'8 / 13'],
@@ -91,4 +93,4 @@ for(const lang of ['uk','en']){
  assert.ok(run('bmi',35,72.25,170).meaning.includes('25–<30'));
  for(const date of ['0000-01-01','9999-12-31','2024-2-28'])assert.equal(run('follow',date,1).complete,false);
 }
-console.log('PASS 21 bilingual tools, invalid inputs, GCS, AIS, MESS, PROMs, growth, perfusion, renal and calendar boundaries');
+console.log('PASS 24 bilingual tools, invalid inputs, GCS, AIS, MESS, PROMs, growth, perfusion, renal and calendar boundaries');

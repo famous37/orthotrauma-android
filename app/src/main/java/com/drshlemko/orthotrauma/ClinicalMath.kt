@@ -123,6 +123,10 @@ internal object ClinicalMath {
  fun crcl(age:Int,female:Boolean,scr:Double,weight:Double):Double {require(age in 18..139&&scr.isFinite()&&scr>0&&weight.isFinite()&&weight>0);return (140-age)*weight/(72*scr)*(if(female)0.85 else 1.0)}
  fun dash(count:Int,sum:Int,quick:Boolean):Double {require(count in (if(quick)10..11 else 27..30)&&sum in count..5*count);return (sum.toDouble()/count-1)*25}
  fun lefs(scores:List<Int>):Int{require(scores.size==20&&scores.all{it in 0..4});return scores.sum()}
+ fun modifiedRust(scores:List<Int>):Int {
+  require(scores.size==4 && scores.all { it in 1..4 })
+  return scores.sum()
+ }
  fun rust(scores:List<Int>):Int{require(scores.size==4&&scores.all{it in 1..3});return scores.sum()}
  fun caprini(counts:List<Int>):Int{require(counts.size==4&&counts.all{it in 0..40});return counts.zip(listOf(1,2,3,5)).sumOf{it.first*it.second}}
  fun followup(date:String,days:Long):LocalDate {

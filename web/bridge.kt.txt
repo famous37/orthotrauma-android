@@ -48,12 +48,15 @@ fun main(){
         val valid=v.mapIndexed{i,x->fieldValid(c,i,x)}
         o.valid=valid.toTypedArray()
         if(id=="lrinec")o.points=v.indices.map{i->if(valid[i])labPoints(i,d(v,i)) else null}.toTypedArray()
-        o.complete=valid.all{it}&&countsComplete(id,v)
+        val issues=v.mapIndexed{i,x->scoreIssue(id,i,x)?.get(lang)}
+        o.issues=issues.toTypedArray()
+        o.reason=issues.firstOrNull{it!=null}
+        o.complete=valid.all{it}&&issues.all{it==null}&&countsComplete(id,v)
         if(o.complete==true){
             runCatching{
                 o.result=c.result(v,lang);o.meaning=resultMeaning(id,v,lang)
                 o.blocked=id=="traction" && overTractionLimit(v)
-                if(id in dutyTools || id in setOf("gcs","mess","lrinec","renal","rust","caprini","infant"))o.safety=resultSafety(id,lang)
+                if(id in advancedTrauma || id in dutyTools || id in setOf("gcs","mess","lrinec","renal","rust","caprini","infant"))o.safety=resultSafety(id,lang)
             }.onFailure{o.result=null;o.complete=false}
         }
         o

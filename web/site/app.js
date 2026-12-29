@@ -48,7 +48,7 @@ const sections=[
  ['games','Ігри з ортопедії','Orthopaedic Games','search/label/Games','nav_games'],
  ['quiz','Інтерактивні тести','Interactive Tests','p/blog-page_19.html','nav_quiz']
 ];
-const iconMap={shock:'ic_heart',abi:'ic_leg',api:'ic_vte',delta:'ic_mess',rts:'ic_iss',gcs:'ic_brain',iss:'ic_iss',niss:'ic_niss',mess:'ic_mess',rust:'ic_bone',traction:'ic_traction',infant:'ic_infant',bmi:'ic_scale',bmi_child:'ic_growth',lrinec:'ic_lab',renal:'ic_kidney',DASH:'ic_arm',QuickDASH:'ic_arm',lefs:'ic_leg',caprini:'ic_vte',follow:'ic_calendar'};
+const iconMap={shock:'ic_heart',abi:'ic_leg',api:'ic_vte',delta:'ic_mess',rts:'ic_iss',triss:'ic_iss',nuss:'ic_bone',mrust:'ic_bone',gcs:'ic_brain',iss:'ic_iss',niss:'ic_niss',mess:'ic_mess',rust:'ic_bone',traction:'ic_traction',infant:'ic_infant',bmi:'ic_scale',bmi_child:'ic_growth',lrinec:'ic_lab',renal:'ic_kidney',DASH:'ic_arm',QuickDASH:'ic_arm',lefs:'ic_leg',caprini:'ic_vte',follow:'ic_calendar'};
 const catalog=api?.catalog||[],all=catalog.flatMap(g=>g.items);
 function row(title,sub,url,icon){const a=link('',url,'row');const label=append(h('span'),h('strong',title),sub?h('small',sub):null);append(a,append(h('span',null,'icon-well'),image(icon)),label,image(a.target?'ic_external':'ic_chevron'));return a}
 function searchBox(placeholder,onInput){const i=h('input');i.type='search';i.placeholder=placeholder;i.setAttribute('aria-label',placeholder);i.addEventListener('input',()=>onInput(i.value));return i}
@@ -88,6 +88,7 @@ function articleRow(a){
  return row(l(a.title),meta.join('  /  '),'#article/'+a.id,'ic_library');
 }
 function resource(key){
+ if(key==='radiology')return row(radTitle(),t('Порівняння знимків і вимірювання','Compare and measure images'),'#radiology','ic_compare');
  const system=atlas.systems.find(s=>'atlas:'+s.id===key);
  if(system)return systemRow(system);
  const c=all.find(c=>c.id===key);
@@ -205,6 +206,7 @@ function catalogEntry(kind,key,titles,index){
  return {kind,key,index,title:normalize(titles.join(' ')),names:[key,...titles].map(foldSearch)};
 }
 const directory=[
+ catalogEntry('atlas','radiology',['Рентґенологічний атлас','Radiographic atlas'],normalize('рентґенологічний рентген рентґенограма атлас знімки знимки Пулюївські КТ radiology radiographic atlas x-ray compare landmarks вимірювання кут Кобба Бауманна Белера Ґіссана калібрування механічна вісь measure measurements angle Cobb Baumann Böhler Bohler Gissane TAD MAD HKA')),
  ...all.map(c=>catalogEntry('score',c.id,[c.title],scoreIndex.get(c.id))),
  ...articles.map(a=>catalogEntry('article','article:'+a.id,[a.title.uk,a.title.en],articleIndex.get(a.id))),
  ...atlas.systems.map(s=>catalogEntry('atlas','atlas:'+s.id,[s.name],atlasIndex.get(s.id)))
@@ -937,12 +939,11 @@ function home(m){
   if(q){
    const search=catalogSearch(q);
    const hits=directory.concat(medIndex,procedureLinks).filter(item=>search.test(item.index)).sort((a,b)=>search.rank(a)-search.rank(b));
-   const rad=search.test(normalize('рентґенологічний рентген рентґенограма атлас знімки знимки Пулюївські КТ radiology radiographic atlas x-ray compare landmarks вимірювання кут Кобба Бауманна Белера Ґіссана калібрування механічна вісь measure measurements angle Cobb Baumann Böhler Bohler Gissane TAD MAD HKA'));
-   if(hits.length||rad)append(body,h('h2',t('На пристрої','On device')+' · '+(hits.length+Number(rad))),rad&&radRow(),
+   if(hits.length)append(body,h('h2',t('На пристрої','On device')+' · '+hits.length),
     ...hits.map(item=>item.kind==="procedure"?procedureRow(item):item.key.startsWith("meds/")?medicationRow(item):pinRow(resource(item.key),item.key)));
    else body.append(h('p',t('Збігів немає. Спробуйте іншу назву або скорочення.',
      'No matches. Try a different term or abbreviation.'),'muted'));
-   return hits.length+Number(rad);
+   return hits.length;
   }
   const ongoing=caseActive();
   const launchGroup=(label,cls,...rows)=>{
@@ -2059,7 +2060,7 @@ function rustComparison(out,c,ready){
   for(const name of [t('Кортикальний шар','Cortex'),t('Було','Before'),t('Зараз','Now')]){
    const th=h('th',name);th.scope='col';tr.append(th);
   }
-  append(table,h('caption',t('Динаміка RUST','RUST comparison')),append(h('thead'),tr));
+  append(table,h('caption',t('Динаміка '+c.title,c.title+' comparison')),append(h('thead'),tr));
   const body=h('tbody');
   function line(label,old,current){
    const th=h('th',label);th.scope='row';
@@ -2098,6 +2099,7 @@ const scoreSize=typeof ResizeObserver==='function'
 function calculator(m,id,fromDuty=false){
  const c=all.find(x=>x.id===id);
  if(!c){resetCalculator();calculators(m);return}
+ const unionScore=id==='rust'||id==='mrust';
  visitResource(id);
  if(active!==id)resetCalculator(c);
  const form=h('form',null,'score-form'),out=h('section',null,'result'),progress=h('progress',null,'progress'),status=h('span',null,'score-count');
@@ -2147,12 +2149,21 @@ function calculator(m,id,fromDuty=false){
   r.valid.forEach((v,i)=>{
    if(v&&!c.fields[i].optional&&draft[i]!=='')n++;
    const el=controls[i];
-   if(!el)return;
-   const hint=feedback[i],f=c.fields[i],error=draft[i]!==''&&!v;
+   const issue=r.issues?.[i];
+   if(!el){
+    const hint=feedback[i];
+    if(hint){
+     hint.hidden=!issue;
+     if(hint.textContent!==(issue||''))hint.textContent=issue||'';
+    }
+    return;
+   }
+   const hint=feedback[i],f=c.fields[i],error=!!issue||(draft[i]!==''&&!v);
    const lines=[];
    if(error){
     el.setAttribute('aria-invalid','true');
-    if(f.units)lines.push(t('Перевірте число та одиниці вимірювання','Check the value and units'));
+    if(issue)lines.push(issue);
+    else if(f.units)lines.push(t('Перевірте число та одиниці вимірювання','Check the value and units'));
     else if(f.date)lines.push(t('Перевірте дату','Check the date'));
     else lines.push((f.whole?t('Ціле число','Whole number'):t('Допустимий діапазон','Allowed range'))+' · '+f.min+'–'+f.max);
    }else{
@@ -2173,10 +2184,10 @@ function calculator(m,id,fromDuty=false){
    status.textContent=n+' / '+progress.max;
   }
   const ready=r.complete&&Boolean(r.result);
-  const message=ready?null:n===progress.max?t('Перевірте введені значення','Check entered values'):t('Введіть дані','Enter data');
+  const message=ready?null:r.reason?r.reason:n===progress.max?t('Перевірте введені значення','Check entered values'):t('Введіть дані','Enter data');
   // Preserve the live region while typing an incomplete response. RUST also
   // displays the individual previous/current values before the total is ready.
-  if(!ready&&id!=='rust'&&message===pendingMessage)return;
+  if(!ready&&!unionScore&&message===pendingMessage)return;
   pendingMessage=message;
   out.replaceChildren(h('h2',t('Результат','Result')));
   jump.disabled=!ready;out.classList.toggle('ready',ready);
@@ -2185,7 +2196,7 @@ function calculator(m,id,fromDuty=false){
    if(r.blocked)result.style.color='var(--danger)';
    append(out,result,h('p',r.meaning),r.safety?h('p',r.safety,'warning'):null);
   }else append(out,h('p',message,'muted'));
-  if(id==='rust')rustComparison(out,c,ready);
+  if(unionScore)rustComparison(out,c,ready);
   if(ready)out.append(scoreCopy(c,r));
  }
  c.fields.forEach((f,i)=>{
@@ -2200,7 +2211,7 @@ function calculator(m,id,fromDuty=false){
     else if(draft[2]==='0')draft[2]='';
     controls[2].value=draft[2];controls[2].disabled=v==='0';
    }
-   if(id==='rust'&&i===0){
+   if(unionScore&&i===0){
     baseline=null;
     for(let j=1;j<5;j++)draft[j]='';
     for(const input of form.querySelectorAll('input:checked:not([name="f0"])'))input.checked=false;
@@ -2215,6 +2226,12 @@ function calculator(m,id,fromDuty=false){
     append(ch,append(h('label'),r,h('span',l(opt.name))));
    }
    box.append(ch);
+   if(['triss','mrust','nuss'].includes(id)){
+    const hint=feedback[i]=h('p',null,'warning');
+    hint.id='score-field-feedback-'+i;
+    hint.hidden=true;hint.setAttribute('role','status');
+    box.setAttribute('aria-describedby',hint.id);box.append(hint);
+   }
   }else{
    const inp=h('input');controls[i]=inp;inp.type=f.date?'date':'text';
    inp.inputMode=f.whole?'numeric':'decimal';inp.value=draft[i];inp.placeholder=t('Введіть значення','Enter value');
