@@ -138,7 +138,7 @@ private val sections=listOf(
  Section("Інтерактивні тести","Interactive Tests","p/blog-page_19.html",R.drawable.nav_quiz)
 )
 @OptIn(ExperimentalMaterial3Api::class,ExperimentalLayoutApi::class)
-@Composable private fun OrthoApp(session: DutySession, browserSession: BrowserSession, references: ReferenceData){
+@Composable private fun OrthoApp(session: DutySession, browserModel: BrowserSession, references: ReferenceData){
  val context=LocalContext.current
  val prefs=remember{context.getSharedPreferences("ortho_settings",Context.MODE_PRIVATE)}
  val access = remember { QuickAccess(prefs) }
@@ -236,9 +236,22 @@ private val sections=listOf(
   storeFavorites(if (key in favorites) favorites - key else listOf(key) + favorites)
  }
  var request by rememberSaveable{mutableStateOf(SITE)}
- var serial by rememberSaveable{mutableIntStateOf(0)}
+ var editAddress by remember { mutableStateOf(false) }
+ var showTabs by remember { mutableStateOf(false) }
+ var pendingTabUrl by remember { mutableStateOf("") }
+ var tabLink by remember { mutableStateOf<String?>(null) }
+ var historyQuery by remember { mutableStateOf("") }
  var currentUrl by rememberSaveable{mutableStateOf(SITE)}
  var currentTitle by rememberSaveable{mutableStateOf("OrthoTrauma")}
+ // After process recreation only the current URL is available in saved instance state.
+ val browserSession=remember(browserModel) {
+  if (browserModel.tabs.current == null && (page == "web" || currentUrl != SITE)) {
+   browserModel.open(currentUrl.takeIf(BrowserPolicy::embedded) ?: SITE, true)
+  }
+  browserModel
+ }
+ val tabs = browserSession.tabs
+ val serial = tabs.activeId
  var progress by remember{mutableIntStateOf(100)}
  var browserError by rememberSaveable { mutableStateOf<String?>(null) }
  var externalLink by remember { mutableStateOf<String?>(null) }
@@ -284,6 +297,7 @@ private val sections=listOf(
  var autoUpdates by remember{mutableStateOf(prefs.getBoolean("updates_enabled",true))}
  var autoJob by remember{mutableStateOf<Job?>(null)}
  val lifecycle=(context as? ComponentActivity)?.lifecycle
+ var resumeCount by remember { mutableIntStateOf(0) }
  var foreground by remember(lifecycle){mutableStateOf(lifecycle?.currentState?.isAtLeast(Lifecycle.State.RESUMED)==true)}
  LaunchedEffect(barMode,foreground,dark) {
   if (foreground) (context as? MainActivity)?.showBars(barMode)
@@ -305,7 +319,7 @@ private val sections=listOf(
      if (browserError == null) browserSession.capture(v)
      v.onPause()
     }
-    Lifecycle.Event.ON_RESUME -> web?.onResume()
+    Lifecycle.Event.ON_RESUME -> { resumeCount++; web?.onResume() }
     else -> Unit
    }
   }
@@ -343,12 +357,58 @@ private val sections=listOf(
   }
  }
 
- fun open(url: String) {
-  if (!BrowserPolicy.embedded(url)) { context.openExternal(url); return }
-  if (page != "web") webOrigin = page
-  browserSession.discard()
-  request=url;currentUrl=url;currentTitle="OrthoTrauma";serial++;page="web"
-  full=false;dockVisible=true;canForward=false;browserError=null;progress=0;keyboard?.hide()
+ fun showTabList() {
+  keyboard?.hide();moreMenu=false
+  if (browserError == null) web?.let(browserSession::update)
+  pendingTabUrl="";showTabs=true
+ }
+ fun parkWeb(save: Boolean) {
+  if (save && browserError == null) web?.let(browserSession::capture)
+  // Ignore callbacks from the old renderer until Compose releases its keyed container.
+  web=null;findInPage=false;webScrolled=false;externalLink=null;tabLink=null
+ }
+ fun displayTab(navigate: Boolean) {
+  val tab=browserSession.tabs.current
+  request=tab?.url ?: SITE;currentUrl=request;currentTitle=tab?.title ?: "OrthoTrauma"
+  full=false;dockVisible=true;canForward=false;browserError=null;progress=if(tab==null)100 else 0
+  keyboard?.hide();moreMenu=false
+  if (tab == null) {
+   if (page=="web") page="browser"
+  } else if (navigate) {
+   if (page!="web") webOrigin=page
+   page="web"
+  }
+ }
+ fun navigateTab(url: String, newTab: Boolean) {
+  if (!BrowserPolicy.embedded(url)) {
+   if (BrowserPolicy.external(url)) externalLink=url else invalidAddress=true
+   return
+  }
+  if (newTab && browserSession.tabs.full) { showTabList();pendingTabUrl=url;return }
+  showTabs=false
+  parkWeb(save=newTab)
+  browserSession.open(url,newTab)
+  displayTab(navigate=true)
+ }
+ fun open(url: String) = navigateTab(url,false)
+ fun selectTab(id: Int) {
+  showTabs=false
+  if (browserSession.tabs.entries.none { it.id==id }) return
+  if (id==browserSession.tabs.activeId && page=="web") return
+  parkWeb(save=true)
+  browserSession.select(id)
+  displayTab(navigate=true)
+ }
+ fun closeTab(id: Int) {
+  val current=browserSession.tabs.activeId==id
+  if (current) parkWeb(save=false)
+  browserSession.close(id)
+  if (current) displayTab(navigate=false)
+  if (browserSession.tabs.current==null) showTabs=false
+ }
+ fun clearTabs() {
+  parkWeb(save=false)
+  browserSession.clear();showTabs=false;displayTab(navigate=false)
  }
  fun retryPage() {
   moreMenu = false
@@ -428,6 +488,7 @@ private val sections=listOf(
    page == "tourniquet" || page == "blocks" -> page = tqOrigin
    page == "duty" && dutyQuery.isNotEmpty() -> { keyboard?.hide(); dutyQuery="" }
    page == "calculators" && directTool == null && calculatorQuery.isNotEmpty() -> { keyboard?.hide(); calculatorQuery="" }
+   page == "history" && historyQuery.isNotEmpty() -> { keyboard?.hide();historyQuery="" }
    page == "history" -> page = "browser"
    page == "articles" && guideQuery.isNotEmpty() -> guideQuery=""
    page == "articles" && selectedGroup.isNotEmpty() -> {selectedGroup="";articlesState.requestScrollToItem(0)}
@@ -468,7 +529,31 @@ private val sections=listOf(
  fun share(){context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,currentTitle+"\n"+currentUrl),null))}
  val typography=remember(fontPercent){OrthoUi.typography(fontPercent)}
  MaterialTheme(colorScheme=colors,typography=typography){
- if (foreground) DutyReminderHost(session, lang)
+ DutyAlarmHost(session, lang, foreground)
+ if (foreground) key(resumeCount) { DutyReminderHost(session, lang) }
+ val requestDownload = rememberBrowserDownload(lang) { context.openExternal(it) }
+ if (page=="web" && editAddress) BrowserAddressDialog(currentUrl,lang,
+  dismiss={ editAddress=false },
+  go={url->
+   editAddress=false
+   val live=web
+   if(live!=null && !rendererLost && BrowserPolicy.embedded(url)){
+    browserError=null;dockVisible=true;progress=0
+    live.loadUrl(url,mapOf("Accept-Language" to if(lang=="uk")"uk,en;q=0.8" else "en,uk;q=0.8"))
+   }else open(url)
+  },external={editAddress=false;externalLink=it})
+ if (showTabs) BrowserTabDialog(tabs, lang, pendingTabUrl, dismiss={showTabs=false},
+  select=::selectTab, close=::closeTab, clear=::clearTabs,
+  open={navigateTab(it,true)}, external={showTabs=false;externalLink=it})
+ if (page=="web") tabLink?.let { target ->
+  AlertDialog(onDismissRequest={tabLink=null},
+   title={Text(t("Посилання","Link"))},
+   text={Text(target, maxLines=5,overflow=TextOverflow.Ellipsis)},
+   confirmButton={TextButton(onClick={tabLink=null;navigateTab(target,true)}){
+    Text(if(tabs.full)t("Керувати вкладками","Manage tabs") else t("Відкрити в новій вкладці","Open in new tab"))
+   }},
+   dismissButton={TextButton(onClick={tabLink=null}){Text(t("Скасувати","Cancel"))}})
+ }
  if (page == "web" && showGestures) {
   AlertDialog(
    onDismissRequest={showGestures=false},
@@ -493,11 +578,10 @@ private val sections=listOf(
    onDismissRequest={clearHistoryDialog=false},
    icon={OrthoIcon(R.drawable.ic_trash,null)},
    title={Text(t("Очистити історію?","Clear history?"))},
-   text={Text(t("Усі записи історії перегляду буде видалено. Закладки залишаться.","All browsing history will be removed. Bookmarks will be kept."))},
+   text={Text(t("Історію буде очищено, а всі вкладки закрито. Закладки залишаться.","All history will be cleared and tabs closed. Bookmarks will be kept."))},
    confirmButton={TextButton(onClick={
     history=emptyList()
-    browserSession.discard()
-    currentUrl=SITE;request=SITE;currentTitle="OrthoTrauma";browserError=null;serial++
+    clearTabs();historyQuery="";webQuery="";pendingTabUrl=""
     prefs.edit { remove("web_history") }
     clearHistoryDialog=false
    }){Text(t("Очистити","Clear"),color=colors.error)}},
@@ -526,8 +610,9 @@ private val sections=listOf(
      val room=maxWidth
      val fontScale=LocalDensity.current.fontScale
      val showBack=webPage && room>=204.dp
-     val showPin=webPage && room>=252.dp
-     val brandSpace=room-104.dp-(if(showBack)48.dp else 0.dp)-(if(showPin)48.dp else 0.dp)
+     val showTabCount=webPage && room>=252.dp
+     val showPin=webPage && room>=300.dp
+     val brandSpace=room-104.dp-(if(showTabCount)48.dp else 0.dp)-(if(showBack)48.dp else 0.dp)-(if(showPin)48.dp else 0.dp)
      val iconOnly=brandSpace < (58 + 100 * fontScale.coerceAtLeast(1f)).dp
      Box(Modifier.widthIn(max=OrthoUi.ContentWidth - OrthoUi.ScreenPadding * 2).fillMaxWidth()
        .height(OrthoUi.TouchTarget),contentAlignment=Alignment.CenterEnd) {
@@ -562,6 +647,7 @@ private val sections=listOf(
          Text(if(lang=="uk")"UA" else "EN",fontSize=minOf(15f,20f/fontScale).sp,fontWeight=FontWeight.Bold,maxLines=1)
         }
         if(showBack)OrthoBack(lang, ::back, embedded = true)
+        if(showTabCount)BrowserTabCounter(tabs.entries.size,lang,::showTabList)
         if(showPin)ChromeIcon(bookmarkIcon,bookmarkLabel,tint=if(favoritePage)accent else colors.onSurface){bookmark()}
         Box {
          ChromeIcon(R.drawable.ic_more,t("Дії","Actions")){moreMenu=true}
@@ -571,6 +657,12 @@ private val sections=listOf(
           if(webPage) {
            Text(currentTitle,Modifier.widthIn(max=264.dp).padding(horizontal=16.dp,vertical=8.dp),
              style=typography.labelLarge,color=colors.primary,maxLines=2,overflow=TextOverflow.Ellipsis)
+           DropdownMenuItem(text={Text(t("Адреса або пошук на сайті","Address or site search"))},
+            leadingIcon={OrthoIcon(R.drawable.ic_search,null)},onClick={moreMenu=false;editAddress=true})
+           DropdownMenuItem(text={Text(t("Вкладки","Tabs")+" · "+tabs.entries.size)},
+            leadingIcon={OrthoIcon(R.drawable.nav_web,null)},onClick=::showTabList)
+           if(!tabs.full && BrowserPolicy.embedded(currentUrl))DropdownMenuItem(text={Text(t("Дублювати вкладку","Duplicate tab"))},
+            leadingIcon={OrthoIcon(R.drawable.ic_copy,null)},onClick={navigateTab(currentUrl,true)})
            if(!showBack)DropdownMenuItem(text={Text(t("Назад","Back"))},leadingIcon={OrthoIcon(R.drawable.ic_back,null)},onClick={moreMenu=false;back()})
            if(!showPin)DropdownMenuItem(text={Text(bookmarkLabel)},leadingIcon={OrthoIcon(bookmarkIcon,null)},onClick={moreMenu=false;bookmark()})
            DropdownMenuItem(text={Text(t("На весь екран","Full screen"))},leadingIcon={OrthoIcon(R.drawable.ic_fullscreen,null)},onClick={moreMenu=false;full=true})
@@ -711,7 +803,7 @@ private val sections=listOf(
    Box(Modifier.fillMaxSize()
      .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
      .then(viewport).imePadding()){
-    if (!rendererLost) AndroidView(modifier=Modifier.fillMaxSize(),factory={ctx->
+    if (!rendererLost) key(serial) { AndroidView(modifier=Modifier.fillMaxSize(),factory={ctx->
      val frame = BrowserFrame(ctx)
      val browserView=runCatching { WebView(ctx) }.getOrNull()
      if(browserView==null) {
@@ -729,11 +821,21 @@ private val sections=listOf(
      val motion=WebDockMotion(resources.displayMetrics.density)
      var articlePage=isReadingPath(currentUrl.toUri().path.orEmpty())
      val pull = BrowserPull()
+     val restoreScroll = BrowserScrollRestore(browserSession.tabs.current)
+     setOnLongClickListener {
+      val hit = hitTestResult
+      val url = hit?.extra
+      if (web===this && hit?.type==WebView.HitTestResult.SRC_ANCHOR_TYPE && url!=null &&
+          BrowserPolicy.embedded(url) && !full && customView==null) {
+       pull.cancel();pullProgress.floatValue=0f;tabLink=url;true
+      } else false
+     }
      val dp = resources.displayMetrics.density
      fun mayPull(v: WebView): Boolean = web === v && !full && customView==null && !moreMenu &&
          !findInPage && browserError==null && progress==100 && !v.canScrollVertically(-1) &&
          v.hitTestResult?.type!=WebView.HitTestResult.EDIT_TEXT_TYPE
      frame.observeMotion = { v, event ->
+      if(event.actionMasked==MotionEvent.ACTION_DOWN)restoreScroll.cancel()
       if(event.pointerCount!=1 || !mayPull(v)) {
        pull.cancel()
       } else {
@@ -829,6 +931,8 @@ private val sections=listOf(
          view.evaluateJavascript(latestClearance.script(),null)
         }
         currentTitle=view.title?.takeIf{it.isNotBlank()}?.take(256)?:url
+        restoreScroll.schedule(view,url)
+        browserSession.update(view)
         history=(listOf(SavedPage(currentTitle,url))+history.filterNot{it.url==url}).take(100)
         prefs.edit { putString("web_history",encodeSaved(history)) }
        }
@@ -867,8 +971,8 @@ private val sections=listOf(
        return true
       }
      }
-     setDownloadListener{url,_,_,_,_->
-      if(web===this && url!=null && url.toUri().scheme=="https" && BrowserPolicy.external(url))externalLink=url
+     setDownloadListener { url, _, name, mime, size ->
+      if (web===this && url!=null) requestDownload(url,name,mime,size)
      }
      webScrolled=false
      web=this
@@ -906,7 +1010,7 @@ private val sections=listOf(
       }
       frame.release(v,rendererLost=false)
      }
-    })
+    }) }
     if(!immersive && browserError==null && progress==100) {
      BrowserPullIndicator(pullProgress,lang,Modifier.align(Alignment.TopCenter).padding(top=if(overlay)top else 0.dp))
     }
@@ -1114,15 +1218,17 @@ private val sections=listOf(
     }
     }
    } else if (page=="browser") {
-    item { DirectoryHeading(t("Браузер","Browser"),lang,::back) }
+    item { DirectoryHeading(t("Браузер","Browser"),lang,::back) {
+     BrowserTabCounter(tabs.entries.size,lang,::showTabList)
+    } }
     item {
      OrthoSearchField(webQuery,{ webQuery=it;invalidAddress=false },t("Пошук на сайті або адреса","Search site or enter URL"),lang,submit=::search)
      if(invalidAddress && webQuery.isNotBlank()) Text(t("Перевірте адресу вебсторінки.","Check the page address."),
        color=colors.error,style=typography.bodySmall)
     }
-    if(serial>0 && browserError==null && (currentUrl!=SITE || currentTitle!="OrthoTrauma")) item {
+    if(tabs.current!=null) item {
      OrthoListRow(R.drawable.ic_history,t("Продовжити перегляд","Continue browsing"),currentTitle) {
-      keyboard?.hide();webOrigin="browser";page="web"
+      selectTab(serial)
      }
     }
     item {
@@ -1177,7 +1283,7 @@ private val sections=listOf(
    }else if(page=="history"){
     item {
      DirectoryHeading(t("Історія","History"),lang,::back) {
-      IconButton(onClick={clearHistoryDialog=true},enabled=history.isNotEmpty()) {
+      IconButton(onClick={clearHistoryDialog=true},enabled=history.isNotEmpty() || tabs.current!=null) {
        OrthoIcon(R.drawable.ic_trash,t("Очистити всю історію","Clear all history"))
       }
      }
@@ -1188,7 +1294,12 @@ private val sections=listOf(
       Text(t("Поки що порожньо","Nothing here yet"),style=typography.titleMedium)
      }
     }
-    items(history,key={it.url},contentType={"history-row"}){s->
+    if(history.isNotEmpty() || historyQuery.isNotEmpty()) item("history-search") {
+     OrthoSearchField(historyQuery,{historyQuery=it},t("Пошук в історії","Search history"),lang)
+    }
+    val matches=history.filter { it.title.contains(historyQuery.trim(),true) || it.url.contains(historyQuery.trim(),true) }
+    if(matches.isEmpty() && history.isNotEmpty())item { Text(t("Збігів немає.","No matches.")) }
+    items(matches,key={it.url},contentType={"history-row"}){s->
      val section=sections.firstOrNull { SITE+it.path==s.url }
      val title=if(section==null)s.title else if(lang=="uk")section.uk else section.en
      OrthoListRow(section?.icon ?: R.drawable.nav_web,title,accessory={

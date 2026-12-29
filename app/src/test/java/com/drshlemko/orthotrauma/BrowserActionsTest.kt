@@ -51,4 +51,16 @@ class BrowserActionsTest {
         listOf("file:///private", "javascript:void(0)", "https://user@example.org/", "https://not valid", "")
             .forEach { assertEquals(it, BrowserInput.Action.INVALID, BrowserInput.resolve(it).action) }
     }
+
+    @Test fun addressFormsAndLocalPathsAreNotSearchTerms() {
+        for (address in listOf("HTTPS://DRSHLEMKO.COM/path", "//www.drshlemko.com/",
+                "drshlemko.com:443/a")) {
+            assertEquals(address, BrowserInput.Action.OPEN, BrowserInput.resolve(address).action)
+        }
+        assertEquals(BrowserInput.Action.CONFIRM_EXTERNAL, BrowserInput.resolve("//example.org/file").action)
+        for (address in listOf("/storage/emulated/0/name.pdf", "data:text/html,test", "file:/name",
+                "C:\\private\\name.pdf", "//", "https:/bad")) {
+            assertEquals(address, BrowserInput.Action.INVALID, BrowserInput.resolve(address).action)
+        }
+    }
 }

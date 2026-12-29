@@ -22,7 +22,7 @@ import java.util.Locale
 private val startFormat = DateTimeFormatter.ofPattern("dd.MM HH:mm:ss", Locale.ROOT)
 private enum class TimerAction { REVIEW, STOP, CLEAR }
 
-/** Displayed by the resumed Activity regardless of which module is visible. No OS alarms. */
+/** Displayed by the resumed Activity regardless of which module is visible, even without notification permission. */
 @Composable
 internal fun DutyReminderHost(session: DutySession, lang: String) {
     val timers = session.timers.toMap()
@@ -78,9 +78,10 @@ internal fun DutyTimerPanel(session: DutySession, lang: String) {
             }) { expanded = !expanded }
         if (expanded) {
             OrthoCard {
-                Text(t("Відлік починається з натискання кнопки. Дані діють лише в цьому сеансі. Нагадування видно лише у відкритому застосунку. Для критичних строків використовуйте окремий будильник.",
-                    "Timing starts when you tap Start. Data lasts only for this session. Reminders appear only in the open app. Use a separate alarm for critical deadlines."),
+                Text(t("Відлік починається з натискання кнопки. Дані діють лише в цьому сеансі. Для критичних строків використовуйте окремий будильник.",
+                    "Timing starts when you tap Start. Data lasts only for this session. Use a separate alarm for critical deadlines."),
                     style = MaterialTheme.typography.bodySmall)
+                DutyAlarmToggle(session, lang)
                 var now by remember { mutableLongStateOf(SystemClock.elapsedRealtime()) }
                 LaunchedEffect(running > 0) {
                     if (running > 0) {

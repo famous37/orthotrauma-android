@@ -65,6 +65,14 @@ internal class DutySession : ViewModel() {
     var checklistId by mutableStateOf<String?>(null)
     var listsOpen by mutableStateOf(false)
     val timers = mutableStateMapOf<DutyEvent, DutyTimer>()
+    var backgroundReminders by mutableStateOf(false)
+    var alarmIssue by mutableStateOf<DutyAlarmIssue?>(null)
+    var alarms: DutyAlarmController? = null
+    override fun onCleared() {
+        alarms?.cancelAll()
+        alarms = null
+        super.onCleared()
+    }
     val entries = mutableStateMapOf<ExamKey, DutyChoice>()
     val history = mutableStateListOf<ExamSnapshot>()
     var reviewIndex by mutableIntStateOf(-1)
@@ -83,6 +91,7 @@ internal class DutySession : ViewModel() {
         side = affected
     }
     fun clear() {
+        alarms?.cancelAll()
         marks.clear()
         checklistId = null
         listsOpen = false

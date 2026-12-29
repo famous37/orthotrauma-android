@@ -44,16 +44,21 @@ internal object BrowserInput {
     enum class Action { OPEN, CONFIRM_EXTERNAL, SEARCH, INVALID }
     data class Result(val action: Action, val value: String)
     private val scheme = Regex("^[a-zA-Z][a-zA-Z0-9+.-]*:(?!\\s)")
-    private val bareDomain = Regex("""^[^/\s]+\.[a-zA-Z]{2,}(?:[:/?#]|$)""")
+    private val bareDomain = Regex("""^[^/:\s]+\.[a-zA-Z]{2,}(?::[0-9]+)?(?:[/?#]|$)""")
 
     fun resolve(raw: String): Result {
         val input = raw.trim()
         if (input.isEmpty() || input.length > 8192 || input.any { it.isISOControl() })
             return Result(Action.INVALID, "")
-        val explicit = scheme.containsMatchIn(input) || input.contains("://")
-        if (!explicit && !bareDomain.containsMatchIn(input) && !input.startsWith("www.", true))
-            return Result(Action.SEARCH, input)
-        val url = if (explicit) input else "https://$input"
+        val url = when {
+            input.startsWith("https://", true) -> "https://" + input.drop(8)
+            input.startsWith("http://", true) -> "http://" + input.drop(7)
+            input.startsWith("//") -> "https:$input"
+            bareDomain.containsMatchIn(input) -> "https://$input"
+            scheme.containsMatchIn(input) || input.contains("://") || input.startsWith("www.", true) ||
+                input.startsWith("/") || input.contains('\\') -> return Result(Action.INVALID, "")
+            else -> return Result(Action.SEARCH, input)
+        }
         return when {
             BrowserPolicy.embedded(url) -> Result(Action.OPEN, url)
             (url.startsWith("https://", true) || url.startsWith("http://", true)) &&

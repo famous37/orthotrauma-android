@@ -1,6 +1,6 @@
 # OrthoTrauma — Privacy Policy / Політика конфіденційності
 
-Effective / Чинна з: 20 December 2026 / 20 грудня 2026 року.
+Development draft / Робоча редакція · 29 December 2026 / 29 грудня 2026 року.
 Developer / Розробник: Dr. Vasyl Shlemko / Д-р Василь Шлемко.
 Android · com.drshlemko.orthotrauma · com.drshlemko.orthotrauma.internal
 Privacy contact / Контакт: drvasylshlemko@gmail.com.
@@ -22,10 +22,16 @@ The internal test APK has separate storage. Its GitHub updater is disabled. Offl
 
 On call. Case timers, checklist marks, neurovascular examination entries and their local timestamps remain in volatile memory for the current case. Starting a new case and confirming the reset clears those entries. Ending the session or closing the application process can discard them. There are no patient identifier fields, server uploads or automatic chart exports. Record the findings separately in the clinical record.
 
+Optional background reminders use Android’s local alarm and notification services. You enable them in Case timers. Where required, Android requests permission to show notifications. The system schedules the time and receives a random identifier, a reminder slot and the language. Notifications contain no patient details. Delivery may be delayed. Starting a new case or switching reminders off cancels pending reminders. If Android ends the process, a pending reminder may instead say that the previous session ended. Cases are not restored after the process ends.
+
+Up to 12 open tabs, their back and forward lists and scroll positions are held in memory. Android may restore the current page address and title when recreating the screen. Closing a tab keeps its entries in the browsing history. Clearing all browsing history also closes all tabs. Bookmarks, WebView cache and cookies are separate. Find in page and history filtering are local.
+
 The fracture atlas runs locally. Favorites keep only the classification identifier. Answers may temporarily survive screen recreation. They are not sent to websites or included in bookmarks.
 
 4. Internet and website content
 Internet access is used to open the author's website, its Blogger-hosted content, AO Surgery Reference and links selected by the user. Requests can disclose IP address, browser/device information, language, requested pages and search terms to website operators and their infrastructure providers. First-party cookies and web storage may be used by websites; third-party cookies are disabled in the embedded WebView. Sites can load third-party resources or use their own analytics, cookies, forms and services. These practices may involve additional data collection and retention under the relevant site's policies. Native calculator entries are not attached to website requests. External links and user-initiated sharing are handled by other apps/services and their privacy policies. Relevant policies: https://policies.google.com/privacy and https://www.aofoundation.org/ (AO's privacy information).
+
+Downloads require your confirmation. For supported public files the app requests the file from its host, checks it in temporary private storage and opens the Android save dialog. Your chosen destination may be a cloud provider. The saved copy remains there until you remove it. Clearing history does not remove downloads. The app asks for confirmation before handing an unsupported download link to an external browser.
 
 5. Updates and distribution
 The GitHub APK can optionally check public GitHub releases, no more than once per 24 hours automatically while in use, or on manual request. Such HTTPS requests can disclose IP address and routine request metadata to GitHub. Automatic checks can be disabled in Settings. GitHub's privacy statement: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement. The Google Play build disables the GitHub updater; Google Play manages distribution and updates under Google's privacy policy.
@@ -53,10 +59,16 @@ OrthoTrauma — освітній і професійний довідник з �
 
 У режимі чергування таймери, позначки в контрольних списках і результати нейроваскулярних оглядів із часом запису залишаються в оперативній пам’яті лише для поточного випадку. Щоб вилучити їх, почніть новий випадок і підтвердьте очищення. Після завершення сеансу чи закриття процесу застосунку записи можуть зникнути. Полів для ідентифікаторів пацієнта, передавання результатів на сервер і автоматичного експорту до медичної картки немає. Окремо внесіть результати огляду в медичну документацію.
 
+Фонові нагадування можна ввімкнути в розділі «Таймери випадку». За потреби Android запитує дозвіл на сповіщення. Система планує час нагадування й отримує випадковий ідентифікатор, номер таймера та мову. Сповіщення не містить даних пацієнта. Можлива затримка. Початок нового випадку або вимкнення фонових нагадувань скасовує попередні сповіщення. Якщо Android завершить процес, може надійти повідомлення про завершення попереднього сеансу. Дані випадку після завершення процесу не відновлюються.
+
+У пам’яті зберігаються до 12 відкритих вкладок, переходи між сторінками та позиції читання. Під час відтворення екрана Android може відновити адресу й назву поточної сторінки. Після закриття вкладки записи в історії залишаються. Очищення всієї історії закриває всі вкладки. Закладки, кеш і файли cookie WebView зберігаються окремо. Пошук на сторінці та в історії відбувається на пристрої.
+
 Атлас переломів працює на пристрої. В обраному зберігається лише ідентифікатор класифікації. Відповіді можуть тимчасово зберігатися під час відновлення екрана. Вони не потрапляють до закладок і не передаються на вебсайти.
 
 4. Інтернет і вебвміст
 Інтернет використовується для відкриття авторського сайту, матеріалів на платформі Blogger, AO Surgery Reference та вибраних користувачем посилань. Запити можуть передавати IP-адресу, відомості про браузер і пристрій, мову, запитані сторінки та пошукові запити операторам сайтів і постачальникам їхньої інфраструктури. Сайти можуть використовувати власні cookies і вебсховище; сторонні cookies у вбудованому WebView вимкнені. Вебсайти можуть завантажувати сторонні ресурси, використовувати власну аналітику, форми та служби, які обробляють і зберігають дані відповідно до їхніх політик. Введені у нативні калькулятори дані не додаються до вебзапитів. Зовнішні посилання та поширення за ініціативою користувача обробляють інші застосунки й служби. Політики: https://policies.google.com/privacy та https://www.aofoundation.org/ (інформація про конфіденційність AO).
+
+Завантаження потребує вашого підтвердження. Для підтримуваних загальнодоступних файлів застосунок надсилає запит до сайту, перевіряє файл у тимчасовому приватному сховищі й відкриває системне вікно збереження. Ви можете вибрати хмарне сховище. Копія залишатиметься там, доки ви її не вилучите. Очищення історії не вилучає завантажених файлів. Перш ніж передати посилання на непідтримуваний файл зовнішньому браузеру, застосунок запитає підтвердження.
 
 5. Оновлення та поширення
 APK із GitHub може перевіряти публічні релізи GitHub автоматично не частіше ніж раз на 24 години під час користування або за ручним запитом. HTTPS-запити можуть передавати GitHub IP-адресу та звичайні метадані запиту. Автоперевірку можна вимкнути в налаштуваннях. Політика GitHub: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement. У збірці Google Play зовнішню перевірку GitHub вимкнено; поширення й оновлення здійснює Google Play відповідно до політики Google.

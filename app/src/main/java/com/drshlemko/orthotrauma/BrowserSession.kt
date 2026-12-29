@@ -1,6 +1,9 @@
 package com.drshlemko.orthotrauma
 
 import android.content.Context
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import android.os.Bundle
 import android.webkit.WebView
 import android.view.MotionEvent
@@ -12,32 +15,69 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.lifecycle.ViewModel
 import kotlin.math.abs
 
-/** A single in-memory history snapshot. No Activity, View, disk or saved-instance parcel. */
+/** Only the visible tab owns a WebView. Background histories are memory-only. */
 internal class BrowserSession : ViewModel() {
-    private var history: Bundle? = null
-    private var serial: Int? = null
+    var tabs by mutableStateOf(BrowserTabs())
+        private set
+    private val histories = mutableMapOf<Int, Bundle>()
 
-    fun discard() { history = null; serial = null }
+    fun open(url: String, newTab: Boolean) {
+        val oldId = tabs.activeId
+        val next = tabs.open(url, newTab)
+        if (next === tabs) return
+        if (!newTab) histories.remove(oldId)
+        tabs = next
+    }
+
+    fun select(id: Int) { tabs = tabs.select(id) }
+    fun close(id: Int) { histories.remove(id); tabs = tabs.close(id) }
+    fun clear() { histories.clear(); tabs = tabs.clear() }
+    fun discard() { histories.remove(tabs.activeId) }
+
+    fun update(view: WebView) {
+        val id = (view.tag as? BrowserLoadState)?.serial ?: return
+        tabs = tabs.update(id, view.url.orEmpty(), view.title, view.scrollY)
+    }
 
     fun capture(view: WebView) {
         val id = (view.tag as? BrowserLoadState)?.serial ?: return
+        if (id != tabs.activeId) return
+        histories.remove(id)
         if (!BrowserPolicy.embedded(view.url.orEmpty())) return
+        update(view)
         val state = Bundle()
         val pages = runCatching { view.saveState(state) }.getOrNull() ?: return
         if (pages.size !in 1..100 || (0 until pages.size).any {
             !BrowserPolicy.embedded(pages.getItemAtIndex(it)?.url.orEmpty())
-        }) {
-            discard()
-            return
-        }
-        history = state
-        serial = id
+        }) return
+        histories[id] = state
     }
 
     fun restore(view: WebView, id: Int): Boolean {
-        val state = history.takeIf { serial == id }
-        discard()
-        return state != null && runCatching { view.restoreState(state) != null }.getOrDefault(false)
+        if (id != tabs.activeId) return false
+        val state = histories.remove(id) ?: return false
+        return runCatching { view.restoreState(state) != null }.getOrDefault(false)
+    }
+}
+
+/** Restore after layout, including slow images. The first touch cancels any deferred scroll. */
+internal class BrowserScrollRestore(private val tab: BrowserTab?) {
+    private var pending = tab != null && tab.scrollY > 0
+    private var posted = false
+
+    fun cancel() { pending = false }
+
+    fun schedule(view: WebView, url: String) {
+        val target = tab ?: return
+        if (!pending || posted || url != target.url) return
+        posted = true
+        fun attempt(remaining: Int) {
+            if (!pending || !view.isAttachedToWindow || view.url != url) return
+            view.scrollTo(0, target.scrollY)
+            if (view.scrollY >= target.scrollY || remaining == 0) cancel()
+            else view.postDelayed({ attempt(remaining - 1) }, 150L)
+        }
+        view.postOnAnimation { attempt(8) }
     }
 }
 
