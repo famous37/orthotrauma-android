@@ -7,6 +7,8 @@ globalThis.RxTools=(t,via)=>{
  const caution=t('Звірте показання, масу тіла, одиниці дози й концентрацію розчину. У новонароджених врахуйте гестаційний та постнатальний вік.','Verify indication, weight, dose units and solution concentration. In neonates account for gestational and postnatal age.');
  const max=['max',t('Максимальна разова доза, мг','Single-dose limit, mg')],conc=['conc',t('Концентрація, мг/мл · необов’язково','Strength, mg/mL · optional')];
  const vol=['final',t('Кінцевий об’єм, мл','Final volume, mL')];
+ const strengths={mg:t('мг/мл','mg/mL'),mcg:t('мкг/мл','mcg/mL'),pct:t('% маса/об’єм','% w/v')};
+ const steps=Object.fromEntries(['0.01','0.02','0.05','0.1','0.2','0.5','1','2','5'].map(n=>[n,t(n.replace('.',','),n)+' '+ml]));
  const show=(x,n)=>x+' '+n;
  const dose=(r,f)=>r.excess?(r.limit==='daily'?
   t('Перевищено добову межу. Звірте призначення та сумарну дозу за добу.','Daily limit exceeded. Recheck the prescription and cumulative daily dose.'):
@@ -199,19 +201,35 @@ globalThis.RxTools=(t,via)=>{
   t('Cockcroft–Gault. Перша доза через 12–24 год лише після гемостазу. Звірте ризик кровотечі, ГІТ, нейроаксіальний катетер і місцеву інструкцію.','Cockcroft–Gault. First dose at 12–24 h only after haemostasis. Check bleeding, HIT, neuraxial catheter timing and local labelling.'),
   [['NHS SPS · Cockcroft–Gault','https://sps.nhs.uk/articles/calculating-kidney-function/'],['Lovenox · §§2.2–2.3','https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5017a927-2a24-4f27-89f9-27c805bf7d59'],['Clexane · CrCl <15','https://www.medicines.org.uk/emc/product/1695/smpc']]],
  ['local',t('Лідокаїн без адреналіну','Plain lidocaine'),
-  t('Межа для одноразової місцевої інфільтрації у здорового дорослого. Лише один анестетик. Не для блокад, ослаблених пацієнтів чи повторного введення.','Single infiltration ceiling for healthy adults using only one local anaesthetic. Excludes blocks, frailty and repeat dosing.'),
-  [kg,['pct',t('Концентрація','Strength'),{'0.5':t('0,5% · 5 мг/мл','0.5% · 5 mg/mL'),'1':t('1% · 10 мг/мл','1% · 10 mg/mL')}],['used',t('Уже введено під час інфільтрації, мг','Already given during infiltration, mg')]],
-  (r,f)=>r.excess?t('Межі досягнуто або перевищено. Зупиніть введення, оцініть токсичність.','Ceiling reached or exceeded. Stop and assess for toxicity.'):
-  t('Верхня межа ','Upper limit ')+show(f(r.limit),unit)+t('. До межі лишилось ','. Remaining margin ')+show(f(r.remaining),unit)+' ≈ '+show(f(r.volume),ml),
-  t('Менше з 4,5 мг/кг та 300 мг. Використовуйте найменшу ефективну дозу.','Lower of 4.5 mg/kg or 300 mg. Use the lowest effective dose.'),
-  [['DailyMed · Lidocaine','https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cffda6fc-7e85-4c48-9623-2551d3552d7d'],['ASRA · LAST checklist','https://asra.com/news-publications/asra-updates/blog-landing/guidelines/2020/11/01/checklist-for-treatment-of-local-anesthetic-systemic-toxicity']]],
+  t('Лише разова місцева інфільтрація у здорового дорослого. Виключіть блокади, повторні дози, підвищений ризик токсичности й інші місцеві анестетики. Звірте інструкцію до препарату.','One infiltration in a healthy adult only. Exclude blocks, repeat dosing, additional toxicity risks and other local anaesthetics. Check the product label.'),
+  [['setting',t('Умови застосування','Clinical setting'),{plain:t('Разова інфільтрація · усі умови виконано','Single infiltration · all criteria met'),mixed:t('Інші анестетики','Other anaesthetics'),other:t('Інша ситуація','Other setting'),unknown:t('Дані неповні','Incomplete data')}],
+   kg,
+   ['priorUnit',t('У чому вказано вже введену кількість лідокаїну?','How is the prior amount of lidocaine recorded?'),{mg:unit,ml05:t('мл 0,5%','mL of 0.5%'),ml1:t('мл 1%','mL of 1%')}],
+   ['used',t('Уже введено за цю інфільтрацію · 0, якщо не вводили','Already given in this infiltration · enter 0 if none')],
+   ['pct',t('Концентрація для перевірки','Strength to check'),{'0.5':t('0,5% · 5 мг/мл','0.5% · 5 mg/mL'),'1':t('1% · 10 мг/мл','1% · 10 mg/mL')}],
+   ['plan',t('Заплянований додатковий об’єм, мл · необов’язково','Proposed additional volume, mL · optional')]],
+  (r,f)=>r.outside?r.outside==='mixed'?
+    t('Токсичні ефекти місцевих анестетиків додаються. Окремі граничні дози не можна підсумовувати. Звірте всі введення з анестезіологом.','Local anaesthetic toxicity is additive. Do not add separate dose ceilings. Review all exposures with the anaesthetist.'):
+    t('Ця форма непридатна. Уточніть анамнез, методику й усі попередні введення.','Outside this tool’s scope. Verify history, technique and all prior exposure.'):
+   r.proposed?t('Не вводьте заплянованого об’єму. Сумарно вийде ','Do not give the proposed volume. The total would be ')+show(f(r.total),unit)+t(' при граничній дозі ',' against a ceiling of ')+show(f(r.limit),unit)+'.':
+   r.excess?t('Межі досягнуто або перевищено. Зупиніть введення, оцініть токсичність.','Ceiling reached or exceeded. Stop and assess for toxicity.'):
+   r.total!=null?t('Введено ','Given ')+show(f(r.given),unit)+t(' + запляновано ',' + proposed ')+show(f(r.increment),unit)+' = '+show(f(r.total),unit)+t('. Верхня межа ','. Ceiling ')+show(f(r.limit),unit)+'.':
+   t('Верхня межа ','Upper limit ')+show(f(r.limit),unit)+t('. До межі лишилось ','. Remaining margin ')+show(f(r.remaining),unit)+' ≈ '+show(f(r.volume),ml),
+  t('Менше з 4,5 мг/кг та 300 мг. Це межа, а не призначення. Токсичність можлива і за нижчої дози. Використовуйте найменшу ефективну дозу.','Lower of 4.5 mg/kg or 300 mg. A ceiling does not establish a safe dose. Toxicity may occur below it. Use the lowest effective dose.'),
+  [['DailyMed · Lidocaine','https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cffda6fc-7e85-4c48-9623-2551d3552d7d'],['DailyMed · §7.1','https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=cfbca641-aeee-4dc8-a340-30c53d3b023b&type=display'],['ASRA · LAST checklist','https://asra.com/news-publications/asra-updates/blog-landing/guidelines/2020/11/01/checklist-for-treatment-of-local-anesthetic-systemic-toxicity']]],
  ['infusion',t('Швидкість інфузії','Infusion rate'),caution,[kg,['rate',t('Призначено, мкг/кг/хв','Prescribed mcg/kg/min')],['stock',t('Загальна кількість препарату, мг','Total amount of drug, mg')],vol],
   (r,f)=>show(f(r.speed),t('мл/год','mL/h')),t('мкг/кг/хв × кг × 60 × мл ÷ (1000 × мг). Звірте межі помпи та концентрацію незалежно.','mcg/kg/min × kg × 60 × mL ÷ (1000 × mg). Check pump limits and concentration independently.'),doseSource],
- ['dilute',t('Розведення розчину','Solution dilution'),t('Тільки для сумісних розчинів із відомою концентрацією. Перевірте розчинник і стабільність.','For compatible solutions of known strength only. Confirm diluent and stability.'),
-  [['stock',t('Вихідна концентрація, мг/мл','Stock, mg/mL')],['target',t('Потрібна концентрація, мг/мл','Target, mg/mL')],vol],
-  (r,f)=>t('Набрати ','Draw ')+show(f(r.draw),ml)+t(' · розчинник ≈ ',' · diluent ≈ ')+show(f(r.diluent),ml),
-  t('C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Для порошку врахувати витіснення.','C₁V₁ = C₂V₂. Make up to final volume. Account for powder displacement.'),
-  [['OpenStax · 3.3','https://openstax.org/books/chemistry-2e/pages/3-3-molarity']]],
+ ['dilute',t('Розведення розчину','Solution dilution'),
+  t('Лише готовий розчин однієї речовини та сумісний розчинник без цієї речовини. Звірте концентрації, стабільність і спосіб приготування. Для відсотків використовуйте лише г на 100 мл.','One dissolved drug and a compatible diluent free of that drug. Verify strengths, stability and preparation instructions. Use percentages only for grams per 100 mL.'),
+  [['solution',t('Розчин готовий і сумісність перевірено?','Liquid solution and compatibility verified?'),{ready:t('Так','Yes'),other:t('Ні або невідомо','No or unknown')}],
+   ['stockUnit',t('Одиниця вихідного розчину','Stock unit'),strengths],['stock',t('Вихідна концентрація','Stock concentration')],
+   ['targetUnit',t('Одиниця кінцевого розчину','Target unit'),strengths],['target',t('Потрібна концентрація','Target concentration')],
+   vol,['step',t('Найменша поділка шприца','Smallest syringe graduation'),steps]],
+  (r,f)=>r.outside?t('Уточніть сумісність та інструкцію. Для розчинення порошку ця форма непридатна.','Check compatibility and instructions. This form does not cover reconstitution of powders.'):
+   r.unmeasurable?t('За такої поділки точно відміряти об’єми неможливо. Не округлюйте. Звірте обладнання та методику з фармацевтом.','These volumes cannot be measured exactly at this graduation. Do not round. Check equipment and technique with pharmacy.'):
+   t('Вихідний розчин ','Stock ')+show(f(r.draw),ml)+t(' · розчинник ≈ ',' · diluent ≈ ')+show(f(r.diluent),ml)+t('. Довести до ','. Make up to ')+show(f(r.final),ml)+'.',
+  t('C₁V₁ = C₂V₂. 1% маса/об’єм = 10 мг/мл. Вказано кінцевий об’єм разом із препаратом. Поділка не гарантує точности вимірювання.','C₁V₁ = C₂V₂. 1% w/v = 10 mg/mL. Final volume includes the drug solution. Graduations do not guarantee measurement accuracy.'),
+  [['Gloucestershire Hospitals NHS · IV calculations','https://www.gloshospitals.nhs.uk/media/documents/IV_Drug_Calculation_Test_practice_papers.pdf#page=2'],['OpenStax · 3.3','https://openstax.org/books/chemistry-2e/pages/3-3-molarity']]],
  ['mme',t('Морфіновий еквівалент','Morphine equivalent'),
   t('Оцінка добової експозиції одного перорального опіоїду в дорослих. Не використовуйте для ротації опіоїдів чи призначення іншого препарату.','Daily exposure for one oral opioid in adults. Never use MME for opioid rotation or to prescribe a replacement.'),
   [['drug',t('Пероральний опіоїд','Oral opioid'),names],['amount',t('Загалом за 24 год, мг','Total in 24 h, mg')]],

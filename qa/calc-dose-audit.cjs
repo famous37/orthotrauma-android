@@ -180,8 +180,8 @@ for(const v of [undefined,null,'','1e2',-1,'14.999',401])assert.equal(e(v),null)
 for(const [v,i] of [[15,24],['29,999',24],[30,12],[75,12]]){
  assert.equal(e(v).amount,76);assert.equal(e(v).interval,i);
 }
-assert.equal(M.compute('local',{kg:80,pct:'2',used:100}),null);
-assert.equal(M.compute('local',{kg:80,pct:'0.5',used:100}).volume,40);
+assert.equal(M.compute('local',{setting:'plain',priorUnit:'mg',kg:80,pct:'2',used:100}),null);
+assert.equal(M.compute('local',{setting:'plain',priorUnit:'mg',kg:80,pct:'0.5',used:100}).volume,40);
 console.log('PASS adult DVT CrCl and percutaneous infiltration concentration limits');
 
 // Optional full sweep of arithmetic in the supported weight domains. Inject

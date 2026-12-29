@@ -192,19 +192,48 @@ globalThis.RxMath=(()=>{
      return {clearance,band:clearance<15?'specialist':clearance<30?'severe':'standard'};
     }
     case 'local':{
-     const max=Math.min(4.5*val('kg',30,200,3),300);
-     const pct=pick('pct',{'0.5':.5,'1':1});
-     const given=val('used',0,5000);
-     // Never display a residual volume from a floating-point subtraction
-     // when the entered quantity exactly equals the decimal limit.
-     const remaining=(Math.round(max*1e6)-Math.round(given*1e6))/1e6;
-     return remaining<=0?{excess:true}:{limit:max,remaining,volume:remaining/(10*pct)};
+     // This label-specific ceiling applies only to plain lidocaine for a single
+     // infiltration. No reset interval or allowance for a second anaesthetic.
+     const context=pick('setting',{plain:'plain',mixed:'mixed',other:'other',unknown:'unknown'});
+     if(context!=='plain')return {outside:context,excess:true};
+     const weight=val('kg',30,200,3);
+     const factor=pick('priorUnit',{mg:1,ml05:5,ml1:10});
+     // Integer millionths of mg. Do not round a nearly exhausted margin up.
+     const limit=Math.min(4500*Math.round(weight*1000),300000000);
+     const prior=Math.round(val('used',0,5000,3)*1e6)*factor;
+     if(prior>=limit)return {excess:true};
+     const strength=pick('pct',{'0.5':5,'1':10});
+     const margin=limit-prior;
+     const given=prior/1e6;
+     const volume=margin/(1e6*strength);
+     const planned=String(v.plan??'').trim();
+     if(!planned)return {limit:limit/1e6,remaining:margin/1e6,volume,given};
+     const increment=Math.round(val('plan',0.001,1000,3)*1000)*strength*1000;
+     const total=prior+increment;
+     const audit={given,increment:increment/1e6,total:total/1e6,limit:limit/1e6};
+     if(total>=limit)return {...audit,excess:true,proposed:true};
+     return {...audit,remaining:(limit-total)/1e6};
     }
     case 'infusion':return {speed:kg()*val('rate')*60*val('final')/(1000*val('stock'))};
     case 'dilute':{
-     const initial=val('stock'),target=val('target'),final=val('final');
+     if(!pick('solution',{ready:true,other:false}))return {outside:true,excess:true};
+     // Express both concentrations in millionths of mg/mL. Limit input precision
+     // so comparisons across units never depend on binary floating point.
+     function strength(key){
+      const [max,places,factor]=pick(key+'Unit',{mg:[1000,6,1],mcg:[1000000,3,0.001],pct:[100,6,10]});
+      const reading=val(key,10**(-places),max,places);
+      return Math.round(reading*1e6*factor);
+     }
+     const initial=strength('stock'),target=strength('target');
      if(target>=initial)reject('target','dilution');
-     return {draw:target*final/initial,diluent:final*(1-target/initial)};
+     const final=Math.round(val('final',0.01,10000,2)*100);
+     const step=pick('step',{'0.01':1,'0.02':2,'0.05':5,'0.1':10,'0.2':20,'0.5':50,'1':100,'2':200,'5':500});
+     // Products <= 10^15, exactly representable. Do not suggest rounding
+     // an unmeasurable withdrawal to the nearest syringe graduation.
+     const numerator=target*final;
+     if(numerator%(initial*step)!==0||final%step!==0)return {unmeasurable:true,excess:true};
+     const draw=numerator/initial;
+     return {draw:draw/100,diluent:(final-draw)/100,final:final/100,stockMg:initial/1e6,targetMg:target/1e6,mass:numerator/1e8};
     }
     case 'mme':return {mme:val('amount')*pick('drug',opioids)};
     case 'redose':{

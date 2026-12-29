@@ -50,7 +50,9 @@ globalThis.MedicationReader=(()=>{
    field.name=key;
    if(select){
     field.append(new Option(t('Оберіть','Select'),''));
-    Object.entries(options).forEach(([value,name])=>field.append(new Option(name,value)));
+    const choices=Object.entries(options);
+    if(key==='step'||key==='pct')choices.sort(([a],[b])=>Number(a)-Number(b));
+    choices.forEach(([value,name])=>field.append(new Option(name,value)));
    }else{
     field.type=options==='time'?'time':'text';
     if(!options)field.inputMode=['age','day','parts'].includes(key)?'numeric':'decimal';
@@ -389,8 +391,12 @@ globalThis.MedicationReader=(()=>{
        t('Межа за раз ','Per-dose limit ')+n('max')+' '+unit+
         (key==='daily'?t(' · за добу ',' · daily ')+n('dayMax')+' '+unit:''),
        r.volume?t('Концентрація ','Strength ')+n('conc')+' '+unit+'/'+ml:'']:
-     key==='dilute'?[n('stock')+' → '+n('target')+' '+mg+'/'+ml,t('Кінцевий об’єм ','Final volume ')+n('final')+' '+ml]:
-     key==='local'?[n('pct')+'% · '+f(10*M.num(v.pct))+' '+mg+'/'+ml,t('Уже введено ','Already given ')+n('used')+' '+mg]:
+     key==='dilute'?[f(r.stockMg)+' → '+f(r.targetMg)+' '+mg+'/'+ml,
+      t('Кінцевий об’єм ','Final volume ')+f(r.final)+' '+ml+' · '+t('поділка ','graduation ')+n('step')+' '+ml,
+      t('Усього препарату ','Total drug ')+(r.mass<1?f(r.mass*1000)+' '+t('мкг','mcg'):f(r.mass)+' '+mg)]:
+     key==='local'?[n('kg')+' '+kg+' · '+n('pct')+'% · '+f(10*M.num(v.pct))+' '+mg+'/'+ml,
+      t('Уже введено ','Already given ')+(v.priorUnit==='mg'?'':n('used')+' '+ml+' × '+(v.priorUnit==='ml05'?5:10)+' '+mg+'/'+ml+' = ')+f(r.given)+' '+mg,
+      r.increment!=null?t('Запляновано ','Proposed ')+n('plan')+' '+ml:'']:
      key==='renal'?[n('age')+t(' р. · ',' yr · ')+(v.sex==='m'?t('чоловік','male'):t('жінка','female'))+' · '+n('kg')+' '+kg,
       t('Креатинін ','Creatinine ')+n('cr')+' '+(v.unit==='mg'?t('мг/дл','mg/dL'):t('мкмоль/л','µmol/L'))]:
      key==='iv-iron'?[n('kg')+' '+kg+' · Hb '+n('hb')+t(' г/л',' g/L'),
@@ -406,6 +412,25 @@ globalThis.MedicationReader=(()=>{
    fields.forEach(field=>grid.append(grading?rxChoices(...field):input(...field)));
    const result=E('output');result.setAttribute('aria-live','polite');
    const form=E('form');form.autocomplete='off';
+   // Never reinterpret a previous entry in a new unit or a different clinical setting.
+   const dependent=key==='local'?{setting:['kg','priorUnit','used','pct','plan'],priorUnit:['used'],pct:['plan']}:
+    key==='dilute'?{solution:['stockUnit','stock','targetUnit','target','final','step'],stockUnit:['stock'],targetUnit:['target']}:null;
+   const syncUnits=()=>{
+    if(!dependent)return;
+    const get=name=>form.elements.namedItem(name);
+    const context=key==='local'?get('setting'):get('solution');
+    const outside=context.value!==''&&context.value!==(key==='local'?'plain':'ready');
+    for(const [field,label] of fields){
+     const el=get(field);
+     if(el===context)continue;
+     el.closest('label').hidden=el.disabled=outside;
+     const source={used:'priorUnit',stock:'stockUnit',target:'targetUnit'}[field];
+     if(source){
+      const choice=get(source);
+      el.closest('label').firstChild.textContent=label+(choice.value?' · '+choice.selectedOptions[0].textContent:'');
+     }
+    }
+   };
    const trip=key==='trip-cast',iron=key==='iv-iron';
    const tracker=E('div',null,'rx-tracker'),meter=E('progress'),summary=E('span');
    const progress=()=>{
@@ -437,6 +462,10 @@ globalThis.MedicationReader=(()=>{
     }
    };
    form.oninput=e=>{
+    if(dependent&&Object.prototype.hasOwnProperty.call(dependent,e.target.name)){
+     for(const field of dependent[e.target.name])form.elements.namedItem(field).value='';
+     syncUnits();
+    }
     if(trip&&e.target.name==='setting')grid.querySelectorAll('fieldset:not(:first-child) input:checked').forEach(el=>{el.checked=false});
     if(iron&&e.target.name!=='course')form.elements.namedItem('course').value='';
     progress();resetState();
@@ -478,7 +507,7 @@ globalThis.MedicationReader=(()=>{
      if(manual)result.prepend(E('small',t('За введеними даними · ','From entered values · ')+manual.name));
      review(v,r);
     }
-    if(r&&key==='local'&&r.excess)result.append(go(t('Підозра на системну токсичність · LAST','Suspected systemic toxicity · LAST'),'p/last','rx-return-drug'));
+    if(r&&key==='local'&&r.excess&&!r.proposed&&!r.outside)result.append(go(t('Підозра на системну токсичність · LAST','Suspected systemic toxicity · LAST'),'p/last','rx-return-drug'));
     if(r&&iron&&!r.outside){
      const product=r.fc?'ferric-carboxymaltose':'ferric-derisomaltose';
      result.append(go(t('Перевірити форму та обмеження','Review formulation and limits'),'d/'+product+'/iv-iron','rx-return-drug'));
@@ -486,7 +515,7 @@ globalThis.MedicationReader=(()=>{
     if(!grading||r)result.scrollIntoView({block:'nearest'});
    };
    const run=E('button',risk?t('Оцінити','Get score'):grading?t('Оцінити','Grade infection'):t('Розрахувати','Calculate'),'rx-primary');run.type='submit';
-   const clear=btn(t('Очистити','Clear'),()=>{form.reset();progress();resetState()});
+   const clear=btn(t('Очистити','Clear'),()=>{form.reset();syncUnits();progress();resetState()});
    add(form,grid,add(E('div',null,'rx-line'),run,clear),result,readback);
    if(manual){
     form.prepend(muted(t('Введіть призначену дозу й перевірені межі. Відповідність схемі автоматично не перевіряється.','Enter the prescribed rate and verified limits. The tool does not validate these against the regimen.')));

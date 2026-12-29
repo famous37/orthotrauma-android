@@ -76,6 +76,6 @@ for(let wt=1000;wt<=25000;wt++){
 assert.equal(lidocaineLeft(25,0),75);
 assert.equal(lidocaineLeft(25,20.1),54);
 assert.equal(lidocaineLeft(70,0),200);
-assert.equal(RxMath.compute('local',{kg:70,used:0,pct:1}).limit,300);
-assert.equal(RxMath.compute('local',{kg:70,used:0,pct:2}),null);
+assert.equal(RxMath.compute('local',{setting:'plain',priorUnit:'mg',kg:70,used:0,pct:1}).limit,300);
+assert.equal(RxMath.compute('local',{setting:'plain',priorUnit:'mg',kg:70,used:0,pct:2}),null);
 console.log('PASS',cases,'exact ceiling checks and separate infiltration limits');

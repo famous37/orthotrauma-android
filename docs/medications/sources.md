@@ -893,11 +893,12 @@ Cockcroft–Gault. Перша доза через 12–24 год лише піс
 
 ### Лідокаїн без адреналіну / Plain lidocaine
 
-Межа для одноразової місцевої інфільтрації у здорового дорослого. Лише один анестетик. Не для блокад, ослаблених пацієнтів чи повторного введення.<br>Single infiltration ceiling for healthy adults using only one local anaesthetic. Excludes blocks, frailty and repeat dosing.
+Лише разова місцева інфільтрація у здорового дорослого. Виключіть блокади, повторні дози, підвищений ризик токсичности й інші місцеві анестетики. Звірте інструкцію до препарату.<br>One infiltration in a healthy adult only. Exclude blocks, repeat dosing, additional toxicity risks and other local anaesthetics. Check the product label.
 
-Менше з 4,5 мг/кг та 300 мг. Використовуйте найменшу ефективну дозу.<br>Lower of 4.5 mg/kg or 300 mg. Use the lowest effective dose.
+Менше з 4,5 мг/кг та 300 мг. Це межа, а не призначення. Токсичність можлива і за нижчої дози. Використовуйте найменшу ефективну дозу.<br>Lower of 4.5 mg/kg or 300 mg. A ceiling does not establish a safe dose. Toxicity may occur below it. Use the lowest effective dose.
 
 - [DailyMed · Lidocaine](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cffda6fc-7e85-4c48-9623-2551d3552d7d>)
+- [DailyMed · §7.1](<https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=cfbca641-aeee-4dc8-a340-30c53d3b023b&type=display>)
 - [ASRA · LAST checklist](<https://asra.com/news-publications/asra-updates/blog-landing/guidelines/2020/11/01/checklist-for-treatment-of-local-anesthetic-systemic-toxicity>)
 
 ### Швидкість інфузії / Infusion rate
@@ -910,10 +911,11 @@ Cockcroft–Gault. Перша доза через 12–24 год лише піс
 
 ### Розведення розчину / Solution dilution
 
-Тільки для сумісних розчинів із відомою концентрацією. Перевірте розчинник і стабільність.<br>For compatible solutions of known strength only. Confirm diluent and stability.
+Лише готовий розчин однієї речовини та сумісний розчинник без цієї речовини. Звірте концентрації, стабільність і спосіб приготування. Для відсотків використовуйте лише г на 100 мл.<br>One dissolved drug and a compatible diluent free of that drug. Verify strengths, stability and preparation instructions. Use percentages only for grams per 100 mL.
 
-C₁V₁ = C₂V₂. Довести до кінцевого об’єму. Для порошку врахувати витіснення.<br>C₁V₁ = C₂V₂. Make up to final volume. Account for powder displacement.
+C₁V₁ = C₂V₂. 1% маса/об’єм = 10 мг/мл. Вказано кінцевий об’єм разом із препаратом. Поділка не гарантує точности вимірювання.<br>C₁V₁ = C₂V₂. 1% w/v = 10 mg/mL. Final volume includes the drug solution. Graduations do not guarantee measurement accuracy.
 
+- [Gloucestershire Hospitals NHS · IV calculations](<https://www.gloshospitals.nhs.uk/media/documents/IV_Drug_Calculation_Test_practice_papers.pdf#page=2>)
 - [OpenStax · 3.3](<https://openstax.org/books/chemistry-2e/pages/3-3-molarity>)
 
 ### Морфіновий еквівалент / Morphine equivalent

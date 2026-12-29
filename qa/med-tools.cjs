@@ -6,7 +6,7 @@ const {pathToFileURL} = require('node:url');
 const {chromium} = require('playwright-core');
 require('../app/src/main/assets/meds/math.js');
 const {compute} = RxMath;
-assert.deepEqual(compute('local',{kg:'30.3',pct:'1',used:'136.35'}),{excess:true});
+assert.deepEqual(compute('local',{setting:'plain',priorUnit:'mg',kg:'30.3',pct:'1',used:'136.35'}),{excess:true});
 assert.equal(compute('single',{kg:'1.001',rate:'0.000001',max:'0.000001'}).limit,'single');
 assert.equal(compute('daily',{kg:'30',rate:'15',max:'150',parts:3,dayMax:'449'}).limit,'daily');
 assert.equal(compute('daily',{kg:'30',rate:'15',max:'149',parts:3,dayMax:'450'}).limit,'single');
@@ -113,9 +113,9 @@ assert.equal(compute('renal',{age:21,kg:54,unit:'umol',sex:'m',cr:'525.980001'})
     put(form,{stock:'0000000000000049'});
     form.requestSubmit();
     check(node('[aria-invalid]')?.name==='stock'&&!node('output').textContent,'silent paste truncation');
-    run('dilute',{stock:10,target:11,final:20});
+    run('dilute',{solution:'ready',stockUnit:'mg',targetUnit:'mg',step:'0.1',stock:10,target:11,final:20});
     check(node('[aria-invalid]')?.name==='target','dilution strength');
-    run('local',{kg:'30.3',pct:'1',used:'136.35'});
+    run('local',{setting:'plain',priorUnit:'mg',kg:'30.3',pct:'1',used:'136.35'});
     check(node('output a[href="#meds/p/last"]')&&!node('.rx-check').textContent,'LAST referral');
     for(const [key,values,reset,field] of [
      ['renal',{age:21,sex:'m',kg:54,unit:'umol',cr:'262.990001'},{unit:'mg'},'cr'],
