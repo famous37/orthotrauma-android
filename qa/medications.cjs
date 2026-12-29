@@ -158,7 +158,7 @@ assert.equal(compute('renal',{age:80,sex:'m',kg:60,unit:'umol',cr:120}).clearanc
 assert.equal(compute('renal',{age:80,sex:'f',kg:50,unit:'mg',cr:2}).band,'severe');
 assert.equal(compute('local',{setting:'plain',priorUnit:'mg',kg:80,pct:1,used:100}).volume,20);
 assert.ok(compute('local',{setting:'plain',priorUnit:'mg',kg:80,pct:1,used:301}).excess);
-assert.equal(compute('infusion',{kg:60,rate:.05,final:50,stock:4}).speed,2.25);
+assert.equal(compute('infusion',{doseUnit:'mcgMin',stockUnit:'mg',kg:60,rate:.05,final:50,stock:4}).speed,2.25);
 assert.deepEqual(compute('dilute',{solution:'ready',stockUnit:'mg',targetUnit:'mg',step:'0.1',stock:10,target:2,final:50}),{draw:10,diluent:40,final:50,stockMg:10,targetMg:2,mass:100});
 assert.equal(compute('mme',{drug:'oxycodone',amount:20}).mme,30);
 assert.deepEqual(compute('redose',{drug:'cefazolin',start:'21:40'}),{clock:'01:40',day:1,interval:4});

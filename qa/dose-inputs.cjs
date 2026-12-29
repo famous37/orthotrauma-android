@@ -29,7 +29,7 @@ const assert=require('node:assert/strict');
     ['daily',{kg:20,rate:45,parts:3,max:500,dayMax:900},[300,900]],
     ['renal',{age:80,sex:'f',kg:50,unit:'mg',cr:2},[17.708333,15,30,30,24]],
     ['local',{setting:'plain',priorUnit:'mg',kg:80,pct:1,used:100},[300,200,20]],
-    ['infusion',{kg:60,rate:'0,05',stock:4,final:50},[2.25]],
+    ['infusion',{doseUnit:'mcgMin',stockUnit:'mg',kg:60,rate:'0,05',stock:4,final:50},[2.25]],
     ['dilute',{solution:'ready',stockUnit:'mg',targetUnit:'mg',step:'0.1',stock:10,target:2,final:50},[10,40,50]],
     ['mme',{drug:'oxycodone',amount:20},[30]],
     ['redose',{drug:'cefazolin',start:'21:40'},[1,40,4]],

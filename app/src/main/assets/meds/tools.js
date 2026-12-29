@@ -217,8 +217,22 @@ globalThis.RxTools=(t,via)=>{
    t('Верхня межа ','Upper limit ')+show(f(r.limit),unit)+t('. До межі лишилось ','. Remaining margin ')+show(f(r.remaining),unit)+' ≈ '+show(f(r.volume),ml),
   t('Менше з 4,5 мг/кг та 300 мг. Це межа, а не призначення. Токсичність можлива і за нижчої дози. Використовуйте найменшу ефективну дозу.','Lower of 4.5 mg/kg or 300 mg. A ceiling does not establish a safe dose. Toxicity may occur below it. Use the lowest effective dose.'),
   [['DailyMed · Lidocaine','https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cffda6fc-7e85-4c48-9623-2551d3552d7d'],['DailyMed · §7.1','https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=cfbca641-aeee-4dc8-a340-30c53d3b023b&type=display'],['ASRA · LAST checklist','https://asra.com/news-publications/asra-updates/blog-landing/guidelines/2020/11/01/checklist-for-treatment-of-local-anesthetic-systemic-toxicity']]],
- ['infusion',t('Швидкість інфузії','Infusion rate'),caution,[kg,['rate',t('Призначено, мкг/кг/хв','Prescribed mcg/kg/min')],['stock',t('Загальна кількість препарату, мг','Total amount of drug, mg')],vol],
-  (r,f)=>show(f(r.speed),t('мл/год','mL/h')),t('мкг/кг/хв × кг × 60 × мл ÷ (1000 × мг). Звірте межі помпи та концентрацію незалежно.','mcg/kg/min × kg × 60 × mL ÷ (1000 × mg). Check pump limits and concentration independently.'),doseSource],
+ ['infusion',t('Швидкість інфузії','Infusion rate'),
+  t('Для безперервної інфузії за масою. Звірте призначення, загальну кількість препарату в готовому розчині й кінцевий об’єм. Перевірте межі помпи та схему окремо.',
+   'Continuous weight-based infusion. Verify the prescription, total drug in the prepared solution and final volume. Check the pump limits and regimen separately.'),
+  [kg,['doseUnit',t('Одиниці дози','Dose units'),{mcgMin:t('мкг/кг/хв','mcg/kg/min'),mcgHour:t('мкг/кг/год','mcg/kg/h'),mgHour:t('мг/кг/год','mg/kg/h')}],
+   ['rate',t('Призначена доза','Prescribed dose')],['maxRate',t('Гранична доза · необов’язково','Dose limit · optional')],
+   ['stockUnit',t('Одиниця маси препарату','Drug mass unit'),{mg:unit,mcg:t('мкг','mcg')}],
+   ['stock',t('Усього препарату','Total drug')],vol,
+   ['pump',t('Для звірки · помпа, мл/год · необов’язково','Cross-check pump setting, mL/h · optional')]],
+  (r,f)=>r.limit==='rate'?t('Призначена доза перевищує вказану межу. Перевірте призначення та одиниці.','Prescribed dose exceeds the entered limit. Verify prescription and units.'):
+   r.limit==='range'?t('Швидкість поза числовими межами форми. Звірте числа й одиниці.','Rate outside numeric input range. Check values and units.'):
+   r.limit==='unsupported'?t('Точна звірка на цьому пристрої недоступна.','Exact comparison unavailable on this device.'):
+   r.limit==='pump'?(r.higher?t('Вища швидкість помпи. ','Pump setting is higher. '):t('Нижча швидкість помпи. ','Pump setting is lower. '))+
+    t('Немає точного збігу. Звірте концентрацію, одиниці, призначення й точність помпи.','No exact match. Check concentration, units, prescription and pump precision.'):
+    show(f(r.speed),t('мл/год','mL/h'))+(r.checked?t(' · точний збіг із введеним значенням',' · exact match to entered setting'):t(' · розрахункове значення',' · calculated rate')),
+  t('Доза за годину ÷ концентрація. Для мкг/кг/хв помножте на 60, для мг/кг/год переведіть мг у мкг. Перевірка помпи порівнює значення до округлення.',
+   'Hourly drug amount divided by concentration. Multiply mcg/kg/min by 60, or convert mg/kg/h to mcg/kg/h. The pump check compares values before rounding.'),doseSource],
  ['dilute',t('Розведення розчину','Solution dilution'),
   t('Лише готовий розчин однієї речовини та сумісний розчинник без цієї речовини. Звірте концентрації, стабільність і спосіб приготування. Для відсотків використовуйте лише г на 100 мл.','One dissolved drug and a compatible diluent free of that drug. Verify strengths, stability and preparation instructions. Use percentages only for grams per 100 mL.'),
   [['solution',t('Розчин готовий і сумісність перевірено?','Liquid solution and compatibility verified?'),{ready:t('Так','Yes'),other:t('Ні або невідомо','No or unknown')}],

@@ -108,7 +108,7 @@ assert.equal(compute('renal',{age:21,kg:54,unit:'umol',sex:'m',cr:'525.980001'})
      const form=node('form');
      put(form,values);form.requestSubmit();fit(key);return form;
     };
-    let form=run('infusion',{kg:60,rate:'0,05',stock:4,final:50});
+    let form=run('infusion',{doseUnit:'mcgMin',stockUnit:'mg',kg:60,rate:'0,05',stock:4,final:50});
     check(/^2[,.]25 /.test(node('output').textContent)&&node('.rx-check').textContent.includes(uk?'80 мкг/мл':'80 mcg/mL'),'infusion mass units');
     put(form,{stock:'0000000000000049'});
     form.requestSubmit();

@@ -266,6 +266,30 @@ globalThis.RxCaseView=({active,save,M,t,L,f,E,add,btn,go,back,h1,h2,block,muted,
    return {allergies,medicines};
   };
  }
+ function guard(key,v,r){
+  if(!active||r.excess)return '';
+  const adult=active.scale==='years'&&Number(active.age)>=18;
+  if(!adult&&['renal','local','iv-iron'].includes(key))return t('Ця форма призначена для дорослих. Перевірте вік у випадку.',
+   'This form is for adults. Review the age in this case.');
+  if(adult&&key==='daily')return t('Ця форма призначена для дітей. Перевірте вік у випадку.',
+   'This form is for children. Review the age in this case.');
+  if(['renal','local','iv-iron'].includes(key)&&M.num(v.kg)!==M.num(active.kg))return t(
+   'Введена маса відрізняється від випадку. Звірте дані перед розрахунком.','Weight differs from the case. Verify the entries before calculation.');
+  const drug=key==='local'?'lidocaine':key==='renal'?'enoxaparin':key==='iv-iron'?
+   (v.product==='fc'?'ferric-carboxymaltose':'ferric-derisomaltose'):null;
+  if(!drug)return '';
+  const {medicines,allergies,renal}=active;
+  const ids=medicines.ids.includes(drug)?medicines.ids:[...medicines.ids,drug];
+  const issue=RxReview.check(ids,allergies.ids).find(w=>w.ids.includes(drug)&&
+   (w.kind==='allergy'||w.kind==='duplicate'||w.code==='local-anaesthetics'));
+  if(issue)return L(issue.text);
+  if(key==='renal'&&(renal.status!=='estimated'||M.num(v.age)!==M.num(active.age)||
+     v.sex!==renal.sex||r.clearance!==renal.clearance))return t(
+    'Потрібна відповідність підтвердженій оцінці CrCl у випадку. Звірте стан нирок, вік, стать, креатинін і одиниці.',
+    'This tool requires a matching case CrCl. Verify renal status, age, sex, creatinine and units.');
+  if(key==='iv-iron'&&renal.status==='dialysis')return t('Ця форма не застосовується під час діялізу.','This tool does not cover dialysis.');
+  return '';
+ }
  function editor(){
   const cancel=back('',t('Медикаменти','Medications'));
   const finish=data=>{
@@ -339,5 +363,5 @@ globalThis.RxCaseView=({active,save,M,t,L,f,E,add,btn,go,back,h1,h2,block,muted,
    muted(t('Дані залишаються в пам’яті цього розділу. Завершіть випадок перед зміною пацієнта. Вихід із розділу або перезавантаження очищає дані.','Data stay in memory in this section. End the case before switching patients. Leaving this section or reloading clears the data.')));
   update();
  }
- return {banner,editor,weight,describe,renalCard,review};
+ return {banner,editor,weight,describe,renalCard,review,guard};
 };

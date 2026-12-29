@@ -431,6 +431,8 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
    return failures;
   },lang);
   assert.deepEqual(faults,[]);
+  await l('[name=doseUnit]').selectOption('mcgMin');
+  await l('[name=stockUnit]').selectOption('mg');
   for(const [key,value] of Object.entries({kg:'60',rate:'0.05',stock:'4',final:'50'}))await l('[name='+key+']').fill(value);
   await l('.rx-primary').tap();
   assert.match(await l('.rx output').textContent(),/^2[,.]25 /);

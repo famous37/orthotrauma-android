@@ -214,7 +214,31 @@ globalThis.RxMath=(()=>{
      if(total>=limit)return {...audit,excess:true,proposed:true};
      return {...audit,remaining:(limit-total)/1e6};
     }
-    case 'infusion':return {speed:kg()*val('rate')*60*val('final')/(1000*val('stock'))};
+    case 'infusion':{
+     const weight=kg();
+     // First convert to mcg/kg/hour. No preset dose or pump setting.
+     const timeFactor=pick('doseUnit',{mcgMin:60,mcgHour:1,mgHour:1000});
+     const rate=val('rate');
+     const maxRate=String(v.maxRate??'').trim()?val('maxRate'):null;
+     if(maxRate!=null&&rate>maxRate)return {excess:true,limit:'rate'};
+     const massFactor=pick('stockUnit',{mg:1000,mcg:1});
+     const stock=val('stock'),volume=val('final',.001,10000,3);
+     const pump=String(v.pump??'').trim()?val('pump'):null;
+     const concentration=stock*massFactor/volume;
+     const speed=weight*rate*timeFactor/concentration;
+     if(pump!=null){
+      // Compare exact decimal products, never the rendered (rounded) speed.
+      // Unsupported WebViews cannot confirm the setting.
+      if(typeof BigInt!=='function')return {excess:true,limit:'unsupported'};
+      const scaled=(value,scale)=>BigInt(Math.round(value*scale));
+      const prescribed=scaled(weight,1000)*scaled(rate,1e6)*BigInt(timeFactor)*scaled(volume,1000);
+      const programmed=scaled(pump,1e6)*scaled(stock,1e6)*BigInt(massFactor);
+      if(programmed!==prescribed)return {excess:true,limit:'pump',higher:programmed>prescribed};
+     }
+     // Enforce the same technical range for a computed and an entered rate.
+     if(pump==null&&(speed<1e-6||speed>1e6))return {excess:true,limit:'range'};
+     return {speed:pump??speed,concentration,maxRate,checked:pump!=null};
+    }
     case 'dilute':{
      if(!pick('solution',{ready:true,other:false}))return {outside:true,excess:true};
      // Express both concentrations in millionths of mg/mL. Limit input precision

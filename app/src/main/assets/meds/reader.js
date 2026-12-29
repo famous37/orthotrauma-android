@@ -397,9 +397,12 @@ globalThis.MedicationReader=(()=>{
    };
    const review=(v,r)=>{
     const n=k=>f(M.num(v[k]));
+    const chosen=k=>form.elements.namedItem(k).selectedOptions[0].textContent;
     const text=key==='infusion'?
-     [n('kg')+' '+kg+' × '+n('rate')+t(' мкг/кг/хв',' mcg/kg/min'),
-      n('stock')+' '+mg+' / '+n('final')+' '+ml+' ≈ '+f(M.num(v.stock)*1000/M.num(v.final))+t(' мкг/мл',' mcg/mL')]:
+     [n('kg')+' '+kg+' × '+n('rate')+' '+chosen('doseUnit'),
+      n('stock')+' '+chosen('stockUnit')+' / '+n('final')+' '+ml+' ≈ '+f(r.concentration)+t(' мкг/мл',' mcg/mL'),
+      r.maxRate==null?t('Граничну дозу не перевірено.','Dose limit not checked.'):t('Вказана межа ','Entered limit ')+n('maxRate')+' '+chosen('doseUnit'),
+      r.checked?'':t('Налаштування помпи не звірено. Не округлюйте автоматично.','Pump setting not checked. Do not round automatically.')]:
      key==='single'||key==='daily'?
       [n('kg')+' '+kg+' × '+n('rate')+' '+unit+'/'+kg+(key==='daily'?t('/добу ÷ ','/day ÷ ')+n('parts'):''),
        t('Межа за раз ','Per-dose limit ')+n('max')+' '+unit+
@@ -417,6 +420,10 @@ globalThis.MedicationReader=(()=>{
       r.fc?t('Лише Феринжект, 50 мг Fe/мл','Ferinject only, 50 mg Fe/mL'):t('Лише Монофер, 100 мг Fe/мл','Monofer only, 100 mg Fe/mL')]:
      null;
     if(text){
+     if(active&&['single','daily','infusion'].includes(key)&&M.num(v.kg)!==M.num(active.kg)){
+      readback.append(warn(t('Розрахункова маса відрізняється від маси у випадку. Перевірте підставу для цієї різниці.',
+       'Dosing weight differs from case weight. Verify the reason for the difference.')));
+     }
      readback.append(E('strong',t('Звірте дані','Cross-check')));
      for(const line of text)if(line)readback.append(E('div',line));
     }
@@ -428,17 +435,18 @@ globalThis.MedicationReader=(()=>{
    const form=E('form');form.autocomplete='off';
    // Never reinterpret a previous entry in a new unit or a different clinical setting.
    const dependent=key==='local'?{setting:['kg','priorUnit','used','pct','plan'],priorUnit:['used'],pct:['plan']}:
+    key==='infusion'?{doseUnit:['rate','maxRate','pump'],stockUnit:['stock','pump']}:
     key==='dilute'?{solution:['stockUnit','stock','targetUnit','target','final','step'],stockUnit:['stock'],targetUnit:['target']}:null;
    const syncUnits=()=>{
     if(!dependent)return;
     const get=name=>form.elements.namedItem(name);
     const context=key==='local'?get('setting'):get('solution');
-    const outside=context.value!==''&&context.value!==(key==='local'?'plain':'ready');
+    const outside=!!context&&context.value!==''&&context.value!==(key==='local'?'plain':'ready');
     for(const [field,label] of fields){
      const el=get(field);
      if(el===context)continue;
      el.closest('label').hidden=el.disabled=outside;
-     const source={used:'priorUnit',stock:'stockUnit',target:'targetUnit'}[field];
+     const source={used:'priorUnit',stock:'stockUnit',target:'targetUnit',rate:'doseUnit',maxRate:'doseUnit'}[field];
      if(source){
       const choice=get(source);
       el.closest('label').firstChild.textContent=label+(choice.value?' · '+choice.selectedOptions[0].textContent:'');
@@ -494,6 +502,15 @@ globalThis.MedicationReader=(()=>{
     resetState();
     let issue;
     const r=M.compute(key,v,field=>{issue=field});
+    if(r&&active){
+     const warning=profile.guard(key,v,r);
+     if(warning){
+      result.className='rx-error';
+      result.replaceChildren(E('span',warning),go(t('Переглянути випадок','Review case'),'case','rx-return-drug'));
+      result.scrollIntoView({block:'nearest'});
+      return;
+     }
+    }
     if(!grading&&issue){
      const field=form.elements.namedItem(issue.key);
      const error=E('small',describe(issue,v[issue.key]),'rx-field-error');

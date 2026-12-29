@@ -8,6 +8,13 @@
 
 ## Українською
 
+### Новий випадок · робоча версія
+
+1. У вкладці «Медикаменти» натисніть «Новий випадок». Укажіть одиницю віку, повний вік і масу в кг. За потреби розгорніть «Функція нирок», «Алергії на ліки» й «Поточні препарати». Підтвердьте дані.
+2. Під час перегляду картки застосунок порівнює препарат зі списками випадку. Відкриття картки не додає його до списку. Застереження з джерелами охоплюють [вибрані взаємодії](../app/src/main/assets/meds/review.js). Відсутність застереження не засвідчує безпечности. Перед введенням окремо перевірте анамнез, склад, усі препарати, показання, дозу, шлях і час.
+3. Для інфузії оберіть одиниці дози й маси препарату, уведіть загальну кількість речовини та кінцевий об’єм. За наявности звірте граничну дозу й швидкість помпи. Розрахунок не підбирає дози та не керує обладнанням.
+4. Щоб почати роботу з іншим пацієнтом, оберіть «Керувати», «Завершити» й підтвердьте очищення. Вихід із розділу або перезавантаження також очищає випадок.
+
 **Ортопедія і травма** відкривається з головного екрана або через кнопку з капсулою. У восьми групах доступно 63 із 86 протоколів довідника. Пошук у цьому розділі враховує українські й англійські назви препаратів, скорочення та синоніми. Щоб перейти безпосередньо до потрібного розділу, скористайтеся пошуком або виберіть групу.
 
 | Розділ | Що знайдете |
@@ -44,6 +51,13 @@
 **Межі застосування.** До 2 років використовуйте дні 0–27 або повні місяці. У проміжку після 27-ї доби до повного місяця автоматичний розрахунок недоступний. Автоматичні неонатальні схеми вимагають підтвердження доношеності. Для недоношених дітей, межових випадків, діалізу, нестабільної функції нирок і схем із терапевтичним моніторингом потрібна індивідуальна оцінка. Немає автоматичної перевірки всіх взаємодій чи алергій. Перед клінічним використанням потрібні незалежна лікарська й фармацевтична рецензія та звірка з локальними протоколами. Схеми різних настанов не слід комбінувати.
 
 ## English
+
+### New case · development version
+
+1. In Medications choose New case, enter completed age, age unit and weight in kg. Optionally open Kidney function, Drug allergies and Current medicines. Confirm the details.
+2. Viewing a drug card compares the medicine with the case lists without adding it. Alerts cover [selected interactions](../app/src/main/assets/meds/review.js) with references. The absence of an alert does not establish safety. Independently review history, ingredients, all medicines, indication, dose, route and timing.
+3. For infusions select dose and drug mass units, then enter total drug amount and final volume. Check the dose limit and pump rate when available. This arithmetic tool neither selects the dose nor controls the equipment.
+4. Before switching patients choose Manage, End case and confirm clearing. Leaving Medications or reloading the reader also clears the case.
 
 **Orthopaedics & trauma** opens from Home or the capsule tab. Eight groups provide direct access to 63 of the 86 protocols. Search by diagnosis, medicine or synonym in either language.
 

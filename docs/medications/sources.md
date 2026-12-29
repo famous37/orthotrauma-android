@@ -903,9 +903,9 @@ Cockcroft–Gault. Перша доза через 12–24 год лише піс
 
 ### Швидкість інфузії / Infusion rate
 
-Звірте показання, масу тіла, одиниці дози й концентрацію розчину. У новонароджених врахуйте гестаційний та постнатальний вік.<br>Verify indication, weight, dose units and solution concentration. In neonates account for gestational and postnatal age.
+Для безперервної інфузії за масою. Звірте призначення, загальну кількість препарату в готовому розчині й кінцевий об’єм. Перевірте межі помпи та схему окремо.<br>Continuous weight-based infusion. Verify the prescription, total drug in the prepared solution and final volume. Check the pump limits and regimen separately.
 
-мкг/кг/хв × кг × 60 × мл ÷ (1000 × мг). Звірте межі помпи та концентрацію незалежно.<br>mcg/kg/min × kg × 60 × mL ÷ (1000 × mg). Check pump limits and concentration independently.
+Доза за годину ÷ концентрація. Для мкг/кг/хв помножте на 60, для мг/кг/год переведіть мг у мкг. Перевірка помпи порівнює значення до округлення.<br>Hourly drug amount divided by concentration. Multiply mcg/kg/min by 60, or convert mg/kg/h to mcg/kg/h. The pump check compares values before rounding.
 
 - [Dose Calculation · NCBI Bookshelf](<https://www.ncbi.nlm.nih.gov/sites/books/NBK430836/>)
 
