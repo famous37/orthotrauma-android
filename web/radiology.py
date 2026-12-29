@@ -10,6 +10,6 @@ def offline_atlas(folder: Path) -> str:
         path = folder/'normal'/entry['file']
         encoded[entry['id']] = 'data:image/jpeg;base64,' + base64.b64encode(path.read_bytes()).decode('ascii')
     records = {'orthoNormal':normal, 'orthoNormalImages':encoded,
-               'orthoRadCSS':(folder/'atlas.css').read_text(encoding='utf-8')}
+               'orthoRadCSS':'\n'.join((folder/f).read_text(encoding='utf-8') for f in ('atlas.css','measure.css'))}
     code = ['globalThis.'+k+'='+json.dumps(v,ensure_ascii=False,separators=(',',':'))+';' for k,v in records.items()]
-    return '\n'+'\n'.join(code+[(folder/name).read_text(encoding='utf-8') for name in ['registry.js','atlas.js']])+'\n'
+    return '\n'+'\n'.join(code+[(folder/name).read_text(encoding='utf-8') for name in ['geometry.js','measurement-data.js','measure.js','registry.js','atlas.js']])+'\n'

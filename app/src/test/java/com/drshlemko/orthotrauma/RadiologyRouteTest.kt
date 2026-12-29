@@ -41,4 +41,71 @@ class RadiologyRouteTest {
         assertEquals("", RadiologyRoute.bookmark("x".repeat(121)))
         assertEquals("", RadiologyRoute.bookmark("study_x?other=1"))
     }
+
+    @Test fun onlyMeasurementAssetsCanBeRequested() {
+        for (file in listOf("measure.js", "geometry.js", "measurement-data.js", "measure.css")) {
+            val path = "/assets/radiology/$file"
+            assertEquals(if (file.endsWith(".css")) "text/css" else "application/javascript", type(path))
+            assertNull(type(path, main = true))
+        }
+        assertNull(type("/assets/radiology/measurement-data.json"))
+        assertNull(type(RadiologyRoute.PICK))
+        assertNull(type(RadiologyRoute.PICK, main = true))
+    }
+
+    @Test fun imageLimitsCoverBytesDimensionsAndPixelCountIndependently() {
+        val limit = 20L * 1024 * 1024
+        for (mime in listOf("image/jpeg", "image/png", "image/webp")) {
+            assertTrue(RadiologyRoute.acceptsImage(limit, 4000, 4000, mime))
+            assertTrue(RadiologyRoute.acceptsImage(100, 8192, 1000, mime))
+            assertFalse(RadiologyRoute.acceptsImage(100, 4001, 4000, mime))
+            assertFalse(RadiologyRoute.acceptsImage(100, 8193, 1000, mime))
+            assertFalse(RadiologyRoute.acceptsImage(100, 1000, 8193, mime))
+            assertFalse(RadiologyRoute.acceptsImage(100, 0, 1000, mime))
+            assertFalse(RadiologyRoute.acceptsImage(100, 1000, -1, mime))
+            assertFalse(RadiologyRoute.acceptsImage(limit + 1, 4000, 4000, mime))
+            assertFalse(RadiologyRoute.acceptsImage(0, 4000, 4000, mime))
+        }
+        for (mime in listOf("image/svg+xml", "image/gif", "text/html", null))
+            assertFalse(RadiologyRoute.acceptsImage(100, 400, 400, mime))
+    }
+
+    @Test fun importedImagesUseOneShotStreamsAndClearBuffers() {
+        val images = RadiologyImages()
+        for (mime in listOf("image/jpeg", "image/png", "image/webp")) {
+            val source = byteArrayOf(1, 2, 3, 4)
+            val image = RadiologyImage(source, 3, mime)
+            val path = image.path
+            images.offer(image)
+            assertEquals(mime, type(path))
+            assertNull(type(path, main = true))
+            assertNull(type(path + ".js"))
+            assertNull(type(path.replace("/local-image/", "/local-image/../")))
+            assertNull(images.take(path + "x"))
+            val stream = requireNotNull(images.take(path))
+            assertNull(images.take(path))
+            assertArrayEquals(byteArrayOf(1, 2, 3), stream.use { it.readBytes() })
+            assertArrayEquals(ByteArray(4), source)
+        }
+    }
+
+    @Test fun disposalAndOldExpiryCallbacksDoNotLeakOrInvalidateNewImports() {
+        val images = RadiologyImages()
+        val bytes = byteArrayOf(1, 2)
+        val first = RadiologyImage(bytes, 2, "image/png")
+        val next = RadiologyImage(byteArrayOf(3, 4), 2, "image/png")
+        images.offer(first)
+        images.offer(next)
+        images.clear(first.path)
+        assertNotEquals(first.path, next.path)
+        assertArrayEquals(ByteArray(2), bytes)
+        assertNull(images.take(first.path))
+        assertSame(next, images.take(next.path))
+        next.close()
+        val remaining = RadiologyImage(byteArrayOf(5), 1, "image/png")
+        images.offer(remaining)
+        images.clear()
+        assertNull(images.take(remaining.path))
+        assertEquals(-1, remaining.read())
+    }
 }

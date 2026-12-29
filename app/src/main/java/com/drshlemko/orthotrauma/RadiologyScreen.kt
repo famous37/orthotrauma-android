@@ -22,7 +22,7 @@ private const val ATLAS_CSP = "default-src 'none'; script-src 'self'; style-src 
     "img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; " +
     "form-action 'none'; frame-ancestors 'none'"
 
-private fun atlasResource(context: Context, request: WebResourceRequest): WebResourceResponse {
+private fun atlasResource(context: Context, request: WebResourceRequest, images: RadiologyImages): WebResourceResponse {
     fun deny() = WebResourceResponse("text/plain", "UTF-8", 403, "Blocked", emptyMap(), null)
     val uri = request.url
     val path = uri.encodedPath ?: return deny()
@@ -30,8 +30,12 @@ private fun atlasResource(context: Context, request: WebResourceRequest): WebRes
         ?: return deny()
     val stream = runCatching {
         val id = RadiologyRoute.study(path)
-        if (id == null) context.assets.open(path.removePrefix("/assets/"))
-        else context.resources.openRawResource(studyResource(id) ?: return deny())
+        when {
+            id != null -> context.resources.openRawResource(studyResource(id) ?: return deny())
+            path.startsWith("/assets/") -> context.assets.open(path.removePrefix("/assets/"))
+            uri.encodedQuery == null -> images.take(path) ?: return deny()
+            else -> return deny()
+        }
     }.getOrNull() ?: return deny()
     // The Android resource shrinker sees the same explicit R.drawable IDs as the article reader.
     return WebResourceResponse(mime, if (mime.startsWith("image/")) null else "UTF-8", 200, "OK",
@@ -61,6 +65,10 @@ internal fun RadiologyScreen(
     var web by remember { mutableStateOf<WebView?>(null) }
     var unavailable by remember { mutableStateOf(false) }
     var ready by remember { mutableStateOf(false) }
+    val images = remember { RadiologyImages() }
+    val pick by rememberUpdatedState(rememberRadiologyImport(lang, images) {
+        web?.takeIf { ready && !unavailable }
+    })
 
     fun pop() { if (expanded) toggle() else leave() }
     BackHandler {
@@ -100,12 +108,14 @@ internal fun RadiologyScreen(
                 isSaveEnabled = false
                 CookieManager.getInstance().setAcceptThirdPartyCookies(this, false)
                 settings.configureReader(ReaderSource.BUNDLED)
+                settings.domStorageEnabled = false
+                settings.cacheMode = android.webkit.WebSettings.LOAD_NO_CACHE
                 // Image gestures are handled in image coordinates by the atlas.
                 settings.setSupportZoom(false)
                 settings.textZoom = 100
                 webViewClient = object : WebViewClient() {
                     override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest) =
-                        atlasResource(app, request)
+                        atlasResource(app, request, images)
 
                     override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                         if (web !== view || !request.isForMainFrame || request.method != "GET") return true
@@ -118,6 +128,7 @@ internal fun RadiologyScreen(
                         }
                         when (val path = uri.encodedPath.orEmpty()) {
                             RadiologyRoute.INDEX -> return false
+                            RadiologyRoute.PICK -> if (uri.encodedQuery == null) pick(view, request.hasGesture())
                             "/exit" -> pop()
                             "/fullscreen" -> toggle()
                             else -> RadiologyRoute.guideId(path)?.let(openGuide)
@@ -143,6 +154,7 @@ internal fun RadiologyScreen(
 
                     override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
                         if (web === view) {
+                            images.clear()
                             web = null
                             unavailable = true
                             ready = false
@@ -159,7 +171,7 @@ internal fun RadiologyScreen(
             frame
         }, onRelease = { frame ->
             frame.browser?.let { reader ->
-                if (web === reader) { web = null; ready = false }
+                if (web === reader) { images.clear(); web = null; ready = false }
                 frame.release(reader, rendererLost = false)
             }
         }, update = { frame -> frame.browser?.setBackgroundColor(color) })
@@ -171,11 +183,13 @@ internal fun radiologyTitle(lang: String) =
     if (lang == "uk") "Рентґенологічний атлас" else "Radiographic atlas"
 
 internal fun radiologyDetail(lang: String) =
-    if (lang == "uk") "Порівняння знимків і позначення" else "Compare images and landmarks"
+    if (lang == "uk") "Порівняння знимків і вимірювання" else "Compare and measure images"
 
 private val radiologyIndex = normalizeLibraryText(listOf(
     radiologyTitle("uk"), radiologyTitle("en"), radiologyDetail("uk"), radiologyDetail("en"),
-    "рентґенограма рентген Пулюївські знимки знімки проєкції КТ radiology x-rays comparison CT imaging"
+    "рентґенограма рентген Пулюївські знимки знімки проєкції КТ radiology x-rays comparison CT imaging",
+    "вимірювання кути кут довжина калібрування позначення Кобба Бауманна Белера Ґіссана механічна вісь",
+    "measurements angle length calibration landmarks Cobb Baumann Böhler Bohler Gissane TAD mechanical axis"
 ).joinToString(" "))
 
 internal fun radiologyMatch(query: String) = CatalogSearch(query).matches(radiologyIndex)

@@ -420,7 +420,7 @@ function systemRow(s){
  return a;
 }
 const radTitle=()=>t('Рентґенологічний атлас','Radiographic atlas');
-const radRow=()=>primaryRow(radTitle(),t('Порівняння знимків і позначення','Compare images and landmarks'),'#radiology','ic_compare');
+const radRow=()=>primaryRow(radTitle(),t('Порівняння знимків, позначення й вимірювання','Compare images, landmarks and measurements'),'#radiology','ic_compare');
 const radState={};
 let radViewer=null,radReturn=null,radOrigin='#home';
 function closeRadiology(){
@@ -937,7 +937,7 @@ function home(m){
   if(q){
    const search=catalogSearch(q);
    const hits=directory.concat(medIndex,procedureLinks).filter(item=>search.test(item.index)).sort((a,b)=>search.rank(a)-search.rank(b));
-   const rad=search.test(normalize('рентґенологічний рентген рентґенограма атлас знімки знимки Пулюївські КТ radiology radiographic atlas x-ray compare landmarks'));
+   const rad=search.test(normalize('рентґенологічний рентген рентґенограма атлас знімки знимки Пулюївські КТ radiology radiographic atlas x-ray compare landmarks вимірювання кут Кобба Бауманна Белера Ґіссана калібрування механічна вісь measure measurements angle Cobb Baumann Böhler Bohler Gissane TAD MAD HKA'));
    if(hits.length||rad)append(body,h('h2',t('На пристрої','On device')+' · '+(hits.length+Number(rad))),rad&&radRow(),
     ...hits.map(item=>item.kind==="procedure"?procedureRow(item):item.key.startsWith("meds/")?medicationRow(item):pinRow(resource(item.key),item.key)));
    else body.append(h('p',t('Збігів немає. Спробуйте іншу назву або скорочення.',
@@ -2439,6 +2439,15 @@ document.addEventListener('click',e=>{
  returnTo={source,detail:link.hash,offset:scrollY};
 });
 function render(){
+ if(radViewer&&document.documentElement.classList.contains('rad-measuring')&&
+    location.hash==='#radiology'+(radState.id?'/'+radState.id:'')){
+  applyHand();appearance();nav('home');
+  Object.assign(radState,{lang,font,theme:document.documentElement.dataset.theme});
+  $('language').textContent=lang==='uk'?'UA':'EN';
+  $('language').setAttribute('aria-label',t('Switch to English','Перемкнути українською'));
+  document.title=radTitle()+' · OrthoTrauma';
+  radViewer.render();return;
+ }
  closeRadiology();
  dutyPanel.tick();
  applyHand();appearance();

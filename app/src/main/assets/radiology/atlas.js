@@ -56,6 +56,20 @@ globalThis.OrthoRad = (() => {
    state.id=id;state.compare='';state.marks=false;state.active=0;
    api.route(id,true);
   };
+  let measurement=null;
+  function startMeasure(f){
+   if(measurement)return;
+   const scroll=window.scrollY;
+   destroy();
+   root.replaceChildren();
+   measurement=OrthoMeasure.mount(root,api,f,images.get('normal_wrist_pa'),()=>{
+    measurement.destroy();measurement=null;render();
+    if(state.fullscreen)api.full();
+    window.scrollTo(0,scroll);
+   });
+   window.scrollTo(0,0);
+   size();
+  }
   function catalogueView(){
    const bar=el('div','lead');
    add(bar,btn('‹ '+t('Назад','Back'),api.exit,'back'),el('span','count',t('Випадки · ','Cases · ')+cases.length+'   /   '+t('Зображення · ','Images · ')+images.size));
@@ -96,7 +110,10 @@ globalThis.OrthoRad = (() => {
     }
    };
    search.oninput=refresh;area.onchange=refresh;
-   add(root,bar,el('h1','',title()),add(el('div','query'),search,area),filters,status,grid);
+   const measure=btn('',()=>startMeasure(null),'measure-open');
+   add(measure,el('strong','',t('Вимірювання на знимку','Measure a radiograph')),
+    el('small','',t('Кути, відстані, механічна вісь і TAD','Angles, distances, mechanical axis and TAD')));
+   add(root,bar,el('h1','',title()),measure,add(el('div','query'),search,area),filters,status,grid);
    refresh();
   }
   let viewers=[],disposers=[];
@@ -284,7 +301,8 @@ globalThis.OrthoRad = (() => {
    });
    marks.setAttribute('aria-pressed',String(!!state.marks));
    const full=btn('',api.full,'expand');
-   const tools=add(el('div','tools'),marks,others.length&&compare,full);
+   const measure=btn(second?t('Виміряти A','Measure A'):t('Виміряти','Measure'),()=>startMeasure(f),'start-measure');
+   const tools=add(el('div','tools'),marks,others.length&&compare,measure,full);
    const board=el('div','board'+(second?' paired':''));
    const relation=second&&el('p','relation'+(second.c===c?'':' separate'),description);
    if(second&&second.c!==c){
@@ -329,8 +347,9 @@ globalThis.OrthoRad = (() => {
    const full=root.querySelector('.expand');
    if(full)full.textContent=state.fullscreen?t('Згорнути','Exit full screen'):t('На весь екран','Full screen');
   }
-  function destroy(){for(const stop of disposers)stop();disposers=[];viewers=[]}
+  function destroy(){measurement?.destroy();measurement=null;for(const stop of disposers)stop();disposers=[];viewers=[]}
   function render(){
+   if(measurement){root.lang=state.lang;measurement.localise();size();return}
    destroy();root.replaceChildren();root.className='rad';root.lang=state.lang;
    const f=images.get(state.id);
    if(f)detail(f);else{state.id='';catalogueView()}
@@ -339,6 +358,7 @@ globalThis.OrthoRad = (() => {
   render();
   return {render,destroy,size,back(){
    if(state.fullscreen){api.full();return true}
+   if(measurement){measurement.back();return true}
    if(state.compare){state.compare='';render();return true}
    if(state.id){api.route('',false);return true}
    return false;
