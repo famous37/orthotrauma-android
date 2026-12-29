@@ -3,8 +3,9 @@ require(require('node:path').resolve(process.argv[2]));
 const a=globalThis.orthoClinical;
 assert(a);
 const ids=a.catalog.flatMap(g=>g.items.map(c=>c.id));
-assert.equal(ids.length,34);
+assert.equal(ids.length,35);
 function calc(id,v,expected){for(const lang of ['uk','en']){const r=a.calculate(id,v.map(String),lang);assert(r.complete,id+': '+JSON.stringify(r));assert.match(r.result,expected,id)}}
+calc('flap',['tf',160,'y'],/90 (?:mm|мм)/);
 calc('tlics',['y','burst','suspect','intact'],/TLICS = 4/);
 calc('slic',['y','rotation','disrupted','intact','na'],/SLIC = 6/);
 calc('refracture',['y','recent','recent','n','u','n','n','u'],/NOGG/);
@@ -58,7 +59,7 @@ assert.equal(a.calculate('follow',['2024-02-30','2'],'en').complete,false);
 assert.equal(a.calculate('gcs',['3','','6'],'en').complete,false);
 assert.equal(a.calculate('QuickDASH',[...Array(9).fill('2'),'skip','skip'],'en').complete,false);
 const additions=['shock','abi','api','delta','rts'];
-assert.equal(new Set(ids).size,34);
+assert.equal(new Set(ids).size,35);
 for (const lang of ['uk','en']) {
     const dec = s=>lang==='uk'?s.replaceAll('.',','):s;
     function run(id,args) {
@@ -105,4 +106,4 @@ for (const lang of ['uk','en']) {
         assert.equal(a.calculate(id,['80','0'],lang).complete,false);
     }
 }
-console.log('All 34 clinical modules passed smoke tests in both languages.');
+console.log('All 35 clinical modules passed smoke tests in both languages.');

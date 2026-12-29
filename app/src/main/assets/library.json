@@ -1,6 +1,7 @@
 {
   "version": "1.3.0",
   "tools": {
+    "flap": ["ампутація", "клапті", "клапоть", "розмітка", "кукса", "гомілка", "стегно", "довгий задній клапоть", "транстибіяльна", "трансфеморальна", "transtibial", "transfemoral", "amputation", "flap length", "long posterior flap", "equal flaps", "BKA", "AKA", "UW"],
     "tlics": ["TLICS", "thoracolumbar", "burst", "PLC", "грудопоперековий", "хребет", "травма хребта", "вибуховий перелом", "зв’язковий комплекс"],
     "slic": ["SLIC", "SLICS", "DLC", "cervical", "subaxial", "шийний", "субаксіальний", "травма хребта", "компресія спинного мозку"],
     "meps": ["MEPS", "elbow", "Mayo", "Mayo elbow performance", "Мейо", "Майо", "лікоть", "ліктьовий суглоб", "функція ліктя"],

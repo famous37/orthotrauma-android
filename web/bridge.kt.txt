@@ -42,6 +42,9 @@ fun main(){
         a.sources=c.sources.map{(label,url)->val b=obj();b.label=label;b.url=url;b}.toTypedArray()
         a
     }.toTypedArray();o}.toTypedArray()
+    api.flapEdit={values:Array<String>,index:Int,value:String->
+        FlapGeometry.edit(values.toList(),index,value).toTypedArray()
+    }
     api.jointChange={id:String,before:Array<String>,now:Array<String>,lang:String->
         JointScores.change(id,before.toList(),now.toList(),lang=="uk")
     }
@@ -71,6 +74,15 @@ fun main(){
         if(o.complete==true){
             runCatching{
                 o.result=c.result(v,lang);o.meaning=resultMeaning(id,v,lang)
+                if(id==FlapGeometry.ID){
+                    o.dimensions=FlapGeometry.dimensions(v[0],v[1].toInt()).map { row ->
+                        val item=obj()
+                        item.label=row.name(lang=="uk")
+                        item.value=row.value(lang=="uk")
+                        item.length=row.halfMm
+                        item
+                    }.toTypedArray()
+                }
                 o.blocked=id=="traction" && overTractionLimit(v)
                 infectionForms[id]?.let { o.category=it.evaluate(v).category }
                 if(id in assessments || id in infectionForms || id in advancedTrauma || id in dutyTools || id in setOf("gcs","mess","lrinec","renal","rust","caprini","infant"))o.safety=resultSafety(id,lang)

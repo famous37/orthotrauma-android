@@ -19,17 +19,23 @@ internal object ClinicalMath {
  // Factors convert reported measurements, without rounding for display first.
  // Use multiplication rather than division by a rounded reciprocal at cutoffs.
  class LabUnits(val base:String, val alternate:String, private val multiply:Double=1.0,
-                private val divide:Double=1.0, val wholeAlternate:Boolean=false) {
+                private val divide:Double=1.0, val wholeAlternate:Boolean=false,private val wholeBase:Boolean=false) {
   fun toAlternate(baseValue:Double):Double = baseValue * multiply / divide
   fun toBase(entered:String):String {
    // 15,000 cells/µL is ambiguous in a bilingual form. Mark it invalid
    // instead of silently reading it as 15 cells/µL or as 15 ×10⁹/L.
    if(wholeAlternate && entered.isNotEmpty() && !digits.matches(entered)) return "?"
    val parsed = measurement(entered) ?: return entered
-   return (parsed * divide / multiply).toString()
+   val converted=parsed*divide/multiply
+   if(wholeBase){
+    if(converted!=converted.toInt().toDouble())return "?"
+    return converted.toInt().toString()
+   }
+   return converted.toString()
   }
  }
  private val labs = mapOf(
+  "flap" to mapOf(1 to LabUnits("mm","cm",divide=10.0,wholeBase=true)),
   "renal" to mapOf(2 to LabUnits("mg/dL", "µmol/L", multiply=88.4)),
   "lrinec" to mapOf(
    0 to LabUnits("mg/L", "mg/dL", divide=10.0),

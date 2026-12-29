@@ -296,7 +296,7 @@ private fun scoreIssue(id:String,i:Int,value:String):L? {
 
 
 private val assessments = JointScores.all +
- listOf(SpineTrauma.tlics,SpineTrauma.slic,RepeatFracture.form).associateBy { it.id }
+ listOf(SpineTrauma.tlics,SpineTrauma.slic,RepeatFracture.form,FlapGeometry.form).associateBy { it.id }
 
 private fun assessmentCalc(form:Assessment):Calc {
  val fields=form.fields.map { f ->
@@ -309,6 +309,7 @@ private fun assessmentCalc(form:Assessment):Calc {
   "meps" -> "P + ROM + S + 5 × ADL · ROM <50° → 5, 50–100° → 15, >100° → 20"
   "mhhs" -> "mHHS = (P + G + ADL) × 1.1"
   "lysholm" -> "Lysholm = Σ (1–8)"
+  "flap" -> "UW · TT   ≈ D/2   |   D + 10 mm\nUW · TF   D/2 + 10 mm   |   D/2 + 10 mm"
   "tlics" -> "TLICS = M + PLC + N"
   "slic" -> "SLIC = M + DLC + N + C"
   else -> "NOGG 2024 · UK · §§ 4, 7, 9"
@@ -344,6 +345,7 @@ private val groups=listOf(
  Group(l("Невідкладна оцінка","Emergency assessment"),listOf("shock","abi","api","delta","rts")),
  Group(l("Травма та зрощення","Trauma & healing"),listOf("gcs","iss","niss","triss","mess","rust","mrust","nuss","traction")),
  Group(l("Травма хребта","Spine trauma"),listOf("tlics","slic")),
+ Group(l("Ампутації","Amputations"),listOf("flap")),
  Group(l("Загальні розрахунки","General calculations"),listOf("infant","bmi_child","bmi")),
  Group(l("Інфекція","Infection"),listOf("fri-criteria","pji","ebjis","lrinec")),
  Group(l("Ниркова функція","Renal function"),listOf("renal")),
@@ -398,7 +400,7 @@ private fun groupIcon(id:String)=when(id){
  "meps"->R.drawable.ic_elbow
  "mhhs"->R.drawable.ic_hip
  "lysholm"->R.drawable.ic_knee
- "tlics","slic","refracture"->R.drawable.ic_bone
+ "tlics","slic","refracture","flap"->R.drawable.ic_bone
  "QuickDASH"->R.drawable.ic_arm
  "lefs"->R.drawable.ic_leg
  "follow"->R.drawable.ic_calendar
@@ -613,7 +615,10 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
      val units=ClinicalMath.labUnits(calc.id,i)
      val label=if(units!=null)f.label.get(lang).substringBefore(',') else f.label.get(lang)
      val set:(String)->Unit={v->
-      values=if(infection)ArrayList(infectionEdit(calc.id,values,i,v)) else ArrayList(values).apply{
+      values=if(calc.id==FlapGeometry.ID){
+       if(i==0&&values[0]!=v)resetEpoch++
+       ArrayList(FlapGeometry.edit(values,i,v))
+      }else if(infection)ArrayList(infectionEdit(calc.id,values,i,v)) else ArrayList(values).apply{
        this[i]=v
        if(calc.id=="mess"&&i==1){if(v=="0")this[2]="0" else if(this[2]=="0")this[2]=""}
        if((unionScale(calc.id)||joint)&&i==0&&values[0].isNotBlank()&&values[0]!=v){
@@ -673,6 +678,7 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
       val blocked=calc.id=="traction"&&overTractionLimit(values)
       Text(result.substringBefore("\n"),style=MaterialTheme.typography.headlineSmall,color=if(blocked)colors.error else colors.primary);val extra=result.substringAfter("\n","");if(extra.isNotBlank())Text(extra,style=MaterialTheme.typography.bodyMedium);if(interpretation.isNotBlank())Text(interpretation,style=MaterialTheme.typography.bodyMedium,color=if(blocked)colors.error else colors.onSurface)}
      else Text(problem?.get(lang) ?: when{complete->t("Перевірте введені значення","Check entered values");valid->t("Недостатньо відповідей","Not enough responses");else->t("Введіть дані","Enter data")},style=MaterialTheme.typography.bodyMedium)
+      if(calc.id==FlapGeometry.ID && result!=null) FlapDimensions(values,lang)
       if(unionScale(calc.id)) {
        val previous=rustBaseline
        if(previous!=null && previous[0]==values[0]){
@@ -743,11 +749,29 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
  }
 }
 
+@Composable private fun FlapDimensions(v:List<String>,lang:String){
+ val rows=remember(v){FlapGeometry.dimensions(v[0],v[1].toInt())}
+ val span=rows.maxOf{it.halfMm}.toFloat()
+ val colors=MaterialTheme.colorScheme
+ Text(tr(lang,"Порівняння довжин","Relative lengths"),style=MaterialTheme.typography.titleMedium)
+ rows.forEachIndexed{i,row->
+  Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(4.dp)){
+   Text(row.name(lang=="uk"),style=MaterialTheme.typography.bodyMedium)
+   Text(row.value(lang=="uk"),style=MaterialTheme.typography.titleSmall)
+   Box(Modifier.fillMaxWidth().height(7.dp).clip(RoundedCornerShape(4.dp)).background(colors.onSurface.copy(alpha=.08f))){
+    Box(Modifier.fillMaxHeight().fillMaxWidth(row.halfMm/span).background(if(i==0)colors.secondary else colors.primary))
+   }
+  }
+ }
+ Text(tr(lang,"Смуги показують співвідношення розмірів. Для розмітки на шкірі скористайтеся лінійкою.",
+  "Bars show proportions only. Use a ruler for skin marking."),style=MaterialTheme.typography.bodySmall)
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable private fun UnitEntry(units:ClinicalMath.LabUnits,f:Field,value:String,lang:String,set:(String)->Unit,action:ImeAction,actions:KeyboardActions){
  var alt by rememberSaveable { mutableStateOf(false) }
  var raw by rememberSaveable { mutableStateOf<String?>(null) }
- val number=ClinicalMath.measurement(value)
+ val number=ClinicalMath.measurement(value,f.whole)
  val invalid=value.isNotEmpty() && (number==null || number !in f.min..f.max)
  fun display(n:Double):String {
   val s=String.format(Locale.ROOT,"%.6f",n).trimEnd('0').trimEnd('.')
@@ -771,7 +795,7 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
  isError=invalid,shape=RoundedCornerShape(OrthoUi.FieldRadius),
  placeholder={Text(tr(lang,"Введіть значення","Enter value"))},
  suffix={Text(if(alt)units.alternate else units.base)},
- keyboardOptions=KeyboardOptions(keyboardType=if(alt&&units.wholeAlternate)KeyboardType.Number else KeyboardType.Decimal,imeAction=action),keyboardActions=actions)
+ keyboardOptions=KeyboardOptions(keyboardType=if((alt&&units.wholeAlternate)||(!alt&&f.whole))KeyboardType.Number else KeyboardType.Decimal,imeAction=action),keyboardActions=actions)
  if(invalid)Text(tr(lang,"Перевірте число та одиниці вимірювання","Check the value and units"),color=MaterialTheme.colorScheme.error,style=MaterialTheme.typography.bodySmall)
  else if(alt&&number!=null)Text(tr(lang,"Для формули ≈ ","For calculation ≈ ")+display(number)+" "+units.base,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
 }
@@ -1087,6 +1111,12 @@ private fun exampleFor(id:String):L=when(id){
  else->l("Операція 2026-12-02. За інтервалу 14 днів контроль рани заплановано на 2026-12-16.","Surgery on 2026-12-02. A selected 14-day interval places wound review on 2026-12-16.")
 }
 private fun fieldHelp(id:String,i:Int):L?=when(id){
+ "flap"->when(i){
+  0->l("Зміна методики очищає вимір.","Changing the technique clears the measurement.")
+  1->l("Введіть цілі міліметри або сантиметри до десятих. Межі введення 30–500 мм (3–50 см) захищають від помилок одиниць.",
+   "Enter whole millimetres or centimetres to one decimal. Input guard 30–500 mm (3–50 cm) to reduce unit errors.")
+  else->null
+ }
  "triss"->when(i){
   2->l("Використовуйте ISS за трьома ділянками, не NISS. За AIS 6 підсумок 75.","Use ISS across three regions, not NISS. Any AIS 6 makes ISS 75.")
   3->l("За наявности компонента NT суму GCS не підставляйте.","Do not impute a GCS total for an untestable component.")

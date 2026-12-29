@@ -4,7 +4,7 @@ import re
 src = Path("../app/src/main/java/com/drshlemko/orthotrauma")
 out = Path("build/generated/clinical")
 out.mkdir(parents=True, exist_ok=True)
-for name in ("ArticleMath", "ClinicalMath", "Triss", "NonunionScore", "Assessment", "JointScores", "SpineTrauma", "RepeatFracture", "InfectionForm", "FractureInfection", "PeriprostheticInfection", "Ebjis", "InfantGrowth", "PediatricBmi", "WhoInfantAge", "WhoInfantLength"):
+for name in ("ArticleMath", "ClinicalMath", "Triss", "NonunionScore", "Assessment", "FlapGeometry", "JointScores", "SpineTrauma", "RepeatFracture", "InfectionForm", "FractureInfection", "PeriprostheticInfection", "Ebjis", "InfantGrowth", "PediatricBmi", "WhoInfantAge", "WhoInfantLength"):
     s = (src / (name+".kt")).read_text()
     s = s.replace("import java.time.LocalDate", "")
     (out / (name+".kt")).write_text(s)

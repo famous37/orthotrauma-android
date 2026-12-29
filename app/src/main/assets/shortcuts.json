@@ -9,7 +9,7 @@
   "tibial-rust": ["rust", "mrust", "nuss", "follow"],
   "polytrauma": ["shock", "rts", "gcs", "iss", "triss"],
   "pelvis": ["shock", "rts"],
-  "amputation": ["exam", "shock"],
+  "amputation": ["exam", "shock", "flap"],
   "crush": ["exam", "delta"],
   "septic-joint": ["follow"],
   "nsti": ["lrinec", "shock"],

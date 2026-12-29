@@ -48,7 +48,7 @@ const sections=[
  ['games','Ігри з ортопедії','Orthopaedic Games','search/label/Games','nav_games'],
  ['quiz','Інтерактивні тести','Interactive Tests','p/blog-page_19.html','nav_quiz']
 ];
-const iconMap={tlics:'ic_bone',slic:'ic_bone',refracture:'ic_bone',meps:'ic_elbow',spadi:'ic_arm',mhhs:'ic_hip',lysholm:'ic_knee','fri-criteria':'ic_lab',pji:'ic_lab',ebjis:'ic_lab',shock:'ic_heart',abi:'ic_leg',api:'ic_vte',delta:'ic_mess',rts:'ic_iss',triss:'ic_iss',nuss:'ic_bone',mrust:'ic_bone',gcs:'ic_brain',iss:'ic_iss',niss:'ic_niss',mess:'ic_mess',rust:'ic_bone',traction:'ic_traction',infant:'ic_infant',bmi:'ic_scale',bmi_child:'ic_growth',lrinec:'ic_lab',renal:'ic_kidney',DASH:'ic_arm',QuickDASH:'ic_arm',lefs:'ic_leg',caprini:'ic_vte',follow:'ic_calendar'};
+const iconMap={flap:'ic_bone',tlics:'ic_bone',slic:'ic_bone',refracture:'ic_bone',meps:'ic_elbow',spadi:'ic_arm',mhhs:'ic_hip',lysholm:'ic_knee','fri-criteria':'ic_lab',pji:'ic_lab',ebjis:'ic_lab',shock:'ic_heart',abi:'ic_leg',api:'ic_vte',delta:'ic_mess',rts:'ic_iss',triss:'ic_iss',nuss:'ic_bone',mrust:'ic_bone',gcs:'ic_brain',iss:'ic_iss',niss:'ic_niss',mess:'ic_mess',rust:'ic_bone',traction:'ic_traction',infant:'ic_infant',bmi:'ic_scale',bmi_child:'ic_growth',lrinec:'ic_lab',renal:'ic_kidney',DASH:'ic_arm',QuickDASH:'ic_arm',lefs:'ic_leg',caprini:'ic_vte',follow:'ic_calendar'};
 const catalog=api?.catalog||[],all=catalog.flatMap(g=>g.items);
 function row(title,sub,url,icon){const a=link('',url,'row');const label=append(h('span'),h('strong',title),sub?h('small',sub):null);append(a,append(h('span',null,'icon-well'),image(icon)),label,image(a.target?'ic_external':'ic_chevron'));return a}
 function searchBox(placeholder,onInput){const i=h('input');i.type='search';i.placeholder=placeholder;i.setAttribute('aria-label',placeholder);i.addEventListener('input',()=>onInput(i.value));return i}
@@ -2031,16 +2031,17 @@ function laboratoryInput(box,inp,i,units,set,update){
   const opt=h('option',text);opt.value=String(n);select.append(opt);
  });
  select.value=view.alternate?'1':'0';
- inp.inputMode=view.alternate&&units.wholeAlternate?'numeric':'decimal';
+ inp.inputMode=(view.alternate?units.wholeAlternate:units.base==='mm')?'numeric':'decimal';
  inp.value=view.raw;
  select.addEventListener('change',()=>{
   view.alternate=select.value==='1';
-  inp.inputMode=view.alternate&&units.wholeAlternate?'numeric':'decimal';
+  inp.inputMode=(view.alternate?units.wholeAlternate:units.base==='mm')?'numeric':'decimal';
   // Keep a pasted decimal exactly as entered when switching back. Changing
   // units alone must neither move a cutoff nor reinterpret an invalid value.
   const alternate=units.toAlternate(draft[i]);
   view.raw=view.alternate===view.enteredAlt||!Number.isFinite(alternate)
    ?view.entered:displayedLabValue(view.alternate?alternate:Number(draft[i].replace(',','.')));
+  if(units.base==='mm'&&lang==='uk'&&view.alternate!==view.enteredAlt)view.raw=view.raw.replace('.',',');
   inp.value=view.raw;
   update();
  });
@@ -2051,6 +2052,21 @@ function laboratoryInput(box,inp,i,units,set,update){
   set(view.alternate?units.toBase(text):text);
  });
  box.append(append(h('div',null,'unit'),inp,select));
+}
+function flapDimensions(rows){
+ const chart=h('div',null,'flap-dimensions');
+ const span=Math.max(...rows.map(item=>item.length));
+ chart.append(h('h3',t('Порівняння довжин','Relative lengths')));
+ for(const item of rows){
+  const fill=h('span');
+  fill.style.width=(100*item.length/span)+'%';
+  const rail=append(h('div',null,'flap-bar'),fill);
+  rail.setAttribute('aria-hidden','true');
+  chart.append(append(h('div'),h('div',item.label),h('b',item.value),rail));
+ }
+ chart.append(h('small',t('Смуги показують співвідношення розмірів. Для розмітки на шкірі скористайтеся лінійкою.',
+  'Bars show proportions only. Use a ruler for skin marking.')));
+ return chart;
 }
 function rustComparison(out,c,ready){
  const total=v=>v.slice(1).reduce((sum,value)=>sum+Number(value),0);
@@ -2222,7 +2238,7 @@ function calculator(m,id,fromDuty=false){
    }
    const result=h('strong',r.result);
    if(r.blocked)result.style.color='var(--danger)';
-   append(out,result,h('p',r.meaning),r.safety?h('p',r.safety,'warning'):null);
+   append(out,result,h('p',r.meaning),r.dimensions?flapDimensions(r.dimensions):null,r.safety?h('p',r.safety,'warning'):null);
   }else append(out,h('p',message,r.reason?'warning':'muted'));
   if(c.joint){
    if(!ready&&baseline){
@@ -2260,7 +2276,19 @@ function calculator(m,id,fromDuty=false){
     }
     for(const item of form.querySelectorAll('.joint-prior'))item.remove();
    }
-   if(c.infection)draft=api.infectionEdit(id,draft,i,v);
+   if(id==='flap'){
+    const changed=draft[i]!==v;
+    draft=api.flapEdit(draft,i,v);
+    if(changed&&i<2){
+     for(const input of form.querySelectorAll('input[name=f2]'))input.checked=false;
+     if(i===0){
+      controls[1].value='';
+      const units=displayUnits[1];
+      units.entered=units.raw='';
+      units.enteredAlt=units.alternate;
+     }
+    }
+   }else if(c.infection)draft=api.infectionEdit(id,draft,i,v);
    else draft[i]=v;
    if(id==='mess'&&i===1){
     if(v==='0')draft[2]='0';
