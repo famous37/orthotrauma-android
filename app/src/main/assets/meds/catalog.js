@@ -16,12 +16,12 @@ globalThis.medCatalog={
     "Severe hepatocellular failure or allergy to paracetamol or propacetamol. Include combination products in the total."
    ],
    "organ": [
-    "В/в ALTAN при CrCl ≤30 мл/хв вводьте з інтервалом ≥6 год. При нирковій недостатності окремо звірте пероральну дозу й інтервал з інструкцією конкретного препарату. При хронічній хворобі печінки, алкоголізмі, недоїданні чи дегідратації діє нижча з меж за масою та 3 г/добу.",
-    "For IV ALTAN at CrCl ≤30 mL/min allow ≥6 h between doses. In renal impairment check the oral dose and interval separately against the specific product label. In chronic liver disease, alcoholism, malnutrition or dehydration use the lower of the weight limit and 3 g/day."
+    "Для ALTAN в/в мінімальний інтервал залежить від CrCl у мл/хв. За CrCl >50 — 4 год, від 10 до <50 — 6 год, за <10 — 8 год. При CrCl рівно 50 межі в таблиці §4.2 перетинаються. До наступної дози звірте інтервал з клінічним фармацевтом за місцевою інструкцією. При нирковій недостатності окремо звірте пероральну дозу й інтервал з інструкцією конкретного препарату. При хронічній хворобі печінки, синдромі Жильбера, хронічному алкоголізмі, недоїданні чи дегідратації для ALTAN в/в діє нижча з меж за масою та 3 г/добу.",
+    "For IV ALTAN the minimum interval depends on CrCl in mL/min. Above 50 allow 4 h, from 10 to <50 allow 6 h and below 10 allow 8 h. At exactly 50 the bands in §4.2 overlap. Confirm the interval against local labelling with a clinical pharmacist before redosing. In renal impairment check the oral dose and interval separately against the specific product label. For IV ALTAN in chronic liver disease, Gilbert’s syndrome, chronic alcoholism, malnutrition or dehydration use the lower of the weight limit and 3 g/day."
    ],
    "watch": [
-    "Підсумуйте дози всіма шляхами. При заміні форми застосуйте нижчу добову межу. В/в ≥15 хв з інтервалом ≥4 год, до 4 доз за 24 год. При масі ≤10 кг відберіть об’єм шприцом, не підвішуйте цілий пакет. Ці схеми не для недоношених.",
-    "Count all routes together. When switching use the lower daily limit. IV over ≥15 min, spacing ≥4 h, at most 4 doses in 24 h. At ≤10 kg use a syringe, never hang the whole bag. These regimens exclude preterm neonates."
+    "Підсумуйте дози всіма шляхами. При заміні форми застосуйте нижчу добову межу. ALTAN в/в вводьте за ≥15 хв, до 4 доз за 24 год. Перед наступною дозою звірте інтервал за CrCl. При масі ≤10 кг відберіть розрахований об’єм розчину 10 мг/мл шприцом на 5 або 10 мл, щонайбільше 7,5 мл за раз. Не підвішуйте цілий пакет. Ці схеми не для недоношених.",
+    "Count all routes together. When switching use the lower daily limit. Infuse IV ALTAN over ≥15 min, at most 4 doses in 24 h. Check the CrCl interval before redosing. At ≤10 kg withdraw the calculated 10 mg/mL stock volume using a 5 or 10 mL syringe, up to 7.5 mL per dose. Never hang the entire bag. These regimens exclude preterm neonates."
    ],
    "forms": [
     "Суспензія 120 мг/5 мл, таблетки 500 мг. В/в 10 мг/мл. Вказуйте і мг, і мл.",

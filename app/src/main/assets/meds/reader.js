@@ -909,6 +909,16 @@ globalThis.MedicationReader=(()=>{
       if(dose.daily)result.append(E('small',t('За 24 год при незмінній схемі · ','In 24 h at this schedule · ')+f(dose.daily)+' '+unit+
        t(' · звичайна емпірична межа ',' · usual empirical limit ')+f(c.usualDayMax)+' '+unit+t('. Корекція за AUC та функцією нирок.','. Adjust by AUC and renal function.')));
       if(dose.maintenance)result.append(E('small',t('Далі інфузія · ','Then infuse · ')+f(dose.maintenance)+t(' мг/год',' mg/h')));
+      if(id==='paracetamol'){
+       if(q.route==='IV'){
+        if(patient.kg<=10)result.append(E('small',t('Відберіть вказаний об’єм до розведення шприцом на 5 або 10 мл. Не підвішуйте цілий пакет.',
+         'Withdraw the stated volume before dilution with a 5 or 10 mL syringe. Never hang the entire bag.')));
+        result.append(E('small',t('ALTAN в/в · до 4 доз за 24 год. Звірте інтервал за CrCl.',
+         'IV ALTAN · at most 4 doses in 24 h. Check the interval against CrCl.')));
+       }
+       result.append(E('small',t('Звірте сумарну дозу парацетамолу всіма шляхами за 24 год, включно з комбінованими препаратами.',
+        'Check the 24-hour total for all routes and combination products containing paracetamol.')));
+      }
       if(id==='apixaban')result.append(E('small',t('Апіксабан, день ','Apixaban, day ')+patient.day+
        (patient.day<=7?t(' · дні 1–7',' · days 1–7'):t(' · від дня 8',' · from day 8'))));
       if(id==='pcc')result.append(E('small',t('МНВ до введення ','Pre-treatment INR ')+f(patient.inr)+

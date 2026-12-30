@@ -149,6 +149,10 @@ globalThis.RxCaseView=({active,save,M,t,L,f,E,add,btn,go,back,h1,h2,block,muted,
   if(group.status==='unknown')return unknown;
   return String(group.ids.length)+(group.status==='partial'?' · '+partial:'');
  }
+ // Neither a card nor a standalone tool can account for previous exposure
+ // to a shared ingredient or for the combined toxicity of local anaesthetics.
+ const blocksDose=w=>w.kind==='allergy'||w.kind==='duplicate'||
+  w.code==='amoxicillin-component'||w.code==='local-anaesthetics';
  // A drug card previews this medicine against the recorded list. Viewing
  // an existing entry must never add a second copy or mutate the case.
  function review(id){
@@ -157,7 +161,7 @@ globalThis.RxCaseView=({active,save,M,t,L,f,E,add,btn,go,back,h1,h2,block,muted,
   const already=medicines.ids.includes(id);
   const ids=already?medicines.ids:[...medicines.ids,id];
   const issues=RxReview.check(ids,allergies.ids).filter(w=>w.ids.includes(id));
-  const blocked=issues.some(w=>w.kind==='allergy'||w.kind==='duplicate');
+  const blocked=issues.some(blocksDose);
   const body=E('section',null,'rx-panel rx-case-findings');
   body.tabIndex=-1;
   add(body,h2(t('Звірка з випадком','Case review')),
@@ -280,8 +284,7 @@ globalThis.RxCaseView=({active,save,M,t,L,f,E,add,btn,go,back,h1,h2,block,muted,
   if(!drug)return '';
   const {medicines,allergies,renal}=active;
   const ids=medicines.ids.includes(drug)?medicines.ids:[...medicines.ids,drug];
-  const issue=RxReview.check(ids,allergies.ids).find(w=>w.ids.includes(drug)&&
-   (w.kind==='allergy'||w.kind==='duplicate'||w.code==='local-anaesthetics'));
+  const issue=RxReview.check(ids,allergies.ids).find(w=>w.ids.includes(drug)&&blocksDose(w));
   if(issue)return L(issue.text);
   if(key==='renal'&&(renal.status!=='estimated'||M.num(v.age)!==M.num(active.age)||
      v.sex!==renal.sex||r.clearance!==renal.clearance))return t(
