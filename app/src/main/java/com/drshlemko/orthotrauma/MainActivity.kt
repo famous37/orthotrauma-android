@@ -12,6 +12,7 @@ import android.widget.FrameLayout
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.core.view.WindowCompat
@@ -225,6 +226,7 @@ private val sections=listOf(
  var radiologyOrigin by rememberSaveable { mutableStateOf("home") }
  var radiologyFullscreen by rememberSaveable { mutableStateOf(false) }
  var radiologyFragment by rememberSaveable { mutableStateOf("") }
+ var learningOrigin by rememberSaveable { mutableStateOf("home") }
  fun openAtlas(id: String?) {
   atlasOrigin = if (page == "web") "home" else page
   initialSystem = id
@@ -535,6 +537,11 @@ private val sections=listOf(
   page="tourniquet"
  }
  fun openNotes() { keyboard?.hide(); page="notes" }
+ fun openLearning() {
+  keyboard?.hide()
+  learningOrigin = if (page == "articles") "articles" else "home"
+  page = "learning"
+ }
  fun medicationList() {
   keyboard?.hide()
   linkedFromArticle=false
@@ -572,6 +579,7 @@ private val sections=listOf(
    }
    page == "meds" -> page = if(linkedFromArticle) "reading" else returnPage
    page == "connections" -> closeConnections()
+   page == "learning" -> page = learningOrigin
    page == "reading" -> page = returnPage
    page == "radiology" -> {
     if (radiologyFullscreen) radiologyFullscreen=false else {
@@ -743,7 +751,7 @@ private val sections=listOf(
        .padding(horizontal=OrthoUi.ScreenPadding,vertical=OrthoUi.HeaderGap),contentAlignment=Alignment.Center) {
      val room=maxWidth
      val fontScale=LocalDensity.current.fontScale
-     val showBack=webPage && room>=204.dp
+     val showBack=(webPage || page=="learning") && room>=204.dp
      val showTabCount=webPage && room>=252.dp
      val showPin=webPage && room>=300.dp
      val brandSpace=room-104.dp-(if(showTabCount)48.dp else 0.dp)-(if(showBack)48.dp else 0.dp)-(if(showPin)48.dp else 0.dp)
@@ -780,7 +788,11 @@ private val sections=listOf(
            .semantics{contentDescription=if(lang=="uk")"Switch to English" else "Перемкнути українською"}) {
          Text(if(lang=="uk")"UA" else "EN",fontSize=minOf(15f,20f/fontScale).sp,fontWeight=FontWeight.Bold,maxLines=1)
         }
-        if(showBack)OrthoBack(lang, ::back, embedded = true)
+        if(showBack && page=="learning") {
+         // Use the same handler as the system gesture so a review closes before the module.
+         val dispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
+         OrthoBack(lang, { dispatcher?.onBackPressed() ?: back() }, embedded = true)
+        } else if(showBack)OrthoBack(lang, ::back, embedded = true)
         if(showTabCount)BrowserTabCounter(tabs.entries.size,lang,::showTabList)
         if(showPin)ChromeIcon(bookmarkIcon,bookmarkLabel,tint=if(favoritePage)accent else colors.onSurface){bookmark()}
         Box {
@@ -1187,6 +1199,9 @@ private val sections=listOf(
    MedicationScreen(medsNavigation, lang, if(theme=="amoled") theme else if(dark) "dark" else "light",
        fontPercent, padding, medsStart, linkedFromArticle, if (barMode == BarMode.READING) edge else null,
        onDock = { dockVisible=it }, exit = ::back) { context.openExternal(it) }
+  } else if(page=="learning") {
+   LearningScreen(lang, if(theme=="amoled") theme else if(dark) "dark" else "light",
+    fontPercent, padding, foreground, ::back)
   } else if(page=="radiology") {
    RadiologyScreen(lang, if(theme=="amoled") theme else if(dark) "dark" else "light",
     fontPercent, padding, radiologyFullscreen, { radiologyFullscreen = !radiologyFullscreen },
@@ -1314,9 +1329,10 @@ private val sections=listOf(
      val blockHit=blockMatch(query)
      val radiologyHit=radiologyMatch(query)
      val notesHit=notesMatch(query)
+     val learningHit=learningMatch(query)
      val connectionHit=connectionQuery!=null
      item {
-      OrthoSectionHeading(t("На пристрої","On device") + " · " + (results.size + listOf(tqMatch,blockHit,radiologyHit,notesHit,connectionHit).count { it }))
+      OrthoSectionHeading(t("На пристрої","On device") + " · " + (results.size + listOf(tqMatch,blockHit,radiologyHit,notesHit,learningHit,connectionHit).count { it }))
      }
      if ((library == null && !libraryFailed) || medicationIndex == null || connectionsFilters.data == null) item {
       LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -1324,13 +1340,14 @@ private val sections=listOf(
      if (medicationIndex?.isEmpty() == true) item {
       Text(t("Пошук у медикаментах недоступний.", "Medication search unavailable."), color=colors.error)
      }
-     if (library != null && medicationIndex != null && connectionsFilters.data != null && results.isEmpty() && !tqMatch && !blockHit && !radiologyHit && !notesHit && !connectionHit) item {
+     if (library != null && medicationIndex != null && connectionsFilters.data != null && results.isEmpty() && !tqMatch && !blockHit && !radiologyHit && !notesHit && !learningHit && !connectionHit) item {
       SearchHints(lang, query, searchAssist) { query = it; homeState.requestScrollToItem(0) }
      }
      if(connectionQuery != null) item(key="connections") {
       ConnectionsLaunch(lang) { openConnections(search=connectionQuery) }
      }
      if(notesHit) item(key="notes") { NotesRow(lang,::openNotes) }
+     if(learningHit) item(key="learning") { LearningRow(lang,::openLearning) }
      if(radiologyHit) item(key="radiology") { RadiologyRow(lang,::openRadiology) }
      if(tqMatch) item(key="tq") { TourniquetRow(lang,::openTourniquet) }
      if(blockHit) item(key="blocks") { BlockRow(lang,::openBlocks) }
@@ -1349,6 +1366,7 @@ private val sections=listOf(
       onTools = { calculatorList() },
       onLibrary = { keyboard?.hide(); page="articles" })
     }
+    item(key="learning") { LearningRow(lang, ::openLearning) }
     item {
      StartProtocols(lang,onMedications={
       medicationList()
@@ -1426,6 +1444,9 @@ private val sections=listOf(
     }
     if (guideQuery.isBlank() && selectedGroup.isEmpty()) item(key="connections") {
      ConnectionsLaunch(lang) { openConnections() }
+    }
+    if (page == "articles" && guideQuery.isBlank() && selectedGroup.isEmpty()) item(key="learning") {
+     LearningRow(lang, ::openLearning)
     }
     if (library == null && !libraryFailed) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
     val tqGuide=matchesTourniquet(guideQuery)

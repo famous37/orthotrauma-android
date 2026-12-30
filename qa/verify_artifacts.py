@@ -18,6 +18,9 @@ for ext,prefix in [('apk',''),('aab','base/')]:
   assert z.read(prefix+'assets/atlas.json')==atlas
   assert z.read(prefix+'assets/library.json')==lib
   assert z.read(prefix+'assets/privacy_policy.md')==privacy
+  for name in ('index.html','style.css','model.js','view.js','android.js','topics.json'):
+   path='assets/learning/'+name
+   assert z.read(prefix+path)==(root/'app/src/main'/path).read_bytes(),path
   assert not any(path.endswith(('.pem','.jks','.p12','.keystore')) for path in z.namelist())
   if ext=='aab':
    manifest=z.read('base/manifest/AndroidManifest.xml')
@@ -26,7 +29,7 @@ for ext,prefix in [('apk',''),('aab','base/')]:
 web=root/'browser'
 # Read named assignments instead of depending on the order of data blocks.
 assignments={}
-wanted={'Library', 'Shortcuts', 'Atlas', 'Icons'}
+wanted={'Library', 'Shortcuts', 'Atlas', 'Icons', 'Topics'}
 with (web/'dist/library.js').open(encoding='utf-8') as f:
  for row in f:
   name,sep,value=row.partition('=')
@@ -36,6 +39,7 @@ with (web/'dist/library.js').open(encoding='utf-8') as f:
    assignments[key]=json.loads(value.strip().removesuffix(';'))
 assert assignments.keys()==wanted
 assert assignments['Library']==json.loads(lib)
+assert assignments['Topics']==json.loads(Path('app/src/main/assets/learning/topics.json').read_bytes())
 assert assignments['Shortcuts']==json.loads(Path('app/src/main/assets/shortcuts.json').read_bytes())
 assert assignments['Atlas']==json.loads(atlas)
 icons=assignments['Icons']
