@@ -429,7 +429,7 @@ private fun StartGroup(title: String, destinations: List<StartDestination>) {
 @Composable
 internal fun StartModules(
     lang: String, activeExam: Boolean, onDuty: () -> Unit, onAtlas: () -> Unit, onRadiology: () -> Unit,
-    onTools: () -> Unit, onLibrary: () -> Unit
+    onNotes: () -> Unit, onTools: () -> Unit, onLibrary: () -> Unit
 ) {
     fun t(uk: String, en: String) = if (lang == "uk") uk else en
     StartGroup(t("Клінічна практика", "Clinical practice"), listOf(
@@ -440,6 +440,7 @@ internal fun StartModules(
         StartDestination(R.drawable.ic_atlas, t("Атлас класифікацій", "Classification atlas"),
             t("Переломи в дорослих і дітей", "Adult and paediatric fractures"), onAtlas),
         StartDestination(R.drawable.ic_compare, radiologyTitle(lang), radiologyDetail(lang), onRadiology),
+        StartDestination(R.drawable.ic_exam, notesTitle(lang), notesDetail(lang), onNotes),
         StartDestination(R.drawable.nav_calc, t("Клінічні калькулятори", "Clinical calculators"),
             t("Шкали, індекси й розрахунки", "Scores, indices and calculations"), onTools),
         StartDestination(R.drawable.ic_library, t("Статті", "Articles"),

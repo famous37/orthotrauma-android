@@ -18,10 +18,9 @@ internal fun WebSettings.configureReader(source: ReaderSource) {
     enableReaderScripts()
 }
 
-// Required for the offline medication engine and the embedded article reader.
-// Both clients enforce a navigation policy before loading. The bundled reader
-// also requires an exact asset match and a self-only script CSP. Neither
-// exposes a native JavaScript bridge. Keep lint active for every other caller.
+// Required by offline tools and the embedded article reader. Each client
+// enforces its own navigation policy. NoteScreen only accepts messages from
+// its exact bundled top-level page. Keep lint active for every other caller.
 @SuppressLint("SetJavaScriptEnabled")
 private fun WebSettings.enableReaderScripts() {
     javaScriptEnabled = true

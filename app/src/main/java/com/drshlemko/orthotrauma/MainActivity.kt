@@ -473,6 +473,7 @@ private val sections=listOf(
   tqOrigin=page
   page="tourniquet"
  }
+ fun openNotes() { keyboard?.hide(); page="notes" }
  fun medicationList() {
   keyboard?.hide()
   linkedFromArticle=false
@@ -526,7 +527,7 @@ private val sections=listOf(
    else -> page = "home"
   }
  }
- BackHandler(page!="home" || full || customView!=null || query.isNotEmpty()) { back() }
+ BackHandler(page!="notes" && (page!="home" || full || customView!=null || query.isNotEmpty())) { back() }
  fun storeBookmarks(pages: List<SavedPage>) {
   saved=pages
   prefs.edit { putString("web_bookmarks",encodeSaved(saved)) }
@@ -610,6 +611,13 @@ private val sections=listOf(
  }
  CompositionLocalProvider(LocalContentColor provides colors.onSurface, LocalAccess provides access,
     LocalPulse provides pulse, LocalTopList provides topList){
+ if(page=="notes"){
+  // Do not let dock shortcuts or a global back action bypass draft review.
+  Box(Modifier.fillMaxSize().background(bg).windowInsetsPadding(WindowInsets.safeDrawing).imePadding()){
+   NoteScreen(lang, if(theme=="amoled") theme else if(dark) "dark" else "light", fontPercent, exit=::goHome)
+  }
+  return@CompositionLocalProvider
+ }
  Box(Modifier.fillMaxSize().background(bg)){
  Scaffold(
   containerColor=Color.Transparent,
@@ -1182,8 +1190,9 @@ private val sections=listOf(
      val tqMatch=matchesTourniquet(query)
      val blockHit=blockMatch(query)
      val radiologyHit=radiologyMatch(query)
+     val notesHit=notesMatch(query)
      item {
-      OrthoSectionHeading(t("На пристрої","On device") + " · " + (results.size + listOf(tqMatch,blockHit,radiologyHit).count { it }))
+      OrthoSectionHeading(t("На пристрої","On device") + " · " + (results.size + listOf(tqMatch,blockHit,radiologyHit,notesHit).count { it }))
      }
      if ((library == null && !libraryFailed) || medicationIndex == null) item {
       LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -1191,10 +1200,11 @@ private val sections=listOf(
      if (medicationIndex?.isEmpty() == true) item {
       Text(t("Пошук у медикаментах недоступний.", "Medication search unavailable."), color=colors.error)
      }
-     if (library != null && medicationIndex != null && results.isEmpty() && !tqMatch && !blockHit && !radiologyHit) item {
+     if (library != null && medicationIndex != null && results.isEmpty() && !tqMatch && !blockHit && !radiologyHit && !notesHit) item {
       Text(t("Збігів немає. Спробуйте іншу назву або скорочення.",
        "No matches. Try a different term or abbreviation."), style=MaterialTheme.typography.bodyMedium)
      }
+     if(notesHit) item(key="notes") { NotesRow(lang,::openNotes) }
      if(radiologyHit) item(key="radiology") { RadiologyRow(lang,::openRadiology) }
      if(tqMatch) item(key="tq") { TourniquetRow(lang,::openTourniquet) }
      if(blockHit) item(key="blocks") { BlockRow(lang,::openBlocks) }
@@ -1205,6 +1215,7 @@ private val sections=listOf(
       onDuty = { keyboard?.hide(); page="duty" },
       onAtlas = { keyboard?.hide(); openAtlas(null) },
       onRadiology = ::openRadiology,
+      onNotes = ::openNotes,
       onTools = { calculatorList() },
       onLibrary = { keyboard?.hide(); page="articles" })
     }

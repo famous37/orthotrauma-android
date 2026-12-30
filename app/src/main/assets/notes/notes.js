@@ -109,10 +109,49 @@ globalThis.OrthoNotes=(()=>{
    const shown=dialog;shown.onclose=()=>shown.remove();
    dialog.showModal();no.focus();
   }
+  // Android may recreate the editor on rotation. Retain entries in the
+  // current session only, never the export confirmation or a rendered file.
+  function rememberDraft(){
+   if(!options.rememberDraft)return;
+   const raw=draft?.dirty()?JSON.stringify({
+    v:1,id:draft.template.id,lang,
+    sections:draft.groups.map(({section,rows})=>[section.id,rows.map(row=>[...row.entries()])])
+   }):'';
+   const saved=options.rememberDraft(raw);
+   const warning=main.querySelector('.otn-rotation-warning');
+   if(warning)warning.hidden=saved;
+  }
+  function restore(raw){
+   if(!native||!alive||draft||mode!=='list'||!raw)return false;
+   try{
+    const data=JSON.parse(raw);
+    if(data.v!==1||!['uk','en'].includes(data.lang))return false;
+    const template=OrthoTemplates.find(t=>t.id===data.id);
+    if(!template||data.sections.length!==template.sections.length)return false;
+    const restored=model(template),open=new Set();
+    data.sections.forEach(([key,rows],i)=>{
+     if(template.sections[i].id!==key||!rows.length)throw Error('Section');
+     rows.forEach((row,j)=>{
+      if(j>0)restored.repeat(i);
+      for(const [id,entry] of row){
+       if(restored.groups[i].rows[j].has(id))throw Error('Duplicate field');
+       restored.change(i,j,id,entry.type,entry.value);
+       open.add(i);
+      }
+     });
+    });
+    if(!restored.dirty())return false;
+    draft=restored;expanded=open;lang=data.lang;render();
+    const notice=E('p','hint',t('Чернетку відновлено. Перевірте останні зміни.','Draft restored. Review your last changes.'));
+    notice.setAttribute('role','status');
+    main.querySelector('h1').after(notice);
+    return true;
+   }catch{return false}
+  }
   function discard(){
-   if(!draft.dirty()){draft=null;render();return}
+   if(!draft.dirty()){draft=null;rememberDraft();render();return}
    confirm(t('Вилучити чернетку й повернутися до шаблонів?','Discard this draft and return to templates?'),
-    ()=>{draft=null;render()},t('Вилучити','Discard'));
+    ()=>{draft=null;rememberDraft();render()},t('Вилучити','Discard'));
   }
   function back(){
    if(pending)return true;
@@ -140,7 +179,9 @@ globalThis.OrthoNotes=(()=>{
   }
   function setLanguage(){
    const y=scrollY;
-   lang=lang==='uk'?'en':'uk';render(mode==='preview',false);window.scrollTo(0,y);
+   lang=lang==='uk'?'en':'uk';render(mode==='preview',false);
+   if(mode==='preview')rememberDraft();
+   window.scrollTo(0,y);
   }
   function header(){
    const bar=E('div','header');
@@ -204,6 +245,7 @@ globalThis.OrthoNotes=(()=>{
     counts[i].classList.toggle('otn-full',answered===total);
    });
    previewButton.disabled=!s.entered;
+   rememberDraft();
   }
   function section({section:s,rows},i){
    const panel=E('details','section');
@@ -255,6 +297,11 @@ globalThis.OrthoNotes=(()=>{
    add(main,E('h1','title',tr(template.title)),add(E('div','meter'),summary,all),progress,
     E('p','hint',t('• Ключові поля. Пропуски в них буде позначено. Не вводьте даних, що ідентифікують пацієнта.',
      '• Key fields. Missing entries will be marked. Omit identifying information.')),form);
+   if(options.rememberDraft){
+    const warning=E('p','rotation-warning',t('Поворот екрана може стерти цю чернетку. Збережіть документ перед поворотом.',
+     'Rotating the screen may discard this draft. Export before rotating.'));
+    warning.setAttribute('role','alert');warning.hidden=true;form.before(warning);
+   }
    draft.groups.forEach((g,i)=>form.append(section(g,i)));
    if(template.refs?.length){
     const refs=add(E('details','sources'),E('summary',null,t('Джерела шаблону','Template sources')));
@@ -392,7 +439,7 @@ globalThis.OrthoNotes=(()=>{
   if(!native)window.addEventListener('beforeunload',unload);
   window.addEventListener('pagehide',destroy);
   render();
-  return {destroy,back,leave,result};
+  return {destroy,back,leave,result,restore};
  }
  return {mount,model,plain};
 })();

@@ -1,3 +1,15 @@
+html.otn-native{
+ color-scheme:light;font:100%/1.5 system-ui,sans-serif;
+ --bg:#f4f7fa;--surface:#fff;--panel:#e7eff4;--tint:#edf5f5;--text:#12283b;--muted:#476174;
+ --accent:#006c67;--highlight:#dcf3ee;--danger:#a42c35;--line:#728d9c;--card-edge:#d9e4eb
+}
+html.otn-native:is([data-theme=dark],[data-theme=amoled]){
+ color-scheme:dark;--bg:#0c1721;--surface:#142531;--panel:#1d3342;--tint:#18383c;--text:#eef5fa;--muted:#b3c8d7;
+ --accent:#72dcce;--highlight:#16443f;--line:#64889a;--card-edge:#2e4655;--danger:#ffb4af
+}
+html.otn-native[data-theme=amoled]{
+ --bg:#000;--surface:#0a1219;--panel:#13242e;--tint:#11272b;--card-edge:#263942;--highlight:#103731
+}
 /* Shared clinical editor. All sizes follow the reader text scale. */
 body.otn-open{background:var(--bg);color:var(--text);margin:0}
 body.otn-open>:is(header,nav,footer,.skip,#to-top,.top-shortcut){display:none!important}
@@ -118,3 +130,4 @@ body.otn-open::before,body.otn-open::after,body.otn-open main#main::before{displ
  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
  background-repeat:no-repeat;background-position:right 15px center,right 10px center;background-size:5px 5px
 }
+.otn-root .otn-rotation-warning{color:var(--danger);font-weight:620;margin-block:12px}
