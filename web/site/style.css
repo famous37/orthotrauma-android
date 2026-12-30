@@ -894,6 +894,11 @@ article[data-guide]{counter-reset:guide-ref}
  border-top:1px solid var(--card-edge);counter-increment:guide-ref;overflow-wrap:anywhere}
 .guide-source::before{content:counter(guide-ref);color:var(--muted);font-variant-numeric:tabular-nums}
 .guide-source a{padding-block:12px;min-height:var(--target);font-size:.94rem;text-underline-offset:3px}
+.guide-review{grid-column:2;display:grid;gap:6px;margin:0 0 14px;padding:12px;
+ border-inline-start:3px solid var(--accent);border-radius:3px 12px 12px 3px;
+ color:var(--text);background:var(--tint);font-size:.95rem;line-height:1.45}
+.guide-review strong{color:var(--accent);font-size:.9rem}
+.guide-review .muted{font-size:.9rem}
 .reader-tools+article .guide-jumps .button{display:flex;align-items:center;gap:8px;padding:11px 12px;border-radius:12px}
 .guide-jumps .glyph{flex:none;width:19px;height:19px}
 article[data-guide] .related-tools a{min-width:0;overflow-wrap:anywhere;text-align:start}

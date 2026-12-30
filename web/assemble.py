@@ -49,6 +49,7 @@ def compact(value):
     "globalThis.orthoDutyLists="+compact(json.loads((root/"app/src/main/assets/duty_checklists.json").read_text(encoding="utf-8")))+";\n"+
     Path("duty.js").read_text(encoding="utf-8")+"\n"+
     "globalThis.orthoLibrary="+compact(library)+";\n"+
+    "globalThis.orthoReviews="+compact(json.loads((root/"app/src/main/assets/review.json").read_text(encoding="utf-8")))+";\n"+
     "globalThis.orthoConnections="+compact(catalogue())+";\n"+
     "globalThis.orthoDictionaries="+compact(dictionaries())+";\n"+
     "globalThis.orthoSearchTerms="+compact(json.loads((root/"app/src/main/assets/search_terms.json").read_text(encoding="utf-8")))+";\n"+

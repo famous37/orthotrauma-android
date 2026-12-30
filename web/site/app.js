@@ -1745,9 +1745,20 @@ function article(m,id,fromDuty=false){
  }
  const sourcesTitle=h('h2',t('Першоджерела','References'));
  sourcesTitle.dataset.resumePart=String(a.sections.length+1);
- append(text,sourcesTitle,
-  h('p',t('Переглянуто ','Reviewed ')+new Intl.DateTimeFormat(lang==='uk'?'uk-UA':'en-GB',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(a.reviewed)),'muted'));
- for(const s of a.sources)if(/^https:\/\//.test(s.url))text.append(append(h('p',null,'guide-source'),link(s.label,s.url)));
+ const date=new Intl.DateTimeFormat(lang==='uk'?'uk-UA':'en-GB',{dateStyle:'medium',timeZone:'UTC'});
+ append(text,sourcesTitle,h('p',t('Статтю переглянуто ','Article reviewed ')+date.format(new Date(a.reviewed)),'muted'));
+ const review=globalThis.orthoReviews?.[a.id];
+ for(const s of a.sources)if(/^https:\/\//.test(s.url)){
+  const source=append(h('p',null,'guide-source'),link(s.label,s.url));
+  if(review?.url===s.url){
+   const stamp=h('time',date.format(new Date(review.date)));
+   stamp.dateTime=review.date;
+   source.append(append(h('span',null,'guide-review'),
+    append(h('strong'),t('Звірено з джерелом · ','Checked against source · '),stamp),
+    h('span',l(review.topic)),h('span',l(review.basis),'muted')));
+  }
+  text.append(source);
+ }
  for(const img of text.querySelectorAll('[data-image]'))img.dataset.guide=id;
  append(m,toolbar,text);
  toolbar.updatePart=readerControls(toolbar,text,a);

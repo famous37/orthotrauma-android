@@ -1,0 +1,326 @@
+{
+  "open-fracture": {
+    "date": "2026-12-30",
+    "url": "https://www.boa.ac.uk/resource/boast-4-pdf.html",
+    "topic": {
+      "uk": "Час першої в/в антибіотикопрофілактики після відкритого перелому",
+      "en": "Timing of the first IV prophylactic antibiotic after an open fracture"
+    },
+    "basis": {
+      "uk": "BOASt · стандарт 2",
+      "en": "BOASt · standard 2"
+    }
+  },
+  "acute-compartment-syndrome": {
+    "date": "2026-12-30",
+    "url": "https://www.boa.ac.uk/resource/boast-10-pdf.html",
+    "topic": {
+      "uk": "Частота оглядів за ризику гострого компартмент-синдрому",
+      "en": "Frequency of assessment in patients at risk of acute compartment syndrome"
+    },
+    "basis": {
+      "uk": "BOASt · стандарт 5",
+      "en": "BOASt · standard 5"
+    }
+  },
+  "limb-arterial-injury": {
+    "date": "2026-12-30",
+    "url": "https://www.boa.ac.uk/resource/diagnosis-and-management-of-arterial-injuries-associated-with-musculoskeletal-trauma.html",
+    "topic": {
+      "uk": "Повторна оцінка артерій після відновлення осі та шинування кінцівки без пульсу",
+      "en": "Arterial reassessment after realignment and splinting of a pulseless limb"
+    },
+    "basis": {
+      "uk": "BOASt · стандарт 5",
+      "en": "BOASt · standard 5"
+    }
+  },
+  "child-supracondylar-fracture": {
+    "date": "2026-12-30",
+    "url": "https://www.boa.ac.uk/resource/boast-11-pdf.html",
+    "topic": {
+      "uk": "Показання до ревізії плечової артерії після репозиції в дитини",
+      "en": "Indications for brachial artery exploration after reduction in children"
+    },
+    "basis": {
+      "uk": "BOASt · стандарти 4, 8",
+      "en": "BOASt · standards 4, 8"
+    }
+  },
+  "fri": {
+    "date": "2026-12-30",
+    "url": "https://www.boa.ac.uk/resource/boast-fracture-related-infections.html",
+    "topic": {
+      "uk": "Посіви крови й невідкладна антибіотикотерапія за сепсису",
+      "en": "Blood cultures and urgent antibiotics in sepsis"
+    },
+    "basis": {
+      "uk": "BOASt · стандарт ведення інфекції, пов’язаної з переломом",
+      "en": "BOASt · fracture-related infection standard"
+    }
+  },
+  "ankle-fracture": {
+    "date": "2026-12-30",
+    "url": "https://www.boa.ac.uk/resource/boast-12-pdf.html",
+    "topic": {
+      "uk": "Терміновість репозиції та шинування за деформації гомілковостопного суглоба",
+      "en": "Urgency of reduction and splinting for a deformed ankle"
+    },
+    "basis": {
+      "uk": "BOASt · стандарт 3",
+      "en": "BOASt · standard 3"
+    }
+  },
+  "distal-radius": {
+    "date": "2026-12-30",
+    "url": "https://www.aaos.org/globalassets/quality-and-practice-resources/distal-radius/drfcpg.pdf",
+    "topic": {
+      "uk": "Показання до фіксації після репозиції дистального відділу променевої кістки в дорослих поза геріятричною групою",
+      "en": "Indications for fixation after distal radius reduction in non-geriatric adults"
+    },
+    "basis": {
+      "uk": "AAOS/ASSH · с. 5 · помірна якість доказів, помірна сила рекомендації",
+      "en": "AAOS/ASSH · p. 5 · moderate quality evidence, moderate recommendation"
+    }
+  },
+  "tibial-rust": {
+    "date": "2026-12-30",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19996801/",
+    "topic": {
+      "uk": "Відтворюваність оцінки зрощення великогомілкової кістки за RUST після інтрамедулярної фіксації",
+      "en": "Reliability of RUST for tibial union after intramedullary fixation"
+    },
+    "basis": {
+      "uk": "Whelan et al. · 2010 · дослідження відтворюваности шкали",
+      "en": "Whelan et al. · 2010 · scale reliability study"
+    }
+  },
+  "polytrauma": {
+    "date": "2026-12-30",
+    "url": "https://doi.org/10.1186/s13054-023-04327-7",
+    "topic": {
+      "uk": "Час введення транексамової кислоти за кровотечі або ризику значної кровотечі після травми",
+      "en": "Timing of tranexamic acid in trauma with bleeding or risk of significant bleeding"
+    },
+    "basis": {
+      "uk": "Европейська настанова з травматичної кровотечі · 6-те видання · рекомендація 23 · 1A",
+      "en": "European trauma bleeding guideline · 6th edition · recommendation 23 · 1A"
+    }
+  },
+  "pelvis": {
+    "date": "2026-12-30",
+    "url": "https://www.boa.ac.uk/resource/boast-3-pdf.html",
+    "topic": {
+      "uk": "Показання до тазового бандажа за підозри на активну кровотечу з перелому таза",
+      "en": "Pelvic binder use for suspected active bleeding from a pelvic fracture"
+    },
+    "basis": {
+      "uk": "BOASt · стандарт 1",
+      "en": "BOASt · standard 1"
+    }
+  },
+  "amputation": {
+    "date": "2026-12-30",
+    "url": "https://www.bssh.ac.uk/_userfiles/pages/files/professionals/girft/girft-amputations.pdf",
+    "topic": {
+      "uk": "Пакування й охолодження ампутованого пальця кисти для транспортування",
+      "en": "Packaging and cooling an amputated finger for transport"
+    },
+    "basis": {
+      "uk": "BSSH / GIRFT · маршрут пацієнта з ампутацією",
+      "en": "BSSH / GIRFT · amputation pathway"
+    }
+  },
+  "crush": {
+    "date": "2026-12-30",
+    "url": "https://cgo.mod.uk/clinical-guidelines-for-operations/treatment-guidelines/urgent-and-emergency-care-guidelines/crush-injury/",
+    "topic": {
+      "uk": "Безпечне вивільнення кінцівки й обмеження застосування турнікета для затримки реперфузії",
+      "en": "Safe release after entrapment and limitations of tourniquet use to delay reperfusion"
+    },
+    "basis": {
+      "uk": "UK Defence · настанова з допомоги при стисненні",
+      "en": "UK Defence · crush injury guideline"
+    }
+  },
+  "septic-joint": {
+    "date": "2026-12-30",
+    "url": "https://jbji.copernicus.org/articles/8/29/2023/",
+    "topic": {
+      "uk": "Коли починати емпіричну антибіотикотерапію при підозрі на септичний артрит нативного суглоба",
+      "en": "Timing of empirical antibiotics for suspected septic arthritis of a native joint"
+    },
+    "basis": {
+      "uk": "EBJIS SANJO · після пункції та взяття крови на посів D1 · за сепсису або септичного шоку якнайшвидше B1",
+      "en": "EBJIS SANJO · after aspiration and blood cultures D1 · as soon as possible in sepsis or septic shock B1"
+    }
+  },
+  "nsti": {
+    "date": "2026-12-30",
+    "url": "https://www.boa.ac.uk/resource/management-of-musculoskeletal-soft-tissue-infections.html",
+    "topic": {
+      "uk": "Невідкладна операція без затримки на візуалізацію за підозри на некротизувальну інфекцію",
+      "en": "Urgent surgery without waiting for imaging in suspected necrotising infection"
+    },
+    "basis": {
+      "uk": "BOASt · стандарт лікування інфекцій м’яких тканин",
+      "en": "BOASt · soft tissue infection standard"
+    }
+  },
+  "dislocations": {
+    "date": "2026-12-30",
+    "url": "https://www.boa.ac.uk/resource/diagnosis-and-management-of-arterial-injuries-associated-with-musculoskeletal-trauma.html",
+    "topic": {
+      "uk": "Повторна оцінка кровоплину після усунення деформації та шинування кінцівки без пульсу",
+      "en": "Reassessment of perfusion after realignment and splinting of a pulseless limb"
+    },
+    "basis": {
+      "uk": "BOASt · стандарт 5",
+      "en": "BOASt · standard 5"
+    }
+  },
+  "spine": {
+    "date": "2026-12-30",
+    "url": "https://www.boa.ac.uk/resource/boast-the-management-of-traumatic-spinal-cord-injury.html",
+    "topic": {
+      "uk": "МРТ усього хребта після початкової КТ за травми спинного мозку, щойно це безпечно",
+      "en": "Whole-spine MRI after initial CT in traumatic spinal cord injury once safe"
+    },
+    "basis": {
+      "uk": "BOASt · стандарт 3",
+      "en": "BOASt · standard 3"
+    }
+  },
+  "femoral-neck": {
+    "date": "2026-12-30",
+    "url": "https://www.aaos.org/globalassets/quality-and-practice-resources/hip-fractures-in-the-elderly/hipfxcpg.pdf",
+    "topic": {
+      "uk": "Цементна фіксація ніжки ендопротеза за перелому шийки стегнової кістки в літніх людей",
+      "en": "Cemented femoral stems in arthroplasty for femoral neck fractures in older adults"
+    },
+    "basis": {
+      "uk": "AAOS · с. 8 · висока якість доказів, сильна рекомендація",
+      "en": "AAOS · p. 8 · high quality evidence, strong recommendation"
+    }
+  },
+  "trochanteric-fracture": {
+    "date": "2026-12-30",
+    "url": "https://www.aaos.org/globalassets/quality-and-practice-resources/hip-fractures-in-the-elderly/hipfxcpg.pdf",
+    "topic": {
+      "uk": "Вибір цефаломедулярного фіксатора за підвертлюгових і зворотно-косих переломів у літніх людей",
+      "en": "Cephalomedullary fixation for subtrochanteric and reverse obliquity fractures in older adults"
+    },
+    "basis": {
+      "uk": "AAOS · с. 8 · висока якість доказів, сильна рекомендація",
+      "en": "AAOS · p. 8 · high quality evidence, strong recommendation"
+    }
+  },
+  "clavicle-shaft": {
+    "date": "2026-12-30",
+    "url": "https://www.aaos.org/globalassets/quality-and-practice-resources/clavicle-fractures/clavicle-fractures-cpg.pdf",
+    "topic": {
+      "uk": "Оперативне й консервативне лікування ізольованого перелому середньої третини ключиці зі зміщенням у дорослих",
+      "en": "Operative versus non-operative treatment of isolated displaced midshaft clavicle fractures in adults"
+    },
+    "basis": {
+      "uk": "AAOS · с. 7 · висока якість доказів, сильна рекомендація",
+      "en": "AAOS · p. 7 · high quality evidence, strong recommendation"
+    }
+  },
+  "scaphoid-fracture": {
+    "date": "2026-12-30",
+    "url": "https://www.bssh.ac.uk/_userfiles/pages/files/professionals/Trauma%20standards/Scaphoid%20standards.pdf",
+    "topic": {
+      "uk": "Початкові проєкції при підозрі на перелом човноподібної кістки кисти",
+      "en": "Initial radiographic views for a suspected scaphoid fracture"
+    },
+    "basis": {
+      "uk": "BSSH · стандарт 2",
+      "en": "BSSH · standard 2"
+    }
+  },
+  "patella-transverse": {
+    "date": "2026-12-30",
+    "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/patella/complete-articular-frontal-coronal-simple-fracture-of-the-middle-and-proximal-third/cerclage-compression-wiring",
+    "topic": {
+      "uk": "Пальпаторна перевірка репозиції суглобової поверхні наколінка",
+      "en": "Palpation to assess reduction of the patellar articular surface"
+    },
+    "basis": {
+      "uk": "AO Surgery Reference · опис техніки",
+      "en": "AO Surgery Reference · technical reference"
+    }
+  },
+  "distal-humeral-shaft": {
+    "date": "2026-12-30",
+    "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/humeral-shaft/simple-fracture-oblique-30/orif-compression-plating",
+    "topic": {
+      "uk": "Захист променевого нерва в спіральній борозні під час фіксації пластиною",
+      "en": "Protection of the radial nerve in the spiral groove during plating"
+    },
+    "basis": {
+      "uk": "AO Surgery Reference · опис техніки",
+      "en": "AO Surgery Reference · technical reference"
+    }
+  },
+  "proximal-humerus": {
+    "date": "2026-12-30",
+    "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-humerus/extraarticular-3-part-surgical-neck-and-tuberosity-no-impaction/orif-plate-fixation",
+    "topic": {
+      "uk": "Контроль положення ґвинтів для запобігання проникненню в суглоб",
+      "en": "Checking screw position to prevent intra-articular penetration"
+    },
+    "basis": {
+      "uk": "AO Surgery Reference · опис техніки",
+      "en": "AO Surgery Reference · technical reference"
+    }
+  },
+  "lateral-tibial-plateau": {
+    "date": "2026-12-30",
+    "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-tibia/lateral-plateau-split-depression-fracture/orif-conventional-plating",
+    "topic": {
+      "uk": "Підтримка піднятих суглобових фраґментів рядом субхондральних ґвинтів",
+      "en": "Subchondral raft screws to support the elevated articular fragments"
+    },
+    "basis": {
+      "uk": "AO Surgery Reference · опис техніки",
+      "en": "AO Surgery Reference · technical reference"
+    }
+  },
+  "olecranon": {
+    "date": "2026-12-30",
+    "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-forearm/ulna-articular-olecranon/cerclage-compression-wiring",
+    "topic": {
+      "uk": "Напрям проведення дроту для захисту ліктьового нерва",
+      "en": "Direction of wire passage to protect the ulnar nerve"
+    },
+    "basis": {
+      "uk": "AO Surgery Reference · опис техніки",
+      "en": "AO Surgery Reference · technical reference"
+    }
+  },
+  "calcaneus": {
+    "date": "2026-12-30",
+    "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/calcaneous/displaced-body-fractures/definition",
+    "topic": {
+      "uk": "Аксіяльна проєкція Гарріса для оцінки п’яткової кістки",
+      "en": "Axial Harris view for assessment of the calcaneus"
+    },
+    "basis": {
+      "uk": "AO Surgery Reference · опис діягностики",
+      "en": "AO Surgery Reference · diagnostic reference"
+    }
+  },
+  "bennett": {
+    "date": "2026-12-30",
+    "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/thumb/metacarpal-proximal-partial-articular/closed-reduction-splinting",
+    "topic": {
+      "uk": "Іммобілізація першого пальця й зап’ястка після закритої репозиції",
+      "en": "Thumb and wrist immobilisation after closed reduction"
+    },
+    "basis": {
+      "uk": "AO Surgery Reference · опис техніки",
+      "en": "AO Surgery Reference · technical reference"
+    }
+  }
+}

@@ -273,6 +273,9 @@ private fun JSONObject.plate(): GuidePlate? {
         }.orEmpty())
 }
 internal data class GuideSource(val label: String, val url: String)
+internal data class SourceReview(
+    val url: String, val date: String, val topic: LibraryText, val basis: LibraryText
+)
 internal data class GuidePivot(
     val trigger: LibraryText, val action: LibraryText, val section: Int, val evidence: List<Int>
 )
@@ -286,7 +289,8 @@ internal data class Guide(
     val studies: List<GuideStudy> = emptyList(),
     val decision: List<LibraryText> = emptyList(),
     val pivots: List<GuidePivot> = emptyList(),
-    val onCall: List<OnCallPoint> = emptyList()
+    val onCall: List<OnCallPoint> = emptyList(),
+    val review: SourceReview? = null
 ) {
     // The contents, jump buttons and list must use the same item positions.
     val parts: List<GuidePart> = buildList {
@@ -350,6 +354,9 @@ internal fun loadLibrary(context: Context): ClinicalLibrary {
         JSONObject(it.readText())
     }
     val aliases = root.getJSONObject("tools")
+    val reviews = context.assets.open("review.json").bufferedReader(Charsets.UTF_8).use {
+        JSONObject(it.readText())
+    }
     val enTools = clinicalToolList("en").associateBy { it.first }
     val tools = clinicalToolList("uk").map { (id, ukName, ukSub) ->
         val en = enTools.getValue(id)
@@ -372,6 +379,9 @@ internal fun loadLibrary(context: Context): ClinicalLibrary {
         val sources = obj.getJSONArray("sources").mapObjects {
             GuideSource(it.getString("label"), it.getString("url"))
         }.filter { it.url.startsWith("https://") }
+        val review = reviews.optJSONObject(obj.getString("id"))?.let {
+            SourceReview(it.getString("url"), it.getString("date"), it.localized("topic"), it.localized("basis"))
+        }
         val keywords = obj.getJSONArray("keywords").strings().joinToString(" ")
         val studies = obj.optJSONArray("studies")?.mapObjects { it.study() }?.filterNotNull()
             ?: listOfNotNull(obj.optJSONObject("imaging")?.study())
@@ -407,7 +417,7 @@ internal fun loadLibrary(context: Context): ClinicalLibrary {
         }
         LibraryItem("article:" + obj.getString("id"), title, null,
             normalizeLibraryText("${obj.getString("id")} ${title.both()} $keywords $body"),
-            Guide(sections, sources, obj.getString("reviewed"), example, studies, decision, pivots, onCall))
+            Guide(sections, sources, obj.getString("reviewed"), example, studies, decision, pivots, onCall, review))
     }
     val systems = context.assets.open("atlas.json").bufferedReader(Charsets.UTF_8).use { reader ->
         val atlas = JSONObject(reader.readText())
@@ -650,12 +660,11 @@ internal fun OfflineReader(
     val guide = entry.guide ?: return
     val title = entry.title.get(lang)
     val uk = lang == "uk"
-    val date = remember(guide.reviewed, uk) {
-        runCatching {
-            LocalDate.parse(guide.reviewed).format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
-                .withLocale(Locale.forLanguageTag(if (uk) "uk-UA" else "en-GB")))
-        }.getOrDefault(guide.reviewed)
+    val dateFormat = remember(uk) {
+        DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
+            .withLocale(Locale.forLanguageTag(if (uk) "uk-UA" else "en-GB"))
     }
+    fun displayDate(iso: String) = runCatching { LocalDate.parse(iso).format(dateFormat) }.getOrDefault(iso)
     val colors = MaterialTheme.colorScheme
     val type = MaterialTheme.typography
     val pictures = remember(guides, entry.key) { pictureOptions(guides, entry.key) }
@@ -916,7 +925,7 @@ internal fun OfflineReader(
                 HorizontalDivider()
                 Spacer(Modifier.height(12.dp))
                 Text(if (uk) "Першоджерела" else "References", style = type.titleMedium)
-                Text((if (uk) "Переглянуто " else "Reviewed ") + date,
+                Text((if (uk) "Статтю переглянуто " else "Article reviewed ") + displayDate(guide.reviewed),
                     style = type.bodySmall, color = colors.onSurfaceVariant)
             }
             items(guide.sources,contentType={"reference"}) { source ->
@@ -924,6 +933,20 @@ internal fun OfflineReader(
                     OrthoIcon(R.drawable.ic_external, null, size = OrthoUi.SmallIcon)
                     Spacer(Modifier.width(8.dp))
                     Text("${guide.sources.indexOf(source) + 1} · ${source.label}", modifier = Modifier.weight(1f))
+                }
+                // Keep the annotation under the exact reference, in the same reader item.
+                val review = guide.review
+                if (review != null && review.url == source.url) {
+                    Column(
+                        Modifier.fillMaxWidth().padding(bottom = 12.dp)
+                            .background(colors.surfaceVariant, RoundedCornerShape(12.dp)).padding(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Text((if (uk) "Звірено з джерелом · " else "Checked against source · ") +
+                            displayDate(review.date), style = type.labelLarge, color = colors.primary)
+                        Text(review.topic.get(lang), style = type.bodyMedium, color = colors.onSurfaceVariant)
+                        Text(review.basis.get(lang), style = type.bodySmall, color = colors.onSurfaceVariant)
+                    }
                 }
             }
         }
