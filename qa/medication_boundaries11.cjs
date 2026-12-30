@@ -13,6 +13,25 @@ const one=(p,route)=>{
  return list[0];
 };
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,a+' != '+b);
+// US FRAGMIN, symptomatic paediatric VTE, starting doses only (table 5).
+const fragmin=drug('dalteparin');
+for(let month=0;month<=215;month++){
+ const kg=month===0?3:month<24?10:month<96?18:35;
+ const p=month===0?M.patient(kg,0,'days'):M.patient(kg,month,'months');
+ const rows=fragmin.doses.filter(q=>M.fits(q,p));
+ assert.equal(rows.length,month<204?1:0,'dalteparin month '+month);
+ if(month>=204)continue;
+ const {age,route,calc}=rows[0];
+ assert.equal(age,'child');
+ assert.equal(route,'SC');
+ assert.equal(M.dose(calc,p,false),null);
+ const result=M.dose(calc,p,true);
+ assert.equal(result.unit,'units');
+ near(result.amount,kg*(month<24?150:month<96?125:100));
+}
+assert.equal(M.patient(3,28,'days'),null);
+assert.equal(M.patient(3,0,'months'),null);
+console.log('PASS dalteparin starting doses, 216 ages including 17 years and no rounding up to one month');
 // ALTAN 10 mg/mL, table in section 4.2. Sweep every gram accepted by
 // the three continuous automatic IV weight bands, including both edges.
 let count=0;
@@ -124,6 +143,36 @@ async function browserChecks(){
    page.setDefaultTimeout(6000);
    const source=uri+'?lang='+lang+'&theme=amoled&entry=meds#meds/d/';
    const q=s=>page.locator(s);
+   await page.goto(source+'dalteparin');
+   await page.evaluate(()=>document.documentElement.style.fontSize='130%');
+   for(const [scale,age,kg,amount,gestation,infant] of [
+     ['days',0,3,450,true,true],['months',11,8,1200,true,true],
+     ['months',12,8,1200,true,false],['months',23,10,1500,true,false],
+     ['months',24,10,1250,false,false],['years',8,25,2500,false,false]
+   ]){
+    await q('[name=scale]').selectOption(scale);
+    await q('[name=age]').fill(String(age));
+    await q('[name=kg]').fill(String(kg));
+    const card=q('.rx-regimen:visible'),tick=card.locator('input[type=checkbox]');
+    const run=card.locator('.rx-primary'),out=card.locator('output');
+    assert.equal(await card.count(),1);
+    assert.equal(await out.textContent(),'');
+    assert.ok(!await tick.isChecked()&&await run.isDisabled());
+    const text=await card.textContent();
+    assert.equal(text.includes('≥35'),gestation);
+    assert.equal(text.includes(lang==='uk'?'без консервантів':'Preservative-free'),infant);
+    assert.ok(text.includes(lang==='uk'?'тромбоцитопенії':'thrombocytopenia'));
+    await tick.check();
+    await run.click();
+    const result=await out.textContent();
+    assert.ok(result.replace(/\s/g,'').includes(String(amount)));
+    assert.equal(result.includes(lang==='uk'?'бензиловим':'benzyl'),infant);
+    assert.ok(result.includes(lang==='uk'?'через 4 год':'4 h after'));
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   }
+   await q('[name=age]').fill('17');
+   assert.equal(await q('.rx-regimen:visible').count(),0);
+   assert.equal((await q('.rx-regimen output').allTextContents()).join(''),'');
    await page.goto(source+'paracetamol');
    await page.evaluate(()=>document.documentElement.style.fontSize='130%');
    await q('[name=scale]').selectOption('years');

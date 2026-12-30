@@ -856,6 +856,14 @@ globalThis.MedicationReader=(()=>{
       x.confirm.textContent=(patient?f(patient.kg)+t(' кг · ',' kg · ')+data.age+' '+({days:t('дн.','d'),months:t('міс.','mo'),years:t('р.','yr')})[data.scale]+' · ':'')+(patient?.days!=null?t('Доношений новонароджений. Перевірено вік, показання та обмеження.','Term newborn. Age, indication and restrictions verified.'):
        t('Звірено показання, вік, масу, функцію органів та обмеження схеми.','Indication, age, weight, organ function and regimen restrictions verified.'));
       if(id==='apixaban')x.confirm.textContent+=t(' Перевірено ≥5 діб початкової антикоагуляції та день приймання апіксабану.','Confirmed ≥5 days of initial anticoagulation and the day of apixaban therapy.');
+      if(id==='dalteparin'&&patient){
+       x.confirm.textContent+=t(' Підтверджено початок лікування симптомної ВТЕ та відсутність тромбоцитопенії.',
+        'Confirmed initial treatment of symptomatic VTE and no thrombocytopenia.');
+       if(patient.months<24)x.confirm.textContent+=t(' Гестаційний вік при народженні ≥35 тижнів.',
+        ' Gestational age at birth ≥35 weeks.');
+       if(patient.months<12)x.confirm.textContent+=t(' Обрано форму без консервантів.',
+        ' Preservative-free formulation selected.');
+      }
       if(id==='pcc')x.confirm.textContent+=t(' Підтверджено приймання антагоніста вітаміну К та МНВ до введення.','Confirmed vitamin K antagonist and pre-treatment INR.');
      }
     };
@@ -909,6 +917,12 @@ globalThis.MedicationReader=(()=>{
       if(dose.daily)result.append(E('small',t('За 24 год при незмінній схемі · ','In 24 h at this schedule · ')+f(dose.daily)+' '+unit+
        t(' · звичайна емпірична межа ',' · usual empirical limit ')+f(c.usualDayMax)+' '+unit+t('. Корекція за AUC та функцією нирок.','. Adjust by AUC and renal function.')));
       if(dose.maintenance)result.append(E('small',t('Далі інфузія · ','Then infuse · ')+f(dose.maintenance)+t(' мг/год',' mg/h')));
+      if(id==='dalteparin'){
+       result.append(E('small',t('Показано одну початкову дозу з двох за добу. Не застосовуйте для титрування. Кров на анти-Ха візьміть через 4 год після введення, ще до четвертої дози.',
+        'One starting dose, given twice daily. Do not use for titration. Sample anti-Xa 4 h after administration, before dose four.')));
+       if(patient.months<12)result.append(E('small',t('Лише форма без консервантів. Не використовуйте багатодозовий флакон із бензиловим спиртом.',
+        'Use preservative-free FRAGMIN only. Avoid the multidose vial containing benzyl alcohol.')));
+      }
       if(id==='paracetamol'){
        if(q.route==='IV'){
         if(patient.kg<=10)result.append(E('small',t('Відберіть вказаний об’єм до розведення шприцом на 5 або 10 мл. Не підвішуйте цілий пакет.',

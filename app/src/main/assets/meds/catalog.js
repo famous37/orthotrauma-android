@@ -7337,16 +7337,16 @@ globalThis.medCatalog={
     "Check anti-Xa in severe renal impairment. At CrCl <30 mL/min discuss doubling the interval from a prophylactic dose to neuraxial catheter removal with anaesthesia, allowing at least 24 h per the FRAGMIN label. Assess haemostasis in liver failure."
    ],
    "watch": [
-    "Дітям перевірте анти-Ха через 4 год після введення, ще до четвертої дози. Ціль 0,5–1 МО/мл. Корекція на 25 МО/кг за протоколом. Контролюйте тромбоцити.",
-    "In children sample anti-Xa 4 h after administration before dose four. Target 0.5–1 IU/mL. Adjust in 25 IU/kg steps by protocol. Monitor platelets."
+    "Дітям перевірте анти-Ха через 4 год після введення, ще до четвертої дози. Ціль 0,5–1 МО/мл. Корекція на 25 МО/кг за протоколом. Контролюйте тромбоцити. За тромбоцитопенії в дитини не застосовуйте звичайний розрахунок. Звірте таблицю 6 інструкції FRAGMIN із гематологом.",
+    "In children sample anti-Xa 4 h after administration before dose four. Target 0.5–1 IU/mL. Adjust in 25 IU/kg steps by protocol. Monitor platelets. Do not use the standard calculation in children with thrombocytopenia. Review FRAGMIN Table 6 with haematology."
    ],
    "forms": [
-    "Підшкірно, одиниці анти-Ха. Немовлятам потрібен розчин без бензилового спирту.",
-    "Subcutaneous, anti-Xa units. Use benzyl alcohol-free preparations in infants."
+    "Підшкірно, одиниці анти-Ха. Новонародженим і немовлятам застосовуйте форму без консервантів. Не використовуйте для них багатодозовий флакон FRAGMIN із бензиловим спиртом.",
+    "Subcutaneous, anti-Xa units. Use preservative-free FRAGMIN in neonates and infants. Do not use the multidose vial containing benzyl alcohol in this group."
    ],
    "refs": [
     [
-     "FRAGMIN · DailyMed §§ 2.2, 2.4–2.5, Tables 2, 5, 4–5",
+     "FRAGMIN · DailyMed §§ 2.2, 2.4–2.5, 4, 5.1, 5.3 · Tables 2, 5, 6",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23527b8b-9b28-4e6d-9751-33b143975ac7"
     ],
     [
@@ -7376,14 +7376,14 @@ globalThis.medCatalog={
     },
     {
      "for": [
-      "Симптомна ВТЕ, від народження до 2 років при гестації ≥35 тижнів",
-      "Symptomatic VTE, birth to <2 years, gestation ≥35 weeks"
+      "Симптомна ВТЕ, від народження до досягнення 2 років, гестаційний вік при народженні ≥35 тижнів",
+      "Symptomatic VTE, birth to <2 years, gestational age at birth ≥35 weeks"
      ],
      "dose": [
       "Почніть із 150 МО/кг двічі на добу. Подальші дози й тривалість визначає дитячий гематолог за анти-Ха та перебігом ВТЕ.",
       "Start at 150 IU/kg twice daily. Paediatric haematology guides subsequent doses and duration by anti-Xa and VTE course."
      ],
-     "age": "infant",
+     "age": "child",
      "route": "SC",
      "ref": 0,
      "calc": {
