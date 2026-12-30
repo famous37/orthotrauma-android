@@ -186,7 +186,9 @@ function searchView(m,id,label,filter){
   }
   status.textContent=q.trim()?t('Знайдено — ','Results — ')+count:'';
  }
- append(m,searchField(input),status,body);refresh(input.value);
+ append(m,searchField(input),status,body);
+ if(id==='home')globalThis.OrthoVoice?.attach(input,lang,image('ic_voice'));
+ refresh(input.value);
 }
 // Gestures supplement real buttons. Leave screen edges to browser navigation,
 // reject multiple fingers and never intercept scrolling or pinch zoom.

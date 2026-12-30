@@ -1138,3 +1138,19 @@ main .cx-more .cx-link.row{border-top:1px solid var(--card-edge)}
 .search-suggestions strong{width:100%;font-size:.94rem;font-weight:600;color:var(--muted)}
 .search-suggestions button{min-height:48px;max-width:100%;white-space:normal;overflow-wrap:anywhere;
  text-align:start;color:var(--accent);background:var(--highlight);padding:10px 14px}
+
+.search-field .voice-search{position:absolute;inset-inline-start:2px;z-index:1;width:48px;height:48px;
+ background:transparent;border:0;box-shadow:none;padding:0;border-radius:50%}
+.search-field .voice-search .glyph{position:static;color:var(--accent);width:24px;height:24px}
+.search-field:has(.voice-search) input{padding-inline-start:52px}
+.search-field .voice-search:is(:hover,:focus-visible){background:var(--highlight);outline-offset:-4px}
+dialog.voice-dialog{color:var(--text);background:var(--surface);width:min(26rem,calc(100vw - 28px));
+ max-height:90dvh;padding:clamp(16px,5vw,26px);border:1px solid var(--card-edge);
+ border-radius:var(--radius);overflow-wrap:anywhere;box-shadow:var(--shadow)}
+.voice-dialog::backdrop{background:rgba(2,15,26,.62)}
+.voice-dialog .voice-title{margin:0 0 12px;font-size:1.25rem}
+.voice-copy{margin:0;font-size:.97rem;line-height:1.5}
+.voice-status{color:var(--accent);font-weight:620;margin-block:14px;line-height:1.45}
+.voice-controls{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:18px}
+.voice-controls button{min-height:48px;max-width:100%;white-space:normal}
+.voice-controls :is(.voice-insert,.voice-start){color:var(--surface);background:var(--accent)}

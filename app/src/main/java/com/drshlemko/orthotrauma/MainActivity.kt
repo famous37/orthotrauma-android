@@ -1243,7 +1243,7 @@ private val sections=listOf(
     }
     item {
      OrthoSearchField(query,{ query=it; homeState.requestScrollToItem(0) },
-      t("Пошук на пристрої","Search on device"),lang)
+      t("Пошук на пристрої","Search on device"),lang,voice=true)
     }
     if (query.isNotBlank()) {
      val tqMatch=matchesTourniquet(query)

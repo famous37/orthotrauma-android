@@ -235,7 +235,7 @@ internal fun OrthoSectionHeading(title: String, modifier: Modifier = Modifier) {
 @Composable
 internal fun OrthoSearchField(
     query: String, onQuery: (String) -> Unit, hint: String, lang: String,
-    submit: (() -> Unit)? = null
+    voice: Boolean = false, submit: (() -> Unit)? = null
 ) {
     val colors = MaterialTheme.colorScheme
     val keyboard = LocalSoftwareKeyboardController.current
@@ -268,7 +268,10 @@ internal fun OrthoSearchField(
             focusedTrailingIconColor = colors.primary, unfocusedTrailingIconColor = colors.onSurfaceVariant
         ),
         placeholder = { Text(hint, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-        leadingIcon = { OrthoIcon(R.drawable.ic_search, null) },
+        leadingIcon = {
+            if (voice) VoiceSearchButton(lang, query, onQuery)
+            else OrthoIcon(R.drawable.ic_search, null)
+        },
         trailingIcon = trailing,
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
         keyboardActions = KeyboardActions(onSearch = { runSearch() })

@@ -27,6 +27,8 @@ The device also stores pinned tool IDs, handedness and haptic preferences. Up to
 
 Optional offline dictionaries are bundled. The app stores the selected version and checksum on this device until you disable the dictionary or clear local data. Searching the directory does not contact a website. Opening an online publication or book sends a request to its provider.
 
+Optional voice search starts only when you select Start. Your device or browser speech service may process audio online under its own privacy policy. Do not dictate patient information. OrthoTrauma does not record or keep audio. You can review or discard the recognised text. Only inserting the phrase runs a local search. Typing is always available.
+
 The internal test APK has separate storage. Its GitHub updater is disabled. Offline articles are bundled with the app. Local searches stay on the device until you explicitly choose website search. RUST comparison is temporary. No measurements or answers are stored in favorites.
 
 On call. Case timers, checklist marks, neurovascular examination entries and their local timestamps remain in volatile memory for the current case. Starting a new case and confirming the reset clears those entries. Ending the session or closing the application process can discard them. There are no patient identifier fields, server uploads or automatic chart exports. Record the findings separately in the clinical record.
@@ -72,6 +74,8 @@ OrthoTrauma — освітній і професійний довідник з �
 На пристрої також зберігаються ідентифікатори закріплених інструментів, налаштування режиму лівої руки й тактильного відгуку. Історія містить до 12 ідентифікаторів нещодавно відкритих матеріалів. Для кожної статті зберігається місце читання. Введені клінічні дані й результати в цю історію не потрапляють. У розділі «Налаштування → Керування» можна очистити або вимкнути історію та позиції читання, зберігши закріплені інструменти й закладки. Кнопка «Копіювати результат» за вашою дією передає результат із поясненням і застереженням до системного буфера обміну. Його вміст може бути доступний іншим застосункам.
 
 Офлайн-словники входять до застосунку. На пристрої зберігаються версія й контрольна сума вибраного словника, доки ви не вимкнете його або не очистите локальні дані. Пошук у покажчику відбувається без мережі. Відкриття онлайн-публікації чи книжки надсилає запит на відповідний сайт.
+
+Голосовий пошук починається лише після натискання «Почати». Служба розпізнавання мовлення на пристрої чи в браузері може опрацьовувати аудіо через інтернет за власною політикою конфіденційности. Не диктуйте даних пацієнтів. OrthoTrauma не записує й не зберігає аудіо. Розпізнаний текст можна перевірити або відхилити. Пошук на пристрої починається після вставлення фрази. Ручне введення завжди доступне.
 
 Тестовий APK має окреме сховище. Перевірку оновлень GitHub у ньому вимкнено. Офлайн-статті входять до складу застосунку. Локальні запити залишаються на пристрої, доки ви явно не виберете пошук на сайті. Порівняння RUST тимчасове. Обране зберігає лише посилання на матеріали й шкали без результатів та відповідей.
 

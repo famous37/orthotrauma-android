@@ -2,7 +2,7 @@
 // so that a new HTML shell never runs with the previous clinical engine.
 const prefix = 'orthotrauma:' + self.registration.scope + ':';
 const cacheName = prefix + '__BUILD__';
-const resources = ['./','style.css','app.js','clinical.js','library.js',
+const resources = ['./','style.css','voice.js','app.js','clinical.js','library.js',
  'manifest.webmanifest','brand.png','icon-192.png','icon-512.png','privacy.txt','about/','info/','about/home-uk.png','about/home-en.png','about/digit-uk.png','about/digit-en.png'];
 const assets = new Set(resources.map(p => new URL(p, self.registration.scope).href));
 self.addEventListener('install', event => {

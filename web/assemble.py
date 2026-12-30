@@ -90,7 +90,7 @@ page=re.sub(r'<link[^>]+rel="(?:manifest|icon|apple-touch-icon)"[^>]*>', '', pag
 page=page.replace('<link rel="stylesheet" href="style.css">', '<style>'+(out/"style.css").read_text()+'</style>')
 page=page.replace('src="brand.png"', 'src="data:image/png;base64,'+base64.b64encode(brand.read_bytes()).decode('ascii')+'"')
 scripts=re.findall(r'<script defer src="([^"]+)"></script>',page)
-assert scripts==["clinical.js","library.js","app.js"], scripts
+assert scripts==["clinical.js","library.js","voice.js","app.js"], scripts
 inline=[]
 for file in scripts:
     page=page.replace(f'<script defer src="{file}"></script>','')

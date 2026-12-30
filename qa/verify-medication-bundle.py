@@ -22,7 +22,7 @@ assert not re.search(r'<script\s+[^>]*?src=|<link\s+[^>]*?rel="stylesheet"', htm
 index = (web / 'site/index.html').read_text(encoding='utf-8')
 inline = re.findall(r'<script>.*?</script>', index, flags=re.S)
 assert all(script in html for script in inline)
-assert html.count('<script>') == len(inline) + 3
+assert html.count('<script>') == len(inline) + 4
 assert b64encode((res / 'drawable-nodpi/brand_tree.png').read_bytes()).decode() in html
 
 def unpack(name):
@@ -60,6 +60,7 @@ print('PASS image dimensions for', len(sizes), 'studies')
 ordered = [matched(assets / 'meds' / f) for f in ['catalog.js', 'math.js', 'tools.js', 'review.js', 'case.js', 'reader.js']]
 ordered.extend(matched(assets / 'notes' / f) for f in ['templates.js', 'docx.js', 'font.js', 'pdf.js', 'notes.js'])
 matched(assets / 'notes/notes.css')
+ordered.append(matched(web / 'site/voice.js'))
 ordered.append(matched(web / 'site/app.js'))
 assert ordered == sorted(ordered)
 matched(assets / 'meds/rx.css')

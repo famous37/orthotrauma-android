@@ -42,7 +42,7 @@ icons=assignments['Icons']
 android="{http://schemas.android.com/apk/res/android}"
 resources={p.stem:p for p in Path('app/src/main/res/drawable').glob('*.xml')
            if p.stem.startswith(('ic_', 'nav_')) and p.stem != 'ic_launcher'}
-assert len(resources)==74 and resources.keys()==icons.keys()
+assert len(resources)==75 and resources.keys()==icons.keys()
 for key,resource in resources.items():
  xml=ET.parse(resource).getroot()
  svg=ET.fromstring(icons[key])
@@ -53,9 +53,10 @@ for key,resource in resources.items():
   else:
    assert mask.get('stroke') not in (None,'none') and mask.get('fill')=='none',key
    assert source.get(android+'strokeWidth')==mask.get('stroke-width'),key
-print('Matched paths and stroke widths for all 74 vector resources')
+print('Matched paths and stroke widths for',len(resources),'vector resources')
 standalone=next(web.glob('*.html')).read_bytes()
 assert (web/'dist/library.js').read_bytes() in standalone
+assert (web/'dist/voice.js').read_bytes() in standalone
 assert (web/'dist/app.js').read_bytes() in standalone
 assert (web/'dist/clinical.js').read_bytes() in standalone
 assert (web/'dist/privacy.txt').read_bytes()==privacy
