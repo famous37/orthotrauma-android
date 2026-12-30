@@ -82,7 +82,7 @@ def test(browser, path, native, lang, width):
     visit('desmopressin')
     alert('desmopressin-renal')
     blocked()
-    for drug in ('naproxen','ketorolac','etoricoxib','dexketoprofen'):
+    for drug in ('naproxen','ketorolac','etoricoxib','dexketoprofen','gabapentin','pregabalin','duloxetine'):
         visit(drug)
         alert(drug+'-renal')
         expect(q('.rx-dose-start + .rx-case-end + .rx-warn')).to_be_visible()
@@ -125,8 +125,21 @@ def test(browser, path, native, lang, width):
         visit(key)
         alert('allergy-heparin')
         blocked()
+    visit('pregabalin')
+    expect(q('.rx-case-findings [data-issue="pregabalin-renal"]')).to_have_count(0)
+    q('.rx-case-link').click()
+    add('medicines','gabapentin')
+    add('medicines','ciprofloxacin')
+    add('medicines','baclofen')
+    save()
+    alert('gabapentinoids')
+    visit('duloxetine')
+    alert('duloxetine-ciprofloxacin')
+    alert('duloxetine-renal')
+    visit('oxycodone')
+    alert('opioid-baclofen')
     assert not errors,errors
-    print('PASS',path,lang,width,'nasal dose, morphine and linezolid, low CrCl, new assessment, steroid and heparin flags, prior result removal')
+    print('PASS',path,lang,width,'opioid, NSAID, adjuvant and haemostasis alerts, CrCl and reassessment')
     page.close()
 
 

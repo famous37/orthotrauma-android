@@ -6,11 +6,23 @@
 
 [362 схеми дозування та їхні джерела / Dose review and source types](medications/dose-review.md)
 
-## Перевірка гемостазу й антикоагулянтів / Haemostasis and anticoagulation review
+## Звірка карток / Medication review
 
-Робоча редакція від 30 грудня 2026 року. Звірено зазначені в окремих оглядах питання для 48 схем 21 препарату. Локальні обмеження призначень та клінічне погодження залишаються окремими завданнями.
+На 30 грудня 2026 року двомовні позначки мають 46 карток зі 100 схемами. Це перевірка перелічених питань. Локальні форми препаратів та клінічне погодження звіряють окремо.
 
-Development review dated 30 December 2026. The following notes describe the checks for 48 regimens across 21 medicines. Local prescribing requirements and independent clinical sign-off remain outstanding.
+As of 30 December 2026, 46 cards covering 100 regimens have bilingual notes specifying the topics checked. Local product verification and independent clinical approval are still pending.
+
+### Знеболення й допоміжна терапія / Analgesia and adjuncts
+
+| Огляд / Review | Препарати / Medicines | Схеми / Regimens |
+| --- | ---: | ---: |
+| [Парацетамол і метамізол / Paracetamol and metamizole](nonopioid11m.md) | 2 | 8 |
+| [Опіоїди / Opioids](opi11m.md) | 6 | 14 |
+| [НПЗП / NSAIDs](nsaid11m.md) | 10 | 20 |
+| [Ад’юванти та гастропротекція / Adjuncts and gastroprotection](adjuvants11m.md) | 7 | 10 |
+| **Разом / Total** | **25** | **52** |
+
+### Гемостаз та антикоагулянти / Haemostasis and anticoagulation
 
 | Огляд / Review | Препарати / Medicines | Схеми / Regimens |
 | --- | ---: | ---: |
@@ -19,6 +31,7 @@ Development review dated 30 December 2026. The following notes describe the chec
 | [Прямі пероральні антикоагулянти / Direct oral anticoagulants](doac11.md) | 4 | 13 |
 | [Інші парентеральні антикоагулянти / Other parenteral anticoagulants](inject11.md) | 5 | 13 |
 | [Антиаґреґанти, гемостаз і тромболізис / Antiplatelets, haemostasis and thrombolysis](haemo11.md) | 6 | 10 |
+| **Разом / Total** | **21** | **48** |
 
 На картці розгорніть «Першоджерела». Дата стосується лише перелічених під нею питань. Після змін у тексті, схемах, посиланнях чи самій позначці повторно звірте змінену картку перед оновленням її контрольної суми в `qa/medicine-reviews11.json`. Формули поза карткою перевіряються окремо.
 

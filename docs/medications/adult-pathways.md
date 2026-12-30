@@ -1108,7 +1108,7 @@ UCSF, коротка інфузія при тяжкій інфекції. Для
 
 #### Омепразол
 
-Гастропротекція під час приймання НПЗП при ризику гастродуоденальної виразки, зокрема у віці >60 років, після виразки або кровотечі з верхніх відділів травного тракту.
+Профілактика гастродуоденальної виразки при прийманні НПЗП у пацієнтів групи ризику, зокрема у віці >60 років, після виразки чи кровотечі з верхніх відділів травного тракту. За NICE при остеоартрозі запропонуйте гастропротекцію на час приймання перорального НПЗП. Якщо лікуєте напад подагри НПЗП, розгляньте додавання інгібітора протонної помпи.
 
 Кишковорозчинна таблетка 20 мг. Призначайте цілою без подрібнення.
 
@@ -1122,7 +1122,7 @@ UCSF, коротка інфузія при тяжкій інфекції. Для
 
 **Моніторинг**
 
-Зберігається ризик кровотечі, ниркових і серцево-судинних ускладнень НПЗП. При мелені або гематемезисі негайно оцініть гемодинаміку й розпочніть ведення гострої кровотечі з верхніх відділів ШКТ. При підозрі на інтерстиційний нефрит скасуйте препарат і оцініть функцію нирок.
+Зберігається ризик кровотечі, ниркових і серцево-судинних ускладнень НПЗП. При мелені чи гематемезисі негайно оцініть гемодинаміку й розпочніть ведення гострої кровотечі з верхніх відділів ШКТ. При підозрі на тубулоінтерстиційний нефрит скасуйте препарат і оцініть функцію нирок. При тривалому лікуванні чи поєднанні з діуретиком розгляньте контроль магнію до початку й надалі.
 
 **Профілактика виразки при прийманні НПЗП · перорально**
 
@@ -1133,8 +1133,8 @@ UCSF, коротка інфузія при тяжкій інфекції. Для
 <details><summary>Усі джерела картки</summary>
 
 - [Omeprazole · UK SmPC §§4.1–4.5](<https://www.medicines.org.uk/emc/product/663/smpc>)
-- [NICE NG226 · Osteoarthritis · §§1.1–1.7](<https://www.nice.org.uk/guidance/ng226/chapter/Recommendations>)
-- [NICE NG219 · Gout · §§1.1–1.6](<https://www.nice.org.uk/guidance/ng219/chapter/Recommendations>)
+- [NICE NG226 · Osteoarthritis · §1.4.4](<https://www.nice.org.uk/guidance/ng226/chapter/Recommendations>)
+- [NICE NG219 · Gout · §1.3.2](<https://www.nice.org.uk/guidance/ng219/chapter/Recommendations>)
 
 </details>
 
@@ -4860,7 +4860,7 @@ Offer gastroprotection during oral NSAID treatment for osteoarthritis. Check BP,
 
 #### Omeprazole
 
-Gastroprotection during NSAID use for patients at ulcer risk, including age >60 years, previous ulcer or upper gastrointestinal bleeding.
+Prevention of NSAID-associated gastroduodenal ulcers in patients at risk, including age >60 years, previous ulcer or upper gastrointestinal bleeding. NICE advises offering gastroprotection during oral NSAID treatment for osteoarthritis and considering a proton pump inhibitor for NSAID treatment of a gout flare.
 
 Gastro-resistant 20 mg tablet. Administer intact without crushing.
 
@@ -4874,7 +4874,7 @@ No renal adjustment. In hepatic impairment 10–20 mg/day may suffice.
 
 **Monitoring**
 
-NSAID-related bleeding, renal and cardiovascular risks persist. Melaena or haematemesis requires immediate haemodynamic assessment and acute upper GI bleeding management. Stop therapy and evaluate renal function for suspected interstitial nephritis.
+NSAID-related bleeding, renal and cardiovascular risks persist. Melaena or haematemesis requires immediate haemodynamic assessment and acute upper GI bleeding management. Stop therapy and evaluate renal function for suspected tubulointerstitial nephritis. For prolonged treatment or concurrent diuretic use, consider checking magnesium at baseline and periodically.
 
 **Ulcer prevention during NSAID therapy · oral**
 
@@ -4885,8 +4885,8 @@ NSAID-related bleeding, renal and cardiovascular risks persist. Melaena or haema
 <details><summary>All monograph references</summary>
 
 - [Omeprazole · UK SmPC §§4.1–4.5](<https://www.medicines.org.uk/emc/product/663/smpc>)
-- [NICE NG226 · Osteoarthritis · §§1.1–1.7](<https://www.nice.org.uk/guidance/ng226/chapter/Recommendations>)
-- [NICE NG219 · Gout · §§1.1–1.6](<https://www.nice.org.uk/guidance/ng219/chapter/Recommendations>)
+- [NICE NG226 · Osteoarthritis · §1.4.4](<https://www.nice.org.uk/guidance/ng226/chapter/Recommendations>)
+- [NICE NG219 · Gout · §1.3.2](<https://www.nice.org.uk/guidance/ng219/chapter/Recommendations>)
 
 </details>
 

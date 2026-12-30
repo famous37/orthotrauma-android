@@ -1480,12 +1480,12 @@ globalThis.medCatalog={
     "Avoid in hypersensitivity. Opioids and other sedatives increase respiratory depression risk."
    ],
    "organ": [
-    "Виводиться нирками без істотного метаболізму в печінці. При CrCl <60 мл/хв змініть дозу й інтервал за таблицею інструкції. На гемодіалізі потрібна окрема схема.",
-    "Renally excreted with little hepatic metabolism. For CrCl <60 mL/min change dose and interval per label table. Haemodialysis requires a separate schedule."
+    "Виводиться переважно нирками в незміненому вигляді. За стабільної функції нирок оцініть CrCl. При CrCl <60 мл/хв дозу й інтервал доберіть за таблицею інструкції. На гемодіялізі потрібна окрема схема з додатковою дозою після сеансу.",
+    "Excreted mainly unchanged in urine. Estimate CrCl when renal function is stable. For CrCl <60 mL/min use the label table to select dose and interval. Haemodialysis requires a separate regimen with post-dialysis supplementation."
    ],
    "watch": [
-    "Перевірте сонливість, атаксію й ризик падінь. Припиняйте поступово протягом щонайменше 1 тижня. За одночасного приймання опіоїдів починайте з найменшої дози. Після початку й підвищення дози перевіряйте рівень свідомости та дихання, особливо в літніх пацієнтів або при ХОЗЛ.",
-    "Check sedation, ataxia and fall risk. Taper over at least 1 week. If combined with opioids start at the lowest dose. Check alertness and breathing at initiation and after dose increases, particularly in older adults or with COPD."
+    "Контролюйте сонливість, атаксію й ризик падінь. При поєднанні з опіоїдом чи іншим засобом, що пригнічує ЦНС, починайте з найменшої дози. Після початку й підвищення дози перевіряйте свідомість і дихання, особливо в літніх пацієнтів чи при ХОЗЛ. При плановому скасуванні знижуйте дозу поступово й індивідуально, оцінюючи симптоми відміни перед кожним наступним кроком.",
+    "Check sedation, ataxia and falls risk. With an opioid or another CNS depressant start at the lowest dose. Check alertness and breathing at initiation and after dose increases, especially in older adults or with COPD. For planned withdrawal, taper gradually and tailor each reduction to withdrawal symptoms assessed before the next step."
    ],
    "forms": [
     "Капсули, таблетки або розчин негайного вивільнення.",
@@ -1493,7 +1493,7 @@ globalThis.medCatalog={
    ],
    "refs": [
     [
-     "DailyMed · Neurontin §§2.1, 2.3, 5",
+     "DailyMed · Neurontin §§2.2–2.3, 2.5, 5",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=97935fd9-1d4a-43b6-a5d9-de994591187b"
     ],
     [
@@ -1516,7 +1516,14 @@ globalThis.medCatalog={
      "ref": 0
     }
    ],
-   "keywords": "опіоїди ХОЗЛ гіповентиляція COPD opioids respiratory depression"
+   "keywords": "опіоїди ХОЗЛ гіповентиляція COPD opioids respiratory depression",
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Початкові дози при постгерпетичній невралгії, кліренс креатиніну, пригнічення дихання й поступове скасування.",
+     "en": "Initial doses for postherpetic neuralgia, creatinine clearance, respiratory depression and gradual withdrawal."
+    }
+   }
   },
   {
    "id": "pregabalin",
@@ -1534,12 +1541,12 @@ globalThis.medCatalog={
     "Avoid in hypersensitivity or prior pregabalin angioedema. Opioids and sedatives increase the risk of respiratory compromise. Stop immediately for tongue or throat swelling and arrange emergency care for threatened airway obstruction."
    ],
    "organ": [
-    "Основне виведення нирками, мінімальний печінковий метаболізм. При CrCl <60 мл/хв скоригуйте добову дозу за таблицею 2. Після гемодіалізу передбачена додаткова доза.",
-    "Renal elimination, minimal hepatic metabolism. For CrCl <60 mL/min adjust total daily dose per Table 2. A supplementary dose is required after haemodialysis."
+    "Виводиться переважно нирками. Для відповідного показання визначте добову дозу при нормальній функції нирок. При CrCl <60 мл/хв доберіть відповідну дозу й частоту за таблицею 2. На гемодіялізі потрібна окрема схема з додатковою дозою одразу після кожного 4-годинного сеансу.",
+    "Predominantly renal elimination. Select the normal daily dose for the indication first. For CrCl <60 mL/min use the matching dose and frequency in Table 2. Haemodialysis requires a separate regimen with supplementation immediately after each 4-hour session."
    ],
    "watch": [
-    "Контролюйте запаморочення, падіння, набряки та збільшення маси. Скасовуйте поступово за ≥1 тиждень. За одночасного приймання опіоїдів починайте з найменшої дози. Після початку й підвищення дози перевіряйте рівень свідомости та дихання, особливо в літніх пацієнтів або при ХОЗЛ.",
-    "Monitor dizziness, falls, oedema and weight gain. Taper over ≥1 week. If combined with opioids start at the lowest dose. Check alertness and breathing at initiation and after dose increases, particularly in older adults or with COPD."
+    "Контролюйте запаморочення, падіння, набряки й збільшення маси. З опіоїдом чи іншим засобом, що пригнічує ЦНС, починайте з найменшої дози. Контролюйте свідомість і дихання після початку й підвищення дози, особливо в літніх пацієнтів чи при ХОЗЛ. При плановому скасуванні знижуйте дозу поступово. Перед кожним кроком оцініть симптоми відміни й скоригуйте темп, особливо після високих доз або тривалого лікування.",
+    "Monitor dizziness, falls, oedema and weight gain. With an opioid or another CNS depressant start at the lowest dose. Check alertness and breathing at initiation and after dose increases, particularly in older adults or with COPD. For planned withdrawal, taper gradually. Check withdrawal symptoms before each reduction and adjust the pace, especially after high doses or prolonged treatment."
    ],
    "forms": [
     "Капсули або розчин негайного вивільнення.",
@@ -1558,8 +1565,8 @@ globalThis.medCatalog={
    "doses": [
     {
      "for": [
-      "Ушкодження спинного мозку, CrCl ≥60 мл/хв",
-      "Spinal cord injury, CrCl ≥60 mL/min"
+      "Нейропатичний біль після ушкодження спинного мозку, CrCl ≥60 мл/хв",
+      "Neuropathic pain after spinal cord injury, CrCl ≥60 mL/min"
      ],
      "age": "adult",
      "route": "PO",
@@ -1593,8 +1600,8 @@ globalThis.medCatalog={
      "age": "adult",
      "route": "PO",
      "dose": [
-      "Почніть із 25 мг тричі на добу. За потреби й доброї переносности підвищте до 50 мг тричі на добу. Максимум 150 мг/добу. При CrCl <30 мл/хв або діалізі цієї схеми не застосовуйте.",
-      "Start 25 mg three times daily. If needed and tolerated, titrate to 50 mg three times daily. Maximum 150 mg/day. Do not use this regimen for CrCl <30 mL/min or dialysis."
+      "Почніть із 25 мг тричі на добу. За потреби й доброї переносности впродовж 1 тижня можна підвищити до 50 мг тричі на добу. Максимум 150 мг/добу. При CrCl <30 мл/хв або діялізі цієї схеми не застосовуйте.",
+      "Start 25 mg three times daily. If needed and tolerated, may increase within 1 week to 50 mg three times daily. Maximum 150 mg/day. Do not use this regimen for CrCl <30 mL/min or dialysis."
      ],
      "ref": 0,
      "protocols": [
@@ -1602,7 +1609,14 @@ globalThis.medCatalog={
      ]
     }
    ],
-   "keywords": "опіоїди ХОЗЛ гіповентиляція COPD opioids respiratory depression"
+   "keywords": "опіоїди ХОЗЛ гіповентиляція COPD opioids respiratory depression",
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Різні межі доз при діабетичній нейропатії та після травми спинного мозку, ниркова корекція, дихання й поступове скасування.",
+     "en": "Distinct dose limits for diabetic neuropathy and spinal cord injury, renal adjustment, respiratory monitoring and gradual withdrawal."
+    }
+   }
   },
   {
    "id": "duloxetine",
@@ -1616,8 +1630,8 @@ globalThis.medCatalog={
     "Painful diabetic polyneuropathy or chronic musculoskeletal pain including knee osteoarthritis. Exclude concurrent MAO inhibitors before initiation."
    ],
    "avoid": [
-    "Після відміни інгібітора МАО для психіатричних показань зачекайте ≥14 днів до дулоксетину, після відміни дулоксетину ≥5 днів до такого інгібітора МАО. Не починайте на тлі лінезоліду чи метиленового синього в/в. Трамадол підвищує ризик серотонінового синдрому, НПЗП — кровотечі.",
-    "After stopping a psychiatric MAO inhibitor wait ≥14 days before duloxetine. After stopping duloxetine wait ≥5 days before a psychiatric MAO inhibitor. Do not initiate during linezolid or IV methylene blue therapy. Tramadol increases serotonin syndrome risk and NSAIDs increase bleeding risk."
+    "Після скасування інгібітора МАО для психіятричних показань зачекайте ≥14 днів до дулоксетину, після скасування дулоксетину ≥5 днів до такого інгібітора МАО. Не починайте на тлі лінезоліду чи метиленового синього в/в. Уникайте поєднання з ципрофлоксацином через ризик токсичности дулоксетину. Трамадол підвищує ризик серотонінового синдрому, НПЗП — кровотечі.",
+    "After stopping a psychiatric MAO inhibitor wait ≥14 days before duloxetine. After stopping duloxetine wait ≥5 days before a psychiatric MAO inhibitor. Do not initiate during linezolid or IV methylene blue therapy. Avoid co-administration with ciprofloxacin due to the risk of duloxetine toxicity. Tramadol increases serotonin syndrome risk and NSAIDs increase bleeding risk."
    ],
    "organ": [
     "Уникайте при ШКФ <30 мл/хв, хронічній хворобі печінки, цирозі чи значному вживанні алкоголю.",
@@ -1633,15 +1647,15 @@ globalThis.medCatalog={
    ],
    "refs": [
     [
-     "DailyMed · Cymbalta §§2.3, 2.5–2.7, 4–5",
-     "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00acd9e9-b26a-4626-949e-112ecd2f27e6"
+     "DailyMed · Cymbalta §§2.4, 2.6–2.10, 4–5, 7.1",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2f7d4d67-10c1-4bf4-a7f2-c185fbad64ba"
     ]
    ],
    "doses": [
     {
      "for": [
-      "Хронічний м’язово-скелетний біль",
-      "Chronic musculoskeletal pain"
+      "Хронічний м’язово-скелетний біль · ШКФ ≥30 мл/хв",
+      "Chronic musculoskeletal pain · GFR ≥30 mL/min"
      ],
      "age": "adult",
      "route": "PO",
@@ -1659,15 +1673,22 @@ globalThis.medCatalog={
      "age": "adult",
      "route": "PO",
      "dose": [
-      "60 мг раз на добу. При зниженій функції нирок чи ризику непереносности почніть із меншої дози й поступово підвищте до 60 мг/добу. Вищі дози не дають додаткової користи. Контролюйте глікемію.",
-      "60 mg once daily. In renal impairment or if tolerability is a concern, start lower and titrate gradually to 60 mg/day. Higher doses offer no added benefit. Monitor glycaemia."
+      "60 мг раз на добу. При зниженій функції нирок у зазначеному діапазоні чи ризику непереносности розгляньте меншу початкову дозу з поступовим підвищенням до 60 мг/добу. Вищі дози гірше переносяться без доведеної додаткової користи. Контролюйте глікемію.",
+      "60 mg once daily. For impaired renal function within the stated range or a tolerability concern, consider a lower starting dose with gradual titration to 60 mg/day. Higher doses are less well tolerated with no proven additional benefit. Monitor glycaemia."
      ],
      "ref": 0,
      "protocols": [
       "dmpain"
      ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Початкові дози за показанням, обмеження за функцією нирок і печінки, інгібітори МАО та взаємодія з ципрофлоксацином.",
+     "en": "Indication-specific starting doses, renal and hepatic restrictions, MAO inhibitors and the ciprofloxacin interaction."
+    }
+   }
   },
   {
    "id": "amitriptyline",
@@ -1681,8 +1702,8 @@ globalThis.medCatalog={
     "Chronic neuropathic pain in adults including diabetic polyneuropathy. Assess cardiac conduction and orthostatic risk before titration."
    ],
    "avoid": [
-    "Протипоказаний після недавнього інфаркту, при блокаді серця, аритміях, коронарній недостатності та разом з інгібіторами МАО. Трамадол підвищує ризик судом.",
-    "Contraindicated after recent myocardial infarction, with heart block, arrhythmias, coronary insufficiency or MAO inhibitors. Tramadol increases seizure risk."
+    "Протипоказаний після недавнього інфаркту міокарда, при блокаді серця будь-якого ступеня, аритміях, коронарній недостатності, тяжкому ураженні печінки та з інгібіторами МАО. До початку амітриптиліну зачекайте ≥14 днів після незворотного неселективного інгібітора МАО або ≥1 добу після моклобеміду. Після амітриптиліну зачекайте ≥14 днів до інгібітора МАО. Трамадол підвищує ризик судом і серотонінового синдрому.",
+    "Contraindicated after recent myocardial infarction, with any heart block, arrhythmia, coronary insufficiency, severe liver disease or MAO inhibitors. Before amitriptyline wait ≥14 days after an irreversible non-selective MAO inhibitor or ≥1 day after moclobemide. After amitriptyline wait ≥14 days before an MAO inhibitor. Tramadol increases the risk of seizures and serotonin syndrome."
    ],
    "organ": [
     "При нирковій недостатності зазвичай зберігають дозу. При ураженні печінки титруйте обережно, при тяжкому не застосовуйте.",
@@ -1693,8 +1714,8 @@ globalThis.medCatalog={
     "Assess QT risk, urinary retention, orthostasis and falls. Review effect after 2–4 weeks. Overdose can cause serious arrhythmias."
    ],
    "forms": [
-    "Таблетки для приймання ввечері.",
-    "Oral tablets taken in the evening."
+    "Для початкової дози 10 мг увечері доберіть таблетку відповідного дозування.",
+    "For a 10 mg starting dose in the evening select a tablet of the appropriate strength."
    ],
    "refs": [
     [
@@ -1711,15 +1732,22 @@ globalThis.medCatalog={
      "age": "adult",
      "route": "PO",
      "dose": [
-      "Спочатку 10–25 мг увечері. За переносністю збільшуйте на 10–25 мг кожні 3–7 днів. Звичайна доза 25–75 мг/добу, не більше 75 мг за один прийом. Після 65 років починайте з нижньої межі діапазону. При плановій відміні знижуйте дозу поступово протягом кількох тижнів.",
-      "Start 10–25 mg in the evening. If tolerated, increase by 10–25 mg every 3–7 days. Usual dose 25–75 mg/day, maximum 75 mg per dose. Over age 65 start at the lower end of the range. For planned withdrawal taper gradually over several weeks."
+      "Спочатку 10–25 мг увечері. За переносністю збільшуйте на 10–25 мг кожні 3–7 днів. Звичайна доза 25–75 мг/добу, не більше 75 мг за один прийом. Після 65 років або при серцево-судинному захворюванні без протипоказань починайте з нижньої межі діапазону. При плановому скасуванні знижуйте дозу поступово протягом кількох тижнів.",
+      "Start 10–25 mg in the evening. If tolerated, increase by 10–25 mg every 3–7 days. Usual dose 25–75 mg/day, maximum 75 mg per dose. Over age 65 or with cardiovascular disease after excluding contraindications, start at the lower end of the range. Taper planned withdrawal gradually over several weeks."
      ],
      "ref": 0,
      "protocols": [
       "dmpain"
      ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Вечірня доза, темп титрування при нейропатичному болю, серцеві протипоказання й інтервали між препаратами.",
+     "en": "Evening dose, titration for neuropathic pain, cardiac contraindications and switching intervals."
+    }
+   }
   },
   {
    "id": "baclofen",
@@ -1737,8 +1765,8 @@ globalThis.medCatalog={
     "Avoid in hypersensitivity. Alcohol, opioids and sedatives increase CNS depression. Check whether tone supports balance."
    ],
    "organ": [
-    "Виводиться переважно нирками. При їх дисфункції перегляньте дозу до першого прийому. Стандартна схема нижче для збереженої функції нирок.",
-    "Excreted mainly by the kidney. Review dose before the first administration in renal dysfunction. Standard regimen below assumes preserved kidney function."
+    "Виводиться переважно нирками. При порушенні їхньої функції можливе накопичення. До першого прийому перегляньте дозу й потребу в її зменшенні. Наведена схема лише для збереженої функції нирок.",
+    "Predominantly renal excretion. Impairment may lead to accumulation. Review the dose and need for reduction before the first administration. This regimen assumes preserved renal function."
    ],
    "watch": [
     "Оцініть силу, пересаджування та ходу. При сонливості чи слабкості не збільшуйте дозу. Різке скасування може спричинити галюцинації та судоми. Якщо функціональної користі немає, поступово знижуйте дозу до відміни.",
@@ -1757,18 +1785,25 @@ globalThis.medCatalog={
    "doses": [
     {
      "for": [
-      "Спастичність спінального походження",
-      "Spasticity of spinal origin"
+      "Спастичність спінального походження · збережена функція нирок",
+      "Spinal spasticity · preserved renal function"
      ],
      "age": "adult",
      "route": "PO",
      "dose": [
-      "Почніть із 5 мг тричі на добу. Якщо потрібно й добре переноситься, кожні 3 дні підвищуйте разову дозу до 10, потім 15, далі 20 мг тричі на добу. Залиште найменшу ефективну дозу. Максимум 80 мг/добу у 4 прийоми.",
-      "Start 5 mg three times daily. If needed and tolerated increase each dose every 3 days to 10, then 15, then 20 mg three times daily. Keep the lowest effective dose. Maximum 80 mg/day in 4 doses."
+      "Почніть із 5 мг тричі на добу. За потреби й доброї переносности кожні 3 дні підвищуйте разову дозу до 10, потім 15, далі 20 мг тричі на добу. Залиште найменшу ефективну дозу. Лише за потреби подальшого збільшення — до 20 мг чотири рази на добу, максимум 80 мг/добу.",
+      "Start 5 mg three times daily. If needed and tolerated, increase each dose every 3 days to 10, then 15, then 20 mg three times daily. Keep the lowest effective dose. Only if a further increase is required, use up to 20 mg four times daily, maximum 80 mg/day."
      ],
      "ref": 0
     }
-   ]
+   ],
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Пероральне титрування при спастичності, добова межа, ниркове виведення й ризик різкого скасування.",
+     "en": "Oral titration for spasticity, daily limit, renal elimination and risks of abrupt withdrawal."
+    }
+   }
   },
   {
    "id": "cefazolin",
@@ -11525,8 +11560,8 @@ globalThis.medCatalog={
     "No dose adjustment for renal or hepatic impairment."
    ],
    "watch": [
-    "Оцініть ризик за неконтрольованої гіпертензії або недавньої судинної події. Забезпечте вентиляцію, нітрилові рукавички, маску й захисні окуляри. Підготуйте знеболення, контролюйте тиск під час і після процедури. Сильний біль чи пухирі вимагають негайного огляду через ризик глибокого опіку.",
-    "Assess risk with uncontrolled hypertension or recent vascular events. Use ventilation, nitrile gloves, a mask and goggles. Prepare analgesia and monitor blood pressure during and after treatment. Assess severe pain or blisters immediately for deep burns."
+    "Оцініть ризик при неконтрольованій гіпертензії чи недавній судинній події. Забезпечте вентиляцію, нітрилові рукавички, маску й захисні окуляри. Підготуйте знеболення, контролюйте тиск під час і після процедури. При сильному болю негайно зніміть пластир та огляньте шкіру щодо опіку. Пухирі потребують негайного огляду.",
+    "Assess risk in uncontrolled hypertension or after a recent vascular event. Use ventilation, nitrile gloves, a mask and goggles. Prepare analgesia and monitor blood pressure during and after treatment. For severe pain remove the patch immediately and examine the skin for burns. Blisters require immediate assessment."
    ],
    "forms": [
     "Пластир Qutenza 8% · 179 мг в одному пластирі. Процедурна аплікація навченим медичним персоналом.",
@@ -11538,7 +11573,7 @@ globalThis.medCatalog={
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3ffbbcb0-ad93-4f15-bb38-5da76a71c735"
     ],
     [
-     "Qutenza · UK SmPC §4.2 · Renal and hepatic impairment",
+     "Qutenza · UK SmPC §§4.2, 4.4 · Organ impairment and burns",
      "https://www.medicines.org.uk/emc/product/573/smpc"
     ]
    ],
@@ -11551,15 +11586,22 @@ globalThis.medCatalog={
      "age": "adult",
      "route": "Topical",
      "dose": [
-      "До 4 пластирів загалом на болючі ділянки стоп на 30 хв одноразово. Повільно згорніть клейкою поверхнею всередину. Нанесіть гель із набору на ≥1 хв, витріть насухо, вимийте шкіру водою з м’яким милом і висушіть. За рецидиву болю повторіть не раніше ніж через 3 місяці.",
-      "Apply up to 4 patches in total to painful areas of the feet once for 30 min. Roll off slowly with adhesive facing inward. Leave the supplied cleansing gel on for ≥1 min, wipe dry, wash with mild soap and water and dry. If pain recurs, allow at least 3 months before repeating."
+      "До 4 пластирів загалом на болючі ділянки стоп на 30 хв одноразово. Повільно згорніть клейкою поверхнею всередину. Нанесіть гель із набору на ≥1 хв, зітріть сухою серветкою, вимийте шкіру водою з м’яким милом і висушіть. Кілька днів можлива підвищена чутливість до тепла. За рецидиву болю повторіть не раніше ніж через 3 місяці.",
+      "Apply up to 4 patches in total to painful areas of the feet once for 30 min. Roll off slowly with adhesive facing inward. Leave the supplied cleansing gel on for ≥1 min, remove with a dry wipe, wash with mild soap and water and dry. Heat sensitivity can persist for a few days. If pain recurs, allow at least 3 months before repeating."
      ],
      "ref": 0,
      "protocols": [
       "dmpain"
      ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Огляд стоп, час аплікації й повторення за інструкцією США, очищення шкіри та дії при підозрі на опік.",
+     "en": "Foot examination, US application time and retreatment interval, skin cleansing and action for a suspected burn."
+    }
+   }
   },
   {
    "id": "regular-insulin",
@@ -12022,8 +12064,8 @@ globalThis.medCatalog={
    "group": "pain",
    "keywords": "гастропротекція виразка НПЗП ІПП PPI gastroprotection NSAID ulcer",
    "use": [
-    "Гастропротекція під час приймання НПЗП при ризику гастродуоденальної виразки, зокрема у віці >60 років, після виразки або кровотечі з верхніх відділів травного тракту.",
-    "Gastroprotection during NSAID use for patients at ulcer risk, including age >60 years, previous ulcer or upper gastrointestinal bleeding."
+    "Профілактика гастродуоденальної виразки при прийманні НПЗП у пацієнтів групи ризику, зокрема у віці >60 років, після виразки чи кровотечі з верхніх відділів травного тракту. За NICE при остеоартрозі запропонуйте гастропротекцію на час приймання перорального НПЗП. Якщо лікуєте напад подагри НПЗП, розгляньте додавання інгібітора протонної помпи.",
+    "Prevention of NSAID-associated gastroduodenal ulcers in patients at risk, including age >60 years, previous ulcer or upper gastrointestinal bleeding. NICE advises offering gastroprotection during oral NSAID treatment for osteoarthritis and considering a proton pump inhibitor for NSAID treatment of a gout flare."
    ],
    "avoid": [
     "Протипоказаний при гіперчутливості до похідних бензімідазолу та з нелфінавіром. При прийманні клопідогрелю оберіть інший засіб гастропротекції.",
@@ -12034,8 +12076,8 @@ globalThis.medCatalog={
     "No renal adjustment. In hepatic impairment 10–20 mg/day may suffice."
    ],
    "watch": [
-    "Зберігається ризик кровотечі, ниркових і серцево-судинних ускладнень НПЗП. При мелені або гематемезисі негайно оцініть гемодинаміку й розпочніть ведення гострої кровотечі з верхніх відділів ШКТ. При підозрі на інтерстиційний нефрит скасуйте препарат і оцініть функцію нирок.",
-    "NSAID-related bleeding, renal and cardiovascular risks persist. Melaena or haematemesis requires immediate haemodynamic assessment and acute upper GI bleeding management. Stop therapy and evaluate renal function for suspected interstitial nephritis."
+    "Зберігається ризик кровотечі, ниркових і серцево-судинних ускладнень НПЗП. При мелені чи гематемезисі негайно оцініть гемодинаміку й розпочніть ведення гострої кровотечі з верхніх відділів ШКТ. При підозрі на тубулоінтерстиційний нефрит скасуйте препарат і оцініть функцію нирок. При тривалому лікуванні чи поєднанні з діуретиком розгляньте контроль магнію до початку й надалі.",
+    "NSAID-related bleeding, renal and cardiovascular risks persist. Melaena or haematemesis requires immediate haemodynamic assessment and acute upper GI bleeding management. Stop therapy and evaluate renal function for suspected tubulointerstitial nephritis. For prolonged treatment or concurrent diuretic use, consider checking magnesium at baseline and periodically."
    ],
    "forms": [
     "Кишковорозчинна таблетка 20 мг. Призначайте цілою без подрібнення.",
@@ -12047,11 +12089,11 @@ globalThis.medCatalog={
      "https://www.medicines.org.uk/emc/product/663/smpc"
     ],
     [
-     "NICE NG226 · Osteoarthritis · §§1.1–1.7",
+     "NICE NG226 · Osteoarthritis · §1.4.4",
      "https://www.nice.org.uk/guidance/ng226/chapter/Recommendations"
     ],
     [
-     "NICE NG219 · Gout · §§1.1–1.6",
+     "NICE NG219 · Gout · §1.3.2",
      "https://www.nice.org.uk/guidance/ng219/chapter/Recommendations"
     ]
    ],
@@ -12074,7 +12116,14 @@ globalThis.medCatalog={
       "hip-oa"
      ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Профілактика виразки під час лікування НПЗП, гастропротекція при остеоартрозі й подагрі, взаємодія з клопідогрелем.",
+     "en": "Ulcer prevention during NSAID therapy, gastroprotection in osteoarthritis and gout, and the clopidogrel interaction."
+    }
+   }
   },
   {
    "id": "mupirocin",

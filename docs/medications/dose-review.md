@@ -128,9 +128,9 @@ Each line groups records sharing one primary source URL. The identifiers combine
 | [DailyMed · Tramadol · Dosage and administration, precautions](<https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b5852b90-e415-47ef-8f73-87266b58e033>) | tramadol/1 |
 | [DailyMed · Hydromorphone · Dosage and administration, precautions](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9eebd88a-5632-460f-b7b6-26c8a180540d>) | hydromorphone/1 |
 | [DailyMed · Buprenorphine · Dosage and administration, precautions](<https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=professional&setid=69ec3405-78ee-4cb4-9180-9bea937a8dcd>) | buprenorphine/1, buprenorphine/2 |
-| [DailyMed · Neurontin §§2.1, 2.3, 5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=97935fd9-1d4a-43b6-a5d9-de994591187b>) | gabapentin/1 |
+| [DailyMed · Neurontin §§2.2–2.3, 2.5, 5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=97935fd9-1d4a-43b6-a5d9-de994591187b>) | gabapentin/1 |
 | [DailyMed · Lyrica §§2.3, 2.7–2.8 (Table 2), 5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d4734e7d-5079-455e-8ff5-8f4539c998a9>) | pregabalin/1, pregabalin/2, pregabalin/3 |
-| [DailyMed · Cymbalta §§2.3, 2.5–2.7, 4–5](<https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00acd9e9-b26a-4626-949e-112ecd2f27e6>) | duloxetine/1, duloxetine/2 |
+| [DailyMed · Cymbalta §§2.4, 2.6–2.10, 4–5, 7.1](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2f7d4d67-10c1-4bf4-a7f2-c185fbad64ba>) | duloxetine/1, duloxetine/2 |
 | [Amitriptyline hydrochloride · UK SmPC §§4.1–4.5](<https://www.medicines.org.uk/emc/product/100841/smpc>) | amitriptyline/1 |
 | [DailyMed · Baclofen · Dosage and administration, precautions](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c17527be-661d-42f5-b6f6-56a681ba7870>) | baclofen/1 |
 | [DailyMed · Cefuroxime · prescribing information](<https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=07170ee3-1a24-424f-a2a2-00bc92e98f85&type=display>) | cefuroxime/1 + |

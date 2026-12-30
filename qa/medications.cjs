@@ -428,9 +428,12 @@ const revisions=require('./medicine-reviews11.json');
 assert.deepEqual(Object.keys(revisions).sort(),drugs.filter(d=>d.review).map(d=>d.id).sort());
 const haemostasis=drugs.filter(d=>d.group==='hemostasis');
 assert.equal(haemostasis.length,21);
+const analgesia=drugs.filter(d=>d.group==='pain');
+assert.equal(analgesia.length,25);
+assert.equal(analgesia.reduce((n,d)=>n+d.doses.length,0),52);
 assert.equal(haemostasis.reduce((n,d)=>n+d.doses.length,0),48);
 for(const d of drugs){
- if(d.group==='hemostasis')assert.ok(d.review,d.id);
+ if(['hemostasis','pain'].includes(d.group))assert.ok(d.review,d.id);
  if(!d.review)continue;
  const {date,topic}=d.review;
  assert.match(date,/^\d{4}-\d{2}-\d{2}$/);

@@ -111,12 +111,13 @@ globalThis.RxReview=(()=>{
   'Трамадол із цим антидепресантом може спричинити серотоніновий синдром. Перегляньте поєднання та нагляд, особливо на початку лікування й після зміни дози.',
   'Tramadol with this antidepressant can cause serotonin syndrome. Review the combination and monitoring, particularly at initiation and after dose changes.',[tramadol]);
  const morphine=medCatalog.drugs.find(d=>d.id==='morphine').refs[2];
+ const opioidRefs=Object.fromEntries(opioids.map(id=>[id,medCatalog.drugs.find(d=>d.id===id).refs[{
+  fentanyl:2,morphine:2,oxycodone:1,tramadol:0,hydromorphone:0,buprenorphine:0
+ }[id]]]));
  rule('overlap','multiple-opioids',opioids,opioids,
   'Кілька опіоїдів у переліку. Звірте шлях, останню дозу й час, чи йдеться про заміну або одночасне застосування. Можливі глибока седація та пригнічення дихання.',
   'Multiple opioids listed. Check route, last dose and time, and whether this is a switch or concurrent treatment. Risk of profound sedation and respiratory depression.',
-  [],Object.fromEntries(opioids.map(id=>[id,medCatalog.drugs.find(d=>d.id===id).refs[{
-   fentanyl:2,morphine:2,oxycodone:1,tramadol:0,hydromorphone:0,buprenorphine:0
-  }[id]]])));
+  [],opioidRefs);
  rule('interaction','morphine-linezolid',['morphine'],['linezolid'],
   'Лінезолід пригнічує МАО. За інструкцією США ін’єкційний морфін протипоказаний під час лікування лінезолідом та протягом 14 діб після його припинення. Негайно звірте знеболення з фахівцем.',
   'Linezolid inhibits MAO. US labelling contraindicates morphine injection during linezolid treatment and for 14 days after stopping it. Seek urgent specialist analgesia review.',[morphine,linezolid]);
@@ -131,6 +132,19 @@ globalThis.RxReview=(()=>{
   'Регулярне приймання парацетамолу може змінити МНВ. Звірте сумарну дозу й тривалість. За інструкцією ALTAN при 4 г/добу протягом ≥4 діб посильте контроль МНВ під час лікування й ще 1 тиждень після припинення.',
   'Regular paracetamol may alter INR. Check cumulative dose and duration. ALTAN labelling calls for closer INR monitoring at 4 g/day for ≥4 days, during coadministration and for 1 week afterwards.',
   [medCatalog.drugs.find(d=>d.id==='paracetamol').refs[0],warfarin]);
+ rule('interaction','duloxetine-ciprofloxacin',['duloxetine'],['ciprofloxacin'],
+  'Ципрофлоксацин може підвищити концентрацію дулоксетину через пригнічення CYP1A2. Уникайте поєднання. Якщо заміна неможлива, потрібен нагляд за ознаками токсичности дулоксетину.',
+  'Ciprofloxacin inhibits CYP1A2 and may increase duloxetine exposure. Avoid this combination. If unavoidable, monitor for duloxetine toxicity.',
+  [label('Ciprofloxacin · §7','f818ed31-c746-4171-afdf-57a75434e5f1'),medCatalog.drugs.find(d=>d.id==='duloxetine').refs[0]]);
+ rule('overlap','gabapentinoids',['gabapentin'],['pregabalin'],
+  'Габапентин і прегабалін можуть посилювати дію один одного. Звірте, чи запляновано перехід, останню дозу та ниркову функцію. Не підсумовуйте стандартних схем.',
+  'Gabapentin and pregabalin may have additive effects. Verify any planned switch, the last dose and kidney function. Do not combine the standard regimens.',
+  [['NHS SPS · Gabapentin and pregabalin','https://sps.nhs.uk/articles/switching-between-gabapentin-and-pregabalin-for-neuropathic-pain/'],
+   medCatalog.drugs.find(d=>d.id==='pregabalin').refs[0]]);
+ rule('interaction','opioid-baclofen',opioids,['baclofen'],
+  'Баклофен і опіоїд можуть посилювати пригнічення ЦНС. Звірте дози й ниркову функцію. Контролюйте рівень свідомости, седацію та дихання.',
+  'Baclofen and opioids may cause additive CNS depression. Review doses and renal function. Monitor alertness, sedation and ventilation.',
+  [medCatalog.drugs.find(d=>d.id==='baclofen').refs[0]],opioidRefs);
  function check(ids,allergies){
   for(const entries of [ids,allergies]){
    if(!Array.isArray(entries))throw new TypeError('Expected a list of catalogue IDs');

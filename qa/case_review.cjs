@@ -32,7 +32,7 @@ function verify({kind,code,ids:involved,text,refs}){
  }
 }
 bilingual(scope);
-assert.equal(new Set(rules.map(r=>r.code)).size,24);
+assert.equal(new Set(rules.map(r=>r.code)).size,27);
 for(const rule of rules){
  verify(rule);
  for(const group of [rule.left,rule.right]){
@@ -74,6 +74,9 @@ assert.deepEqual(check(['calcium-carbonate','ceftriaxone'],[]),[]);
 assert.deepEqual(check(['paracetamol','ibuprofen'],[]),[]);
 // Independent regression fixtures. Keep route-specific and temporal caveats in both languages.
 const examples=[
+ ['duloxetine','ciprofloxacin','duloxetine-ciprofloxacin',/CYP1A2/],
+ ['pregabalin','gabapentin','gabapentinoids',/switch/],
+ ['tramadol','baclofen','opioid-baclofen',/CNS depression/],
  ['ibuprofen','aspirin','ibuprofen-aspirin',/antiplatelet/],
  ['morphine','linezolid','morphine-linezolid',/14 days/],
  ['fentanyl','buprenorphine','multiple-opioids',/respiratory depression/],
@@ -120,7 +123,7 @@ for(let i=0;i<ids.length;i++)for(let j=0;j<i;j++){
  pairs++;
  if(actual.length)matched++;
 }
-assert.equal(matched,281);
+assert.equal(matched,289);
 const triple=check(['naproxen','ibuprofen','diclofenac'],[]);
 assert.equal(triple.length,1);
 assert.equal(triple[0].ids.length,3);
@@ -128,7 +131,7 @@ assert.deepEqual(check(['aspirin','ketorolac','ketorolac'],['aspirin']).map(w=>w
  ['allergy','duplicate','interaction']);
 const complex=check(ids,[]);
 assert.equal(complex.length,rules.length);
-assert.equal(new Set(complex.flatMap(w=>w.ids)).size,60);
+assert.equal(new Set(complex.flatMap(w=>w.ids)).size,61);
 complex.forEach(verify);
 assert.throws(()=>rules[0].left.pop(),TypeError);
 assert.throws(()=>complex[0].text[1]='changed',TypeError);

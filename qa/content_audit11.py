@@ -16,7 +16,7 @@ EXPECTED = {
     'connections/packs/lower.json':55, 'connections/packs/trauma.json':55,
     'connections/packs/upper.json':55, 'duty_checklists.json':72,
     'learning/topics.json':60, 'library.json':1988, 'radiology/normal.json':48,
-    'meds/catalog.js':2641, 'notes/templates.js':285,
+    'meds/catalog.js':2648, 'notes/templates.js':285,
     'radiology/measurement-data.js':77, 'radiology/registry.js':124,
 }
 
@@ -192,7 +192,7 @@ def main():
         numeric+=has_digits
         if worded:
             lexical.append(key)
-    check(numeric==1632,f'Review number-bearing field count: {numeric}')
+    check(numeric==1633,f'Review number-bearing field count: {numeric}')
     check(len(lexical)==39,f'Review new verbal thresholds: {lexical}')
     hosts={urlsplit(site).hostname for site in links}
     occurrences=sum(map(len,links.values()))

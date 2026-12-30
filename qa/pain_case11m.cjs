@@ -6,14 +6,15 @@ const M=RxMath,drug=id=>medCatalog.drugs.find(d=>d.id===id);
 global.window={rxNative:true};
 function preview(id,meds,renal){
  const child=renal?.status==='paediatric',alerts=[];
- function E(tag,text){return {dataset:{},append(){},setAttribute(){}}}
+ function E(){
+  return {dataset:{},append(...items){
+   for(const child of items)if(child?.dataset?.issue)alerts.push(child.dataset.issue);
+  }};
+ }
  const node=()=>E();
  const view=RxCaseView({
   active:{age:child?'8':'61',kg:child?'30':'70',scale:'years',renal,medicines:{status:'listed',ids:meds},allergies:{status:'none',ids:[]}},
-  M,t:(uk,en)=>en,L:pair=>pair[1],E,h2:node,btn:node,muted:node,add:(element,...items)=>{
-   for(const child of items)if(child?.dataset?.issue)alerts.push(child.dataset.issue);
-   return element;
-  }
+  M,t:(uk,en)=>en,L:pair=>pair[1],E,h2:node,btn:node,muted:node,add:(element,...items)=>{element.append(...items);return element}
  });
  const result=view.review(id);
  if(result.blocked)assert.ok(result.shortcut);
@@ -103,3 +104,47 @@ for(const age of [18,64,65,90])for(const kg of [49.999,50,50.001]){
 }
 assert.deepEqual(drug('diclofenac').doses.map(q=>q.route),['PO','Topical']);
 console.log('PASS 20 NSAID regimens, CrCl limits, age, formulation and overlap guards');
+
+const other=['gabapentin','pregabalin','duloxetine','amitriptyline','baclofen','capsaicin','omeprazole'];
+verifyGroup(other,[1,3,2,1,1,1,1]);
+const numeric={
+ gabapentin:[[1,300,2,300,3,300,1800,3]],
+ pregabalin:[[75,1,150,2,3,300,600],[50,1,100,300],[25,1,50,150,30]],
+ duloxetine:[[30,1,60,60],[60,60]],
+ amitriptyline:[[10,25,10,25,3,7,25,75,75,65]],
+ baclofen:[[5,3,10,15,20,20,80]],
+ capsaicin:[[4,30,1,3]],omeprazole:[[20]]
+};
+for(const id of other)for(const [i,q] of drug(id).doses.entries()){
+ assert.equal(q.route,id==='capsaicin'?'Topical':'PO');
+ assert.equal(q.age,'adult');
+ assert.equal(M.fits(q,M.patient(55,17,'years')),false);
+ assert.ok(!q.calc);
+ for(const s of q.dose)
+  assert.deepEqual(s.replace(/(\d),(\d)/g,'$1.$2').match(/\d+(?:\.\d+)?/g).map(Number),numeric[id][i],id);
+}
+for(const id of ['gabapentin','pregabalin']){
+ for(const c of [0,29.99999,30,59.99999,60,60.00001,75]){
+  const notice=preview(id,[],estimate(c)).renalNotice;
+  assert.equal(Boolean(notice),c<60);
+  if(notice&&id==='pregabalin'){
+   assert.equal(notice[1].includes('diabetic polyneuropathy only'),c>=30);
+   assert.equal(notice[1].includes('None of the displayed'),c<30);
+  }
+ }
+ assert.match(preview(id,[],{status:'dialysis'}).renalNotice[1],/post-session/);
+ assert.match(preview(id,[],{status:'unstable'}).renalNotice[1],/reliable/);
+ assert.equal(preview(id,[],{status:'paediatric'}).renalNotice,null);
+}
+// Do not derive a GFR classification from CrCl.
+for(const c of [10,30,99])assert.match(preview('duloxetine',[],estimate(c)).renalNotice[1],/Do not substitute/);
+for(const [id,b,code] of [
+ ['duloxetine','ciprofloxacin','duloxetine-ciprofloxacin'],
+ ['pregabalin','gabapentin','gabapentinoids'],
+ ...opioids.map(id=>[id,'baclofen','opioid-baclofen'])
+])for(const [card,recorded] of [[id,b],[b,id]]){
+ const result=preview(card,[recorded],estimate(80));
+ assert.ok(result.alerts.includes(code),card+'/'+recorded);
+ assert.ok(result.shortcut);
+}
+console.log('PASS 10 adult adjuvant regimens, both language versions, CrCl vs GFR and 16 ordered interaction checks');

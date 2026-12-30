@@ -159,6 +159,26 @@ globalThis.RxCaseView=({active,save,M,t,L,f,E,add,btn,go,back,h1,h2,block,muted,
   const unknown=['unstable','dialysis','outside','invalid'].includes(r?.status)||
    (r?.status==='estimated'&&(!Number.isFinite(c)||c<0));
   if(!unknown&&r?.status!=='estimated')return null;
+  if(id==='duloxetine')return [
+   'Для дулоксетину звірте ШКФ окремо. CrCl за Кокрофтом–Ґолтом не підставляйте замість ШКФ. При ШКФ <30 мл/хв уникайте застосування.',
+   'Assess GFR separately for duloxetine. Do not substitute Cockcroft–Gault CrCl for GFR. Avoid use at GFR <30 mL/min.'];
+  if(id==='gabapentin'||id==='pregabalin'){
+   if(r.status==='dialysis')return [
+    'Для діялізу потрібна окрема схема. Звірте метод і час процедури. При гемодіялізі перевірте також додаткову дозу після сеансу.',
+    'Dialysis requires a separate schedule. Check modality and timing. For haemodialysis also verify the post-session supplemental dose.'];
+   if(unknown)return [
+    'Стандартна схема потребує надійної оцінки функції нирок. Уточніть дозу й інтервал до призначення.',
+    'Standard dosing requires a reliable kidney assessment. Review dose and interval before prescribing.'];
+   if(c<60&&id==='gabapentin')return [
+    'CrCl <60 мл/хв. Звірте дозу габапентину та інтервал за нирковою таблицею. Стандартна титрація цієї картки не підходить.',
+    'CrCl <60 mL/min. Check gabapentin dose and interval in the renal table. The standard titration on this card does not apply.'];
+   if(c<30)return [
+    'CrCl <30 мл/хв. Жодна з наведених схем прегабаліну не підходить. Потрібна окрема корекція за показанням і нирковою таблицею.',
+    'CrCl <30 mL/min. None of the displayed pregabalin schedules apply. Adjust separately by indication and the renal table.'];
+   if(c<60)return [
+    'CrCl від 30 до <60 мл/хв. Знижена схема прегабаліну в цій картці лише для діабетичної полінейропатії. Для інших показань звірте ниркову таблицю.',
+    'CrCl 30 to <60 mL/min. The reduced pregabalin regimen here is for diabetic polyneuropathy only. Check the renal table for other indications.'];
+  }
   const nsaids=['naproxen','etoricoxib','dexketoprofen','ketorolac'];
   if(unknown&&nsaids.includes(id))return [
    'Немає придатної оцінки CrCl. Перед застосуванням НПЗП окремо оцініть ниркову функцію й стан гідратації. Не використовуйте стандартну схему без звірки.',
