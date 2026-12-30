@@ -71,7 +71,7 @@ import org.json.JSONObject
 
 internal const val SITE = "https://www.drshlemko.com/"
 private fun trusted(uri: Uri) = BrowserPolicy.embedded(uri.toString())
-private fun Context.openExternal(url: String) {
+private fun Context.openExternal(url: String, onFailure: () -> Unit = {}) {
  if (!BrowserPolicy.external(url)) return
  val uri = url.toUri()
  val action = when (uri.scheme) {
@@ -79,7 +79,7 @@ private fun Context.openExternal(url: String) {
   "mailto" -> Intent.ACTION_SENDTO
   else -> Intent.ACTION_VIEW
  }
- runCatching { startActivity(Intent(action, uri)) }
+ runCatching { startActivity(Intent(action, uri)) }.onFailure { onFailure() }
 }
 private fun decodeSaved(raw:String?):List<SavedPage> = runCatching {
  val a=JSONArray(raw?:"[]");(0 until a.length()).map{a.getJSONObject(it)}.map{SavedPage(it.getString("title"),it.getString("url"))}.filter{trusted(it.url.toUri())}.distinctBy { it.url }
@@ -97,7 +97,8 @@ class MainActivity:ComponentActivity(){
   val session = models[DutySession::class.java]
   val browser = models[BrowserSession::class.java]
   val references = models[ReferenceData::class.java]
-  setContent { OrthoApp(session, browser, references) }
+  val connections = models[ConnectionsState::class.java]
+  setContent { OrthoApp(session, browser, references, connections) }
  }
  fun styleBars(dark:Boolean){
   enableEdgeToEdge(
@@ -138,7 +139,8 @@ private val sections=listOf(
  Section("Інтерактивні тести","Interactive Tests","p/blog-page_19.html",R.drawable.nav_quiz)
 )
 @OptIn(ExperimentalMaterial3Api::class,ExperimentalLayoutApi::class)
-@Composable private fun OrthoApp(session: DutySession, browserModel: BrowserSession, references: ReferenceData){
+@Composable private fun OrthoApp(session: DutySession, browserModel: BrowserSession, references: ReferenceData,
+                                 connectionsFilters: ConnectionsState){
  val context=LocalContext.current
  val prefs=remember{context.getSharedPreferences("ortho_settings",Context.MODE_PRIVATE)}
  val access = remember { QuickAccess(prefs) }
@@ -219,6 +221,18 @@ private val sections=listOf(
  val homeState = rememberLazyListState()
  val browserState = rememberLazyListState()
  val articlesState = rememberLazyListState()
+ val connectionsList = rememberLazyListState()
+ val searchConnections = page == "home" && query.isNotBlank()
+ LaunchedEffect(searchConnections, connectionsFilters) {
+  if (searchConnections) connectionsFilters.load(context)
+ }
+ val connectionQuery = remember(query, guides, connectionsFilters.data) {
+  connectionSearch(query, guides, connectionsFilters.data)
+ }
+ var connectionsOrigin by rememberSaveable { mutableStateOf("articles") }
+ var connectionsFocus by rememberSaveable { mutableStateOf("") }
+ var connectionsArticle by rememberSaveable { mutableStateOf("") }
+ var connectionsReturn by rememberSaveable { mutableStateOf("home") }
  var expandRecent by rememberSaveable { mutableStateOf(false) }
  var guideQuery by rememberSaveable { mutableStateOf("") }
  val filteredGuides = remember(guides,guideQuery) {
@@ -452,6 +466,30 @@ private val sections=listOf(
    page = "reading"
   }
  }
+ // The catalogue can open a second article. Keep the original reader and
+ // its own caller separate from that temporary visit, without a back cycle.
+ fun openConnections(focus: String = "", search: String = "", position: ReadingMark? = null) {
+  keyboard?.hide()
+  if (page != "reading" || returnPage != "connections") {
+   connectionsOrigin = page
+   connectionsArticle = articleKey
+   connectionsReturn = returnPage
+   connectionsFilters.originPosition = position
+  }
+  connectionsFocus = focus
+  connectionsFilters.reset()
+  connectionsFilters.query = search
+  connectionsList.requestScrollToItem(0)
+  page = "connections"
+ }
+ fun closeConnections() {
+  keyboard?.hide()
+  articleKey = connectionsArticle
+  returnPage = connectionsReturn
+  if (connectionsOrigin == "reading") connectionsFilters.resumeArticle = connectionsFilters.originPosition
+  connectionsFilters.originPosition = null
+  page = connectionsOrigin
+ }
  fun openRelated(id: String) {
   keyboard?.hide()
   linkedFromArticle=true
@@ -510,6 +548,7 @@ private val sections=listOf(
     page = if(linkedFromArticle) "reading" else returnPage
    }
    page == "meds" -> page = if(linkedFromArticle) "reading" else returnPage
+   page == "connections" -> closeConnections()
    page == "reading" -> page = returnPage
    page == "radiology" -> {
     if (radiologyFullscreen) radiologyFullscreen=false else {
@@ -771,7 +810,7 @@ private val sections=listOf(
        list.firstVisibleItemScrollOffset > list.layoutInfo.viewportSize.height / 2
      }.collect { visible -> if (visible != null) pastStart = visible }
     }
-    FloatingDock(page,lang,chrome,progress=bars,home=::goHome,
+    FloatingDock(if(page=="connections") "browser" else page,lang,chrome,progress=bars,home=::goHome,
        showTop=when(page) { "web" -> webScrolled; "meds" -> medsNavigation.showTop; else -> pastStart },
        toTop={
         keyboard?.hide()
@@ -1152,12 +1191,29 @@ private val sections=listOf(
     },
     favoriteIds=favoriteIds, onFavorite=::toggleFavorite, onDirectBack=::back,
     libraryItems=calculatorItems, directoryState=calculatorState, comparison=comparison)
+  } else if (page == "connections") {
+   ConnectionsScreen(
+    lang, padding, connectionsList, guides, connectionsFocus,
+    onBack = ::back, onGuide = ::openEntry, filters = connectionsFilters,
+    onOnline = { url ->
+     // URLs come from the validated catalogue. Retain the browser's existing
+     // host boundary and hand only the approved book readers to the system.
+     when {
+      BrowserPolicy.embedded(url) -> open(url)
+      url.startsWith("https://famous37.github.io/") -> context.openExternal(url) {
+       android.widget.Toast.makeText(context, t("Не вдалося відкрити книжку в браузері.",
+        "Could not open the book in a browser."), android.widget.Toast.LENGTH_SHORT).show()
+      }
+     }
+    })
   } else if (page == "reading" && article != null) {
    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
     OfflineReader(article, lang, padding, article.key in favorites, bars, edge,
      guides=guides, shortcuts=reference?.shortcuts?.get(article.key).orEmpty(),
      entries=remember(homeDirectory) { homeDirectory.associateBy { it.key } }, onRelated=::openRelated,
      onBack = ::back, onToggle = { toggleFavorite(article.key) }, onDock = { dockVisible=it },
+     onConnections = { mark -> openConnections(focus=article.key, position=mark) },
+     resumePosition = connectionsFilters.resumeArticle, onResumed = { connectionsFilters.resumeArticle = null },
      onSource = { context.openExternal(it) })
    }
   } else {
@@ -1191,18 +1247,22 @@ private val sections=listOf(
      val blockHit=blockMatch(query)
      val radiologyHit=radiologyMatch(query)
      val notesHit=notesMatch(query)
+     val connectionHit=connectionQuery!=null
      item {
-      OrthoSectionHeading(t("На пристрої","On device") + " · " + (results.size + listOf(tqMatch,blockHit,radiologyHit,notesHit).count { it }))
+      OrthoSectionHeading(t("На пристрої","On device") + " · " + (results.size + listOf(tqMatch,blockHit,radiologyHit,notesHit,connectionHit).count { it }))
      }
-     if ((library == null && !libraryFailed) || medicationIndex == null) item {
+     if ((library == null && !libraryFailed) || medicationIndex == null || connectionsFilters.data == null) item {
       LinearProgressIndicator(Modifier.fillMaxWidth())
      }
      if (medicationIndex?.isEmpty() == true) item {
       Text(t("Пошук у медикаментах недоступний.", "Medication search unavailable."), color=colors.error)
      }
-     if (library != null && medicationIndex != null && results.isEmpty() && !tqMatch && !blockHit && !radiologyHit && !notesHit) item {
+     if (library != null && medicationIndex != null && connectionsFilters.data != null && results.isEmpty() && !tqMatch && !blockHit && !radiologyHit && !notesHit && !connectionHit) item {
       Text(t("Збігів немає. Спробуйте іншу назву або скорочення.",
        "No matches. Try a different term or abbreviation."), style=MaterialTheme.typography.bodyMedium)
+     }
+     if(connectionQuery != null) item(key="connections") {
+      ConnectionsLaunch(lang) { openConnections(search=connectionQuery) }
      }
      if(notesHit) item(key="notes") { NotesRow(lang,::openNotes) }
      if(radiologyHit) item(key="radiology") { RadiologyRow(lang,::openRadiology) }
@@ -1272,6 +1332,7 @@ private val sections=listOf(
      if(invalidAddress && webQuery.isNotBlank()) Text(t("Перевірте адресу вебсторінки.","Check the page address."),
        color=colors.error,style=typography.bodySmall)
     }
+    item(key="connections") { ConnectionsLaunch(lang) { openConnections() } }
     if(tabs.current!=null) item {
      OrthoListRow(R.drawable.ic_history,t("Продовжити перегляд","Continue browsing"),currentTitle) {
       selectTab(serial)
@@ -1294,6 +1355,9 @@ private val sections=listOf(
     item {
      OrthoSearchField(guideQuery,{ guideQuery=it; selectedGroup=""; articlesState.requestScrollToItem(0) },
       t("Знайти статтю","Find an article"),lang)
+    }
+    if (guideQuery.isBlank() && selectedGroup.isEmpty()) item(key="connections") {
+     ConnectionsLaunch(lang) { openConnections() }
     }
     if (library == null && !libraryFailed) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
     val tqGuide=matchesTourniquet(guideQuery)

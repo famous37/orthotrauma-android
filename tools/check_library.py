@@ -3,9 +3,14 @@ from datetime import date
 import json
 from pathlib import Path
 import re
+import sys
 from urllib.parse import urlsplit
 
 root = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(root / 'web'))
+from connections import catalogue
+from dictionaries import dictionaries
+
 lib = json.loads((root / 'app/src/main/assets/library.json').read_text(encoding='utf-8'))
 src = (root / 'app/src/main/java/com/drshlemko/orthotrauma/ClinicalCalculators.kt').read_text()
 groups = src.split('private val groups=listOf(', 1)[1].split('private fun catalogForUi', 1)[0]
@@ -89,3 +94,9 @@ assert {f'm{i}' for i in range(6)} <= keys(nv['options']['motor'])
 assert (root/'PRIVACY_POLICY.md').read_bytes()==(root/'app/src/main/assets/privacy_policy.md').read_bytes()
 print('On call validated 12 unique pathways, 6 quick tools, 2 regions, 5 stages, bilateral structured findings')
 print('Validated', len(seen), 'bilingual guides,', sum(len(x['sections']) for x in lib['articles']), 'sections,', len(ids), 'tools')
+
+# Both native and browser exports must see exactly the same validated assets.
+online = catalogue()
+offline = dictionaries()
+print('Validated', len(online['items']), 'online references and',
+      sum(pack['count'] for pack in offline['packs']), 'offline terms')

@@ -644,7 +644,8 @@ internal fun OfflineReader(
     entry: LibraryItem, lang: String, insets: PaddingValues, favorite: Boolean, bars: State<Float>,
     edge: ReaderEdge, guides: List<LibraryItem>, shortcuts: List<String>,
     entries: Map<String, LibraryItem>, onRelated: (String) -> Unit,
-    onBack: () -> Unit, onToggle: () -> Unit, onDock: (Boolean) -> Unit, onSource: (String) -> Unit
+    onBack: () -> Unit, onToggle: () -> Unit, onDock: (Boolean) -> Unit, onSource: (String) -> Unit,
+    onConnections: (ReadingMark) -> Unit, resumePosition: ReadingMark?, onResumed: () -> Unit
 ) {
     val guide = entry.guide ?: return
     val title = entry.title.get(lang)
@@ -660,6 +661,15 @@ internal fun OfflineReader(
     val pictures = remember(guides, entry.key) { pictureOptions(guides, entry.key) }
     val count = 2 + guide.parts.size + guide.sources.size + (if (guide.example == null) 0 else 1)
     val scroll = rememberArticlePosition(entry.key, count)
+    // A short detour to the catalogue also preserves position when the
+    // clinician has disabled persistent recent items and reading history.
+    LaunchedEffect(scroll, resumePosition) {
+        if (resumePosition != null) {
+            if (resumePosition.index in 0 until count)
+                scroll.requestScrollToItem(resumePosition.index, resumePosition.offset)
+            onResumed()
+        }
+    }
     ObserveDockScroll(scroll, onDock)
     val scope = rememberCoroutineScope()
     // Header, sections interleaved with studies, optional case, then the references heading.
@@ -796,6 +806,14 @@ internal fun OfflineReader(
                         Spacer(Modifier.width(6.dp))
                         Text(if (uk) "Кетамін · седація при репозиції" else "Ketamine · sedation for reduction")
                     }
+                }
+                OutlinedButton(onClick = {
+                    onConnections(ReadingMark(scroll.firstVisibleItemIndex, scroll.firstVisibleItemScrollOffset))
+                }) {
+                    OrthoIcon(R.drawable.ic_library, null, size = 18.dp)
+                    Spacer(Modifier.width(6.dp))
+                    Text(if (uk) "Дотичні публікації й книжки" else "Related articles and books",
+                        Modifier.weight(1f, fill = false))
                 }
                 val medicationProtocol = medicationProtocolFor(entry.key.removePrefix("article:"))
                 OutlinedButton(onClick = { onRelated("meds/p/$medicationProtocol") }) {
@@ -1310,4 +1328,29 @@ private fun ZoomPane(painter: Painter, description: String, modifier: Modifier, 
             }
         })
     }
+}
+
+
+private val connectionsKeywords = normalizeLibraryText(
+    "сайт статті книжки книги бібліотека словники розділи кемпбелл Кемпбел АО " +
+        "website articles books library chapters glossary dictionaries dictionary Campbell AO"
+)
+
+// A directory keyword opens the full catalogue. Actual matching text keeps
+// the local query intact. Home search never sends text to a web provider.
+internal fun connectionSearch(query: String, guides: List<LibraryItem>, catalog: ConnectionData?): String? {
+    if (query.isBlank()) return null
+    val search = CatalogSearch(query)
+    if (guides.any { search.matches(it.titleIndex) } || catalog?.items?.any { search.matches(it.index) } == true)
+        return query
+    return if (search.matches(connectionsKeywords)) "" else null
+}
+
+@Composable
+internal fun ConnectionsLaunch(lang: String, open: () -> Unit) {
+    val uk = lang == "uk"
+    OrthoListRow(R.drawable.ic_library,
+        if (uk) "Статті й книжки" else "Articles and books",
+        if (uk) "Теми, сторінки й офлайн-словники" else "Topics, pages and offline dictionaries",
+        onClick = open)
 }
