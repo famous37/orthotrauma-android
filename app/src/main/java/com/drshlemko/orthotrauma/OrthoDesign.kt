@@ -435,20 +435,26 @@ internal fun StartModules(
     onNotes: () -> Unit, onTools: () -> Unit, onLibrary: () -> Unit
 ) {
     fun t(uk: String, en: String) = if (lang == "uk") uk else en
-    StartGroup(t("Клінічна практика", "Clinical practice"), listOf(
-        StartDestination(R.drawable.ic_heart, t("Чергування", "On call"),
-            if (activeExam) t("Продовжити огляд кінцівок", "Continue limb assessment")
-            else t("Невідкладні стани й огляд кінцівок", "Emergencies and limb assessment"),
-            onDuty, highlighted = true),
-        StartDestination(R.drawable.ic_atlas, t("Атлас класифікацій", "Classification atlas"),
-            t("Переломи в дорослих і дітей", "Adult and paediatric fractures"), onAtlas),
-        StartDestination(R.drawable.ic_compare, radiologyTitle(lang), radiologyDetail(lang), onRadiology),
-        StartDestination(R.drawable.ic_exam, notesTitle(lang), notesDetail(lang), onNotes),
-        StartDestination(R.drawable.nav_calc, t("Клінічні калькулятори", "Clinical calculators"),
-            t("Шкали, індекси й розрахунки", "Scores, indices and calculations"), onTools),
-        StartDestination(R.drawable.ic_library, t("Статті", "Articles"),
-            t("Техніка операцій і реабілітація", "Surgical techniques and rehabilitation"), onLibrary)
-    ))
+    val access = LocalAccess.current
+    val items = access.homeOrder.forHome(activeExam).mapIndexed { i, section ->
+        val title = section.title(lang)
+        val item = when (section) {
+            HomeSection.DUTY -> StartDestination(R.drawable.ic_heart, title,
+                if (activeExam) t("Продовжити огляд кінцівок", "Continue limb assessment")
+                else t("Невідкладні стани й огляд кінцівок", "Emergencies and limb assessment"), onDuty)
+            HomeSection.ATLAS -> StartDestination(R.drawable.ic_atlas, title,
+                t("Переломи в дорослих і дітей", "Adult and paediatric fractures"), onAtlas)
+            HomeSection.RADIOLOGY -> StartDestination(R.drawable.ic_compare, title, radiologyDetail(lang), onRadiology)
+            HomeSection.NOTES -> StartDestination(R.drawable.ic_exam, title, notesDetail(lang), onNotes)
+            HomeSection.TOOLS -> StartDestination(R.drawable.nav_calc, title,
+                t("Шкали, індекси й розрахунки", "Scores, indices and calculations"), onTools)
+            HomeSection.GUIDES -> StartDestination(R.drawable.ic_library, title,
+                t("Техніка операцій і реабілітація", "Surgical techniques and rehabilitation"), onLibrary)
+        }
+        val essential = activeExam && section == HomeSection.DUTY
+        item.copy(detail = item.detail.takeIf { essential || !access.compactHome }, highlighted = i == 0)
+    }
+    StartGroup(t("Клінічна практика", "Clinical practice"), items)
 }
 
 @Composable

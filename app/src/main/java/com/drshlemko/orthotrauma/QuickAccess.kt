@@ -41,6 +41,23 @@ internal data class ReadingMark(val index: Int, val offset: Int) {
 
 // Only catalogue IDs and list geometry are eligible. No form, URL, search or exam data.
 internal class QuickAccess(private val prefs: SharedPreferences) {
+    var homeOrder by mutableStateOf(HomeSection.decode(prefs.getString("home_order", null)))
+        private set
+    var compactHome by mutableStateOf(prefs.getBoolean("compact_home", false))
+        private set
+    var resumeFirst by mutableStateOf(prefs.getBoolean("resume_first", false))
+        private set
+    var fixedPanels by mutableStateOf(prefs.getBoolean("fixed_panels", false))
+        private set
+
+    fun changeOrder(order: List<HomeSection>) {
+        homeOrder = order
+        prefs.edit { putString("home_order", order.joinToString(",") { it.id }) }
+    }
+    fun changeCompact(value: Boolean) { compactHome = value; prefs.edit { putBoolean("compact_home", value) } }
+    fun changeResume(value: Boolean) { resumeFirst = value; prefs.edit { putBoolean("resume_first", value) } }
+    fun changePanels(value: Boolean) { fixedPanels = value; prefs.edit { putBoolean("fixed_panels", value) } }
+
     var left by mutableStateOf(prefs.getBoolean("left_hand", false))
         private set
     var feedback by mutableStateOf(prefs.getBoolean("touch_feedback", true))
@@ -157,6 +174,8 @@ internal fun AccessSettings(uk: Boolean) {
     }
     OrthoCard {
         Text(t("Керування", "Controls"), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+        option(t("Панелі завжди видимі під час читання", "Keep controls visible while reading"),
+            access.fixedPanels, access::changePanels)
         option(t("Режим лівої руки", "Left-handed mode"), access.left, access::changeLeft)
         option(t("Тактильний відгук", "Haptic feedback"), access.feedback) {
             access.changeFeedback(it)

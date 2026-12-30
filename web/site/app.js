@@ -68,7 +68,9 @@ function catalogSearch(q){
  const test=text=>blank||Boolean(folded&&text&&words.every(w=>w==='xray'?/(?:^| )xray(?: |$)/.test(text):text.includes(w)));
  return {test,rank:item=>item.names.includes(folded)?0:test(item.title)?1:item.kind==='article'?3:2};
 }
-const searchAssist=globalThis.makeSearchAssist(globalThis.orthoSearchTerms.entries,foldSearch);
+// A previous cached library may lack aliases during an offline upgrade.
+const searchAssist=globalThis.makeSearchAssist?.(globalThis.orthoSearchTerms?.entries||[],foldSearch)
+ || {exact:()=>new Set(),suggestions:()=>[]};
 const both=x=>[x.uk,x.en].join(' ');
 const scoreIndex=new Map(all.map(c=>[c.id,normalize([
  c.id,c.title,both(c.subtitle),...(library?.tools?.[c.id]||[])
@@ -244,7 +246,8 @@ let pins=knownList('pins',scoreIndex);
 const marks=new Map();
 const rawMarks=get('reading',[]);
 if(track&&Array.isArray(rawMarks))for(const mark of rawMarks){
- if(!Array.isArray(mark)||mark.length!==4)continue;
+ if(!Array.isArray(mark)||![4,5].includes(mark.length))continue;
+ if(mark.length===5&&(!Number.isInteger(mark[4])||mark[4]<-1||mark[4]>255))continue;
  const [id,index,ratio,y]=mark;
  if(articleIndex.has(id)&&Number.isInteger(index)&&index>=0&&index<256&&
    Number.isInteger(ratio)&&ratio>=0&&ratio<=1000&&Number.isInteger(y)&&y>0&&y<=1000000)
@@ -267,6 +270,13 @@ function visitResource(key){
  put('recent',recent);
 }
 let readingTimer=0;
+function resumeSection(blocks,index){
+ for(let i=index;i>=0;i--){
+  const section=blocks[i]?.dataset.resumePart;
+  if(section!==undefined)return Number(section);
+ }
+ return -1;
+}
 function recordPosition(){
  clearTimeout(readingTimer);
  const text=document.querySelector('article[data-guide]');
@@ -282,7 +292,7 @@ function recordPosition(){
   const rect=blocks[index].getBoundingClientRect();
   const ratio=Math.round(1000*Math.max(0,Math.min(1,(edge-rect.top)/Math.max(1,rect.height))));
   marks.delete(id);
-  marks.set(id,[id,index,ratio,Math.round(scrollY)]);
+  marks.set(id,[id,index,ratio,Math.round(scrollY),resumeSection(blocks,index)]);
  }
  put('reading',[...marks.values()]);
 }
@@ -290,12 +300,14 @@ function restoreReading(){
  const text=document.querySelector('article[data-guide]');
  const mark=text&&marks.get(text.dataset.guide);
  if(!mark||!track)return false;
- const node=text.children[mark[1]];
+ let node=text.children[mark[1]];
+ const shifted=mark.length===5&&mark[4]>=0&&(!node||resumeSection(text.children,mark[1])!==mark[4]);
+ if(shifted)node=text.querySelector('[data-resume-part="'+mark[4]+'"]');
  if(!node)return false;
  const edge=document.querySelector('.reader-tools').getBoundingClientRect().bottom+12;
  const rect=node.getBoundingClientRect();
- const y=scrollY+rect.top+rect.height*mark[2]/1000-edge;
- window.scrollTo(0,Math.max(0,mark[2]===0?Math.min(y,mark[3]):y));
+ const y=scrollY+rect.top+(shifted?0:rect.height*mark[2]/1000)-edge;
+ window.scrollTo(0,Math.max(0,!shifted&&mark[2]===0?Math.min(y,mark[3]):y));
  lastY=scrollY;travel=0;
  updateReader();
  return true;
@@ -312,9 +324,14 @@ function quickHome(body,shortcuts){
  const resume=track?[...marks.keys()].pop():null;
  if(resume){
   const guide=articles.find(a=>a.id===resume);
-  const link=row(t('Продовжити читання','Continue reading'),l(guide.title),'#article/'+resume,'ic_library');
+  const part=marks.get(resume)[4];
+  const section=guide.sections[part];
+  const detail=section?' · '+(part+1)+'/'+guide.sections.length+' · '+l(section.title):
+   part===guide.sections.length?' · '+t('Клінічний випадок','Clinical case'):
+   part===guide.sections.length+1?' · '+t('Першоджерела','References'):'';
+  const link=row(t('Продовжити читання','Continue reading'),l(guide.title)+detail,'#article/'+resume,'ic_library');
   link.classList.add('continue-guide');
-  body.append(link);
+  if(resumeFirst)body.prepend(link);else body.append(link);
  }
  if(pins.length){
   const quick=h('div',null,'pinned-tools links');
@@ -341,6 +358,77 @@ function quickHome(body,shortcuts){
   body.append(group);
  }
 }
+// The local list contains stable IDs only. Preserve every destination after upgrades.
+const homeTitles={
+ duty:['Чергування','On call'],radiology:['Рентґенологічний атлас','Radiographic atlas'],
+ notes:['Медична документація','Clinical documentation'],atlas:['Атлас класифікацій','Classification atlas'],
+ calculators:['Клінічні калькулятори','Clinical calculators'],library:['Статті','Articles']
+};
+const homeDefault=Object.keys(homeTitles);
+function knownModules(order){
+ return [...new Set([...(Array.isArray(order)?order.filter(key=>homeDefault.includes(key)):[]),...homeDefault])];
+}
+let homeOrder=knownModules(get('homeOrder',[]));
+let compactHome=get('compactHome',false)===true;
+let resumeFirst=get('resumeFirst',false)===true;
+let fixedPanels=get('fixedPanels',false)===true;
+function homeSettings(){
+ const box=h('section',null,'settings-card home-settings');
+ const details=h('details'),title=h('summary',t('Порядок розділів','Section order'));
+ const list=h('ol',null,'module-order');
+ const status=h('span',null,'sr-only');
+ status.setAttribute('role','status');
+ const reset=button(t('Відновити початковий порядок','Restore default order'),()=>{
+  homeOrder=homeDefault.slice();save();title.focus({preventScroll:true});
+ });
+ reset.className='order-reset';
+ function save(key,delta){
+  put('homeOrder',homeOrder);
+  draw();
+  if(key){
+   const row=list.querySelector('[data-module="'+key+'"]');
+   const choice=row.querySelector('[data-move="'+delta+'"]:enabled')||row.querySelector('button:enabled');
+   choice.focus({preventScroll:true});choice.scrollIntoView({block:'nearest'});
+  }
+  const saved=get('homeOrder',null);
+  status.className=Array.isArray(saved)&&saved.join()===homeOrder.join()?'sr-only':'muted';
+  status.textContent=status.className==='muted'?t('Зміни діють лише до закриття сторінки.',
+    'Changes apply only while this page is open.'):
+    key?t(...homeTitles[key])+' · '+(homeOrder.indexOf(key)+1)+' / '+homeOrder.length:
+    t('Початковий порядок відновлено','Default order restored');
+ }
+ function draw(){
+  list.replaceChildren();
+  homeOrder.forEach((key,i)=>{
+   const name=t(...homeTitles[key]),row=h('li');
+   row.dataset.module=key;
+   const move=delta=>{
+    const target=i+delta,dir=delta<0?t('Вище','Move up'):t('Нижче','Move down');
+    const b=iconButton(delta<0?'ic_up':'ic_down',dir+' · '+name,()=>{
+     if(target<0||target>=homeOrder.length)return;
+     homeOrder.splice(i,1);homeOrder.splice(target,0,key);save(key,delta);
+    });
+    b.dataset.move=delta;b.disabled=target<0||target>=homeOrder.length;
+    return b;
+   };
+   list.append(append(row,h('span',name),append(h('div',null,'order-arrows'),move(-1),move(1))));
+  });
+  reset.disabled=homeOrder.every((key,i)=>homeDefault[i]===key);
+ }
+ draw();
+ append(details,title,h('p',t('Під час активного огляду «Чергування» тимчасово стоїть першим.',
+  'On call moves to the top while an assessment is active.'),'muted'),list,reset,status);
+ function toggle(id,label,checked,onChange){
+  const field=h('input');field.type='checkbox';field.id=id;field.setAttribute('role','switch');field.checked=checked;
+  field.onchange=()=>{onChange(field.checked);put(id,field.checked)};
+  return append(h('label',null,'quick-switch'),h('span',label),field);
+ }
+ return append(box,h('h2',t('Головний екран','Home screen')),
+  toggle('compactHome',t('Лише назви розділів','Section titles only'),compactHome,v=>compactHome=v),
+  toggle('resumeFirst',t('Продовження читання під пошуком','Resume reading below search'),resumeFirst,v=>resumeFirst=v),
+  details);
+}
+
 function quickSettings(){
  const section=append(h('section',null,'settings-card quick-settings'),h('h2',t('Керування','Controls')));
  function option(name,title,value,apply,disabled=false){
@@ -352,6 +440,9 @@ function quickSettings(){
  }
  option('left-hand',t('Режим лівої руки','Left-handed mode'),leftHand,on=>{
   leftHand=on;put('left',on);applyHand();
+ });
+ option('fixedPanels',t('Панелі завжди видимі під час читання','Keep controls visible while reading'),fixedPanels,on=>{
+  fixedPanels=on;put('fixedPanels',on);resetDock(readingScroll);
  });
  option('feedback',t('Тактильний відгук','Haptic feedback'),feedback&&canPulse,on=>{
   feedback=on;put('feedback',on);if(on)pulse();
@@ -986,13 +1077,20 @@ function home(m){
    group.setAttribute('aria-labelledby',heading.id);
    append(body,heading,group);
   };
-  launchGroup(t('Клінічна практика','Clinical practice'),'launchers',
+  const modules=[
    primaryRow(t('Чергування','On call'),ongoing?t('Продовжити поточний випадок','Resume current case'):t('Невідкладні стани й огляд кінцівок','Emergencies and limb assessment'),'#duty','ic_heart'),
    radRow(),
    notesRow(),
    primaryRow(atlasTitle(),t('Переломи в дорослих і дітей','Adult and paediatric fractures'),'#atlas','ic_atlas'),
    primaryRow(t('Клінічні калькулятори','Clinical calculators'),t('Шкали, індекси й розрахунки','Scores, indices and calculations'),'#calculators','nav_calc'),
-   primaryRow(t('Статті','Articles'),t('Техніка операцій і реабілітація','Surgical techniques and rehabilitation'),'#library','ic_library'));
+   primaryRow(t('Статті','Articles'),t('Техніка операцій і реабілітація','Surgical techniques and rehabilitation'),'#library','ic_library')];
+  const ordered=ongoing?knownModules(['duty',...homeOrder]):homeOrder;
+  const destinations=new Map(modules.map(a=>[a.hash.slice(1),a]));
+  if(compactHome)for(const [key,a] of destinations){
+   if(key!=='duty'||!ongoing)a.querySelector('small')?.remove();
+  }
+  launchGroup(t('Клінічна практика','Clinical practice'),'launchers',...ordered.map(k=>destinations.get(k)));
+  body.querySelector('.launchers').classList.toggle('compact-home',compactHome);
   if(medIndex.length)launchGroup(t('Протоколи й дози','Protocols and doses'),'home-medications',
    row(t('Медикаменти','Medications'),t('Дози, протоколи й розрахунки','Doses, protocols and calculations'),'#meds','nav_bottom_meds'),
    medicationRow(medIndex[0]),medicationRow(medIndex[1]));
@@ -1334,7 +1432,7 @@ function goToPart(heading,keepExpanded=false){
  const bar=document.querySelector('.reader-tools');
  // Direct jumps use the final inset. Arrow direction is independent of scroll gestures.
  const first=heading.tagName==='H1';
- if(readingScroll){
+ if(readingScroll&&!fixedPanels){
   bar.classList.add('reader-jump');
   document.body.classList.toggle('dock-away',!first&&!keepExpanded);
  }
@@ -1587,6 +1685,7 @@ function article(m,id,fromDuty=false){
  const studies=guideStudies(a);
  for(const [n,s] of a.sections.entries()){
   const heading=headings[n];
+  heading.dataset.resumePart=String(n);
   if(s.target==='operative'||s.target==='rehab'){
    heading.tabIndex=-1;
    heading.dataset.target=s.target;
@@ -1614,8 +1713,13 @@ function article(m,id,fromDuty=false){
   if(linked)jumps.append(append(link('','#meds/p/'+protocol,'button'),image('nav_bottom_meds'),h('span',t(...linked.title))));
  }
  const more=cxReading(id);if(more)jumps.append(more);
- if(a.case)appendGuideCase(text,a);
- append(text,h('h2',t('Першоджерела','References')),
+ if(a.case){
+  appendGuideCase(text,a);
+  text.lastElementChild.dataset.resumePart=String(a.sections.length);
+ }
+ const sourcesTitle=h('h2',t('Першоджерела','References'));
+ sourcesTitle.dataset.resumePart=String(a.sections.length+1);
+ append(text,sourcesTitle,
   h('p',t('Переглянуто ','Reviewed ')+new Intl.DateTimeFormat(lang==='uk'?'uk-UA':'en-GB',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(a.reviewed)),'muted'));
  for(const s of a.sources)if(/^https:\/\//.test(s.url))text.append(append(h('p',null,'guide-source'),link(s.label,s.url)));
  for(const img of text.querySelectorAll('[data-image]'))img.dataset.guide=id;
@@ -2692,7 +2796,7 @@ function settings(m){
  append(m,
   append(card(),legend,choices),
   append(card(),append(h('h2'),t('Розмір тексту','Text size'),percent),scale,
-   h('p',t('Оцінка стану пацієнта','Patient assessment'),'text-preview'),reset),quickSettings(),about);
+   h('p',t('Оцінка стану пацієнта','Patient assessment'),'text-preview'),reset),quickSettings(),homeSettings(),about);
 }
 
 // Keep the document height independent of the dock. Small reversals are ignored.
@@ -2703,7 +2807,7 @@ function resetDock(enabled){
  document.body.classList.remove('dock-away');
 }
 function followScroll(){
- if(!readingScroll)return;
+ if(!readingScroll||fixedPanels)return;
  const y=Math.max(0,Math.min(scrollY,document.documentElement.scrollHeight-innerHeight));
  const delta=y-lastY;
  lastY=y;

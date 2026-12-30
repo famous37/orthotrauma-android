@@ -873,10 +873,10 @@ article[data-guide]{counter-reset:guide-ref}
 .pivot-item+.pivot-item{border-top:1px solid var(--card-edge)}
 .pivot-item>summary,.guide-evidence>summary{list-style:none;display:flex;align-items:center;gap:10px;
  min-height:var(--target);padding-block:14px;color:var(--text);line-height:1.4;font-size:1rem}
-.pivot-item>summary::-webkit-details-marker,.guide-evidence>summary::-webkit-details-marker{display:none}
-.pivot-item>summary::after,.guide-evidence>summary::after{content:'';width:8px;height:8px;border:solid var(--accent);
+.pivot-item>summary::-webkit-details-marker,.guide-evidence>summary::-webkit-details-marker,.home-settings summary::-webkit-details-marker{display:none}
+.pivot-item>summary::after,.guide-evidence>summary::after,.home-settings summary::after{content:'';width:8px;height:8px;border:solid var(--accent);
  border-width:0 2px 2px 0;transform:rotate(45deg);flex:none;margin:-3px 4px 0 auto}
-.pivot-item[open]>summary::after,.guide-evidence[open]>summary::after{transform:rotate(225deg);margin-top:4px}
+.pivot-item[open]>summary::after,.guide-evidence[open]>summary::after,.home-settings details[open]>summary::after{transform:rotate(225deg);margin-top:4px}
 .pivot-item[open]>summary{color:var(--accent)}
 .pivot-item>p{margin:0 0 12px;line-height:1.55}
 .pivot-item .pivot-jump{width:100%;min-height:var(--target);display:flex;align-items:center;justify-content:space-between;
@@ -1154,3 +1154,29 @@ dialog.voice-dialog{color:var(--text);background:var(--surface);width:min(26rem,
 .voice-controls{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:18px}
 .voice-controls button{min-height:48px;max-width:100%;white-space:normal}
 .voice-controls :is(.voice-insert,.voice-start){color:var(--surface);background:var(--accent)}
+
+.home-settings .quick-switch{display:flex;align-items:center;justify-content:space-between;
+ gap:14px;min-height:54px;cursor:pointer;flex-direction:row}
+.home-settings details{margin-top:8px;border-top:1px solid var(--card-edge)}
+.home-settings summary{display:flex;align-items:center;list-style:none;gap:10px;font-size:1rem;padding:14px 0;min-height:48px;font-weight:650;color:var(--accent);cursor:pointer}
+.home-settings .muted{margin:0 0 12px;font-size:.88rem}
+.module-order{margin:0;padding:0;list-style:none;counter-reset:rank}
+.module-order li{counter-increment:rank;display:flex;align-items:center;gap:10px;
+ border-top:1px solid var(--card-edge);padding:6px 0}
+.module-order li::before{content:counter(rank);color:var(--muted);font-variant-numeric:tabular-nums;font-size:.86rem}
+.module-order li>span{flex:1;overflow-wrap:anywhere;font-size:.94rem;font-weight:560;line-height:1.33}
+.order-arrows{display:flex;gap:3px;flex:none}
+.order-arrows .icon-action{height:48px;width:48px;padding:0;background:var(--tint);border:1px solid var(--card-edge);box-shadow:none}
+.order-arrows .icon-action:disabled{opacity:.34}
+.order-arrows .glyph{color:var(--accent);width:20px;height:20px}
+.order-reset{min-height:48px;margin-top:14px;width:100%;white-space:normal}
+.left-hand .module-order li{flex-direction:row-reverse}
+@media (max-width:360px){
+ .module-order li{gap:6px;flex-wrap:wrap}
+ .module-order li>span{flex-basis:75%}
+ .module-order .order-arrows{margin-inline-start:auto}
+ .left-hand .module-order .order-arrows{margin-inline-start:0;margin-inline-end:auto}
+}
+.launchers.compact-home .row{min-height:56px;padding-block:8px}
+.launchers.compact-home .row strong{margin:0}
+.launchers.compact-home .row .icon-well{width:36px;height:36px}

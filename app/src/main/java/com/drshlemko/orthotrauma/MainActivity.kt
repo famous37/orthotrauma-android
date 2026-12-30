@@ -321,7 +321,7 @@ private val sections=listOf(
  var dockVisible by remember(page, immersive, activeTool) { mutableStateOf(true) }
  val webUri = remember(currentUrl) { currentUrl.toUri() }
  val webArticle = remember(webUri) { isReadingPath(webUri.path.orEmpty()) }
- val canCollapse = readingLayout || (page=="web" && webArticle && browserError==null)
+ val canCollapse = !access.fixedPanels && (readingLayout || (page=="web" && webArticle && browserError==null))
  val barMode = barMode(immersive, canCollapse, dockVisible, moreMenu || findInPage)
  // A directory must never depend on the last frame of a disposed reader animation.
  // Keep this state independent of page-scoped bar and gesture state.
@@ -1336,6 +1336,10 @@ private val sections=listOf(
      if(blockHit) item(key="blocks") { BlockRow(lang,::openBlocks) }
      libraryRows(results,favorites,lang,::openEntry,::toggleFavorite)
     } else {
+    val resume=if(access.track) access.last?.let(entriesByKey::get)?.takeIf { it.guide!=null } else null
+    if(resume!=null && access.resumeFirst) item(key="continue") {
+     ContinueGuideRow(lang, resume) { openEntry(resume) }
+    }
     item {
      StartModules(lang, session.active,
       onDuty = { keyboard?.hide(); page="duty" },
@@ -1350,10 +1354,8 @@ private val sections=listOf(
       medicationList()
      },onSection=::openEntry)
     }
-    val resume=if(access.track) access.last?.let(entriesByKey::get)?.takeIf { it.guide!=null } else null
-    if(resume!=null) item(key="continue") {
-     OrthoListRow(R.drawable.ic_library,t("Продовжити читання","Continue reading"),
-      resume.title.get(lang),highlighted=true){openEntry(resume)}
+    if(resume!=null && !access.resumeFirst) item(key="continue") {
+     ContinueGuideRow(lang, resume) { openEntry(resume) }
     }
     val quickTools=access.tools.mapNotNull(entriesByKey::get).filter{it in calculatorItems}
     if(quickTools.isNotEmpty()) item(key="pinned") {
@@ -1508,6 +1510,7 @@ private val sections=listOf(
      }
     }
     item { AccessSettings(lang=="uk") }
+    item { HomeSettings(lang) }
     item {
      var showVersion by rememberSaveable { mutableStateOf(false) }
      OrthoCard {
