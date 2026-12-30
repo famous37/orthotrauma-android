@@ -3,6 +3,14 @@
  <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
  <application android:allowBackup="false" android:fullBackupContent="false" android:dataExtractionRules="@xml/data_extraction_rules" android:label="${orthoLabel}" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher" android:theme="@style/AppTheme" android:usesCleartextTraffic="false">
   <receiver android:name=".DutyAlarmReceiver" android:exported="false"/>
+  <receiver android:name=".QuickWidget" android:exported="false" android:label="@string/quick_widget_name">
+   <intent-filter>
+    <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+    <action android:name="android.intent.action.LOCALE_CHANGED"/>
+    <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+   </intent-filter>
+   <meta-data android:name="android.appwidget.provider" android:resource="@xml/quick_widget_info"/>
+  </receiver>
   <activity android:name=".MainActivity" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>
  </application>
 </manifest>

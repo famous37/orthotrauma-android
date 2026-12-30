@@ -1,0 +1,54 @@
+<resources>
+    <string name="quick_widget_name">OrthoTrauma · Quick actions</string>
+    <string name="quick_widget_description">Four offline tools for trauma care and clinical reference.</string>
+    <string name="quick_duty">On call</string>
+    <string name="quick_atlas">Atlas</string>
+    <string name="quick_calculators">Calculators</string>
+    <string name="quick_articles">Articles</string>
+    <string name="quick_duty_full">On-call tools</string>
+    <string name="quick_atlas_full">Classification atlas</string>
+    <string name="quick_calculators_full">Clinical calculators</string>
+    <string name="quick_articles_full">Offline articles</string>
+    <color name="quick_surface">#F4F7FA</color>
+    <color name="quick_ink">#12283B</color>
+    <color name="quick_accent">#006C67</color>
+
+    <style name="QuickWidgetRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:baselineAligned">false</item>
+    </style>
+    <style name="QuickWidgetTile">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_margin">2dp</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:gravity">center</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:importantForAccessibility">yes</item>
+        <item name="android:background">@drawable/quick_tile</item>
+    </style>
+    <style name="QuickWidgetSymbol">
+        <item name="android:layout_width">24dp</item>
+        <item name="android:layout_height">24dp</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:contentDescription">@null</item>
+        <item name="android:tint">@color/quick_accent</item>
+    </style>
+    <style name="QuickWidgetCaption">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">3dp</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:gravity">center</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/quick_ink</item>
+    </style>
+</resources>

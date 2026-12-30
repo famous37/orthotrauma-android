@@ -5,7 +5,9 @@
   "shortcuts": [
     {"name":"Атлас · Atlas","url":"./#atlas"},
     {"name":"Чергування · On call","url":"./#duty"},
-    {"name":"Огляд · Exam","url":"./#exam"}
+    {"name":"Огляд · Exam","url":"./#exam"},
+    {"name":"Калькулятори · Calculators","url":"./#calculators"},
+    {"name":"Статті · Articles","url":"./#library"}
   ],
   "start_url": "./",
   "scope": "./",

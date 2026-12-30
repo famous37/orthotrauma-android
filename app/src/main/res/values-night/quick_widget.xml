@@ -1,0 +1,5 @@
+<resources>
+    <color name="quick_surface">#0C1721</color>
+    <color name="quick_ink">#EEF5FA</color>
+    <color name="quick_accent">#72DCCE</color>
+</resources>

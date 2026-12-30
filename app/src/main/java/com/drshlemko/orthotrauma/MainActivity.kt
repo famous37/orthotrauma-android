@@ -86,6 +86,18 @@ private fun decodeSaved(raw:String?):List<SavedPage> = runCatching {
 }.getOrDefault(emptyList())
 private fun encodeSaved(items:List<SavedPage>)=JSONArray().apply{items.forEach{put(JSONObject().put("title",it.title).put("url",it.url))}}.toString()
 class MainActivity:ComponentActivity(){
+ private var incomingQuick by mutableStateOf<QuickTarget?>(null)
+
+ private fun acceptQuick(source: Intent) {
+  if (source.data != null || (source.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) return
+  QuickTarget.fromAction(source.action)?.let { incomingQuick = it }
+ }
+
+ override fun onNewIntent(intent: Intent) {
+  super.onNewIntent(intent)
+  acceptQuick(intent)
+ }
+
  override fun onWindowFocusChanged(hasFocus: Boolean) {
   super.onWindowFocusChanged(hasFocus)
   if (hasFocus) window.updateRefreshPreference()
@@ -98,7 +110,10 @@ class MainActivity:ComponentActivity(){
   val browser = models[BrowserSession::class.java]
   val references = models[ReferenceData::class.java]
   val connections = models[ConnectionsState::class.java]
-  setContent { OrthoApp(session, browser, references, connections) }
+  if (savedInstanceState == null) acceptQuick(intent)
+  setContent {
+   OrthoApp(session, browser, references, connections, incomingQuick) { incomingQuick = null }
+  }
  }
  fun styleBars(dark:Boolean){
   enableEdgeToEdge(
@@ -140,7 +155,8 @@ private val sections=listOf(
 )
 @OptIn(ExperimentalMaterial3Api::class,ExperimentalLayoutApi::class)
 @Composable private fun OrthoApp(session: DutySession, browserModel: BrowserSession, references: ReferenceData,
-                                 connectionsFilters: ConnectionsState){
+                                 connectionsFilters: ConnectionsState,
+                                 quick: QuickTarget?, consumeQuick: () -> Unit){
  val context=LocalContext.current
  val prefs=remember{context.getSharedPreferences("ortho_settings",Context.MODE_PRIVATE)}
  val access = remember { QuickAccess(prefs) }
@@ -286,6 +302,10 @@ private val sections=listOf(
  var full by rememberSaveable{mutableStateOf(false)}
  val immersive=(page=="web"&&full)||(page=="radiology"&&radiologyFullscreen)||customView!=null
  LaunchedEffect(dark){(context as? MainActivity)?.styleBars(dark)}
+ LaunchedEffect(lang, theme, dark) {
+  val app = context.applicationContext
+  withContext(Dispatchers.IO) { QuickWidget.refresh(app) }
+ }
  var moreMenu by remember{mutableStateOf(false)}
  var canForward by remember{mutableStateOf(false)}
  val chrome=colors.surface.copy(alpha=if(dark)OrthoUi.DarkChromeAlpha else OrthoUi.LightChromeAlpha)
@@ -590,8 +610,52 @@ private val sections=listOf(
   }
  }
  fun share(){context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,currentTitle+"\n"+currentUrl),null))}
+ fun launchQuick(target: QuickTarget) {
+  consumeQuick()
+  keyboard?.hide()
+  if (customView != null) {
+   val callback = customCallback
+   customCallback = null
+   customView = null
+   callback?.onCustomViewHidden()
+  }
+  full = false
+  moreMenu = false
+  showTabs = false
+  findInPage = false
+  linkedFromArticle = false
+  returnPage = "home"
+  when (target) {
+   QuickTarget.DUTY -> { dutyQuery = ""; page = "duty" }
+   QuickTarget.ATLAS -> { atlasOrigin = "home"; initialSystem = null; page = "atlas" }
+   QuickTarget.CALCULATORS -> { calculatorQuery = ""; calculatorList() }
+   QuickTarget.ARTICLES -> { guideQuery = ""; selectedGroup = ""; page = "articles" }
+  }
+ }
  val typography=remember(fontPercent){OrthoUi.typography(fontPercent)}
  MaterialTheme(colorScheme=colors,typography=typography){
+ // Never leave a draft, measurement, medication case or reading view on a
+ // background intent. Only a clean home screen can redirect immediately.
+ if (quick != null && foreground) {
+  when (quick.disposition(page, query, activeTool)) {
+   QuickDisposition.OPEN -> LaunchedEffect(quick) { launchQuick(quick) }
+   QuickDisposition.STAY -> LaunchedEffect(quick) { consumeQuick() }
+   QuickDisposition.CONFIRM -> {
+    val destination = when (quick) {
+     QuickTarget.DUTY -> t("Чергування", "On call")
+     QuickTarget.ATLAS -> t("Атлас класифікацій", "Classification atlas")
+     QuickTarget.CALCULATORS -> t("Калькулятори", "Calculators")
+     QuickTarget.ARTICLES -> t("Статті", "Articles")
+    }
+    AlertDialog(onDismissRequest = consumeQuick,
+     title = { Text(t("Відкрити «$destination»?", "Open $destination?")) },
+     text = { Text(t("Поточний екран закриється. Незбережені зміни можна втратити.",
+      "This will close the current screen. Unsaved changes may be lost.")) },
+     confirmButton = { TextButton(onClick = { launchQuick(quick) }) { Text(t("Відкрити", "Open")) } },
+     dismissButton = { TextButton(onClick = consumeQuick) { Text(t("Залишитися", "Stay here")) } })
+   }
+  }
+ }
  DutyAlarmHost(session, lang, foreground)
  if (foreground) key(resumeCount) { DutyReminderHost(session, lang) }
  val requestDownload = rememberBrowserDownload(lang) { context.openExternal(it) }

@@ -1,0 +1,12 @@
+<resources>
+    <string name="quick_widget_name">OrthoTrauma · Швидкі дії</string>
+    <string name="quick_widget_description">Чотири інструменти для чергування й пошуку в довіднику без мережі.</string>
+    <string name="quick_duty">Чергування</string>
+    <string name="quick_atlas">Атлас</string>
+    <string name="quick_calculators">Калькулятори</string>
+    <string name="quick_articles">Статті</string>
+    <string name="quick_duty_full">Інструменти чергування</string>
+    <string name="quick_atlas_full">Атлас класифікацій</string>
+    <string name="quick_calculators_full">Клінічні калькулятори</string>
+    <string name="quick_articles_full">Автономні статті</string>
+</resources>
