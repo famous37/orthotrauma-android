@@ -66,7 +66,7 @@ with (out/'style.css').open('a',encoding='utf-8') as css:
     css.write('\n'+(meds/'rx.css').read_text(encoding='utf-8'))
 notes=root/'app/src/main/assets/notes'
 with (out/'library.js').open('a',encoding='utf-8') as js:
-    for f in ['templates.js','docx.js','notes.js']:
+    for f in ['templates.js','docx.js','font.js','pdf.js','notes.js']:
         js.write('\n'+(notes/f).read_text(encoding='utf-8')+'\n')
 with (out/'style.css').open('a',encoding='utf-8') as css:
     css.write('\n'+(notes/'notes.css').read_text(encoding='utf-8'))

@@ -1,4 +1,5 @@
 """CHROMIUM=/path/to/chromium python qa/notes_ui.py web/dist/index.html web/OrthoTrauma-1.3.0-offline.html"""
+import fitz
 import os
 from pathlib import Path
 import sys
@@ -77,7 +78,7 @@ def exercise(browser, source, lang, width, scale, theme):
     q('[data-export=copy]').click()
     plain = page.evaluate('window.clip')
     assert value in plain and '18:40' in plain
-    for fmt in ['txt', 'docx']:
+    for fmt in ['txt', 'docx', 'pdf']:
         with page.expect_download() as event:
             q(f'[data-export={fmt}]').click()
         download = event.value
@@ -85,18 +86,30 @@ def exercise(browser, source, lang, width, scale, theme):
         path = download.path()
         if fmt == 'txt':
             assert path.read_text('utf8') == plain
+        elif fmt == 'pdf':
+            with fitz.open(stream=path.read_bytes(), filetype='pdf') as pdf:
+                visible = ''.join(p.get_text() for p in pdf)
+                assert value in visible and '18:40' in visible
         elif fmt == 'docx':
             with ZipFile(path) as z:
                 assert z.testzip() is None
                 assert value in ''.join(ET.fromstring(z.read('word/document.xml')).itertext())
     assert 'SYNTHETIC-7' not in page.evaluate('JSON.stringify([localStorage,sessionStorage,location.href,history.state])')
+    q('.otn-footer .otn-button').click()
+    q('[data-field=mechanism]').fill(value + ' 🦴')
+    q('.otn-primary').click()
+    q('.otn-verify input').check()
+    q('[data-export=pdf]').click()
+    expect(q('.otn-feedback')).to_contain_text('DOCX')
+    expect(q('[data-export=txt]')).to_be_enabled()
+    expect(q('.otn-paper')).to_contain_text('🦴')
     page.evaluate('history.back()')
     mode('edit')
     page.evaluate('history.back()')
     dialog = q('.otn-dialog[open]')
     expect(dialog).to_be_visible()
     dialog.locator('.otn-button').click()
-    expect(q('[data-field=mechanism]')).to_have_value(value)
+    expect(q('[data-field=mechanism]')).to_have_value(value + ' 🦴')
     q('.otn-back').click()
     dialog.locator('.otn-danger').click()
     mode('list')

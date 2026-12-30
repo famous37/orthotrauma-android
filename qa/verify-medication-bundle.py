@@ -53,6 +53,8 @@ assert len(sizes) == 55 and unpack('StudySizes') == sizes
 print('PASS image dimensions for', len(sizes), 'studies')
 
 ordered = [matched(assets / 'meds' / f) for f in ['catalog.js', 'math.js', 'tools.js', 'review.js', 'case.js', 'reader.js']]
+ordered.extend(matched(assets / 'notes' / f) for f in ['templates.js', 'docx.js', 'font.js', 'pdf.js', 'notes.js'])
+matched(assets / 'notes/notes.css')
 ordered.append(matched(web / 'site/app.js'))
 assert ordered == sorted(ordered)
 matched(assets / 'meds/rx.css')
