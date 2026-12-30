@@ -68,6 +68,11 @@ globalThis.RxReview=(()=>{
   'Рифампіцин послаблює дію прямого перорального антикоаґулянту. Зростає ризик тромбозу. До спільного застосування узгодьте альтернативу з фахівцем. Не переривайте антикоаґуляції без узгодженого пляну.',
   'Rifampicin reduces direct oral anticoagulant exposure and may increase thrombosis risk. Review alternatives with a specialist before coadministration. Avoid an unplanned interruption of anticoagulation.',
   [sps],{apixaban:leaflet('Eliquis','a454cd24-0c6d-46e8-b1e4-197388606175'),rivaroxaban:label('Xarelto','10db92f9-2300-4a80-836b-673e1ae91610')});
+ rule('interaction','desmopressin-steroid',['desmopressin'],
+  ['dexamethasone','prednisolone','hydrocortisone','methylprednisolone','triamcinolone'],
+  'В/в десмопресин протипоказаний при одночасному застосуванні системних чи інгаляційних глюкокортикоїдів через ризик тяжкої гіпонатріємії. Перелік не фіксує шляху введення. Якщо засіб застосовували місцево, звірте форму, шлях і час введення. До звірки автоматичний розрахунок десмопресину недоступний.',
+  'IV desmopressin is contraindicated with concomitant systemic or inhaled glucocorticoids due to severe hyponatraemia risk. The list does not record route. For local therapy verify formulation, route and timing. Automated desmopressin dosing is withheld pending review.',
+  [label('Desmopressin · §§4–5','1052a869-b64d-655d-e063-6294a90ad0e2')]);
  rule('interaction','clopidogrel-omeprazole',['clopidogrel'],['omeprazole'],
   'Омепразол послаблює антиаґреґантну дію клопідогрелю. Уникайте поєднання, перегляньте вибір засобу для захисту шлунка.',
   'Omeprazole reduces the antiplatelet effect of clopidogrel. Avoid coadministration and review the choice of gastroprotection.',[clopidogrel]);

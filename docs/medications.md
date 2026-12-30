@@ -6,6 +6,20 @@
 
 [362 схеми дозування та їхні джерела / Dose review and source types](medications/dose-review.md)
 
+## Перевірка гемостазу й антикоагулянтів / Haemostasis and anticoagulation review
+
+Робоча редакція від 30 грудня 2026 року. Звірено зазначені в окремих оглядах питання для 48 схем 21 препарату. Локальні обмеження призначень та клінічне погодження залишаються окремими завданнями.
+
+Development review dated 30 December 2026. The following notes describe the checks for 48 regimens across 21 medicines. Local prescribing requirements and independent clinical sign-off remain outstanding.
+
+| Огляд / Review | Препарати / Medicines | Схеми / Regimens |
+| --- | ---: | ---: |
+| [Далтепарин / Dalteparin](medication-review-11.md) | 1 | 4 |
+| [Варфарин і реверсія / Warfarin and reversal](reversal11.md) | 5 | 8 |
+| [Прямі пероральні антикоагулянти / Direct oral anticoagulants](doac11.md) | 4 | 13 |
+| [Інші парентеральні антикоагулянти / Other parenteral anticoagulants](inject11.md) | 5 | 13 |
+| [Антиаґреґанти, гемостаз і тромболізис / Antiplatelets, haemostasis and thrombolysis](haemo11.md) | 6 | 10 |
+
 ## Українською
 
 ### Новий випадок · робоча версія
@@ -100,14 +114,14 @@
 | Препарати / Medicines | 152 |
 | Схеми з джерелами / Sourced regimens | 362 |
 | Протоколи / Protocols | 86 |
-| Кроки / Steps | 520 |
+| Кроки / Steps | 521 |
 | Інтерактивні схеми на основі ілюстрацій статей / Interactive diagrams adapted from existing guides | 12 |
-| Прямі переходи з протоколів до препаратів / Protocol-to-drug links | 184 |
-| Зв’язки схем із показаннями / Indication-specific regimen links | 220 |
-| Фіксовані схеми з додатковими межами віку чи маси / Additional fixed-dose age or weight limits | 47 |
+| Прямі переходи з протоколів до препаратів / Protocol-to-drug links | 185 |
+| Зв’язки схем із показаннями / Indication-specific regimen links | 222 |
+| Схеми з додатковими межами віку чи маси / Additional regimen age or weight limits | 48 |
 | Клінічні інструменти / Clinical tools | 18 |
 | Вбудовані розрахунки за масою / Embedded weight rules | 87 |
-| Переходи до арифметики за призначенням / Prescription arithmetic links | 36 |
+| Арифметика за призначенням / Prescription arithmetic controls | 36 |
 
 <a id="clinical-tools"></a>
 

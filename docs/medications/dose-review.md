@@ -84,7 +84,7 @@ Each line groups records sharing one primary source URL. The identifiers combine
 | [Resuscitation Council UK · Adult tachyarrhythmia · March 2026](<https://www.resus.org.uk/sites/default/files/2026-03/Adult%20tachyarrhythmia%20algorithm%20V3%20March%202026.pdf>) | magnesium-sulfate/1 |
 | [Resuscitation Council UK · Paediatric cardiac arrhythmias · 2025](<https://www.resus.org.uk/sites/default/files/2025-10/Paediatric%20arrhythmia%20algorithm%202025.pdf>) | magnesium-sulfate/2 |
 | [ASH/ISTH · updated paediatric VTE guidelines, tables 7–8 (2025)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12235321/>) | enoxaparin/3, enoxaparin/4, enoxaparin/5, enoxaparin/6 |
-| [European trauma bleeding guideline 6e · recommendations 23 and 33](<https://link.springer.com/article/10.1186/s13054-023-04327-7>) | tranexamic-acid/1, vitamin-k/1 + |
+| [European trauma bleeding guideline 6e · recommendation 23](<https://link.springer.com/article/10.1186/s13054-023-04327-7>) | tranexamic-acid/1, vitamin-k/1 + |
 | [NOGG · Treatment options § 6](<https://www.nogg.org.uk/full-guideline/section-6-pharmacological-treatment-options>) | zoledronic-acid/2 + |
 | [NOGG 2024 · §§6–7](<https://www.nogg.org.uk/sites/nogg/download/NOGG-Guideline-2024.pdf>) | teriparatide/1 |
 | [NIH ODS · Calcium, Table 1, supplements and interactions](<https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/>) | calcium-carbonate/1 |
@@ -168,7 +168,7 @@ Each line groups records sharing one primary source URL. The identifiers combine
 | [PRADAXA · DailyMed §§ 2.2–2.5, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ba74e3cd-b06f-4145-b284-5fd6b84ff3c9>) | dabigatran/1 +, dabigatran/2 +, dabigatran/3 |
 | [SAVAYSA · DailyMed §§ 2.2, 4–5, 7–8, 14.2](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e77d3400-56ad-11e3-949a-0800200c9a66>) | edoxaban/1 + |
 | [JANTOVEN · DailyMed §§ 2.2–2.4, 2.8, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=19a69a72-ac5d-45d5-a94d-a5aaecbe4730>) | warfarin/1 + |
-| [PLAVIX · DailyMed §§ 2.2, 4, 5.3, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de8b0b67-eb25-4684-83b5-7ad785314227>) | clopidogrel/1 |
+| [PLAVIX · DailyMed §§ 2.2, 4, 5.1, 5.3, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de8b0b67-eb25-4684-83b5-7ad785314227>) | clopidogrel/1 |
 | [FIBRYGA · DailyMed §§ 2.1–2.3, 4–5, 8.4](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e3422d2a-2cb6-6f49-0be7-cb960b3d5bd5>) | fibrinogen/1, fibrinogen/2, fibrinogen/3 |
 | [KCENTRA · DailyMed §§ 2.1, Table 1, 2.3, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=eee1afb8-324c-42e4-8bf0-f0c9da5e6d42>) | pcc/1, pcc/2, pcc/3 |
 | [Protamine sulfate · Dosage and Administration, Warnings](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c76876da-b9a8-45d0-9278-7df3288d3a06>) | protamine/1 |

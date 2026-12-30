@@ -917,6 +917,9 @@ globalThis.MedicationReader=(()=>{
       }
       if(id==='dabigatran')x.confirm.textContent+=t(' Перевірено ≥5 діб початкової парентеральної антикоагуляції. Дитина може ковтати капсули цілими.',
        'Confirmed ≥5 days of initial parenteral anticoagulation. The child can swallow intact capsules.');
+      if(id==='desmopressin')x.confirm.textContent+=t(
+       ' Підтверджено нормальний натрій, CrCl ≥50 мл/хв і відсутність петльових діуретиків, системних чи інгаляційних глюкокортикоїдів. Для дитини звірено функцію нирок за педіятричною методикою.',
+       'Confirmed normal sodium, CrCl ≥50 mL/min and no loop diuretics or systemic or inhaled glucocorticoids. For children renal function has been assessed using a paediatric method.');
       if(id==='dalteparin'&&patient){
        x.confirm.textContent+=t(' Підтверджено початок лікування симптомної ВТЕ та відсутність тромбоцитопенії.',
         'Confirmed initial treatment of symptomatic VTE and no thrombocytopenia.');
@@ -980,6 +983,12 @@ globalThis.MedicationReader=(()=>{
       if(dose.daily)result.append(E('small',t('За 24 год при незмінній схемі · ','In 24 h at this schedule · ')+f(dose.daily)+' '+unit+
        t(' · звичайна емпірична межа ',' · usual empirical limit ')+f(c.usualDayMax)+' '+unit+t('. Корекція за AUC та функцією нирок.','. Adjust by AUC and renal function.')));
       if(dose.maintenance)result.append(E('small',t('Далі інфузія · ','Then infuse · ')+f(dose.maintenance)+t(' мг/год',' mg/h')));
+      if(id==='desmopressin'){
+       const saline=patient.kg<=10?10:50;
+       result.append(E('small',t('Розведіть дозу в ','Dilute the dose in ')+saline+
+        t(' мл 0,9% NaCl. Інфузія за 15–30 хв. Не повторюйте автоматично.',
+         ' mL of 0.9% saline. Infuse over 15–30 min. Do not repeat automatically.')));
+      }
       if(id==='dalteparin'){
        result.append(E('small',t('Показано одну початкову дозу з двох за добу. Не застосовуйте для титрування. Кров на анти-Ха візьміть через 4 год після введення, ще до четвертої дози.',
         'One starting dose, given twice daily. Do not use for titration. Sample anti-Xa 4 h after administration, before dose four.')));

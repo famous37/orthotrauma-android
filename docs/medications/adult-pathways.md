@@ -2582,13 +2582,13 @@ Candida-артрит нативного суглоба після дренува
 
 #### Ацетилсаліцилова кислота (аспірин)
 
-Варіант тромбопрофілактики за британським протоколом при плановому ендопротезуванні. Початок і послідовність препаратів залежать від оперованого суглоба.
+Один із варіянтів профілактики ВТЕ за NICE, коли ризик ВТЕ перевищує ризик кровотечі. Нижче наведено схему Royal Devon для стандартного ризику при плановому ендопротезуванні. Звірте місцевий протокол і реєстрацію показання.
 
 Перорально. Кишковорозчинну таблетку ковтають цілою.
 
 **Протипоказання та застереження**
 
-Гіперчутливість до саліцилатів, активні або рецидивні виразки, кровотеча, геморагічний діатез, подагра, метотрексат >15 мг/тиждень. Не використовуйте цю схему в дітей або в III триместрі.
+Гіперчутливість до саліцилатів або реакції на інші НПЗП з бронхоспазмом чи кропив’янкою, активні або рецидивні пептичні виразки, кровотеча, геморагічний діатез, подагра, метотрексат >15 мг/тиждень. Не застосовуйте цю схему в дітей або в III триместрі.
 
 **Функція нирок і печінки**
 
@@ -2707,13 +2707,13 @@ Candida-артрит нативного суглоба після дренува
 
 #### Ацетилсаліцилова кислота (аспірин)
 
-Варіант тромбопрофілактики за британським протоколом при плановому ендопротезуванні. Початок і послідовність препаратів залежать від оперованого суглоба.
+Один із варіянтів профілактики ВТЕ за NICE, коли ризик ВТЕ перевищує ризик кровотечі. Нижче наведено схему Royal Devon для стандартного ризику при плановому ендопротезуванні. Звірте місцевий протокол і реєстрацію показання.
 
 Перорально. Кишковорозчинну таблетку ковтають цілою.
 
 **Протипоказання та застереження**
 
-Гіперчутливість до саліцилатів, активні або рецидивні виразки, кровотеча, геморагічний діатез, подагра, метотрексат >15 мг/тиждень. Не використовуйте цю схему в дітей або в III триместрі.
+Гіперчутливість до саліцилатів або реакції на інші НПЗП з бронхоспазмом чи кропив’янкою, активні або рецидивні пептичні виразки, кровотеча, геморагічний діатез, подагра, метотрексат >15 мг/тиждень. Не застосовуйте цю схему в дітей або в III триместрі.
 
 **Функція нирок і печінки**
 
@@ -6334,13 +6334,13 @@ Primary elective replacement in adults when VTE risk outweighs bleeding. Chronic
 
 #### Acetylsalicylic acid (aspirin)
 
-UK thromboprophylaxis option after elective arthroplasty. Select timing and drug sequence by operated joint.
+A NICE option when VTE risk exceeds bleeding risk. The schedules below are Royal Devon standard-risk examples for elective arthroplasty. Check local policy and licensing for this indication.
 
 Oral. Swallow gastro-resistant tablets whole.
 
 **Contraindications and cautions**
 
-Salicylate hypersensitivity, active or recurrent ulcers, bleeding, bleeding diathesis, gout or methotrexate >15 mg/week. Do not use this regimen in children or the third trimester.
+Salicylate hypersensitivity or bronchospasm or urticaria with other NSAIDs, active or recurrent peptic ulcers, bleeding, bleeding diathesis, gout or methotrexate >15 mg/week. Do not use this regimen in children or the third trimester.
 
 **Renal and hepatic function**
 
@@ -6459,13 +6459,13 @@ Primary elective replacement in adults when VTE risk outweighs bleeding. Chronic
 
 #### Acetylsalicylic acid (aspirin)
 
-UK thromboprophylaxis option after elective arthroplasty. Select timing and drug sequence by operated joint.
+A NICE option when VTE risk exceeds bleeding risk. The schedules below are Royal Devon standard-risk examples for elective arthroplasty. Check local policy and licensing for this indication.
 
 Oral. Swallow gastro-resistant tablets whole.
 
 **Contraindications and cautions**
 
-Salicylate hypersensitivity, active or recurrent ulcers, bleeding, bleeding diathesis, gout or methotrexate >15 mg/week. Do not use this regimen in children or the third trimester.
+Salicylate hypersensitivity or bronchospasm or urticaria with other NSAIDs, active or recurrent peptic ulcers, bleeding, bleeding diathesis, gout or methotrexate >15 mg/week. Do not use this regimen in children or the third trimester.
 
 **Renal and hepatic function**
 

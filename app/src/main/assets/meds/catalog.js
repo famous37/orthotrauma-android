@@ -8346,12 +8346,12 @@ globalThis.medCatalog={
    ],
    "group": "hemostasis",
    "use": [
-    "Варіант тромбопрофілактики за британським протоколом при плановому ендопротезуванні. Початок і послідовність препаратів залежать від оперованого суглоба.",
-    "UK thromboprophylaxis option after elective arthroplasty. Select timing and drug sequence by operated joint."
+    "Один із варіянтів профілактики ВТЕ за NICE, коли ризик ВТЕ перевищує ризик кровотечі. Нижче наведено схему Royal Devon для стандартного ризику при плановому ендопротезуванні. Звірте місцевий протокол і реєстрацію показання.",
+    "A NICE option when VTE risk exceeds bleeding risk. The schedules below are Royal Devon standard-risk examples for elective arthroplasty. Check local policy and licensing for this indication."
    ],
    "avoid": [
-    "Гіперчутливість до саліцилатів, активні або рецидивні виразки, кровотеча, геморагічний діатез, подагра, метотрексат >15 мг/тиждень. Не використовуйте цю схему в дітей або в III триместрі.",
-    "Salicylate hypersensitivity, active or recurrent ulcers, bleeding, bleeding diathesis, gout or methotrexate >15 mg/week. Do not use this regimen in children or the third trimester."
+    "Гіперчутливість до саліцилатів або реакції на інші НПЗП з бронхоспазмом чи кропив’янкою, активні або рецидивні пептичні виразки, кровотеча, геморагічний діатез, подагра, метотрексат >15 мг/тиждень. Не застосовуйте цю схему в дітей або в III триместрі.",
+    "Salicylate hypersensitivity or bronchospasm or urticaria with other NSAIDs, active or recurrent peptic ulcers, bleeding, bleeding diathesis, gout or methotrexate >15 mg/week. Do not use this regimen in children or the third trimester."
    ],
    "organ": [
     "Протипоказана тяжка ниркова чи печінкова недостатність.",
@@ -8433,8 +8433,8 @@ globalThis.medCatalog={
     "Secondary prevention of arterial events. Review the indication before perioperative interruption."
    ],
    "avoid": [
-    "Активна кровотеча або гіперчутливість. Омепразол і езомепразол знижують ефект. НПЗП посилюють кровотечу.",
-    "Active bleeding or hypersensitivity. Omeprazole and esomeprazole reduce activity. NSAIDs increase bleeding."
+    "Активна кровотеча або гіперчутливість. Уникайте поєднання з омепразолом чи езомепразолом. НПЗП підвищують ризик кровотечі. За відомої низької активности CYP2C19 розгляньте з кардіологом інший інгібітор P2Y12.",
+    "Active bleeding or hypersensitivity. Avoid omeprazole and esomeprazole. NSAIDs increase bleeding risk. For known CYP2C19 poor metabolisers consider another P2Y12 inhibitor with cardiology."
    ],
    "organ": [
     "Досвід при помірній і тяжкій нирковій недостатності обмежений. При ураженні печінки оцініть ризик кровотечі.",
@@ -8450,7 +8450,7 @@ globalThis.medCatalog={
    ],
    "refs": [
     [
-     "PLAVIX · DailyMed §§ 2.2, 4, 5.3, 7–8",
+     "PLAVIX · DailyMed §§ 2.2, 4, 5.1, 5.3, 7–8",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de8b0b67-eb25-4684-83b5-7ad785314227"
     ],
     [
@@ -8494,8 +8494,8 @@ globalThis.medCatalog={
     "Renally cleared. In renal impairment review maintenance dosing against the trauma protocol."
    ],
    "watch": [
-    "Виключно внутрішньовенно. Нейроаксіальне введення може бути смертельним. Швидке введення спричиняє гіпотензію. Контролюйте тиск та судоми.",
-    "IV only. Neuraxial injection can be fatal. Rapid administration causes hypotension. Monitor blood pressure and seizures."
+    "Лише в/в. Перевірте час травми та чи вже ввели навантажувальну дозу до прибуття в лікарню. Не дублюйте її. Нейроаксіальне введення може бути смертельним. Швидке введення спричиняє гіпотензію. Контролюйте тиск і стежте за появою судом.",
+    "IV only. Verify injury time and whether the loading dose was already given before arrival. Do not duplicate it. Neuraxial injection can be fatal. Rapid administration can cause hypotension. Monitor blood pressure and watch for seizures."
    ],
    "forms": [
     "Перевірте концентрацію. В ампулі або флаконі 1000 мг/10 мл (100 мг/мл), у готовому інфузійному пакеті можливі 1000 мг/100 мл (10 мг/мл). Одразу позначте шприц «Транексамова кислота · лише в/в». Не кладіть до набору для спінальної чи епідуральної анестезії.",
@@ -8511,7 +8511,7 @@ globalThis.medCatalog={
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6e89a7d9-4da4-42aa-b7f8-c602c24eefe5"
     ],
     [
-     "European trauma bleeding guideline 6e · recommendations 23 and 33",
+     "European trauma bleeding guideline 6e · recommendation 23",
      "https://link.springer.com/article/10.1186/s13054-023-04327-7"
     ],
     [
@@ -8588,8 +8588,8 @@ globalThis.medCatalog={
     "Recheck fibrinogen or FIBTEM after infusion. Only if bleeding continues, consider additional FIBRYGA when fibrinogen is ≤2 g/L or FIBTEM A10 is ≤10 mm. For acquired deficiency do not exceed 20 mL/min."
    ],
    "forms": [
-    "FIBRYGA 1 г у 50 мл або 2 г у 100 мл після відновлення. За відсутності концентрату розгляньте кріопреципітат за місцевим протоколом.",
-    "FIBRYGA 1 g in 50 mL or 2 g in 100 mL after reconstitution. If unavailable consider cryoprecipitate under the local protocol."
+    "Після відновлення FIBRYGA містить приблизно 1 г у 50 мл або 2 г у 100 мл. Для визначення об’єму дози звірте фактичну кількість фібриногену в мг на етикетці кожного флакона. За відсутности концентрату розгляньте кріопреципітат за місцевим протоколом.",
+    "Reconstituted FIBRYGA contains approximately 1 g in 50 mL or 2 g in 100 mL. Check the actual fibrinogen content in mg on each bottle before calculating the volume to administer. If unavailable consider cryoprecipitate under the local protocol."
    ],
    "refs": [
     [
@@ -8982,16 +8982,16 @@ globalThis.medCatalog={
     "Minor surgery in haemophilia A without inhibitors or mild to moderate type 1 von Willebrand disease. Confirm desmopressin response and factor VIII activity >5%."
    ],
    "avoid": [
-    "Гіпонатріємія зараз чи раніше, SIADH, полідипсія, серцева недостатність, неконтрольована гіпертензія, петльові діуретики, системні чи інгаляційні глюкокортикоїди. Уникайте при типі 2B, судомах та активній серцево-судинній хворобі.",
-    "Current or prior hyponatraemia, SIADH, polydipsia, heart failure, uncontrolled hypertension, loop diuretics, systemic or inhaled glucocorticoids. Avoid in type 2B, seizure disorders and active cardiovascular disease."
+    "Гіперчутливість, гіпонатріємія зараз чи раніше, SIADH або підозра на нього, полідипсія, серцева недостатність, неконтрольована гіпертензія, петльові діуретики, системні чи інгаляційні глюкокортикоїди. Уникайте за судомних розладів, активної серцево-судинної хвороби, типів 2B і 3 хвороби фон Віллебранда та при операції за типу 1C.",
+    "Hypersensitivity, current or prior hyponatraemia, known or suspected SIADH, polydipsia, heart failure, uncontrolled hypertension, loop diuretics, systemic or inhaled glucocorticoids. Avoid in seizure disorders, active cardiovascular disease, types 2B and 3 von Willebrand disease and in type 1C for surgery."
    ],
    "organ": [
     "Протипоказаний при CrCl <50 мл/хв. При розладах водно-електролітного балансу не вводьте.",
     "Contraindicated at CrCl <50 mL/min. Withhold in conditions causing fluid or electrolyte imbalance."
    ],
    "watch": [
-    "До введення перевірте натрій. Обмежте рідину за 1 год до і до 8 год після дози. Контролюйте натрій, тиск і фактор VIII. Для великої операції при хворобі фон Віллебранда монотерапії недостатньо.",
-    "Check sodium first. Restrict fluids from 1 h before until 8 h after dosing. Monitor sodium, blood pressure and factor VIII. Not sole therapy for major surgery in von Willebrand disease."
+    "Перед введенням підтвердьте нормальний натрій сироватки. Обмежте рідину за 1 год до і до 8 год після дози. Контролюйте натрій, тиск і фактор VIII. Для великої операції при хворобі фон Віллебранда монотерапії недостатньо.",
+    "Confirm normal serum sodium before treatment. Restrict fluids from 1 h before until 8 h after dosing. Monitor sodium, blood pressure and factor VIII. Do not use as sole therapy for major surgery in von Willebrand disease."
    ],
    "forms": [
     "4 мкг/мл. Для маси ≤10 кг розведіть дозу в 10 мл 0,9% NaCl, для >10 кг у 50 мл. Не плутайте мкг із мг.",
@@ -9052,8 +9052,8 @@ globalThis.medCatalog={
     "Coagulation defects from severe liver or kidney disease increase fatal bleeding risk."
    ],
    "watch": [
-    "Недавня велика операція, травма й антикоагулянти різко підвищують ризик. До введення перевірте протипоказання за локальним протоколом ТЕЛА. Уникайте нових пункцій. При тяжкій кровотечі зупиніть інфузію.",
-    "Recent major surgery, trauma and anticoagulants substantially increase risk. Check local PE contraindications before dosing. Avoid new punctures. Stop infusion for serious bleeding."
+    "Недавня велика операція, травма й антикоагулянти істотно підвищують ризик. До введення перевірте протипоказання за місцевим протоколом ТЕЛА. Уникайте внутрішньом’язових ін’єкцій. Виконуйте лише необхідні пункції. При тяжкій кровотечі негайно зупиніть інфузію.",
+    "Recent major surgery, trauma and anticoagulants substantially increase risk. Check local PE contraindications before dosing. Avoid intramuscular injections. Perform only essential punctures. Stop infusion immediately for serious bleeding."
    ],
    "forms": [
     "ACTIVASE, флакони 50 або 100 мг для внутрішньовенної інфузії. Це схема лише для масивної ТЕЛА. При інсульті й інфаркті міокарда застосовують інші режими.",

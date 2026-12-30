@@ -1673,7 +1673,7 @@ C₁V₁ = C₂V₂. 1% маса/об’єм = 10 мг/мл. Вказано кі
 
 ### Ацетилсаліцилова кислота (аспірин) / Acetylsalicylic acid (aspirin)
 
-Гіперчутливість до саліцилатів, активні або рецидивні виразки, кровотеча, геморагічний діатез, подагра, метотрексат >15 мг/тиждень. Не використовуйте цю схему в дітей або в III триместрі.<br>Salicylate hypersensitivity, active or recurrent ulcers, bleeding, bleeding diathesis, gout or methotrexate >15 mg/week. Do not use this regimen in children or the third trimester.
+Гіперчутливість до саліцилатів або реакції на інші НПЗП з бронхоспазмом чи кропив’янкою, активні або рецидивні пептичні виразки, кровотеча, геморагічний діатез, подагра, метотрексат >15 мг/тиждень. Не застосовуйте цю схему в дітей або в III триместрі.<br>Salicylate hypersensitivity or bronchospasm or urticaria with other NSAIDs, active or recurrent peptic ulcers, bleeding, bleeding diathesis, gout or methotrexate >15 mg/week. Do not use this regimen in children or the third trimester.
 
 | Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
 |---|---|---|---|---|
@@ -1682,11 +1682,11 @@ C₁V₁ = C₂V₂. 1% маса/об’єм = 10 мг/мл. Вказано кі
 
 ### Клопідогрель / Clopidogrel
 
-Активна кровотеча або гіперчутливість. Омепразол і езомепразол знижують ефект. НПЗП посилюють кровотечу.<br>Active bleeding or hypersensitivity. Omeprazole and esomeprazole reduce activity. NSAIDs increase bleeding.
+Активна кровотеча або гіперчутливість. Уникайте поєднання з омепразолом чи езомепразолом. НПЗП підвищують ризик кровотечі. За відомої низької активности CYP2C19 розгляньте з кардіологом інший інгібітор P2Y12.<br>Active bleeding or hypersensitivity. Avoid omeprazole and esomeprazole. NSAIDs increase bleeding risk. For known CYP2C19 poor metabolisers consider another P2Y12 inhibitor with cardiology.
 
 | Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
 |---|---|---|---|---|
-| Перенесений інфаркт, ішемічний інсульт або встановлена хвороба периферичних артерій<br>Recent myocardial infarction, ischaemic stroke or established peripheral arterial disease | PO | 75 мг раз на добу без навантажувальної дози. Тривалість залежить від судинного показання. Не замінює профілактики ВТЕ.<br>75 mg once daily without a loading dose. Duration follows the vascular indication. It does not replace VTE prophylaxis. | — | [PLAVIX · DailyMed §§ 2.2, 4, 5.3, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de8b0b67-eb25-4684-83b5-7ad785314227>) |
+| Перенесений інфаркт, ішемічний інсульт або встановлена хвороба периферичних артерій<br>Recent myocardial infarction, ischaemic stroke or established peripheral arterial disease | PO | 75 мг раз на добу без навантажувальної дози. Тривалість залежить від судинного показання. Не замінює профілактики ВТЕ.<br>75 mg once daily without a loading dose. Duration follows the vascular indication. It does not replace VTE prophylaxis. | — | [PLAVIX · DailyMed §§ 2.2, 4, 5.1, 5.3, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de8b0b67-eb25-4684-83b5-7ad785314227>) |
 
 ### Транексамова кислота (TXA) / Tranexamic acid (TXA)
 
@@ -1694,7 +1694,7 @@ C₁V₁ = C₂V₂. 1% маса/об’єм = 10 мг/мл. Вказано кі
 
 | Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
 |---|---|---|---|---|
-| Кровотеча при травмі, початок у межах 3 год<br>Traumatic haemorrhage, start within 3 h | IV | 1 г за 10 хв одноразово, потім 1 г безперервно за 8 год. Не відкладайте до отримання результатів тромбоеластометрії.<br>Give 1 g over 10 min once, then 1 g infused over 8 h. Do not wait for thromboelastometry. | — | [European trauma bleeding guideline 6e · recommendations 23 and 33](<https://link.springer.com/article/10.1186/s13054-023-04327-7>) |
+| Кровотеча при травмі, початок у межах 3 год<br>Traumatic haemorrhage, start within 3 h | IV | 1 г за 10 хв одноразово, потім 1 г безперервно за 8 год. Не відкладайте до отримання результатів тромбоеластометрії.<br>Give 1 g over 10 min once, then 1 g infused over 8 h. Do not wait for thromboelastometry. | — | [European trauma bleeding guideline 6e · recommendation 23](<https://link.springer.com/article/10.1186/s13054-023-04327-7>) |
 | Діти до 16 років, велика кровотеча в межах 3 год, розрахунок першої дози<br>Children under 16 years with major bleeding within 3 h, first dose calculation | IV | 15 мг/кг, не більше 1000 мг, одноразово за 10 хв. Потім 2 мг/кг/год, максимум 125 мг/год протягом 8 год або до зупинки кровотечі. Немовлятам схему погодьте з дитячою реанімацією.<br>15 mg/kg, maximum 1000 mg, once over 10 min. Then 2 mg/kg/h, maximum 125 mg/h, for 8 h or until bleeding stops. Consult paediatric intensive care for infants. | За масою / Weight | [North West Children’s Major Trauma ODN · pp. 22, 46](<https://nwchildrenstrauma.nhs.uk/_file/VlLdjsbyeY_318097.pdf#page=22>) |
 
 ### Фібриноген людини / Human fibrinogen concentrate
@@ -1744,7 +1744,7 @@ C₁V₁ = C₂V₂. 1% маса/об’єм = 10 мг/мл. Вказано кі
 
 ### Десмопресин (DDAVP) / Desmopressin (DDAVP)
 
-Гіпонатріємія зараз чи раніше, SIADH, полідипсія, серцева недостатність, неконтрольована гіпертензія, петльові діуретики, системні чи інгаляційні глюкокортикоїди. Уникайте при типі 2B, судомах та активній серцево-судинній хворобі.<br>Current or prior hyponatraemia, SIADH, polydipsia, heart failure, uncontrolled hypertension, loop diuretics, systemic or inhaled glucocorticoids. Avoid in type 2B, seizure disorders and active cardiovascular disease.
+Гіперчутливість, гіпонатріємія зараз чи раніше, SIADH або підозра на нього, полідипсія, серцева недостатність, неконтрольована гіпертензія, петльові діуретики, системні чи інгаляційні глюкокортикоїди. Уникайте за судомних розладів, активної серцево-судинної хвороби, типів 2B і 3 хвороби фон Віллебранда та при операції за типу 1C.<br>Hypersensitivity, current or prior hyponatraemia, known or suspected SIADH, polydipsia, heart failure, uncontrolled hypertension, loop diuretics, systemic or inhaled glucocorticoids. Avoid in seizure disorders, active cardiovascular disease, types 2B and 3 von Willebrand disease and in type 1C for surgery.
 
 | Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
 |---|---|---|---|---|

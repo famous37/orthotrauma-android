@@ -121,7 +121,7 @@ globalThis.RxCaseView=({active,save,M,t,L,f,E,add,btn,go,back,h1,h2,block,muted,
  }
  const drugs=medCatalog.drugs;
  const names=new Map(drugs.map(d=>[d.id,L(d.name)]));
- const heading={indication:t('Показання','Indication'),allergy:t('Алергія','Allergy'),duplicate:t('Повторний запис','Duplicate entry'),overlap:t('Дублювання дії','Overlapping therapy'),interaction:t('Взаємодія','Interaction')};
+ const heading={renal:renalLabel,indication:t('Показання','Indication'),allergy:t('Алергія','Allergy'),duplicate:t('Повторний запис','Duplicate entry'),overlap:t('Дублювання дії','Overlapping therapy'),interaction:t('Взаємодія','Interaction')};
  const allergyTitle=t('Алергії на ліки','Drug allergies');
  const therapyTitle=t('Поточні препарати','Current medicines');
  function warning(item){
@@ -178,7 +178,22 @@ globalThis.RxCaseView=({active,save,M,t,L,f,E,add,btn,go,back,h1,h2,block,muted,
       'This INR table is for warfarin reversal. The medication list does not establish isolated warfarin exposure. Urgently clarify the agent, timing and management with haematology.']
    });
   }
-  const blocked=issues.some(blocksDose);
+  // The case records drug IDs only. Route and timing cannot be inferred.
+  if(id==='desmopressin'){
+   const r=active.renal;
+   const low=r?.status==='estimated'&&Number.isFinite(r.clearance)&&r.clearance<50;
+   const uncertain=r&&(['unstable','dialysis','outside','invalid'].includes(r.status)||
+    (r.status==='estimated'&&!Number.isFinite(r.clearance)));
+   if(low||uncertain)issues.push({
+    kind:'renal',code:'desmopressin-renal',ids:[id],refs:[drugs.find(d=>d.id===id).refs[0]],
+    text:low?['В/в десмопресин протипоказаний при CrCl <50 мл/хв. Звірте дані випадку.',
+     'IV desmopressin is contraindicated at CrCl <50 mL/min. Review case data.']:
+     ['Немає надійної оцінки функції нирок для цієї схеми. Перед рішенням про введення потрібна окрема оцінка. При CrCl <50 мл/хв препарат протипоказаний.',
+      'Renal function cannot be assessed reliably here. Assess separately before treatment. Contraindicated at CrCl <50 mL/min.']
+   });
+  }
+  const blocked=issues.some(blocksDose)||(id==='desmopressin'&&
+   issues.some(w=>w.code==='desmopressin-renal'||w.code==='desmopressin-steroid'));
   const body=E('section',null,'rx-panel rx-case-findings');
   body.tabIndex=-1;
   add(body,h2(t('Звірка з випадком','Case review')),

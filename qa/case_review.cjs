@@ -32,7 +32,7 @@ function verify({kind,code,ids:involved,text,refs}){
  }
 }
 bilingual(scope);
-assert.equal(new Set(rules.map(r=>r.code)).size,18);
+assert.equal(new Set(rules.map(r=>r.code)).size,19);
 for(const rule of rules){
  verify(rule);
  for(const group of [rule.left,rule.right]){
@@ -81,6 +81,7 @@ const examples=[
  ['tramadol','linezolid','tramadol-linezolid',/14 days/],
  ['duloxetine','linezolid','duloxetine-linezolid',/Do not start/],
  ['rifampicin','rivaroxaban','rifampicin-doac',/thrombosis/],
+ ['desmopressin','hydrocortisone','desmopressin-steroid',/systemic or inhaled/],
  ['omeprazole','clopidogrel','clopidogrel-omeprazole',/antiplatelet/],
  ['ropivacaine','lidocaine','local-anaesthetics',/additive/],
  ['naproxen','diclofenac','multiple-nsaids',/systemic/],
@@ -114,7 +115,7 @@ for(let i=0;i<ids.length;i++)for(let j=0;j<i;j++){
  pairs++;
  if(actual.length)matched++;
 }
-assert.equal(matched,258);
+assert.equal(matched,263);
 const triple=check(['naproxen','ibuprofen','diclofenac'],[]);
 assert.equal(triple.length,1);
 assert.equal(triple[0].ids.length,3);
@@ -122,7 +123,7 @@ assert.deepEqual(check(['aspirin','ketorolac','ketorolac'],['aspirin']).map(w=>w
  ['allergy','duplicate','interaction']);
 const complex=check(ids,[]);
 assert.equal(complex.length,rules.length);
-assert.equal(new Set(complex.flatMap(w=>w.ids)).size,52);
+assert.equal(new Set(complex.flatMap(w=>w.ids)).size,58);
 complex.forEach(verify);
 assert.throws(()=>rules[0].left.pop(),TypeError);
 assert.throws(()=>complex[0].text[1]='changed',TypeError);

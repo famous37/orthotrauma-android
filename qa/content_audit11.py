@@ -192,7 +192,7 @@ def main():
         numeric+=has_digits
         if worded:
             lexical.append(key)
-    check(numeric==1627,f'Review number-bearing field count: {numeric}')
+    check(numeric==1628,f'Review number-bearing field count: {numeric}')
     check(len(lexical)==39,f'Review new verbal thresholds: {lexical}')
     hosts={urlsplit(site).hostname for site in links}
     occurrences=sum(map(len,links.values()))

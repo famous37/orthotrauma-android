@@ -69,6 +69,22 @@ const assert=require('node:assert/strict');
        const button=panel.querySelector('.rx-primary'),tick=panel.querySelector('input[type=checkbox]'),result=panel.querySelector('output');
        demand(!panel.hidden&&!button.parentElement.hidden&&button.disabled&&result.textContent==='',test+' eligibility');
        if(c.perMax)input(panel,'prescribed',c.perMax);
+       if(['apixaban','rivaroxaban','dabigatran'].includes(drug.id)){
+        demand(tick.disabled,test+' renal verification required');
+        const decision=panel.querySelector('select[name=renalVerified]');
+        if(!decision.closest('label').hidden){
+         decision.value='outside';
+         decision.dispatchEvent(new Event('change'));
+         demand(tick.disabled,test+' renal verification refused');
+         decision.value='verified';
+         decision.dispatchEvent(new Event('change'));
+        }else{
+         input(panel,'egfr','5');
+         demand(tick.disabled,test+' below renal threshold');
+         input(panel,'egfr','90');
+        }
+        demand(!tick.disabled&&!tick.checked&&button.disabled,test+' separate confirmation');
+       }
        if(c.renalSchedule){
         for(const v of ['','14.99','15','29,999','30']){
          input(panel,'crcl',v);
