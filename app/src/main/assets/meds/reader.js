@@ -784,6 +784,42 @@ globalThis.MedicationReader=(()=>{
    if(branches[a.id])relatedLinks(branches[a.id]);
    root.append(sources(a.refs));
   }
+  function paracetamolHistory(controls,getPatient,clear){
+   const route=input('priorRoute',t('Парацетамол за попередні 24 год','Paracetamol in the preceding 24 h'),{
+    none:t('Не вводили','None given'),PO:t('Лише перорально','Oral only'),
+    IV:t('Лише в/в ALTAN','IV ALTAN only'),both:t('Перорально та в/в ALTAN','Oral and IV ALTAN'),
+    unknown:t('Інший шлях або дані неповні','Other route or incomplete history')
+   });
+   const mg=input('priorMg',t('Усього за 24 год, мг','Total in 24 h, mg'));
+   const count=input('priorCount',t('Кількість введень за 24 год','Doses in 24 h'));
+   count.lastChild.inputMode='numeric';
+   const fields=add(E('div',null,'rx-fields'),mg,count);
+   const hint=muted('');hint.setAttribute('role','status');
+   const panel=block(route,fields,hint);
+   const read=q=>M.paracetamolTotal(q,getPatient(),{route:route.lastChild.value,mg:mg.lastChild.value,count:count.lastChild.value});
+   function update(){
+    const choice=route.lastChild.value;
+    fields.hidden=!['PO','IV','both'].includes(choice);
+    panel.hidden=!getPatient()||!controls.some(x=>!x.box.hidden);
+    let complete=false;
+    for(const x of controls){
+     const check=read(x.q);
+     x.tick.disabled=!check;
+     if(!x.box.hidden&&check)complete=true;
+    }
+    hint.textContent=choice==='unknown'?t('Розрахунок недоступний. Звірте всі попередні дози та час введення.',
+     'Calculation unavailable. Reconcile all previous doses and times.'):
+     !complete&&!fields.hidden?t('Укажіть суму в мг, включно з комбінованими препаратами, і ціле число введень. Для обох шляхів — щонайменше два.',
+     'Enter total mg including combination products and a whole dose count. Both routes require at least two doses.'):
+     t('Врахуйте всі препарати. Інтервал до наступної дози перевірте окремо.','Include all products. Verify the interval before redosing separately.');
+   }
+   panel.oninput=e=>{
+    if(e.target===route.lastChild)mg.lastChild.value=count.lastChild.value='';
+    clear();update();
+   };
+   function reset(){route.lastChild.value=mg.lastChild.value=count.lastChild.value='';update()}
+   return {panel,read,reset};
+  }
   function drug(d){
    const review=profile.review(id);
    const previous=protocols.find(a=>a.id===via&&a.drugs.includes(id));
@@ -831,6 +867,8 @@ globalThis.MedicationReader=(()=>{
      x.tick.checked=false;x.run.disabled=true;x.result.replaceChildren();
     }
    };
+   const exposure=id==='paracetamol'&&auto&&!review?.blocked?
+    paracetamolHistory(controls,()=>patient,clearResults):null;
    const repaint=()=>{
     let visible=0;
     for(const {q,panel} of panels){
@@ -893,7 +931,7 @@ globalThis.MedicationReader=(()=>{
      // Keep the reset action available for entered data, even when no dose matches.
      frame.hidden=!started&&!subset.some(q=>q.calc||q.limits);
      heading.textContent=subset.some(q=>q.calc)?t('Розрахунок за масою','Weight-based calculation'):t('Відбір за віком і масою','Age and weight filter');
-     repaint();clearResults();
+     repaint();clearResults();exposure?.reset();
      const visible=patient&&doses.some(q=>fits(q,patient));
      const dayMismatch=id==='apixaban'&&patient?.months<216&&!M.apixabanAgeFits(patient);
      note.textContent=!started?t('Без фільтра показано довідкові схеми. До 2 років вводьте вік у днях чи місяцях.','Unfiltered schedules are for reference. Under 2 years enter age in days or months.'):
@@ -911,6 +949,8 @@ globalThis.MedicationReader=(()=>{
      for(const x of controls){
       x.confirm.textContent=(patient?f(patient.kg)+t(' кг · ',' kg · ')+data.age+' '+({days:t('дн.','d'),months:t('міс.','mo'),years:t('р.','yr')})[data.scale]+' · ':'')+(patient?.days!=null?t('Доношений новонароджений. Перевірено вік, показання та обмеження.','Term newborn. Age, indication and restrictions verified.'):
        t('Звірено показання, вік, масу, функцію органів та обмеження схеми.','Indication, age, weight, organ function and regimen restrictions verified.'));
+      if(exposure)x.confirm.textContent+=t(' Звірено всі попередні дози й час введення. Виключено потребу в меншій дозі.',
+       'All previous doses and times checked. No need for a lower dose identified.');
       if(id==='apixaban')x.confirm.textContent+=t(' Перевірено ≥5 діб початкової антикоагуляції та день приймання апіксабану.','Confirmed ≥5 days of initial anticoagulation and the day of apixaban therapy.');
       if(id==='heparin'){
        x.confirm.textContent+=t(' Дитячий гематолог погодив початковий болюс НФГ. Немає високого ризику кровотечі або ГІТ. Перевірено концентрацію.',
@@ -943,6 +983,7 @@ globalThis.MedicationReader=(()=>{
     form.oninput=e=>{if(e.target.name==='scale')form.elements.namedItem('age').value='';refresh()};
     recheck=refresh;
     root.append(frame);
+    if(exposure)root.append(exposure.panel);
    }
    for(const q of doses){
     const route=routeName(q.route);
@@ -980,6 +1021,15 @@ globalThis.MedicationReader=(()=>{
        result.replaceChildren(warn(t('Доза поза межами схеми. Звірте одиниці та дозу на кг.','Dose outside regimen limits. Verify units and dose per kg.')));
        return;
       }
+      const total=exposure?.read(q);
+      if(exposure&&!total?.ok){
+       result.replaceChildren(warn(total?.exceeded?
+        t('Уже перевищено межу цієї схеми за 24 год. Не вводьте чергової дози. Негайно оцініть ризик передозування й зверніться до токсиколога.',
+         'The 24 h regimen limit has already been exceeded. Withhold further doses. Assess for overdose immediately and seek toxicology advice.'):
+        t('Звірте попередні дози. За неповних даних, після 4 введень або при перевищенні добової межі розрахунок недоступний.',
+         'Check prior doses. Calculation unavailable for incomplete history, after 4 doses or if the next dose would exceed the daily limit.')));
+       return;
+      }
       const component=clearance?t(' · кожні ',' · every ')+dose.interval+t(' год · CrCl ',' h · CrCl ')+clearance.value+t(' мл/хв',' mL/min'):c.component?' · '+L(c.component):'';
       const equation=c.bands?f(patient.kg)+t(' кг · за таблицею',' kg · weight band')+(dose.interval?t(' · кожні ',' · every ')+dose.interval+t(' год',' h'):''):
        f(id==='pcc'?Math.min(patient.kg,100):patient.kg)+' × '+f(dose.per)+' '+unit+t('/кг','/kg');
@@ -1004,7 +1054,12 @@ globalThis.MedicationReader=(()=>{
        if(patient.months<12)result.append(E('small',t('Лише форма без консервантів. Не використовуйте багатодозовий флакон із бензиловим спиртом.',
         'Use preservative-free FRAGMIN only. Avoid the multidose vial containing benzyl alcohol.')));
       }
-      if(id==='paracetamol'){
+      if(total){
+       result.append(E('small',t('Сума з цією дозою за 24 год · ','24 h total including this dose · ')+
+        f(total.previous)+' + '+f(dose.amount)+' = '+f(total.total)+' '+unit+
+        t(' · межа ',' · limit ')+f(total.limit)+' '+unit+
+        t(' · введення ',' · dose ')+(total.administrations+1)+t(' із 4.',' of 4.')+
+        (total.change?t(' Застосовано нижчу межу для двох шляхів.',' Lower limit for both routes applied.') :'')));
        if(q.route==='IV'){
         if(patient.kg<=10)result.append(E('small',t('Відберіть вказаний об’єм до розведення шприцом на 5 або 10 мл. Не підвішуйте цілий пакет.',
          'Withdraw the stated volume before dilution with a 5 or 10 mL syringe. Never hang the entire bag.')));

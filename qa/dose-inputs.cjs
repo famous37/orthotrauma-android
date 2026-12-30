@@ -68,6 +68,7 @@ const assert=require('node:assert/strict');
        const panel=host.querySelectorAll('.rx-ref')[i].closest('section');
        const button=panel.querySelector('.rx-primary'),tick=panel.querySelector('input[type=checkbox]'),result=panel.querySelector('output');
        demand(!panel.hidden&&!button.parentElement.hidden&&button.disabled&&result.textContent==='',test+' eligibility');
+       if(drug.id==='paracetamol')input(host,'priorRoute','none');
        if(c.perMax)input(panel,'prescribed',c.perMax);
        if(['apixaban','rivaroxaban','dabigatran'].includes(drug.id)){
         demand(tick.disabled,test+' renal verification required');

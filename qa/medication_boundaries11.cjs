@@ -179,6 +179,7 @@ async function browserChecks(){
    await q('[name=age]').fill('7');
    for(const kg of ['10','10,001']){
     await q('[name=kg]').fill(kg);
+    await q('[name=priorRoute]').selectOption('none');
     const cards=q('.rx-regimen:visible');
     assert.equal(await cards.count(),2);
     for(let i=0;i<2;i++){

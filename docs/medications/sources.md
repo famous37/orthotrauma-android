@@ -1040,7 +1040,7 @@ C₁V₁ = C₂V₂. 1% маса/об’єм = 10 мг/мл. Вказано кі
 
 ### Метамізол / Metamizole
 
-Не застосовуйте після агранулоцитозу, спричиненого піразолонами, при порушенні кровотворення або в III триместрі. Уникайте метотрексату.<br>Avoid after pyrazolone-induced agranulocytosis, with haematopoietic disorders or in the third trimester. Avoid methotrexate.
+Не застосовуйте при аґранулоцитозі в анамнезі після метамізолу, інших піразолонів чи піразолідинів, при порушенні функції кісткового мозку або кровотворення та в III триместрі. Уникайте поєднання з метотрексатом. Метамізол може послабити антиаґреґантну дію малих доз аспірину.<br>Do not use after agranulocytosis due to metamizole, other pyrazolones or pyrazolidines, in impaired bone marrow function or haematopoietic disease, or in the third trimester. Avoid methotrexate coadministration. Metamizole may reduce the antiplatelet effect of low-dose aspirin.
 
 | Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
 |---|---|---|---|---|

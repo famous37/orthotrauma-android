@@ -340,5 +340,28 @@ globalThis.RxMath=(()=>{
   const amount=Math.round(kg*1000)*Math.round(rate*1000)/1e6;
   return amount<=5000?amount:null;
  }
- return {num,patient,eligible,fits,dose,time,compute,apixabanAgeFits,caseRenal,matchesCaseRenal,paediatricRenal,ufhBolus};
+ // Weight-based PO (MSF) and IV (ALTAN) schedules only. No prediction of redosing time.
+ function paracetamolTotal(q,p,history){
+  if(!q?.calc||!['IV','PO'].includes(q.route)||q.calc.unit!=='mg'||!history)return null;
+  const single=dose(q.calc,p,true);
+  if(!single)return null;
+  const {route,mg,count}=history;
+  if(!['none','PO','IV','both'].includes(route))return null;
+  const none=route==='none';
+  if(none&&(mg!==''||count!==''))return null;
+  const previous=none?0:num(mg,.000001,1e6);
+  const administrations=none?0:num(count,1,999,0);
+  if(previous===null||administrations===null||route==='both'&&administrations<2)return null;
+  // Compare integer millionths of a milligram, before display rounding.
+  const grams=Math.round(p.kg*1000);
+  const oral=grams*(p.months===0?40:60)*1000;
+  const iv=Math.min(grams*(grams<=10000?30:60)*1000,grams<=33000?2e9:3e9);
+  const change=!none&&route!==q.route;
+  const ceiling=change?Math.min(oral,iv):q.route==='IV'?iv:oral;
+  const used=Math.round(previous*1e6);
+  const sum=used+Math.round(single.amount*1e6);
+  return {ok:administrations<4&&sum<=ceiling,previous,administrations,change,
+   exceeded:used>ceiling||administrations>4,total:sum/1e6,limit:ceiling/1e6};
+ }
+ return {paracetamolTotal,num,patient,eligible,fits,dose,time,compute,apixabanAgeFits,caseRenal,matchesCaseRenal,paediatricRenal,ufhBolus};
 })();

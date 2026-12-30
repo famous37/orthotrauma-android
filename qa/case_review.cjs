@@ -27,12 +27,12 @@ function verify({kind,code,ids:involved,text,refs}){
   const src=new URL(url);
   assert.equal(src.protocol,'https:');
   assert.ok(['dailymed.nlm.nih.gov','www.dailymed.nlm.nih.gov','www.medicines.org.uk','www.nice.org.uk',
-   'www.fda.gov','pubmed.ncbi.nlm.nih.gov','sps.nhs.uk'].includes(src.hostname),url);
+   'www.fda.gov','cima.aemps.es','pubmed.ncbi.nlm.nih.gov','sps.nhs.uk'].includes(src.hostname),url);
   sources.add(url);
  }
 }
 bilingual(scope);
-assert.equal(new Set(rules.map(r=>r.code)).size,19);
+assert.equal(new Set(rules.map(r=>r.code)).size,21);
 for(const rule of rules){
  verify(rule);
  for(const group of [rule.left,rule.right]){
@@ -74,6 +74,8 @@ assert.deepEqual(check(['calcium-carbonate','ceftriaxone'],[]),[]);
 assert.deepEqual(check(['paracetamol','ibuprofen'],[]),[]);
 // Independent regression fixtures. Keep route-specific and temporal caveats in both languages.
 const examples=[
+ ['metamizole','aspirin','metamizole-aspirin',/antiplatelet/],
+ ['warfarin','paracetamol','paracetamol-warfarin',/INR/],
  ['amoxicillin','amoxicillin-clavulanate','amoxicillin-component',/total exposure/],
  ['ceftriaxone','calcium-gluconate','ceftriaxone-calcium',/≤28/],
  ['ketorolac','aspirin','ketorolac-nsaid',/contraindicates/],
@@ -115,7 +117,7 @@ for(let i=0;i<ids.length;i++)for(let j=0;j<i;j++){
  pairs++;
  if(actual.length)matched++;
 }
-assert.equal(matched,263);
+assert.equal(matched,265);
 const triple=check(['naproxen','ibuprofen','diclofenac'],[]);
 assert.equal(triple.length,1);
 assert.equal(triple[0].ids.length,3);
@@ -123,7 +125,7 @@ assert.deepEqual(check(['aspirin','ketorolac','ketorolac'],['aspirin']).map(w=>w
  ['allergy','duplicate','interaction']);
 const complex=check(ids,[]);
 assert.equal(complex.length,rules.length);
-assert.equal(new Set(complex.flatMap(w=>w.ids)).size,58);
+assert.equal(new Set(complex.flatMap(w=>w.ids)).size,60);
 complex.forEach(verify);
 assert.throws(()=>rules[0].left.pop(),TypeError);
 assert.throws(()=>complex[0].text[1]='changed',TypeError);

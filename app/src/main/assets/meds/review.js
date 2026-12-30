@@ -109,6 +109,14 @@ globalThis.RxReview=(()=>{
  rule('interaction','linezolid-serotonergic',['linezolid'],['amitriptyline',...opioids.filter(id=>id!=='tramadol')],
   'Лінезолід із цими засобами може спричинити серотоніновий синдром. До введення узгодьте з фахівцем потребу в поєднанні та плян нагляду.',
   'Linezolid with these medicines may cause serotonin syndrome. Obtain specialist review of the combination and monitoring plan before use.',[linezolid]);
+ rule('interaction','metamizole-aspirin',['metamizole'],['aspirin'],
+  'Метамізол може послабити антиаґреґантну дію малих доз аспірину. Звірте показання до аспірину й вибір знеболення.',
+  'Metamizole may reduce the antiplatelet effect of low-dose aspirin. Review the aspirin indication and choice of analgesia.',
+  [medCatalog.drugs.find(d=>d.id==='metamizole').refs[2]]);
+ rule('interaction','paracetamol-warfarin',['paracetamol'],['warfarin'],
+  'Регулярне приймання парацетамолу може змінити МНВ. Звірте сумарну дозу й тривалість. За інструкцією ALTAN при 4 г/добу протягом ≥4 діб посильте контроль МНВ під час лікування й ще 1 тиждень після припинення.',
+  'Regular paracetamol may alter INR. Check cumulative dose and duration. ALTAN labelling calls for closer INR monitoring at 4 g/day for ≥4 days, during coadministration and for 1 week afterwards.',
+  [medCatalog.drugs.find(d=>d.id==='paracetamol').refs[0],warfarin]);
  function check(ids,allergies){
   for(const entries of [ids,allergies]){
    if(!Array.isArray(entries))throw new TypeError('Expected a list of catalogue IDs');

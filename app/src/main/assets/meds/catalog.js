@@ -206,7 +206,14 @@ globalThis.medCatalog={
      }
     }
    ],
-   "keywords": "acetaminophen ацетамінофен panadol панадол"
+   "keywords": "acetaminophen ацетамінофен panadol панадол",
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Вікові й вагові межі пероральних доз та інфузії ALTAN, добова сума, інтервали й застереження при зміні шляху введення.",
+     "en": "Age and weight limits for oral doses and IV ALTAN, daily totals, dosing intervals and precautions when switching routes."
+    }
+   }
   },
   {
    "id": "ibuprofen",
@@ -783,20 +790,20 @@ globalThis.medCatalog={
    ],
    "group": "pain",
    "use": [
-    "Короткочасна післяопераційна аналгезія в межах зареєстрованих показань. До першої дози перевірте анамнез агранулоцитозу на тлі піразолонів.",
-    "Short-course postoperative analgesia where licensed. Screen for prior pyrazolone-associated agranulocytosis before initiation."
+    "Короткочасна післяопераційна аналгезія за зареєстрованими показаннями. Ризик аґранулоцитозу не залежить від дози. Попередня добра переносимість його не виключає.",
+    "Short-term postoperative analgesia where licensed. Agranulocytosis is dose-independent and can occur despite previous tolerance."
    ],
    "avoid": [
-    "Не застосовуйте після агранулоцитозу, спричиненого піразолонами, при порушенні кровотворення або в III триместрі. Уникайте метотрексату.",
-    "Avoid after pyrazolone-induced agranulocytosis, with haematopoietic disorders or in the third trimester. Avoid methotrexate."
+    "Не застосовуйте при аґранулоцитозі в анамнезі після метамізолу, інших піразолонів чи піразолідинів, при порушенні функції кісткового мозку або кровотворення та в III триместрі. Уникайте поєднання з метотрексатом. Метамізол може послабити антиаґреґантну дію малих доз аспірину.",
+    "Do not use after agranulocytosis due to metamizole, other pyrazolones or pyrazolidines, in impaired bone marrow function or haematopoietic disease, or in the third trimester. Avoid methotrexate coadministration. Metamizole may reduce the antiplatelet effect of low-dose aspirin."
    ],
    "organ": [
     "При зниженні ниркової чи печінкової функції уникайте повторних високих доз. У літніх зменшуйте дозу.",
     "Avoid repeated high doses in renal or hepatic impairment. Reduce dose in older adults."
    ],
    "watch": [
-    "Гарячка, озноб, біль у горлі чи виразки слизових під час курсу або невдовзі після нього потребують термінового аналізу крові з лейкоформулою. Негайно припиніть прийом, не чекаючи результату. Після підтвердженого агранулоцитозу не поновлюйте. Антибіотики можуть маскувати симптоми. Після одноразової дози зціджуйте й утилізуйте молоко 48 год.",
-    "Fever, chills, sore throat or mucosal ulcers during or shortly after therapy require an urgent blood count with differential. Stop immediately without waiting for results. Never restart after confirmed agranulocytosis. Antibiotics may mask symptoms. Express and discard breast milk for 48 h after a single dose."
+    "Гарячка, озноб, біль у горлі чи виразки слизових під час курсу або невдовзі після нього потребують термінового аналізу крові з лейкоформулою. Негайно припиніть прийом, не чекаючи результату. Після підтвердженого аґранулоцитозу не поновлюйте. Антибіотики можуть маскувати симптоми. При грудному вигодовуванні уникайте повторного приймання. Після одноразової дози зціджуйте й утилізуйте молоко 48 год.",
+    "Fever, chills, sore throat or mucosal ulcers during or shortly after therapy require an urgent blood count with differential. Stop immediately without waiting for results. Never restart after confirmed agranulocytosis. Antibiotics may mask symptoms. Avoid repeated use during breastfeeding. Express and discard breast milk for 48 h after a single dose."
    ],
    "forms": [
     "Лише пероральна форма 500 мг. Інші концентрації мають окремі таблиці.",
@@ -812,7 +819,7 @@ globalThis.medCatalog={
      "https://www.ema.europa.eu/en/medicines/human/referrals/metamizole-containing-medicinal-products-0"
     ],
     [
-     "AEMPS · Metamizol §4.5, methotrexate interaction only",
+     "AEMPS · Metamizol §4.5, methotrexate and aspirin interactions",
      "https://cima.aemps.es/cima/pdfs/es/ft/86828/FT_86828.html.pdf"
     ]
    ],
@@ -835,7 +842,14 @@ globalThis.medCatalog={
      }
     }
    ],
-   "keywords": "dipyrone анальгін"
+   "keywords": "dipyrone анальгін",
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Вікова й вагова межі для таблеток, добова доза, аґранулоцитоз, грудне вигодовування та взаємодії з метотрексатом і аспірином.",
+     "en": "Tablet age and weight limits, daily dose, agranulocytosis, breastfeeding and interactions with methotrexate and aspirin."
+    }
+   }
   },
   {
    "id": "morphine",
