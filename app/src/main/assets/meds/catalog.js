@@ -7118,16 +7118,16 @@ globalThis.medCatalog={
     "Thromboprophylaxis after hip or knee arthroplasty. Separate therapeutic regimens cover acute adult DVT and paediatric VTE."
    ],
    "avoid": [
-    "Значна кровотеча, імунна гепаринова тромбоцитопенія (ГІТ) за останні 100 днів або наявні антитіла. НПЗП посилюють кровоточивість.",
-    "Major bleeding, immune HIT within 100 days or detectable antibodies. NSAIDs increase bleeding."
+    "Активна значна кровотеча, імунна гепарин-індукована тромбоцитопенія (ГІТ) за останні 100 днів або наявні антитіла. За давнішої ГІТ без антитіл спершу розгляньте негепаринову альтернативу. Протипоказаний за гіперчутливости до еноксапарину, гепарину чи продуктів свинячого походження. Для багатодозового флакона врахуйте також алергію на бензиловий спирт. НПЗП посилюють кровоточивість.",
+    "Active major bleeding, immune HIT within 100 days or circulating antibodies. With remote HIT and no detectable antibodies, consider a non-heparin alternative first. Contraindicated in hypersensitivity to enoxaparin, heparin or pork products. Also exclude benzyl alcohol allergy for the multidose vial. NSAIDs increase bleeding risk."
    ],
    "organ": [
-    "Наведено схеми для дорослих за інструкцією США з корекцією при CrCl <30 мл/хв. При CrCl <15 мл/хв узгодьте альтернативу з фахівцем. Британська інструкція Clexane не рекомендує препарат за такого кліренсу для цих показань. Дані при печінковій недостатності обмежені.",
-    "Adult schedules use the US label with adjustment at CrCl <30 mL/min. At CrCl <15 mL/min seek specialist advice on alternatives. The UK Clexane SmPC advises against use for these indications at that clearance. Hepatic data are limited."
+    "Наведено схеми для дорослих за інструкцією США з корекцією при CrCl <30 мл/хв. При CrCl <15 мл/хв узгодьте альтернативу з фахівцем. Британська інструкція Clexane не рекомендує препарат за такого кліренсу для цих показань. Дані при печінковій недостатності обмежені. При CrCl рівно 30 мл/хв у британській інструкції Clexane межі груп перетинаються. Звірте місцеву інструкцію. Калькулятор застосовує поріг США.",
+    "Adult schedules use the US label with adjustment at CrCl <30 mL/min. At CrCl <15 mL/min seek specialist advice on alternatives. The UK Clexane SmPC advises against use for these indications at that clearance. Hepatic data are limited. At exactly 30 mL/min the renal categories in the UK Clexane SmPC overlap. Check local labelling. The calculator uses the US threshold."
    ],
    "watch": [
-    "Контролюйте тромбоцити, гемоглобін і час нейроаксіальних втручань. Немовлятам лише форма без консерванта. У дітей звірте ниркову функцію, концентрацію, можливість відміряти дозу й план корекції за анти-Ха. Дорослі з нормальною функцією нирок. Перед нейроаксіальною пункцією витримайте ≥12 год від низької або ≥24 год від лікувальної дози. Після травматичної пункції ASRA пропонує відкласти початок введення на 24 год після операції. При нирковій недостатності інтервали можуть бути довшими. За CrCl <30 мл/хв до видалення нейроаксіального катетера інструкція США пропонує розглянути ≥24 год після 30 мг раз на добу або ≥48 год після 1 мг/кг раз на добу. Лікувальну дозу після операції відновлюйте за надійного гемостазу через 24 год, за високого ризику кровотечі через 48–72 год. Одночасно витримайте ≥24 год від пункції чи встановлення катетера і ≥4 год від його видалення. Дотримуйтеся найдовшого інтервалу.",
-    "Check platelets, haemoglobin and timing of neuraxial procedures. Use preservative-free product in infants. In children verify renal function, concentration, ability to measure the dose and the anti-Xa adjustment plan. Adults with normal renal function. Before neuraxial placement allow ≥12 h after low or ≥24 h after therapeutic dosing. After bloody placement ASRA suggests deferring initiation for 24 h after surgery. Renal impairment may require longer intervals. At CrCl <30 mL/min the US label suggests considering ≥24 h after 30 mg once daily or ≥48 h after 1 mg/kg once daily before neuraxial catheter removal. Resume therapeutic dosing with secure haemostasis at 24 h after surgery or 48–72 h if bleeding risk is high. Also allow ≥24 h from needle or catheter placement and ≥4 h from removal. Use the latest applicable time."
+    "Контролюйте тромбоцити, гемоглобін і час нейроаксіальних втручань. За інструкцією LOVENOX припиніть введення в разі зниження тромбоцитів <100 × 10⁹/л. За підозри на ГІТ оцініть її ймовірність незалежно від цієї межі. Немовлятам лише форма без консерванта. У дітей звірте ниркову функцію, концентрацію, можливість відміряти дозу й план корекції за анти-Ха. Дорослі з нормальною функцією нирок. Перед нейроаксіальною пункцією витримайте ≥12 год від низької або ≥24 год від лікувальної дози. Після травматичної пункції ASRA пропонує відкласти початок введення на 24 год після операції. При нирковій недостатності інтервали можуть бути довшими. За CrCl <30 мл/хв до видалення нейроаксіального катетера інструкція США пропонує розглянути ≥24 год після 30 мг раз на добу або ≥48 год після 1 мг/кг раз на добу. Лікувальну дозу після операції відновлюйте за надійного гемостазу через 24 год, за високого ризику кровотечі через 48–72 год. Одночасно витримайте ≥24 год від пункції чи встановлення катетера і ≥4 год від його видалення. Дотримуйтеся найдовшого інтервалу.",
+    "Check platelets, haemoglobin and timing of neuraxial procedures. The LOVENOX label requires stopping if platelets fall to <100 × 10⁹/L. Assess suspected HIT regardless of this threshold. Use preservative-free product in infants. In children verify renal function, concentration, ability to measure the dose and the anti-Xa adjustment plan. Adults with normal renal function. Before neuraxial placement allow ≥12 h after low or ≥24 h after therapeutic dosing. After bloody placement ASRA suggests deferring initiation for 24 h after surgery. Renal impairment may require longer intervals. At CrCl <30 mL/min the US label suggests considering ≥24 h after 30 mg once daily or ≥48 h after 1 mg/kg once daily before neuraxial catheter removal. Resume therapeutic dosing with secure haemostasis at 24 h after surgery or 48–72 h if bleeding risk is high. Also allow ≥24 h from needle or catheter placement and ≥4 h from removal. Use the latest applicable time."
    ],
    "forms": [
     "Підшкірно. Перевірте концентрацію шприца, 100 або 150 мг/мл.",
@@ -7158,7 +7158,7 @@ globalThis.medCatalog={
       "Hip or knee replacement, US prophylaxis regimen"
      ],
      "dose": [
-      "Після гемостазу через 12–24 год почніть 30 мг кожні 12 год, зазвичай 7–10 днів. При CrCl 15–<30 мл/хв давайте 30 мг кожні 24 год. При CrCl <15 мл/хв потрібне окреме рішення фахівця. Додаткові умови для схеми двічі на добу після нейроаксіальної блокади. Перша доза наступного дня, ≥12 год після пункції та ≥4 год після видалення катетера. Не починайте з катетером на місці.",
+      "Через 12–24 год після операції за надійного гемостазу почніть 30 мг кожні 12 год, зазвичай 7–10 днів. При CrCl 15–<30 мл/хв давайте 30 мг кожні 24 год. При CrCl <15 мл/хв потрібне окреме рішення фахівця. Додаткові умови для схеми двічі на добу після нейроаксіальної блокади. Перша доза наступного дня, ≥12 год після пункції та ≥4 год після видалення катетера. Не починайте з катетером на місці.",
       "At 12–24 h after surgery once haemostasis is established start 30 mg every 12 h, usually for 7–10 days. At CrCl 15 to <30 mL/min use 30 mg every 24 h. At CrCl <15 mL/min seek specialist advice instead. Additional conditions for twice-daily dosing after neuraxial block. Start the following day, ≥12 h after placement and ≥4 h after catheter removal. Remove the catheter before starting."
      ],
      "age": "adult",
@@ -7208,7 +7208,7 @@ globalThis.medCatalog={
       "VTE treatment · Under 3 months · term infants only"
      ],
      "dose": [
-      "Початкова доза 1,5–1,7 мг/кг підшкірно кожні 12 год. Перший пік анти-Ха зазвичай через 4 год після 2-ї або 3-ї дози, ціль 0,5–1 МО/мл. Далі титруйте за таблицею 8. Розрахунок без округлення. Звірте округлення до цілого мг за ASH/ISTH із протоколом дитячої гематології.",
+      "Початкова доза 1,5–1,7 мг/кг підшкірно кожні 12 год. Перший пік анти-Ха зазвичай через 4 год після 2-ї або 3-ї дози, ціль 0,5–1 МО/мл. Далі титруйте за таблицею 8. Розрахунок без округлення. Звірте округлення вгору до цілого мг за ASH/ISTH із протоколом дитячої гематології.",
       "Initially 1.5–1.7 mg/kg SC every 12 h. Check first peak anti-Xa usually 4 h after dose 2 or 3, target 0.5–1 IU/mL. Then titrate per table 8. The calculation is unrounded. Reconcile ASH/ISTH rounding up to a whole mg with the paediatric haematology protocol."
      ],
      "age": "infant",
@@ -7237,7 +7237,7 @@ globalThis.medCatalog={
       "VTE treatment · 3 to <12 months"
      ],
      "dose": [
-      "Початкова доза 1–1,5 мг/кг підшкірно кожні 12 год. Перший пік анти-Ха зазвичай через 4 год після 2-ї або 3-ї дози, ціль 0,5–1 МО/мл. Далі титруйте за таблицею 8. Розрахунок без округлення. Звірте округлення до цілого мг за ASH/ISTH із протоколом дитячої гематології.",
+      "Початкова доза 1–1,5 мг/кг підшкірно кожні 12 год. Перший пік анти-Ха зазвичай через 4 год після 2-ї або 3-ї дози, ціль 0,5–1 МО/мл. Далі титруйте за таблицею 8. Розрахунок без округлення. Звірте округлення вгору до цілого мг за ASH/ISTH із протоколом дитячої гематології.",
       "Initially 1–1.5 mg/kg SC every 12 h. Check first peak anti-Xa usually 4 h after dose 2 or 3, target 0.5–1 IU/mL. Then titrate per table 8. The calculation is unrounded. Reconcile ASH/ISTH rounding up to a whole mg with the paediatric haematology protocol."
      ],
      "age": "infant",
@@ -7265,8 +7265,8 @@ globalThis.medCatalog={
       "VTE treatment · 1 to <5 years"
      ],
      "dose": [
-      "Початкова доза 1–1,2 мг/кг підшкірно кожні 12 год. Перший пік анти-Ха зазвичай через 4 год після 2-ї або 3-ї дози, ціль 0,5–1 МО/мл. Далі титруйте за таблицею 8. Розрахунок без округлення. Звірте округлення до цілого мг за ASH/ISTH із протоколом дитячої гематології.",
-      "Initially 1–1.2 mg/kg SC every 12 h. Check first peak anti-Xa usually 4 h after dose 2 or 3, target 0.5–1 IU/mL. Then titrate per table 8. The calculation is unrounded. Reconcile ASH/ISTH rounding up to a whole mg with the paediatric haematology protocol."
+      "Початкова доза 1–1,2 мг/кг підшкірно кожні 12 год. На межі 1 року наведено спільний діяпазон суміжних груп таблиці 7. Перший пік анти-Ха зазвичай через 4 год після 2-ї або 3-ї дози, ціль 0,5–1 МО/мл. Далі титруйте за таблицею 8. Розрахунок без округлення. Звірте округлення вгору до цілого мг за ASH/ISTH із протоколом дитячої гематології.",
+      "Initially 1–1.2 mg/kg SC every 12 h. At the 1-year boundary the displayed range is common to both adjacent groups in table 7. Check first peak anti-Xa usually 4 h after dose 2 or 3, target 0.5–1 IU/mL. Then titrate per table 8. The calculation is unrounded. Reconcile ASH/ISTH rounding up to a whole mg with the paediatric haematology protocol."
      ],
      "age": "child",
      "route": "SC",
@@ -7293,7 +7293,7 @@ globalThis.medCatalog={
       "VTE treatment · 5 to <18 years"
      ],
      "dose": [
-      "Початкова доза 1 мг/кг підшкірно кожні 12 год. На межі 5 років показано спільну дозу суміжних груп таблиці 7. Перший пік анти-Ха зазвичай через 4 год після 2-ї або 3-ї дози, ціль 0,5–1 МО/мл. Далі титруйте за таблицею 8. Розрахунок без округлення. Звірте округлення до цілого мг за ASH/ISTH із протоколом дитячої гематології.",
+      "Початкова доза 1 мг/кг підшкірно кожні 12 год. На межі 5 років показано спільну дозу суміжних груп таблиці 7. Перший пік анти-Ха зазвичай через 4 год після 2-ї або 3-ї дози, ціль 0,5–1 МО/мл. Далі титруйте за таблицею 8. Розрахунок без округлення. Звірте округлення вгору до цілого мг за ASH/ISTH із протоколом дитячої гематології.",
       "Initially 1 mg/kg SC every 12 h. At the 5-year boundary the displayed dose is common to the adjacent groups of table 7. Check first peak anti-Xa usually 4 h after dose 2 or 3, target 0.5–1 IU/mL. Then titrate per table 8. The calculation is unrounded. Reconcile ASH/ISTH rounding up to a whole mg with the paediatric haematology protocol."
      ],
      "age": "child",
@@ -7329,8 +7329,8 @@ globalThis.medCatalog={
     "Postoperative VTE prophylaxis after hip replacement. Treat symptomatic paediatric VTE using age- and weight-based dosing with anti-Xa titration."
    ],
    "avoid": [
-    "Активна значна кровотеча або ГІТ в анамнезі. Лікувальні дози несумісні з нейроаксіальною анестезією. НПЗП збільшують ризик кровотечі.",
-    "Active major bleeding or prior HIT. Avoid neuraxial anaesthesia with therapeutic dosing. NSAIDs increase bleeding risk."
+    "Активна значна кровотеча або ГІТ в анамнезі. Лікувальні дози несумісні з нейроаксіальною анестезією. НПЗП збільшують ризик кровотечі. Препарат протипоказаний при гіперчутливості до далтепарину, гепарину або продуктів свинячого походження.",
+    "Active major bleeding or prior HIT. Avoid neuraxial anaesthesia with therapeutic dosing. NSAIDs increase bleeding risk. Contraindicated in hypersensitivity to dalteparin, heparin or pork products."
    ],
    "organ": [
     "При тяжкому порушенні функції нирок перевірте анти-Ха. При CrCl <30 мл/хв перед видаленням нейроаксіального катетера узгодьте з анестезіологом подвоєння інтервалу після профілактичної дози, щонайменше до 24 год за інструкцією FRAGMIN. При печінковій недостатності оцініть гемостаз.",
@@ -7456,16 +7456,16 @@ globalThis.medCatalog={
     "SC VTE prophylaxis for adults at high thrombotic risk undergoing elective surgery. The paediatric thrombosis regimen uses IV therapy with laboratory monitoring."
    ],
    "avoid": [
-    "ГІТ в анамнезі, неконтрольована кровотеча. Для лікувальних доз потрібен лабораторний контроль. Уникайте одночасного приймання НПЗП.",
-    "Prior HIT, uncontrolled bleeding. Therapeutic dosing requires laboratory support. Avoid concomitant NSAIDs."
+    "ГІТ в анамнезі, гіперчутливість до гепарину чи продуктів свинячого походження, неконтрольована кровотеча. Для лікувальних доз потрібен лабораторний контроль. Уникайте одночасного приймання НПЗП.",
+    "Prior HIT, hypersensitivity to heparin or pork products, uncontrolled bleeding. Therapeutic dosing requires laboratory support. Avoid concomitant NSAIDs."
    ],
    "organ": [
     "При нирковій або печінковій дисфункції частіше перевіряйте гемостаз. Лікувальну інфузію титруйте за лабораторним протоколом.",
     "Monitor haemostasis more closely in renal or hepatic dysfunction. Titrate therapeutic infusion by laboratory protocol."
    ],
    "watch": [
-    "Звіряйте ОД/мл. Стежте за тромбоцитами й гематокритом. Узгодьте час нейроаксіальної анестезії. У немовлят лише без консервантів. Для дорослих на 5000 ОД підшкірно 2–3 рази на добу перед нейроаксіальною пункцією витримайте 4–6 год від останньої дози або підтвердьте нормальну коагуляцію. Видалення катетера плануйте через 4–6 год від останньої дози. Ці інтервали не стосуються в/в інфузії.",
-    "Verify units/mL. Monitor platelets and haematocrit. Coordinate neuraxial timing. Preservative-free only in infants. Adults on 5000 units SC 2–3 times daily. Before neuraxial puncture allow 4–6 h from last dose or confirm normal coagulation. Plan catheter removal 4–6 h after last dose. These intervals exclude IV infusion."
+    "Звіряйте ОД/мл. Стежте за тромбоцитами й гематокритом. При зниженні тромбоцитів <100 × 10⁹/л або повторному тромбозі негайно припиніть гепарин і оцініть імовірність ГІТ. Вищий рівень тромбоцитів не виключає ГІТ. Узгодьте час нейроаксіальної анестезії. У немовлят лише без консервантів. Для дорослих на 5000 ОД підшкірно 2–3 рази на добу перед нейроаксіальною пункцією витримайте 4–6 год від останньої дози або підтвердьте нормальну коагуляцію. Видалення катетера плануйте через 4–6 год від останньої дози. Ці інтервали не стосуються в/в інфузії.",
+    "Verify units/mL. Monitor platelets and haematocrit. If platelets fall to <100 × 10⁹/L or thrombosis recurs, stop heparin promptly and assess for HIT. A higher count does not exclude HIT. Coordinate neuraxial timing. Preservative-free only in infants. Adults on 5000 units SC 2–3 times daily. Before neuraxial puncture allow 4–6 h from last dose or confirm normal coagulation. Plan catheter removal 4–6 h after last dose. These intervals exclude IV infusion."
    ],
    "forms": [
     "Підшкірно або внутрішньовенно. Не використовуйте розчин для промивання катетера.",
@@ -7479,6 +7479,10 @@ globalThis.medCatalog={
     [
      "ASRA · Regional anaesthesia and antithrombotics, 5th edition (2025)",
      "https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766"
+    ],
+    [
+     "ASH/ISTH · paediatric VTE, table 6, loading-dose exclusions (2025)",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC12235321/"
     ]
    ],
    "doses": [
@@ -7493,7 +7497,10 @@ globalThis.medCatalog={
      ],
      "age": "adult",
      "route": "SC",
-     "ref": 0
+     "ref": 0,
+     "support": [
+      1
+     ]
     },
     {
      "for": [
@@ -7501,13 +7508,20 @@ globalThis.medCatalog={
       "Paediatric thrombosis treatment under haematology protocol"
      ],
      "dose": [
-      "Початково 75–100 ОД/кг за 10 хв. Потім безперервно немовлятам 25–30 ОД/кг/год, дітям >1 року 18–20 ОД/кг/год. Титруйте за місцевим АЧТЧ, що відповідає анти-Ха 0,35–0,70 МО/мл. Калькулятор разової дози призначений лише для початкового болюса. На віковій межі 1 рік швидкість інфузії звірте з гематологом.",
-      "Initial 75–100 units/kg over 10 min. Then infuse continuously at 25–30 units/kg/h in infants or in children >1 year at 18–20 units/kg/h. Titrate using local aPTT equivalent to anti-Xa 0.35–0.70 IU/mL. Use the single-dose calculator only for the loading bolus. At the 1-year age boundary verify the infusion rate with haematology."
+      "Схема з інструкції США. За ASH/ISTH навантажувальний болюс не рекомендований новонародженим і за високого ризику кровотечі. Дозу й граничну кількість одиниць визначте з дитячим гематологом. Початково 75–100 ОД/кг за 10 хв. Потім безперервно немовлятам 25–30 ОД/кг/год, дітям >1 року 18–20 ОД/кг/год. Титруйте за місцевим АЧТЧ, що відповідає анти-Ха 0,35–0,70 МО/мл. Калькулятор разової дози призначений лише для початкового болюса. На віковій межі 1 рік швидкість інфузії звірте з гематологом.",
+      "US label regimen. ASH/ISTH advises against a loading bolus in neonates and patients at high bleeding risk. Confirm the dose and maximum units with paediatric haematology. Initial 75–100 units/kg over 10 min. Then infuse continuously at 25–30 units/kg/h in infants or in children >1 year at 18–20 units/kg/h. Titrate using local aPTT equivalent to anti-Xa 0.35–0.70 IU/mL. Use the single-dose calculator only for the loading bolus. At the 1-year age boundary verify the infusion rate with haematology."
      ],
      "age": "child",
      "route": "IV",
      "ref": 0,
-     "manual": "single/units"
+     "manual": "single/units",
+     "support": [
+      2
+     ],
+     "limits": {
+      "minMonths": 1,
+      "beforeMonths": 216
+     }
     }
    ],
    "keywords": "нейроаксіальна епідуральний катетер спінальна анестезія нейроаксіальний інтервал neuraxial spinal epidural catheter ASRA"
@@ -7524,16 +7538,16 @@ globalThis.medCatalog={
     "Prophylaxis after hip or knee arthroplasty or hip fracture surgery. For paediatric VTE titrate against fondaparinux-calibrated anti-Xa activity."
    ],
    "avoid": [
-    "Активна значна кровотеча, бактеріальний ендокардит. Профілактика протипоказана дорослим <50 кг. Інші антитромботичні засоби підвищують ризик кровотечі.",
-    "Active major bleeding, bacterial endocarditis. No adult prophylaxis below 50 kg. Other antithrombotics increase bleeding."
+    "Активна значна кровотеча, бактеріальний ендокардит. Профілактика протипоказана дорослим <50 кг. Інші антитромботичні засоби підвищують ризик кровотечі. Протипоказання також охоплюють тяжку гіперчутливість до ARIXTRA в анамнезі й тромбоцитопенію з позитивною пробою на антитіла до тромбоцитів у присутності фондапаринуксу.",
+    "Active major bleeding, bacterial endocarditis. No adult prophylaxis below 50 kg. Other antithrombotics increase bleeding. Also contraindicated after serious hypersensitivity to ARIXTRA or in thrombocytopenia with a positive test for platelet antibodies in the presence of fondaparinux."
    ],
    "organ": [
-    "Протипоказаний при CrCl <30 мл/хв. При 30–50 мл/хв можливе накопичення. При тяжкому ураженні печінки даних бракує. Після відміни антикоагулянтна дія може зберігатися 2–4 дні навіть за нормальної функції нирок, при нирковій недостатності довше.",
-    "Contraindicated at CrCl <30 mL/min. Accumulation possible at 30–50 mL/min. Limited severe hepatic data. After withdrawal anticoagulant activity may persist for 2–4 days even with normal renal function and longer in renal impairment."
+    "Протипоказаний при CrCl <30 мл/хв. При 30–50 мл/хв можливе накопичення. При тяжкому ураженні печінки даних бракує. Після відміни антикоагулянтна дія може зберігатися 2–4 дні навіть за нормальної функції нирок, при нирковій недостатності довше. У дітей з нирковою недостатністю даних про безпечність і ефективність недостатньо. Не застосовуйте стандартний розрахунок.",
+    "Contraindicated at CrCl <30 mL/min. Accumulation possible at 30–50 mL/min. Limited severe hepatic data. After withdrawal anticoagulant activity may persist for 2–4 days even with normal renal function and longer in renal impairment. Safety and efficacy data in children with renal impairment are insufficient. Do not use the standard calculation."
    ],
    "watch": [
-    "У дітей через 2–4 год після другої чи третьої дози визначте анти-Ха з калібратором фондапаринуксу. Ціль 0,5–1 мг/л. Повторюйте щотижня протягом місяця, далі кожні 1–3 місяці. Дорослі на 2,5 мг/добу. Перед нейроаксіальною блокадою за нормальної функції нирок ASRA пропонує перерву 36 год у молодих і 42 год у літніх пацієнтів, при CrCl 30–50 мл/хв — ≥58 год. Катетер видаліть ≥6 год до першої післяопераційної дози.",
-    "In children use a fondaparinux-calibrated anti-Xa assay 2–4 h after dose two or three. Aim for 0.5–1 mg/L. Repeat weekly for one month, then every 1–3 months. Adults on 2.5 mg daily. Before neuraxial block, ASRA suggests withholding for 36 h in younger or 42 h in older adults with normal renal function, and at CrCl 30–50 mL/min a hold of ≥58 h. Remove the catheter ≥6 h before the first postoperative dose."
+    "За інструкцією ARIXTRA припиніть введення в разі зниження тромбоцитів <100 × 10⁹/л. У дітей через 2–4 год після другої чи третьої дози визначте анти-Ха з калібратором фондапаринуксу. Ціль 0,5–1 мг/л. Повторюйте щотижня протягом місяця, далі кожні 1–3 місяці. Дорослі на 2,5 мг/добу. Перед нейроаксіальною блокадою за нормальної функції нирок ASRA пропонує перерву 36 год у молодих і 42 год у літніх пацієнтів, при CrCl 30–50 мл/хв — ≥58 год. Катетер видаліть ≥6 год до першої післяопераційної дози.",
+    "The ARIXTRA label requires stopping if platelets fall to <100 × 10⁹/L. In children use a fondaparinux-calibrated anti-Xa assay 2–4 h after dose two or three. Aim for 0.5–1 mg/L. Repeat weekly for one month, then every 1–3 months. Adults on 2.5 mg daily. Before neuraxial block, ASRA suggests withholding for 36 h in younger or 42 h in older adults with normal renal function, and at CrCl 30–50 mL/min a hold of ≥58 h. Remove the catheter ≥6 h before the first postoperative dose."
    ],
    "forms": [
     "Підшкірно. Шприц 2,5 мг/0,5 мл для профілактики.",
@@ -7541,7 +7555,7 @@ globalThis.medCatalog={
    ],
    "refs": [
     [
-     "ARIXTRA · DailyMed §§ 2.2, 2.4–2.5, Tables 1–3, 4–5",
+     "ARIXTRA · DailyMed §§ 2.2, 2.5, 2.8, 4–5, 8.6 · Tables 1–3",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d3b30c68-cf45-4b46-8ba6-72090f7ba01a"
     ],
     [
@@ -7568,7 +7582,10 @@ globalThis.medCatalog={
      ],
      "limits": {
       "minKg": 50
-     }
+     },
+     "support": [
+      1
+     ]
     },
     {
      "for": [
@@ -7590,7 +7607,8 @@ globalThis.medCatalog={
       "maxKg": 20,
       "minMonths": 12,
       "maxMonths": 216,
-      "roundToTenth": true
+      "roundToTenth": true,
+      "initial": true
      }
     },
     {
@@ -7599,8 +7617,8 @@ globalThis.medCatalog={
       "Paediatric VTE, age ≥1 year, >20 kg, initial syringe selection"
      ],
      "dose": [
-      "Раз на добу при >20–40 кг давайте 2,5 мг, при >40–60 кг 5 мг, при >60 кг 7,5 мг. Корекція за анти-Ха, максимум 7,5 мг/добу.",
-      "Once daily for >20–40 kg give 2.5 mg, for >40–60 kg give 5 mg or for >60 kg give 7.5 mg. Adjust by anti-Xa, maximum 7.5 mg/day."
+      "Раз на добу, оберіть цілий шприц за масою. При >20–40 кг дайте 2,5 мг/0,5 мл, при >40–60 кг — 5 мг/0,4 мл, при >60 кг — 7,5 мг/0,6 мл. Концентрації різні. Корекція за анти-Ха, максимум 7,5 мг/добу.",
+      "Once daily, select a full syringe by weight. For >20–40 kg give 2.5 mg/0.5 mL, for >40–60 kg give 5 mg/0.4 mL and for >60 kg give 7.5 mg/0.6 mL. Concentrations differ. Adjust by anti-Xa, maximum 7.5 mg/day."
      ],
      "age": "child",
      "route": "SC",
@@ -7628,7 +7646,8 @@ globalThis.medCatalog={
         7.5
        ]
       ],
-      "interval": 24
+      "interval": 24,
+      "initial": true
      }
     }
    ],
@@ -9078,12 +9097,12 @@ globalThis.medCatalog={
     "Major bleeding or hypersensitivity. Stop every heparin source. Other anticoagulants and antiplatelets increase bleeding."
    ],
    "organ": [
-    "При Child–Pugh B/C початкова інфузія 0,5 мкг/кг/хв. Ниркова недостатність сама по собі корекції не потребує.",
-    "Start at 0.5 mcg/kg/min for Child–Pugh B/C. Isolated renal impairment needs no adjustment."
+    "При Child–Pugh B/C за ASH уникайте аргатробану або зменшіть дозу. Якщо його обрано, інструкція США радить почати з 0,5 мкг/кг/хв під ретельним контролем АЧТЧ. За порушеної функції печінки дія після зупинки інфузії може тривати >4 год. Ниркова недостатність сама по собі корекції не потребує.",
+    "For Child–Pugh B/C, ASH advises avoiding argatroban or reducing the dose. If selected, the US label recommends starting at 0.5 mcg/kg/min with close aPTT monitoring. In hepatic impairment anticoagulation may persist for >4 h after stopping the infusion. Isolated renal impairment needs no adjustment."
    ],
    "watch": [
-    "Визначте вихідний АЧТЧ після припинення гепарину, повторіть через 2 год після початку та після кожної зміни дози. Аргатробан підвищує МНВ, враховуйте це під час переходу на варфарин.",
-    "Measure baseline aPTT after heparin withdrawal. Recheck 2 h after initiation and after every dose change. Argatroban increases INR, complicating transition to warfarin."
+    "Визначте вихідний АЧТЧ після припинення гепарину, повторіть через 2 год після початку та після кожної зміни дози. Аргатробан підвищує МНВ, враховуйте це під час переходу на варфарин. При гострій ГІТ не починайте варфарин до відновлення кількости тромбоцитів.",
+    "Measure baseline aPTT after heparin withdrawal. Recheck 2 h after initiation and after every dose change. Argatroban increases INR, complicating transition to warfarin. In acute HIT do not start warfarin before platelet count recovery."
    ],
    "forms": [
     "Концентрат 250 мг/2,5 мл потребує розведення до 1 мг/мл у 0,9% NaCl, 5% глюкозі або розчині Рінгера з лактатом. Перевірте, чи наявна форма вже готова до інфузії.",
@@ -13793,8 +13812,8 @@ globalThis.medCatalog={
     "Renal impairment reduces clearance. Individualise the initial rate in kidney or liver dysfunction."
    ],
    "watch": [
-    "Вихідний і серійний АЧТЧ, Hb, тромбоцити, креатинін і кровоточивість рани. Після зміни швидкості повторіть АЧТЧ за локальним протоколом.",
-    "Baseline and serial aPTT, Hb, platelets, creatinine and wound bleeding. Recheck aPTT after rate changes per institutional protocol."
+    "Вихідний і серійний АЧТЧ, Hb, тромбоцити, креатинін і кровоточивість рани. Після зміни швидкості повторіть АЧТЧ за локальним протоколом. При гострій ГІТ не починайте варфарин до відновлення кількости тромбоцитів.",
+    "Baseline and serial aPTT, Hb, platelets, creatinine and wound bleeding. Recheck aPTT after rate changes per institutional protocol. In acute HIT do not start warfarin before platelet count recovery."
    ]
   },
   {

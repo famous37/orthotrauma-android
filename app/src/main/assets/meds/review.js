@@ -11,8 +11,8 @@ globalThis.RxReview=(()=>{
  const bleedingGroup=[...direct,'warfarin','enoxaparin','dalteparin','fondaparinux','heparin'];
  const anticoagulants=[...bleedingGroup,'argatroban','bivalirudin'];
  const scope=[
-  'Лише вибрані препарати й окремі взаємодії. Перевірка алергій зіставляє назви з каталогу й окремо враховує амоксицилін у комбінації з клавуланатом та гепарин у KCENTRA. Звірте перехресні реакції, інші складники, вік, дозу, шлях і час введення. Відсутність попередження не підтверджує безпечности.',
-  'Selected medicines and interactions only. Allergy checks match catalogue entries and also check amoxicillin in co-amoxiclav and heparin in KCENTRA. Verify other ingredients, cross-reactivity, age, dose, route and timing separately. Absence of a warning does not establish safety.'
+  'Лише вибрані препарати й окремі взаємодії. Перевірка алергій зіставляє назви з каталогу й окремо враховує амоксицилін у комбінації з клавуланатом та гепарин у KCENTRA. Запис про реакцію на гепарин перевіряємо також для еноксапарину й далтепарину. Звірте перехресні реакції, інші складники, вік, дозу, шлях і час введення. Відсутність попередження не підтверджує безпечности.',
+  'Selected medicines and interactions only. Allergy checks match catalogue entries and also check amoxicillin in co-amoxiclav and heparin in KCENTRA. A reported heparin reaction is also checked for enoxaparin and dalteparin. Verify other ingredients, cross-reactivity, age, dose, route and timing separately. Absence of a warning does not establish safety.'
  ];
  const label=(name,id)=>['DailyMed · '+name,'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid='+id];
  const leaflet=(name,id)=>['DailyMed · '+name,'https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid='+id+'&type=display'];
@@ -116,6 +116,12 @@ globalThis.RxReview=(()=>{
     kind:'allergy',code:'allergy-match',ids:[id],allergyId:id,refs:[allergy],
     text:['Препарат є в переліку алергій. До введення звірте склад, тип і тяжкість реакції з пацієнтом або його представником.',
      'The medicine is on the allergy list. Before administration verify ingredients, reaction type and severity with the patient or carer.']
+   });
+   if(reported.has('heparin')&&(id==='enoxaparin'||id==='dalteparin'))warnings.push({
+    kind:'allergy',code:'allergy-heparin',ids:[id],allergyId:'heparin',
+    refs:[allergy,medCatalog.drugs.find(d=>d.id===id).refs[0]],
+    text:['Вказано реакцію на гепарин. Звірте тип реакції. За підтвердженої гіперчутливости до гепарину цей препарат протипоказаний.',
+     'A heparin reaction is recorded. Clarify the reaction. Confirmed hypersensitivity to heparin is a contraindication to this medicine.']
    });
    // The causative component of a previous reaction cannot be inferred.
    if((id==='pcc'&&reported.has('heparin'))||(id==='heparin'&&reported.has('pcc')))warnings.push({

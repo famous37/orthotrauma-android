@@ -196,7 +196,7 @@ def main():
     check(len(lexical)==39,f'Review new verbal thresholds: {lexical}')
     hosts={urlsplit(site).hostname for site in links}
     occurrences=sum(map(len,links.values()))
-    check((len(links),occurrences,len(hosts))==(856,1455,94),
+    check((len(links),occurrences,len(hosts))==(856,1456,94),
           f'Review URL inventory: {len(links)} distinct, {occurrences} occurrences, {len(hosts)} hosts')
     if args.urls:
         print(json.dumps(links,ensure_ascii=False,sort_keys=True,indent=2))

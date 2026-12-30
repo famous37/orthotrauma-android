@@ -2502,11 +2502,11 @@ Candida-артрит нативного суглоба після дренува
 
 **Функція нирок і печінки**
 
-При Child–Pugh B/C початкова інфузія 0,5 мкг/кг/хв. Ниркова недостатність сама по собі корекції не потребує.
+При Child–Pugh B/C за ASH уникайте аргатробану або зменшіть дозу. Якщо його обрано, інструкція США радить почати з 0,5 мкг/кг/хв під ретельним контролем АЧТЧ. За порушеної функції печінки дія після зупинки інфузії може тривати >4 год. Ниркова недостатність сама по собі корекції не потребує.
 
 **Моніторинг**
 
-Визначте вихідний АЧТЧ після припинення гепарину, повторіть через 2 год після початку та після кожної зміни дози. Аргатробан підвищує МНВ, враховуйте це під час переходу на варфарин.
+Визначте вихідний АЧТЧ після припинення гепарину, повторіть через 2 год після початку та після кожної зміни дози. Аргатробан підвищує МНВ, враховуйте це під час переходу на варфарин. При гострій ГІТ не починайте варфарин до відновлення кількости тромбоцитів.
 
 **ГІТ без печінкової недостатності, поза коронарним втручанням · в/в**
 
@@ -2537,7 +2537,7 @@ Candida-артрит нативного суглоба після дренува
 
 **Моніторинг**
 
-Вихідний і серійний АЧТЧ, Hb, тромбоцити, креатинін і кровоточивість рани. Після зміни швидкості повторіть АЧТЧ за локальним протоколом.
+Вихідний і серійний АЧТЧ, Hb, тромбоцити, креатинін і кровоточивість рани. Після зміни швидкості повторіть АЧТЧ за локальним протоколом. При гострій ГІТ не починайте варфарин до відновлення кількости тромбоцитів.
 
 **Гостра ГІТ · збережена функція органів, поза ЧКВ · в/в**
 
@@ -2837,25 +2837,25 @@ Candida-артрит нативного суглоба після дренува
 
 **Протипоказання та застереження**
 
-Активна значна кровотеча, бактеріальний ендокардит. Профілактика протипоказана дорослим &lt;50 кг. Інші антитромботичні засоби підвищують ризик кровотечі.
+Активна значна кровотеча, бактеріальний ендокардит. Профілактика протипоказана дорослим &lt;50 кг. Інші антитромботичні засоби підвищують ризик кровотечі. Протипоказання також охоплюють тяжку гіперчутливість до ARIXTRA в анамнезі й тромбоцитопенію з позитивною пробою на антитіла до тромбоцитів у присутності фондапаринуксу.
 
 **Функція нирок і печінки**
 
-Протипоказаний при CrCl &lt;30 мл/хв. При 30–50 мл/хв можливе накопичення. При тяжкому ураженні печінки даних бракує. Після відміни антикоагулянтна дія може зберігатися 2–4 дні навіть за нормальної функції нирок, при нирковій недостатності довше.
+Протипоказаний при CrCl &lt;30 мл/хв. При 30–50 мл/хв можливе накопичення. При тяжкому ураженні печінки даних бракує. Після відміни антикоагулянтна дія може зберігатися 2–4 дні навіть за нормальної функції нирок, при нирковій недостатності довше. У дітей з нирковою недостатністю даних про безпечність і ефективність недостатньо. Не застосовуйте стандартний розрахунок.
 
 **Моніторинг**
 
-У дітей через 2–4 год після другої чи третьої дози визначте анти-Ха з калібратором фондапаринуксу. Ціль 0,5–1 мг/л. Повторюйте щотижня протягом місяця, далі кожні 1–3 місяці. Дорослі на 2,5 мг/добу. Перед нейроаксіальною блокадою за нормальної функції нирок ASRA пропонує перерву 36 год у молодих і 42 год у літніх пацієнтів, при CrCl 30–50 мл/хв — ≥58 год. Катетер видаліть ≥6 год до першої післяопераційної дози.
+За інструкцією ARIXTRA припиніть введення в разі зниження тромбоцитів &lt;100 × 10⁹/л. У дітей через 2–4 год після другої чи третьої дози визначте анти-Ха з калібратором фондапаринуксу. Ціль 0,5–1 мг/л. Повторюйте щотижня протягом місяця, далі кожні 1–3 місяці. Дорослі на 2,5 мг/добу. Перед нейроаксіальною блокадою за нормальної функції нирок ASRA пропонує перерву 36 год у молодих і 42 год у літніх пацієнтів, при CrCl 30–50 мл/хв — ≥58 год. Катетер видаліть ≥6 год до першої післяопераційної дози.
 
 **Ендопротезування кульшового чи колінного суглоба або операція при переломі проксимального стегна, ≥50 кг · п/ш**
 
 2,5 мг раз на добу після гемостазу. Початок не раніше ніж через 6–8 год після операції. Курс 5–9 днів. Після перелому проксимального стегна рекомендовано продовжити ще до 24 днів.
 
-[ARIXTRA · DailyMed §§ 2.2, 2.4–2.5, Tables 1–3, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d3b30c68-cf45-4b46-8ba6-72090f7ba01a>)
+[ARIXTRA · DailyMed §§ 2.2, 2.5, 2.8, 4–5, 8.6 · Tables 1–3](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d3b30c68-cf45-4b46-8ba6-72090f7ba01a>)
 
 <details><summary>Усі джерела картки</summary>
 
-- [ARIXTRA · DailyMed §§ 2.2, 2.4–2.5, Tables 1–3, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d3b30c68-cf45-4b46-8ba6-72090f7ba01a>)
+- [ARIXTRA · DailyMed §§ 2.2, 2.5, 2.8, 4–5, 8.6 · Tables 1–3](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d3b30c68-cf45-4b46-8ba6-72090f7ba01a>)
 - [ASRA · Regional anaesthesia and antithrombotics, 5th edition (2025)](<https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766>)
 
 </details>
@@ -6254,11 +6254,11 @@ Major bleeding or hypersensitivity. Stop every heparin source. Other anticoagula
 
 **Renal and hepatic function**
 
-Start at 0.5 mcg/kg/min for Child–Pugh B/C. Isolated renal impairment needs no adjustment.
+For Child–Pugh B/C, ASH advises avoiding argatroban or reducing the dose. If selected, the US label recommends starting at 0.5 mcg/kg/min with close aPTT monitoring. In hepatic impairment anticoagulation may persist for >4 h after stopping the infusion. Isolated renal impairment needs no adjustment.
 
 **Monitoring**
 
-Measure baseline aPTT after heparin withdrawal. Recheck 2 h after initiation and after every dose change. Argatroban increases INR, complicating transition to warfarin.
+Measure baseline aPTT after heparin withdrawal. Recheck 2 h after initiation and after every dose change. Argatroban increases INR, complicating transition to warfarin. In acute HIT do not start warfarin before platelet count recovery.
 
 **HIT without hepatic impairment, outside PCI · IV**
 
@@ -6289,7 +6289,7 @@ Renal impairment reduces clearance. Individualise the initial rate in kidney or 
 
 **Monitoring**
 
-Baseline and serial aPTT, Hb, platelets, creatinine and wound bleeding. Recheck aPTT after rate changes per institutional protocol.
+Baseline and serial aPTT, Hb, platelets, creatinine and wound bleeding. Recheck aPTT after rate changes per institutional protocol. In acute HIT do not start warfarin before platelet count recovery.
 
 **Acute HIT · normal organ function, outside PCI · IV**
 
@@ -6589,25 +6589,25 @@ Subcutaneous. Prophylaxis syringe 2.5 mg/0.5 mL.
 
 **Contraindications and cautions**
 
-Active major bleeding, bacterial endocarditis. No adult prophylaxis below 50 kg. Other antithrombotics increase bleeding.
+Active major bleeding, bacterial endocarditis. No adult prophylaxis below 50 kg. Other antithrombotics increase bleeding. Also contraindicated after serious hypersensitivity to ARIXTRA or in thrombocytopenia with a positive test for platelet antibodies in the presence of fondaparinux.
 
 **Renal and hepatic function**
 
-Contraindicated at CrCl &lt;30 mL/min. Accumulation possible at 30–50 mL/min. Limited severe hepatic data. After withdrawal anticoagulant activity may persist for 2–4 days even with normal renal function and longer in renal impairment.
+Contraindicated at CrCl &lt;30 mL/min. Accumulation possible at 30–50 mL/min. Limited severe hepatic data. After withdrawal anticoagulant activity may persist for 2–4 days even with normal renal function and longer in renal impairment. Safety and efficacy data in children with renal impairment are insufficient. Do not use the standard calculation.
 
 **Monitoring**
 
-In children use a fondaparinux-calibrated anti-Xa assay 2–4 h after dose two or three. Aim for 0.5–1 mg/L. Repeat weekly for one month, then every 1–3 months. Adults on 2.5 mg daily. Before neuraxial block, ASRA suggests withholding for 36 h in younger or 42 h in older adults with normal renal function, and at CrCl 30–50 mL/min a hold of ≥58 h. Remove the catheter ≥6 h before the first postoperative dose.
+The ARIXTRA label requires stopping if platelets fall to &lt;100 × 10⁹/L. In children use a fondaparinux-calibrated anti-Xa assay 2–4 h after dose two or three. Aim for 0.5–1 mg/L. Repeat weekly for one month, then every 1–3 months. Adults on 2.5 mg daily. Before neuraxial block, ASRA suggests withholding for 36 h in younger or 42 h in older adults with normal renal function, and at CrCl 30–50 mL/min a hold of ≥58 h. Remove the catheter ≥6 h before the first postoperative dose.
 
 **Hip or knee replacement or hip fracture surgery, ≥50 kg · SC**
 
 2.5 mg once daily after haemostasis. Start no earlier than 6–8 h postoperatively. Treat for 5–9 days. After hip fracture surgery extend by up to 24 additional days.
 
-[ARIXTRA · DailyMed §§ 2.2, 2.4–2.5, Tables 1–3, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d3b30c68-cf45-4b46-8ba6-72090f7ba01a>)
+[ARIXTRA · DailyMed §§ 2.2, 2.5, 2.8, 4–5, 8.6 · Tables 1–3](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d3b30c68-cf45-4b46-8ba6-72090f7ba01a>)
 
 <details><summary>All monograph references</summary>
 
-- [ARIXTRA · DailyMed §§ 2.2, 2.4–2.5, Tables 1–3, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d3b30c68-cf45-4b46-8ba6-72090f7ba01a>)
+- [ARIXTRA · DailyMed §§ 2.2, 2.5, 2.8, 4–5, 8.6 · Tables 1–3](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d3b30c68-cf45-4b46-8ba6-72090f7ba01a>)
 - [ASRA · Regional anaesthesia and antithrombotics, 5th edition (2025)](<https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766>)
 
 </details>

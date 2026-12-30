@@ -161,8 +161,8 @@ Each line groups records sharing one primary source URL. The identifiers combine
 | [DailyMed · Ondansetron injection · §2.2, Table 1, §§8.6–8.7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d62cd60b-f87e-4825-bead-1d18bbc4e480>) | ondansetron/1, ondansetron/2, ondansetron/3, ondansetron/4 |
 | [LOVENOX · DailyMed §§ 2.2–2.3, 4–5, 8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5017a927-2a24-4f27-89f9-27c805bf7d59>) | enoxaparin/1 +, enoxaparin/2 +, protamine/2 + |
 | [FRAGMIN · DailyMed §§ 2.2, 2.4–2.5, 4, 5.1, 5.3 · Tables 2, 5, 6](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23527b8b-9b28-4e6d-9751-33b143975ac7>) | dalteparin/1 +, dalteparin/2, dalteparin/3, dalteparin/4 |
-| [HEPARIN · DailyMed §§ 2.3–2.5, 2.7, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7014808d-cec9-4b2c-8eb5-940493e356ab>) | heparin/1, heparin/2 |
-| [ARIXTRA · DailyMed §§ 2.2, 2.4–2.5, Tables 1–3, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d3b30c68-cf45-4b46-8ba6-72090f7ba01a>) | fondaparinux/1, fondaparinux/2, fondaparinux/3 |
+| [HEPARIN · DailyMed §§ 2.3–2.5, 2.7, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7014808d-cec9-4b2c-8eb5-940493e356ab>) | heparin/1 +, heparin/2 + |
+| [ARIXTRA · DailyMed §§ 2.2, 2.5, 2.8, 4–5, 8.6 · Tables 1–3](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d3b30c68-cf45-4b46-8ba6-72090f7ba01a>) | fondaparinux/1 +, fondaparinux/2, fondaparinux/3 |
 | [XARELTO · DailyMed §§ 2.1–2.2, 4–5, 7–8 · Tables 1, 2, 4](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>) | rivaroxaban/1, rivaroxaban/2, rivaroxaban/3, rivaroxaban/4 +, rivaroxaban/5 |
 | [ELIQUIS · DailyMed §§ 2.1–2.2, 2.6–2.7, 4–5, 7–8 · Tables 1, 12](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>) | apixaban/1, apixaban/2 +, apixaban/3, apixaban/4 |
 | [PRADAXA · DailyMed §§ 2.2–2.5, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ba74e3cd-b06f-4145-b284-5fd6b84ff3c9>) | dabigatran/1 +, dabigatran/2 +, dabigatran/3 |

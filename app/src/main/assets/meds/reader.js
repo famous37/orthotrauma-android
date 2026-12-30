@@ -890,6 +890,8 @@ globalThis.MedicationReader=(()=>{
      note.textContent=!started?t('Без фільтра показано довідкові схеми. До 2 років вводьте вік у днях чи місяцях.','Unfiltered schedules are for reference. Under 2 years enter age in days or months.'):
       data.scale==='days'&&M.num(data.age,28,31,0)!=null?t('Вік у днях доступний лише до 27 діб включно. До першого повного місяця не округлюйте вік. Звірте схему з неонатологом.','Day-based entry ends at 27 completed days. Do not round up to a month. Verify dosing with neonatology.'):
       partial?t('Введіть масу та вік. До 2 років оберіть місяці, у перші 28 діб — дні.','Enter weight and age. Under 2 years select months, in the first 28 days select days.'):
+      id==='heparin'&&patient.months===0?t('Новонародженим навантажувальний болюс НФГ не рекомендовано. Звірте тактику з дитячим гематологом.',
+       'A UFH loading bolus is not recommended in neonates. Consult paediatric haematology.'):
       dayMismatch?t('Перевірте вік і день приймання апіксабану. День 1 починається після щонайменше 5 діб початкової антикоагуляції.','Check age and apixaban treatment day. Day 1 follows at least 5 days of initial anticoagulation.'):
       id==='pcc'&&(patient.inr==null||patient.inr<2)?t('Потрібне МНВ до введення КПК. За МНВ <2 ця таблиця не застосовується.','Enter the pre-treatment INR. This PCC table does not apply at INR <2.'):
       id==='tetanus-vaccine'&&patient.months===1?t('Звірте дату народження. Від 6 тижнів до 2 повних місяців перевірте показання до АКДП/АаКДП і конкретну вакцину вручну. Фільтр у повних місяцях не розрізняє цей вік.','Check the date of birth. From 6 weeks to under 2 months, verify DTaP eligibility and the product manually. Completed months cannot identify this interval.'):
@@ -901,6 +903,13 @@ globalThis.MedicationReader=(()=>{
       x.confirm.textContent=(patient?f(patient.kg)+t(' кг · ',' kg · ')+data.age+' '+({days:t('дн.','d'),months:t('міс.','mo'),years:t('р.','yr')})[data.scale]+' · ':'')+(patient?.days!=null?t('Доношений новонароджений. Перевірено вік, показання та обмеження.','Term newborn. Age, indication and restrictions verified.'):
        t('Звірено показання, вік, масу, функцію органів та обмеження схеми.','Indication, age, weight, organ function and regimen restrictions verified.'));
       if(id==='apixaban')x.confirm.textContent+=t(' Перевірено ≥5 діб початкової антикоагуляції та день приймання апіксабану.','Confirmed ≥5 days of initial anticoagulation and the day of apixaban therapy.');
+      if(id==='heparin'){
+       x.confirm.textContent+=t(' Дитячий гематолог погодив початковий болюс НФГ. Немає високого ризику кровотечі або ГІТ. Перевірено концентрацію.',
+        'Paediatric haematology confirmed the initial UFH bolus. No high bleeding risk or HIT. Concentration verified.');
+       if(patient?.months<12)x.confirm.textContent+=t(' Форма без консервантів.',' Preservative-free preparation.');
+      }
+      if(id==='fondaparinux')x.confirm.textContent+=t(' Підтверджено ВТЕ в дитини, нормальну функцію нирок і доступність визначення анти-Ха з калібруванням для фондапаринуксу.',
+       'Confirmed paediatric VTE, normal renal function and availability of a fondaparinux-calibrated anti-Xa assay.');
       if(id==='rivaroxaban'&&patient){
        x.confirm.textContent+=t(' Перевірено ≥5 діб початкової парентеральної антикоагуляції та приймання з їжею.',
         'Confirmed ≥5 days of initial parenteral anticoagulation and administration with food.');
@@ -1011,7 +1020,27 @@ globalThis.MedicationReader=(()=>{
     }
     if(!review?.blocked&&(id==='ferric-carboxymaltose'||id==='ferric-derisomaltose'))
      panel.append(row(t('Перша інфузія · розрахунок','First infusion calculator'),'t/iv-iron/'+id,t('Від 50 кг · Hb у г/л','From 50 kg · Hb in g/L')));
-    if(q.manual&&!review?.blocked){
+    if(id==='heparin'&&q.manual&&!review?.blocked){
+     const label=input('ufhBolus',t('Призначений болюс НФГ, ОД/кг','Prescribed UFH bolus, units/kg'));
+     const rate=label.lastChild;
+     const tick=E('input');tick.type='checkbox';
+     const confirm=E('span'),result=E('output');
+     result.setAttribute('aria-live','polite');
+     const run=btn(t('Перевірити болюс','Check bolus'),()=>{
+      const amount=M.ufhBolus(patient,rate.value,tick.checked&&fits(q,patient));
+      result.replaceChildren(amount===null?warn(t('Поза межами розрахунку. Звірте призначення з дитячим гематологом.',
+       'Outside calculator limits. Review the order with paediatric haematology.')):
+       E('strong',t('Початковий болюс НФГ · ','Initial UFH bolus · ')+f(amount)+t(' ОД в/в за 10 хв',' units IV over 10 min')));
+     },'rx-primary');
+     const clear=()=>{run.disabled=!tick.checked;result.replaceChildren()};
+     tick.onchange=clear;
+     rate.oninput=()=>{tick.checked=false;clear()};
+     const box=add(E('div'),label,muted(t('Введіть лише разове призначення в межах 75–100 ОД/кг, до 5000 ОД загалом. Не вводьте швидкість інфузії. За високого ризику кровотечі болюс не рекомендовано.',
+      'Enter a single order within 75–100 units/kg, up to 5000 units total. Do not enter an infusion rate. A bolus is not recommended at high bleeding risk.')),
+      add(E('label',null,'rx-confirm'),tick,confirm),run,result);
+     box.hidden=true;run.disabled=true;
+     controls.push({q,box,tick,run,confirm,result,rate});panel.append(box);
+    }else if(q.manual&&!review?.blocked){
      const [kind,unit='mg']=q.manual.split('/');
      const label=kind==='daily'?t('Добова доза','Daily dose'):t('Разова доза','Single dose');
      const symbol=unit==='units'?t('ОД','units'):unit==='mcg'?t('мкг','mcg'):t('мг','mg');

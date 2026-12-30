@@ -332,5 +332,13 @@ globalThis.RxMath=(()=>{
   const ok=value!==null&&(exclusive?value>threshold:value>=threshold);
   return {mode:'egfr',ok,threshold,exclusive,value};
  }
- return {num,patient,eligible,fits,dose,time,compute,apixabanAgeFits,caseRenal,matchesCaseRenal,paediatricRenal};
+ // Arithmetic for an already prescribed UFH bolus. Never cap or extrapolate an order.
+ function ufhBolus(p,order,confirmed){
+  if(confirmed!==true||!p||!Number.isInteger(p.months)||p.months<1||p.months>=216||p.days!==null)return null;
+  const rate=num(order,75,100,3),kg=num(p.kg,0.2,400,3);
+  if(rate===null||kg===null)return null;
+  const amount=Math.round(kg*1000)*Math.round(rate*1000)/1e6;
+  return amount<=5000?amount:null;
+ }
+ return {num,patient,eligible,fits,dose,time,compute,apixabanAgeFits,caseRenal,matchesCaseRenal,paediatricRenal,ufhBolus};
 })();

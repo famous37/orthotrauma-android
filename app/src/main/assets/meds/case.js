@@ -161,6 +161,11 @@ globalThis.RxCaseView=({active,save,M,t,L,f,E,add,btn,go,back,h1,h2,block,muted,
   const already=medicines.ids.includes(id);
   const ids=already?medicines.ids:[...medicines.ids,id];
   const issues=RxReview.check(ids,allergies.ids).filter(w=>w.ids.includes(id));
+  if(id==='fondaparinux'&&active.renal?.status==='estimated'&&active.renal.clearance<30){
+   issues.push({kind:'indication',code:'fondaparinux-clearance',ids:[id],refs:[drugs.find(d=>d.id===id).refs[0]],
+    text:['За розрахованого у випадку CrCl <30 мл/хв ARIXTRA протипоказана для профілактики й лікування ВТЕ. Звірте альтернативу.',
+     'Case CrCl is <30 mL/min. ARIXTRA is contraindicated for VTE prevention and treatment. Review alternatives.']});
+  }
   if(id==='pcc'){
    // This INR table is only for warfarin reversal.
    const other=medicines.ids.filter(x=>['apixaban','dabigatran','rivaroxaban','edoxaban','argatroban','bivalirudin'].includes(x));
