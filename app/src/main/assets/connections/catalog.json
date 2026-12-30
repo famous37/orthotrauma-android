@@ -1,0 +1,1014 @@
+{
+  "schema": 1,
+  "reviewed": "2026-12-30",
+  "sources": {
+    "site": {
+      "uk": "Публікації на сайті",
+      "en": "Website articles"
+    },
+    "ao": {
+      "uk": "Принципи лікування переломів АО",
+      "en": "AO Principles of Fracture Management"
+    },
+    "pediatric": {
+      "uk": "АО · Дитяча травматологія",
+      "en": "AO · Paediatric trauma"
+    },
+    "campbell": {
+      "uk": "Кемпбелл · Оперативна ортопедія",
+      "en": "Campbell’s Operative Orthopaedics"
+    }
+  },
+  "items": [
+    {
+      "id": "site-fri",
+      "source": "site",
+      "uk": "Інфекція, пов’язана з переломом, і післятравматичний остеомієліт",
+      "en": "Fracture-Related Infection and Post-Traumatic Osteomyelitis",
+      "guides": [
+        "fri"
+      ],
+      "urls": {
+        "uk": "https://www.drshlemko.com/2026/06/fracture-related-infection-and-post.html?lang=uk",
+        "en": "https://www.drshlemko.com/2026/06/fracture-related-infection-and-post.html?lang=en"
+      }
+    },
+    {
+      "id": "site-lower-limb",
+      "source": "site",
+      "uk": "Переломи нижньої кінцівки у дорослих: хірурґічна тактика й реабілітація",
+      "en": "Adult lower-limb fractures: surgical decision-making and rehabilitation",
+      "guides": [
+        "ankle-fracture",
+        "femoral-neck",
+        "trochanteric-fracture",
+        "patella-transverse",
+        "lateral-tibial-plateau",
+        "calcaneus",
+        "tibial-rust",
+        "acute-compartment-syndrome",
+        "limb-arterial-injury"
+      ],
+      "urls": {
+        "uk": "https://www.drshlemko.com/2026/05/fractures-of-lower-limb-evidence-based.html?lang=uk",
+        "en": "https://www.drshlemko.com/2026/05/fractures-of-lower-limb-evidence-based.html?lang=en"
+      },
+      "anchors": {
+        "ankle-fracture": "ankle",
+        "femoral-neck": "hip",
+        "trochanteric-fracture": "hip",
+        "patella-transverse": "knee",
+        "lateral-tibial-plateau": "knee",
+        "calcaneus": "foot",
+        "tibial-rust": "tibia",
+        "acute-compartment-syndrome": "triage",
+        "limb-arterial-injury": "triage"
+      }
+    },
+    {
+      "id": "site-upper-limb",
+      "source": "site",
+      "uk": "Переломи верхньої кінцівки у дорослих: хірурґічне рішення та реабілітація",
+      "en": "Adult Upper Limb Fractures: Surgical Decision-Making and Rehabilitation",
+      "guides": [
+        "distal-radius",
+        "scaphoid-fracture",
+        "distal-humeral-shaft",
+        "proximal-humerus",
+        "olecranon",
+        "bennett"
+      ],
+      "urls": {
+        "uk": "https://www.drshlemko.com/2026/05/fractures-of-upper-limb-surgical.html?lang=uk",
+        "en": "https://www.drshlemko.com/2026/05/fractures-of-upper-limb-surgical.html?lang=en"
+      },
+      "anchors": {
+        "distal-radius": "distal-radius",
+        "scaphoid-fracture": "carpus",
+        "distal-humeral-shaft": "shaft",
+        "proximal-humerus": "prox-humerus",
+        "olecranon": "elbow",
+        "bennett": "hand"
+      }
+    },
+    {
+      "id": "site-wound-care",
+      "source": "site",
+      "uk": "Лікування ран у травматології та ортопедії",
+      "en": "Wound Management in Orthopaedic Patients",
+      "guides": [
+        "open-fracture",
+        "limb-arterial-injury",
+        "nsti",
+        "crush",
+        "amputation"
+      ],
+      "urls": {
+        "uk": "https://www.drshlemko.com/2026/05/wound-management-in-orthopaedic-patients.html?lang=uk",
+        "en": "https://www.drshlemko.com/2026/05/wound-management-in-orthopaedic-patients.html?lang=en"
+      },
+      "anchors": {
+        "open-fracture": "openfx",
+        "limb-arterial-injury": "first",
+        "nsti": "first",
+        "crush": "first"
+      }
+    },
+    {
+      "id": "site-gustilo-iiib",
+      "source": "site",
+      "uk": "Відкриті переломи Ґастіло–Андерсон IIIB",
+      "en": "Gustilo–Anderson Type IIIB Open Fractures",
+      "guides": [
+        "open-fracture"
+      ],
+      "urls": {
+        "uk": "https://www.drshlemko.com/2026/05/gustiloanderson-type-iiib-open.html?lang=uk",
+        "en": "https://www.drshlemko.com/2026/05/gustiloanderson-type-iiib-open.html?lang=en"
+      }
+    },
+    {
+      "id": "site-adult-trauma",
+      "source": "site",
+      "uk": "Переломи, звихи та ушкодження опорно-рухового апарату в дорослих",
+      "en": "Adult Fractures, Dislocations and Musculoskeletal Injuries",
+      "guides": [
+        "polytrauma",
+        "pelvis",
+        "spine",
+        "acute-compartment-syndrome",
+        "dislocations"
+      ],
+      "urls": {
+        "uk": "https://www.drshlemko.com/2026/05/vms-adult-fractures-2026font.html?lang=uk",
+        "en": "https://www.drshlemko.com/2026/05/vms-adult-fractures-2026font.html?lang=en"
+      },
+      "anchors": {
+        "polytrauma": "triage",
+        "pelvis": "pelvis",
+        "spine": "spine",
+        "acute-compartment-syndrome": "triage"
+      }
+    },
+    {
+      "id": "site-paediatric-trauma",
+      "source": "site",
+      "uk": "Дитячі переломи, звихи та ушкодження опорно-рухового апарату: практичне ведення",
+      "en": "Paediatric Fractures, Dislocations and Musculoskeletal Injuries: Practical Management",
+      "guides": [
+        "child-supracondylar-fracture"
+      ],
+      "urls": {
+        "uk": "https://www.drshlemko.com/2026/05/paediatric-fractures-dislocations-and.html?lang=uk",
+        "en": "https://www.drshlemko.com/2026/05/paediatric-fractures-dislocations-and.html?lang=en"
+      },
+      "anchors": {
+        "child-supracondylar-fracture": "humerus"
+      }
+    },
+    {
+      "id": "site-clavicle-orif",
+      "source": "site",
+      "uk": "Відкрите зіставлення та внутрішня фіксація переломів ключиці: хірурґічна тактика й реабілітація",
+      "en": "Open reduction and internal fixation of clavicle fractures: surgical management and rehabilitation",
+      "guides": [
+        "clavicle-shaft"
+      ],
+      "urls": {
+        "uk": "https://www.drshlemko.com/2025/05/rehabilitation-protocol-after-open.html?lang=uk",
+        "en": "https://www.drshlemko.com/2025/05/rehabilitation-protocol-after-open.html?lang=en"
+      }
+    },
+    {
+      "id": "site-trauma-emergency",
+      "source": "site",
+      "uk": "Невідкладна ортопедична та травматолоґічна допомога",
+      "en": "Concept of Orthopaedic Management in Emergency",
+      "guides": [
+        "polytrauma"
+      ],
+      "urls": {
+        "uk": "https://www.drshlemko.com/2025/04/concept-of-orthopedic-management-in.html?lang=uk",
+        "en": "https://www.drshlemko.com/2025/04/concept-of-orthopedic-management-in.html?lang=en"
+      }
+    },
+    {
+      "id": "site-open-fracture-antibiotics",
+      "source": "site",
+      "uk": "Антибіотикопрофілактика відкритих переломів: цефалоспорини чи пеніциліни",
+      "en": "Antibiotic prophylaxis in open fractures: cephalosporins vs penicillins",
+      "guides": [
+        "open-fracture"
+      ],
+      "urls": {
+        "uk": "https://www.drshlemko.com/2025/04/blog-post.html?lang=uk",
+        "en": "https://www.drshlemko.com/2025/04/blog-post.html?lang=en"
+      }
+    },
+    {
+      "id": "site-joint-reduction",
+      "source": "site",
+      "uk": "Звихи кінцівок: невідкладне вправлення та лікування",
+      "en": "Management and Treatment of Limb Dislocations",
+      "guides": [
+        "dislocations"
+      ],
+      "urls": {
+        "uk": "https://www.drshlemko.com/2025/04/management-and-treatment-of-limb.html?lang=uk",
+        "en": "https://www.drshlemko.com/2025/04/management-and-treatment-of-limb.html?lang=en"
+      }
+    },
+    {
+      "id": "site-osteomyelitis",
+      "source": "site",
+      "uk": "Остеомієліт: доказово-орієнтований клінічний посібник",
+      "en": "Osteomyelitis: An Evidence-Based Clinical Guide",
+      "guides": [
+        "fri",
+        "septic-joint"
+      ],
+      "urls": {
+        "uk": "https://www.drshlemko.com/2024/10/comprehensive-management-of.html?lang=uk",
+        "en": "https://www.drshlemko.com/2024/10/comprehensive-management-of.html?lang=en"
+      }
+    },
+    {
+      "id": "site-pccf",
+      "source": "site",
+      "uk": "AO Всебічна дитяча класифікація переломів довгих кісток (PCCF, PDF 2010)",
+      "en": "AO paediatric comprehensive classification of long bone fractures (PCCF, PDF 2010)",
+      "guides": [
+        "child-supracondylar-fracture"
+      ],
+      "urls": {
+        "uk": "https://www.drshlemko.com/2018/02/ao-pccf.html?lang=uk",
+        "en": "https://www.drshlemko.com/2018/02/ao-pccf.html?lang=en"
+      }
+    },
+    {
+      "id": "site-wrist-rehab",
+      "source": "site",
+      "uk": "Реабілітація після переломів у ділянці променево-зап’ясткового суглоба: дистальний відділ променевої кістки",
+      "en": "Rehabilitation after fractures around the wrist: distal radius fractures",
+      "guides": [
+        "distal-radius"
+      ],
+      "urls": {
+        "uk": "https://www.drshlemko.com/2016/11/rehabilitation-after-fractures-around.html?lang=uk",
+        "en": "https://www.drshlemko.com/2016/11/rehabilitation-after-fractures-around.html?lang=en"
+      }
+    },
+    {
+      "id": "site-elbow-rehab",
+      "source": "site",
+      "uk": "Реабілітація після операцій на ліктьовому суглобі",
+      "en": "Rehabilitation after elbow surgery",
+      "guides": [
+        "olecranon"
+      ],
+      "urls": {
+        "uk": "https://www.drshlemko.com/2016/10/blog-post_27.html?lang=uk",
+        "en": "https://www.drshlemko.com/2016/10/blog-post_27.html?lang=en"
+      }
+    },
+    {
+      "id": "site-shoulder-rehab",
+      "source": "site",
+      "uk": "Реабілітація після операцій на плечовому суглобі",
+      "en": "Rehabilitation after shoulder surgery",
+      "guides": [
+        "proximal-humerus"
+      ],
+      "urls": {
+        "uk": "https://www.drshlemko.com/2016/09/blog-post_7.html?lang=uk",
+        "en": "https://www.drshlemko.com/2016/09/blog-post_7.html?lang=en"
+      }
+    },
+    {
+      "id": "site-clavicle",
+      "source": "site",
+      "uk": "Переломи ключиці: лікування дорослих і дітей",
+      "en": "Clavicle fractures: adult and paediatric management",
+      "guides": [
+        "clavicle-shaft"
+      ],
+      "urls": {
+        "uk": "https://www.drshlemko.com/2016/09/blog-post_16.html?lang=uk",
+        "en": "https://www.drshlemko.com/2016/09/blog-post_16.html?lang=en"
+      }
+    },
+    {
+      "id": "site-limb-amputations",
+      "source": "site",
+      "uk": "Ампутації кінцівок. Вибір рівня, оперативна техніка, формування кукси та протезування",
+      "en": "Limb Amputations. Level Selection, Operative Techniques and Prosthetic Rehabilitation",
+      "guides": [
+        "amputation"
+      ],
+      "urls": {
+        "uk": "https://www.drshlemko.com/2026/12/blog-post_29.html?lang=uk",
+        "en": "https://www.drshlemko.com/2026/12/blog-post_29.html?lang=en"
+      }
+    },
+    {
+      "id": "site-nonunion",
+      "source": "site",
+      "uk": "Незрощення переломів і несправжні суглоби",
+      "en": "Fracture Nonunion and Pseudarthrosis",
+      "guides": [
+        "tibial-rust"
+      ],
+      "urls": {
+        "uk": "https://www.drshlemko.com/2026/12/fracture-nonunion-and-pseudarthrosis.html?lang=uk",
+        "en": "https://www.drshlemko.com/2026/12/fracture-nonunion-and-pseudarthrosis.html?lang=en"
+      }
+    },
+    {
+      "id": "site-thromboprophylaxis",
+      "source": "site",
+      "uk": "Тромбопрофілактика в ортопедії та травматольоґії",
+      "en": "Thromboprophylaxis in Orthopaedics and Trauma",
+      "guides": [
+        "femoral-neck",
+        "trochanteric-fracture",
+        "pelvis",
+        "polytrauma"
+      ],
+      "urls": {
+        "uk": "https://www.drshlemko.com/2026/12/blog-post_30.html?lang=uk",
+        "en": "https://www.drshlemko.com/2026/12/blog-post_30.html?lang=en"
+      }
+    },
+    {
+      "id": "site-diabetic-foot",
+      "source": "site",
+      "uk": "Діябетична стопа. Від первинного огляду до збереження кінцівки й ампутації",
+      "en": "Diabetic Foot. From Initial Assessment to Limb Salvage and Amputation",
+      "guides": [
+        "amputation"
+      ],
+      "urls": {
+        "uk": "https://www.drshlemko.com/2026/12/diabetic-foot-limb-salvage-and-amputation.html?lang=uk",
+        "en": "https://www.drshlemko.com/2026/12/diabetic-foot-limb-salvage-and-amputation.html?lang=en"
+      }
+    },
+    {
+      "id": "ao-fracture-354",
+      "source": "ao",
+      "uk": "Відкриті переломи",
+      "en": "Open fractures",
+      "guides": [
+        "open-fracture"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/ao-fracture-reader/#p=354&r=3"
+      },
+      "page": 354,
+      "printed": "331",
+      "chapter": "4.2"
+    },
+    {
+      "id": "ao-fracture-75",
+      "source": "ao",
+      "uk": "Компартмент-синдром",
+      "en": "Compartment syndrome",
+      "guides": [
+        "acute-compartment-syndrome",
+        "crush"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/ao-fracture-reader/#p=75&r=3"
+      },
+      "page": 75,
+      "printed": "55",
+      "chapter": "1.5"
+    },
+    {
+      "id": "ao-fracture-372",
+      "source": "ao",
+      "uk": "Відкриті переломи з ушкодженням судин",
+      "en": "Open fractures with vascular injury",
+      "guides": [
+        "limb-arterial-injury"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/ao-fracture-reader/#p=372&r=3"
+      },
+      "page": 372,
+      "printed": "349",
+      "chapter": "4.2"
+    },
+    {
+      "id": "ao-fracture-423",
+      "source": "ao",
+      "uk": "Надвиросткові переломи плечової кістки в дітей",
+      "en": "Supracondylar humeral fractures in children",
+      "guides": [
+        "child-supracondylar-fracture"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/ao-fracture-reader/#p=423&r=3"
+      },
+      "page": 423,
+      "printed": "396",
+      "chapter": "4.4"
+    },
+    {
+      "id": "ao-fracture-564",
+      "source": "ao",
+      "uk": "Гостра інфекція після перелому",
+      "en": "Acute infection after fracture",
+      "guides": [
+        "fri"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/ao-fracture-reader/#p=564&r=3"
+      },
+      "page": 564,
+      "printed": "529",
+      "chapter": "5.3"
+    },
+    {
+      "id": "ao-fracture-582",
+      "source": "ao",
+      "uk": "Хронічна інфекція та інфіковане незрощення",
+      "en": "Chronic infection and infected nonunion",
+      "guides": [
+        "fri"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/ao-fracture-reader/#p=582&r=3"
+      },
+      "page": 582,
+      "printed": "547",
+      "chapter": "5.4"
+    },
+    {
+      "id": "ao-fracture-969",
+      "source": "ao",
+      "uk": "Переломи кісточок",
+      "en": "Malleolar fractures",
+      "guides": [
+        "ankle-fracture"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/ao-fracture-reader/#p=969&r=3"
+      },
+      "page": 969,
+      "printed": "933",
+      "chapter": "6.9"
+    },
+    {
+      "id": "ao-fracture-708",
+      "source": "ao",
+      "uk": "Дистальний відділ променевої кістки та зап’ясток",
+      "en": "Distal radius and wrist",
+      "guides": [
+        "distal-radius",
+        "scaphoid-fracture"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/ao-fracture-reader/#p=708&r=3"
+      },
+      "page": 708,
+      "printed": "673",
+      "chapter": "6.3.3"
+    },
+    {
+      "id": "ao-fracture-935",
+      "source": "ao",
+      "uk": "Діяфіз великогомілкової кістки",
+      "en": "Tibial shaft",
+      "guides": [
+        "tibial-rust"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/ao-fracture-reader/#p=935&r=3"
+      },
+      "page": 935,
+      "printed": "899",
+      "chapter": "6.8.2"
+    },
+    {
+      "id": "ao-fracture-547",
+      "source": "ao",
+      "uk": "Асептичне незрощення переломів",
+      "en": "Aseptic nonunion",
+      "guides": [
+        "tibial-rust"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/ao-fracture-reader/#p=547&r=3"
+      },
+      "page": 547,
+      "printed": "513",
+      "chapter": "5.2"
+    },
+    {
+      "id": "ao-fracture-333",
+      "source": "ao",
+      "uk": "Політравма, пріоритети й лікування",
+      "en": "Polytrauma, priorities and management",
+      "guides": [
+        "polytrauma"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/ao-fracture-reader/#p=333&r=3"
+      },
+      "page": 333,
+      "printed": "311",
+      "chapter": "4.1"
+    },
+    {
+      "id": "ao-fracture-347",
+      "source": "ao",
+      "uk": "Тяжкі переломи таза й контроль кровотечі",
+      "en": "Severe pelvic fractures and haemorrhage control",
+      "guides": [
+        "pelvis"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/ao-fracture-reader/#p=347&r=3"
+      },
+      "page": 347,
+      "printed": "324",
+      "chapter": "4.1"
+    },
+    {
+      "id": "ao-fracture-752",
+      "source": "ao",
+      "uk": "Тазове кільце",
+      "en": "Pelvic ring",
+      "guides": [
+        "pelvis"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/ao-fracture-reader/#p=752&r=3"
+      },
+      "page": 752,
+      "printed": "717",
+      "chapter": "6.4"
+    },
+    {
+      "id": "ao-fracture-385",
+      "source": "ao",
+      "uk": "Збереження кінцівки чи рання ампутація",
+      "en": "Limb salvage or early amputation",
+      "guides": [
+        "amputation",
+        "crush"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/ao-fracture-reader/#p=385&r=3"
+      },
+      "page": 385,
+      "printed": "361",
+      "chapter": "4.3"
+    },
+    {
+      "id": "ao-fracture-576",
+      "source": "ao",
+      "uk": "Септичний артрит на тлі інфекції після перелому",
+      "en": "Septic arthritis in the context of fracture infection",
+      "guides": [
+        "septic-joint"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/ao-fracture-reader/#p=576&r=3"
+      },
+      "page": 576,
+      "printed": "541",
+      "chapter": "5.3"
+    },
+    {
+      "id": "ao-fracture-390",
+      "source": "ao",
+      "uk": "Реконструкція дефектів м’яких тканин",
+      "en": "Reconstruction of soft-tissue defects",
+      "guides": [
+        "nsti",
+        "open-fracture"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/ao-fracture-reader/#p=390&r=3"
+      },
+      "page": 390,
+      "printed": "366",
+      "chapter": "4.3"
+    },
+    {
+      "id": "ao-fracture-901",
+      "source": "ao",
+      "uk": "Вивихи колінного суглоба",
+      "en": "Knee dislocations",
+      "guides": [
+        "dislocations"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/ao-fracture-reader/#p=901&r=3"
+      },
+      "page": 901,
+      "printed": "865",
+      "chapter": "6.7.2"
+    },
+    {
+      "id": "ao-fracture-463",
+      "source": "ao",
+      "uk": "Тромбопрофілактика при ушкодженнях хребта",
+      "en": "Thromboprophylaxis in spinal injuries",
+      "guides": [
+        "spine"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/ao-fracture-reader/#p=463&r=3"
+      },
+      "page": 463,
+      "printed": "433",
+      "chapter": "4.6"
+    },
+    {
+      "id": "ao-fracture-808",
+      "source": "ao",
+      "uk": "Проксимальний відділ стегнової кістки",
+      "en": "Proximal femur",
+      "guides": [
+        "femoral-neck",
+        "trochanteric-fracture"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/ao-fracture-reader/#p=808&r=3"
+      },
+      "page": 808,
+      "printed": "773",
+      "chapter": "6.6.1"
+    },
+    {
+      "id": "ao-fracture-484",
+      "source": "ao",
+      "uk": "Переломи внаслідок крихкости кісток та ортогеріятрична допомога",
+      "en": "Fragility fractures and orthogeriatric care",
+      "guides": [
+        "femoral-neck",
+        "trochanteric-fracture"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/ao-fracture-reader/#p=484&r=3"
+      },
+      "page": 484,
+      "printed": "451",
+      "chapter": "4.8"
+    },
+    {
+      "id": "ao-fracture-608",
+      "source": "ao",
+      "uk": "Ключиця",
+      "en": "Clavicle",
+      "guides": [
+        "clavicle-shaft"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/ao-fracture-reader/#p=608&r=3"
+      },
+      "page": 608,
+      "printed": "573",
+      "chapter": "6.1.2"
+    },
+    {
+      "id": "ao-fracture-889",
+      "source": "ao",
+      "uk": "Надколінок",
+      "en": "Patella",
+      "guides": [
+        "patella-transverse"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/ao-fracture-reader/#p=889&r=3"
+      },
+      "page": 889,
+      "printed": "853",
+      "chapter": "6.7.1"
+    },
+    {
+      "id": "ao-fracture-229",
+      "source": "ao",
+      "uk": "Принцип стягувальної петлі",
+      "en": "Tension band principle",
+      "guides": [
+        "patella-transverse",
+        "olecranon"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/ao-fracture-reader/#p=229&r=3"
+      },
+      "page": 229,
+      "printed": "209",
+      "chapter": "3.2.3"
+    },
+    {
+      "id": "ao-fracture-642",
+      "source": "ao",
+      "uk": "Діяфіз плечової кістки",
+      "en": "Humeral shaft",
+      "guides": [
+        "distal-humeral-shaft"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/ao-fracture-reader/#p=642&r=3"
+      },
+      "page": 642,
+      "printed": "607",
+      "chapter": "6.2.2"
+    },
+    {
+      "id": "ao-fracture-622",
+      "source": "ao",
+      "uk": "Проксимальний відділ плечової кістки",
+      "en": "Proximal humerus",
+      "guides": [
+        "proximal-humerus"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/ao-fracture-reader/#p=622&r=3"
+      },
+      "page": 622,
+      "printed": "587",
+      "chapter": "6.2.1"
+    },
+    {
+      "id": "ao-fracture-913",
+      "source": "ao",
+      "uk": "Проксимальний відділ великогомілкової кістки",
+      "en": "Proximal tibia",
+      "guides": [
+        "lateral-tibial-plateau"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/ao-fracture-reader/#p=913&r=3"
+      },
+      "page": 913,
+      "printed": "877",
+      "chapter": "6.8.1"
+    },
+    {
+      "id": "ao-fracture-672",
+      "source": "ao",
+      "uk": "Проксимальний відділ передпліччя та складні ушкодження ліктьового суглоба",
+      "en": "Proximal forearm and complex elbow injuries",
+      "guides": [
+        "olecranon"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/ao-fracture-reader/#p=672&r=3"
+      },
+      "page": 672,
+      "printed": "637",
+      "chapter": "6.3.1"
+    },
+    {
+      "id": "ao-fracture-997",
+      "source": "ao",
+      "uk": "Переломи п’яткової кістки",
+      "en": "Calcaneal fractures",
+      "guides": [
+        "calcaneus"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/ao-fracture-reader/#p=997&r=3"
+      },
+      "page": 997,
+      "printed": "961",
+      "chapter": "6.10.1"
+    },
+    {
+      "id": "ao-fracture-734",
+      "source": "ao",
+      "uk": "Переломи кисти",
+      "en": "Hand fractures",
+      "guides": [
+        "bennett"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/ao-fracture-reader/#p=734&r=3"
+      },
+      "page": 734,
+      "printed": "699",
+      "chapter": "6.3.4"
+    },
+    {
+      "id": "campbell-58",
+      "source": "campbell",
+      "uk": "Загальні принципи лікування переломів",
+      "en": "General principles of fracture management",
+      "guides": [
+        "open-fracture",
+        "polytrauma"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/campbell-ua-reader/ao/#s=3572"
+      },
+      "page": null,
+      "printed": "3572",
+      "chapter": "58"
+    },
+    {
+      "id": "campbell-59",
+      "source": "campbell",
+      "uk": "Переломи нижньої кінцівки",
+      "en": "Fractures of the lower limb",
+      "guides": [
+        "ankle-fracture",
+        "patella-transverse",
+        "lateral-tibial-plateau"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/campbell-ua-reader/ao/#s=3651"
+      },
+      "page": null,
+      "printed": "3651",
+      "chapter": "59"
+    },
+    {
+      "id": "campbell-60",
+      "source": "campbell",
+      "uk": "Переломи та вивихи кульшового суглоба",
+      "en": "Fractures and dislocations of the hip",
+      "guides": [
+        "femoral-neck",
+        "trochanteric-fracture"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/campbell-ua-reader/ao/#s=3781"
+      },
+      "page": null,
+      "printed": "3781",
+      "chapter": "60"
+    },
+    {
+      "id": "campbell-61",
+      "source": "campbell",
+      "uk": "Переломи кульшової западини й таза",
+      "en": "Fractures of the acetabulum and pelvis",
+      "guides": [
+        "pelvis"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/campbell-ua-reader/ao/#s=3852"
+      },
+      "page": null,
+      "printed": "3852",
+      "chapter": "61"
+    },
+    {
+      "id": "campbell-62",
+      "source": "campbell",
+      "uk": "Переломи плечового пояса, плеча й передпліччя",
+      "en": "Fractures of the shoulder girdle, arm and forearm",
+      "guides": [
+        "clavicle-shaft",
+        "distal-humeral-shaft",
+        "proximal-humerus",
+        "olecranon",
+        "distal-radius"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/campbell-ua-reader/ao/#s=3948"
+      },
+      "page": null,
+      "printed": "3948",
+      "chapter": "62"
+    },
+    {
+      "id": "campbell-64",
+      "source": "campbell",
+      "uk": "Сповільнене зрощення й незрощення переломів",
+      "en": "Delayed union and nonunion of fractures",
+      "guides": [
+        "tibial-rust"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/campbell-ua-reader/ao/#s=4160"
+      },
+      "page": null,
+      "printed": "4160",
+      "chapter": "64"
+    },
+    {
+      "id": "campbell-65",
+      "source": "campbell",
+      "uk": "Гострі вивихи",
+      "en": "Acute dislocations",
+      "guides": [
+        "dislocations"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/campbell-ua-reader/ao/#s=4217"
+      },
+      "page": null,
+      "printed": "4217",
+      "chapter": "65"
+    },
+    {
+      "id": "campbell-68",
+      "source": "campbell",
+      "uk": "Мікрохірургія",
+      "en": "Microsurgery",
+      "guides": [
+        "limb-arterial-injury",
+        "amputation"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/campbell-ua-reader/ao/#s=4344"
+      },
+      "page": null,
+      "printed": "4344",
+      "chapter": "68"
+    },
+    {
+      "id": "campbell-70",
+      "source": "campbell",
+      "uk": "Гострі ушкодження кисті",
+      "en": "Acute hand injuries",
+      "guides": [
+        "amputation",
+        "bennett"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/campbell-ua-reader/ao/#s=4475"
+      },
+      "page": null,
+      "printed": "4475",
+      "chapter": "70"
+    },
+    {
+      "id": "campbell-72",
+      "source": "campbell",
+      "uk": "Переломи, вивихи й ушкодження зв’язок кисті та зап’ястка",
+      "en": "Fractures, dislocations and ligament injuries of the hand and wrist",
+      "guides": [
+        "scaphoid-fracture",
+        "bennett"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/campbell-ua-reader/ao/#s=4584"
+      },
+      "page": null,
+      "printed": "4584",
+      "chapter": "72"
+    },
+    {
+      "id": "campbell-79",
+      "source": "campbell",
+      "uk": "Компартмент-синдроми й контрактура Фолькмана",
+      "en": "Compartment syndromes and Volkmann contracture",
+      "guides": [
+        "acute-compartment-syndrome",
+        "crush"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/campbell-ua-reader/ao/#s=5013"
+      },
+      "page": null,
+      "printed": "5013",
+      "chapter": "79"
+    },
+    {
+      "id": "paediatric-elbow",
+      "source": "pediatric",
+      "uk": "Дистальний відділ плечової кістки · метафізарні переломи",
+      "en": "Distal humerus · metaphyseal fractures",
+      "guides": [
+        "child-supracondylar-fracture"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/ao-pediatric-reader/navigation/uk/distal-humerus.html#meta",
+        "en": "https://famous37.github.io/ao-pediatric-reader/navigation/en/distal-humerus.html#meta"
+      }
+    },
+    {
+      "id": "paediatric-13m-ii",
+      "source": "pediatric",
+      "uk": "13-M/3.1 II · Неповний перелом зі зміщенням",
+      "en": "13-M/3.1 II · Incomplete displaced fracture",
+      "guides": [
+        "child-supracondylar-fracture"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/ao-pediatric-reader/supplement/61b62fb3f359806c2961.uk.html",
+        "en": "https://famous37.github.io/ao-pediatric-reader/supplement/61b62fb3f359806c2961.html"
+      }
+    },
+    {
+      "id": "paediatric-13m-iii-iv",
+      "source": "pediatric",
+      "uk": "13-M/3.1 III–IV · Простий повний перелом",
+      "en": "13-M/3.1 III–IV · Simple complete fracture",
+      "guides": [
+        "child-supracondylar-fracture"
+      ],
+      "urls": {
+        "uk": "https://famous37.github.io/ao-pediatric-reader/supplement/5f8ea6cba84b43018914.uk.html",
+        "en": "https://famous37.github.io/ao-pediatric-reader/supplement/5f8ea6cba84b43018914.html"
+      }
+    }
+  ]
+}
