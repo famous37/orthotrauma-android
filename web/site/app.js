@@ -88,6 +88,7 @@ function articleRow(a){
  return row(l(a.title),meta.join('  /  '),'#article/'+a.id,'ic_library');
 }
 function resource(key){
+ if(cxByKey.has(key))return cxLink(cxByKey.get(key));
  if(key==='radiology')return row(radTitle(),t('Порівняння знимків і вимірювання','Compare and measure images'),'#radiology','ic_compare');
  const system=atlas.systems.find(s=>'atlas:'+s.id===key);
  if(system)return systemRow(system);
@@ -945,9 +946,10 @@ function home(m){
   if(q){
    const search=catalogSearch(q);
    const hits=directory.concat(medIndex,procedureLinks).filter(item=>search.test(item.index)).sort((a,b)=>search.rank(a)-search.rank(b));
-   const notesHit=search.test(notesIndex),count=hits.length+Number(notesHit);
+   const cxHit=cx.items.some(item=>search.test(cxIndex.get(item.id)));
+   const notesHit=search.test(notesIndex),count=hits.length+Number(notesHit)+Number(cxHit);
    if(count)append(body,h('h2',t('На пристрої','On device')+' · '+count),
-    ...(notesHit?[notesRow()]:[]),
+    ...(notesHit?[notesRow()]:[]),...(cxHit?[cxLaunch(q)]:[]),
     ...hits.map(item=>item.kind==="procedure"?procedureRow(item):item.key.startsWith("meds/")?medicationRow(item):pinRow(resource(item.key),item.key)));
    else body.append(h('p',t('Збігів немає. Спробуйте іншу назву або скорочення.',
      'No matches. Try a different term or abbreviation.'),'muted'));
@@ -985,6 +987,7 @@ function home(m){
 }
 function articleList(m){
  sectionHeading(m,t('Статті','Articles'));
+ if(cx.items.length)m.append(cxLaunch());
  if(!articles.length){
   m.append(h('p',t('Бібліотека недоступна. Оновіть сторінку.','Library unavailable. Reload the page.'),'warning'));
   return;
@@ -1584,6 +1587,7 @@ function article(m,id,fromDuty=false){
   const linked=medCatalog.protocols.find(p=>p.id===protocol);
   if(linked)jumps.append(append(link('','#meds/p/'+protocol,'button'),image('nav_bottom_meds'),h('span',t(...linked.title))));
  }
+ const more=cxReading(id);if(more)jumps.append(more);
  if(a.case)appendGuideCase(text,a);
  append(text,h('h2',t('Першоджерела','References')),
   h('p',t('Переглянуто ','Reviewed ')+new Intl.DateTimeFormat(lang==='uk'?'uk-UA':'en-GB',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(a.reviewed)),'muted'));
@@ -1884,6 +1888,111 @@ function topShortcut(){
   if(top.hidden!==hidden)top.hidden=hidden;
  }
 }
+// Only local metadata is searched. URLs and queries are never sent to a
+// third party while typing. An explicit click opens the published source.
+const cx=globalThis.orthoConnections||{items:[],sources:{}};
+const cxGuides=new Map(articles.map(a=>[a.id,a]));
+const cxKey=item=>'reference:'+item.id;
+const cxByKey=new Map(cx.items.map(item=>[cxKey(item),item]));
+const cxIndex=new Map(cx.items.map(item=>[item.id,normalize([
+ both(item),both(cx.sources[item.source]),item.source,item.printed,item.chapter,
+ ...item.guides.flatMap(id=>{
+  const g=cxGuides.get(id);
+  return g?[both(g.title),...g.keywords]:[];
+ })
+].join(' '))]));
+const cxState={q:'',filter:'all',expanded:null};
+const cxTitle=()=>t('Статті й книжки','Articles and books');
+function cxLink(item,guide){
+ const edition=item.urls[lang]?lang:'uk';
+ const suffix=guide&&item.anchors?.[guide];
+ const href=item.urls[edition]+(suffix?'#'+edition+'-'+suffix:'');
+ const book=item.source!=='site';
+ const meta=book?[l(cx.sources[item.source])]:['drshlemko.com'];
+ if(item.chapter)meta.push(t('Розд. ','Ch. ')+item.chapter,t('с. ','p. ')+item.printed);
+ if(!item.urls.en)meta.push(t('Українською','In Ukrainian'));
+ else if(suffix)meta.push(t('До розділу','Open section'));
+ const a=row(l(item),meta.join(' · '),href,book?'ic_library':'nav_web');
+ a.dataset.ref=item.id;a.hreflang=edition;
+ a.classList.add('cx-link');
+ return a;
+}
+function cxLaunch(query=''){
+ const a=primaryRow(cxTitle(),t('Пошук за темою, розділом і сторінкою','Find a topic, chapter or page'),'#connections','ic_library');
+ a.classList.add('cx-launch');
+ a.onclick=()=>{cxState.q=query;cxState.filter='all';cxState.expanded=null};
+ return a;
+}
+function cxReading(id){
+ const relevant=cx.items.filter(item=>item.guides.includes(id));
+ if(!relevant.length)return null;
+ const panel=h('details',null,'cx-more');
+ const head=h('summary');
+ append(head,h('span',t('Дотичні публікації й книжки','Related articles and books')),h('span',String(relevant.length),'cx-badge'),image('ic_chevron'));
+ append(panel,head,h('p',t('Для читання потрібен інтернет.','Reading requires internet access.'),'muted'));
+ for(const item of relevant)panel.append(cxLink(item,id));
+ return panel;
+}
+function cxLocalLinks(ids){
+ const box=h('div',null,'cx-local');
+ for(const id of ids){
+  const guide=cxGuides.get(id);
+  if(guide)box.append(append(link('','#article/'+id),image('ic_library'),h('span',l(guide.title))));
+ }
+ return box;
+}
+function cxCard(item){
+ const a=cxLink(item),pin=star(cxKey(item),l(item));
+ pin.classList.add('pin');
+ const card=append(h('div',null,'cx-card'),append(h('div',null,'cx-head'),a,pin));
+ const more=h('details',null,'cx-guides');
+ const text=t('У довіднику','In this app')+' · '+item.guides.length;
+ more.open=cxState.expanded===item.id;
+ append(more,h('summary',text),cxLocalLinks(item.guides));
+ more.ontoggle=()=>{
+  if(!more.isConnected)return;
+  if(more.open){
+   for(const sibling of $('main').querySelectorAll('.cx-guides[open]'))if(sibling!==more)sibling.open=false;
+   cxState.expanded=item.id;
+  }else if(cxState.expanded===item.id)cxState.expanded=null;
+ };
+ return append(card,more);
+}
+function connections(m){
+ const parent=history.state?.orthoParent;
+ sectionHeading(m,cxTitle(),['#website','#home','#library'].includes(parent)?parent:'#library');
+ const input=searchBox(t('Тема, книжка або сторінка','Topic, book or page'),q=>{cxState.q=q;refresh()});
+ input.autocomplete='off';input.value=cxState.q;
+ const count=h('span',null,'cx-count');count.setAttribute('role','status');
+ const filters=h('div',null,'saved-filters cx-filters');
+ filters.setAttribute('role','group');filters.setAttribute('aria-label',t('Вид матеріялу','Resource type'));
+ const body=h('div',null,'cx-results');
+ const choices=[['all','Усі','All'],['site','Сайт','Website'],['books','Книжки','Books']];
+ for(const [key,uk,en] of choices){
+  const b=button(t(uk,en),()=>{cxState.filter=key;cxState.expanded=null;refresh()});
+  b.dataset.sourceFilter=key;filters.append(b);
+ }
+ append(m,searchField(input),filters,
+  append(h('div',null,'cx-info'),h('span',t('Для читання на сайті потрібен інтернет.','Online reading requires internet access.')),count),body);
+ function refresh(){
+  const filter=cxState.filter,search=catalogSearch(input.value);
+  for(const b of filters.children)b.setAttribute('aria-pressed',String(b.dataset.sourceFilter===filter));
+  const matched=cx.items.filter(item=>search.test(cxIndex.get(item.id))&&
+   (filter==='all'||(filter==='site')===(item.source==='site')));
+  body.replaceChildren();
+  count.textContent=t('Знайдено · ','Found · ')+matched.length;
+  for(const [key,name] of Object.entries(cx.sources)){
+   const group=matched.filter(item=>item.source===key);
+   if(!group.length)continue;
+   const title=append(h('h2',l(name)),h('span',String(group.length),'cx-badge'));
+   const list=h('div',null,'cx-group');
+   for(const item of group)list.append(cxCard(item));
+   append(body,title,list);
+  }
+  if(!matched.length)body.append(h('p',t('Збігів немає. Змініть запит або фільтр.','No results. Try a different search or filter.'),'muted'));
+ }
+ refresh();
+}
 function website(m){
  sectionHeading(m,t('Браузер','Browser'));
  const search=searchBox(t('Пошук на сайті','Search website'),v=>{queries.website=v;submit.disabled=!v.trim()});
@@ -1901,7 +2010,7 @@ function website(m){
   const q=search.value.trim();
   if(q)window.open(site+'search?q='+encodeURIComponent(q),'_blank','noopener,noreferrer');
  };
- append(m,form,primaryRow(t('Усі публікації','All publications'),'drshlemko.com',site,'nav_web'));
+ append(m,form,cx.items.length?cxLaunch():null,primaryRow(t('Усі публікації','All publications'),'drshlemko.com',site,'nav_web'));
  for(const [id,uk,en,path,icon] of sections){
   const key='site:'+id, title=t(uk,en), pin=star(key,title);
   pin.classList.add('pin');
@@ -1916,6 +2025,7 @@ function toggle(key){saved=saved.includes(key)?saved.filter(x=>x!==key):[key,...
 // Keep the stored order even when viewing a subset of the bookmarks.
 let savedKind='all', removedBookmark=null;
 const bookmarkIndex=new Map(byResource);
+for(const [key,item] of cxByKey)bookmarkIndex.set(key,{kind:'web',key,index:cxIndex.get(item.id)});
 for(const [id,uk,en] of sections){
  const key='site:'+id;
  bookmarkIndex.set(key,{kind:'web',key,index:normalize(uk+' '+en+' drshlemko.com')});
@@ -2526,7 +2636,7 @@ document.addEventListener('click',e=>{
   }
   return;
  }
- if(medicPath(source)||articlePath(source)||['#home','#saved','#library','#calculators','#duty','#atlas'].includes(source)){
+ if(medicPath(source)||articlePath(source)||['#website','#connections','#home','#saved','#library','#calculators','#duty','#atlas'].includes(source)){
   pendingRoute={from:source,to:link.hash};
   if(medicPath(source)){
    history.replaceState({...history.state,rxY:scrollY},'');
@@ -2545,7 +2655,7 @@ document.addEventListener('click',e=>{
   relatedVisit={source,detail:link.hash,visit:captureVisit(source)};
   return;
  }
- if(!['#atlas','#calculators','#home','#saved','#library','#duty'].includes(source))return;
+ if(!['#atlas','#calculators','#home','#saved','#library','#duty','#connections'].includes(source))return;
  if(!/^#(?:duty\/)?(?:atlas|article|calc)\//.test(link.hash))return;
  returnTo={source,detail:link.hash,offset:scrollY};
 });
@@ -2583,7 +2693,7 @@ function render(){
  m.dataset.view=route.startsWith('article/')?'reader':route.startsWith('calc/')?'tool':route.startsWith('atlas/')?'classification':page;
  if(page!=='saved'&&page!=='settings')removedBookmark=null;
  resetDock(m.dataset.view==='reader'||m.dataset.view==='tool'||rxDetail(location.hash));
- nav(fromDuty||['radiology','procedure','atlas','duty','exam','library'].includes(page)?'home':page);
+ nav(page==='connections'?'website':fromDuty||['radiology','procedure','atlas','duty','exam','library'].includes(page)?'home':page);
  document.querySelector('.skip').textContent=t('До вмісту','Skip to content');
  $('language').textContent=lang==='uk'?'UA':'EN';
  $('language').setAttribute('aria-label',t('Switch to English','Перемкнути українською'));
@@ -2603,6 +2713,7 @@ function render(){
   case 'calculators':route.startsWith('calc/')?calculator(m,route.slice(5),fromDuty):calculators(m);break;
   case 'library':route.startsWith('article/')?article(m,route.slice(8),fromDuty):articleList(m);break;
   case 'website':website(m);break;
+  case 'connections':connections(m);break;
   case 'saved':bookmarks(m);break;
   case 'settings':settings(m);break;
   default:home(m);
@@ -2629,7 +2740,7 @@ function render(){
  }else if(returnTo?.detail===location.hash){
   const back=m.querySelector('.toolbar .back-link');
   if(back && back.hash!==returnTo.source){
-   const title=returnTo.source==='#saved'?t('Обране','Saved'):t('Головна','Home');
+   const title=returnTo.source==='#connections'?cxTitle():returnTo.source==='#saved'?t('Обране','Saved'):t('Головна','Home');
    const origin=backLink(title,returnTo.source);
    back.replaceWith(origin);
   }
@@ -2648,6 +2759,7 @@ function render(){
  }
 }
 $('language').onclick=()=>{
+ const cxOpen=document.querySelector('.cx-more')?.open;
  const overview=document.querySelector('.guide-switch button:last-child')?.getAttribute('aria-pressed')==='true';
  const answerOpen=document.querySelector('.guide-case details')?.open;
  const kept=[...document.querySelectorAll('article :is(.pivot-item,.guide-evidence)')].map(e=>e.open);
@@ -2655,6 +2767,7 @@ $('language').onclick=()=>{
  const part=old.length?readingPart(old):0;
  lang=lang==='uk'?'en':'uk';put('lang',lang);render();
  const example=document.querySelector('.guide-case details');
+ if(cxOpen&&document.querySelector('.cx-more'))document.querySelector('.cx-more').open=true;
  if(overview)document.querySelector('.guide-switch button:last-child')?.click();
  if(answerOpen && example)example.open=true;
  document.querySelectorAll('article :is(.pivot-item,.guide-evidence)').forEach((e,i)=>{e.open=Boolean(kept[i])});

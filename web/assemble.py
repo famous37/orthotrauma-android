@@ -2,6 +2,7 @@ from pathlib import Path
 import shutil, json, hashlib
 from PIL import Image
 from radiology import offline_atlas
+from connections import catalogue
 from guide_art import guide_art, study_art, ui_icons, procedure_art
 root=Path("..")
 src=root/"app/src/main/res"
@@ -47,6 +48,7 @@ def compact(value):
     "globalThis.orthoDutyLists="+compact(json.loads((root/"app/src/main/assets/duty_checklists.json").read_text(encoding="utf-8")))+";\n"+
     Path("duty.js").read_text(encoding="utf-8")+"\n"+
     "globalThis.orthoLibrary="+compact(library)+";\n"+
+    "globalThis.orthoConnections="+compact(catalogue())+";\n"+
     "globalThis.orthoShortcuts="+compact(shortcuts)+";\n"+
     "globalThis.orthoAtlas="+compact(atlas)+";\n"+
     "globalThis.orthoIcons="+compact(icons)+";\n"+
