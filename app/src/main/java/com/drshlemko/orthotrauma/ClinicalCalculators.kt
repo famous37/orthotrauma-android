@@ -164,7 +164,13 @@ private val calculators:List<Calc> get() = listOf(
   fun z(n:Double)=String.format(Locale.ROOT,"%+.2f",n)
   "WLZ = "+z(x.wlz)+"\nWAZ = "+z(x.waz)+"\n"+tr(lang,"Медіана за віком: ","Age median: ")+fmt(x.ageMedian)+tr(lang," кг"," kg")+"\n"+tr(lang,"Медіана за довжиною: ","Length median: ")+fmt(x.lengthMedian)+tr(lang," кг"," kg")
  },
- Calc("bmi","BMI · 20+",l("ІМТ дорослих","Adult body mass index"),listOf(num("Вік, повних років","Age, completed years",20.0,120.0,true),num("Маса тіла, кг","Body weight, kg",2.0,400.0),num("Зріст, см","Height, cm",30.0,250.0)),"BMI = kg / (height in metres)²",l("ІМТ — скринінговий показник, не прямий вимір жирової тканини. Для віку 2–19 років потрібен перцентиль за віком і статтю; дорослі пороги не застосовуються. Набряки, ампутації, вагітність та велика м’язова маса обмежують інтерпретацію.","BMI is a screening measure, not a direct measure of adiposity. Ages 2–19 require age- and sex-specific percentiles; adult thresholds do not apply. Edema, amputation, pregnancy and high muscle mass limit interpretation."),listOf(source("CDC adult BMI categories","https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html"),source("CDC child and teen BMI calculator","https://www.cdc.gov/bmi/child-teen-calculator/"))){v,_->fmt(ClinicalMath.bmi(d(v,1),d(v,2)))+" kg/m²"},
+ Calc("bmi","BMI · 20+",l("ІМТ дорослих","Adult body mass index"),listOf(num("Вік, повних років","Age, completed years",20.0,120.0,true),num("Маса тіла, кг","Body weight, kg",2.0,400.0),num("Зріст, см","Height, cm",30.0,250.0)),"BMI = kg / (height in metres)²",l("ІМТ — скринінговий показник, не прямий вимір жирової тканини. Для віку 2–19 років потрібен перцентиль за віком і статтю; дорослі пороги не застосовуються. Набряки, ампутації, вагітність та велика м’язова маса обмежують інтерпретацію.","BMI is a screening measure, not a direct measure of adiposity. Ages 2–19 require age- and sex-specific percentiles; adult thresholds do not apply. Edema, amputation, pregnancy and high muscle mass limit interpretation."),listOf(source("CDC adult BMI categories","https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html"),source("CDC child and teen BMI calculator","https://www.cdc.gov/bmi/child-teen-calculator/"))){v,_->
+  val raw=ClinicalMath.bmi(d(v,1),d(v,2))
+  val value=fmt(raw)
+  // Rounding must never suggest that the next BMI category has been reached.
+  val prefix=if(ClinicalMath.bmiCategory(value.toDouble())>ClinicalMath.bmiCategory(raw)) "<" else ""
+  prefix+value+" kg/m²"
+ },
  Calc("bmi_child","BMI · 2–19",l("ІМТ дітей та підлітків","Child and adolescent BMI"),listOf(
   pick("Стать для таблиці CDC","Sex for CDC reference",Choice("1",l("Хлопчик","Boy")),Choice("2",l("Дівчинка","Girl"))),
   num("Вік, повних років","Age, completed years",2.0,19.0,true),
@@ -173,7 +179,16 @@ private val calculators:List<Calc> get() = listOf(
   num("Зріст, см","Height, cm",30.0,250.0)
  ),"BMI = kg / m²; CDC 2000 monthly LMS; high BMI expressed as %P95",l("Нормативи CDC 2000, 2–19 років, за статтю та місяцем віку. При ІМТ ≥P95 показуємо %P95 замість екстрапольованого перцентиля. Для точного високого перцентиля використовуйте CDC Extended 2022. До 2 років — окремі нормативи маси до довжини тіла.","CDC 2000 reference by sex and month of age, ages 2–19. At BMI ≥P95 we display %P95 rather than an extrapolated percentile. Use CDC Extended 2022 for exact high percentiles. Under age 2 requires separate weight-for-length standards."),listOf(source("CDC LMS tables","https://www.cdc.gov/growthcharts/cdc-data-files.htm"),source("CDC child BMI categories","https://www.cdc.gov/bmi/child-teen-calculator/bmi-categories.html"),source("CDC extended charts","https://www.cdc.gov/growthcharts/extended-bmi-data-files.htm"))){v,lang->
   val x=PediatricBmi.calculate(p(v,0),p(v,1)*12+p(v,2),d(v,3),d(v,4))
-  fmt(x.bmi)+" kg/m²\n"+(x.percentile?.let{tr(lang,"Перцентиль ≈ ","Percentile ≈ ")+fmt(it)}?:("≥ P95 · "+fmt(x.percentOfP95)+"% P95"))
+  val bmi=if(x.bmi<35 && fmt(x.bmi)=="35") "<35" else fmt(x.bmi)
+  val ranking=x.percentile?.let { p ->
+   val value=fmt(p)
+   val next=when(x.category){0->"5";1->"85";else->"95"}
+   tr(lang,"Перцентиль ","Percentile ")+(if(value==next) "<" else "≈ ")+value
+  } ?: run {
+   val ratio=fmt(x.percentOfP95)
+   "≥ P95 · "+(if(x.percentOfP95<120 && ratio=="120") "<" else "")+ratio+"% P95"
+  }
+  bmi+" kg/m²\n"+ranking
  },
  Calc("traction","Traction",l("Витяжіння кінцівки","Limb traction"),listOf(
   pick("Методика","Method",Choice("0",l("Дорослі · скелетне, діафіз стегна (AO)","Adults · skeletal, femoral shaft (AO)")),Choice("1",l("Діти · шкірне, діафіз стегна (RCH)","Children · skin, femoral shaft (RCH)"))),
