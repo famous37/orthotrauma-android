@@ -1,0 +1,662 @@
+[
+  {
+    "id": "leg-fasciotomy-landmarks",
+    "kind": "anatomy",
+    "guide": "acute-compartment-syndrome",
+    "section": 6,
+    "anchor": "1/5 · Surface landmarks and incision length",
+    "prompt": {
+      "uk": "За якими кістковими орієнтирами розмітити обидва розрізи для фасціотомії гомілки?",
+      "en": "Which bony landmarks guide both incisions for a two-incision leg fasciotomy?"
+    }
+  },
+  {
+    "id": "lateral-leg-nerves",
+    "kind": "anatomy",
+    "guide": "acute-compartment-syndrome",
+    "section": 7,
+    "anchor": "2/5 · Anterior intermuscular septum and superficial peroneal nerve",
+    "prompt": {
+      "uk": "Які нервові структури треба захистити проксимально й дистально під час передньобічної фасціотомії гомілки?",
+      "en": "Which nerves or branches are at risk proximally and distally during anterolateral leg fasciotomy?"
+    }
+  },
+  {
+    "id": "deep-posterior-compartment",
+    "kind": "anatomy",
+    "guide": "acute-compartment-syndrome",
+    "section": 8,
+    "anchor": "3/5 · Posterior release and exposure beneath soleus",
+    "prompt": {
+      "uk": "Який м’яз біля задньоприсереднього краю великогомілкової кістки допомагає знайти глибоке заднє ложе?",
+      "en": "Which muscle at the posteromedial tibial border helps identify the deep posterior compartment?"
+    }
+  },
+  {
+    "id": "popliteal-control",
+    "kind": "anatomy",
+    "guide": "limb-arterial-injury",
+    "section": 5,
+    "anchor": "Proximal and distal control of the popliteal artery",
+    "prompt": {
+      "uk": "Які орієнтири використовують для присереднього доступу до підколінної артерії вище й нижче коліна?",
+      "en": "Which landmarks guide medial exposure of the popliteal artery above and below the knee?"
+    }
+  },
+  {
+    "id": "elbow-ossification",
+    "kind": "anatomy",
+    "guide": "child-supracondylar-fracture",
+    "section": 2,
+    "anchor": "Anterior humeral line and posterior displacement",
+    "prompt": {
+      "uk": "Як вік дитини й ротація ліктя впливають на оцінку передньої плечової лінії на бічному знимку?",
+      "en": "How do age and elbow rotation affect interpretation of the anterior humeral line on a child’s lateral radiograph?"
+    }
+  },
+  {
+    "id": "tibial-nail-entry",
+    "kind": "anatomy",
+    "guide": "tibial-rust",
+    "section": 6,
+    "anchor": "1/5 · Infrapatellar approach and nail entry point",
+    "prompt": {
+      "uk": "Де шукати точку введення великогомілкового стрижня на передньозадньому й бічному знимках за піднаколінкового доступу?",
+      "en": "For infrapatellar tibial nailing, where is the entry point on the AP and lateral views?"
+    }
+  },
+  {
+    "id": "knee-portal",
+    "kind": "anatomy",
+    "guide": "septic-joint",
+    "section": 7,
+    "anchor": "2/6 · Portal placement and instrument trajectory",
+    "prompt": {
+      "uk": "За якими орієнтирами обрати передньобічний портал коліна й куди скерувати канюлю?",
+      "en": "Which landmarks locate the anterolateral knee portal and where should the cannula point?"
+    }
+  },
+  {
+    "id": "deltopectoral-retractors",
+    "kind": "anatomy",
+    "guide": "dislocations",
+    "section": 6,
+    "anchor": "2/6 · Deltopectoral approach and nerve protection",
+    "prompt": {
+      "uk": "Які нерви під загрозою за глибокої присередньої та нижньої ретракції під час дельтопекторального доступу?",
+      "en": "Which nerves are at risk from deep medial and inferior retraction during a deltopectoral approach?"
+    }
+  },
+  {
+    "id": "cervical-plane",
+    "kind": "anatomy",
+    "guide": "spine",
+    "section": 6,
+    "anchor": "2/6 · Positioning and anterior cervical exposure",
+    "prompt": {
+      "uk": "Між якими структурами проходить площина переднього доступу до шийного відділу хребта після розтину підшкірного м’яза шиї?",
+      "en": "After dividing the platysma, which structures border the plane of anterior cervical exposure?"
+    }
+  },
+  {
+    "id": "carpal-alignment",
+    "kind": "anatomy",
+    "guide": "scaphoid-fracture",
+    "section": 0,
+    "anchor": "Clinical findings and associated perilunate instability",
+    "prompt": {
+      "uk": "Як на строго бічному знимку зап’ястка розпізнати перилунарний вивих за взаємним положенням кісток?",
+      "en": "Which alignment pattern suggests a perilunate dislocation on a true lateral wrist radiograph?"
+    }
+  },
+  {
+    "id": "patellar-retinacula",
+    "kind": "anatomy",
+    "guide": "patella-transverse",
+    "section": 3,
+    "anchor": "2/8 · Anterior exposure and retinacular assessment",
+    "prompt": {
+      "uk": "Які структури оглянути з обох боків наколінка та які прикріплення зберегти біля його полюсів?",
+      "en": "Which structures should be inspected on either side of the patella and which attachments preserved at its poles?"
+    }
+  },
+  {
+    "id": "triceps-interval",
+    "kind": "anatomy",
+    "guide": "distal-humeral-shaft",
+    "section": 4,
+    "anchor": "3/8 · Triceps splitting interval",
+    "prompt": {
+      "uk": "Між якими головками триголового м’яза шукати проміжок за заднього доступу до діяфіза плечової кістки і звідки починати розділення?",
+      "en": "Which triceps heads define the interval for posterior humeral shaft exposure and where should dissection begin?"
+    }
+  },
+  {
+    "id": "radial-nerve-course",
+    "kind": "anatomy",
+    "guide": "distal-humeral-shaft",
+    "section": 5,
+    "anchor": "4/8 · Radial nerve mobilisation and profunda brachii protection",
+    "prompt": {
+      "uk": "Від якої борозни й до якої перегородки простежити променевий нерв перед накладанням пластини на діяфіз плечової кістки?",
+      "en": "From which groove towards which septum should the radial nerve be traced before humeral shaft plating?"
+    }
+  },
+  {
+    "id": "cuff-sutures",
+    "kind": "anatomy",
+    "guide": "proximal-humerus",
+    "section": 4,
+    "anchor": "3/8 · Long head of biceps and cuff traction sutures",
+    "prompt": {
+      "uk": "Крізь сухожилки яких м’язів провести тягові шви спереду, зверху й ззаду для репозиції горбків плечової кістки?",
+      "en": "Which cuff tendons take anterior, superior and posterior traction sutures for humeral tuberosity reduction?"
+    }
+  },
+  {
+    "id": "plateau-exposure",
+    "kind": "anatomy",
+    "guide": "lateral-tibial-plateau",
+    "section": 4,
+    "anchor": "3/8 · Gerdy’s tubercle and anterolateral exposure",
+    "prompt": {
+      "uk": "Які структури визначають передню та задню межі відшарування тканин за передньобічного доступу до плато великогомілкової кістки?",
+      "en": "Which structures define the anterior and posterior limits of elevation in the anterolateral approach to the tibial plateau?"
+    }
+  },
+  {
+    "id": "ulnar-nerve-motion",
+    "kind": "anatomy",
+    "guide": "olecranon",
+    "section": 3,
+    "anchor": "2/8 · Positioning and ulnar nerve landmarks",
+    "prompt": {
+      "uk": "Як перед фіксацією ліктьового відростка перевірити, чи змінюється положення ліктьового нерва відносно присереднього надвиростка?",
+      "en": "Before olecranon fixation, how do you check for movement of the ulnar nerve relative to the medial epicondyle?"
+    }
+  },
+  {
+    "id": "sinus-tarsi-line",
+    "kind": "anatomy",
+    "guide": "calcaneus",
+    "section": 3,
+    "anchor": "2/8 · Sinus tarsi exposure and sural nerve protection",
+    "prompt": {
+      "uk": "Між якими орієнтирами провести розріз над пазухою заплесна й який нерв берегти в підшкірній клітковині?",
+      "en": "Which landmarks define the sinus tarsi incision and which nerve needs protection in the subcutaneous plane?"
+    }
+  },
+  {
+    "id": "bennett-displacement",
+    "kind": "anatomy",
+    "guide": "bennett",
+    "section": 0,
+    "anchor": "Subluxation vector and first ray function",
+    "prompt": {
+      "uk": "Який фраґмент за перелому Беннетта зазвичай зберігає зв’язок із кісткою-трапецією й куди зміщується решта першої п’ясткової кістки?",
+      "en": "In a Bennett fracture, which fragment usually remains attached to the trapezium and where does the rest of the first metacarpal displace?"
+    }
+  },
+  {
+    "id": "wagner-exposure",
+    "kind": "anatomy",
+    "guide": "bennett",
+    "section": 8,
+    "anchor": "7/8 · Conversion criteria and Wagner exposure",
+    "prompt": {
+      "uk": "Які нервові гілки й сухожилок захистити під час доступу Ваґнера до основи першої п’ясткової кістки?",
+      "en": "Which nerve branches and tendon need protection during a Wagner approach to the first metacarpal base?"
+    }
+  },
+  {
+    "id": "posterior-malleolus-ct",
+    "kind": "anatomy",
+    "guide": "ankle-fracture",
+    "section": 1,
+    "anchor": "Mortise, posterior malleolus and Maisonneuve injury",
+    "prompt": {
+      "uk": "За перелому задньої кісточки частку якої вирізки в складі заднього фраґмента оцінюють на аксіальних зрізах КТ?",
+      "en": "Which notch should you assess on axial CT to determine how much of it lies in a posterior malleolar fragment?"
+    }
+  },
+  {
+    "id": "cover-and-fixation",
+    "kind": "fixation",
+    "guide": "open-fracture",
+    "section": 4,
+    "anchor": "Definitive stabilisation and soft tissue cover",
+    "prompt": {
+      "uk": "Як строки закриття рани впливають на вибір між тимчасовою фіксацією й остаточним внутрішнім остеосинтезом відкритого перелому?",
+      "en": "After debridement of an open fracture, how does the soft tissue plan affect the choice between provisional and definitive internal fixation?"
+    }
+  },
+  {
+    "id": "supracondylar-pin-spread",
+    "kind": "fixation",
+    "guide": "child-supracondylar-fracture",
+    "section": 8,
+    "anchor": "4/5 · Divergent lateral pins and dynamic stability testing",
+    "prompt": {
+      "uk": "Як розвести дві бічні спиці на рівні поперечного надвиросткового перелому плечової кістки в дитини й перевірити стабільність фіксації?",
+      "en": "For a child’s transverse supracondylar humeral fracture, what spread should two lateral pins achieve at the fracture and how do you test stability?"
+    }
+  },
+  {
+    "id": "posterior-buttress",
+    "kind": "fixation",
+    "guide": "ankle-fracture",
+    "section": 8,
+    "anchor": "4/6 · Buttress fixation of the posterior plafond",
+    "prompt": {
+      "uk": "Як розташувати й притягнути до кістки підпірну пластину за зсувного перелому задньої кісточки?",
+      "en": "How should a buttress plate be positioned and drawn down for a posterior malleolar shear fracture?"
+    }
+  },
+  {
+    "id": "fibular-compression",
+    "kind": "fixation",
+    "guide": "ankle-fracture",
+    "section": 9,
+    "anchor": "5/6 · Restoration of fibular length and rotation",
+    "prompt": {
+      "uk": "Як створити міжфраґментарну компресію повнорізьбовим ґвинтом за довгого косого перелому дистального відділу малогомілкової кістки?",
+      "en": "How do you achieve interfragmentary compression with a fully threaded screw in a long oblique distal fibular fracture?"
+    }
+  },
+  {
+    "id": "volar-plate-row",
+    "kind": "fixation",
+    "guide": "distal-radius",
+    "section": 7,
+    "anchor": "3/5 · Plate positioning and subchondral support",
+    "prompt": {
+      "uk": "Як зберегти можливість корекції положення долонної пластини на променевій кістці й перевірити напрямок дистального ряду ґвинтів до свердління?",
+      "en": "How do you keep a volar distal radius plate adjustable and preview the distal screw row before drilling?"
+    }
+  },
+  {
+    "id": "tibial-guide-wire",
+    "kind": "fixation",
+    "guide": "tibial-rust",
+    "section": 7,
+    "anchor": "2/5 · Reduction and guide wire centring",
+    "prompt": {
+      "uk": "Провідник пройшов лінію перелому великогомілкової кістки. У яких двох місцях перевірити його положення на прямому й бічному знимках?",
+      "en": "During tibial nailing, at which points should you check the guide wire on both views after crossing the fracture?"
+    }
+  },
+  {
+    "id": "tibial-distal-locking",
+    "kind": "fixation",
+    "guide": "tibial-rust",
+    "section": 9,
+    "anchor": "4/5 · Rotational alignment and distal locking",
+    "prompt": {
+      "uk": "Як зорієнтувати С-дугу та свердло для дистального блокування великогомілкового стрижня без напрямника?",
+      "en": "How do you align the C-arm and drill for freehand distal locking of a tibial nail?"
+    }
+  },
+  {
+    "id": "tibial-gap",
+    "kind": "fixation",
+    "guide": "tibial-rust",
+    "section": 10,
+    "anchor": "5/5 · Correction of distraction and proximal locking",
+    "prompt": {
+      "uk": "Після дистального блокування стрижня за простого поперечного перелому великогомілкової кістки зберігається діастаз. Як усунути його до проксимального блокування?",
+      "en": "A gap persists after distal locking of a nail in a simple transverse tibial fracture. How can it be closed before proximal locking?"
+    }
+  },
+  {
+    "id": "lesser-tuberosity-block",
+    "kind": "fixation",
+    "guide": "dislocations",
+    "section": 10,
+    "anchor": "6/6 · Tuberosity fixation and intraoperative stability testing",
+    "prompt": {
+      "uk": "Під час модифікованої операції Мак-Лафліна від чого залежить вибір між ґвинтовою та шовною фіксацією кісткового блока?",
+      "en": "In a modified McLaughlin procedure, what determines the choice between screw and suture fixation of the bone block?"
+    }
+  },
+  {
+    "id": "trochanteric-cephalic-position",
+    "kind": "fixation",
+    "guide": "trochanteric-fracture",
+    "section": 3,
+    "anchor": "Implant selection and reduction criteria",
+    "prompt": {
+      "uk": "Де має проєктуватися спиця для шийкового елемента цефаломедулярного стрижня на прямому й бічному знимках?",
+      "en": "During cephalomedullary nailing of a trochanteric fracture, where should the guide wire for the head element lie on AP and lateral views?"
+    }
+  },
+  {
+    "id": "patellar-cerclage",
+    "kind": "fixation",
+    "guide": "patella-transverse",
+    "section": 7,
+    "anchor": "6/8 · Anterior cerclage compression",
+    "prompt": {
+      "uk": "Як провести звичайний дріт навколо спиць на обох полюсах наколінка й перевірити його хід перед натягуванням?",
+      "en": "How do you route conventional cerclage wire around the pins at each patellar pole and check its course before tensioning?"
+    }
+  },
+  {
+    "id": "humeral-compression",
+    "kind": "fixation",
+    "guide": "distal-humeral-shaft",
+    "section": 7,
+    "anchor": "6/8 · Interfragmentary compression strategy",
+    "prompt": {
+      "uk": "Як довжина косої лінії перелому діяфіза плечової кістки впливає на вибір способу компресії?",
+      "en": "How does the length of an oblique humeral shaft fracture line affect the choice of compression technique?"
+    }
+  },
+  {
+    "id": "humeral-neutralisation",
+    "kind": "fixation",
+    "guide": "distal-humeral-shaft",
+    "section": 8,
+    "anchor": "7/8 · Posterolateral column fixation",
+    "prompt": {
+      "uk": "Як розташувати нейтралізаційну пластину відносно променевого нерва після фіксації дистальної третини діяфіза плечової кістки стягувальним ґвинтом?",
+      "en": "After independent lag fixation of a distal third humeral shaft fracture, where should the neutralisation plate lie relative to the radial nerve?"
+    }
+  },
+  {
+    "id": "philos-landmarks",
+    "kind": "fixation",
+    "guide": "proximal-humerus",
+    "section": 7,
+    "anchor": "6/8 · PHILOS plate positioning",
+    "prompt": {
+      "uk": "Як визначити положення пластини PHILOS відносно великого горбка та міжгорбкової борозни плечової кістки?",
+      "en": "How do you position a PHILOS plate relative to the greater tuberosity and bicipital groove?"
+    }
+  },
+  {
+    "id": "plateau-raft",
+    "kind": "fixation",
+    "guide": "lateral-tibial-plateau",
+    "section": 8,
+    "anchor": "7/8 · Buttress plate and subchondral screw raft",
+    "prompt": {
+      "uk": "За перелому бічного плато великогомілкової кістки з розколом і втисненням де встановити перший ґвинт і як розмістити субхондральний ряд?",
+      "en": "For a lateral tibial plateau split-depression fracture, where should the first buttress screw and the subchondral screw raft sit?"
+    }
+  },
+  {
+    "id": "olecranon-pin-path",
+    "kind": "fixation",
+    "guide": "olecranon",
+    "section": 7,
+    "anchor": "6/8 · Parallel K-wires with anterior cortical purchase",
+    "prompt": {
+      "uk": "Як провести дві паралельні спиці через перелом ліктьового відростка й перевірити положення кожної до заглиблення кінців?",
+      "en": "How do you pass two parallel K-wires across an olecranon fracture and check each wire before burying its end?"
+    }
+  },
+  {
+    "id": "olecranon-tensioning",
+    "kind": "fixation",
+    "guide": "olecranon",
+    "section": 8,
+    "anchor": "7/8 · Cerclage tensioning and pin burial",
+    "prompt": {
+      "uk": "Як одночасно натягнути обидва плеча дротяної петлі під час остеосинтезу ліктьового відростка, зберігши кісткову перемичку?",
+      "en": "How do you tension both sides of an olecranon cerclage construct simultaneously while protecting the bone bridge?"
+    }
+  },
+  {
+    "id": "sustentacular-screw",
+    "kind": "fixation",
+    "guide": "calcaneus",
+    "section": 7,
+    "anchor": "6/8 · Subchondral fixation into the sustentaculum",
+    "prompt": {
+      "uk": "Як скерувати стягувальний ґвинт під задньою суглобовою фасеткою п’яткової кістки й у яких проєкціях перевірити хід провідника?",
+      "en": "How should the lag screw beneath the posterior calcaneal facet be directed and which views verify the guide wire path?"
+    }
+  },
+  {
+    "id": "calcaneal-plate",
+    "kind": "fixation",
+    "guide": "calcaneus",
+    "section": 8,
+    "anchor": "7/8 · Heel width restoration and lateral plating",
+    "prompt": {
+      "uk": "Який шлях обрати для пластини через доступ над пазухою заплесна та які ділянки п’яткової кістки нею зафіксувати?",
+      "en": "Through a sinus tarsi approach, how should the plate pass and which regions of the calcaneus should it secure?"
+    }
+  },
+  {
+    "id": "bennett-transarticular",
+    "kind": "fixation",
+    "guide": "bennett",
+    "section": 6,
+    "anchor": "5/8 · Temporary transarticular fixation into the trapezium",
+    "prompt": {
+      "uk": "Яку траєкторію обрати для черезсуглобової спиці за перелому Беннетта й де зупинити її кінчик?",
+      "en": "What trajectory should a transarticular K-wire follow in a Bennett fracture and where should its tip stop?"
+    }
+  },
+  {
+    "id": "persistent-compression",
+    "kind": "pitfall",
+    "guide": "acute-compartment-syndrome",
+    "section": 9,
+    "anchor": "4/5 · Completeness of release and muscle viability",
+    "prompt": {
+      "uk": "Після фасціотомії гомілки пульс на стопі пальпується. Як перевірити повноту декомпресії кожного ложа?",
+      "en": "A foot pulse is palpable after leg fasciotomy. How do you check each compartment for residual compression?"
+    }
+  },
+  {
+    "id": "perfusion-on-flexion",
+    "kind": "pitfall",
+    "guide": "child-supracondylar-fracture",
+    "section": 6,
+    "anchor": "2/5 · Correction of posterior displacement and signs of interposition",
+    "prompt": {
+      "uk": "Під час репозиції надвиросткового перелому плечової кістки в дитини згинання ліктя погіршує кровопостачання кисти. Що робити негайно?",
+      "en": "During reduction of a child’s supracondylar humeral fracture, hand perfusion deteriorates with elbow flexion. What should you do immediately?"
+    }
+  },
+  {
+    "id": "changing-baumann-angle",
+    "kind": "pitfall",
+    "guide": "child-supracondylar-fracture",
+    "section": 7,
+    "anchor": "3/5 · Baumann angle, column continuity and rotational alignment",
+    "prompt": {
+      "uk": "Після репозиції надвиросткового перелому в дитини кут Баумана різниться на послідовних знимках. Що перевірити до проведення спиць?",
+      "en": "Baumann’s angle varies between images after reduction of a child’s supracondylar fracture. What should you check before pinning?"
+    }
+  },
+  {
+    "id": "clamp-malrotation",
+    "kind": "pitfall",
+    "guide": "ankle-fracture",
+    "section": 10,
+    "anchor": "6/6 · Syndesmotic stress testing after fixation",
+    "prompt": {
+      "uk": "Після накладання затискача на синдесмоз ширина суглобової вилки нормальна. Яке зміщення малогомілкової кістки можна пропустити?",
+      "en": "Mortise width is normal after syndesmotic clamping. What fibular displacement can still be missed?"
+    }
+  },
+  {
+    "id": "blocked-forearm-rotation",
+    "kind": "pitfall",
+    "guide": "distal-radius",
+    "section": 9,
+    "anchor": "5/5 · Distal radioulnar joint stability",
+    "prompt": {
+      "uk": "Після фіксації дистального відділу променевої кістки виник механічний блок ротації передпліччя. Що перевірити повторно?",
+      "en": "Forearm rotation is mechanically blocked after distal radius fixation. What should be reinspected?"
+    }
+  },
+  {
+    "id": "tibial-reamer-resistance",
+    "kind": "pitfall",
+    "guide": "tibial-rust",
+    "section": 8,
+    "anchor": "3/5 · Canal reaming and nail insertion",
+    "prompt": {
+      "uk": "Під час розсвердлювання каналу великогомілкової кістки різко зріс опір. Що перевірити перед наступним проходом?",
+      "en": "Resistance suddenly increases during tibial reaming. What should be checked before the next pass?"
+    }
+  },
+  {
+    "id": "shaver-window",
+    "kind": "pitfall",
+    "guide": "septic-joint",
+    "section": 10,
+    "anchor": "5/6 · Fibrin removal and selective synovectomy",
+    "prompt": {
+      "uk": "Під час артроскопічної санації коліна вікно шейвера зникло з поля зору. Якими мають бути наступні дії?",
+      "en": "During arthroscopic knee debridement, the shaver window disappears from view. What should you do next?"
+    }
+  },
+  {
+    "id": "posterior-knee-pocket",
+    "kind": "pitfall",
+    "guide": "septic-joint",
+    "section": 11,
+    "anchor": "6/6 · Posterior recesses and indications for repeat surgery",
+    "prompt": {
+      "uk": "Промивна рідина з коліна вже прозора. Чому цього недостатньо для завершення санації і коли оглянути задні відділи?",
+      "en": "Knee lavage effluent is clear. Why might source control still be incomplete and when should you assess the posterior compartments?"
+    }
+  },
+  {
+    "id": "engaged-humeral-head",
+    "kind": "pitfall",
+    "guide": "dislocations",
+    "section": 8,
+    "anchor": "4/6 · Disengagement and concentric reduction",
+    "prompt": {
+      "uk": "Під час відкритого вправлення заднього вивиху плеча ротація залишається заблокованою. Що може заважати вправленню й чим небезпечний довгий важіль?",
+      "en": "Rotation remains blocked during open reduction of a posterior shoulder dislocation. What can obstruct reduction and what injury could levering through the shaft cause?"
+    }
+  },
+  {
+    "id": "cervical-level",
+    "kind": "pitfall",
+    "guide": "spine",
+    "section": 7,
+    "anchor": "3/6 · Level and midline verification",
+    "prompt": {
+      "uk": "Плечі закривають потрібний шийний сеґмент на бічному знимку. Як уникнути дискектомії на хибному рівні?",
+      "en": "The shoulders obscure the intended cervical segment on the lateral view. How do you avoid wrong-level discectomy?"
+    }
+  },
+  {
+    "id": "cervical-distraction",
+    "kind": "pitfall",
+    "guide": "spine",
+    "section": 9,
+    "anchor": "5/6 · Endplate preparation and restoration of segmental height",
+    "prompt": {
+      "uk": "Після введення пробного міжтілового імплантата в шийному відділі розширилися щілини дуговідросткових суглобів. Що скоригувати й перевірити?",
+      "en": "The cervical facet joints distract after insertion of a trial interbody implant. What should you correct and reassess?"
+    }
+  },
+  {
+    "id": "patellar-tilt",
+    "kind": "pitfall",
+    "guide": "patella-transverse",
+    "section": 4,
+    "anchor": "3/8 · Reduction under articular control",
+    "prompt": {
+      "uk": "Затискач зблизив передні краї наколінка, але з боку суглоба щілина розкрилася. Як виправити репозицію до проведення спиць?",
+      "en": "Clamping closes the anterior patellar cortex but opens the fracture at the joint surface. How do you correct the reduction before pinning?"
+    }
+  },
+  {
+    "id": "patellar-asymmetry",
+    "kind": "pitfall",
+    "guide": "patella-transverse",
+    "section": 8,
+    "anchor": "7/8 · Dynamic assessment for gapping",
+    "prompt": {
+      "uk": "Після остеосинтезу наколінка під час згинання щілина розкривається з одного боку. Що перевірити й чим загрожує подальше натягування дроту?",
+      "en": "One side of a patellar fracture opens on flexion after fixation. What should you check and what can go wrong with further wire tightening?"
+    }
+  },
+  {
+    "id": "distal-humerus-template",
+    "kind": "pitfall",
+    "guide": "distal-humeral-shaft",
+    "section": 2,
+    "anchor": "1/8 · Distal bone stock and screw trajectories",
+    "prompt": {
+      "uk": "Як за шаблоном пластини для дистальної третини діяфіза плечової кістки виявити непридатні траєкторії ґвинтів до розрізу?",
+      "en": "When templating a distal third humeral shaft plate, how do you identify inadequate distal screw trajectories before incision?"
+    }
+  },
+  {
+    "id": "humeral-screw-penetration",
+    "kind": "pitfall",
+    "guide": "proximal-humerus",
+    "section": 8,
+    "anchor": "7/8 · Subchondral screws and dynamic fluoroscopy",
+    "prompt": {
+      "uk": "На одній проєкції неясно, чи виходить ґвинт за суглобову поверхню головки плечової кістки. Як перевірити це до закриття рани?",
+      "en": "One view leaves doubt about screw penetration through the humeral head. How do you check the tip before closure?"
+    }
+  },
+  {
+    "id": "plateau-resettling",
+    "kind": "pitfall",
+    "guide": "lateral-tibial-plateau",
+    "section": 7,
+    "anchor": "6/8 · Subchondral fixation and metaphyseal void",
+    "prompt": {
+      "uk": "Щойно вилучено імпактор, піднятий фраґмент плато великогомілкової кістки знову просів. Що виправити до заповнення кісткової порожнини?",
+      "en": "An elevated tibial plateau fragment settles again as the tamp is withdrawn. What should be corrected before filling the void?"
+    }
+  },
+  {
+    "id": "olecranon-bridge",
+    "kind": "pitfall",
+    "guide": "olecranon",
+    "section": 6,
+    "anchor": "5/8 · Transverse cerclage wire tunnel",
+    "prompt": {
+      "uk": "Під час свердління поперечного каналу для серкляжу ліктьового відростка тріснула задня кісткова перемичка. Як змінити фіксацію?",
+      "en": "The posterior bone bridge cracks during drilling of an olecranon cerclage tunnel. How should fixation be revised?"
+    }
+  },
+  {
+    "id": "olecranon-rotation-block",
+    "kind": "pitfall",
+    "guide": "olecranon",
+    "section": 9,
+    "anchor": "8/8 · Dynamic rotation assessment and closure",
+    "prompt": {
+      "uk": "Після остаточного заглиблення спиць у ліктьовий відросток виник блок ротації передпліччя. Як знайти й усунути перешкоду?",
+      "en": "Forearm rotation is blocked after final seating of the olecranon pins. How do you locate and relieve the obstruction?"
+    }
+  },
+  {
+    "id": "heel-axis",
+    "kind": "pitfall",
+    "guide": "calcaneus",
+    "section": 5,
+    "anchor": "4/8 · Varus correction and length restoration",
+    "prompt": {
+      "uk": "Після репозиції п’яткової кістки кут Белера відновлено. Яке зміщення горба ще можливе й у якій проєкції його шукати?",
+      "en": "Böhler’s angle is restored after calcaneal reduction. What residual tuberosity malalignment may remain and which view reveals it?"
+    }
+  },
+  {
+    "id": "thumb-web-space",
+    "kind": "pitfall",
+    "guide": "bennett",
+    "section": 7,
+    "anchor": "6/8 · Intermetacarpal stabilisation and assessment off traction",
+    "prompt": {
+      "uk": "Після проведення другої спиці за перелому Беннетта й припинення тяги великий палець утрачає відведення. Що перевірити й змінити?",
+      "en": "After the second wire is placed for a Bennett fracture, thumb abduction is lost on release of traction. What should you check and change?"
+    }
+  }
+]

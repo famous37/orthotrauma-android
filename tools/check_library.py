@@ -112,3 +112,35 @@ for row in rows:
     assert phrases and len(phrases) == len(set(phrases))
     assert all(s and s == s.strip() and len(s) <= 128 and '<' not in s and '://' not in s for s in phrases)
 print('Validated', sum(len(row['aliases']) for row in rows), 'search phrases for', len(rows), 'resources')
+
+# Questions are a small overlay on the existing offline articles. Detect stale
+# question/answer pairs before either platform consumes an edited library.
+topics = json.loads((root/'app/src/main/assets/learning/topics.json').read_text(encoding='utf-8'))
+articles = {a['id']: a for a in lib['articles']}
+kinds = {'fixation', 'anatomy', 'pitfall'}
+assert isinstance(topics, list) and {x['kind'] for x in topics} == kinds
+assert len(set(x['id'] for x in topics)) == len(topics)
+for lang in ('uk', 'en'):
+    assert len({x['prompt'][lang].casefold() for x in topics}) == len(topics)
+for topic in topics:
+    ident = topic['id']
+    assert set(topic) == {'kind', 'guide', 'section', 'id', 'prompt', 'anchor'}, ident
+    assert re.fullmatch('[a-z][a-z0-9-]{1,79}', ident), ident
+    guide = articles[topic['guide']]
+    n = topic['section']
+    assert type(n) is int and 0 <= n < len(guide['sections']), ident
+    section = guide['sections'][n]
+    assert topic['anchor'] == section['title']['en'], (ident, 'check the section after editing its guide')
+    assert set(topic['prompt']) == {'uk', 'en'}, ident
+    for lang in ('uk', 'en'):
+        prompt = topic['prompt'][lang]
+        assert prompt == prompt.strip() and prompt.endswith('?') and len(prompt) <= 350, ident
+        assert not re.search(r'https?://|[<>\x00-\x1f]', prompt), ident
+        assert bool(re.search('[А-Яа-яІіЇїЄєҐґ]', prompt)) == (lang == 'uk'), ident
+        assert section['body'][lang].strip(), ident
+    refs = section.get('evidence', [])
+    assert all(type(i) is int and 0 <= i < len(guide['sources']) for i in refs), ident
+    assert guide['sources'], ident
+for article in articles.values():
+    assert len(set(p['section'] for p in article['pivot'])) == len(article['pivot']), article['id']
+print('Validated', len(topics), 'bilingual recall questions and their article sections')
