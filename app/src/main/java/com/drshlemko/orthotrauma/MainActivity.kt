@@ -1532,6 +1532,7 @@ private val sections=listOf(
     }
     item { AccessSettings(lang=="uk") }
     item { HomeSettings(lang) }
+    item { OrthoCard { ChangeLog(lang); ReportError(lang) } }
     item {
      var showVersion by rememberSaveable { mutableStateOf(false) }
      OrthoCard {

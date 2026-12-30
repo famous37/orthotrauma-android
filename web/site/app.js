@@ -1759,9 +1759,32 @@ function article(m,id,fromDuty=false){
   }
   text.append(source);
  }
+ text.append(errorReport(a));
  for(const img of text.querySelectorAll('[data-image]'))img.dataset.guide=id;
  append(m,toolbar,text);
  toolbar.updatePart=readerControls(toolbar,text,a);
+}
+
+// Only a static catalogue slug may leave the page. No case, URL, search, text or attachments.
+function errorReport(article){
+ const address='drvasylshlemko@gmail.com';
+ const slug=article&&articles.includes(article)&&/^[a-z0-9-]+$/.test(article.id)?article.id:'';
+ const subject='OrthoTrauma · '+t('Помилка','Issue')+(slug?' · '+slug:'');
+ const draft='mailto:'+address+'?subject='+encodeURIComponent(subject);
+ return append(h('details',null,'error-report'),
+  h('summary',t('Повідомити про помилку','Report an error')),
+  h('p',t('Опишіть помилку без даних пацієнта. Лист відкриється в поштовій програмі. Надсилання підтверджуєте ви.',
+   'Describe the issue without patient information. A draft opens in your email app. You decide whether to send it.')),
+  link(t('Відкрити чернетку','Open email draft'),draft),
+  h('span',address,'muted'));
+}
+
+function changeLog(){
+ const items=h('ul');
+ for(const entry of globalThis.orthoChanges||[])items.append(h('li',l(entry)));
+ return append(h('details',null,'change-log'),
+  h('summary',t('Журнал змін','Change log')),
+  h('strong',t('Підготовка до внутрішнього тестування','Preparing for internal testing')),items);
 }
 
 // Clinical entries remain in this tab's memory, never in hashes or storage.
@@ -2829,7 +2852,7 @@ function settings(m){
   append(h('details'),h('summary',t('Як встановити','Installation')),h('p',t('Встановлення: у меню браузера оберіть «Додати на головний екран» або «Встановити застосунок», якщо доступно.','Installation: choose Add to Home Screen or Install App in your browser menu, when available.'))),
   append(h('details'),h('summary',t('Зберігання даних','Data storage')),h('p',t('Налаштування й закладки зберігаються на пристрої. Браузер може кешувати застосунок, калькулятори та статті для роботи без мережі. Дані обчислень і порівняння RUST існують тільки в пам’яті відкритого модуля. Нейроваскулярні огляди зберігаються лише в пам’яті цієї вкладки до очищення або перезавантаження. Відповіді в атласі очищаються при виході з класифікації. Пошук на пристрої працює локально. Кнопка пошуку на drshlemko.com надсилає запит на сайт. Не вводьте ідентифікаційних даних пацієнтів. Зовнішні сайти мають власні політики.','Settings and bookmarks are stored on this device. The browser may cache the app, calculators and articles for offline use. Calculations and RUST comparisons stay in memory only while the tool is open. Neurovascular findings stay in memory in this tab until reset or reload. Atlas answers clear when you leave a classification. Local search runs on the device. Selecting Search drshlemko.com sends your query to the website. Do not enter patient identifiers. External sites have their own policies.'))),
   append(link(t('Політика конфіденційності Android','Android privacy policy'),repo+'/blob/editorial/1.3-illustrated-guides/PRIVACY_POLICY.md','privacy-link'),image('ic_external')),
-  clear);
+  changeLog(),errorReport(),clear);
  append(m,
   append(card(),legend,choices),
   append(card(),append(h('h2'),t('Розмір тексту','Text size'),percent),scale,

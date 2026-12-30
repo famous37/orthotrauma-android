@@ -899,6 +899,12 @@ article[data-guide]{counter-reset:guide-ref}
  color:var(--text);background:var(--tint);font-size:.95rem;line-height:1.45}
 .guide-review strong{color:var(--accent);font-size:.9rem}
 .guide-review .muted{font-size:.9rem}
+.error-report,.change-log{border-top:1px solid var(--card-edge);overflow-wrap:anywhere}
+.error-report summary,.change-log summary{padding:12px 0;min-height:var(--target)}
+.error-report a{display:flex;align-items:center;min-height:var(--target);text-underline-offset:3px}
+.error-report span{display:block;user-select:all;padding-bottom:12px}
+.change-log ul{padding-inline-start:1.25em;margin-block:10px 14px}
+.change-log li+li{margin-top:8px}
 .reader-tools+article .guide-jumps .button{display:flex;align-items:center;gap:8px;padding:11px 12px;border-radius:12px}
 .guide-jumps .glyph{flex:none;width:19px;height:19px}
 article[data-guide] .related-tools a{min-width:0;overflow-wrap:anywhere;text-align:start}

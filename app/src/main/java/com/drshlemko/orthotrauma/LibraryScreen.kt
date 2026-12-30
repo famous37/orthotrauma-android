@@ -948,6 +948,7 @@ internal fun OfflineReader(
                         Text(review.basis.get(lang), style = type.bodySmall, color = colors.onSurfaceVariant)
                     }
                 }
+                if (source == guide.sources.lastOrNull()) ReportError(lang, entry)
             }
         }
         CompactActions(compactActions, insets, bars, edge, leading = {

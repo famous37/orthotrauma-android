@@ -1,0 +1,34 @@
+[
+  {
+    "uk": "Чергування об’єднує контрольні списки, повторні нейросудинні огляди й таймери.",
+    "en": "On call brings checklists, repeat neurovascular examinations and timers together."
+  },
+  {
+    "uk": "В Android з’явилися вкладки браузера, завантаження й оновлення сторінки потягом донизу.",
+    "en": "The Android browser now supports tabs, downloads and pull to refresh."
+  },
+  {
+    "uk": "Атлас містить клінічні випадки й позначки. На знимках можна вимірювати кути й відстані після калібрування.",
+    "en": "The atlas includes cases and annotations. Measure angles and calibrated distances on images."
+  },
+  {
+    "uk": "Додано шкали травми, зрощення та інфекції. Уточнено відображення ІМТ поблизу меж категорій.",
+    "en": "New tools cover trauma, union and infection. BMI displays now distinguish values just below category thresholds."
+  },
+  {
+    "uk": "Картки ліків враховують введені алергії, дублювання й окремі взаємодії. Додано перевірки інфузій та функції нирок.",
+    "en": "Drug cards check recorded allergies, duplication and selected interactions. New checks cover infusions and renal function."
+  },
+  {
+    "uk": "Медичні документи можна редагувати й зберігати у форматах TXT, DOCX і PDF.",
+    "en": "Edit clinical documents and save them as TXT, DOCX or PDF."
+  },
+  {
+    "uk": "Пошук поєднує статті, книжки й автономні словники. Можна налаштувати головний екран і повернутися до місця читання.",
+    "en": "Search across articles, books and offline dictionaries. Personalise the home screen and resume reading where you left off."
+  },
+  {
+    "uk": "Навчальні картки підтримують повторення з інтервалами. У першоджерелах статей видно дату й предмет звірки.",
+    "en": "Learning cards support spaced repetition. Article references show which topic was checked and when."
+  }
+]

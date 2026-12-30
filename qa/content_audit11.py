@@ -12,7 +12,7 @@ NUM = r'[0-9]+(?:[.,][0-9]+)?'
 SYMBOL = r'[<>≤≥]'
 HOST = r'(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}'
 EXPECTED = {
-    'atlas.json':528, 'connections/catalog.json':68, 'connections/manifest.json':3,
+    'atlas.json':528, 'changes.json':8, 'connections/catalog.json':68, 'connections/manifest.json':3,
     'connections/packs/lower.json':55, 'connections/packs/trauma.json':55,
     'connections/packs/upper.json':55, 'duty_checklists.json':72,
     'learning/topics.json':60, 'library.json':1988, 'radiology/normal.json':48,
