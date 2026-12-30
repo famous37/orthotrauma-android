@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "packs": [
+    {
+      "id": "trauma",
+      "uk": "Травма й невідкладні стани",
+      "en": "Trauma and emergencies",
+      "version": 1,
+      "count": 55,
+      "bytes": 15011,
+      "sha256": "b4481068c0ac173f464ba6be3fa9bb4859e22b37aee38a7f706134b1bd1f18e4"
+    },
+    {
+      "id": "upper",
+      "uk": "Верхня кінцівка",
+      "en": "Upper limb",
+      "version": 1,
+      "count": 55,
+      "bytes": 15600,
+      "sha256": "ae7f0706a8712f8ad0b66e7193acae9eba8257fe35aabf9f7f36e17f2234ecd8"
+    },
+    {
+      "id": "lower",
+      "uk": "Нижня кінцівка",
+      "en": "Lower limb",
+      "version": 1,
+      "count": 55,
+      "bytes": 16137,
+      "sha256": "e691eea95fdf4a8d6eb23ec26eb0ef4f405abe9d03f2777613e9fe23f39801e1"
+    }
+  ]
+}

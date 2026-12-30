@@ -1112,3 +1112,23 @@ main .cx-link.row small{display:block;font-size:.87rem;line-height:1.45;margin-t
 article .cx-more .muted{font-size:.88rem;line-height:1.4;margin:0 0 10px}
 main .cx-more .cx-link.row{border-top:1px solid var(--card-edge)}
 @media (hover:hover){.cx-local a:hover,main .cx-link.row:hover strong{text-decoration:underline;color:var(--accent)}}
+
+.cx-manager,.cx-term{background:var(--surface);border:1px solid var(--card-edge);padding:0 14px;
+ border-radius:var(--radius);min-width:0;overflow-wrap:anywhere}
+.cx-manager{margin-top:12px;background:var(--tint)}
+.cx-manager>summary,.cx-term>summary{display:flex;align-items:center;justify-content:space-between;
+ min-height:52px;gap:10px;padding-block:12px;list-style:none;cursor:pointer;line-height:1.35}
+.cx-manager>summary{color:var(--accent);font-weight:650}
+.cx-manager .cx-badge{margin-left:auto}
+.cx-manager>summary::-webkit-details-marker,.cx-term>summary::-webkit-details-marker{display:none}
+.cx-manager>summary .glyph,.cx-term>summary .glyph{width:16px;height:16px;flex:none;transform:rotate(90deg);color:var(--accent)}
+:is(.cx-manager,.cx-term)[open]>summary .glyph{transform:rotate(270deg)}
+.cx-pack,.cx-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.cx-pack{padding:14px 0;border-top:1px solid var(--card-edge);justify-content:space-between}
+.cx-pack strong,.cx-term strong{font-size:1rem;line-height:1.4;font-weight:620}
+.cx-pack small,.cx-term small,.cx-manager p,.cx-term p,.cx-actions span{
+ display:block;margin:4px 0 0;font-size:.88rem;line-height:1.42;color:var(--muted)}
+.cx-manager p,.cx-term p{margin:0 0 12px}
+.cx-actions button{min-height:48px;max-width:100%;font-size:.91rem;padding:8px 14px;white-space:normal}
+.cx-pack .cx-pack-error{color:var(--text);font-weight:600;width:100%;margin:0}
+@media(max-width:480px){.cx-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}

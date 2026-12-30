@@ -1,0 +1,641 @@
+{
+  "schema": 1,
+  "id": "trauma",
+  "version": 1,
+  "terms": [
+    {
+      "uk": "Ангіоемболізація",
+      "en": "Angioembolisation",
+      "aka": [
+        "angioembolization",
+        "ангіографічна емболізація"
+      ],
+      "guides": [
+        "pelvis"
+      ]
+    },
+    {
+      "uk": "Біль під час пасивного розтягнення",
+      "en": "Pain on passive stretch",
+      "aka": [
+        "passive stretch pain",
+        "біль при пасивному розтягненні"
+      ],
+      "guides": [
+        "acute-compartment-syndrome"
+      ]
+    },
+    {
+      "uk": "Біоплівка",
+      "en": "Biofilm",
+      "aka": [
+        "біологічна плівка",
+        "bacterial biofilm"
+      ],
+      "guides": [
+        "fri"
+      ]
+    },
+    {
+      "uk": "Відкритий перелом",
+      "en": "Open fracture",
+      "aka": [
+        "compound fracture",
+        "відкриті переломи"
+      ],
+      "guides": [
+        "open-fracture"
+      ]
+    },
+    {
+      "uk": "Внутрішньофутлярний тиск",
+      "en": "Intracompartmental pressure",
+      "aka": [
+        "compartment pressure",
+        "внутрішньофасціальний тиск"
+      ],
+      "guides": [
+        "acute-compartment-syndrome"
+      ]
+    },
+    {
+      "uk": "Геморагічний шок",
+      "en": "Haemorrhagic shock",
+      "aka": [
+        "hemorrhagic shock",
+        "шок унаслідок крововтрати"
+      ],
+      "guides": [
+        "polytrauma",
+        "pelvis"
+      ]
+    },
+    {
+      "uk": "Геморагічні пухирі",
+      "en": "Haemorrhagic bullae",
+      "aka": [
+        "hemorrhagic bullae",
+        "кров’янисті пухирі"
+      ],
+      "guides": [
+        "nsti"
+      ]
+    },
+    {
+      "uk": "Гіперкаліємія",
+      "en": "Hyperkalaemia",
+      "aka": [
+        "hyperkalemia",
+        "підвищений рівень калію в крові"
+      ],
+      "guides": [
+        "crush"
+      ]
+    },
+    {
+      "uk": "Глибоке заднє ложе гомілки",
+      "en": "Deep posterior compartment of the leg",
+      "aka": [
+        "deep posterior compartment",
+        "глибокий задній футляр"
+      ],
+      "guides": [
+        "acute-compartment-syndrome"
+      ]
+    },
+    {
+      "uk": "Гостре ушкодження нирок",
+      "en": "Acute kidney injury",
+      "aka": [
+        "AKI",
+        "ГУН",
+        "гостре ураження нирок"
+      ],
+      "guides": [
+        "crush"
+      ]
+    },
+    {
+      "uk": "Гострий компартмент-синдром",
+      "en": "Acute compartment syndrome",
+      "aka": [
+        "ACS",
+        "гострий футлярний синдром",
+        "компартмент синдром"
+      ],
+      "guides": [
+        "acute-compartment-syndrome",
+        "crush",
+        "lateral-tibial-plateau"
+      ]
+    },
+    {
+      "uk": "Дебридмент, антибіотики та збереження імплантата",
+      "en": "Debridement, antibiotics and implant retention",
+      "aka": [
+        "DAIR",
+        "санація зі збереженням імплантата"
+      ],
+      "guides": [
+        "fri"
+      ]
+    },
+    {
+      "uk": "Забір глибоких тканинних проб",
+      "en": "Deep tissue sampling",
+      "aka": [
+        "глибокі тканинні зразки",
+        "deep tissue specimens"
+      ],
+      "guides": [
+        "fri"
+      ]
+    },
+    {
+      "uk": "Забруднення рани",
+      "en": "Wound contamination",
+      "aka": [
+        "забруднена рана",
+        "contaminated wound"
+      ],
+      "guides": [
+        "open-fracture"
+      ]
+    },
+    {
+      "uk": "Заочеревинна кровотеча",
+      "en": "Retroperitoneal haemorrhage",
+      "aka": [
+        "retroperitoneal hemorrhage",
+        "ретроперитонеальна кровотеча"
+      ],
+      "guides": [
+        "pelvis"
+      ]
+    },
+    {
+      "uk": "Збереження крижових функцій",
+      "en": "Sacral sparing",
+      "aka": [
+        "крижове збереження",
+        "збереження функцій S4–S5"
+      ],
+      "guides": [
+        "spine"
+      ]
+    },
+    {
+      "uk": "Зовнішня фіксація",
+      "en": "External fixation",
+      "aka": [
+        "external fixator",
+        "апарат зовнішньої фіксації",
+        "АЗФ"
+      ],
+      "guides": [
+        "open-fracture",
+        "pelvis",
+        "lateral-tibial-plateau"
+      ]
+    },
+    {
+      "uk": "Інфекція, пов’язана з переломом",
+      "en": "Fracture-related infection",
+      "aka": [
+        "FRI",
+        "інфекція при переломі"
+      ],
+      "guides": [
+        "fri"
+      ]
+    },
+    {
+      "uk": "Інфіковане незрощення",
+      "en": "Infected non-union",
+      "aka": [
+        "infected nonunion",
+        "септичне незрощення"
+      ],
+      "guides": [
+        "fri"
+      ]
+    },
+    {
+      "uk": "Ішемія кінцівки",
+      "en": "Limb ischaemia",
+      "aka": [
+        "limb ischemia",
+        "ішемія кінцівок"
+      ],
+      "guides": [
+        "limb-arterial-injury",
+        "child-supracondylar-fracture"
+      ]
+    },
+    {
+      "uk": "Кісточково-плечовий індекс",
+      "en": "Ankle–brachial index",
+      "aka": [
+        "ABI",
+        "ABPI",
+        "ankle brachial pressure index",
+        "КПІ"
+      ],
+      "guides": [
+        "limb-arterial-injury",
+        "dislocations"
+      ]
+    },
+    {
+      "uk": "Компресія спинного мозку",
+      "en": "Spinal cord compression",
+      "aka": [
+        "cord compression",
+        "стиснення спинного мозку"
+      ],
+      "guides": [
+        "spine"
+      ]
+    },
+    {
+      "uk": "Кровоспинний турнікет",
+      "en": "Haemostatic tourniquet",
+      "aka": [
+        "tourniquet",
+        "hemostatic tourniquet",
+        "кровоспинний джгут"
+      ],
+      "guides": [
+        "limb-arterial-injury",
+        "polytrauma",
+        "amputation"
+      ]
+    },
+    {
+      "uk": "КТ-ангіографія",
+      "en": "CT angiography",
+      "aka": [
+        "CTA",
+        "комп’ютерно-томографічна ангіографія",
+        "computed tomography angiography"
+      ],
+      "guides": [
+        "limb-arterial-injury"
+      ]
+    },
+    {
+      "uk": "Масивна кровотеча",
+      "en": "Massive haemorrhage",
+      "aka": [
+        "massive hemorrhage",
+        "масивна крововтрата"
+      ],
+      "guides": [
+        "polytrauma",
+        "pelvis"
+      ]
+    },
+    {
+      "uk": "Масивна трансфузія",
+      "en": "Massive transfusion",
+      "aka": [
+        "масивне переливання крові",
+        "massive blood transfusion"
+      ],
+      "guides": [
+        "polytrauma"
+      ]
+    },
+    {
+      "uk": "Неврологічний рівень травми",
+      "en": "Neurological level of injury",
+      "aka": [
+        "NLI",
+        "неврологічний рівень ушкодження"
+      ],
+      "guides": [
+        "spine"
+      ]
+    },
+    {
+      "uk": "Нейрогенний шок",
+      "en": "Neurogenic shock",
+      "aka": [
+        "неврогенний шок",
+        "шок нейрогенного походження"
+      ],
+      "guides": [
+        "spine"
+      ]
+    },
+    {
+      "uk": "Некротизувальна інфекція м’яких тканин",
+      "en": "Necrotising soft tissue infection",
+      "aka": [
+        "NSTI",
+        "necrotizing soft tissue infection",
+        "некротизуюча інфекція м’яких тканин"
+      ],
+      "guides": [
+        "nsti"
+      ]
+    },
+    {
+      "uk": "Некротизувальний фасціїт",
+      "en": "Necrotising fasciitis",
+      "aka": [
+        "necrotizing fasciitis",
+        "некротизуючий фасціїт"
+      ],
+      "guides": [
+        "nsti"
+      ]
+    },
+    {
+      "uk": "Нориця",
+      "en": "Sinus tract",
+      "aka": [
+        "свищ",
+        "draining sinus"
+      ],
+      "guides": [
+        "fri"
+      ]
+    },
+    {
+      "uk": "Передочеревинна тампонада таза",
+      "en": "Preperitoneal pelvic packing",
+      "aka": [
+        "PPP",
+        "pre-peritoneal pelvic packing",
+        "передочеревинна тампонада тазу"
+      ],
+      "guides": [
+        "pelvis"
+      ]
+    },
+    {
+      "uk": "Перфузійний ґрадієнт",
+      "en": "Delta pressure",
+      "aka": [
+        "ΔP",
+        "delta P",
+        "різниця тисків ΔP"
+      ],
+      "guides": [
+        "acute-compartment-syndrome"
+      ]
+    },
+    {
+      "uk": "Підколінна артерія",
+      "en": "Popliteal artery",
+      "aka": [
+        "a. poplitea",
+        "arteria poplitea"
+      ],
+      "guides": [
+        "limb-arterial-injury",
+        "dislocations"
+      ]
+    },
+    {
+      "uk": "Післятравматичний остеомієліт",
+      "en": "Post-traumatic osteomyelitis",
+      "aka": [
+        "posttraumatic osteomyelitis",
+        "посттравматичний остеомієліт"
+      ],
+      "guides": [
+        "fri"
+      ]
+    },
+    {
+      "uk": "Пневмоторакс",
+      "en": "Pneumothorax",
+      "aka": [
+        "PTX",
+        "повітря у плевральній порожнині"
+      ],
+      "guides": [
+        "polytrauma"
+      ]
+    },
+    {
+      "uk": "Політравма",
+      "en": "Polytrauma",
+      "aka": [
+        "множинна травма",
+        "multiple trauma"
+      ],
+      "guides": [
+        "polytrauma"
+      ]
+    },
+    {
+      "uk": "Прихована кровотеча",
+      "en": "Occult bleeding",
+      "aka": [
+        "concealed haemorrhage",
+        "прихована крововтрата"
+      ],
+      "guides": [
+        "polytrauma",
+        "pelvis"
+      ]
+    },
+    {
+      "uk": "Профілактика правця",
+      "en": "Tetanus prophylaxis",
+      "aka": [
+        "tetanus prevention",
+        "протиправцева профілактика"
+      ],
+      "guides": [
+        "open-fracture"
+      ]
+    },
+    {
+      "uk": "Пункція суглоба",
+      "en": "Joint aspiration",
+      "aka": [
+        "arthrocentesis",
+        "артроцентез"
+      ],
+      "guides": [
+        "septic-joint"
+      ]
+    },
+    {
+      "uk": "Рабдоміоліз",
+      "en": "Rhabdomyolysis",
+      "aka": [
+        "rhabdo",
+        "розпад скелетних м’язів"
+      ],
+      "guides": [
+        "crush"
+      ]
+    },
+    {
+      "uk": "Реваскуляризація кінцівки",
+      "en": "Limb revascularisation",
+      "aka": [
+        "limb revascularization",
+        "відновлення кровоплину в кінцівці"
+      ],
+      "guides": [
+        "limb-arterial-injury",
+        "amputation"
+      ]
+    },
+    {
+      "uk": "Реплантація пальця",
+      "en": "Digit replantation",
+      "aka": [
+        "finger replantation",
+        "реплантація пальця кисти"
+      ],
+      "guides": [
+        "amputation"
+      ]
+    },
+    {
+      "uk": "Септичний артрит нативного суглоба",
+      "en": "Septic arthritis of a native joint",
+      "aka": [
+        "SANJO",
+        "септичний артрит",
+        "septic arthritis"
+      ],
+      "guides": [
+        "septic-joint"
+      ]
+    },
+    {
+      "uk": "Синдром тривалого стиснення",
+      "en": "Crush syndrome",
+      "aka": [
+        "краш-синдром",
+        "синдром розчавлення"
+      ],
+      "guides": [
+        "crush"
+      ]
+    },
+    {
+      "uk": "Синовіяльна рідина",
+      "en": "Synovial fluid",
+      "aka": [
+        "синовіальна рідина",
+        "суглобова рідина",
+        "joint fluid"
+      ],
+      "guides": [
+        "septic-joint"
+      ]
+    },
+    {
+      "uk": "Тазовий бандаж",
+      "en": "Pelvic binder",
+      "aka": [
+        "тазовий пояс",
+        "pelvic compression device"
+      ],
+      "guides": [
+        "pelvis"
+      ]
+    },
+    {
+      "uk": "Тепла ішемія",
+      "en": "Warm ischaemia",
+      "aka": [
+        "warm ischemia",
+        "час теплої ішемії"
+      ],
+      "guides": [
+        "amputation"
+      ]
+    },
+    {
+      "uk": "Травма спинного мозку",
+      "en": "Spinal cord injury",
+      "aka": [
+        "SCI",
+        "ушкодження спинного мозку"
+      ],
+      "guides": [
+        "spine"
+      ]
+    },
+    {
+      "uk": "Травматична ампутація",
+      "en": "Traumatic amputation",
+      "aka": [
+        "ампутація внаслідок травми",
+        "traumatic limb loss"
+      ],
+      "guides": [
+        "amputation"
+      ]
+    },
+    {
+      "uk": "Укриття дефекту м’якими тканинами",
+      "en": "Soft tissue coverage",
+      "aka": [
+        "soft tissue cover",
+        "м’якотканинне укриття"
+      ],
+      "guides": [
+        "open-fracture"
+      ]
+    },
+    {
+      "uk": "Ушкодження тазового кільця",
+      "en": "Pelvic ring injury",
+      "aka": [
+        "pelvic ring disruption",
+        "травма тазового кільця"
+      ],
+      "guides": [
+        "pelvis"
+      ]
+    },
+    {
+      "uk": "Фасціотомія",
+      "en": "Fasciotomy",
+      "aka": [
+        "декомпресійна фасціотомія",
+        "decompressive fasciotomy"
+      ],
+      "guides": [
+        "acute-compartment-syndrome",
+        "limb-arterial-injury"
+      ]
+    },
+    {
+      "uk": "Хірургічна обробка рани",
+      "en": "Wound debridement",
+      "aka": [
+        "дебридмент",
+        "дебридемент",
+        "surgical débridement"
+      ],
+      "guides": [
+        "open-fracture",
+        "fri",
+        "nsti"
+      ]
+    },
+    {
+      "uk": "Холодова ішемія",
+      "en": "Cold ischaemia",
+      "aka": [
+        "cold ischemia",
+        "холодна ішемія"
+      ],
+      "guides": [
+        "amputation"
+      ]
+    }
+  ]
+}

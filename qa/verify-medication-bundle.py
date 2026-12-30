@@ -12,6 +12,7 @@ assets = root / 'app/src/main/assets'
 res = root / 'app/src/main/res'
 web = root / 'web'
 path.insert(0, str(web))
+from dictionaries import dictionaries
 from guide_art import guide_art, study_art, ui_icons, procedure_art
 
 target = Path(argv[1]) if len(argv) > 1 else web / 'OrthoTrauma-1.3.0-offline.html'
@@ -35,6 +36,7 @@ def matched(source):
     assert html.count(escaped) == 1, f'Missing, modified or duplicate asset {source.name}'
     return html.index(escaped)
 
+assert unpack('Dictionaries') == dictionaries()
 assert unpack('Connections') == json.loads((assets/'connections/catalog.json').read_text(encoding='utf-8'))
 for name in ['Library', 'Shortcuts', 'Atlas']:
     obj = json.loads((assets / (name.lower() + '.json')).read_text(encoding='utf-8'))

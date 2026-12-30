@@ -1,0 +1,625 @@
+{
+  "schema": 1,
+  "id": "lower",
+  "version": 1,
+  "terms": [
+    {
+      "uk": "Бічна стінка проксимального відділу стегнової кістки",
+      "en": "Lateral wall of the proximal femur",
+      "aka": [
+        "lateral femoral wall",
+        "латеральна стінка стегнової кістки"
+      ],
+      "guides": [
+        "trochanteric-fracture"
+      ]
+    },
+    {
+      "uk": "Варус заднього відділу стопи",
+      "en": "Hindfoot varus",
+      "aka": [
+        "rearfoot varus",
+        "варусне відхилення п’яти"
+      ],
+      "guides": [
+        "calcaneus"
+      ]
+    },
+    {
+      "uk": "Вивих гомілки",
+      "en": "Knee dislocation",
+      "aka": [
+        "tibiofemoral dislocation",
+        "вивих у колінному суглобі"
+      ],
+      "guides": [
+        "dislocations",
+        "limb-arterial-injury"
+      ]
+    },
+    {
+      "uk": "Вилка надп’ятково-гомілкового суглоба",
+      "en": "Ankle mortise",
+      "aka": [
+        "вилка гомілковостопного суглоба",
+        "talocrural mortise"
+      ],
+      "guides": [
+        "ankle-fracture"
+      ]
+    },
+    {
+      "uk": "Внутрішньокапсульний перелом стегнової кістки",
+      "en": "Intracapsular hip fracture",
+      "aka": [
+        "intracapsular fracture of the femoral neck",
+        "внутрішньокапсульний перелом шийки стегна"
+      ],
+      "guides": [
+        "femoral-neck"
+      ]
+    },
+    {
+      "uk": "Геміартропластика кульшового суглоба",
+      "en": "Hip hemiarthroplasty",
+      "aka": [
+        "hemiarthroplasty of the hip",
+        "часткове ендопротезування кульшового суглоба"
+      ],
+      "guides": [
+        "femoral-neck"
+      ]
+    },
+    {
+      "uk": "Горбок Жерді",
+      "en": "Gerdy’s tubercle",
+      "aka": [
+        "Gerdy tubercle",
+        "горбок Ґерді"
+      ],
+      "guides": [
+        "lateral-tibial-plateau"
+      ]
+    },
+    {
+      "uk": "Дельтоподібна зв’язка",
+      "en": "Deltoid ligament",
+      "aka": [
+        "medial collateral ligament of the ankle",
+        "ligamentum deltoideum"
+      ],
+      "guides": [
+        "ankle-fracture"
+      ]
+    },
+    {
+      "uk": "Дефіцит активного розгинання коліна",
+      "en": "Knee extensor lag",
+      "aka": [
+        "active extension lag",
+        "розгинальний дефіцит коліна"
+      ],
+      "guides": [
+        "patella-transverse"
+      ]
+    },
+    {
+      "uk": "Динамічний стегновий ґвинт",
+      "en": "Dynamic hip screw",
+      "aka": [
+        "DHS",
+        "SHS",
+        "sliding hip screw",
+        "ковзний стегновий гвинт"
+      ],
+      "guides": [
+        "trochanteric-fracture"
+      ]
+    },
+    {
+      "uk": "Дистальний міжгомілковий синдесмоз",
+      "en": "Distal tibiofibular syndesmosis",
+      "aka": [
+        "ankle syndesmosis",
+        "дистальний велико-малогомілковий синдесмоз"
+      ],
+      "guides": [
+        "ankle-fracture"
+      ]
+    },
+    {
+      "uk": "Діяфіз великогомілкової кістки",
+      "en": "Tibial shaft",
+      "aka": [
+        "tibial diaphysis",
+        "діафіз великогомілкової кістки"
+      ],
+      "guides": [
+        "tibial-rust"
+      ]
+    },
+    {
+      "uk": "Доступ через пазуху заплесна",
+      "en": "Sinus tarsi approach",
+      "aka": [
+        "STA",
+        "доступ через пазуху передплесна"
+      ],
+      "guides": [
+        "calcaneus"
+      ]
+    },
+    {
+      "uk": "Задній вивих стегна",
+      "en": "Posterior hip dislocation",
+      "aka": [
+        "posterior dislocation of the hip",
+        "задній вивих стегнової кістки"
+      ],
+      "guides": [
+        "dislocations"
+      ]
+    },
+    {
+      "uk": "Задній нахил головки стегнової кістки",
+      "en": "Posterior tilt of the femoral head",
+      "aka": [
+        "femoral head posterior tilt",
+        "задній нахил головки стегна"
+      ],
+      "guides": [
+        "femoral-neck"
+      ]
+    },
+    {
+      "uk": "Задня кісточка",
+      "en": "Posterior malleolus",
+      "aka": [
+        "posterior tibial malleolus",
+        "задня кісточка великогомілкової кістки"
+      ],
+      "guides": [
+        "ankle-fracture"
+      ]
+    },
+    {
+      "uk": "Задня суглобова фасетка п’яткової кістки",
+      "en": "Posterior facet of the calcaneus",
+      "aka": [
+        "posterior calcaneal facet",
+        "задня надп’яткова суглобова поверхня"
+      ],
+      "guides": [
+        "calcaneus"
+      ]
+    },
+    {
+      "uk": "Защемлення меніска",
+      "en": "Meniscal entrapment",
+      "aka": [
+        "trapped meniscus",
+        "інтерпозиція меніска"
+      ],
+      "guides": [
+        "lateral-tibial-plateau"
+      ]
+    },
+    {
+      "uk": "Зміщення надп’яткової кістки",
+      "en": "Talar shift",
+      "aka": [
+        "talar displacement",
+        "зсув таранної кістки"
+      ],
+      "guides": [
+        "ankle-fracture"
+      ]
+    },
+    {
+      "uk": "Інтрамедулярний остеосинтез великогомілкової кістки",
+      "en": "Tibial intramedullary nailing",
+      "aka": [
+        "tibial IMN",
+        "інтрамедулярна фіксація великогомілкової кістки"
+      ],
+      "guides": [
+        "tibial-rust"
+      ]
+    },
+    {
+      "uk": "Канюльований ґвинт",
+      "en": "Cannulated screw",
+      "aka": [
+        "cannulated bone screw"
+      ],
+      "guides": [
+        "femoral-neck"
+      ]
+    },
+    {
+      "uk": "Кістковий мозоль",
+      "en": "Fracture callus",
+      "aka": [
+        "bony callus",
+        "callus formation"
+      ],
+      "guides": [
+        "tibial-rust"
+      ]
+    },
+    {
+      "uk": "Кортикальний місток",
+      "en": "Cortical bridging",
+      "aka": [
+        "bridging cortex",
+        "кортикальне перекриття лінії перелому"
+      ],
+      "guides": [
+        "tibial-rust"
+      ]
+    },
+    {
+      "uk": "Кут Белера",
+      "en": "Böhler angle",
+      "aka": [
+        "Boehler’s angle",
+        "Bohler angle",
+        "кут Бьолера"
+      ],
+      "guides": [
+        "calcaneus"
+      ]
+    },
+    {
+      "uk": "Литковий нерв",
+      "en": "Sural nerve",
+      "aka": [
+        "n. suralis",
+        "nervus suralis"
+      ],
+      "guides": [
+        "ankle-fracture",
+        "calcaneus"
+      ]
+    },
+    {
+      "uk": "Меніскокапсульний шов",
+      "en": "Meniscocapsular repair",
+      "aka": [
+        "meniscocapsular suture",
+        "меніско-капсулярний шов"
+      ],
+      "guides": [
+        "lateral-tibial-plateau"
+      ]
+    },
+    {
+      "uk": "Міжвертлюговий перелом стегнової кістки",
+      "en": "Intertrochanteric femoral fracture",
+      "aka": [
+        "intertrochanteric hip fracture",
+        "міжвертлюговий перелом стегна"
+      ],
+      "guides": [
+        "trochanteric-fracture"
+      ]
+    },
+    {
+      "uk": "Незрощення перелому",
+      "en": "Fracture non-union",
+      "aka": [
+        "fracture nonunion",
+        "незрощений перелом"
+      ],
+      "guides": [
+        "tibial-rust",
+        "fri"
+      ]
+    },
+    {
+      "uk": "Опорна пластина",
+      "en": "Buttress plate",
+      "aka": [
+        "підпірна пластина",
+        "buttress plating"
+      ],
+      "guides": [
+        "lateral-tibial-plateau",
+        "ankle-fracture"
+      ]
+    },
+    {
+      "uk": "Остеонекроз головки стегнової кістки",
+      "en": "Osteonecrosis of the femoral head",
+      "aka": [
+        "ONFH",
+        "avascular necrosis of the femoral head",
+        "асептичний некроз головки стегнової кістки"
+      ],
+      "guides": [
+        "femoral-neck",
+        "dislocations"
+      ]
+    },
+    {
+      "uk": "Осьове навантаження на кінцівку",
+      "en": "Limb weight bearing",
+      "aka": [
+        "weight-bearing",
+        "опора на кінцівку"
+      ],
+      "guides": [
+        "ankle-fracture",
+        "tibial-rust",
+        "lateral-tibial-plateau"
+      ]
+    },
+    {
+      "uk": "Перелом бічного плато великогомілкової кістки",
+      "en": "Lateral tibial plateau fracture",
+      "aka": [
+        "перелом латерального плато",
+        "fracture of the lateral tibial plateau"
+      ],
+      "guides": [
+        "lateral-tibial-plateau"
+      ]
+    },
+    {
+      "uk": "Перелом зі зворотною косою лінією",
+      "en": "Reverse obliquity fracture",
+      "aka": [
+        "reverse oblique fracture",
+        "зворотна коса лінія"
+      ],
+      "guides": [
+        "trochanteric-fracture"
+      ]
+    },
+    {
+      "uk": "Перелом кісточок",
+      "en": "Malleolar fracture",
+      "aka": [
+        "ankle fracture",
+        "перелом щиколоток"
+      ],
+      "guides": [
+        "ankle-fracture"
+      ]
+    },
+    {
+      "uk": "Перелом п’яткової кістки",
+      "en": "Calcaneal fracture",
+      "aka": [
+        "calcaneus fracture",
+        "перелом п’ятки"
+      ],
+      "guides": [
+        "calcaneus"
+      ]
+    },
+    {
+      "uk": "Перелом шийки стегнової кістки",
+      "en": "Femoral neck fracture",
+      "aka": [
+        "NOF fracture",
+        "fractured neck of femur",
+        "перелом шийки стегна"
+      ],
+      "guides": [
+        "femoral-neck"
+      ]
+    },
+    {
+      "uk": "Підменіскова артротомія",
+      "en": "Submeniscal arthrotomy",
+      "aka": [
+        "sub-meniscal arthrotomy",
+        "субменіскова артротомія"
+      ],
+      "guides": [
+        "lateral-tibial-plateau"
+      ]
+    },
+    {
+      "uk": "Піднадп’ятковий суглоб",
+      "en": "Subtalar joint",
+      "aka": [
+        "talocalcaneal joint",
+        "підтаранний суглоб"
+      ],
+      "guides": [
+        "calcaneus"
+      ]
+    },
+    {
+      "uk": "Підпора надп’яткової кістки",
+      "en": "Sustentaculum tali",
+      "aka": [
+        "talar shelf",
+        "опора таранної кістки"
+      ],
+      "guides": [
+        "calcaneus"
+      ]
+    },
+    {
+      "uk": "Поперечний перелом наколінка",
+      "en": "Transverse patellar fracture",
+      "aka": [
+        "transverse fracture of the patella",
+        "поперечний перелом надколінка"
+      ],
+      "guides": [
+        "patella-transverse"
+      ]
+    },
+    {
+      "uk": "Прихований перелом шийки стегнової кістки",
+      "en": "Occult femoral neck fracture",
+      "aka": [
+        "occult fracture of the femoral neck",
+        "прихований перелом шийки стегна"
+      ],
+      "guides": [
+        "femoral-neck"
+      ]
+    },
+    {
+      "uk": "Прорізування ґвинта",
+      "en": "Screw cut-out",
+      "aka": [
+        "lag screw cutout",
+        "screw cutout"
+      ],
+      "guides": [
+        "trochanteric-fracture"
+      ]
+    },
+    {
+      "uk": "Розгинальний апарат коліна",
+      "en": "Knee extensor mechanism",
+      "aka": [
+        "extensor mechanism of the knee",
+        "розгинальний апарат колінного суглоба"
+      ],
+      "guides": [
+        "patella-transverse"
+      ]
+    },
+    {
+      "uk": "Розкол із втисненням",
+      "en": "Split-depression fracture",
+      "aka": [
+        "Schatzker II",
+        "розкол з імпресією"
+      ],
+      "guides": [
+        "lateral-tibial-plateau"
+      ]
+    },
+    {
+      "uk": "Синдром імплантації кісткового цементу",
+      "en": "Bone cement implantation syndrome",
+      "aka": [
+        "BCIS",
+        "синдром кісткового цементу"
+      ],
+      "guides": [
+        "femoral-neck"
+      ]
+    },
+    {
+      "uk": "Сідничий нерв",
+      "en": "Sciatic nerve",
+      "aka": [
+        "n. ischiadicus",
+        "nervus ischiadicus"
+      ],
+      "guides": [
+        "dislocations"
+      ]
+    },
+    {
+      "uk": "Сповільнене зрощення",
+      "en": "Delayed union",
+      "aka": [
+        "delayed fracture union",
+        "уповільнена консолідація"
+      ],
+      "guides": [
+        "tibial-rust"
+      ]
+    },
+    {
+      "uk": "Субхондральний ряд ґвинтів",
+      "en": "Subchondral screw raft",
+      "aka": [
+        "rafting screws",
+        "субхондральна опора ґвинтами"
+      ],
+      "guides": [
+        "lateral-tibial-plateau"
+      ]
+    },
+    {
+      "uk": "Тотальне ендопротезування кульшового суглоба",
+      "en": "Total hip arthroplasty",
+      "aka": [
+        "THA",
+        "THR",
+        "total hip replacement",
+        "тотальна артропластика кульшового суглоба"
+      ],
+      "guides": [
+        "femoral-neck"
+      ]
+    },
+    {
+      "uk": "Траєкторія руху наколінка",
+      "en": "Patellar tracking",
+      "aka": [
+        "patella tracking",
+        "траєкторія руху надколінка"
+      ],
+      "guides": [
+        "patella-transverse"
+      ]
+    },
+    {
+      "uk": "Утримувачі наколінка",
+      "en": "Patellar retinacula",
+      "aka": [
+        "patellar retinaculum",
+        "утримувачі надколінка"
+      ],
+      "guides": [
+        "patella-transverse"
+      ]
+    },
+    {
+      "uk": "Ушкодження Мезоннева",
+      "en": "Maisonneuve injury",
+      "aka": [
+        "Maisonneuve fracture",
+        "перелом Мезоннева"
+      ],
+      "guides": [
+        "ankle-fracture"
+      ]
+    },
+    {
+      "uk": "Цефаломедулярний стрижень",
+      "en": "Cephalomedullary nail",
+      "aka": [
+        "CMN",
+        "цефаломедулярний цвях"
+      ],
+      "guides": [
+        "trochanteric-fracture"
+      ]
+    },
+    {
+      "uk": "Черезвертлюговий перелом стегнової кістки",
+      "en": "Pertrochanteric femoral fracture",
+      "aka": [
+        "pertrochanteric hip fracture",
+        "черезвертлюговий перелом стегна"
+      ],
+      "guides": [
+        "trochanteric-fracture"
+      ]
+    },
+    {
+      "uk": "Шкала рентґенологічної оцінки зрощення великогомілкової кістки",
+      "en": "Radiographic Union Score for Tibial Fractures",
+      "aka": [
+        "RUST",
+        "шкала зрощення переломів великогомілкової кістки"
+      ],
+      "guides": [
+        "tibial-rust"
+      ]
+    }
+  ]
+}

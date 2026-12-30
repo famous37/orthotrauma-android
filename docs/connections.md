@@ -16,3 +16,17 @@
 3. Оновити дату в reviewed. Запустити `python qa/connections.py`. Перевірка поза мережею охоплює структуру даних, мови, формати адрес, межі, дублікати й усі відповідності. Вона не гарантує доступности чужого сервера чи незмінности розділів після оновлення.
 
 Перевірка 30.12.2026 включала вибіркові живі переходи, серед них аркуш 354 АО, сторінка 4217 Кемпбелла, анатомічний розділ АО та розділи про коліно, лікоть і плечову кістку в публікаціях сайту. Вміст книжок та статей до реєстру не копіюється.
+
+## Offline dictionaries
+
+The trauma, upper limb and lower limb files contain original bilingual terms, search words and local guide IDs. Search words can be related concepts or examples. They are not definitions, interchangeable diagnoses or instructions. The dictionaries do not include book pages, patient data or new treatment recommendations.
+
+They ship inside the application. The app keeps a local version and digest per selected dictionary. Enablement only affects the on-device index. Disabling a dictionary removes its selection and keeps guides and bookmarks. Publishing a changed file requires incrementing its integer version. A changed version or digest stays inactive until the user selects that edition. The size is the exact number of UTF-8 bytes of the corresponding file, including line endings. It is not an estimate of storage saved by disabling it.
+
+### Updating terms
+
+1. Edit the corresponding JSON file in `app/src/main/assets/connections/packs`, keep LF line endings and increment its version. Check the bilingual wording and the linked guide IDs.
+2. Run `python web/dictionaries.py --write-manifest` and review the diff, including the counts and byte sizes. Commit the changed file and its manifest together. The web exporter checks the manifest without rewriting it.
+3. Run `python qa/connection_packs.py` and `python qa/connections.py`. Review any expected change to fixture counts. Test the exported web page and single-file copy with `qa/dictionaries_web.py` and `qa/connections_web.py`, passing both HTML paths and setting CHROMIUM if necessary.
+
+The website and standalone HTML use Web Crypto for SHA-256 at activation and on restoring a selection. If verification is unavailable, dictionaries stay inactive. Local guides remain usable. The checks detect inconsistent assets and are independent of application signing.

@@ -946,10 +946,11 @@ function home(m){
   if(q){
    const search=catalogSearch(q);
    const hits=directory.concat(medIndex,procedureLinks).filter(item=>search.test(item.index)).sort((a,b)=>search.rank(a)-search.rank(b));
-   const cxHit=cx.items.some(item=>search.test(cxIndex.get(item.id)));
+   const dictionaryHit=/^(словник[иа]?|офлайн словники|glossary|dictionar(?:y|ies))$/.test(foldSearch(q));
+   const cxHit=dictionaryHit||cx.items.some(item=>search.test(cxIndex.get(item.id)))||cxTerms().some(term=>search.test(term.index));
    const notesHit=search.test(notesIndex),count=hits.length+Number(notesHit)+Number(cxHit);
    if(count)append(body,h('h2',t('На пристрої','On device')+' · '+count),
-    ...(notesHit?[notesRow()]:[]),...(cxHit?[cxLaunch(q)]:[]),
+    ...(notesHit?[notesRow()]:[]),...(cxHit?[cxLaunch(dictionaryHit?'':q,dictionaryHit)]:[]),
     ...hits.map(item=>item.kind==="procedure"?procedureRow(item):item.key.startsWith("meds/")?medicationRow(item):pinRow(resource(item.key),item.key)));
    else body.append(h('p',t('Збігів немає. Спробуйте іншу назву або скорочення.',
      'No matches. Try a different term or abbreviation.'),'muted'));
@@ -1901,7 +1902,126 @@ const cxIndex=new Map(cx.items.map(item=>[item.id,normalize([
   return g?[both(g.title),...g.keywords]:[];
  })
 ].join(' '))]));
-const cxState={q:'',filter:'all',expanded:null};
+const cxState={q:'',filter:'all',expanded:null,managing:false};
+// The files ship with the app. An opt-in selects exactly one checked edition.
+const cxDictionaries=globalThis.orthoDictionaries||{packs:[],payloads:{}};
+const cxPacks=cxDictionaries.packs.map(spec=>({
+ spec,stamp:spec.version+':'+spec.sha256,key:'dictionary.'+spec.id,
+ saved:get('dictionary.'+spec.id,null),terms:[],error:'',busy:false
+}));
+const cxTerms=()=>cxPacks.flatMap(p=>p.terms);
+async function cxVerify(pack){
+ const {spec}=pack,raw=cxDictionaries.payloads[spec.id];
+ const bytes=new TextEncoder().encode(raw);
+ if(bytes.length!==spec.bytes)throw Error('size');
+ const hash=await crypto.subtle.digest('SHA-256',bytes);
+ if(Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')!==spec.sha256)throw Error('hash');
+ const data=JSON.parse(raw);
+ if(data.schema!==1||data.id!==spec.id||data.version!==spec.version||data.terms.length!==spec.count)throw Error('pack');
+ return data.terms.map((term,i)=>{
+  if(!term.guides.length||term.guides.some(k=>!cxGuides.has(k)))throw Error('guide');
+  const words=[term.uk,term.en,...term.aka];
+  return {...term,id:'word-'+spec.id+'-'+i,pack:spec,
+   exact:words.map(foldSearch),index:normalize(words.join(' '))};
+ });
+}
+function cxChanged(){
+ if(location.hash==='#connections')cxState.refresh?.();
+ else if((!location.hash||location.hash==='#home')&&queries.home){
+  $('main').querySelector('input[type=search]')?.dispatchEvent(new Event('input'));
+ }
+}
+async function cxUse(pack,action){
+ if(pack.busy)return;
+ pack.busy=true;pack.error='';
+ const disable=action==='disable',loading=action==='load';
+ let terms;
+ try{
+  terms=disable?[]:await cxVerify(pack);
+ }catch{pack.error='data'}
+ if(terms){
+  try{
+   if(!loading){
+    const key='ortho.'+pack.key;
+    if(get(pack.key,null)!==pack.saved)throw Error('changed');
+    if(disable)localStorage.removeItem(key);
+    else localStorage.setItem(key,JSON.stringify(pack.stamp));
+    pack.saved=disable?null:pack.stamp;
+   }
+   pack.terms=terms;
+  }catch{pack.error='storage'}
+ }
+ pack.busy=false;
+ if(!loading)cxChanged();
+}
+function cxManager(){
+ const panel=h('details',null,'cx-manager');
+ const active=cxPacks.filter(p=>p.terms.length).length;
+ const head=append(h('summary'),h('span',t('Офлайн-словники','Offline dictionaries')),
+  h('span',active+' / '+cxPacks.length,'cx-badge'),image('ic_chevron'));
+ panel.open=cxState.managing||cxPacks.some(p=>p.error);
+ panel.ontoggle=()=>{if(panel.isConnected)cxState.managing=panel.open};
+ append(panel,head,h('p',t('Словники входять до застосунку. Увімкніть потрібні для пошуку без мережі.',
+  'The dictionaries are included. Enable the ones you want to search offline.'),'muted'));
+ for(const pack of cxPacks){
+  const {spec}=pack,row=h('div',null,'cx-pack');
+  row.dataset.pack=spec.id;
+  const action=pack.terms.length?'disable':pack.saved?'update':'enable';
+  const labels={enable:t('Увімкнути','Enable'),update:t('Оновити','Update'),disable:t('Вимкнути','Disable')};
+  const info=h('div');
+  append(info,h('strong',l(spec)),h('small',spec.count+t(' термінів',' terms')+' · '+
+    spec.bytes.toLocaleString(lang==='uk'?'uk-UA':'en-GB')+t(' Б',' B')+' · v'+spec.version));
+  if(action==='update')info.append(h('small',t('Версія змінилась. Пошук у словнику призупинено.',
+   'Edition changed. Search in this dictionary is paused.')));
+  const controls=h('div',null,'cx-actions');
+  function choice(key,text,run){
+   const b=button(text,run);
+   b.dataset.action=key;b.disabled=pack.busy;
+   b.setAttribute('aria-label',text+' · '+l(spec));
+   return b;
+  }
+  async function commit(){
+   cxState.managing=true;
+   for(const b of controls.querySelectorAll('button'))b.disabled=true;
+   await cxUse(pack,action);
+   if(!panel.isConnected&&location.hash==='#connections'){
+    $('main').querySelector('[data-pack="'+spec.id+'"] button')?.focus({preventScroll:true});
+   }
+  }
+  const launch=choice(action,labels[action],()=>{
+   if(action!=='disable'){commit();return}
+   const cancel=choice('cancel',t('Скасувати','Cancel'),()=>{controls.replaceChildren(launch);launch.focus()});
+   controls.replaceChildren(h('span',t('Вилучити терміни з пошуку? Статті залишаться доступними.',
+    'Remove terms from search? Local guides will remain available.')),cancel,choice('confirm',labels.disable,commit));
+   cancel.focus();
+  });
+  append(row,info,append(controls,launch));
+  if(pack.error){
+   const alert=h('p',pack.error==='data'?t('Не вдалося перевірити словник. Відкрийте справну копію застосунку.',
+    'Verification failed. Open an intact copy of the app.'):t('Не вдалося зберегти вибір. Перевірте доступ до сховища й оновіть сторінку.',
+    'Could not save your choice. Check storage access and reload.'),'cx-pack-error');
+   alert.setAttribute('role','alert');row.append(alert);
+  }
+  panel.append(row);
+ }
+ return panel;
+}
+function cxTerm(term){
+ const detail=h('details',null,'cx-term');
+ const pair=append(h('span'),h('strong',l(term)),h('small',lang==='uk'?term.en:term.uk));
+ pair.lastChild.lang=lang==='uk'?'en':'uk';
+ append(detail,append(h('summary'),pair,image('ic_chevron')),
+  h('p',t('Пошукові слова — ','Search terms — ')+term.aka.join(' · '),'muted'),cxLocalLinks(term.guides));
+ detail.open=cxState.expanded===term.id;
+ detail.ontoggle=()=>{
+  if(!detail.isConnected)return;
+  if(detail.open)cxState.expanded=term.id;
+  else if(cxState.expanded===term.id)cxState.expanded=null;
+ };
+ return detail;
+}
+
+
 const cxTitle=()=>t('Статті й книжки','Articles and books');
 function cxLink(item,guide){
  const edition=item.urls[lang]?lang:'uk';
@@ -1917,10 +2037,13 @@ function cxLink(item,guide){
  a.classList.add('cx-link');
  return a;
 }
-function cxLaunch(query=''){
- const a=primaryRow(cxTitle(),t('Пошук за темою, розділом і сторінкою','Find a topic, chapter or page'),'#connections','ic_library');
+function cxLaunch(query='',dictionaries=false){
+ const a=primaryRow(cxTitle(),t('Теми, сторінки й офлайн-словники','Topics, pages and offline dictionaries'),'#connections','ic_library');
  a.classList.add('cx-launch');
- a.onclick=()=>{cxState.q=query;cxState.filter='all';cxState.expanded=null};
+ a.onclick=()=>{
+  cxState.parent=location.hash||'#home';
+  cxState.q=query;cxState.filter=dictionaries?'terms':'all';cxState.expanded=null;cxState.managing=dictionaries;
+ };
  return a;
 }
 function cxReading(id){
@@ -1960,27 +2083,43 @@ function cxCard(item){
 }
 function connections(m){
  const parent=history.state?.orthoParent;
- sectionHeading(m,cxTitle(),['#website','#home','#library'].includes(parent)?parent:'#library');
- const input=searchBox(t('Тема, книжка або сторінка','Topic, book or page'),q=>{cxState.q=q;refresh()});
+ if(['#website','#home','#library'].includes(parent))cxState.parent=parent;
+ sectionHeading(m,cxTitle(),cxState.parent||'#library');
+ const input=searchBox(t('Тема, термін, сторінка','Topic, term, page'),q=>{cxState.q=q;if(q.trim())cxState.managing=false;refresh()});
  input.autocomplete='off';input.value=cxState.q;
  const count=h('span',null,'cx-count');count.setAttribute('role','status');
  const filters=h('div',null,'saved-filters cx-filters');
  filters.setAttribute('role','group');filters.setAttribute('aria-label',t('Вид матеріялу','Resource type'));
  const body=h('div',null,'cx-results');
- const choices=[['all','Усі','All'],['site','Сайт','Website'],['books','Книжки','Books']];
+ const choices=[['all','Усі','All'],['site','Сайт','Website'],['books','Книжки','Books'],['terms','Словники','Dictionaries']];
  for(const [key,uk,en] of choices){
-  const b=button(t(uk,en),()=>{cxState.filter=key;cxState.expanded=null;refresh()});
+  const b=button(t(uk,en),()=>{cxState.filter=key;cxState.expanded=null;
+   cxState.managing=key==='terms'&&cxPacks.some(p=>!p.terms.length);
+   refresh()});
   b.dataset.sourceFilter=key;filters.append(b);
  }
- append(m,searchField(input),filters,
-  append(h('div',null,'cx-info'),h('span',t('Для читання на сайті потрібен інтернет.','Online reading requires internet access.')),count),body);
+ const hint=h('span');
+ append(m,searchField(input),filters,append(h('div',null,'cx-info'),hint,count),body);
  function refresh(){
   const filter=cxState.filter,search=catalogSearch(input.value);
   for(const b of filters.children)b.setAttribute('aria-pressed',String(b.dataset.sourceFilter===filter));
-  const matched=cx.items.filter(item=>search.test(cxIndex.get(item.id))&&
+  const matched=filter==='terms'?[]:cx.items.filter(item=>search.test(cxIndex.get(item.id))&&
    (filter==='all'||(filter==='site')===(item.source==='site')));
+  const showTerms=filter==='all'||filter==='terms',exact=foldSearch(input.value);
+  const words=showTerms?cxTerms().filter(term=>search.test(term.index)):[];
+  const collator=new Intl.Collator(lang);
+  words.sort((a,b)=>Number(b.exact.includes(exact))-Number(a.exact.includes(exact))||collator.compare(l(a),l(b)));
   body.replaceChildren();
-  count.textContent=t('Знайдено · ','Found · ')+matched.length;
+  if(filter==='terms')body.append(cxManager());
+  hint.textContent=filter==='terms'?t('Словники працюють без мережі.','Dictionaries work offline.'):
+   t('Для читання на сайті потрібен інтернет.','Online reading requires internet access.');
+  count.textContent=t('Знайдено · ','Found · ')+(matched.length+words.length);
+  function listWords(){
+   if(!words.length)return;
+   const label=append(h('h2',t('Терміни','Terms')),h('span',String(words.length),'cx-badge'));
+   append(body,label,append(h('div',null,'cx-group'),...words.map(cxTerm)));
+  }
+  if(exact)listWords();
   for(const [key,name] of Object.entries(cx.sources)){
    const group=matched.filter(item=>item.source===key);
    if(!group.length)continue;
@@ -1989,8 +2128,14 @@ function connections(m){
    for(const item of group)list.append(cxCard(item));
    append(body,title,list);
   }
-  if(!matched.length)body.append(h('p',t('Збігів немає. Змініть запит або фільтр.','No results. Try a different search or filter.'),'muted'));
+  if(!exact)listWords();
+  if(filter==='terms'&&!cxTerms().length){
+   count.textContent=t('Доступно словників · ','Available dictionaries · ')+cxPacks.length;
+   return;
+  }
+  if(!matched.length&&!words.length)body.append(h('p',t('Збігів немає. Змініть запит або фільтр.','No results. Try a different search or filter.'),'muted'));
  }
+ cxState.refresh=refresh;
  refresh();
 }
 function website(m){
@@ -2677,6 +2822,7 @@ function render(){
  dutyPanel.tick();
  applyHand();appearance();
  const hash=location.hash.slice(1)||'home',m=$('main');
+ cxState.refresh=null;
  scoreSize?.disconnect();
  const fromDuty=hash.startsWith('duty/');
  const route=fromDuty?hash.slice(5):hash;
@@ -2830,6 +2976,8 @@ window.addEventListener('hashchange',event=>{
 });
 document.querySelector('.skip').onclick=e=>{e.preventDefault();$('main').focus()};
 render();restoreReading();topShortcut();
+const selectedPacks=cxPacks.filter(p=>p.saved===p.stamp);
+if(selectedPacks.length)Promise.all(selectedPacks.map(pack=>cxUse(pack,'load'))).then(cxChanged);
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 

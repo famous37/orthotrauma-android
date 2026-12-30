@@ -3,6 +3,7 @@ import shutil, json, hashlib
 from PIL import Image
 from radiology import offline_atlas
 from connections import catalogue
+from dictionaries import dictionaries
 from guide_art import guide_art, study_art, ui_icons, procedure_art
 root=Path("..")
 src=root/"app/src/main/res"
@@ -49,6 +50,7 @@ def compact(value):
     Path("duty.js").read_text(encoding="utf-8")+"\n"+
     "globalThis.orthoLibrary="+compact(library)+";\n"+
     "globalThis.orthoConnections="+compact(catalogue())+";\n"+
+    "globalThis.orthoDictionaries="+compact(dictionaries())+";\n"+
     "globalThis.orthoShortcuts="+compact(shortcuts)+";\n"+
     "globalThis.orthoAtlas="+compact(atlas)+";\n"+
     "globalThis.orthoIcons="+compact(icons)+";\n"+

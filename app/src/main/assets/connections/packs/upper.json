@@ -1,0 +1,633 @@
+{
+  "schema": 1,
+  "id": "upper",
+  "version": 1,
+  "terms": [
+    {
+      "uk": "Анатомічна табакерка",
+      "en": "Anatomical snuffbox",
+      "aka": [
+        "anatomic snuffbox",
+        "foveola radialis"
+      ],
+      "guides": [
+        "scaphoid-fracture"
+      ]
+    },
+    {
+      "uk": "Блокова вирізка ліктьової кістки",
+      "en": "Trochlear notch of the ulna",
+      "aka": [
+        "incisura trochlearis",
+        "greater sigmoid notch"
+      ],
+      "guides": [
+        "olecranon"
+      ]
+    },
+    {
+      "uk": "Блокована пластина для проксимального відділу плечової кістки",
+      "en": "Proximal humeral locking plate",
+      "aka": [
+        "PHILOS",
+        "proximal humerus locking plate"
+      ],
+      "guides": [
+        "proximal-humerus"
+      ]
+    },
+    {
+      "uk": "Великий горбок плечової кістки",
+      "en": "Greater tuberosity of the humerus",
+      "aka": [
+        "greater tubercle of humerus",
+        "tuberculum majus humeri"
+      ],
+      "guides": [
+        "proximal-humerus"
+      ]
+    },
+    {
+      "uk": "Глибока артерія плеча",
+      "en": "Profunda brachii artery",
+      "aka": [
+        "deep brachial artery",
+        "a. profunda brachii"
+      ],
+      "guides": [
+        "distal-humeral-shaft"
+      ]
+    },
+    {
+      "uk": "Гострий синдром зап’ясткового каналу",
+      "en": "Acute carpal tunnel syndrome",
+      "aka": [
+        "ACTS",
+        "гострий карпальний синдром"
+      ],
+      "guides": [
+        "distal-radius"
+      ]
+    },
+    {
+      "uk": "Дельтопекторальний доступ",
+      "en": "Deltopectoral approach",
+      "aka": [
+        "deltopectoral exposure",
+        "дельтоподібно-грудний доступ"
+      ],
+      "guides": [
+        "proximal-humerus"
+      ]
+    },
+    {
+      "uk": "Дистальний променево-ліктьовий суглоб",
+      "en": "Distal radioulnar joint",
+      "aka": [
+        "DRUJ",
+        "articulatio radioulnaris distalis"
+      ],
+      "guides": [
+        "distal-radius"
+      ]
+    },
+    {
+      "uk": "Долонна блокована пластина",
+      "en": "Volar locking plate",
+      "aka": [
+        "VLP",
+        "долонна пластина з кутовою стабільністю"
+      ],
+      "guides": [
+        "distal-radius"
+      ]
+    },
+    {
+      "uk": "Долонний нахил",
+      "en": "Volar tilt",
+      "aka": [
+        "palmar tilt",
+        "пальмарний нахил"
+      ],
+      "guides": [
+        "distal-radius"
+      ]
+    },
+    {
+      "uk": "Доступ Ваґнера",
+      "en": "Wagner approach",
+      "aka": [
+        "Wagner’s approach",
+        "Wagner exposure"
+      ],
+      "guides": [
+        "bennett"
+      ]
+    },
+    {
+      "uk": "Задній вивих плеча",
+      "en": "Posterior shoulder dislocation",
+      "aka": [
+        "posterior glenohumeral dislocation",
+        "задній вивих плечової кістки"
+      ],
+      "guides": [
+        "dislocations"
+      ]
+    },
+    {
+      "uk": "Закрита репозиція та черезшкірна фіксація спицями",
+      "en": "Closed reduction and percutaneous pinning",
+      "aka": [
+        "CRPP",
+        "closed reduction and percutaneous K-wire fixation"
+      ],
+      "guides": [
+        "child-supracondylar-fracture",
+        "bennett"
+      ]
+    },
+    {
+      "uk": "Зворотний дефект Гілла–Сакса",
+      "en": "Reverse Hill–Sachs lesion",
+      "aka": [
+        "reverse Hill-Sachs defect",
+        "зворотне ушкодження Гілла–Сакса"
+      ],
+      "guides": [
+        "dislocations"
+      ]
+    },
+    {
+      "uk": "Косинкова пов’язка",
+      "en": "Arm sling",
+      "aka": [
+        "sling immobilisation",
+        "косинка"
+      ],
+      "guides": [
+        "clavicle-shaft"
+      ]
+    },
+    {
+      "uk": "Кут Баумана",
+      "en": "Baumann angle",
+      "aka": [
+        "Baumann’s angle",
+        "кут Бауманна"
+      ],
+      "guides": [
+        "child-supracondylar-fracture"
+      ]
+    },
+    {
+      "uk": "Ліктьовий нерв",
+      "en": "Ulnar nerve",
+      "aka": [
+        "n. ulnaris",
+        "nervus ulnaris"
+      ],
+      "guides": [
+        "olecranon",
+        "child-supracondylar-fracture"
+      ]
+    },
+    {
+      "uk": "Міжп’ясткова фіксація",
+      "en": "Intermetacarpal fixation",
+      "aka": [
+        "intermetacarpal pinning",
+        "фіксація між п’ястковими кістками"
+      ],
+      "guides": [
+        "bennett"
+      ]
+    },
+    {
+      "uk": "Модифікований доступ Генрі",
+      "en": "Modified Henry approach",
+      "aka": [
+        "modified Henry’s approach",
+        "долонний доступ Генрі"
+      ],
+      "guides": [
+        "distal-radius"
+      ]
+    },
+    {
+      "uk": "Надвиростковий перелом плечової кістки",
+      "en": "Supracondylar humeral fracture",
+      "aka": [
+        "supracondylar fracture of the humerus",
+        "надвиростковий перелом плеча",
+        "Gartland"
+      ],
+      "guides": [
+        "child-supracondylar-fracture"
+      ]
+    },
+    {
+      "uk": "Натяг шкіри над уламком",
+      "en": "Skin tenting",
+      "aka": [
+        "tenting of the skin",
+        "натяг шкіри кістковим уламком"
+      ],
+      "guides": [
+        "clavicle-shaft"
+      ]
+    },
+    {
+      "uk": "Незрощення ключиці",
+      "en": "Clavicular non-union",
+      "aka": [
+        "clavicle nonunion",
+        "незрощений перелом ключиці"
+      ],
+      "guides": [
+        "clavicle-shaft"
+      ]
+    },
+    {
+      "uk": "Обертальна манжета плеча",
+      "en": "Rotator cuff",
+      "aka": [
+        "ротаторна манжета",
+        "обертальна манжета"
+      ],
+      "guides": [
+        "proximal-humerus"
+      ]
+    },
+    {
+      "uk": "Основа першої п’ясткової кістки",
+      "en": "Base of the first metacarpal",
+      "aka": [
+        "first metacarpal base",
+        "основа І п’ясткової кістки"
+      ],
+      "guides": [
+        "bennett"
+      ]
+    },
+    {
+      "uk": "Остеонекроз головки плечової кістки",
+      "en": "Osteonecrosis of the humeral head",
+      "aka": [
+        "humeral head AVN",
+        "аваскулярний некроз головки плечової кістки"
+      ],
+      "guides": [
+        "proximal-humerus"
+      ]
+    },
+    {
+      "uk": "Парез променевого нерва",
+      "en": "Radial nerve palsy",
+      "aka": [
+        "radial palsy",
+        "параліч променевого нерва",
+        "wrist drop",
+        "звисання кисти"
+      ],
+      "guides": [
+        "distal-humeral-shaft"
+      ]
+    },
+    {
+      "uk": "Пахвовий нерв",
+      "en": "Axillary nerve",
+      "aka": [
+        "n. axillaris",
+        "nervus axillaris"
+      ],
+      "guides": [
+        "dislocations",
+        "proximal-humerus"
+      ]
+    },
+    {
+      "uk": "Передній вивих плеча",
+      "en": "Anterior shoulder dislocation",
+      "aka": [
+        "anterior glenohumeral dislocation",
+        "передній вивих плечової кістки"
+      ],
+      "guides": [
+        "dislocations"
+      ]
+    },
+    {
+      "uk": "Передній міжкістковий нерв",
+      "en": "Anterior interosseous nerve",
+      "aka": [
+        "AIN",
+        "n. interosseus anterior"
+      ],
+      "guides": [
+        "child-supracondylar-fracture"
+      ]
+    },
+    {
+      "uk": "Передня плечова лінія",
+      "en": "Anterior humeral line",
+      "aka": [
+        "AHL",
+        "лінія Роджерса"
+      ],
+      "guides": [
+        "child-supracondylar-fracture"
+      ]
+    },
+    {
+      "uk": "Перелом Беннетта",
+      "en": "Bennett fracture",
+      "aka": [
+        "Bennett’s fracture",
+        "перелом Беннета",
+        "Bennett fracture-dislocation"
+      ],
+      "guides": [
+        "bennett"
+      ]
+    },
+    {
+      "uk": "Перелом дистального відділу променевої кістки",
+      "en": "Distal radius fracture",
+      "aka": [
+        "DRF",
+        "distal radial fracture",
+        "перелом дистального радіуса"
+      ],
+      "guides": [
+        "distal-radius"
+      ]
+    },
+    {
+      "uk": "Перелом діяфіза плечової кістки",
+      "en": "Humeral shaft fracture",
+      "aka": [
+        "перелом діафіза плечової кістки",
+        "humeral diaphyseal fracture"
+      ],
+      "guides": [
+        "distal-humeral-shaft"
+      ]
+    },
+    {
+      "uk": "Перелом ліктьового відростка",
+      "en": "Olecranon fracture",
+      "aka": [
+        "fracture of the olecranon",
+        "перелом олекранона"
+      ],
+      "guides": [
+        "olecranon"
+      ]
+    },
+    {
+      "uk": "Перелом проксимального відділу плечової кістки",
+      "en": "Proximal humerus fracture",
+      "aka": [
+        "PHF",
+        "proximal humeral fracture",
+        "проксимальний перелом плечової кістки"
+      ],
+      "guides": [
+        "proximal-humerus"
+      ]
+    },
+    {
+      "uk": "Перелом середньої третини ключиці",
+      "en": "Midshaft clavicle fracture",
+      "aka": [
+        "midshaft clavicular fracture",
+        "перелом тіла ключиці",
+        "broken collarbone"
+      ],
+      "guides": [
+        "clavicle-shaft"
+      ]
+    },
+    {
+      "uk": "Перелом човноподібної кістки зап’ястка",
+      "en": "Scaphoid fracture",
+      "aka": [
+        "carpal scaphoid fracture",
+        "перелом скафоїда"
+      ],
+      "guides": [
+        "scaphoid-fracture"
+      ]
+    },
+    {
+      "uk": "Перешийок човноподібної кістки",
+      "en": "Scaphoid waist",
+      "aka": [
+        "waist of the scaphoid",
+        "талія човноподібної кістки"
+      ],
+      "guides": [
+        "scaphoid-fracture"
+      ]
+    },
+    {
+      "uk": "Перший зап’ястково-п’ястковий суглоб",
+      "en": "First carpometacarpal joint",
+      "aka": [
+        "CMC I",
+        "thumb CMC joint",
+        "trapeziometacarpal joint",
+        "TMC joint"
+      ],
+      "guides": [
+        "bennett"
+      ]
+    },
+    {
+      "uk": "Підлопатковий м’яз",
+      "en": "Subscapularis muscle",
+      "aka": [
+        "m. subscapularis",
+        "subscapularis"
+      ],
+      "guides": [
+        "dislocations",
+        "proximal-humerus"
+      ]
+    },
+    {
+      "uk": "Плечова артерія",
+      "en": "Brachial artery",
+      "aka": [
+        "a. brachialis",
+        "arteria brachialis"
+      ],
+      "guides": [
+        "child-supracondylar-fracture"
+      ]
+    },
+    {
+      "uk": "Плечове сплетення",
+      "en": "Brachial plexus",
+      "aka": [
+        "plexus brachialis",
+        "плечове нервове сплетення"
+      ],
+      "guides": [
+        "clavicle-shaft"
+      ]
+    },
+    {
+      "uk": "Проксимальний полюс човноподібної кістки",
+      "en": "Proximal pole of the scaphoid",
+      "aka": [
+        "scaphoid proximal pole",
+        "проксимальний полюс скафоїда"
+      ],
+      "guides": [
+        "scaphoid-fracture"
+      ]
+    },
+    {
+      "uk": "Проксимальний променево-ліктьовий суглоб",
+      "en": "Proximal radioulnar joint",
+      "aka": [
+        "PRUJ",
+        "articulatio radioulnaris proximalis"
+      ],
+      "guides": [
+        "olecranon"
+      ]
+    },
+    {
+      "uk": "Променевий згинач зап’ястка",
+      "en": "Flexor carpi radialis",
+      "aka": [
+        "FCR",
+        "променевий згинач зап’ястя"
+      ],
+      "guides": [
+        "distal-radius"
+      ]
+    },
+    {
+      "uk": "Променевий нерв",
+      "en": "Radial nerve",
+      "aka": [
+        "n. radialis",
+        "nervus radialis"
+      ],
+      "guides": [
+        "distal-humeral-shaft"
+      ]
+    },
+    {
+      "uk": "Протиставлення великого пальця",
+      "en": "Thumb opposition",
+      "aka": [
+        "opposition of the thumb",
+        "опозиція великого пальця"
+      ],
+      "guides": [
+        "bennett"
+      ]
+    },
+    {
+      "uk": "Рожева кисть без пульсу",
+      "en": "Pink pulseless hand",
+      "aka": [
+        "pink but pulseless hand",
+        "рожева безпульсова кисть"
+      ],
+      "guides": [
+        "child-supracondylar-fracture"
+      ]
+    },
+    {
+      "uk": "Серединний нерв",
+      "en": "Median nerve",
+      "aka": [
+        "n. medianus",
+        "nervus medianus"
+      ],
+      "guides": [
+        "distal-radius",
+        "child-supracondylar-fracture"
+      ]
+    },
+    {
+      "uk": "Спиця Кіршнера",
+      "en": "Kirschner wire",
+      "aka": [
+        "K-wire",
+        "спиці Кіршнера",
+        "K wire fixation"
+      ],
+      "guides": [
+        "child-supracondylar-fracture",
+        "olecranon",
+        "bennett"
+      ]
+    },
+    {
+      "uk": "Тильний нахил",
+      "en": "Dorsal tilt",
+      "aka": [
+        "dorsal angulation",
+        "дорсальний нахил"
+      ],
+      "guides": [
+        "distal-radius"
+      ]
+    },
+    {
+      "uk": "Триголовий м’яз плеча",
+      "en": "Triceps brachii",
+      "aka": [
+        "m. triceps brachii",
+        "трицепс плеча"
+      ],
+      "guides": [
+        "distal-humeral-shaft",
+        "olecranon"
+      ]
+    },
+    {
+      "uk": "Фіксація стягувальною петлею",
+      "en": "Tension band wiring",
+      "aka": [
+        "TBW",
+        "стягувальна петля",
+        "cerclage compression wiring"
+      ],
+      "guides": [
+        "olecranon",
+        "patella-transverse"
+      ]
+    },
+    {
+      "uk": "Хірургічна шийка плечової кістки",
+      "en": "Surgical neck of the humerus",
+      "aka": [
+        "collum chirurgicum humeri",
+        "хірургічна шийка плеча"
+      ],
+      "guides": [
+        "proximal-humerus"
+      ]
+    },
+    {
+      "uk": "Човноподібно-півмісяцева зв’язка",
+      "en": "Scapholunate ligament",
+      "aka": [
+        "SLIL",
+        "scapholunate interosseous ligament",
+        "скафолунатна зв’язка"
+      ],
+      "guides": [
+        "scaphoid-fracture"
+      ]
+    }
+  ]
+}
