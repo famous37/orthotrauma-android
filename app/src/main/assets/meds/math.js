@@ -315,5 +315,22 @@ globalThis.RxMath=(()=>{
   const places=(String(entry).trim().split(/[.,]/)[1]||'').length;
   return x===Number(v.toFixed(places));
  }
- return {num,patient,eligible,fits,dose,time,compute,apixabanAgeFits,caseRenal,matchesCaseRenal};
+ // Renal checks for the paediatric VTE cards only. Never substitute adult CrCl.
+ function paediatricRenal(id,p,entry){
+  if(!['apixaban','rivaroxaban','dabigatran'].includes(id))return null;
+  if(!p||!Number.isInteger(p.months)||p.months<0||p.months>=216)return null;
+  const m=p.months;
+  if(id==='rivaroxaban'&&m<12)return {mode:'creatinine',ok:m>=6&&entry==='verified'};
+  if(id==='apixaban'&&m<2){
+   if(m===0&&(!Number.isInteger(p.days)||p.days<7))return {mode:'unassigned',ok:false};
+   // A completed month can straddle the eight-week boundary.
+   if(m===1)return {mode:'postnatal',ok:entry==='verified'};
+  }
+  const threshold=id==='apixaban'?(m===0?(p.days<14?8:12):m<24?22:30):50;
+  const exclusive=id==='dabigatran';
+  const value=num(entry,0,1000,3);
+  const ok=value!==null&&(exclusive?value>threshold:value>=threshold);
+  return {mode:'egfr',ok,threshold,exclusive,value};
+ }
+ return {num,patient,eligible,fits,dose,time,compute,apixabanAgeFits,caseRenal,matchesCaseRenal,paediatricRenal};
 })();

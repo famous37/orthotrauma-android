@@ -2624,7 +2624,7 @@ Candida-артрит нативного суглоба після дренува
 
 **Функція нирок і печінки**
 
-Дорослим уникайте при CrCl &lt;15 мл/хв, при 15–29 мл/хв посильте нагляд. У дітей від 1 року уникайте при рШКФ &lt;50 мл/хв/1,73 м², до 1 року звірте креатинін з віковим порогом. Не застосовуйте при Child–Pugh B/C або коагулопатії печінкового походження.
+У дорослих уникайте при CrCl &lt;15 мл/хв, при 15–29 мл/хв посильте нагляд. У дітей від 1 року уникайте при рШКФ &lt;50 мл/хв/1,73 м², до 1 року звірте креатинін сироватки за віком. Уникайте при перевищенні 97,5-го перцентиля за таблицею 4 XARELTO. Межі в мг/дл (мкмоль/л) за тижнями життя 2, 3, 4 відповідно 0,52 (46), 0,46 (41), 0,42 (37). За місяцями життя 2, 3–9, 10–12 відповідно 0,37 (33), 0,34 (30), 0,36 (32). За відсутности вікового порога не екстраполюйте. Уникайте при Child–Pugh B/C чи печінковій коагулопатії.
 
 **Моніторинг**
 
@@ -2634,11 +2634,11 @@ Candida-артрит нативного суглоба після дренува
 
 За надійного гемостазу розпочніть через 6–10 год після операції. По 10 мг перорально раз на добу протягом 35 діб.
 
-[XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>)
+[XARELTO · DailyMed §§ 2.1–2.2, 4–5, 7–8 · Tables 1, 2, 4](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>)
 
 <details><summary>Усі джерела картки</summary>
 
-- [XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>)
+- [XARELTO · DailyMed §§ 2.1–2.2, 4–5, 7–8 · Tables 1, 2, 4](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>)
 - [NICE NG158 · Diagnosis §§1.1–1.2, anticoagulation §§1.3–1.4, reperfusion and filters §§1.6–1.7](<https://www.nice.org.uk/guidance/NG158/chapter/recommendations>)
 - [ASRA · 5th edition, therapeutic apixaban and rivaroxaban around neuraxial procedures](<https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766>)
 - [NHS SPS · DOAC monitoring and creatinine clearance](<https://sps.nhs.uk/monitorings/doacs-direct-oral-anticoagulants-monitoring/>)
@@ -2649,7 +2649,7 @@ Candida-артрит нативного суглоба після дренува
 
 Післяопераційна профілактика ВТЕ після ендопротезування або лікування підтвердженої ВТЕ. Для гострого тромбозу оберіть лікувальну схему й зафіксуйте дату зміни дози.
 
-Перорально. Дітям &lt;4 кг потрібна форма 0,15 мг, від 4 до &lt;35 кг таблетки для суспензії по 0,5 мг.
+Перорально. Для дітей &lt;4 кг капсулу ELIQUIS SPRINKLE 0,15 мг відкрийте. Змішайте весь порошок із водою чи молочною сумішшю за інструкцією й дайте впродовж 2 год. Капсулу не ковтають. Від 4 до &lt;35 кг потрібні таблетки для суспензії по 0,5 мг, при ≥35 кг — таблетки по 2,5 чи 5 мг.
 
 **Протипоказання та застереження**
 
@@ -2657,7 +2657,7 @@ Candida-артрит нативного суглоба після дренува
 
 **Функція нирок і печінки**
 
-Для профілактики ВТЕ у дорослих США не вимагають корекції, при CrCl &lt;15 мл/хв або діалізі бракує клінічних даних. У дітей ≥2 років уникайте при рШКФ &lt;30 мл/хв/1,73 м², до 2 років перевірте віковий поріг. При Child–Pugh C не рекомендовано.
+Для профілактики й лікування ВТЕ в дорослих інструкція США не вимагає ниркової корекції. При CrCl &lt;15 мл/хв або діалізі бракує клінічних даних. У дітей апіксабан не рекомендований при рШКФ нижче вікової межі. Постнатальний вік і пороги в мл/хв/1,73 м² за §8.6 та таблицею 12 ELIQUIS — 1 тиждень &lt;8, 2–8 тижнів &lt;12, >8 тижнів до &lt;2 років &lt;22, ≥2 років &lt;30. Не округлюйте вік до тижня. Якщо межа не визначена, звірте з дитячим гематологом до призначення. При Child–Pugh B дозування не визначено, при C не рекомендовано.
 
 **Моніторинг**
 
@@ -2667,11 +2667,11 @@ Candida-артрит нативного суглоба після дренува
 
 За надійного гемостазу розпочніть через 12–24 год після операції. По 2,5 мг перорально двічі на добу протягом 35 діб.
 
-[ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 2.6, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>)
+[ELIQUIS · DailyMed §§ 2.1–2.2, 2.6–2.7, 4–5, 7–8 · Tables 1, 12](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>)
 
 <details><summary>Усі джерела картки</summary>
 
-- [ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 2.6, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>)
+- [ELIQUIS · DailyMed §§ 2.1–2.2, 2.6–2.7, 4–5, 7–8 · Tables 1, 12](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>)
 - [NICE NG158 · Diagnosis §§1.1–1.2, anticoagulation §§1.3–1.4, reperfusion and filters §§1.6–1.7](<https://www.nice.org.uk/guidance/NG158/chapter/recommendations>)
 - [ASRA · 5th edition, therapeutic apixaban and rivaroxaban around neuraxial procedures](<https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766>)
 - [NHS SPS · DOAC monitoring and creatinine clearance](<https://sps.nhs.uk/monitorings/doacs-direct-oral-anticoagulants-monitoring/>)
@@ -2749,7 +2749,7 @@ Candida-артрит нативного суглоба після дренува
 
 **Функція нирок і печінки**
 
-Дорослим уникайте при CrCl &lt;15 мл/хв, при 15–29 мл/хв посильте нагляд. У дітей від 1 року уникайте при рШКФ &lt;50 мл/хв/1,73 м², до 1 року звірте креатинін з віковим порогом. Не застосовуйте при Child–Pugh B/C або коагулопатії печінкового походження.
+У дорослих уникайте при CrCl &lt;15 мл/хв, при 15–29 мл/хв посильте нагляд. У дітей від 1 року уникайте при рШКФ &lt;50 мл/хв/1,73 м², до 1 року звірте креатинін сироватки за віком. Уникайте при перевищенні 97,5-го перцентиля за таблицею 4 XARELTO. Межі в мг/дл (мкмоль/л) за тижнями життя 2, 3, 4 відповідно 0,52 (46), 0,46 (41), 0,42 (37). За місяцями життя 2, 3–9, 10–12 відповідно 0,37 (33), 0,34 (30), 0,36 (32). За відсутности вікового порога не екстраполюйте. Уникайте при Child–Pugh B/C чи печінковій коагулопатії.
 
 **Моніторинг**
 
@@ -2759,11 +2759,11 @@ Candida-артрит нативного суглоба після дренува
 
 За надійного гемостазу розпочніть через 6–10 год після операції. По 10 мг перорально раз на добу протягом 12 діб.
 
-[XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>)
+[XARELTO · DailyMed §§ 2.1–2.2, 4–5, 7–8 · Tables 1, 2, 4](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>)
 
 <details><summary>Усі джерела картки</summary>
 
-- [XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>)
+- [XARELTO · DailyMed §§ 2.1–2.2, 4–5, 7–8 · Tables 1, 2, 4](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>)
 - [NICE NG158 · Diagnosis §§1.1–1.2, anticoagulation §§1.3–1.4, reperfusion and filters §§1.6–1.7](<https://www.nice.org.uk/guidance/NG158/chapter/recommendations>)
 - [ASRA · 5th edition, therapeutic apixaban and rivaroxaban around neuraxial procedures](<https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766>)
 - [NHS SPS · DOAC monitoring and creatinine clearance](<https://sps.nhs.uk/monitorings/doacs-direct-oral-anticoagulants-monitoring/>)
@@ -2774,7 +2774,7 @@ Candida-артрит нативного суглоба після дренува
 
 Післяопераційна профілактика ВТЕ після ендопротезування або лікування підтвердженої ВТЕ. Для гострого тромбозу оберіть лікувальну схему й зафіксуйте дату зміни дози.
 
-Перорально. Дітям &lt;4 кг потрібна форма 0,15 мг, від 4 до &lt;35 кг таблетки для суспензії по 0,5 мг.
+Перорально. Для дітей &lt;4 кг капсулу ELIQUIS SPRINKLE 0,15 мг відкрийте. Змішайте весь порошок із водою чи молочною сумішшю за інструкцією й дайте впродовж 2 год. Капсулу не ковтають. Від 4 до &lt;35 кг потрібні таблетки для суспензії по 0,5 мг, при ≥35 кг — таблетки по 2,5 чи 5 мг.
 
 **Протипоказання та застереження**
 
@@ -2782,7 +2782,7 @@ Candida-артрит нативного суглоба після дренува
 
 **Функція нирок і печінки**
 
-Для профілактики ВТЕ у дорослих США не вимагають корекції, при CrCl &lt;15 мл/хв або діалізі бракує клінічних даних. У дітей ≥2 років уникайте при рШКФ &lt;30 мл/хв/1,73 м², до 2 років перевірте віковий поріг. При Child–Pugh C не рекомендовано.
+Для профілактики й лікування ВТЕ в дорослих інструкція США не вимагає ниркової корекції. При CrCl &lt;15 мл/хв або діалізі бракує клінічних даних. У дітей апіксабан не рекомендований при рШКФ нижче вікової межі. Постнатальний вік і пороги в мл/хв/1,73 м² за §8.6 та таблицею 12 ELIQUIS — 1 тиждень &lt;8, 2–8 тижнів &lt;12, >8 тижнів до &lt;2 років &lt;22, ≥2 років &lt;30. Не округлюйте вік до тижня. Якщо межа не визначена, звірте з дитячим гематологом до призначення. При Child–Pugh B дозування не визначено, при C не рекомендовано.
 
 **Моніторинг**
 
@@ -2792,11 +2792,11 @@ Candida-артрит нативного суглоба після дренува
 
 За надійного гемостазу розпочніть через 12–24 год після операції. По 2,5 мг перорально двічі на добу протягом 12 діб.
 
-[ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 2.6, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>)
+[ELIQUIS · DailyMed §§ 2.1–2.2, 2.6–2.7, 4–5, 7–8 · Tables 1, 12](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>)
 
 <details><summary>Усі джерела картки</summary>
 
-- [ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 2.6, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>)
+- [ELIQUIS · DailyMed §§ 2.1–2.2, 2.6–2.7, 4–5, 7–8 · Tables 1, 12](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>)
 - [NICE NG158 · Diagnosis §§1.1–1.2, anticoagulation §§1.3–1.4, reperfusion and filters §§1.6–1.7](<https://www.nice.org.uk/guidance/NG158/chapter/recommendations>)
 - [ASRA · 5th edition, therapeutic apixaban and rivaroxaban around neuraxial procedures](<https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766>)
 - [NHS SPS · DOAC monitoring and creatinine clearance](<https://sps.nhs.uk/monitorings/doacs-direct-oral-anticoagulants-monitoring/>)
@@ -6376,7 +6376,7 @@ Active bleeding. Avoid potent combined CYP3A and P-gp inhibitors or inducers. Ot
 
 **Renal and hepatic function**
 
-In adults avoid at CrCl &lt;15 mL/min and monitor closely at 15–29 mL/min. In children ≥1 year avoid if eGFR &lt;50 mL/min/1.73 m², below 1 year check age-specific creatinine limits. Avoid Child–Pugh B/C or liver disease with coagulopathy.
+In adults avoid at CrCl &lt;15 mL/min and monitor closely at 15–29 mL/min. In children ≥1 year avoid if eGFR &lt;50 mL/min/1.73 m², below 1 year check age-specific serum creatinine. Avoid above the 97.5th percentile in XARELTO Table 4. Limits in mg/dL (µmol/L) for weeks 2, 3, 4 of life are 0.52 (46), 0.46 (41), 0.42 (37) respectively. For months 2, 3–9, 10–12 of life they are 0.37 (33), 0.34 (30), 0.36 (32) respectively. Do not extrapolate if no age limit is given. Avoid Child–Pugh B/C or hepatic coagulopathy.
 
 **Monitoring**
 
@@ -6386,11 +6386,11 @@ Confirm last dose before surgery and neuraxial anaesthesia. Recheck paediatric d
 
 After haemostasis start 6–10 h postoperatively. Give 10 mg orally once daily for 35 days.
 
-[XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>)
+[XARELTO · DailyMed §§ 2.1–2.2, 4–5, 7–8 · Tables 1, 2, 4](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>)
 
 <details><summary>All monograph references</summary>
 
-- [XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>)
+- [XARELTO · DailyMed §§ 2.1–2.2, 4–5, 7–8 · Tables 1, 2, 4](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>)
 - [NICE NG158 · Diagnosis §§1.1–1.2, anticoagulation §§1.3–1.4, reperfusion and filters §§1.6–1.7](<https://www.nice.org.uk/guidance/NG158/chapter/recommendations>)
 - [ASRA · 5th edition, therapeutic apixaban and rivaroxaban around neuraxial procedures](<https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766>)
 - [NHS SPS · DOAC monitoring and creatinine clearance](<https://sps.nhs.uk/monitorings/doacs-direct-oral-anticoagulants-monitoring/>)
@@ -6401,7 +6401,7 @@ After haemostasis start 6–10 h postoperatively. Give 10 mg orally once daily f
 
 VTE prophylaxis after arthroplasty or treatment of confirmed VTE. For acute thrombosis select the treatment regimen and record the dose transition date.
 
-Oral. Children &lt;4 kg require the 0.15 mg sprinkle formulation, and 4 to &lt;35 kg require 0.5 mg tablets for suspension.
+Oral. For children &lt;4 kg open the ELIQUIS SPRINKLE 0.15 mg capsule. Mix all the powder with water or infant formula as directed and give within 2 h. Do not swallow the capsule. For 4 to &lt;35 kg use 0.5 mg tablets for suspension and for ≥35 kg use 2.5 or 5 mg tablets.
 
 **Contraindications and cautions**
 
@@ -6409,7 +6409,7 @@ Active bleeding or severe apixaban hypersensitivity. Avoid strong dual P-gp and 
 
 **Renal and hepatic function**
 
-US adult VTE prophylaxis needs no renal adjustment, but clinical data are lacking with CrCl &lt;15 mL/min or dialysis. In children ≥2 years avoid at eGFR &lt;30 mL/min/1.73 m² and check age limits below 2. Not recommended in Child–Pugh C.
+For adult VTE prophylaxis and treatment the US label specifies no renal adjustment. Clinical data are lacking at CrCl &lt;15 mL/min or on dialysis. In children apixaban is not recommended for low eGFR. Postnatal ages and thresholds in mL/min/1.73 m² per §8.6 and ELIQUIS Table 12 are 1 week &lt;8, 2–8 weeks &lt;12, >8 weeks to &lt;2 years &lt;22, ≥2 years &lt;30. Do not round age to the nearest week. If no threshold is defined, consult paediatric haematology before prescribing. No established dose in Child–Pugh B, not recommended in C.
 
 **Monitoring**
 
@@ -6419,11 +6419,11 @@ New back pain or leg weakness after neuraxial puncture warrants urgent evaluatio
 
 After haemostasis start 12–24 h postoperatively. Give 2.5 mg orally twice daily for 35 days.
 
-[ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 2.6, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>)
+[ELIQUIS · DailyMed §§ 2.1–2.2, 2.6–2.7, 4–5, 7–8 · Tables 1, 12](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>)
 
 <details><summary>All monograph references</summary>
 
-- [ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 2.6, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>)
+- [ELIQUIS · DailyMed §§ 2.1–2.2, 2.6–2.7, 4–5, 7–8 · Tables 1, 12](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>)
 - [NICE NG158 · Diagnosis §§1.1–1.2, anticoagulation §§1.3–1.4, reperfusion and filters §§1.6–1.7](<https://www.nice.org.uk/guidance/NG158/chapter/recommendations>)
 - [ASRA · 5th edition, therapeutic apixaban and rivaroxaban around neuraxial procedures](<https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766>)
 - [NHS SPS · DOAC monitoring and creatinine clearance](<https://sps.nhs.uk/monitorings/doacs-direct-oral-anticoagulants-monitoring/>)
@@ -6501,7 +6501,7 @@ Active bleeding. Avoid potent combined CYP3A and P-gp inhibitors or inducers. Ot
 
 **Renal and hepatic function**
 
-In adults avoid at CrCl &lt;15 mL/min and monitor closely at 15–29 mL/min. In children ≥1 year avoid if eGFR &lt;50 mL/min/1.73 m², below 1 year check age-specific creatinine limits. Avoid Child–Pugh B/C or liver disease with coagulopathy.
+In adults avoid at CrCl &lt;15 mL/min and monitor closely at 15–29 mL/min. In children ≥1 year avoid if eGFR &lt;50 mL/min/1.73 m², below 1 year check age-specific serum creatinine. Avoid above the 97.5th percentile in XARELTO Table 4. Limits in mg/dL (µmol/L) for weeks 2, 3, 4 of life are 0.52 (46), 0.46 (41), 0.42 (37) respectively. For months 2, 3–9, 10–12 of life they are 0.37 (33), 0.34 (30), 0.36 (32) respectively. Do not extrapolate if no age limit is given. Avoid Child–Pugh B/C or hepatic coagulopathy.
 
 **Monitoring**
 
@@ -6511,11 +6511,11 @@ Confirm last dose before surgery and neuraxial anaesthesia. Recheck paediatric d
 
 After haemostasis start 6–10 h postoperatively. Give 10 mg orally once daily for 12 days.
 
-[XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>)
+[XARELTO · DailyMed §§ 2.1–2.2, 4–5, 7–8 · Tables 1, 2, 4](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>)
 
 <details><summary>All monograph references</summary>
 
-- [XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>)
+- [XARELTO · DailyMed §§ 2.1–2.2, 4–5, 7–8 · Tables 1, 2, 4](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>)
 - [NICE NG158 · Diagnosis §§1.1–1.2, anticoagulation §§1.3–1.4, reperfusion and filters §§1.6–1.7](<https://www.nice.org.uk/guidance/NG158/chapter/recommendations>)
 - [ASRA · 5th edition, therapeutic apixaban and rivaroxaban around neuraxial procedures](<https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766>)
 - [NHS SPS · DOAC monitoring and creatinine clearance](<https://sps.nhs.uk/monitorings/doacs-direct-oral-anticoagulants-monitoring/>)
@@ -6526,7 +6526,7 @@ After haemostasis start 6–10 h postoperatively. Give 10 mg orally once daily f
 
 VTE prophylaxis after arthroplasty or treatment of confirmed VTE. For acute thrombosis select the treatment regimen and record the dose transition date.
 
-Oral. Children &lt;4 kg require the 0.15 mg sprinkle formulation, and 4 to &lt;35 kg require 0.5 mg tablets for suspension.
+Oral. For children &lt;4 kg open the ELIQUIS SPRINKLE 0.15 mg capsule. Mix all the powder with water or infant formula as directed and give within 2 h. Do not swallow the capsule. For 4 to &lt;35 kg use 0.5 mg tablets for suspension and for ≥35 kg use 2.5 or 5 mg tablets.
 
 **Contraindications and cautions**
 
@@ -6534,7 +6534,7 @@ Active bleeding or severe apixaban hypersensitivity. Avoid strong dual P-gp and 
 
 **Renal and hepatic function**
 
-US adult VTE prophylaxis needs no renal adjustment, but clinical data are lacking with CrCl &lt;15 mL/min or dialysis. In children ≥2 years avoid at eGFR &lt;30 mL/min/1.73 m² and check age limits below 2. Not recommended in Child–Pugh C.
+For adult VTE prophylaxis and treatment the US label specifies no renal adjustment. Clinical data are lacking at CrCl &lt;15 mL/min or on dialysis. In children apixaban is not recommended for low eGFR. Postnatal ages and thresholds in mL/min/1.73 m² per §8.6 and ELIQUIS Table 12 are 1 week &lt;8, 2–8 weeks &lt;12, >8 weeks to &lt;2 years &lt;22, ≥2 years &lt;30. Do not round age to the nearest week. If no threshold is defined, consult paediatric haematology before prescribing. No established dose in Child–Pugh B, not recommended in C.
 
 **Monitoring**
 
@@ -6544,11 +6544,11 @@ New back pain or leg weakness after neuraxial puncture warrants urgent evaluatio
 
 After haemostasis start 12–24 h postoperatively. Give 2.5 mg orally twice daily for 12 days.
 
-[ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 2.6, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>)
+[ELIQUIS · DailyMed §§ 2.1–2.2, 2.6–2.7, 4–5, 7–8 · Tables 1, 12](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>)
 
 <details><summary>All monograph references</summary>
 
-- [ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 2.6, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>)
+- [ELIQUIS · DailyMed §§ 2.1–2.2, 2.6–2.7, 4–5, 7–8 · Tables 1, 12](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>)
 - [NICE NG158 · Diagnosis §§1.1–1.2, anticoagulation §§1.3–1.4, reperfusion and filters §§1.6–1.7](<https://www.nice.org.uk/guidance/NG158/chapter/recommendations>)
 - [ASRA · 5th edition, therapeutic apixaban and rivaroxaban around neuraxial procedures](<https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766>)
 - [NHS SPS · DOAC monitoring and creatinine clearance](<https://sps.nhs.uk/monitorings/doacs-direct-oral-anticoagulants-monitoring/>)

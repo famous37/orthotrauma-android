@@ -59,6 +59,49 @@ globalThis.MedicationReader=(()=>{
    }
    return d
   }
+  function paediatricCheck(id,getPatient,tick,result,disable){
+   const label=input('egfr',t('рШКФ за Шварцом, мл/хв/1,73 м²','Schwartz eGFR, mL/min/1.73 m²'));
+   const field=label.lastChild;
+   const manual=input('renalVerified',t('Вікова межа функції нирок','Age-specific renal limit'),{
+    verified:t('Звірено, відповідає','Checked and within limits'),
+    outside:t('Поза межею або невідомо','Outside limits or unknown')
+   });
+   const select=manual.lastChild;
+   const hint=muted('');
+   hint.setAttribute('aria-live','polite');
+   const panel=add(E('div'),label,manual,hint);
+   const read=()=>M.paediatricRenal(id,getPatient(),label.hidden?select.value:field.value);
+   function update(){
+    tick.checked=false;disable();result.replaceChildren();
+    const check=read();
+    tick.disabled=!check?.ok;
+    if(!check)return;
+    let message;
+    if(check.mode==='unassigned')message=t('До 1 тижня таблиця 12 ELIQUIS не визначає межі. Потрібна консультація дитячого гематолога.',
+     'ELIQUIS Table 12 does not assign a limit before one week. Consult paediatric haematology.');
+    if(check.mode==='postnatal')message=t('ELIQUIS, таблиця 12. Звірте точний вік. Для 2–8 тижнів рШКФ ≥12, після 8 тижнів ≥22 мл/хв/1,73 м².',
+     'ELIQUIS Table 12. Verify exact age. At 2–8 weeks eGFR must be ≥12, after 8 weeks ≥22 mL/min/1.73 m².');
+    if(check.mode==='creatinine')message=t('XARELTO, таблиця 4. Верхня межа креатиніну на 7–9-му місяці життя 0,34 мг/дл (30 мкмоль/л), на 10–12-му 0,36 мг/дл (32 мкмоль/л).',
+     'XARELTO Table 4. Maximum serum creatinine in months 7–9 of life is 0.34 mg/dL (30 µmol/L), in months 10–12 it is 0.36 mg/dL (32 µmol/L).');
+    if(check.mode==='egfr'){
+     message=t('Для цієї схеми рШКФ ','This regimen requires eGFR ')+(check.exclusive?'>':'≥')+check.threshold+
+      t(' мл/хв/1,73 м². Не вводьте CrCl.',' mL/min/1.73 m². Do not enter CrCl.');
+     if(check.exclusive&&check.value===50)message=t('При рШКФ рівно 50 §2.4 PRADAXA не визначає групи. Звірте місцеву інструкцію з дитячим гематологом.',
+      'PRADAXA §2.4 does not assign eGFR exactly 50 to a group. Check the local label with paediatric haematology.');
+    }
+    if(!check.ok&&(field.value||select.value))message+=t(' Розрахунок недоступний.',' Calculation unavailable.');
+    hint.textContent=message;
+   }
+   field.oninput=select.onchange=update;
+   function reset(){
+    field.value=select.value='';
+    const mode=M.paediatricRenal(id,getPatient(),'')?.mode;
+    label.hidden=mode!=='egfr';
+    manual.hidden=mode!=='creatinine'&&mode!=='postnatal';
+    update();
+   }
+   return {panel,reset,ready:()=>read()?.ok===true};
+  }
   function input(key,label,options){
    const select=options&&options!=='time',field=E(select?'select':'input');
    field.name=key;
@@ -765,6 +808,7 @@ globalThis.MedicationReader=(()=>{
     openManual=null;
    };
    const auto=doses.some(q=>q.calc);
+   const oralVte=['apixaban','rivaroxaban','dabigatran'].includes(id);
    const fits=(q,p)=>!partial&&(!p||M.fits(q,p,previous))&&
     (!selected||q.route.split('/').includes(selected))&&match(query,q.for,q.route,routeName(q.route),ages[q.age]);
    const summary=E('div',null,'rx-dose-count');
@@ -774,6 +818,7 @@ globalThis.MedicationReader=(()=>{
     for(const x of controls){
      if(x.rate)x.rate.value='';
      if(x.clearance)x.clearance.value='';
+     if(x.kidney)x.kidney.reset();
      x.tick.checked=false;x.run.disabled=true;x.result.replaceChildren();
     }
    };
@@ -856,6 +901,13 @@ globalThis.MedicationReader=(()=>{
       x.confirm.textContent=(patient?f(patient.kg)+t(' кг · ',' kg · ')+data.age+' '+({days:t('дн.','d'),months:t('міс.','mo'),years:t('р.','yr')})[data.scale]+' · ':'')+(patient?.days!=null?t('Доношений новонароджений. Перевірено вік, показання та обмеження.','Term newborn. Age, indication and restrictions verified.'):
        t('Звірено показання, вік, масу, функцію органів та обмеження схеми.','Indication, age, weight, organ function and regimen restrictions verified.'));
       if(id==='apixaban')x.confirm.textContent+=t(' Перевірено ≥5 діб початкової антикоагуляції та день приймання апіксабану.','Confirmed ≥5 days of initial anticoagulation and the day of apixaban therapy.');
+      if(id==='rivaroxaban'&&patient){
+       x.confirm.textContent+=t(' Перевірено ≥5 діб початкової парентеральної антикоагуляції та приймання з їжею.',
+        'Confirmed ≥5 days of initial parenteral anticoagulation and administration with food.');
+       if(patient.kg<30)x.confirm.textContent+=t(' Обрано суспензію 1 мг/мл.',' Selected 1 mg/mL suspension.');
+      }
+      if(id==='dabigatran')x.confirm.textContent+=t(' Перевірено ≥5 діб початкової парентеральної антикоагуляції. Дитина може ковтати капсули цілими.',
+       'Confirmed ≥5 days of initial parenteral anticoagulation. The child can swallow intact capsules.');
       if(id==='dalteparin'&&patient){
        x.confirm.textContent+=t(' Підтверджено початок лікування симптомної ВТЕ та відсутність тромбоцитопенії.',
         'Confirmed initial treatment of symptomatic VTE and no thrombocytopenia.');
@@ -889,7 +941,9 @@ globalThis.MedicationReader=(()=>{
      const tick=E('input');tick.type='checkbox';
      const confirm=E('span');
      const result=E('output');result.setAttribute('aria-live','polite');
+     const kidney=oralVte?paediatricCheck(id,()=>patient,tick,result,()=>{run.disabled=true}):null;
      const run=btn(t('Розрахувати дозу','Calculate dose'),()=>{
+      if(kidney&&!kidney.ready())return;
       if(clearance&&active&&!M.matchesCaseRenal(active.renal,clearance.value)){
        result.replaceChildren(warn(t('CrCl не узгоджується з випадком або ця схема недоступна. Звірте аналіз, одиниці й межі до розрахунку.',
         'CrCl does not match this case or this regimen is unavailable. Review the lab result, units and thresholds first.')));
@@ -945,15 +999,15 @@ globalThis.MedicationReader=(()=>{
       result.scrollIntoView({block:'nearest'});
      },'rx-primary');
      for(const field of [rate,clearance])if(field)field.oninput=()=>{tick.checked=false;run.disabled=true;result.replaceChildren()};
-     tick.onchange=()=>{closeManual();run.disabled=!tick.checked;result.replaceChildren()};
+     tick.onchange=()=>{closeManual();run.disabled=!tick.checked||tick.disabled;result.replaceChildren()};
      const renalReview=clearance&&active?profile.renalCard():null;
      if(renalReview&&!M.matchesCaseRenal(active.renal)){
       renalReview.append(warn(t('Перевірте дані випадку. Якщо за точности поля CrCl перетинає межу схеми, автоматичний розрахунок недоступний.','Review case suitability. Calculation is unavailable if CrCl crosses a regimen threshold at the available precision.')));
       clearance.disabled=tick.disabled=true;
      }
-     const box=add(E('div'),rateLabel,renalReview,renal,limit,add(E('label',null,'rx-confirm'),tick,confirm),run,result);
+     const box=add(E('div'),rateLabel,renalReview,renal,limit,kidney?.panel,add(E('label',null,'rx-confirm'),tick,confirm),run,result);
      box.hidden=true;run.disabled=true;
-     controls.push({q,box,tick,run,confirm,result,rate,clearance});panel.append(box);
+     controls.push({q,box,tick,run,confirm,result,rate,clearance,kidney});panel.append(box);
     }
     if(!review?.blocked&&(id==='ferric-carboxymaltose'||id==='ferric-derisomaltose'))
      panel.append(row(t('Перша інфузія · розрахунок','First infusion calculator'),'t/iv-iron/'+id,t('Від 50 кг · Hb у г/л','From 50 kg · Hb in g/L')));

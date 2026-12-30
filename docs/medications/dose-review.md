@@ -163,10 +163,10 @@ Each line groups records sharing one primary source URL. The identifiers combine
 | [FRAGMIN · DailyMed §§ 2.2, 2.4–2.5, 4, 5.1, 5.3 · Tables 2, 5, 6](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23527b8b-9b28-4e6d-9751-33b143975ac7>) | dalteparin/1 +, dalteparin/2, dalteparin/3, dalteparin/4 |
 | [HEPARIN · DailyMed §§ 2.3–2.5, 2.7, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7014808d-cec9-4b2c-8eb5-940493e356ab>) | heparin/1, heparin/2 |
 | [ARIXTRA · DailyMed §§ 2.2, 2.4–2.5, Tables 1–3, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d3b30c68-cf45-4b46-8ba6-72090f7ba01a>) | fondaparinux/1, fondaparinux/2, fondaparinux/3 |
-| [XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>) | rivaroxaban/1, rivaroxaban/2, rivaroxaban/3, rivaroxaban/4 +, rivaroxaban/5 |
-| [ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 2.6, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>) | apixaban/1, apixaban/2 +, apixaban/3, apixaban/4 |
+| [XARELTO · DailyMed §§ 2.1–2.2, 4–5, 7–8 · Tables 1, 2, 4](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610>) | rivaroxaban/1, rivaroxaban/2, rivaroxaban/3, rivaroxaban/4 +, rivaroxaban/5 |
+| [ELIQUIS · DailyMed §§ 2.1–2.2, 2.6–2.7, 4–5, 7–8 · Tables 1, 12](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>) | apixaban/1, apixaban/2 +, apixaban/3, apixaban/4 |
 | [PRADAXA · DailyMed §§ 2.2–2.5, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ba74e3cd-b06f-4145-b284-5fd6b84ff3c9>) | dabigatran/1 +, dabigatran/2 +, dabigatran/3 |
-| [SAVAYSA · DailyMed §§ 2.2, 4–5, 7–8, 14.2](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e77d3400-56ad-11e3-949a-0800200c9a66>) | edoxaban/1 |
+| [SAVAYSA · DailyMed §§ 2.2, 4–5, 7–8, 14.2](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e77d3400-56ad-11e3-949a-0800200c9a66>) | edoxaban/1 + |
 | [JANTOVEN · DailyMed §§ 2.2–2.4, 2.8, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=19a69a72-ac5d-45d5-a94d-a5aaecbe4730>) | warfarin/1 + |
 | [PLAVIX · DailyMed §§ 2.2, 4, 5.3, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de8b0b67-eb25-4684-83b5-7ad785314227>) | clopidogrel/1 |
 | [FIBRYGA · DailyMed §§ 2.1–2.3, 4–5, 8.4](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e3422d2a-2cb6-6f49-0be7-cb960b3d5bd5>) | fibrinogen/1, fibrinogen/2, fibrinogen/3 |

@@ -7650,8 +7650,8 @@ globalThis.medCatalog={
     "Active bleeding. Avoid potent combined CYP3A and P-gp inhibitors or inducers. Other anticoagulants compound bleeding. At CrCl 15 to <80 mL/min avoid combined P-gp and moderate CYP3A inhibitors such as erythromycin unless benefit outweighs risk. Avoid rifampicin because of thrombotic risk."
    ],
    "organ": [
-    "Дорослим уникайте при CrCl <15 мл/хв, при 15–29 мл/хв посильте нагляд. У дітей від 1 року уникайте при рШКФ <50 мл/хв/1,73 м², до 1 року звірте креатинін з віковим порогом. Не застосовуйте при Child–Pugh B/C або коагулопатії печінкового походження.",
-    "In adults avoid at CrCl <15 mL/min and monitor closely at 15–29 mL/min. In children ≥1 year avoid if eGFR <50 mL/min/1.73 m², below 1 year check age-specific creatinine limits. Avoid Child–Pugh B/C or liver disease with coagulopathy."
+    "У дорослих уникайте при CrCl <15 мл/хв, при 15–29 мл/хв посильте нагляд. У дітей від 1 року уникайте при рШКФ <50 мл/хв/1,73 м², до 1 року звірте креатинін сироватки за віком. Уникайте при перевищенні 97,5-го перцентиля за таблицею 4 XARELTO. Межі в мг/дл (мкмоль/л) за тижнями життя 2, 3, 4 відповідно 0,52 (46), 0,46 (41), 0,42 (37). За місяцями життя 2, 3–9, 10–12 відповідно 0,37 (33), 0,34 (30), 0,36 (32). За відсутности вікового порога не екстраполюйте. Уникайте при Child–Pugh B/C чи печінковій коагулопатії.",
+    "In adults avoid at CrCl <15 mL/min and monitor closely at 15–29 mL/min. In children ≥1 year avoid if eGFR <50 mL/min/1.73 m², below 1 year check age-specific serum creatinine. Avoid above the 97.5th percentile in XARELTO Table 4. Limits in mg/dL (µmol/L) for weeks 2, 3, 4 of life are 0.52 (46), 0.46 (41), 0.42 (37) respectively. For months 2, 3–9, 10–12 of life they are 0.37 (33), 0.34 (30), 0.36 (32) respectively. Do not extrapolate if no age limit is given. Avoid Child–Pugh B/C or hepatic coagulopathy."
    ],
    "watch": [
     "Звірте час останньої дози перед втручанням і нейроаксіальною анестезією. У дітей перераховуйте дозу при зміні маси. Нейроаксіальна анестезія в дорослих. Для планової пункції після низької дози ASRA пропонує перерву ≥24 год (30 год при CrCl <30 мл/хв), після високої ≥72 год. Першу післяопераційну дозу дайте лише після гемостазу й належного хірургічного інтервалу. Від пункції чи видалення катетера витримайте ≥6 год до низької або ≥24 год до високої дози. Після травматичної пункції відкладіть ривароксабан на ≥24 год. Якщо дозу дали за наявности катетера, до його видалення терміново погодьте тактику з анестезіологом.",
@@ -7663,7 +7663,7 @@ globalThis.medCatalog={
    ],
    "refs": [
     [
-     "XARELTO · DailyMed §§ 2.1–2.2, Tables 1–2, 4–5, 7–8",
+     "XARELTO · DailyMed §§ 2.1–2.2, 4–5, 7–8 · Tables 1, 2, 4",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610"
     ],
     [
@@ -7882,20 +7882,20 @@ globalThis.medCatalog={
     "Active bleeding or severe apixaban hypersensitivity. Avoid strong dual P-gp and CYP3A4 inducers such as rifampicin. With ketoconazole, itraconazole or ritonavir the US label requires a 50% reduction of adult doses of 5 or 10 mg twice daily. At 2.5 mg twice daily avoid coadministration. Check other inhibitors separately. These interactions have not been studied in children."
    ],
    "organ": [
-    "Для профілактики ВТЕ у дорослих США не вимагають корекції, при CrCl <15 мл/хв або діалізі бракує клінічних даних. У дітей ≥2 років уникайте при рШКФ <30 мл/хв/1,73 м², до 2 років перевірте віковий поріг. При Child–Pugh C не рекомендовано.",
-    "US adult VTE prophylaxis needs no renal adjustment, but clinical data are lacking with CrCl <15 mL/min or dialysis. In children ≥2 years avoid at eGFR <30 mL/min/1.73 m² and check age limits below 2. Not recommended in Child–Pugh C."
+    "Для профілактики й лікування ВТЕ в дорослих інструкція США не вимагає ниркової корекції. При CrCl <15 мл/хв або діалізі бракує клінічних даних. У дітей апіксабан не рекомендований при рШКФ нижче вікової межі. Постнатальний вік і пороги в мл/хв/1,73 м² за §8.6 та таблицею 12 ELIQUIS — 1 тиждень <8, 2–8 тижнів <12, >8 тижнів до <2 років <22, ≥2 років <30. Не округлюйте вік до тижня. Якщо межа не визначена, звірте з дитячим гематологом до призначення. При Child–Pugh B дозування не визначено, при C не рекомендовано.",
+    "For adult VTE prophylaxis and treatment the US label specifies no renal adjustment. Clinical data are lacking at CrCl <15 mL/min or on dialysis. In children apixaban is not recommended for low eGFR. Postnatal ages and thresholds in mL/min/1.73 m² per §8.6 and ELIQUIS Table 12 are 1 week <8, 2–8 weeks <12, >8 weeks to <2 years <22, ≥2 years <30. Do not round age to the nearest week. If no threshold is defined, consult paediatric haematology before prescribing. No established dose in Child–Pugh B, not recommended in C."
    ],
    "watch": [
     "При новому болю в спині чи слабкості ніг після нейроаксіальної пункції терміново виключіть гематому. Нейроаксіальна анестезія в дорослих. Для планової пункції після низької дози ASRA пропонує перерву ≥36 год, після високої ≥72 год. Першу післяопераційну дозу дайте лише після гемостазу й належного хірургічного інтервалу. Від пункції чи видалення катетера витримайте ≥6 год до низької або ≥24 год до високої дози. Після травматичної пункції відкладіть апіксабан на ≥48 год. Якщо дозу дали за наявности катетера, до його видалення терміново погодьте тактику з анестезіологом.",
     "New back pain or leg weakness after neuraxial puncture warrants urgent evaluation for haematoma. Adult neuraxial procedures. For elective placement ASRA suggests withholding ≥36 h after a low dose or ≥72 h after a high dose. Require surgical haemostasis and the applicable postoperative interval. From placement or catheter removal allow ≥6 h to the first low dose or ≥24 h to the first high dose. After traumatic puncture delay apixaban ≥48 h. If given with a catheter in place, urgently consult anaesthesia before removal."
    ],
    "forms": [
-    "Перорально. Дітям <4 кг потрібна форма 0,15 мг, від 4 до <35 кг таблетки для суспензії по 0,5 мг.",
-    "Oral. Children <4 kg require the 0.15 mg sprinkle formulation, and 4 to <35 kg require 0.5 mg tablets for suspension."
+    "Перорально. Для дітей <4 кг капсулу ELIQUIS SPRINKLE 0,15 мг відкрийте. Змішайте весь порошок із водою чи молочною сумішшю за інструкцією й дайте впродовж 2 год. Капсулу не ковтають. Від 4 до <35 кг потрібні таблетки для суспензії по 0,5 мг, при ≥35 кг — таблетки по 2,5 чи 5 мг.",
+    "Oral. For children <4 kg open the ELIQUIS SPRINKLE 0.15 mg capsule. Mix all the powder with water or infant formula as directed and give within 2 h. Do not swallow the capsule. For 4 to <35 kg use 0.5 mg tablets for suspension and for ≥35 kg use 2.5 or 5 mg tablets."
    ],
    "refs": [
     [
-     "ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 2.6, 4–5, 7–8",
+     "ELIQUIS · DailyMed §§ 2.1–2.2, 2.6–2.7, 4–5, 7–8 · Tables 1, 12",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0"
     ],
     [
@@ -8080,12 +8080,12 @@ globalThis.medCatalog={
     "Active bleeding or mechanical heart valve. Avoid rifampicin. For these VTE indications avoid P-gp inhibitors when CrCl <50 mL/min."
    ],
    "organ": [
-    "Дорослим потрібен CrCl >30 мл/хв, дітям рШКФ ≥50 мл/хв/1,73 м². При гострому погіршенні функції нирок припиніть і переоцініть лікування.",
-    "Requires adult CrCl >30 mL/min or paediatric eGFR ≥50 mL/min/1.73 m². Stop and reassess in acute renal failure."
+    "Для наведених схем у дорослих потрібен CrCl >30 мл/хв. У дітей розрахуйте рШКФ за Шварцом. За рШКФ <50 мл/хв/1,73 м² уникайте дабігатрану, за >50 застосовуйте таблицю 1 PRADAXA. Значення рівно 50 у §2.4 окремо не визначене. До призначення звірте місцеву інструкцію з дитячим гематологом. При гострій нирковій недостатності припиніть і переоцініть лікування.",
+    "The adult regimens shown require CrCl >30 mL/min. In children estimate GFR using Schwartz. At eGFR <50 mL/min/1.73 m² avoid dabigatran, at >50 use PRADAXA Table 1. Exactly 50 is not assigned in §2.4. Check the local label with paediatric haematology before prescribing. Stop and reassess in acute renal failure."
    ],
    "watch": [
-    "Дорослі, планова нейроаксіальна або глибока блокада за ASRA. Перед пункцією після низької дози витримайте ≥48 год. Після високої дози при CrCl ≥50 мл/хв витримайте ≥72 год, при CrCl 30–49 мл/хв — 120 год. Від пункції або видалення катетера до першої післяопераційної дози потрібно ≥6 год для низької або ≥24 год для високої дози й надійний гемостаз. Специфічний антидот — ідаруцизумаб.",
-    "Adults, elective neuraxial or deep block per ASRA. Before placement allow ≥48 h after low dosing. After high dosing at CrCl ≥50 mL/min allow ≥72 h. At CrCl 30–49 mL/min allow 120 h. Require haemostasis and ≥6 h from placement or catheter removal to the first postoperative low dose or ≥24 h to a high dose. Idarucizumab is the specific antidote."
+    "Дорослі, планова нейроаксіальна або глибока блокада за ASRA. Якщо CrCl <30 мл/хв, уникайте блокади, хіба що виміряна концентрація дабігатрану в плазмі <30 нг/мл. В інших випадках перед пункцією після низької дози витримайте ≥48 год. Після високої дози при CrCl ≥50 мл/хв витримайте ≥72 год, при CrCl 30–49 мл/хв — 120 год. Від пункції або видалення катетера до першої післяопераційної дози потрібно ≥6 год для низької або ≥24 год для високої дози й надійний гемостаз. Специфічний антидот — ідаруцизумаб.",
+    "Adults, elective neuraxial or deep block per ASRA. If CrCl <30 mL/min avoid the block unless measured plasma dabigatran is <30 ng/mL. Otherwise before placement allow ≥48 h after low dosing. After high dosing at CrCl ≥50 mL/min allow ≥72 h. At CrCl 30–49 mL/min allow 120 h. Require haemostasis and ≥6 h from placement or catheter removal to the first postoperative low dose or ≥24 h to a high dose. Idarucizumab is the specific antidote."
    ],
    "forms": [
     "Капсули 75, 110, 150 мг ковтають цілими. Не відкривайте й не замінюйте гранулами в тій самій дозі. Для дітей 185 мг = 110 мг + 75 мг, 220 мг = 2 капсули по 110 мг, 260 мг = 150 мг + 110 мг за один прийом.",
@@ -8099,6 +8099,10 @@ globalThis.medCatalog={
     [
      "ASRA · Regional anaesthesia and antithrombotics, 5th edition (2025)",
      "https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766"
+    ],
+    [
+     "NICE NG158 · Diagnosis §§1.1–1.2, anticoagulation §§1.3–1.4, reperfusion and filters §§1.6–1.7",
+     "https://www.nice.org.uk/guidance/NG158/chapter/recommendations"
     ]
    ],
    "doses": [
@@ -8124,14 +8128,15 @@ globalThis.medCatalog={
       "Acute DVT or PE after 5–10 days of parenteral anticoagulation, CrCl >30 mL/min"
      ],
      "dose": [
-      "150 мг двічі на добу. Тривалість залежить від причини тромбозу та ризику кровотечі.",
-      "150 mg twice daily. Determine duration by cause and bleeding risk."
+      "150 мг двічі на добу. За підтвердженого проксимального ТГВ або стабільної ТЕЛА загальний курс антикоагуляції ≥3 місяців. Далі зіставте ризики рецидиву й кровотечі.",
+      "150 mg twice daily. For confirmed proximal DVT or stable PE give ≥3 months of anticoagulation in total. Then reassess recurrence and bleeding risks."
      ],
      "age": "adult",
      "route": "PO",
      "ref": 0,
      "support": [
-      1
+      1,
+      2
      ]
     },
     {
@@ -8201,12 +8206,12 @@ globalThis.medCatalog={
     "Oral DVT or PE treatment following initial parenteral anticoagulation. Verify body weight, CrCl and drug interactions before switching."
    ],
    "avoid": [
-    "Активна патологічна кровотеча. Уникайте рифампіцину. Перевірте взаємодії з інгібіторами P-gp, зокрема верапаміл і хінідин.",
-    "Active pathological bleeding. Avoid rifampicin. Review P-gp inhibitors including verapamil and quinidine."
+    "Активна патологічна кровотеча. Уникайте рифампіцину. У Hokusai VTE дозу зменшували при застосуванні верапамілу, хінідину чи короткому курсі азитроміцину, кларитроміцину, еритроміцину, перорального ітраконазолу або кетоконазолу. Інші інгібітори P-gp звіряйте окремо за місцевою інструкцією.",
+    "Active pathological bleeding. Avoid rifampicin. Hokusai VTE used dose reduction with verapamil, quinidine or short courses of azithromycin, clarithromycin, erythromycin, oral itraconazole or oral ketoconazole. Check other P-gp inhibitors separately against the local label."
    ],
    "organ": [
-    "Розрахуйте CrCl за Cockcroft–Gault. При CrCl <15 мл/хв або Child–Pugh B/C препарат не рекомендовано.",
-    "Calculate Cockcroft–Gault CrCl. Not recommended at CrCl <15 mL/min or Child–Pugh B/C."
+    "Розрахуйте CrCl за Cockcroft–Gault. При CrCl <15 мл/хв або Child–Pugh B/C препарат не рекомендовано. До Hokusai VTE не включали пацієнтів із CrCl <30 мл/хв. За 15–29 мл/хв узгодьте початок лікування з фахівцем.",
+    "Calculate Cockcroft–Gault CrCl. Not recommended at CrCl <15 mL/min or Child–Pugh B/C. Hokusai VTE excluded patients with CrCl <30 mL/min. At 15–29 mL/min obtain specialist advice before starting."
    ],
    "watch": [
     "Перед операцією перевірте час останньої дози. Контролюйте гемоглобін. Поріг CrCl >95 мл/хв в інструкції США стосується фібриляції передсердь. Перед плановою нейроаксіальною або глибокою блокадою за ASRA витримайте ≥72 год після лікувальної дози. До першої післяопераційної дози потрібні гемостаз і ≥24 год від пункції або видалення катетера. Високий ризик кровотечі може потребувати довшої паузи.",
@@ -8224,6 +8229,10 @@ globalThis.medCatalog={
     [
      "ASRA · Regional anaesthesia and antithrombotics, 5th edition (2025)",
      "https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766"
+    ],
+    [
+     "NICE NG158 · Diagnosis §§1.1–1.2, anticoagulation §§1.3–1.4, reperfusion and filters §§1.6–1.7",
+     "https://www.nice.org.uk/guidance/NG158/chapter/recommendations"
     ]
    ],
    "doses": [
@@ -8233,12 +8242,15 @@ globalThis.medCatalog={
       "Treatment after 5–10 days of parenteral anticoagulation"
      ],
      "dose": [
-      "60 мг раз на добу. Зменште до 30 мг раз на добу при CrCl 15–50 мл/хв, масі ≤60 кг або прийманні визначених інструкцією інгібіторів P-gp. Достатньо одного критерію. Тривалість за ризиком рецидиву.",
-      "60 mg daily. Reduce to 30 mg daily for CrCl 15–50 mL/min, weight ≤60 kg or a label-specified P-gp inhibitor. One criterion suffices. Duration depends on recurrence risk."
+      "60 мг раз на добу. Зменште до 30 мг раз на добу при CrCl 15–50 мл/хв, масі ≤60 кг або прийманні визначених інструкцією інгібіторів P-gp. Достатньо одного критерію. За підтвердженого проксимального ТГВ або стабільної ТЕЛА загальний курс антикоагуляції ≥3 місяців. Далі зіставте ризики рецидиву й кровотечі.",
+      "60 mg daily. Reduce to 30 mg daily for CrCl 15–50 mL/min, weight ≤60 kg or a label-specified P-gp inhibitor. One criterion suffices. For confirmed proximal DVT or stable PE give ≥3 months of anticoagulation in total. Then reassess recurrence and bleeding risks."
      ],
      "age": "adult",
      "route": "PO",
-     "ref": 0
+     "ref": 0,
+     "support": [
+      2
+     ]
     }
    ]
   },
