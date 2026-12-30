@@ -7315,7 +7315,14 @@ globalThis.medCatalog={
      }
     }
    ],
-   "keywords": "lovenox clexane клексан нейроаксіальна епідуральний катетер спінальна анестезія нейроаксіальний інтервал neuraxial spinal epidural catheter ASRA"
+   "keywords": "lovenox clexane клексан нейроаксіальна епідуральний катетер спінальна анестезія нейроаксіальний інтервал neuraxial spinal epidural catheter ASRA",
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Профілактика після операції, лікування ТГВ, дитячі вікові групи, кліренс креатиніну й контроль анти-Ха.",
+     "en": "Postoperative prophylaxis, DVT treatment, paediatric age bands, creatinine clearance and anti-Xa monitoring."
+    }
+   }
   },
   {
    "id": "dalteparin",
@@ -7442,7 +7449,14 @@ globalThis.medCatalog={
      }
     }
    ],
-   "keywords": "нейроаксіальна епідуральний катетер спінальна анестезія нейроаксіальний інтервал neuraxial spinal epidural catheter ASRA"
+   "keywords": "нейроаксіальна епідуральний катетер спінальна анестезія нейроаксіальний інтервал neuraxial spinal epidural catheter ASRA",
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Початок після ендопротезування кульші, дитячі дози за віком, форма без консервантів та анти-Ха.",
+     "en": "Start after hip replacement, age-specific paediatric doses, preservative-free formulation and anti-Xa monitoring."
+    }
+   }
   },
   {
    "id": "heparin",
@@ -7524,7 +7538,14 @@ globalThis.medCatalog={
      }
     }
    ],
-   "keywords": "нейроаксіальна епідуральний катетер спінальна анестезія нейроаксіальний інтервал neuraxial spinal epidural catheter ASRA"
+   "keywords": "нейроаксіальна епідуральний катетер спінальна анестезія нейроаксіальний інтервал neuraxial spinal epidural catheter ASRA",
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Профілактика в дорослих та обмеження навантажувального болюса в дітей. Відмінності між болюсом та інфузією.",
+     "en": "Adult prophylaxis, restrictions on paediatric loading doses and the distinction between bolus and infusion."
+    }
+   }
   },
   {
    "id": "fondaparinux",
@@ -7651,7 +7672,14 @@ globalThis.medCatalog={
      }
     }
    ],
-   "keywords": "нейроаксіальна епідуральний катетер спінальна анестезія нейроаксіальний інтервал neuraxial spinal epidural catheter ASRA"
+   "keywords": "нейроаксіальна епідуральний катетер спінальна анестезія нейроаксіальний інтервал neuraxial spinal epidural catheter ASRA",
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Профілактика після операції в дорослих, вибір початкової дози й шприца в дітей, ниркова функція.",
+     "en": "Adult postoperative prophylaxis, paediatric initial dose and syringe selection, renal function."
+    }
+   }
   },
   {
    "id": "rivaroxaban",
@@ -7883,6 +7911,13 @@ globalThis.medCatalog={
       "This pathway assumes stable CrCl ≥30 mL/min. US label data are limited at CrCl 15–29 mL/min. Individualise treatment and monitor closely. Avoid at CrCl <15 mL/min, in Child–Pugh B/C or hepatic coagulopathy."
      ]
     }
+   },
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Профілактика після ендопротезування, лікування ВТЕ, вагові групи в дітей, функція нирок і приймання з їжею.",
+     "en": "Arthroplasty prophylaxis, VTE treatment, paediatric weight bands, renal function and food requirements."
+    }
    }
   },
   {
@@ -8081,6 +8116,13 @@ globalThis.medCatalog={
       "This pathway assumes stable CrCl ≥30 mL/min. Individualise anticoagulant selection below this level or with acute kidney injury. The US label specifies no renal adjustment for VTE, but clinical data are lacking at CrCl <15 mL/min or on dialysis. No established dose in Child–Pugh B, not recommended in C."
      ]
     }
+   },
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Профілактика й лікування ВТЕ, перехід між етапами лікування в дітей, форми й ниркові обмеження.",
+     "en": "VTE prophylaxis and treatment, paediatric treatment phases, formulations and renal limits."
+    }
    }
   },
   {
@@ -8211,7 +8253,14 @@ globalThis.medCatalog={
       "interval": 12
      }
     }
-   ]
+   ],
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Лікування ВТЕ та профілактика після заміни кульші, приймання цілих капсул, ниркові обмеження.",
+     "en": "VTE treatment and prophylaxis after hip replacement, intact capsules and renal limits."
+    }
+   }
   },
   {
    "id": "edoxaban",
@@ -8271,7 +8320,14 @@ globalThis.medCatalog={
       2
      ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Лікування ВТЕ після початкової парентеральної терапії та критерії зменшення дози.",
+     "en": "VTE treatment after initial parenteral therapy and criteria for dose reduction."
+    }
+   }
   },
   {
    "id": "warfarin",
@@ -8336,7 +8392,14 @@ globalThis.medCatalog={
      ]
     }
    ],
-   "keywords": "гепарин-індукована тромбоцитопенія ГІТ HIT варфарин warfarin"
+   "keywords": "гепарин-індукована тромбоцитопенія ГІТ HIT варфарин warfarin",
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Перший спровокований епізод ВТЕ, початок терапії, цільове МНВ та тривалість лікування.",
+     "en": "First provoked VTE, treatment initiation, target INR and treatment duration."
+    }
+   }
   },
   {
    "id": "aspirin",
@@ -8419,7 +8482,14 @@ globalThis.medCatalog={
      ]
     }
    ],
-   "keywords": "acetylsalicylic acid ацетилсаліцилова кислота"
+   "keywords": "acetylsalicylic acid ацетилсаліцилова кислота",
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Профілактика ВТЕ після планового ендопротезування за місцевим протоколом Royal Devon, протипоказання.",
+     "en": "VTE prophylaxis after elective arthroplasty under the local Royal Devon protocol and contraindications."
+    }
+   }
   },
   {
    "id": "clopidogrel",
@@ -8472,7 +8542,14 @@ globalThis.medCatalog={
      "route": "PO",
      "ref": 0
     }
-   ]
+   ],
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Підтримувальна доза, взаємодії та застереження перед нейроаксіальними процедурами.",
+     "en": "Maintenance dose, interactions and precautions before neuraxial procedures."
+    }
+   }
   },
   {
    "id": "tranexamic-acid",
@@ -8562,7 +8639,14 @@ globalThis.medCatalog={
      }
     }
    ],
-   "keywords": "txa транексам"
+   "keywords": "txa транексам",
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Травматична кровотеча, час першого введення та відмінність навантажувальної дози від інфузії.",
+     "en": "Traumatic bleeding, time to first administration and loading dose versus infusion."
+    }
+   }
   },
   {
    "id": "fibrinogen",
@@ -8662,7 +8746,14 @@ globalThis.medCatalog={
       "maxMonths": 216
      }
     }
-   ]
+   ],
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Вікові схеми, повторна оцінка гемостазу й фактичний вміст фібриногену у флаконі.",
+     "en": "Age-specific dosing, reassessment of haemostasis and actual fibrinogen content per vial."
+    }
+   }
   },
   {
    "id": "pcc",
@@ -8781,7 +8872,14 @@ globalThis.medCatalog={
      ]
     }
    ],
-   "keywords": "4f pcc кпк"
+   "keywords": "4f pcc кпк",
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "KCENTRA для реверсії варфарину, межі МНВ й маси, максимальні дози, гепарин у складі.",
+     "en": "KCENTRA for warfarin reversal, INR and weight limits, dose caps and heparin content."
+    }
+   }
   },
   {
    "id": "protamine",
@@ -8856,7 +8954,14 @@ globalThis.medCatalog={
       "reversal"
      ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Окремі схеми нейтралізації нефракціонованого гепарину й еноксапарину, час і швидкість введення.",
+     "en": "Separate reversal regimens for unfractionated heparin and enoxaparin, timing and administration rate."
+    }
+   }
   },
   {
    "id": "vitamin-k",
@@ -8916,7 +9021,14 @@ globalThis.medCatalog={
      ]
     }
    ],
-   "keywords": "phytonadione фітоменадіон"
+   "keywords": "phytonadione фітоменадіон",
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Реверсія антагоністів вітаміну К при травматичній кровотечі, швидкість введення та контроль МНВ.",
+     "en": "Vitamin K antagonist reversal in traumatic bleeding, administration rate and INR monitoring."
+    }
+   }
   },
   {
    "id": "idarucizumab",
@@ -8968,7 +9080,14 @@ globalThis.medCatalog={
       "reversal"
      ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Реверсія дабігатрану, введення через інфузійну лінію та умови повторної дози.",
+     "en": "Dabigatran reversal, IV line use and criteria for a repeat dose."
+    }
+   }
   },
   {
    "id": "desmopressin",
@@ -9030,7 +9149,14 @@ globalThis.medCatalog={
       "maxMonths": 1560
      }
     }
-   ]
+   ],
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Внутрішньовенна доза, розведення, функція нирок, глюкокортикоїди та ризик гіпонатріємії.",
+     "en": "IV dose, dilution, renal function, glucocorticoids and risk of hyponatraemia."
+    }
+   }
   },
   {
    "id": "alteplase",
@@ -9079,7 +9205,14 @@ globalThis.medCatalog={
      "route": "IV",
      "ref": 0
     }
-   ]
+   ],
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Схема при масивній ТЕЛА, ризик кровотечі після операції чи травми та моніторинг.",
+     "en": "Regimen for massive pulmonary embolism, bleeding risk after surgery or trauma and monitoring."
+    }
+   }
   },
   {
    "id": "argatroban",
@@ -9139,7 +9272,14 @@ globalThis.medCatalog={
       1
      ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Початкова інфузія при гепарин-індукованій тромбоцитопенії, функція печінки та контроль АЧТЧ.",
+     "en": "Initial infusion for heparin-induced thrombocytopenia, liver function and aPTT monitoring."
+    }
+   }
   },
   {
    "id": "alendronate",
@@ -13814,7 +13954,14 @@ globalThis.medCatalog={
    "watch": [
     "Вихідний і серійний АЧТЧ, Hb, тромбоцити, креатинін і кровоточивість рани. Після зміни швидкості повторіть АЧТЧ за локальним протоколом. При гострій ГІТ не починайте варфарин до відновлення кількости тромбоцитів.",
     "Baseline and serial aPTT, Hb, platelets, creatinine and wound bleeding. Recheck aPTT after rate changes per institutional protocol. In acute HIT do not start warfarin before platelet count recovery."
-   ]
+   ],
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Застосування при гепарин-індукованій тромбоцитопенії, одиниці швидкости інфузії та моніторинг.",
+     "en": "Use in heparin-induced thrombocytopenia, infusion rate units and monitoring."
+    }
+   }
   },
   {
    "id": "ferrous-sulfate",

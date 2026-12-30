@@ -52,8 +52,17 @@ globalThis.MedicationReader=(()=>{
   const active=activeCase;
   const profile=RxCaseView({active,save:value=>{activeCase=value},M,t,L,f,E,add,btn,go,back,h1,h2,block,muted,input,root});
   if(type==='case'){profile.editor();return}
-  function sources(items){
+  function sources(items,review){
    const d=add(E('details',null,'rx-panel'),E('summary',t('Першоджерела','References')));
+   if(review){
+    const date=E('time',new Intl.DateTimeFormat(uk?'uk-UA':'en-GB',{
+     day:'numeric',month:'long',year:'numeric',timeZone:'UTC'
+    }).format(new Date(review.date)));
+    date.dateTime=review.date;
+    d.append(add(E('div',null,'rx-review-note'),
+     add(E('strong'),t('Звірено з джерелами · ','Checked against sources · '),date),
+     p(review.topic[uk?'uk':'en'])));
+   }
    for(const [i,[label,link]] of items.entries()){
     const a=E('a',(i+1)+'. '+label);a.href=link;a.rel='noopener noreferrer';if(!window.rxNative)a.target='_blank';d.append(a)
    }
@@ -1079,7 +1088,7 @@ globalThis.MedicationReader=(()=>{
     oxycodone:'mme',morphine:'mme',hydromorphone:'mme',dexamethasone:'steroid',methylprednisolone:'steroid',prednisolone:'steroid',hydrocortisone:'steroid'}[id];
    if(previous)root.append(row(t('Повна картка препарату','Full drug monograph'),'d/'+id));
    if(!review?.blocked&&related&&(!previous||['surgical-prophylaxis','vte'].includes(via)))root.append(row(tools.find(x=>x[0]===related)[1],'t/'+related));
-   root.append(sources(d.refs));
+   root.append(sources(d.refs,d.review));
    const links=protocols.filter(x=>x.drugs.includes(id)&&x!==previous&&id!=='regular-insulin');
    if(links.length)add(root,h2(protoTab),...links.map(x=>row(L(x.title),'p/'+x.id)));
   }

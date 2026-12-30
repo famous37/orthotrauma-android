@@ -423,6 +423,23 @@ assert.deepEqual(matches('calcium-gluconate',56,17),[]);
 // indication, qualifiers, calculations, references and label changes were reviewed.
 const reviewed=require('./dose-snapshot.json');
 const {createHash}=require('node:crypto');
+// Bind each dated note to the entire card, including the references and both languages.
+const revisions=require('./medicine-reviews11.json');
+assert.deepEqual(Object.keys(revisions).sort(),drugs.filter(d=>d.review).map(d=>d.id).sort());
+const haemostasis=drugs.filter(d=>d.group==='hemostasis');
+assert.equal(haemostasis.length,21);
+assert.equal(haemostasis.reduce((n,d)=>n+d.doses.length,0),48);
+for(const d of drugs){
+ if(d.group==='hemostasis')assert.ok(d.review,d.id);
+ if(!d.review)continue;
+ const {date,topic}=d.review;
+ assert.match(date,/^\d{4}-\d{2}-\d{2}$/);
+ assert.equal(new Date(date).toISOString().slice(0,10),date);
+ textPair([topic.uk,topic.en]);
+ assert.notEqual(topic.uk,topic.en);
+ assert.equal(createHash('sha256').update(JSON.stringify(d)).digest('hex'),revisions[d.id],
+  d.id+': recheck the changed monograph, scope and date before updating the review');
+}
 const actual={};
 for(const d of drugs)for(const [i,q] of d.doses.entries()){
  const refs=[q.ref,...(q.support||[])].map(ix=>d.refs[ix]);

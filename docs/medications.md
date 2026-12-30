@@ -20,6 +20,10 @@ Development review dated 30 December 2026. The following notes describe the chec
 | [Інші парентеральні антикоагулянти / Other parenteral anticoagulants](inject11.md) | 5 | 13 |
 | [Антиаґреґанти, гемостаз і тромболізис / Antiplatelets, haemostasis and thrombolysis](haemo11.md) | 6 | 10 |
 
+На картці розгорніть «Першоджерела». Дата стосується лише перелічених під нею питань. Після змін у тексті, схемах, посиланнях чи самій позначці повторно звірте змінену картку перед оновленням її контрольної суми в `qa/medicine-reviews11.json`. Формули поза карткою перевіряються окремо.
+
+Open **References** on the card. The date applies only to the listed topics. Recheck changes to the text, regimens, references or note before updating the corresponding digest in `qa/medicine-reviews11.json`. Calculations outside the card have separate tests.
+
 ## Українською
 
 ### Новий випадок · робоча версія

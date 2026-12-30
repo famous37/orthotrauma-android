@@ -354,6 +354,16 @@ async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
    paint('diabetes');fit('diabetes');
    for(const d of drugs){
     paint('d/'+d.id);fit(d.id);
+    const note=host.querySelector('.rx-review-note');
+    if(Boolean(d.review)!==Boolean(note))failures.push('review coverage '+d.id);
+    if(note&&d.review){
+     const panel=note.closest('details');
+     if(note.offsetHeight||!panel?.querySelector('a')||note.querySelector('time')?.dateTime!==d.review.date||
+       note.querySelector('p')?.textContent!==d.review.topic[language])failures.push('review '+d.id);
+     panel.querySelector('summary').click();
+     if(!note.offsetHeight)failures.push('hidden review '+d.id);
+     fit('review '+d.id);
+    }
     if(!host.querySelector('.rx-caution-label')||!host.querySelector('.rx-warn').textContent.includes(d.avoid[language==='uk'?0:1]))failures.push('precautions '+d.id);
     if(host.querySelectorAll('.rx-ref').length!==d.doses.length||host.querySelector('.rx-confirm')?.offsetWidth)failures.push(d.id);
    }

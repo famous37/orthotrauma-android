@@ -47,6 +47,9 @@
 .rx .rx-kicker{font-weight:600;color:var(--muted);font-size:.86rem}
 .rx .rx-ref{display:inline-block;padding:10px 0 5px;font-size:.9rem}
 .rx details a{display:block;padding:11px 0}
+.rx .rx-review-note{margin:12px 0 4px;padding:12px;border-radius:var(--rx-field);background:var(--tint);font-size:.94rem}
+.rx .rx-review-note strong{display:block;color:var(--accent)}
+.rx .rx-review-note p{margin:5px 0 0}
 .rx form{margin:9px 0;display:grid;gap:12px}
 .rx .rx-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));align-items:end;gap:12px}
 .rx label{font-weight:610;margin:0;display:block;font-size:.95rem}
