@@ -4,6 +4,33 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class CatalogSearchTest {
+    @Test fun exactDestinationsPrecedeIncidentalBookMatches() {
+        val exact = LibraryItem("renal", LibraryText("рШКФ", "eGFR"), null, "renal")
+        val tool = LibraryItem("meds/t/renal", LibraryText("Кліренс", "Clearance"), null, "renal")
+        val indirect = LibraryItem("other", LibraryText("Інше", "Other"), null, "adrenaline")
+        val search = CatalogSearch("renal")
+        val results = listOf(indirect, exact, tool).matching("renal")
+        assertEquals(listOf(exact, tool, indirect), results)
+        assertEquals(2, search.connectionIndex(results, emptyList()))
+        assertEquals(2, search.connectionIndex(results.take(2), emptyList()))
+        assertEquals(0, search.connectionIndex(listOf(indirect), emptyList()))
+        assertEquals(0, search.connectionIndex(emptyList(), emptyList()))
+        assertEquals(1, search.connectionIndex(listOf(indirect), listOf("other")))
+    }
+
+    @Test fun directoryKeywordsAreWholeBilingualQueries() {
+        for (word in listOf("словник", "офлайн-словники", "Dictionaries", "offline Dictionary", "glossary")) {
+            assertTrue(CatalogSearch(word).dictionaries)
+            assertTrue(CatalogSearch(word).directory)
+        }
+        for (word in listOf("книжки", "книги", "books", "Library")) {
+            assertFalse(CatalogSearch(word).dictionaries)
+            assertTrue(CatalogSearch(word).directory)
+        }
+        for (word in listOf("library fracture", "DRUJ", "словник переломів", "..."))
+            assertFalse(CatalogSearch(word).directory)
+    }
+
     @Test fun imagingAliasesMatchAcrossLanguagesAndForms() {
         val aliases = listOf("рентґен", "рентгенівські", "Пулюй", "Пулюя", "пулюївський",
             "X-Ray", "x ray", "X‑rays", "radiograph", "radiography", "radiographs")

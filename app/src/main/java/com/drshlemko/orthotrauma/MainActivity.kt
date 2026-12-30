@@ -217,8 +217,9 @@ private val sections=listOf(
   catch (_: Exception) { medicationIndex = emptyList() }
  }
  val homeDirectory = remember(library, medicationIndex) { library.orEmpty() + medicationIndex.orEmpty() }
- val results = remember(query, homeDirectory, searchAssist) {
-  if(query.isBlank()) emptyList() else homeDirectory.matching(query, searchAssist?.exact(query).orEmpty())
+ val exactKeys = remember(query, searchAssist) { searchAssist?.exact(query).orEmpty() }
+ val results = remember(query, homeDirectory, exactKeys) {
+  if(query.isBlank()) emptyList() else homeDirectory.matching(query, exactKeys)
  }
  val guides = remember(library) { library.orEmpty().filter { it.guide != null } }
  var initialSystem by rememberSaveable { mutableStateOf<String?>(null) }
@@ -249,6 +250,10 @@ private val sections=listOf(
  }
  val connectionQuery = remember(query, guides, connectionsFilters.data) {
   connectionSearch(query, guides, connectionsFilters.data)
+ }
+ val homeSearch = remember(query) { CatalogSearch(query) }
+ val connectionIndex = remember(homeSearch, results, exactKeys, connectionQuery) {
+  if (connectionQuery == null) 0 else homeSearch.connectionIndex(results, exactKeys)
  }
  var connectionsOrigin by rememberSaveable { mutableStateOf("articles") }
  var connectionsFocus by rememberSaveable { mutableStateOf("") }
@@ -1343,15 +1348,26 @@ private val sections=listOf(
      if (library != null && medicationIndex != null && connectionsFilters.data != null && results.isEmpty() && !tqMatch && !blockHit && !radiologyHit && !notesHit && !learningHit && !connectionHit) item {
       SearchHints(lang, query, searchAssist) { query = it; homeState.requestScrollToItem(0) }
      }
-     if(connectionQuery != null) item(key="connections") {
-      ConnectionsLaunch(lang) { openConnections(search=connectionQuery) }
-     }
      if(notesHit) item(key="notes") { NotesRow(lang,::openNotes) }
      if(learningHit) item(key="learning") { LearningRow(lang,::openLearning) }
      if(radiologyHit) item(key="radiology") { RadiologyRow(lang,::openRadiology) }
      if(tqMatch) item(key="tq") { TourniquetRow(lang,::openTourniquet) }
      if(blockHit) item(key="blocks") { BlockRow(lang,::openBlocks) }
-     libraryRows(results,favorites,lang,::openEntry,::toggleFavorite)
+     if (connectionQuery == null) {
+      libraryRows(results,favorites,lang,::openEntry,::toggleFavorite)
+     } else {
+      libraryRows(results.subList(0,connectionIndex),favorites,lang,::openEntry,::toggleFavorite)
+      item(key="connections") {
+       ConnectionsLaunch(lang) {
+        openConnections(search=connectionQuery)
+        if (homeSearch.dictionaries) {
+         connectionsFilters.source = "terms"
+         connectionsFilters.managing = true
+        }
+       }
+      }
+      libraryRows(results.subList(connectionIndex,results.size),favorites,lang,::openEntry,::toggleFavorite)
+     }
     } else {
     val resume=if(access.track) access.last?.let(entriesByKey::get)?.takeIf { it.guide!=null } else null
     if(resume!=null && access.resumeFirst) item(key="continue") {

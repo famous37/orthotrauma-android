@@ -103,6 +103,23 @@ def exercise(browser, path):
 
     page.evaluate("location.hash='#home'")
     expect(q('main')).to_have_attribute('data-view', 'home')
+    first = q('main .results a').first
+    for keyword in ('renal', 'CrCl', 'eGFR'):
+        search.fill(keyword)
+        expect(first).to_have_attribute('href', '#calc/renal')
+    search.fill('renal')
+    routes = q('main .results a').evaluate_all('links=>links.map(a=>a.hash)')
+    assert routes[:3] == ['#calc/renal', '#meds/t/renal', '#connections'], routes[:3]
+    assert routes.count('#connections') == 1
+    for keyword in ('books', 'книжки', 'бібліотека', 'dictionary', 'офлайн-словники', 'offline dictionaries'):
+        search.fill(keyword)
+        expect(first).to_have_attribute('href', '#connections')
+    search.fill('books')
+    first.click()
+    expect(search).to_have_value('')
+    expect(dictionaries).to_have_attribute('aria-pressed', 'false')
+    q('main .section-heading .back-link').click()
+    expect(search).to_have_value('books')
     search.fill('DRUJ')
     q('main a.cx-launch').click()
     expect(terms).to_have_count(1)

@@ -1080,14 +1080,23 @@ function home(m){
    const keys=searchAssist.exact(q);
    const rank=item=>keys.has(item.key)?0:search.rank(item);
    const hits=directory.concat(medIndex,procedureLinks).filter(item=>keys.has(item.key)||search.test(item.index)).sort((a,b)=>rank(a)-rank(b));
-   const dictionaryHit=/^(словник[иа]?|офлайн словники|glossary|dictionar(?:y|ies))$/.test(foldSearch(q));
-   const cxHit=dictionaryHit||cx.items.some(item=>search.test(cxIndex.get(item.id)))||cxTerms().some(term=>search.test(term.index));
+   const term=foldSearch(q);
+   const dictionaryHit=/^(словник[иа]?|офлайн словники|glossary|(?:offline )?dictionar(?:y|ies))$/.test(term);
+   const directoryHit=dictionaryHit||/^(книжки|книги|бібліотека|статті й книжки|books|library|articles and books)$/.test(term);
+   const cxHit=directoryHit||cx.items.some(item=>search.test(cxIndex.get(item.id)))||cxTerms().some(term=>search.test(term.index));
    const training=search.test('навчання навчальні картки повторення самоперевірка learning flashcards training self assessment');
    const notesHit=search.test(notesIndex),count=hits.length+Number(notesHit)+Number(cxHit)+Number(training);
-   if(count)append(body,h('h2',t('На пристрої','On device')+' · '+count),
-    ...(training?[learningRow()]:[]),
-    ...(notesHit?[notesRow()]:[]),...(cxHit?[cxLaunch(dictionaryHit?'':q,dictionaryHit)]:[]),
-    ...hits.map(item=>item.kind==="procedure"?procedureRow(item):item.key.startsWith("meds/")?medicationRow(item):pinRow(resource(item.key),item.key)));
+   if(count){
+    const rows=hits.map(item=>item.kind==="procedure"?procedureRow(item):item.key.startsWith("meds/")?medicationRow(item):pinRow(resource(item.key),item.key));
+    // A hit inside an article or term must not pre-empt an exact clinical destination.
+    if(cxHit){
+     let at=0;
+     if(!directoryHit)while(at<hits.length&&rank(hits[at])===0)at++;
+     rows.splice(at,0,cxLaunch(directoryHit?'':q,dictionaryHit));
+    }
+    append(body,h('h2',t('На пристрої','On device')+' · '+count),
+     ...(training?[learningRow()]:[]),...(notesHit?[notesRow()]:[]),...rows);
+   }
    else body.append(h('p',t('Збігів немає. Спробуйте іншу назву або скорочення.',
      'No matches. Try a different term or abbreviation.'),'muted'));
    return count;

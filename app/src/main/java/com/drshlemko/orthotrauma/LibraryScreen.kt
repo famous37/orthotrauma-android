@@ -1365,6 +1365,7 @@ private val connectionsKeywords = normalizeLibraryText(
 internal fun connectionSearch(query: String, guides: List<LibraryItem>, catalog: ConnectionData?): String? {
     if (query.isBlank()) return null
     val search = CatalogSearch(query)
+    if (search.directory) return ""
     if (guides.any { search.matches(it.titleIndex) } || catalog?.items?.any { search.matches(it.index) } == true)
         return query
     return if (search.matches(connectionsKeywords)) "" else null

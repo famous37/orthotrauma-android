@@ -19,10 +19,26 @@ internal fun foldSearchText(value: String): String {
 internal fun normalizeLibraryText(value: String): String =
     radiography.replace(foldSearchText(value)) { "${it.value} xray" }
 
+private val dictionaryNames = setOf("словник", "словника", "словники", "офлайн словники", "glossary",
+    "dictionary", "dictionaries", "offline dictionary", "offline dictionaries")
+private val directoryNames = setOf("книжки", "книги", "бібліотека", "статті й книжки",
+    "books", "library", "articles and books")
+
 internal class CatalogSearch(query: String) {
     private val folded = foldSearchText(query)
     private val words = radiography.replace(folded, "xray").split(' ').distinct()
     val blank = query.isBlank()
+    val dictionaries get() = folded in dictionaryNames
+    val directory get() = dictionaries || folded in directoryNames
+
+    // Results are sorted by matching(). Keep all exact keys, titles and aliases
+    // ahead of a secondary hit inside a chapter or dictionary entry.
+    fun connectionIndex(results: List<LibraryItem>, aliases: List<String>): Int {
+        if (directory) return 0
+        val firstPartial = results.indexOfFirst { it.key !in aliases && rank(it) != 0 }
+        return if (firstPartial < 0) results.size else firstPartial
+    }
+
     fun matches(index: String): Boolean = blank || (folded.isNotEmpty() && words.all {
         if (it == "xray") imagingToken.containsMatchIn(index) else it in index
     })
