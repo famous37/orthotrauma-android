@@ -1078,11 +1078,11 @@ UCSF, коротка інфузія при тяжкій інфекції. Для
 
 Симптоматичне лікування остеоартрозу за недостатнього ефекту немедикаментозних заходів. Застосовуйте мінімальний ефективний курс.
 
-Таблетка 100 мг. Приймати з водою під час або після їди.
+Таблетка 100 мг. Ковтайте цілою з водою, бажано під час або після їди.
 
 **Протипоказання та застереження**
 
-Алергія або бронхоспазм на НПЗП, активна чи рецидивна виразка, кровотеча, пов’язана з НПЗП перфорація, коагулопатія, ІХС, периферична чи цереброваскулярна хвороба, СН NYHA II–IV, останній триместр вагітності. Уникайте інших НПЗП. Від 20-го тижня вагітності уникайте, крім випадків нагальної потреби до початку останнього триместру. Після кількох днів приймання розгляньте УЗД для виявлення маловоддя.
+Протипоказання включають реакцію гіперчутливости на НПЗП, активну чи рецидивну виразку або ШКТ-кровотечу, попередню ШКТ-кровотечу чи перфорацію від НПЗП, активну кровотечу, коагулопатію, ІХС, захворювання периферичних артерій, цереброваскулярну хворобу, СН NYHA II–IV. Уникайте інших НПЗП. За MHRA від 20 тижнів вагітности уникайте, крім нагальної потреби. Після кількох днів лікування розгляньте УЗД для виявлення маловоддя. Від 28 тижнів протипоказаний.
 
 **Функція нирок і печінки**
 
@@ -1090,7 +1090,7 @@ UCSF, коротка інфузія при тяжкій інфекції. Для
 
 **Моніторинг**
 
-Перевірте АТ, креатинін, калій, гемоглобін, антикоагулянти, діуретики та блокатори РААС. При мелені, набряках або олігурії припиніть і оцініть ускладнення.
+При остеоартрозі запропонуйте гастропротекцію на час приймання НПЗП. Перевірте АТ, креатинін, калій, гемоглобін, антикоагулянти, діуретики та блокатори РААС. При мелені, набряках або олігурії припиніть і оцініть ускладнення.
 
 **Коксартроз за збереженої функції нирок і печінки · перорально**
 
@@ -1167,11 +1167,11 @@ UCSF, коротка інфузія при тяжкій інфекції. Для
 
 Короткочасне лікування гострого легкого або помірного м’язово-скелетного болю в дорослих, якщо місцева терапія недостатня.
 
-Подільна таблетка 25 мг декскетопрофену у формі трометамолу. Дозу вказано за декскетопрофеном.
+Подільна таблетка 25 мг декскетопрофену у формі трометамолу. Половина цієї таблетки містить 12,5 мг декскетопрофену. Для швидшого ефекту при гострому болю приймайте з водою щонайменше за 30 хв до їди.
 
 **Протипоказання та застереження**
 
-Гіперчутливість до НПЗП, фототоксичність на кетопрофен чи фібрати, виразка або ШКТ-кровотеча в анамнезі, хронічна диспепсія, хвороба Крона, виразковий коліт, коагулопатія, тяжка СН чи дегідратація, останній триместр вагітності і лактація. Від 20-го тижня вагітності уникайте, крім випадків нагальної потреби до початку останнього триместру. Після кількох днів приймання розгляньте УЗД для виявлення маловоддя.
+Протипоказання включають гіперчутливість до НПЗП, фотоалергію чи фототоксичність від кетопрофену або фібратів, ШКТ-кровотечу, виразку чи перфорацію тепер або в анамнезі, хронічну диспепсію, хворобу Крона, виразковий коліт, іншу активну кровотечу, коагулопатію, тяжку СН, тяжку дегідратацію та лактацію. За MHRA від 20 тижнів вагітности уникайте, крім нагальної потреби. Після кількох днів лікування розгляньте УЗД для виявлення маловоддя. Від 28 тижнів протипоказаний.
 
 **Функція нирок і печінки**
 
@@ -1179,7 +1179,7 @@ UCSF, коротка інфузія при тяжкій інфекції. Для
 
 **Моніторинг**
 
-Оцініть кровотечу, діурез, АТ і взаємодії з антикоагулянтами, літієм та метотрексатом. Не поєднуйте з іншими НПЗП.
+Не поєднуйте з іншими НПЗП. Одночасне застосування з варфарином чи гепаринами не рекомендовано через ризик кровотечі. Якщо уникнути поєднання неможливо, потрібен пильний клінічний і лабораторний контроль. Перевірте діурез, АТ, літій та метотрексат.
 
 **Дорослі молодого й середнього віку, CrCl ≥90 мл/хв і нормальна функція печінки · перорально**
 
@@ -4830,11 +4830,11 @@ Adults with mechanical groin pain, restricted internal rotation and functional d
 
 Symptomatic osteoarthritis treatment when nonpharmacological measures are insufficient. Use the shortest effective course.
 
-100 mg tablet. Take with water during or after food.
+Swallow the 100 mg tablet whole with water, preferably with or after food.
 
 **Contraindications and cautions**
 
-NSAID allergy or bronchospasm, active or recurrent ulcer, bleeding, prior NSAID perforation, bleeding disorder, ischaemic heart disease, peripheral or cerebrovascular disease, NYHA II–IV heart failure, final trimester. Avoid other NSAIDs. Avoid from week 20 of pregnancy unless essential before the final trimester. After several days of exposure consider ultrasound for oligohydramnios.
+Contraindications include NSAID hypersensitivity, active or recurrent peptic ulcer or GI bleeding, previous NSAID-related GI bleeding or perforation, active bleeding, coagulopathy, ischaemic heart disease, peripheral arterial or cerebrovascular disease and NYHA II–IV heart failure. Avoid other NSAIDs. MHRA advises avoidance from 20 weeks of pregnancy unless essential. After several days of treatment consider ultrasound for oligohydramnios. Contraindicated from 28 weeks.
 
 **Renal and hepatic function**
 
@@ -4842,7 +4842,7 @@ Contraindicated in renal or hepatic failure. For mild hepatic impairment without
 
 **Monitoring**
 
-Check BP, creatinine, potassium, haemoglobin, anticoagulants, diuretics and RAAS inhibitors. Stop and assess for melaena, oedema or oliguria.
+Offer gastroprotection during oral NSAID treatment for osteoarthritis. Check BP, creatinine, potassium, haemoglobin, anticoagulants, diuretics and RAAS inhibitors. Stop and assess for melaena, oedema or oliguria.
 
 **Hip osteoarthritis with preserved renal and liver function · oral**
 
@@ -4919,11 +4919,11 @@ Adults with an isolated limb contusion or sprain after excluding fracture, dislo
 
 Short-term treatment of mild to moderate acute musculoskeletal pain in adults if topical therapy is insufficient.
 
-Scored tablet containing 25 mg dexketoprofen as trometamol. Doses refer to dexketoprofen.
+Scored tablet containing 25 mg dexketoprofen as trometamol. Half of this tablet provides 12.5 mg of dexketoprofen. For faster onset in acute pain take with water at least 30 minutes before meals.
 
 **Contraindications and cautions**
 
-NSAID hypersensitivity, ketoprofen or fibrate phototoxicity, previous ulcer or GI bleeding, chronic dyspepsia, Crohn disease, ulcerative colitis, bleeding disorder, severe heart failure or dehydration, final trimester and lactation. Avoid from week 20 of pregnancy unless essential before the final trimester. After several days of exposure consider ultrasound for oligohydramnios.
+Contraindications include NSAID hypersensitivity, photoallergy or phototoxicity with ketoprofen or fibrates, current or previous GI bleeding, ulceration or perforation, chronic dyspepsia, Crohn disease, ulcerative colitis, other active bleeding, coagulopathy, severe heart failure, severe dehydration and lactation. MHRA advises avoidance from 20 weeks of pregnancy unless essential. After several days of treatment consider ultrasound for oligohydramnios. Contraindicated from 28 weeks.
 
 **Renal and hepatic function**
 
@@ -4931,7 +4931,7 @@ At CrCl 60–89 mL/min or mild to moderate hepatic dysfunction initial limit 50 
 
 **Monitoring**
 
-Check bleeding, urine output, BP and interactions with anticoagulants, lithium and methotrexate. Avoid concomitant NSAIDs.
+Avoid other NSAIDs. Concomitant warfarin or heparins are not recommended due to bleeding risk. If unavoidable, use close clinical and laboratory monitoring. Check urine output, BP and use of lithium or methotrexate.
 
 **Non-elderly adults, CrCl ≥90 mL/min and normal liver function · oral**
 

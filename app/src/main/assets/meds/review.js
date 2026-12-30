@@ -49,6 +49,10 @@ globalThis.RxReview=(()=>{
   'Ризик утворення осаду. У новонароджених віком ≤28 днів цефтріаксон протипоказаний, якщо потрібне чи передбачається в/в введення кальцію. У будь-якому віці не вводьте їх одночасно в/в. Перевірте точний вік у днях і схему інфузій.',
   'Precipitation risk. At ≤28 days ceftriaxone is contraindicated if IV calcium is needed or anticipated. Do not administer simultaneously by IV at any age. Verify exact age in days and the infusion plan.',
   [label('Ceftriaxone','85ce4f8b-77e0-48bf-9f57-93f1478befa2')]);
+ rule('interaction','ibuprofen-aspirin',['ibuprofen'],['aspirin'],
+  'Ібупрофен може послабити антиаґреґантну дію малих доз аспірину. Ризик залежить від форми, часу та кратности приймання. Звірте показання й розгляньте інше знеболення.',
+  'Ibuprofen may attenuate the antiplatelet effect of low-dose aspirin. The interaction depends on formulation, timing and frequency. Review the indication and consider alternative analgesia.',
+  [medCatalog.drugs.find(d=>d.id==='ibuprofen').refs[0]]);
  rule('interaction','ketorolac-nsaid',['ketorolac'],[...nsaid,'aspirin'],
   'Якщо пацієнт уже отримує аспірин або інший НПЗП, ін’єкційний кеторолак протипоказаний за інструкцією США. Звірте форму й час останньої дози.',
   'US labelling contraindicates injectable ketorolac in patients already receiving aspirin or another NSAID. Check formulation and last dose.',

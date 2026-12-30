@@ -82,6 +82,7 @@ def run(browser, source, native, lang, width):
     expect(alert('anticoagulant-bleeding')).to_have_count(1)
     expect(alert('repeated-entry')).to_have_count(0)
     visit('naproxen')
+    expect(q('.rx-regimen .rx-primary')).to_have_count(0)
     expect(alert('repeated-entry')).to_have_count(0)
     expect(alert('multiple-nsaids')).to_have_count(1)
     visit('ibuprofen')

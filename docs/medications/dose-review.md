@@ -120,9 +120,9 @@ Each line groups records sharing one primary source URL. The identifiers combine
 | [DailyMed · Naproxen · Dosage and administration, precautions](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=570974d4-0d5b-4df2-b307-37380511835d>) | naproxen/1, naproxen/2, naproxen/3, naproxen/4 |
 | [DailyMed · Diclofenac · Dosage and administration, precautions](<https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1aa3d8d6-dd1c-46c7-96f9-2b5c9d72764a>) | diclofenac/1 |
 | [DailyMed · Voltaren Arthritis Pain 1% · Drug Facts](<https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=30a94282-0892-442a-aa10-6525cbd4fe88>) | diclofenac/2 |
-| [DailyMed · Ketorolac · Dosage and administration, precautions](<https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7a7c8579-d423-4699-9435-69c4d127c654>) | ketorolac/1, ketorolac/2 |
+| [DailyMed · Ketorolac · Dosage and administration, precautions](<https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7a7c8579-d423-4699-9435-69c4d127c654>) | ketorolac/1, ketorolac/2 + |
 | [DailyMed · Meloxicam · Dosage and administration, precautions](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=55af77dd-2abc-49a6-990c-399d5a5e7a91>) | meloxicam/1, meloxicam/2 |
-| [DailyMed · Celecoxib · Dosage and administration, precautions](<https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a99a67f3-ccaa-4d54-8922-d6dd30fba274>) | celecoxib/1, celecoxib/2 |
+| [DailyMed · CELEBREX · §§ 2.4, 2.6–2.7, 3–5, 8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2d6675e4-5859-4be2-8037-a20ce9f707aa>) | celecoxib/1, celecoxib/2 |
 | [Arcoxia · UK SmPC §§4.1–4.5](<https://www.medicines.org.uk/emc/product/3302/smpc>) | etoricoxib/1, etoricoxib/2 |
 | [EMA · Metamizole, Annex III §4.2, 500 mg tablets](<https://www.ema.europa.eu/en/documents/referral/metamizole-article-31-referral-annex-iii_en.pdf#page=2>) | metamizole/1 |
 | [DailyMed · Tramadol · Dosage and administration, precautions](<https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b5852b90-e415-47ef-8f73-87266b58e033>) | tramadol/1 |

@@ -842,6 +842,7 @@ globalThis.MedicationReader=(()=>{
    const doseStart=h2(t('Дози за показаннями','Doses by indication'));
    doseStart.className='rx-dose-start';doseStart.tabIndex=-1;root.append(doseStart);
    if(review?.shortcut)root.append(review.shortcut);
+   if(review?.renalNotice)root.append(warn(L(review.renalNotice)));
    const routeName=r=>uk?r.split('/').map(k=>routes[k]||k).join(' / '):r==='Neb'?'Nebulised':r;
    let patient=null,partial=false,selected='',query='',recheck=()=>{};
    const controls=[],panels=[],filterButtons=[];
@@ -949,6 +950,12 @@ globalThis.MedicationReader=(()=>{
      for(const x of controls){
       x.confirm.textContent=(patient?f(patient.kg)+t(' кг · ',' kg · ')+data.age+' '+({days:t('дн.','d'),months:t('міс.','mo'),years:t('р.','yr')})[data.scale]+' · ':'')+(patient?.days!=null?t('Доношений новонароджений. Перевірено вік, показання та обмеження.','Term newborn. Age, indication and restrictions verified.'):
        t('Звірено показання, вік, масу, функцію органів та обмеження схеми.','Indication, age, weight, organ function and regimen restrictions verified.'));
+      if(['ibuprofen','naproxen','meloxicam','celecoxib'].includes(id))x.confirm.textContent+=t(
+       ' Перевірено показання, гідратацію, функцію нирок, кровотечу й попередні НПЗП.',
+       ' Indication, hydration, renal function, bleeding risk and previous NSAIDs checked.');
+      if(id==='celecoxib')x.confirm.textContent+=t(
+       ' Стандартна схема придатна з огляду на функцію печінки та метаболізм CYP2C9.',
+       ' Standard dosing is appropriate for liver function and CYP2C9 metabolism.');
       if(id==='morphine')x.confirm.textContent+=t(
        ' Перевірено всі попередні дози, дихання, свідомість, функцію нирок і печінки. Немає потреби в зменшенні дози. Інгібіторів МАО, включно з лінезолідом, протягом 14 діб не було. Забезпечено моніторинґ, вентиляцію та налоксон.',
        ' Previous doses, ventilation, alertness, renal and liver function checked. No dose reduction needed. No MAO inhibitor including linezolid in the last 14 days. Monitoring, ventilation support and naloxone ready.');
@@ -1048,6 +1055,11 @@ globalThis.MedicationReader=(()=>{
       if(dose.daily)result.append(E('small',t('За 24 год при незмінній схемі · ','In 24 h at this schedule · ')+f(dose.daily)+' '+unit+
        t(' · звичайна емпірична межа ',' · usual empirical limit ')+f(c.usualDayMax)+' '+unit+t('. Корекція за AUC та функцією нирок.','. Adjust by AUC and renal function.')));
       if(dose.maintenance)result.append(E('small',t('Далі інфузія · ','Then infuse · ')+f(dose.maintenance)+t(' мг/год',' mg/h')));
+      if(id==='ibuprofen'){
+       const max=f(Math.min(patient.kg*30,2400));
+       result.append(E('small',t('Межа за 24 год · ','Limit in 24 h · ')+max+' '+unit+
+        t('. Врахуйте всі попередні дози й інтервал 6–8 год.','. Include prior doses and check the 6–8 h interval.')));
+      }
       if(id==='morphine')result.append(E('small',t(
        'Одна початкова доза або частина дози. Не повторюйте автоматично. Пік дії на ЦНС може настати через 30 хв. Стежте за седацією й вентиляцією.',
        'One initial dose or increment. Do not repeat automatically. Peak CNS effects may take 30 min. Monitor sedation and ventilation.')));

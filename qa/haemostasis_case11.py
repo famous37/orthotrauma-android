@@ -82,6 +82,10 @@ def test(browser, path, native, lang, width):
     visit('desmopressin')
     alert('desmopressin-renal')
     blocked()
+    for drug in ('naproxen','ketorolac','etoricoxib','dexketoprofen'):
+        visit(drug)
+        alert(drug+'-renal')
+        expect(q('.rx-dose-start + .rx-case-end + .rx-warn')).to_be_visible()
     visit('fondaparinux')
     alert('fondaparinux-clearance')
     visit('morphine')

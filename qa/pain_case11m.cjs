@@ -60,3 +60,43 @@ for(const month of [1,12,13,215])
 for(const age of [2,12,13,17,18])
  assert.deepEqual(match('buprenorphine',M.patient(25,age,'years')),age<13?[1]:age===18?[0]:[]);
 console.log('PASS 14 opioid regimens, age and weight edges, route, MAOI and renal checks');
+
+const nsaids=['ibuprofen','naproxen','diclofenac','ketorolac','meloxicam','celecoxib',
+ 'etoricoxib','indomethacin','aceclofenac','dexketoprofen'];
+verifyGroup(nsaids,[2,4,2,2,2,2,2,1,1,2]);
+for(const id of ['ibuprofen','naproxen','meloxicam','celecoxib']){
+ for(const other of nsaids)assert.equal(preview(id,[other],{status:'paediatric'}).blocked,id!==other);
+ assert.equal(preview(id,['paracetamol'],{status:'paediatric'}).blocked,false);
+}
+for(const id of ['naproxen','etoricoxib','ketorolac','dexketoprofen']){
+ for(const status of ['dialysis','unstable','outside','invalid'])assert.ok(preview(id,[],{status}).renalNotice);
+ for(const status of ['unknown','paediatric'])assert.equal(preview(id,[],{status}).renalNotice,null);
+ for(const c of [29.999999,30,30.1,59,59.999999,60,89,89.01,90]){
+  const notice=preview(id,[],estimate(c)).renalNotice;
+  assert.equal(Boolean(notice),c<(id==='dexketoprofen'?90:30),id+'/'+c);
+  if(id==='dexketoprofen'&&notice){
+   for(const s of notice){
+    assert.equal(s.includes('≤59'),c<=59);
+    assert.equal(s.includes('50 '),c>=60&&c<=89);
+   }
+  }
+ }
+}
+const monthly=(id,kg,months)=>M.dose(drug(id).doses[1].calc,M.patient(kg,months,'months'),true)?.amount;
+for(const [kg,mg] of [[9.999,undefined],[10,50],[25,50],[25.001,100],[120,100],[120.001,undefined]]){
+ assert.equal(monthly('celecoxib',kg,180),mg);
+ assert.equal(monthly('celecoxib',kg,23),undefined);
+}
+for(const kg of [10,40,50,60,80,120]){
+ assert.equal(monthly('meloxicam',kg,180),Math.min(kg*.125,7.5));
+ assert.equal(monthly('ibuprofen',kg,180),Math.min(kg*10,400));
+ assert.equal(monthly('naproxen',kg,180),kg<=50?5*kg:undefined);
+}
+assert.equal(monthly('ibuprofen',6,3),undefined);
+assert.equal(monthly('ibuprofen',6,4),60);
+for(const age of [18,64,65,90])for(const kg of [49.999,50,50.001]){
+ assert.equal(match('ketorolac',M.patient(kg,age,'years')).includes(0),age<65&&kg>=50);
+ assert.equal(match('indomethacin',M.patient(kg,age,'years')).length,Number(age<65));
+}
+assert.deepEqual(drug('diclofenac').doses.map(q=>q.route),['PO','Topical']);
+console.log('PASS 20 NSAID regimens, CrCl limits, age, formulation and overlap guards');

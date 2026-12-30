@@ -235,12 +235,12 @@ globalThis.medCatalog={
     "Avoid advanced kidney disease. Assess haemostasis and monitor transaminases in liver disease."
    ],
    "watch": [
-    "Не поєднуйте з іншими НПЗП. При вагітності з 20 тижнів обмежити, з 30 тижнів уникати.",
-    "Do not combine with other NSAIDs. Limit from 20 weeks of gestation and avoid from 30 weeks."
+    "Не поєднуйте з іншими НПЗП. Ібупрофен може послабити антиаґреґантну дію низьких доз аспірину. За потреби кардіопротекції розгляньте інший анальґетик. За FDA від 20 до <30 тижнів вагітности застосовуйте лише за потреби, у найменшій дієвій дозі якнайкоротше. При лікуванні >48 год розгляньте УЗД для оцінки кількости навколоплідних вод. Від 30 тижнів уникайте.",
+    "Avoid other NSAIDs. Ibuprofen may reduce the antiplatelet effect of low-dose aspirin. Consider another analgesic if cardioprotection is needed. FDA guidance for 20 to <30 weeks of pregnancy allows only necessary use at the lowest effective dose for the shortest time. Consider ultrasound assessment of amniotic fluid for treatment >48 h. Avoid from 30 weeks."
    ],
    "forms": [
-    "Таблетки 400 мг. Дитяча суспензія різної концентрації.",
-    "400 mg tablets. Paediatric suspensions vary in concentration."
+    "Таблетки 400 мг. Перед відмірюванням дитячої суспензії перевірте концентрацію на флаконі. Калькулятор подає дозу в мг, об’єм у мл залежить від концентрації.",
+    "400 mg tablets. Check the concentration on the bottle before measuring paediatric suspension. The calculator gives mg. Volume in mL depends on concentration."
    ],
    "refs": [
     [
@@ -271,8 +271,8 @@ globalThis.medCatalog={
     },
     {
      "for": [
-      "Діти старші 3 місяців",
-      "Children over 3 months"
+      "Діти віком >3 місяців за RCH. Розрахунок від 4 повних місяців",
+      "Children >3 months per RCH. Calculation from 4 completed months"
      ],
      "age": "child",
      "route": "PO",
@@ -295,7 +295,14 @@ globalThis.medCatalog={
      ]
     }
    ],
-   "keywords": "nurofen нурофен"
+   "keywords": "nurofen нурофен",
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Схеми при гострому болю, дитячі вікові та добові межі, взаємодія з кардіопротекторними дозами аспірину.",
+     "en": "Acute pain regimens, paediatric age and daily limits, and interaction with low-dose aspirin."
+    }
+   }
   },
   {
    "id": "naproxen",
@@ -309,20 +316,20 @@ globalThis.medCatalog={
     "Tendinitis, bursitis, acute gout or symptomatic knee osteoarthritis. Use the separate weight-based regimen for polyarticular juvenile idiopathic arthritis."
    ],
    "avoid": [
-    "Уникайте при активній виразці, реакції на НПЗП і після коронарного шунтування. Варфарин збільшує ризик кровотечі.",
-    "Avoid with active ulcer, NSAID reactions and around coronary bypass. Warfarin increases bleeding risk."
+    "Протипоказаний після алергічної реакції на аспірин чи інші НПЗП та при аортокоронарному шунтуванні. Уникайте при активній виразці або кровотечі. Варфарин підвищує ризик кровотечі.",
+    "Contraindicated after allergic reactions to aspirin or other NSAIDs and in the setting of coronary bypass surgery. Avoid with active ulcer or bleeding. Warfarin increases bleeding risk."
    ],
    "organ": [
     "Уникайте при CrCl <30 мл/хв. При цирозі зростає частка вільного препарату.",
     "Avoid at CrCl <30 mL/min. Cirrhosis increases unbound drug."
    ],
    "watch": [
-    "Перед відмірюванням гомогенізуйте суспензію. Уникайте комбінацій НПЗП. Контролюйте АТ, функцію нирок і ознаки кровотечі. Із 20 тижнів вагітности обмежте застосування, із 30 тижнів уникайте.",
-    "Resuspend before measuring. Avoid NSAID combinations. Monitor BP, renal function and bleeding. Restrict use from 20 weeks of gestation and avoid from 30 weeks."
+    "Не поєднуйте напроксен з іншими його формами чи іншими НПЗП. Контролюйте АТ, функцію нирок та ознаки кровотечі. За FDA від 20 до <30 тижнів вагітности застосовуйте лише за потреби, у найменшій дієвій дозі якнайкоротше. При лікуванні >48 год розгляньте УЗД для оцінки кількости навколоплідних вод. Від 30 тижнів уникайте.",
+    "Do not combine naproxen products or use other NSAIDs concurrently. Monitor BP, renal function and bleeding. FDA guidance for 20 to <30 weeks of pregnancy allows only necessary use at the lowest effective dose for the shortest time. Consider ultrasound assessment of amniotic fluid for treatment >48 h. Avoid from 30 weeks."
    ],
    "forms": [
-    "Суспензія напроксену 125 мг/5 мл. Не замінюйте напроксен на напроксен натрію міліграм на міліграм.",
-    "Naproxen suspension 125 mg/5 mL. Do not substitute naproxen sodium milligram for milligram."
+    "Суспензія напроксену 125 мг/5 мл. Злегка збовтайте. Відмірюйте дозу градуйованим оральним шприцом або мірною склянкою. Не замінюйте напроксен на напроксен натрію міліграм на міліграм.",
+    "Naproxen suspension 125 mg/5 mL. Shake gently. Measure using a calibrated oral syringe or dosing cup. Do not substitute naproxen sodium milligram for milligram."
    ],
    "refs": [
     [
@@ -339,8 +346,8 @@ globalThis.medCatalog={
      "age": "adult",
      "route": "PO",
      "dose": [
-      "500 мг спочатку, далі 250 мг кожні 6–8 год за потреби, до 1250 мг/добу. Короткий курс.",
-      "500 mg initially, then 250 mg every 6–8 h as needed. Limit 1250 mg/day for a short course."
+      "Спочатку 500 мг (20 мл), далі 250 мг (10 мл) кожні 6–8 год за потреби, до 1250 мг (50 мл) за добу. Ці об’єми стосуються суспензії 125 мг/5 мл. Короткий курс.",
+      "Start with 500 mg (20 mL), then 250 mg (10 mL) every 6–8 h as needed, up to 1250 mg (50 mL) per day. These volumes apply to the 125 mg/5 mL suspension. Use a short course."
      ],
      "ref": 0
     },
@@ -398,7 +405,14 @@ globalThis.medCatalog={
       "knee-oa"
      ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Суспензія при гострому болю, подагрі, гонартрозі й ювенільному артриті, ниркове обмеження.",
+     "en": "Suspension regimens for acute pain, gout, knee osteoarthritis and juvenile arthritis, and renal restriction."
+    }
+   }
   },
   {
    "id": "diclofenac",
@@ -412,8 +426,8 @@ globalThis.medCatalog={
     "Short oral course for acute pain. Topical therapy for symptomatic knee osteoarthritis. Review total NSAID exposure."
    ],
    "avoid": [
-    "Уникайте при реакції на НПЗП, виразковій кровотечі, після коронарного шунтування. Антикоагулянти посилюють кровоточивість.",
-    "Avoid after NSAID reactions, with ulcer bleeding or around coronary bypass. Anticoagulants increase bleeding."
+    "Протипоказаний після алергічних реакцій на аспірин чи інші НПЗП та при аортокоронарному шунтуванні. Уникайте при активній виразці чи ШКТ-кровотечі. Антикоагулянти підвищують ризик кровотечі.",
+    "Contraindicated after allergic reactions to aspirin or other NSAIDs and in the setting of coronary bypass surgery. Avoid with active ulcer or GI bleeding. Anticoagulants increase bleeding risk."
    ],
    "organ": [
     "Уникайте при тяжкій нирковій недостатності. Контролюйте АЛТ і АСТ, припиніть при стійкому зростанні.",
@@ -463,8 +477,8 @@ globalThis.medCatalog={
      "age": "adult",
      "route": "Topical",
      "dose": [
-      "На одне коліно по 4 г гелю 4 рази на добу, максимум 2 ділянки одночасно. Якщо за 7 днів немає ефекту, припиніть. Без повторного огляду не довше 21 дня.",
-      "Apply 4 g of gel per knee 4 times daily, maximum 2 areas at a time. Stop if ineffective after 7 days. Limit to 21 days without reassessment."
+      "Відмірюйте дозувальною карткою 4 г гелю на одне коліно 4 рази на добу. Максимум 2 ділянки одночасно. При погіршенні або за відсутности полегшення через 7 днів припиніть і перегляньте лікування. Без повторного огляду не довше 21 дня.",
+      "Use the dosing card to measure 4 g of gel per knee 4 times daily. Treat at most 2 areas at once. Stop and reassess if symptoms worsen or relief is absent after 7 days. Limit to 21 days without reassessment."
      ],
      "ref": 1,
      "protocols": [
@@ -475,8 +489,8 @@ globalThis.medCatalog={
    "context": {
     "knee-oa": {
      "use": [
-      "Місцеве знеболення при остеоартрозі коліна.",
-      "Topical analgesia for knee osteoarthritis."
+      "Місцеве знеболення при остеоартрозі коліна. Ця схема для Voltaren Arthritis Pain не призначена для лікування гострих розтягнень або забоїв.",
+      "Topical analgesia for knee osteoarthritis. This Voltaren Arthritis Pain regimen is unsuitable for acute sprains, strains or bruises."
      ],
      "forms": [
       "Гель диклофенаку натрію 1% зі шкалою для відмірювання дози. Для інших концентрацій дози відрізняються.",
@@ -486,6 +500,13 @@ globalThis.medCatalog={
       "Аплікація на чисту суху неушкоджену шкіру без пов’язки, нагрівання чи супутньої місцевої терапії. Уникайте інших НПЗП. Від 20 тижнів вагітности обмежте застосування, від 30 тижнів уникайте.",
       "Apply to clean dry intact skin without dressings, heat or concurrent topical products. Avoid other NSAIDs. Restrict use from 20 weeks of gestation and avoid from 30 weeks."
      ]
+    }
+   },
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Пероральний диклофенак калію при гострому болю та гель диклофенаку натрію при гонартрозі, відмірювання дози й тривалість курсу.",
+     "en": "Oral diclofenac potassium for acute pain and topical diclofenac sodium for knee osteoarthritis, dose measurement and duration."
     }
    }
   },
@@ -501,20 +522,20 @@ globalThis.medCatalog={
     "Short-term IV treatment of acute postoperative pain requiring opioid-level analgesia. Assess haemostasis and renal function before the first dose."
    ],
    "avoid": [
-    "Протипоказання включають виразку або ШКТ-кровотечу в анамнезі, неповний гемостаз, одночасне застосування аспірину чи НПЗП. Не для профілактики перед великою операцією. Протипоказаний під час пологів і при аортокоронарному шунтуванні.",
-    "Contraindications include previous ulcer or GI bleed, incomplete haemostasis, aspirin or NSAID use. No prophylactic use before major surgery. Contraindicated during labour and delivery and in the setting of coronary bypass surgery."
+    "Не застосовуйте при алергії на НПЗП, виразці або ШКТ-кровотечі тепер чи в анамнезі, недавній перфорації ШКТ, неповному гемостазі чи високому ризику кровотечі. Протипоказані одночасне застосування аспірину, інших НПЗП, пробенециду чи пентоксифіліну, профілактичне введення перед великою операцією, застосування під час пологів і при аортокоронарному шунтуванні.",
+    "Do not use with NSAID allergy, current or previous ulcer or GI bleeding, recent GI perforation, incomplete haemostasis or high bleeding risk. Contraindications include concurrent aspirin, other NSAIDs, probenecid or pentoxifylline, prophylaxis before major surgery, labour and delivery, and coronary bypass surgery."
    ],
    "organ": [
     "Протипоказаний при вираженій нирковій недостатності або ризику гострого ушкодження нирок при гіповолемії. При хворобі печінки контролюйте ферменти.",
     "Contraindicated in advanced kidney impairment or risk of renal failure from volume depletion. Monitor enzymes in hepatic disease."
    ],
    "watch": [
-    "Вводьте в/в ≥15 секунд. Сумарно в усіх формах ≤5 днів. Не збільшуйте дозу при проривному болю. За FDA від 20 до <30 тижнів вагітності застосовуйте лише за необхідності в найменшій дієвій дозі якнайкоротше. Якщо лікування триває >48 год, розгляньте УЗД для виявлення маловоддя. Від 30 тижнів уникайте.",
-    "Give IV over ≥15 seconds. Combined duration across formulations ≤5 days. Do not escalate for breakthrough pain. FDA guidance for 20 to <30 weeks of gestation permits only necessary use at the lowest effective dose for the shortest time. Consider ultrasound for oligohydramnios if treatment exceeds 48 h. Avoid from 30 weeks."
+    "Вводьте в/в ≥15 секунд. Сумарно для парентерального й перорального курсу ≤5 днів. Не збільшуйте дозу чи частоту введення при проривному болю. За FDA від 20 до <30 тижнів вагітності застосовуйте лише за необхідності в найменшій дієвій дозі якнайкоротше. Якщо лікування триває >48 год, розгляньте УЗД для виявлення маловоддя. Від 30 тижнів уникайте.",
+    "Give IV over ≥15 seconds. Combined parenteral and oral course ≤5 days. Do not increase dose or frequency for breakthrough pain. FDA guidance for 20 to <30 weeks of gestation permits only necessary use at the lowest effective dose for the shortest time. Consider ultrasound for oligohydramnios if treatment exceeds 48 h. Avoid from 30 weeks."
    ],
    "forms": [
-    "Для в/в введення 15 або 30 мг/мл. Ампула 60 мг/2 мл у цій інструкції лише для в/м введення.",
-    "IV strengths 15 or 30 mg/mL. The 60 mg/2 mL product in this label is IM only."
+    "Для в/в введення 15 або 30 мг/мл. Форма 60 мг/2 мл за цією інструкцією лише для в/м введення. Нейроаксіальне введення протипоказане. Не змішуйте з морфіном в одному шприці через утворення осаду.",
+    "IV strengths 15 or 30 mg/mL. The 60 mg/2 mL product in this label is IM only. Neuraxial injection is contraindicated. Do not mix with morphine in the same syringe due to precipitation."
    ],
    "refs": [
     [
@@ -524,6 +545,10 @@ globalThis.medCatalog={
     [
      "FDA · NSAIDs in pregnancy, gestational limits and ultrasound monitoring",
      "https://www.fda.gov/safety/medical-product-safety-information/nonsteroidal-anti-inflammatory-drugs-nsaids-drug-safety-communication-avoid-use-nsaids-pregnancy-20"
+    ],
+    [
+     "AGS Beers Criteria 2023 · Table 2 · Ketorolac",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC12478568/"
     ]
    ],
    "doses": [
@@ -546,18 +571,28 @@ globalThis.medCatalog={
     },
     {
      "for": [
-      "Вік ≥65 років, маса <50 кг або нетяжка ниркова недостатність",
-      "Age ≥65 years, weight <50 kg or non-advanced renal impairment"
+      "Знижена доза за інструкцією США при масі <50 кг, нетяжкому порушенні функції нирок або віці ≥65 років",
+      "Reduced US label dose for weight <50 kg, non-advanced renal impairment or age ≥65 years"
      ],
      "age": "adult",
      "route": "IV",
      "dose": [
-      "15 мг кожні 6 год, до 60 мг/добу, ≤5 днів.",
-      "15 mg every 6 h, up to 60 mg/day for ≤5 days."
+      "У віці ≥65 років за критеріями Beers уникайте кеторолаку через ризик кровотечі й гострого ушкодження нирок. Якщо після індивідуальної оцінки обрано цю схему, 15 мг кожні 6 год, до 60 мг/добу, ≤5 днів сумарно. При тяжкій нирковій недостатності препарат протипоказаний.",
+      "At age ≥65 years the Beers criteria advise avoiding ketorolac due to bleeding and acute kidney injury risk. If selected after individual assessment, give 15 mg every 6 h, up to 60 mg/day for ≤5 days in total. Advanced renal impairment is a contraindication."
      ],
-     "ref": 0
+     "ref": 0,
+     "support": [
+      2
+     ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Внутрішньовенні дози за віком, масою й функцією нирок, сумарна тривалість, гемостаз і несумісність у шприці.",
+     "en": "IV doses by age, weight and renal function, total duration, haemostasis and syringe incompatibility."
+    }
+   }
   },
   {
    "id": "meloxicam",
@@ -571,11 +606,11 @@ globalThis.medCatalog={
     "Symptomatic treatment of osteoarthritis or rheumatoid arthritis. Paediatric indication limited here to oligoarticular or polyarticular juvenile idiopathic arthritis."
    ],
    "avoid": [
-    "Аспіринова астма, період коронарного шунтування. Уникайте інших НПЗП. З варфарином зростає ризик кровотечі.",
-    "Avoid with aspirin-sensitive asthma or around coronary bypass. Avoid other NSAIDs. Warfarin increases bleeding risk."
+    "Протипоказаний при алергії на мелоксикам, астмі, кропив’янці чи іншій алергічній реакції на аспірин або інші НПЗП та при аортокоронарному шунтуванні. Уникайте інших НПЗП. Варфарин посилює ризик кровотечі.",
+    "Contraindicated with meloxicam allergy, asthma, urticaria or another allergic reaction after aspirin or other NSAIDs, and in the setting of coronary bypass surgery. Avoid other NSAIDs. Warfarin increases bleeding risk."
    ],
    "organ": [
-    "Уникайте при тяжкій нирковій недостатності. На гемодіалізі у дорослих не більше 7,5 мг/добу. Тяжка печінкова недостатність недостатньо вивчена.",
+    "Уникайте при тяжкій нирковій недостатності. На гемодіялізі у дорослих не більше 7,5 мг/добу. Тяжка печінкова недостатність недостатньо вивчена.",
     "Avoid severe kidney impairment. Adults on haemodialysis must not exceed 7.5 mg/day. Severe hepatic impairment is poorly studied."
    ],
    "watch": [
@@ -583,8 +618,8 @@ globalThis.medCatalog={
     "Shake suspension. Check oedema, blood pressure and creatinine. FDA guidance for 20 to <30 weeks of gestation permits only necessary use at the lowest effective dose for the shortest time. Consider ultrasound for oligohydramnios if treatment exceeds 48 h. Avoid from 30 weeks."
    ],
    "forms": [
-    "Суспензія 7,5 мг/5 мл.",
-    "Oral suspension 7.5 mg/5 mL."
+    "Суспензія 7,5 мг/5 мл (1,5 мг/мл). Перед заміною лікарської форми навіть за однакової дози в мг звірте інструкцію конкретного препарату.",
+    "Suspension 7.5 mg/5 mL (1.5 mg/mL). Before changing formulation, check product-specific instructions even if the dose in mg is the same."
    ],
    "refs": [
     [
@@ -605,8 +640,8 @@ globalThis.medCatalog={
      "age": "adult",
      "route": "PO",
      "dose": [
-      "7,5 мг раз на добу. Якщо ефект недостатній, до 15 мг раз на добу. Найкоротший ефективний курс.",
-      "7.5 mg once daily. If response is insufficient, up to 15 mg once daily. Use the shortest effective course."
+      "7,5 мг раз на добу. За недостатнього ефекту до 15 мг раз на добу. При гемодіялізі не перевищуйте 7,5 мг/добу. Застосовуйте якнайкоротше.",
+      "Give 7.5 mg once daily. If inadequate, increase to 15 mg once daily. On haemodialysis do not exceed 7.5 mg/day. Use the shortest effective course."
      ],
      "ref": 0
     },
@@ -632,7 +667,14 @@ globalThis.medCatalog={
       "unit": "mg"
      }
     }
-   ]
+   ],
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Суспензія при артриті в дорослих і дітей, граничні дози при ювенільному артриті та гемодіялізі.",
+     "en": "Suspension regimens in adults and children, dose limits in juvenile arthritis and haemodialysis."
+    }
+   }
   },
   {
    "id": "celecoxib",
@@ -646,25 +688,25 @@ globalThis.medCatalog={
     "Acute pain in adults. Juvenile idiopathic arthritis in children meeting age and weight criteria. Assess cardiovascular and gastrointestinal risk."
    ],
    "avoid": [
-    "Алергія на сульфонаміди чи целекоксиб, реакція на аспірин, період коронарного шунтування. Уникайте інших НПЗП.",
-    "Contraindicated with sulfonamide or celecoxib allergy, aspirin reactions or around coronary bypass. Avoid other NSAIDs."
+    "Протипоказаний при алергії на целекоксиб, сульфонаміди, аспірин чи інші НПЗП та при аортокоронарному шунтуванні. Уникайте інших НПЗП.",
+    "Contraindicated with allergy to celecoxib, sulfonamides, aspirin or other NSAIDs and in the setting of coronary bypass surgery. Avoid other NSAIDs."
    ],
    "organ": [
     "При Child–Pugh B зменшіть дозу на 50%. Уникайте при тяжкій нирковій або печінковій недостатності.",
     "Reduce dose by 50% for Child–Pugh B. Avoid in severe renal or hepatic impairment."
    ],
    "watch": [
-    "Перевірте ризик тромбозу, артеріальний тиск і кровотечі. При повільному метаболізмі CYP2C9 перегляньте схему. За FDA від 20 до <30 тижнів вагітності застосовуйте лише за необхідності в найменшій дієвій дозі якнайкоротше. Якщо лікування триває >48 год, розгляньте УЗД для виявлення маловоддя. Від 30 тижнів уникайте.",
-    "Review thrombotic risk, blood pressure and bleeding. Reassess dosing in CYP2C9 poor metabolisers. FDA guidance for 20 to <30 weeks of gestation permits only necessary use at the lowest effective dose for the shortest time. Consider ultrasound for oligohydramnios if treatment exceeds 48 h. Avoid from 30 weeks."
+    "Перевірте ризик тромбозу, артеріальний тиск і кровотечі. При відомому або ймовірному повільному метаболізмі через CYP2C9 у дорослих починайте з половини найнижчої рекомендованої дози. У дітей з ювенільним артритом розгляньте альтернативу. За FDA від 20 до <30 тижнів вагітності застосовуйте лише за необхідності в найменшій дієвій дозі якнайкоротше. Якщо лікування триває >48 год, розгляньте УЗД для виявлення маловоддя. Від 30 тижнів уникайте.",
+    "Review thrombotic risk, blood pressure and bleeding. For known or suspected CYP2C9 poor metabolisers, start adults at half the lowest recommended dose. Consider an alternative in children with juvenile arthritis. FDA guidance for 20 to <30 weeks of gestation permits only necessary use at the lowest effective dose for the shortest time. Consider ultrasound for oligohydramnios if treatment exceeds 48 h. Avoid from 30 weeks."
    ],
    "forms": [
-    "Капсули для перорального застосування.",
-    "Oral capsules."
+    "Капсули CELEBREX 50, 100, 200 або 400 мг. Для дитячої дози 50 мг використовуйте капсулу відповідного дозування. Не діліть її вміст на око.",
+    "CELEBREX capsules contain 50, 100, 200 or 400 mg. For the paediatric 50 mg dose use the appropriate capsule strength. Do not estimate a fraction of the contents."
    ],
    "refs": [
     [
-     "DailyMed · Celecoxib · Dosage and administration, precautions",
-     "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a99a67f3-ccaa-4d54-8922-d6dd30fba274"
+     "DailyMed · CELEBREX · §§ 2.4, 2.6–2.7, 3–5, 8",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2d6675e4-5859-4be2-8037-a20ce9f707aa"
     ],
     [
      "FDA · NSAIDs in pregnancy, gestational limits and ultrasound monitoring",
@@ -693,8 +735,8 @@ globalThis.medCatalog={
      "age": "child",
      "route": "PO",
      "dose": [
-      "Маса 10–25 кг включно — 50 мг двічі на добу. Понад 25 кг — 100 мг двічі на добу.",
-      "Weight 10–25 kg inclusive, give 50 mg twice daily. Above 25 kg give 100 mg twice daily."
+      "Маса 10–25 кг включно — 50 мг двічі на добу. Понад 25 кг — 100 мг двічі на добу. Цей розрахунок не враховує печінкової дисфункції чи повільного метаболізму через CYP2C9. За цих умов не використовуйте стандартний результат.",
+      "For 10–25 kg inclusive give 50 mg twice daily. Above 25 kg give 100 mg twice daily. This calculation does not account for hepatic impairment or poor CYP2C9 metabolism. Do not use the standard result in these circumstances."
      ],
      "ref": 0,
      "calc": {
@@ -718,7 +760,14 @@ globalThis.medCatalog={
       "interval": 12
      }
     }
-   ]
+   ],
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Гострий біль у дорослих, вагові групи при ювенільному артриті, вміст капсул, функція печінки й повільний метаболізм.",
+     "en": "Adult acute pain, juvenile arthritis weight bands, capsule strengths, liver function and poor metabolism."
+    }
+   }
   },
   {
    "id": "etoricoxib",
@@ -732,16 +781,16 @@ globalThis.medCatalog={
     "Symptomatic osteoarthritis or acute gouty arthritis. Reserve the higher flare dose for acute gout and exclude it from maintenance osteoarthritis therapy."
    ],
    "avoid": [
-    "Протипоказаний при неконтрольованій гіпертензії зі стійким АТ >140/90 мм рт. ст., ІХС, ураженні периферичних артерій, цереброваскулярній хворобі, серцевій недостатності NYHA II–IV, активній виразці, запальній хворобі кишківника, вагітності й лактації.",
-    "Contraindications include uncontrolled hypertension with persistent BP >140/90 mmHg, coronary, peripheral arterial or cerebrovascular disease, NYHA II–IV heart failure, active ulcer, inflammatory bowel disease, pregnancy and breastfeeding."
+    "Протипоказаний при алергії на НПЗП, активній виразці або ШКТ-кровотечі, запальній хворобі кишківника, неконтрольованій гіпертензії зі стійким АТ >140/90 мм рт. ст., ІХС, хворобі периферичних артерій, цереброваскулярній хворобі, СН NYHA II–IV, вагітності й лактації.",
+    "Contraindicated with NSAID allergy, active ulcer or GI bleeding, inflammatory bowel disease, uncontrolled hypertension with persistent BP >140/90 mmHg, ischaemic heart disease, peripheral arterial or cerebrovascular disease, NYHA II–IV heart failure, pregnancy and breastfeeding."
    ],
    "organ": [
-    "Протипоказаний при CrCl <30 мл/хв і тяжкій хворобі печінки. Child–Pugh 5–6 — до 60 мг/добу, 7–9 — до 30 мг/добу.",
-    "Contraindicated with CrCl <30 mL/min or severe liver disease. Child–Pugh 5–6 limit 60 mg/day, 7–9 limit 30 mg/day."
+    "Протипоказаний при CrCl <30 мл/хв, сироватковому альбуміні <25 г/л або Child–Pugh ≥10. Незалежно від показання при Child–Pugh 5–6 максимум 60 мг/добу, при 7–9 максимум 30 мг/добу.",
+    "Contraindicated with CrCl <30 mL/min, serum albumin <25 g/L or Child–Pugh ≥10. For any indication, Child–Pugh 5–6 limits the dose to 60 mg/day and 7–9 to 30 mg/day."
    ],
    "watch": [
-    "Перевірте тиск до лікування та впродовж перших 2 тижнів. Не поєднуйте з іншими НПЗП. При варфарині перевірте МНВ.",
-    "Check blood pressure before treatment and within 2 weeks. Avoid other NSAIDs. Check INR with warfarin."
+    "Перевірте АТ до лікування, упродовж перших 2 тижнів і періодично надалі. Уникайте інших НПЗП. При варфарині контролюйте МНВ, особливо на початку лікування та після зміни дози.",
+    "Check BP before treatment, within 2 weeks of starting and periodically thereafter. Avoid other NSAIDs. With warfarin monitor INR, particularly at initiation and after a dose change."
    ],
    "forms": [
     "Таблетки 30, 60, 90 або 120 мг.",
@@ -762,8 +811,8 @@ globalThis.medCatalog={
      "age": "adult",
      "route": "PO",
      "dose": [
-      "30 мг раз на добу. При недостатньому ефекті до 60 мг/добу. Регулярно переглядайте потребу.",
-      "30 mg once daily. Increase to 60 mg/day if inadequate. Review need regularly."
+      "30 мг раз на добу. Якщо ефект недостатній і функція печінки дозволяє, підвищте до 60 мг раз на добу. За відсутности додаткової користи перегляньте лікування.",
+      "Give 30 mg once daily. If relief is inadequate and liver function permits, increase to 60 mg once daily. Review treatment if there is no added benefit."
      ],
      "ref": 0
     },
@@ -780,7 +829,14 @@ globalThis.medCatalog={
      ],
      "ref": 0
     }
-   ]
+   ],
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Дози при остеоартрозі й гострій подагрі, тривалість курсу, межі за функцією нирок і печінки, контроль тиску.",
+     "en": "Osteoarthritis and acute gout doses, duration, renal and hepatic limits, and blood pressure monitoring."
+    }
+   }
   },
   {
    "id": "metamizole",
@@ -11907,12 +11963,12 @@ globalThis.medCatalog={
     "Avoid in acute kidney injury, advanced kidney disease or dehydration. Assess bleeding risk with liver disease. Check creatinine, potassium and concurrent diuretics, ACE inhibitors or ARBs."
    ],
    "watch": [
-    "Не поєднуйте з іншим НПЗП. Перевірте антикоагулянти й артеріальний тиск. При кровотечі, сплутаності свідомості або олігурії негайно припиніть і обстежте пацієнта.",
-    "Avoid combining NSAIDs. Review anticoagulants and blood pressure. Stop and assess urgently for bleeding, confusion or oliguria."
+    "Не поєднуйте з іншими НПЗП. Особливо небезпечне поєднання з дифлунісалом через ризик смертельної ШКТ-кровотечі. Перевірте антикоагулянти та АТ. При кровотечі, сплутаності свідомости або олігурії негайно припиніть і обстежте пацієнта.",
+    "Avoid other NSAIDs. Diflunisal is particularly hazardous because of reported fatal GI haemorrhage with this combination. Review anticoagulants and BP. Stop and assess urgently for bleeding, confusion or oliguria."
    ],
    "forms": [
-    "Капсули 50 мг негайного вивільнення.",
-    "Immediate-release 50 mg capsules."
+    "Капсули негайного вивільнення по 25 або 50 мг. Для цієї схеми не використовуйте форму подовженого вивільнення.",
+    "Immediate-release 25 or 50 mg capsules. Do not use a modified-release product for this regimen."
    ],
    "refs": [
     [
@@ -11937,7 +11993,7 @@ globalThis.medCatalog={
      "age": "adult",
      "route": "PO",
      "dose": [
-      "50 мг тричі на добу (до 150 мг/добу за цією схемою), лише доки біль стане терпимим. Потім швидко знизьте дозу до повного скасування. При погіршенні терміново перегляньте діагноз.",
+      "50 мг тричі на добу (до 150 мг/добу за цією схемою), лише доки біль не стане терпимим. Потім швидко знизьте дозу до повного скасування. При погіршенні терміново перегляньте діягноз.",
       "50 mg three times daily (up to 150 mg/day in this regimen) only until pain is tolerable. Then reduce rapidly to discontinuation. Reassess the diagnosis urgently if worsening."
      ],
      "ref": 0,
@@ -11948,7 +12004,14 @@ globalThis.medCatalog={
       "beforeMonths": 780
      }
     }
-   ]
+   ],
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Негайне вивільнення при гострій подагрі, припинення лікування, ризики в літньому віці та взаємодія з дифлунісалом.",
+     "en": "Immediate-release treatment of acute gout, withdrawal, risks in older adults and interaction with diflunisal."
+    }
+   }
   },
   {
    "id": "omeprazole",
@@ -12985,21 +13048,28 @@ globalThis.medCatalog={
     "Symptomatic osteoarthritis treatment when nonpharmacological measures are insufficient. Use the shortest effective course."
    ],
    "forms": [
-    "Таблетка 100 мг. Приймати з водою під час або після їди.",
-    "100 mg tablet. Take with water during or after food."
+    "Таблетка 100 мг. Ковтайте цілою з водою, бажано під час або після їди.",
+    "Swallow the 100 mg tablet whole with water, preferably with or after food."
    ],
    "avoid": [
-    "Алергія або бронхоспазм на НПЗП, активна чи рецидивна виразка, кровотеча, пов’язана з НПЗП перфорація, коагулопатія, ІХС, периферична чи цереброваскулярна хвороба, СН NYHA II–IV, останній триместр вагітності. Уникайте інших НПЗП. Від 20-го тижня вагітності уникайте, крім випадків нагальної потреби до початку останнього триместру. Після кількох днів приймання розгляньте УЗД для виявлення маловоддя.",
-    "NSAID allergy or bronchospasm, active or recurrent ulcer, bleeding, prior NSAID perforation, bleeding disorder, ischaemic heart disease, peripheral or cerebrovascular disease, NYHA II–IV heart failure, final trimester. Avoid other NSAIDs. Avoid from week 20 of pregnancy unless essential before the final trimester. After several days of exposure consider ultrasound for oligohydramnios."
+    "Протипоказання включають реакцію гіперчутливости на НПЗП, активну чи рецидивну виразку або ШКТ-кровотечу, попередню ШКТ-кровотечу чи перфорацію від НПЗП, активну кровотечу, коагулопатію, ІХС, захворювання периферичних артерій, цереброваскулярну хворобу, СН NYHA II–IV. Уникайте інших НПЗП. За MHRA від 20 тижнів вагітности уникайте, крім нагальної потреби. Після кількох днів лікування розгляньте УЗД для виявлення маловоддя. Від 28 тижнів протипоказаний.",
+    "Contraindications include NSAID hypersensitivity, active or recurrent peptic ulcer or GI bleeding, previous NSAID-related GI bleeding or perforation, active bleeding, coagulopathy, ischaemic heart disease, peripheral arterial or cerebrovascular disease and NYHA II–IV heart failure. Avoid other NSAIDs. MHRA advises avoidance from 20 weeks of pregnancy unless essential. After several days of treatment consider ultrasound for oligohydramnios. Contraindicated from 28 weeks."
    ],
    "organ": [
     "Протипоказаний при нирковій або печінковій недостатності. При легкому порушенні функції печінки без недостатності рекомендована початкова доза 100 мг на добу. Уникайте при дегідратації.",
     "Contraindicated in renal or hepatic failure. For mild hepatic impairment without failure the suggested starting dose is 100 mg daily. Avoid dehydration."
    ],
    "watch": [
-    "Перевірте АТ, креатинін, калій, гемоглобін, антикоагулянти, діуретики та блокатори РААС. При мелені, набряках або олігурії припиніть і оцініть ускладнення.",
-    "Check BP, creatinine, potassium, haemoglobin, anticoagulants, diuretics and RAAS inhibitors. Stop and assess for melaena, oedema or oliguria."
-   ]
+    "При остеоартрозі запропонуйте гастропротекцію на час приймання НПЗП. Перевірте АТ, креатинін, калій, гемоглобін, антикоагулянти, діуретики та блокатори РААС. При мелені, набряках або олігурії припиніть і оцініть ускладнення.",
+    "Offer gastroprotection during oral NSAID treatment for osteoarthritis. Check BP, creatinine, potassium, haemoglobin, anticoagulants, diuretics and RAAS inhibitors. Stop and assess for melaena, oedema or oliguria."
+   ],
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Пероральна доза при остеоартрозі, печінкові, ниркові й серцево-судинні обмеження, вагітність.",
+     "en": "Oral dosing in osteoarthritis, hepatic, renal and cardiovascular restrictions, and pregnancy."
+    }
+   }
   },
   {
    "id": "dexketoprofen",
@@ -13068,21 +13138,28 @@ globalThis.medCatalog={
     "Short-term treatment of mild to moderate acute musculoskeletal pain in adults if topical therapy is insufficient."
    ],
    "forms": [
-    "Подільна таблетка 25 мг декскетопрофену у формі трометамолу. Дозу вказано за декскетопрофеном.",
-    "Scored tablet containing 25 mg dexketoprofen as trometamol. Doses refer to dexketoprofen."
+    "Подільна таблетка 25 мг декскетопрофену у формі трометамолу. Половина цієї таблетки містить 12,5 мг декскетопрофену. Для швидшого ефекту при гострому болю приймайте з водою щонайменше за 30 хв до їди.",
+    "Scored tablet containing 25 mg dexketoprofen as trometamol. Half of this tablet provides 12.5 mg of dexketoprofen. For faster onset in acute pain take with water at least 30 minutes before meals."
    ],
    "avoid": [
-    "Гіперчутливість до НПЗП, фототоксичність на кетопрофен чи фібрати, виразка або ШКТ-кровотеча в анамнезі, хронічна диспепсія, хвороба Крона, виразковий коліт, коагулопатія, тяжка СН чи дегідратація, останній триместр вагітності і лактація. Від 20-го тижня вагітності уникайте, крім випадків нагальної потреби до початку останнього триместру. Після кількох днів приймання розгляньте УЗД для виявлення маловоддя.",
-    "NSAID hypersensitivity, ketoprofen or fibrate phototoxicity, previous ulcer or GI bleeding, chronic dyspepsia, Crohn disease, ulcerative colitis, bleeding disorder, severe heart failure or dehydration, final trimester and lactation. Avoid from week 20 of pregnancy unless essential before the final trimester. After several days of exposure consider ultrasound for oligohydramnios."
+    "Протипоказання включають гіперчутливість до НПЗП, фотоалергію чи фототоксичність від кетопрофену або фібратів, ШКТ-кровотечу, виразку чи перфорацію тепер або в анамнезі, хронічну диспепсію, хворобу Крона, виразковий коліт, іншу активну кровотечу, коагулопатію, тяжку СН, тяжку дегідратацію та лактацію. За MHRA від 20 тижнів вагітности уникайте, крім нагальної потреби. Після кількох днів лікування розгляньте УЗД для виявлення маловоддя. Від 28 тижнів протипоказаний.",
+    "Contraindications include NSAID hypersensitivity, photoallergy or phototoxicity with ketoprofen or fibrates, current or previous GI bleeding, ulceration or perforation, chronic dyspepsia, Crohn disease, ulcerative colitis, other active bleeding, coagulopathy, severe heart failure, severe dehydration and lactation. MHRA advises avoidance from 20 weeks of pregnancy unless essential. After several days of treatment consider ultrasound for oligohydramnios. Contraindicated from 28 weeks."
    ],
    "organ": [
     "При CrCl 60–89 мл/хв, легкій або помірній печінковій дисфункції початкова межа 50 мг/добу. При CrCl ≤59 мл/хв або тяжкій печінковій дисфункції протипоказаний.",
     "At CrCl 60–89 mL/min or mild to moderate hepatic dysfunction initial limit 50 mg/day. Contraindicated at CrCl ≤59 mL/min or severe hepatic impairment."
    ],
    "watch": [
-    "Оцініть кровотечу, діурез, АТ і взаємодії з антикоагулянтами, літієм та метотрексатом. Не поєднуйте з іншими НПЗП.",
-    "Check bleeding, urine output, BP and interactions with anticoagulants, lithium and methotrexate. Avoid concomitant NSAIDs."
-   ]
+    "Не поєднуйте з іншими НПЗП. Одночасне застосування з варфарином чи гепаринами не рекомендовано через ризик кровотечі. Якщо уникнути поєднання неможливо, потрібен пильний клінічний і лабораторний контроль. Перевірте діурез, АТ, літій та метотрексат.",
+    "Avoid other NSAIDs. Concomitant warfarin or heparins are not recommended due to bleeding risk. If unavoidable, use close clinical and laboratory monitoring. Check urine output, BP and use of lithium or methotrexate."
+   ],
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Поділ таблетки, добові межі за віком і функцією органів, взаємодії з антикоагулянтами та вагітність.",
+     "en": "Tablet splitting, daily limits by age and organ function, anticoagulant interactions and pregnancy."
+    }
+   }
   },
   {
    "id": "daptomycin",

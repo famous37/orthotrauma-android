@@ -153,6 +153,38 @@ globalThis.RxCaseView=({active,save,M,t,L,f,E,add,btn,go,back,h1,h2,block,muted,
  // to a shared ingredient or for the combined toxicity of local anaesthetics.
  const blocksDose=w=>w.kind==='allergy'||w.kind==='duplicate'||
   w.code==='amoxicillin-component'||w.code==='local-anaesthetics'||w.code==='pcc-indication';
+ // Adult absolute CrCl from the case only. Do not impute a value in children.
+ function renalAlert(id,r){
+  const c=r?.clearance;
+  const unknown=['unstable','dialysis','outside','invalid'].includes(r?.status)||
+   (r?.status==='estimated'&&(!Number.isFinite(c)||c<0));
+  if(!unknown&&r?.status!=='estimated')return null;
+  const nsaids=['naproxen','etoricoxib','dexketoprofen','ketorolac'];
+  if(unknown&&nsaids.includes(id))return [
+   'Немає придатної оцінки CrCl. Перед застосуванням НПЗП окремо оцініть ниркову функцію й стан гідратації. Не використовуйте стандартну схему без звірки.',
+   'No suitable CrCl estimate. Assess kidney function and hydration before NSAID use. Do not use the standard regimen without review.'];
+  if(unknown)return null;
+  if(id==='etoricoxib'&&c<30)return [
+   'Еторикоксиб протипоказаний за CrCl <30 мл/хв. Звірте інший варіянт знеболення.',
+   'Etoricoxib is contraindicated at CrCl <30 mL/min. Review alternative analgesia.'];
+  if(id==='naproxen'&&c<30)return [
+   'За CrCl <30 мл/хв застосування напроксену не рекомендовано.',
+   'Naproxen is not recommended at CrCl <30 mL/min.'];
+  if(id==='ketorolac'&&c<30)return [
+   'За CrCl <30 мл/хв потрібна негайна звірка. При тяжкому порушенні функції нирок кеторолак протипоказаний. Знижена доза не усуває протипоказання.',
+   'CrCl <30 mL/min requires immediate review. Ketorolac is contraindicated in advanced renal impairment, even at a reduced dose.'];
+  if(id==='dexketoprofen'){
+   if(c<=59)return ['Декскетопрофен протипоказаний за CrCl ≤59 мл/хв.','Dexketoprofen is contraindicated at CrCl ≤59 mL/min.'];
+   if(c<60)return [
+    'CrCl між 59 і 60 мл/хв. Не округлюйте до наступної категорії. Звірте тактику з фармацевтом.',
+    'CrCl between 59 and 60 mL/min. Do not round up to the next band. Review with a pharmacist.'];
+   if(c<=89)return ['За CrCl 60–89 мл/хв початкова межа декскетопрофену — 50 мг/добу.',
+    'At CrCl 60–89 mL/min the initial dexketoprofen limit is 50 mg/day.'];
+   if(c<90)return ['CrCl між 89 і 90 мл/хв. Не округлюйте вгору. Звірте початкову дозу.',
+    'CrCl between 89 and 90 mL/min. Do not round up. Confirm the starting dose.'];
+  }
+  return null;
+ }
  // A drug card previews this medicine against the recorded list. Viewing
  // an existing entry must never add a second copy or mutate the case.
  function review(id){
@@ -161,6 +193,9 @@ globalThis.RxCaseView=({active,save,M,t,L,f,E,add,btn,go,back,h1,h2,block,muted,
   const already=medicines.ids.includes(id);
   const ids=already?medicines.ids:[...medicines.ids,id];
   const issues=RxReview.check(ids,allergies.ids).filter(w=>w.ids.includes(id));
+  const renalNotice=renalAlert(id,active.renal);
+  if(renalNotice)issues.push({kind:'renal',code:id+'-renal',ids:[id],
+   refs:[drugs.find(d=>d.id===id).refs[0]],text:renalNotice});
   if(id==='fondaparinux'&&active.renal?.status==='estimated'&&active.renal.clearance<30){
    issues.push({kind:'indication',code:'fondaparinux-clearance',ids:[id],refs:[drugs.find(d=>d.id===id).refs[0]],
     text:['За розрахованого у випадку CrCl <30 мл/хв ARIXTRA протипоказана для профілактики й лікування ВТЕ. Звірте альтернативу.',
@@ -202,7 +237,9 @@ globalThis.RxCaseView=({active,save,M,t,L,f,E,add,btn,go,back,h1,h2,block,muted,
       'Renal function cannot be assessed reliably here. Assess separately before treatment. Contraindicated at CrCl <50 mL/min.']
    });
   }
-  const blocked=issues.some(blocksDose)||
+  const nsaidConflict=['ibuprofen','naproxen','meloxicam','celecoxib'].includes(id)&&
+   issues.some(w=>w.code==='multiple-nsaids'||w.code==='ketorolac-nsaid');
+  const blocked=issues.some(blocksDose)||nsaidConflict||
    (id==='morphine'&&issues.some(w=>w.code==='morphine-renal'||w.code==='morphine-linezolid'))||
    (id==='desmopressin'&&
    issues.some(w=>w.code==='desmopressin-renal'||w.code==='desmopressin-steroid'));
@@ -220,7 +257,7 @@ globalThis.RxCaseView=({active,save,M,t,L,f,E,add,btn,go,back,h1,h2,block,muted,
    t('Застереження · ','Review alerts · ')+issues.length,()=>{
     body.focus({preventScroll:true});body.scrollIntoView({block:'start'});
    },'rx-case-end');
-  return {body,blocked,shortcut:issues.length?shortcut:null};
+  return {body,blocked,renalNotice,shortcut:issues.length?shortcut:null};
  }
  function reconciliation(form,changed){
   const display=E('div',null,'rx-case-matches');
