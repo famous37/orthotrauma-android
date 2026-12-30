@@ -106,7 +106,17 @@ globalThis.RxReview=(()=>{
  rule('interaction','tramadol-antidepressant',['tramadol'],['duloxetine','amitriptyline'],
   'Трамадол із цим антидепресантом може спричинити серотоніновий синдром. Перегляньте поєднання та нагляд, особливо на початку лікування й після зміни дози.',
   'Tramadol with this antidepressant can cause serotonin syndrome. Review the combination and monitoring, particularly at initiation and after dose changes.',[tramadol]);
- rule('interaction','linezolid-serotonergic',['linezolid'],['amitriptyline',...opioids.filter(id=>id!=='tramadol')],
+ const morphine=medCatalog.drugs.find(d=>d.id==='morphine').refs[2];
+ rule('overlap','multiple-opioids',opioids,opioids,
+  'Кілька опіоїдів у переліку. Звірте шлях, останню дозу й час, чи йдеться про заміну або одночасне застосування. Можливі глибока седація та пригнічення дихання.',
+  'Multiple opioids listed. Check route, last dose and time, and whether this is a switch or concurrent treatment. Risk of profound sedation and respiratory depression.',
+  [],Object.fromEntries(opioids.map(id=>[id,medCatalog.drugs.find(d=>d.id===id).refs[{
+   fentanyl:2,morphine:2,oxycodone:1,tramadol:0,hydromorphone:0,buprenorphine:0
+  }[id]]])));
+ rule('interaction','morphine-linezolid',['morphine'],['linezolid'],
+  'Лінезолід пригнічує МАО. За інструкцією США ін’єкційний морфін протипоказаний під час лікування лінезолідом та протягом 14 діб після його припинення. Негайно звірте знеболення з фахівцем.',
+  'Linezolid inhibits MAO. US labelling contraindicates morphine injection during linezolid treatment and for 14 days after stopping it. Seek urgent specialist analgesia review.',[morphine,linezolid]);
+ rule('interaction','linezolid-serotonergic',['linezolid'],['amitriptyline',...opioids.filter(id=>id!=='tramadol'&&id!=='morphine')],
   'Лінезолід із цими засобами може спричинити серотоніновий синдром. До введення узгодьте з фахівцем потребу в поєднанні та плян нагляду.',
   'Linezolid with these medicines may cause serotonin syndrome. Obtain specialist review of the combination and monitoring plan before use.',[linezolid]);
  rule('interaction','metamizole-aspirin',['metamizole'],['aspirin'],

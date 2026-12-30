@@ -949,6 +949,12 @@ globalThis.MedicationReader=(()=>{
      for(const x of controls){
       x.confirm.textContent=(patient?f(patient.kg)+t(' кг · ',' kg · ')+data.age+' '+({days:t('дн.','d'),months:t('міс.','mo'),years:t('р.','yr')})[data.scale]+' · ':'')+(patient?.days!=null?t('Доношений новонароджений. Перевірено вік, показання та обмеження.','Term newborn. Age, indication and restrictions verified.'):
        t('Звірено показання, вік, масу, функцію органів та обмеження схеми.','Indication, age, weight, organ function and regimen restrictions verified.'));
+      if(id==='morphine')x.confirm.textContent+=t(
+       ' Перевірено всі попередні дози, дихання, свідомість, функцію нирок і печінки. Немає потреби в зменшенні дози. Інгібіторів МАО, включно з лінезолідом, протягом 14 діб не було. Забезпечено моніторинґ, вентиляцію та налоксон.',
+       ' Previous doses, ventilation, alertness, renal and liver function checked. No dose reduction needed. No MAO inhibitor including linezolid in the last 14 days. Monitoring, ventilation support and naloxone ready.');
+      if(id==='fentanyl')x.confirm.textContent+=t(
+       ' Лише перша назальна доза, розчин 300 мкг/мл. Дитина без надмірної маси, UMSS 0–1. Звірено прохідність носа й попередні опіоїди. Забезпечено моніторинґ, вентиляцію та налоксон.',
+       ' First intranasal dose only, 300 mcg/mL. Child not overweight, UMSS 0–1. Nasal patency and previous opioids checked. Monitoring, ventilation support and naloxone ready.');
       if(exposure)x.confirm.textContent+=t(' Звірено всі попередні дози й час введення. Виключено потребу в меншій дозі.',
        'All previous doses and times checked. No need for a lower dose identified.');
       if(id==='apixaban')x.confirm.textContent+=t(' Перевірено ≥5 діб початкової антикоагуляції та день приймання апіксабану.','Confirmed ≥5 days of initial anticoagulation and the day of apixaban therapy.');
@@ -1042,6 +1048,12 @@ globalThis.MedicationReader=(()=>{
       if(dose.daily)result.append(E('small',t('За 24 год при незмінній схемі · ','In 24 h at this schedule · ')+f(dose.daily)+' '+unit+
        t(' · звичайна емпірична межа ',' · usual empirical limit ')+f(c.usualDayMax)+' '+unit+t('. Корекція за AUC та функцією нирок.','. Adjust by AUC and renal function.')));
       if(dose.maintenance)result.append(E('small',t('Далі інфузія · ','Then infuse · ')+f(dose.maintenance)+t(' мг/год',' mg/h')));
+      if(id==='morphine')result.append(E('small',t(
+       'Одна початкова доза або частина дози. Не повторюйте автоматично. Пік дії на ЦНС може настати через 30 хв. Стежте за седацією й вентиляцією.',
+       'One initial dose or increment. Do not repeat automatically. Peak CNS effects may take 30 min. Monitor sedation and ventilation.')));
+      if(id==='fentanyl')result.append(E('small',t(
+       'Розподіліть зазначений загальний об’єм між ніздрями. Об’єм для заповнення розпилювача дитині не вводьте. Не повторюйте за цим розрахунком.',
+       'Divide the total volume between nostrils. Do not deliver the priming volume to the child. Never use this result for a repeat dose.')));
       if(id==='desmopressin'){
        const saline=patient.kg<=10?10:50;
        result.append(E('small',t('Розведіть дозу в ','Dilute the dose in ')+saline+

@@ -178,6 +178,16 @@ globalThis.RxCaseView=({active,save,M,t,L,f,E,add,btn,go,back,h1,h2,block,muted,
       'This INR table is for warfarin reversal. The medication list does not establish isolated warfarin exposure. Urgently clarify the agent, timing and management with haematology.']
    });
   }
+  // This calculator uses standard monitored increments only, never renal titration.
+  if(id==='morphine'){
+   const r=active.renal;
+   const low=r?.status==='estimated'&&(!Number.isFinite(r.clearance)||r.clearance<30);
+   if(low||['unstable','outside','dialysis','invalid'].includes(r?.status))issues.push({
+    kind:'renal',code:'morphine-renal',ids:[id],refs:[drugs.find(d=>d.id===id).refs[2]],
+    text:['За CrCl <30 мл/хв, діялізу чи непридатної оцінки стандартний розрахунок вимкнено. Метаболіти морфіну можуть накопичуватися. Потрібен індивідуальний добір препарату й дози з наглядом за диханням.',
+     'Standard calculation disabled for CrCl <30 mL/min, dialysis or an unsuitable estimate. Morphine metabolites can accumulate. Individualise analgesia and dosing with respiratory monitoring.']
+   });
+  }
   // The case records drug IDs only. Route and timing cannot be inferred.
   if(id==='desmopressin'){
    const r=active.renal;
@@ -192,7 +202,9 @@ globalThis.RxCaseView=({active,save,M,t,L,f,E,add,btn,go,back,h1,h2,block,muted,
       'Renal function cannot be assessed reliably here. Assess separately before treatment. Contraindicated at CrCl <50 mL/min.']
    });
   }
-  const blocked=issues.some(blocksDose)||(id==='desmopressin'&&
+  const blocked=issues.some(blocksDose)||
+   (id==='morphine'&&issues.some(w=>w.code==='morphine-renal'||w.code==='morphine-linezolid'))||
+   (id==='desmopressin'&&
    issues.some(w=>w.code==='desmopressin-renal'||w.code==='desmopressin-steroid'));
   const body=E('section',null,'rx-panel rx-case-findings');
   body.tabIndex=-1;

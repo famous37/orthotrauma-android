@@ -863,20 +863,20 @@ globalThis.medCatalog={
     "Severe traumatic or postoperative pain. Titrate IV to effect and reassess consciousness and ventilation before each bolus."
    ],
    "avoid": [
-    "Тяжка дихальна недостатність, декомпенсація печінки, кишкова непрохідність. Седативні препарати посилюють пригнічення дихання.",
-    "Avoid in severe respiratory impairment, decompensated liver disease or bowel obstruction. Sedatives amplify respiratory depression."
+    "Не вводьте при значному пригніченні дихання, тяжкій дихальній недостатності, декомпенсації печінки або підозрі на кишкову непрохідність. При гострій чи тяжкій астмі потрібні моніторинг і засоби реанімації. За інструкцією США протипоказано під час приймання інгібіторів МАО, зокрема лінезоліду, і впродовж 14 діб після їх припинення.",
+    "Do not give with significant respiratory depression, severe respiratory impairment, decompensated liver disease or suspected bowel obstruction. Acute or severe asthma requires monitoring and resuscitation equipment. US labelling contraindicates use during MAO inhibitor treatment, including linezolid, and for 14 days after stopping it."
    ],
    "organ": [
     "Метаболіти накопичуються при нирковій недостатності. Не застосовуйте стандартний розрахунок у літніх та при нирковій або печінковій недостатності. Для літніх і при тяжких порушеннях функції нирок або печінки MSF радить зменшити дозу наполовину та подовжити інтервал за ефектом. При декомпенсації печінки не вводьте.",
     "Metabolites accumulate in kidney failure. Avoid standard calculations in older patients and in renal or hepatic impairment. For older patients or severe renal or hepatic impairment MSF advises halving doses and extending intervals according to response. Avoid in decompensated liver disease."
    ],
    "watch": [
-    "Повільно в/в, з контролем свідомості, дихання, сатурації й тиску. Забезпечте вентиляцію і доступ до налоксону. При седації чи гіповентиляції зупиніть введення. Перейдіть на пероральний шлях за першої нагоди.",
-    "Slow IV administration with alertness, ventilation, oxygen saturation and blood pressure checks. Have ventilation equipment and naloxone ready. Stop for sedation or hypoventilation. Switch to oral therapy when possible."
+    "Вводьте повільно. Контролюйте свідомість, дихання, сатурацію й тиск під час введення та кілька годин після нього. За інструкцією США максимальний вплив на ЦНС може настати через 30 хв. Седативні засоби посилюють ризик. При наростанні седації чи гіповентиляції зупиніть введення. Підготуйте засоби вентиляції й налоксон. За першої нагоди перейдіть на пероральну терапію.",
+    "Inject slowly. Monitor alertness, ventilation, oxygen saturation and blood pressure during treatment and for several hours afterwards. US labelling warns that peak CNS effects may take 30 min. Sedatives increase risk. Stop for increasing sedation or hypoventilation. Have ventilation equipment and naloxone ready. Switch to oral therapy when possible."
    ],
    "forms": [
-    "Перевірте концентрацію ампули. Немовлятам потрібне стандартне лікарняне розведення з незалежною перевіркою.",
-    "Check ampoule strength. Infants require an independently checked standard hospital dilution."
+    "Звірте концентрацію ампули, дозу в мг та об’єм у мл. Для немовлят потрібне стандартне лікарняне розведення з незалежною перевіркою.",
+    "Verify ampoule strength, dose in mg and volume in mL. Infants require an independently checked standard hospital dilution."
    ],
    "refs": [
     [
@@ -888,7 +888,7 @@ globalThis.medCatalog={
      "https://www.rch.org.au/clinicalguide/guideline_index/Acute_pain_management/"
     ],
     [
-     "DailyMed · Morphine sulfate injection §§4, 5, 8",
+     "DailyMed · Morphine sulfate injection §§4, 5, 7, 8",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9362eca1-2bc9-4f72-8895-0b9179bfeb2b"
     ]
    ],
@@ -953,8 +953,8 @@ globalThis.medCatalog={
      "age": "all",
      "route": "IV",
      "dose": [
-      "Повільно 0,05 мг/кг. Через 10 хв за потреби ще 0,05 мг/кг. Разом до 0,1 мг/кг за цикл, наступний цикл за потреби через 4 год. Не вводьте всю дозу одразу.",
-      "Give 0.05 mg/kg slowly. After 10 min give another 0.05 mg/kg if needed. Total up to 0.1 mg/kg per cycle, repeat cycle after 4 h if required. Never give the full dose at once."
+      "За MSF повільно 0,05 мг/кг. Через 10 хв повторно оцініть біль, свідомість і дихання. Лише за потреби та доброї переносности введіть ще 0,05 мг/кг. Разом до 0,1 мг/кг за цикл. Наступний цикл за потреби через 4 год. Не вводьте всю дозу одразу.",
+      "MSF advises 0.05 mg/kg slowly. Reassess pain, alertness and ventilation after 10 min. Give another 0.05 mg/kg only if needed and well tolerated. Total up to 0.1 mg/kg per cycle. Repeat the cycle after 4 h if required. Never give the full dose at once."
      ],
      "ref": 0,
      "calc": {
@@ -975,7 +975,14 @@ globalThis.medCatalog={
       "paediatric-analgesia"
      ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Дози для немовлят, сумарні межі, дробне введення морфіну, відстрочений ефект та взаємодія з інгібіторами МАО.",
+     "en": "Infant doses, cumulative limits, fractionated administration, delayed peak effect and interaction with MAO inhibitors."
+    }
+   }
   },
   {
    "id": "fentanyl",
@@ -989,20 +996,20 @@ globalThis.medCatalog={
     "Severe pain from fracture, dislocation or amputation. If paediatric IV access is unavailable, assess intranasal eligibility, nasal patency and formulation strength."
    ],
    "avoid": [
-    "Не застосовуйте інтраназально при порушенні свідомості, кровотечі з носа чи двобічній непрохідності носових ходів. Поєднання з іншими опіоїдами й седативними підвищує ризик апное.",
-    "Avoid intranasal use with altered consciousness, epistaxis or bilateral nasal obstruction. Other opioids and sedatives increase apnoea risk."
+    "Гіперчутливість або пригнічення дихання. Для зазначеної в/в форми також протипоказані обструктивні захворювання дихальних шляхів і стан після втручання на жовчних шляхах. Інтраназально не вводьте при порушенні свідомости, активній носовій кровотечі або двобічній непрохідності носових ходів. Інші опіоїди й седативні підвищують ризик апное.",
+    "Hypersensitivity or respiratory depression. The cited IV product is also contraindicated in obstructive airways disease and after biliary tract surgery. Avoid intranasal use with altered consciousness, active epistaxis or bilateral nasal obstruction. Other opioids and sedatives increase apnoea risk."
    ],
    "organ": [
     "При порушенні роботи нирок або печінки обережно титруйте під тривалим наглядом. При надмірній масі дитини потрібна ідеальна маса, стандартний розрахунок за фактичною не підходить.",
     "Titrate cautiously with prolonged monitoring in renal or hepatic impairment. Overweight children require ideal weight, not the actual-weight calculator."
    ],
    "watch": [
-    "Мікрограми. Перед повтором оцініть біль, седацію та вентиляцію. Контролюйте SpO₂, приготуйте налоксон і засоби вентиляції. Через розпилювач розділіть дозу між ніздрями. За RCH перед кожною інтраназальною дозою дитина має бути притомною або легко прокидатися на голос (UMSS 0–1).",
-    "Micrograms. Review pain, sedation and ventilation before redosing. Monitor SpO₂ and prepare naloxone and ventilation equipment. Split the atomised dose between nostrils. RCH requires the child to be awake or easily roused by voice (UMSS 0–1) before each nasal dose."
+    "В/в вводьте повільно через ризик ригідности грудної клітки. Підготуйте налоксон і засоби вентиляції. Оцініть біль, седацію, пульс, частоту дихання та SpO₂. Перед кожною інтраназальною дозою переконайтеся, що дитина притомна або легко прокидається на голос (UMSS 0–1). Після останньої дози повторіть оцінку двічі з інтервалом 5 хв. При відхиленнях негайно залучіть лікаря й продовжте нагляд до відновлення вихідного стану.",
+    "Inject slowly IV to reduce chest wall rigidity risk. Have naloxone and ventilation equipment ready. Assess pain, sedation, pulse, respiratory rate and SpO₂. Before each paediatric nasal dose the child must be awake or easily roused to voice (UMSS 0–1). After the last dose repeat observations twice at 5 min intervals. Escalate abnormalities immediately and continue observation until back to baseline."
    ],
    "forms": [
-    "В/в 50 мкг/мл. Дитяча інтраназальна схема нижче лише для лікарняного розчину 300 мкг/мл.",
-    "IV 50 mcg/mL. The paediatric nasal regimen below is only for the 300 mcg/mL hospital solution."
+    "В/в форма 50 мкг/мл. Дитячий інтраназальний розрахунок лише для 300 мкг/мл. За RCH для першого введення через новий розпилювач MAD наберіть додатково 0,1 мл і заповніть цим об’ємом мертвий простір до контакту з дитиною. У шприці має лишитися розрахована доза. Розділіть її між ніздрями. При повторному використанні того самого MAD додаткового об’єму не набирайте.",
+    "IV product 50 mcg/mL. The paediatric nasal calculator requires 300 mcg/mL. For the RCH mucosal atomiser (MAD) draw an extra 0.1 mL for the first dose and prime the new device before contact with the child. Only the calculated dose should remain in the syringe. Split it between nostrils. Do not add extra volume when reusing the same MAD."
    ],
    "refs": [
     [
@@ -1059,8 +1066,8 @@ globalThis.medCatalog={
      "age": "child",
      "route": "IN",
      "dose": [
-      "1,5 мкг/кг одноразово, до 100 мкг. Повторна оцінка через 5–10 хв. Рішення про другу дозу окремо за протоколом RCH. При концентрації 100 мкг/2 мл звичайна верхня межа 75 мкг через обмеження об’єму. Розрахунок об’єму нижче стосується лише 300 мкг/мл.",
-      "1.5 mcg/kg once, up to 100 mcg. Reassess after 5–10 min. Decide on a second dose separately using the RCH protocol. With 100 mcg/2 mL the usual limit is 75 mcg due to volume. The volume calculation below applies only to 300 mcg/mL."
+      "Перша доза 1,5 мкг/кг, до 100 мкг. Повторно оцініть стан через 5–10 хв. Лише за потреби та після перевірки седації й дихання розгляньте другу дозу 0,75–1,5 мкг/кг. RCH наводить межу 75–100 мкг. Звірте її для наявної концентрації. Після неї перегляньте знеболення й потребу у в/в доступі. При концентрації 100 мкг/2 мл звичайна межа 75 мкг через об’єм. Розрахунок нижче лише для першої дози 300 мкг/мл.",
+      "First dose 1.5 mcg/kg, up to 100 mcg. Reassess after 5–10 min. Only if still needed and after checking sedation and breathing, consider a second dose of 0.75–1.5 mcg/kg. RCH lists a maximum of 75–100 mcg. Confirm the limit for the available strength. Then review analgesia and the need for IV access. With 100 mcg/2 mL the usual limit is 75 mcg due to volume. The calculator below is only for the first dose at 300 mcg/mL."
      ],
      "ref": 1,
      "calc": {
@@ -1082,7 +1089,14 @@ globalThis.medCatalog={
       "paediatric-analgesia"
      ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Вікові межі в дорослих, перша інтраназальна доза в дітей, концентрація, підготовка розпилювача й нагляд після введення.",
+     "en": "Adult age bands, first paediatric intranasal dose, concentration, atomiser priming and observations after administration."
+    }
+   }
   },
   {
    "id": "tramadol",
@@ -1096,20 +1110,20 @@ globalThis.medCatalog={
     "Short-term oral analgesia for severe pain inadequately controlled by non-opioids. Assess seizure risk and serotonergic interactions."
    ],
    "avoid": [
-    "Не застосовуйте до 12 років, після тонзилектомії чи аденотомії до 18 років або протягом 14 днів після інгібіторів МАО. Уникайте при епілепсії й грудному вигодовуванні.",
-    "Contraindicated under 12, after tonsillectomy or adenoidectomy under 18, or within 14 days of MAO inhibitors. Avoid with epilepsy and breastfeeding."
+    "Протипоказано до 12 років, для знеболення після тонзилектомії чи аденотомії до 18 років, під час лікування інгібіторами МАО (зокрема лінезолідом) та 14 діб після нього. Не застосовуйте при значному пригніченні дихання або підозрі на кишкову непрохідність. При гострій чи тяжкій астмі потрібні моніторинг і засоби реанімації. Уникайте при епілепсії, грудному вигодовуванні та відомому надшвидкому метаболізмі через CYP2D6.",
+    "Contraindicated under 12, for pain after tonsillectomy or adenoidectomy under 18, during MAO inhibitor treatment (including linezolid) and for 14 days afterwards. Do not use with significant respiratory depression or suspected bowel obstruction. Acute or severe asthma requires monitoring and resuscitation equipment. Avoid in epilepsy, breastfeeding and known CYP2D6 ultra-rapid metabolisers."
    ],
    "organ": [
-    "При CrCl <30 мл/хв інтервал 12 год і максимум 200 мг/добу. Тяжка печінкова недостатність — 50 мг кожні 12 год.",
-    "For CrCl <30 mL/min dose every 12 h, maximum 200 mg/day. Severe liver impairment requires 50 mg every 12 h."
+    "Окремі межі для ниркової й печінкової недостатности наведено в схемі. Урахуйте також вікове обмеження. Гемодіяліз виводить малу частку дози. Не додавайте дози після сеансу.",
+    "Separate renal and hepatic limits are shown in the regimen. Also check the age-related limit. Haemodialysis removes little of the dose. Do not give a supplemental post-dialysis dose."
    ],
    "watch": [
     "Пильнуйте судоми, седацію й пригнічення дихання. Дулоксетин, СІЗЗС і трициклічні антидепресанти підвищують ризик серотонінового синдрому. При збудженні з гіпертермією або гіперрефлексією запідозріть серотоніновий синдром, припиніть трамадол і терміново оцініть стан.",
     "Monitor for seizures, sedation and respiratory depression. Duloxetine, SSRIs and tricyclics increase serotonin syndrome risk. Agitation with hyperthermia or hyperreflexia suggests serotonin syndrome. Stop tramadol and assess urgently."
    ],
    "forms": [
-    "Таблетки 50 мг негайного вивільнення.",
-    "Immediate-release 50 mg tablets."
+    "Лише таблетки негайного вивільнення. Звірте вміст трамадолу в таблетці (мг). Не переносьте схему на пролонґовані форми.",
+    "Immediate-release tablets only. Check tablet strength in mg. Do not apply this regimen to extended-release products."
    ],
    "refs": [
     [
@@ -1126,12 +1140,19 @@ globalThis.medCatalog={
      "age": "adult",
      "route": "PO",
      "dose": [
-      "50–100 мг кожні 4–6 год за потреби, до 400 мг/добу. У віці понад 75 років до 300 мг/добу. Почніть з нижньої дози.",
-      "50–100 mg every 4–6 h as needed, maximum 400 mg/day. Over age 75 limit to 300 mg/day. Start at the low end."
+      "50–100 мг кожні 4–6 год за потреби, до 400 мг/добу. У віці понад 75 років до 300 мг/добу. Почніть з нижньої дози. При CrCl <30 мл/хв інтервал 12 год, до 200 мг/добу. При тяжкій печінковій недостатності 50 мг кожні 12 год.",
+      "50–100 mg every 4–6 h as needed, maximum 400 mg/day. Over age 75 limit to 300 mg/day. Start at the low end. With CrCl <30 mL/min dose every 12 h, maximum 200 mg/day. In severe hepatic impairment give 50 mg every 12 h."
      ],
      "ref": 0
     }
-   ]
+   ],
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Негайне вивільнення, добові межі, ниркова й печінкова недостатність, судоми та серотонінергічні взаємодії.",
+     "en": "Immediate release, daily limits, renal and hepatic impairment, seizures and serotonergic interactions."
+    }
+   }
   },
   {
    "id": "oxycodone",
@@ -1145,20 +1166,20 @@ globalThis.medCatalog={
     "Initial oral analgesia for trauma pain inadequately controlled by non-opioids. Use immediate-release formulations with sedation and ventilation monitoring."
    ],
    "avoid": [
-    "Уникайте при пригніченні дихання, кишковій непрохідності та гострій астмі без моніторингу. Макроліди та інші інгібітори CYP3A4 можуть спричинити передозування.",
-    "Avoid in respiratory depression, bowel obstruction or unmonitored acute asthma. Macrolides and other CYP3A4 inhibitors can cause overdose."
+    "Не застосовуйте при значному пригніченні дихання, гіперкапнії або підозрі на кишкову непрохідність. При гострій чи тяжкій астмі потрібні моніторинг і засоби реанімації. Інгібітори CYP3A4, зокрема еритроміцин, підвищують ризик передозування. Уникайте під час приймання інгібіторів МАО та впродовж 14 діб після їх припинення.",
+    "Do not use in significant respiratory depression, hypercapnia or suspected bowel obstruction. Acute or severe asthma requires monitoring and resuscitation equipment. CYP3A4 inhibitors such as erythromycin increase the risk of overdose. Avoid during MAO inhibitor treatment and for 14 days after stopping it."
    ],
    "organ": [
     "При нирковій або печінковій недостатності почніть із меншої дози й обережно титруйте. У дітей із порушенням функції нирок за RCH зменште і дозу, і частоту приймання. Стежте за кумуляцією опіоїду.",
     "In renal or hepatic impairment use a lower initial dose and titrate cautiously. In children with renal impairment RCH advises reducing both the dose and dosing frequency. Monitor for opioid accumulation."
    ],
    "watch": [
-    "Повтор лише після перевірки свідомості та дихання, за наявності налоксону й засобів вентиляції. Не поєднуйте з алкоголем або бензодіазепінами.",
-    "Repeat only after assessing alertness and breathing, with naloxone and ventilation equipment available. Avoid alcohol and benzodiazepines."
+    "Перед повторною дозою оцініть біль, свідомість, частоту дихання, сатурацію й тиск. При наростанні седації чи гіповентиляції зупиніть введення. Підготуйте налоксон і засоби вентиляції. Не поєднуйте з алкоголем або бензодіазепінами.",
+    "Before redosing check pain, alertness, respiratory rate, oxygen saturation and blood pressure. Withhold further treatment if sedation increases or hypoventilation develops. Have naloxone and ventilation equipment ready. Avoid alcohol and benzodiazepines."
    ],
    "forms": [
-    "Негайне вивільнення. Для малої дози потрібна форма, що дозволяє точне відмірювання.",
-    "Immediate release. Ensure the formulation can deliver the exact low dose."
+    "Лише негайне вивільнення. Звірте дозу в мг. Для малих доз оберіть форму, що дає змогу точно відміряти призначену кількість. Для розчину окремо перевірте концентрацію та об’єм.",
+    "Immediate release only. Verify the dose in mg. For low doses choose a formulation that can deliver the prescribed amount accurately. For liquids separately check concentration and volume."
    ],
    "refs": [
     [
@@ -1166,7 +1187,7 @@ globalThis.medCatalog={
      "https://aci.health.nsw.gov.au/ecat/adult/traumatic-injury"
     ],
     [
-     "DailyMed · Oxycodone IR tablets §§4, 5, 8",
+     "DailyMed · Oxycodone IR tablets §§4, 5, 7, 8",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a5162476-1217-41c0-bc7e-0a0f123f069f"
     ],
     [
@@ -1248,7 +1269,14 @@ globalThis.medCatalog={
       "minMonths": 13
      }
     }
-   ]
+   ],
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Початкове пероральне знеболення в дорослих, умови повторної дози, дитячі вікові групи та ниркові обмеження.",
+     "en": "Initial adult oral analgesia, conditions for a repeat dose, paediatric age bands and renal precautions."
+    }
+   }
   },
   {
    "id": "hydromorphone",
@@ -1262,20 +1290,20 @@ globalThis.medCatalog={
     "Severe pain refractory to alternative analgesia. Initiate IV treatment in hospital and titrate to clinical response."
    ],
    "avoid": [
-    "Виражене пригнічення дихання, непрохідність кишківника, гостра тяжка астма без моніторингу. Уникайте бензодіазепінів та алкоголю. Уникайте при порушенні свідомості чи комі. Після травми голови опіоїди можуть маскувати неврологічне погіршення.",
-    "Avoid significant respiratory depression, bowel obstruction, or unmonitored acute severe asthma. Avoid benzodiazepines and alcohol. Avoid with impaired consciousness or coma. After head injury opioids can mask neurological deterioration."
+    "Не застосовуйте при значному пригніченні дихання або підозрі на кишкову непрохідність. При гострій чи тяжкій астмі потрібні моніторинг і засоби реанімації. Уникайте при порушенні свідомости чи комі, під час приймання інгібіторів МАО та 14 діб після їх припинення. Після травми голови опіоїди можуть маскувати неврологічне погіршення.",
+    "Do not use with significant respiratory depression or suspected bowel obstruction. Acute or severe asthma requires monitoring and resuscitation equipment. Avoid with impaired consciousness or coma, during MAO inhibitor use and for 14 days afterwards. After a head injury opioids can mask neurological deterioration."
    ],
    "organ": [
     "При нирковій або печінковій недостатності почніть із ¼–½ звичайної початкової дози залежно від тяжкості.",
     "In renal or hepatic impairment initiate at ¼–½ the usual starting dose according to severity."
    ],
    "watch": [
-    "Контролюйте дихання, тиск і седацію. Підготуйте налоксон та вентиляцію. Літнім і виснаженим пацієнтам зменшіть стартову дозу.",
-    "Monitor breathing, blood pressure and sedation. Prepare naloxone and ventilatory support. Reduce the initial dose in older or debilitated patients."
+    "Контролюйте дихання, тиск і седацію. Підготуйте налоксон та засоби вентиляції. Уникайте алкоголю й бензодіазепінів. Зменшіть початкову дозу в літніх і виснажених пацієнтів. Перехід з іншого опіоїду потребує окремого розрахунку через неповну перехресну толерантність.",
+    "Monitor breathing, blood pressure and sedation. Have naloxone and ventilation equipment ready. Avoid alcohol and benzodiazepines. Reduce the initial dose in older or debilitated patients. Switching from another opioid requires a separate calculation because of incomplete cross-tolerance."
    ],
    "forms": [
-    "В/в шприци різних концентрацій. Перевірте назву й кількість мг, щоб не сплутати з морфіном.",
-    "IV syringes of different strengths. Verify drug and mg to prevent confusion with morphine."
+    "Звірте назву, загальну дозу в мг і концентрацію. Шприци DILAUDID містять 0,2 мг/мл, 0,5 мг/0,5 мл, 1 мг/мл або 2 мг/мл. Не сплутайте з морфіном.",
+    "Verify the drug, total dose in mg and concentration. DILAUDID syringes contain 0.2 mg/mL, 0.5 mg/0.5 mL, 1 mg/mL or 2 mg/mL. Avoid confusion with morphine."
    ],
    "refs": [
     [
@@ -1297,7 +1325,14 @@ globalThis.medCatalog={
      ],
      "ref": 0
     }
-   ]
+   ],
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Початкова в/в доза, тривалість введення, концентрації шприців та зменшення дози при порушенні функції нирок або печінки.",
+     "en": "Initial IV dose, injection time, syringe strengths and dose reduction in renal or hepatic impairment."
+    }
+   }
   },
   {
    "id": "buprenorphine",
@@ -1311,16 +1346,16 @@ globalThis.medCatalog={
     "Severe postoperative pain requiring IV analgesia. Establish prior full μ-agonist exposure and risk of precipitated withdrawal."
    ],
    "avoid": [
-    "Уникайте при пригніченні дихання або кишковій непрохідності. Може спричинити абстиненцію при залежності від повних агоністів. Не поєднуйте з алкоголем чи бензодіазепінами.",
-    "Avoid in respiratory depression or bowel obstruction. May precipitate withdrawal in dependence on full agonists. Avoid alcohol or benzodiazepines."
+    "Не застосовуйте при значному пригніченні дихання або підозрі на кишкову непрохідність. При гострій чи тяжкій астмі потрібні моніторинг і засоби реанімації. Може спричинити абстиненцію при залежності від повних агоністів. Уникайте алкоголю, бензодіазепінів та застосування під час лікування інгібіторами МАО і впродовж 14 діб після нього.",
+    "Do not use with significant respiratory depression or suspected bowel obstruction. Acute or severe asthma requires monitoring and resuscitation equipment. May precipitate withdrawal in dependence on full agonists. Avoid alcohol and benzodiazepines. Avoid use during MAO inhibitor treatment and for 14 days afterwards."
    ],
    "organ": [
     "При нирковій чи печінковій дисфункції потрібні обережне титрування та тривале спостереження.",
     "Use cautious titration and extended observation in renal or hepatic dysfunction."
    ],
    "watch": [
-    "Підготуйте засоби вентиляції та налоксон. При передозуванні першочергово підтримайте вентиляцію, відповідь на налоксон може бути неповною.",
-    "Prepare ventilation equipment and naloxone. Prioritise ventilation in overdose because reversal with naloxone can be incomplete."
+    "Підготуйте засоби вентиляції та налоксон. При передозуванні відновіть прохідність дихальних шляхів і підтримуйте вентиляцію. Дія налоксону може бути неповною або коротшою за дію бупренорфіну. За потреби повторіть налоксон згідно з його інструкцією. Наглядайте до стійкого відновлення самостійного дихання.",
+    "Have ventilation equipment and naloxone ready. In overdose secure the airway and support ventilation. Naloxone may have an incomplete or shorter effect than buprenorphine. Repeat naloxone if indicated according to its prescribing information. Monitor until spontaneous breathing is reliably re-established."
    ],
    "forms": [
     "Розчин 0,3 мг/мл. Схема не стосується пластирів або сублінгвальних форм.",
@@ -1341,8 +1376,8 @@ globalThis.medCatalog={
      "age": "adult",
      "route": "IV",
      "dose": [
-      "0,3 мг в/в протягом ≥2 хв, далі за потреби кожні 6 год. При високому ризику зменшіть початкову дозу.",
-      "0.3 mg IV over ≥2 min, then every 6 h if needed. Reduce the initial dose in high-risk patients."
+      "0,3 мг в/в протягом ≥2 хв, далі за потреби кожні 6 год. При високому ризику застосуйте мінімальну потрібну дозу. Лише після повторної оцінки дії першої дози інструкція допускає одну додаткову повільну в/в дозу до 0,3 мг через 30–60 хв. Не вводьте 0,6 мг одним в/в болюсом.",
+      "0.3 mg IV over ≥2 min, then every 6 h if needed. Use the minimum required dose in high-risk patients. Only after reassessing the initial response, the label allows one additional slow IV dose up to 0.3 mg after 30–60 min. Never give 0.6 mg as a single IV bolus."
      ],
      "ref": 0
     },
@@ -1364,7 +1399,14 @@ globalThis.medCatalog={
       "beforeMonths": 156
      }
     }
-   ]
+   ],
+   "review": {
+    "date": "2026-12-30",
+    "topic": {
+     "uk": "Ін’єкційна форма, повільне в/в введення в дорослих, обмеження повторної дози в дітей та відновлення дихання при передозуванні.",
+     "en": "Injectable formulation, slow adult IV administration, paediatric redosing restrictions and respiratory support in overdose."
+    }
+   }
   },
   {
    "id": "gabapentin",
