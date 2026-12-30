@@ -76,6 +76,13 @@ with (out/'library.js').open('a',encoding='utf-8') as js:
         js.write('\n'+(notes/f).read_text(encoding='utf-8')+'\n')
 with (out/'style.css').open('a',encoding='utf-8') as css:
     css.write('\n'+(notes/'notes.css').read_text(encoding='utf-8'))
+learning=root/'app/src/main/assets/learning'
+with (out/'library.js').open('a',encoding='utf-8') as js:
+    js.write('\nglobalThis.orthoTopics='+compact(json.loads((learning/'topics.json').read_text(encoding='utf-8')))+';\n')
+    for f in ('model.js','view.js'):
+        js.write((learning/f).read_text(encoding='utf-8')+'\n')
+with (out/'style.css').open('a',encoding='utf-8') as css:
+    css.write('\n'+(learning/'style.css').read_text(encoding='utf-8'))
 h=hashlib.sha256()
 for p in sorted(out.rglob("*")):
     if p.is_file():h.update(p.read_bytes())

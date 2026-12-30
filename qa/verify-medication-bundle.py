@@ -39,6 +39,9 @@ def matched(source):
 assert unpack('Dictionaries') == dictionaries()
 assert unpack('SearchTerms') == json.loads((assets/'search_terms.json').read_text(encoding='utf-8'))
 matched(web / 'search_assist.js')
+assert unpack('Topics') == json.loads((assets/'learning/topics.json').read_text(encoding='utf-8'))
+assert matched(assets/'learning/model.js') < matched(assets/'learning/view.js')
+matched(assets/'learning/style.css')
 assert unpack('Connections') == json.loads((assets/'connections/catalog.json').read_text(encoding='utf-8'))
 for name in ['Library', 'Shortcuts', 'Atlas']:
     obj = json.loads((assets / (name.lower() + '.json')).read_text(encoding='utf-8'))

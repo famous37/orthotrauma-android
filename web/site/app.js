@@ -1049,6 +1049,28 @@ function notesRow(){
  return primaryRow(t('Медична документація','Clinical documentation'),
   t('Огляд, протоколи, виписка й направлення','Examination, procedures, discharge and referral'),'#notes','ic_exam');
 }
+function learningRow(){
+ return primaryRow(t('Навчання','Learning'),t('Клінічні випадки, знимки й повторення','Clinical cases, images and review'),'#learning','ic_brain');
+}
+let lesson=null;
+function learning(m){
+ if(!globalThis.OrthoLearning||!globalThis.orthoTopics){
+  sectionHeading(m,t('Навчання','Learning'));
+  m.append(h('p',t('Оновіть сторінку, щоб відкрити навчальні матеріяли.','Reload to open the learning material.')));
+  return;
+ }
+ if(!lesson){
+  const container=h('div');
+  m.append(container);
+  const ui=OrthoLearning.mount(container,{lang,library,topics:globalThis.orthoTopics,
+   back:()=>backLink('',history.state?.orthoParent==='#library'?'#library':'#home'),
+   image:id=>globalThis.orthoStudies[id]});
+  lesson={container,ui};
+ }else{
+  m.append(lesson.container);
+  lesson.ui.update({lang});
+ }
+}
 function home(m){
  append(m,h('h1',t('Клінічний довідник','Clinical reference')),
   h('p',t('Ортопедія та травматологія','Orthopaedic & trauma surgery'),'muted'));
@@ -1060,8 +1082,10 @@ function home(m){
    const hits=directory.concat(medIndex,procedureLinks).filter(item=>keys.has(item.key)||search.test(item.index)).sort((a,b)=>rank(a)-rank(b));
    const dictionaryHit=/^(словник[иа]?|офлайн словники|glossary|dictionar(?:y|ies))$/.test(foldSearch(q));
    const cxHit=dictionaryHit||cx.items.some(item=>search.test(cxIndex.get(item.id)))||cxTerms().some(term=>search.test(term.index));
-   const notesHit=search.test(notesIndex),count=hits.length+Number(notesHit)+Number(cxHit);
+   const training=search.test('навчання навчальні картки повторення самоперевірка learning flashcards training self assessment');
+   const notesHit=search.test(notesIndex),count=hits.length+Number(notesHit)+Number(cxHit)+Number(training);
    if(count)append(body,h('h2',t('На пристрої','On device')+' · '+count),
+    ...(training?[learningRow()]:[]),
     ...(notesHit?[notesRow()]:[]),...(cxHit?[cxLaunch(dictionaryHit?'':q,dictionaryHit)]:[]),
     ...hits.map(item=>item.kind==="procedure"?procedureRow(item):item.key.startsWith("meds/")?medicationRow(item):pinRow(resource(item.key),item.key)));
    else body.append(h('p',t('Збігів немає. Спробуйте іншу назву або скорочення.',
@@ -1091,6 +1115,7 @@ function home(m){
   }
   launchGroup(t('Клінічна практика','Clinical practice'),'launchers',...ordered.map(k=>destinations.get(k)));
   body.querySelector('.launchers').classList.toggle('compact-home',compactHome);
+  body.append(learningRow());
   if(medIndex.length)launchGroup(t('Протоколи й дози','Protocols and doses'),'home-medications',
    row(t('Медикаменти','Medications'),t('Дози, протоколи й розрахунки','Doses, protocols and calculations'),'#meds','nav_bottom_meds'),
    medicationRow(medIndex[0]),medicationRow(medIndex[1]));
@@ -1108,6 +1133,7 @@ function home(m){
 function articleList(m){
  sectionHeading(m,t('Статті','Articles'));
  if(cx.items.length)m.append(cxLaunch());
+ m.append(learningRow());
  if(!articles.length){
   m.append(h('p',t('Бібліотека недоступна. Оновіть сторінку.','Library unavailable. Reload the page.'),'warning'));
   return;
@@ -2956,6 +2982,9 @@ function render(){
  scoreSize?.disconnect();
  const fromDuty=hash.startsWith('duty/');
  const route=fromDuty?hash.slice(5):hash;
+ if(lesson&&route!=='learning'&&route!=='settings'){
+  lesson.ui.destroy();lesson=null;
+ }
  noteEditor?.destroy();noteEditor=null;
  document.body.classList.toggle('otn-open',route==='notes');
  m.querySelector('dialog[open]')?.close();
@@ -2969,11 +2998,12 @@ function render(){
  m.dataset.view=route.startsWith('article/')?'reader':route.startsWith('calc/')?'tool':route.startsWith('atlas/')?'classification':page;
  if(page!=='saved'&&page!=='settings')removedBookmark=null;
  resetDock(m.dataset.view==='reader'||m.dataset.view==='tool'||rxDetail(location.hash));
- nav(page==='connections'?'website':fromDuty||['radiology','procedure','atlas','duty','exam','library'].includes(page)?'home':page);
+ nav(page==='connections'?'website':fromDuty||['radiology','procedure','atlas','duty','exam','library','learning'].includes(page)?'home':page);
  document.querySelector('.skip').textContent=t('До вмісту','Skip to content');
  $('language').textContent=lang==='uk'?'UA':'EN';
  $('language').setAttribute('aria-label',t('Switch to English','Перемкнути українською'));
  switch(page){
+  case 'learning':learning(m);break;
   case 'notes':
    noteEditor=OrthoNotes.mount(m,{lang,exit:()=>{
     if(history.state?.orthoParent==='#home')history.back();
