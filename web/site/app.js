@@ -932,6 +932,12 @@ function procedures(m,id){
  sources(topic.sources);
 }
 
+const notesIndex=normalize(['документація документ шаблони огляду протокол операції направлення опис знимків виписка виписки призначення рекомендації clinical documentation templates examination procedure operation report orders referral discharge advice docx pdf',
+ ...(globalThis.OrthoTemplates||[]).flatMap(item=>[...item.title,...item.subtitle])].join(' '));
+function notesRow(){
+ return primaryRow(t('Медична документація','Clinical documentation'),
+  t('Огляд, протоколи, виписка й направлення','Examination, procedures, discharge and referral'),'#notes','ic_exam');
+}
 function home(m){
  append(m,h('h1',t('Клінічний довідник','Clinical reference')),
   h('p',t('Ортопедія та травматологія','Orthopaedic & trauma surgery'),'muted'));
@@ -939,11 +945,13 @@ function home(m){
   if(q){
    const search=catalogSearch(q);
    const hits=directory.concat(medIndex,procedureLinks).filter(item=>search.test(item.index)).sort((a,b)=>search.rank(a)-search.rank(b));
-   if(hits.length)append(body,h('h2',t('На пристрої','On device')+' · '+hits.length),
+   const notesHit=search.test(notesIndex),count=hits.length+Number(notesHit);
+   if(count)append(body,h('h2',t('На пристрої','On device')+' · '+count),
+    ...(notesHit?[notesRow()]:[]),
     ...hits.map(item=>item.kind==="procedure"?procedureRow(item):item.key.startsWith("meds/")?medicationRow(item):pinRow(resource(item.key),item.key)));
    else body.append(h('p',t('Збігів немає. Спробуйте іншу назву або скорочення.',
      'No matches. Try a different term or abbreviation.'),'muted'));
-   return hits.length;
+   return count;
   }
   const ongoing=caseActive();
   const launchGroup=(label,cls,...rows)=>{
@@ -957,6 +965,7 @@ function home(m){
   launchGroup(t('Клінічна практика','Clinical practice'),'launchers',
    primaryRow(t('Чергування','On call'),ongoing?t('Продовжити поточний випадок','Resume current case'):t('Невідкладні стани й огляд кінцівок','Emergencies and limb assessment'),'#duty','ic_heart'),
    radRow(),
+   notesRow(),
    primaryRow(atlasTitle(),t('Переломи в дорослих і дітей','Adult and paediatric fractures'),'#atlas','ic_atlas'),
    primaryRow(t('Клінічні калькулятори','Clinical calculators'),t('Шкали, індекси й розрахунки','Scores, indices and calculations'),'#calculators','nav_calc'),
    primaryRow(t('Статті','Articles'),t('Техніка операцій і реабілітація','Surgical techniques and rehabilitation'),'#library','ic_library'));
@@ -2540,6 +2549,10 @@ document.addEventListener('click',e=>{
  if(!/^#(?:duty\/)?(?:atlas|article|calc)\//.test(link.hash))return;
  returnTo={source,detail:link.hash,offset:scrollY};
 });
+let noteEditor=null;
+window.addEventListener('pageshow',event=>{
+ if(event.persisted&&location.hash==='#notes')render();
+});
 function render(){
  if(radViewer&&document.documentElement.classList.contains('rad-measuring')&&
     location.hash==='#radiology'+(radState.id?'/'+radState.id:'')){
@@ -2557,6 +2570,8 @@ function render(){
  scoreSize?.disconnect();
  const fromDuty=hash.startsWith('duty/');
  const route=fromDuty?hash.slice(5):hash;
+ noteEditor?.destroy();noteEditor=null;
+ document.body.classList.toggle('otn-open',route==='notes');
  m.querySelector('dialog[open]')?.close();
  globalThis.MedicationReader?.leave?.(medicPath(location.hash));
  m.replaceChildren();
@@ -2573,6 +2588,12 @@ function render(){
  $('language').textContent=lang==='uk'?'UA':'EN';
  $('language').setAttribute('aria-label',t('Switch to English','Перемкнути українською'));
  switch(page){
+  case 'notes':
+   noteEditor=OrthoNotes.mount(m,{lang,exit:()=>{
+    if(history.state?.orthoParent==='#home')history.back();
+    else location.replace('#home');
+   }});
+   break;
   case 'meds':MedicationReader.paint(m,lang,route.slice(5),()=>location.hash='home');break;
   case 'radiology':radiology(m,route.split('/')[1]||'');break;
   case 'atlas':route.startsWith('atlas/')?atlasDetail(m,route.slice(6)):atlasList(m);break;
@@ -2647,6 +2668,11 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
 window.addEventListener('hashchange',event=>{
  recordPosition();
  const from=new URL(event.oldURL).hash||'#home',to=location.hash||'#home';
+ if(from==='#notes'&&to!=='#notes'&&noteEditor?.back()){
+  pendingRoute=null;
+  history.pushState({orthoParent:to},'','#notes');
+  return;
+ }
  if(to==='#radiology'&&['#home','#atlas'].includes(from))radOrigin=from;
  if(from==='#radiology'&&to.startsWith('#radiology/'))history.replaceState({...history.state,fromRadiology:true},'');
  if(to!==radReturn?.detail&&to!=='#settings')radReturn=null;

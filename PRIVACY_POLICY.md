@@ -1,6 +1,6 @@
 # OrthoTrauma — Privacy Policy / Політика конфіденційності
 
-Development draft / Робоча редакція · 29 December 2026 / 29 грудня 2026 року.
+Development draft / Робоча редакція · 30 December 2026 / 30 грудня 2026 року.
 Developer / Розробник: Dr. Vasyl Shlemko / Д-р Василь Шлемко.
 Android · com.drshlemko.orthotrauma · com.drshlemko.orthotrauma.internal
 Privacy contact / Контакт: drvasylshlemko@gmail.com.
@@ -18,6 +18,9 @@ The optional medication case keeps age, weight, optional kidney function data, m
 Radiograph measurements use only the image you explicitly select through the system picker. Use de-identified files without patient labels or identifying metadata. Images, calibration data and points are processed locally in memory. The measurement tool does not upload them, modify the original file or keep a patient archive. Closing the tool or recreating the screen can discard the session. The system picker and document providers may retain their own recent items.
 
 3. Local storage and retention
+
+Clinical documentation drafts remain in the editor’s memory. The editor does not save them to app storage or upload them. Use de-identified information only. Leaving, reloading or recreating this screen can discard the draft. Keyboard services may process text under their own policies. After review, you can explicitly copy text or save a file. Clipboard history, downloads and the chosen storage provider (including cloud storage) are outside the editor’s control. Manage access to these copies and delete them separately.
+
 Language, theme, font size, favorite calculator, classification and guide IDs, bookmarks, browsing history (up to 100 entries), and GitHub update preferences and last-check time are stored in app-private storage. WebView may retain first-party cookies, site storage and cache. Bookmarks and browsing history remain until removed or app data is cleared; history is limited to the most recent 100 entries. Android backup is disabled in the app manifest. Use History → Clear all history, remove bookmarks individually, or Android Settings → Apps → OrthoTrauma → Storage → Clear storage to erase all local app data, including WebView data. Uninstalling normally removes local app data. Clearing local records does not delete records held by websites or other providers.
 
 The device also stores pinned tool IDs, handedness and haptic preferences. Up to 12 recently opened local resource IDs and the reading position in each guide are stored locally. This history contains no clinical inputs or results. Settings → Controls lets you clear it or disable it without deleting pins or bookmarks. Copy result sends the displayed result, its explanation and applicable caution to the system clipboard only at your request. Other apps may be able to read clipboard contents.
@@ -59,6 +62,9 @@ OrthoTrauma — освітній і професійний довідник з �
 Для вимірювань на знимку застосунок відкриває вибраний вами файл через системне вікно. Використовуйте знеособлені зображення без підписів і метаданих, що дають змогу встановити особу. Переглядач обробляє знимки, масштаб і точки в пам’яті пристрою. Він не передає їх на сервер, не змінює ориґіналів і не створює архіву пацієнтів. У разі виходу або повторного створення екрана дані сеансу можуть зникнути. Системне вікно й постачальники файлів можуть вести власні списки нещодавніх документів.
 
 3. Локальне зберігання та видалення
+
+Чернетки медичної документації залишаються в оперативній пам’яті редактора. Редактор не записує їх у сховище застосунку й не надсилає на сервер. Вводьте лише знеособлені дані. Під час виходу, перезавантаження або повторного створення екрана чернетка може зникнути. Служби клавіятури можуть обробляти текст за власними правилами. Після перевірки можна окремою дією скопіювати текст або зберегти файл. Історія буфера обміну, завантажені файли й вибране сховище (зокрема хмарне) перебувають поза контролем редактора. Доступ до цих копій і їх вилучення контролює користувач.
+
 Мова, тема, розмір шрифту, ідентифікатори обраних шкал, класифікацій і статей, закладки, історія перегляду (до 100 записів), налаштування і час перевірки оновлень GitHub зберігаються у приватному сховищі застосунку. WebView може зберігати власні cookies сайтів, вебсховище та кеш. Закладки й історія зберігаються до видалення або очищення даних; історія обмежена останніми 100 записами. Резервне копіювання Android вимкнене в маніфесті. Історію можна очистити в розділі «Історія», закладки — видалити окремо. Для видалення всіх локальних даних, включно з WebView, скористайтеся налаштуваннями Android → Застосунки → OrthoTrauma → Сховище → Очистити дані. Видалення застосунку зазвичай видаляє локальні дані. Очищення локальних записів не видаляє дані, що зберігаються вебсайтами чи іншими службами.
 
 На пристрої також зберігаються ідентифікатори закріплених інструментів, налаштування режиму лівої руки й тактильного відгуку. Історія містить до 12 ідентифікаторів нещодавно відкритих матеріалів. Для кожної статті зберігається місце читання. Введені клінічні дані й результати в цю історію не потрапляють. У розділі «Налаштування → Керування» можна очистити або вимкнути історію та позиції читання, зберігши закріплені інструменти й закладки. Кнопка «Копіювати результат» за вашою дією передає результат із поясненням і застереженням до системного буфера обміну. Його вміст може бути доступний іншим застосункам.

@@ -64,6 +64,12 @@ with (out/'library.js').open('a',encoding='utf-8') as js:
         js.write('\n'+(meds/f).read_text(encoding='utf-8')+'\n')
 with (out/'style.css').open('a',encoding='utf-8') as css:
     css.write('\n'+(meds/'rx.css').read_text(encoding='utf-8'))
+notes=root/'app/src/main/assets/notes'
+with (out/'library.js').open('a',encoding='utf-8') as js:
+    for f in ['templates.js','docx.js','notes.js']:
+        js.write('\n'+(notes/f).read_text(encoding='utf-8')+'\n')
+with (out/'style.css').open('a',encoding='utf-8') as css:
+    css.write('\n'+(notes/'notes.css').read_text(encoding='utf-8'))
 h=hashlib.sha256()
 for p in sorted(out.rglob("*")):
     if p.is_file():h.update(p.read_bytes())
