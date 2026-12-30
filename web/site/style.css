@@ -124,7 +124,8 @@ input[type=search]{margin-bottom:8px;text-overflow:ellipsis}
 .saved-row .row{flex:1;min-width:0;border:0}
 .saved-row .row>.glyph:last-child{display:none}
 .prose{white-space:pre-line;line-height:1.65}
-article{max-width:min(68ch,720px);margin-inline:auto}
+/* Headless and fallback system fonts can report a zero advance for "0". */
+article{max-width:min(max(34rem,68ch),720px);margin-inline:auto}
 article h2{font-size:1.14rem}
 article a{display:inline-block;padding-block:8px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -375,7 +376,7 @@ body:has(.study-viewer[open]){overflow:hidden}
 .sheet-title{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px 8px 18px;border-bottom:1px solid var(--card-edge)}
 .sheet-title button{padding:6px 10px;font-size:.9rem}
 .reader-index{overflow:auto;overscroll-behavior:contain;padding:6px}
-.reader-index button{width:100%;display:grid;grid-template-columns:2.4ch 1fr;align-items:baseline;border:0;background:none;border-radius:12px;text-align:left;gap:10px;line-height:1.35;min-height:48px;color:var(--text);padding:12px}
+.reader-index button{width:100%;display:grid;grid-template-columns:max(1.45em,2.4ch) 1fr;align-items:baseline;border:0;background:none;border-radius:12px;text-align:left;gap:10px;line-height:1.35;min-height:48px;color:var(--text);padding:12px}
 .reader-index button span:first-child{color:var(--accent);font-size:.8em;font-weight:650;font-variant-numeric:tabular-nums}
 .reader-index button[aria-current],.reader-index button:hover{background:var(--highlight);color:var(--accent)}
 .reader-index button[aria-current]{font-weight:650}
@@ -727,7 +728,7 @@ main[data-view=tool] .result{border-radius:var(--radius);padding:16px 18px;scrol
  .sheet-title strong{font-size:1.08rem}
  .sheet-title{padding-block:10px}
  .sheet-title,.reader-index button{overflow-wrap:anywhere}
- .reader-index button{grid-template-columns:2.4ch minmax(0,1fr)}
+ .reader-index button{grid-template-columns:max(1.45em,2.4ch) minmax(0,1fr)}
  :is(.entry-row,.online-row,.quick-tools a,.home-group .row,.atlas-region button):focus-within{
   border-color:var(--accent)}
  :is(.entry-row,.online-row,.quick-tools a,.home-group .row,.atlas-region button):active{background:var(--highlight)}
@@ -885,11 +886,11 @@ article[data-guide]{counter-reset:guide-ref}
 .pivot-jump .glyph{flex:none;width:18px;height:18px}
 .guide-evidence>summary{width:fit-content;max-width:100%;color:var(--accent);min-height:var(--target);font-size:.92rem;padding:10px 3px}
 .guide-evidence[open]{padding-bottom:10px}
-.guide-evidence>a{display:grid;grid-template-columns:2ch minmax(0,1fr) 18px;align-items:center;gap:10px;line-height:1.4;
+.guide-evidence>a{display:grid;grid-template-columns:max(1.25em,2ch) minmax(0,1fr) 18px;align-items:center;gap:10px;line-height:1.4;
  font-size:.92rem;min-height:48px;padding-block:8px;border-top:1px solid var(--card-edge);text-underline-offset:3px}
 .guide-evidence>a span:first-child{color:var(--muted);font-variant-numeric:tabular-nums}
 .guide-evidence>a .glyph{width:18px;height:18px}
-.guide-source{margin:0;display:grid;align-items:baseline;grid-template-columns:2.4ch minmax(0,1fr);gap:6px;
+.guide-source{margin:0;display:grid;align-items:baseline;grid-template-columns:max(1.45em,2.4ch) minmax(0,1fr);gap:6px;
  border-top:1px solid var(--card-edge);counter-increment:guide-ref;overflow-wrap:anywhere}
 .guide-source::before{content:counter(guide-ref);color:var(--muted);font-variant-numeric:tabular-nums}
 .guide-source a{padding-block:12px;min-height:var(--target);font-size:.94rem;text-underline-offset:3px}
@@ -914,7 +915,7 @@ article[data-guide] .related-tools a{min-width:0;overflow-wrap:anywhere;text-ali
 .rapid-actions>button:focus-visible{outline-offset:1px}
 @media(hover:hover){.rapid-actions>button:hover .rapid-copy{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}}
 .case-evidence{border-top:1px solid var(--card-edge);margin-top:12px}
-.case-evidence a{display:grid;grid-template-columns:2ch minmax(0,1fr) 18px;align-items:center;gap:8px;min-height:var(--target);font-size:.93rem;overflow-wrap:anywhere;padding:9px 0}
+.case-evidence a{display:grid;grid-template-columns:max(1.25em,2ch) minmax(0,1fr) 18px;align-items:center;gap:8px;min-height:var(--target);font-size:.93rem;overflow-wrap:anywhere;padding:9px 0}
 .case-evidence a .glyph{width:18px;height:18px}
 .reader-sheet .sheet-title{padding:6px 8px 6px 16px;gap:6px;border:0}
 .reader-sheet .sheet-title strong{margin-right:auto}

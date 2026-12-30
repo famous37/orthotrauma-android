@@ -47,7 +47,7 @@ async function exercise(browser,lang,theme){
  const value=key=>page.evaluate(k=>JSON.parse(localStorage.getItem('ortho.'+k)),key);
  await page.goto(url+'#calculators');
  assert.equal(await q('html').getAttribute('lang'),lang);
- assert.equal(await q('.pin-tool').count(),21);
+ assert.equal(await q('.pin-tool').count(),35);
  for(const id of ['rust','abi'])await q('[data-tool-pin="'+id+'"]').click();
  assert.deepEqual(await value('pins'),['abi','rust']);
  assert.equal(await value('saved'),null);
@@ -79,6 +79,8 @@ async function exercise(browser,lang,theme){
  await page.reload();
  assert.equal(await q('.pinned-tools a').count(),2);
  await route('article/distal-radius','.related-tools');
+ assert.ok(await q('article[data-guide]').evaluate(el=>el.offsetWidth>=innerWidth-50),
+    'a fallback font must not collapse the article to a single character');
  for(const [related,selector] of [['atlas/wrist','.atlas-surface'],['exam','#nv-stage'],['calc/QuickDASH','.score-form']]){
   await q('.related-tools a[href="#'+related+'"]').click();
   await q(selector).waitFor();

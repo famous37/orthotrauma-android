@@ -16,8 +16,23 @@ async function exercise(browser,lang,origin){
  const page=await context.newPage(),errors=[];
  page.on('pageerror',e=>errors.push(e.message));
  page.setDefaultTimeout(10000);
- await page.goto(origin+'/#calc/abi');
  const q=s=>page.locator(s);
+ await page.goto(origin+'/#notes');
+ await q('[data-template=imaging]').click();
+ const sample='DUMMY-7 · знимок / image · '+lang;
+ await q('[data-field=site]').fill(sample);
+ await q('.otn-primary').click();
+ await q('.otn-verify input').check();
+ await q('[data-export=copy]').click();
+ await page.waitForFunction(async text=>(await navigator.clipboard.readText()).includes(text),sample);
+ const copied=await page.evaluate(()=>navigator.clipboard.readText());
+ assert.ok(copied.includes(lang.startsWith('uk')?'Не вказано':'Not recorded'));
+ await q('.otn-back').click();
+ await q('.otn-back').click();
+ await q('dialog[open] .otn-danger').click();
+ await q('.otn-tile').first().waitFor();
+ console.log('PASS',lang,'reviewed note and explicit gaps in isolated clipboard');
+ await page.goto(origin+'/#calc/abi');
  for(const [i,v] of ['115','105','120','125'].entries())await q('.score-form input').nth(i).fill(v);
  const expected=await page.evaluate(()=>['ABI',...Array.from(document.querySelectorAll('.result strong,.result p'),el=>el.textContent)].join('\n'));
  await q('.copy-score').click();
@@ -45,14 +60,16 @@ async function exercise(browser,lang,origin){
   for(const guide of orthoLibrary.articles){
    const source='#article/'+guide.id;
    await go(source);
-   const targets=orthoShortcuts[guide.id];
+   const targets=[...orthoShortcuts[guide.id]];
+   if(['distal-radius','dislocations'].includes(guide.id))targets.push('procedure/ketamine');
    verify(document.querySelectorAll('.related-tools a').length===targets.length,'missing shortcuts');
    for(let i=0;i<targets.length;i++){
     const link=document.querySelectorAll('.related-tools a')[i],target=targets[i];
-    const destination=target==='exam'?'#exam':target.startsWith('atlas:')?'#atlas/'+target.split(':')[1]:'#calc/'+target;
+    const procedural=target==='procedure/ketamine';
+    const destination=procedural?'#'+target:target==='exam'?'#exam':target.startsWith('atlas:')?'#atlas/'+target.split(':')[1]:'#calc/'+target;
     verify(link.hash===destination,'shortcut '+target);
     await new Promise(r=>{window.addEventListener('hashchange',r,{once:true});link.click()});
-    verify(q(target==='exam'?'#nv-stage':target.startsWith('atlas:')?'.atlas-surface':'.score-form'),'destination '+target);
+    verify(q(procedural?'.procedure-card':target==='exam'?'#nv-stage':target.startsWith('atlas:')?'.atlas-surface':'.score-form'),'destination '+target);
     const back=q('.back-link');
     verify(back?.hash===source,'lost source');
     await new Promise(r=>{window.addEventListener('hashchange',r,{once:true});back.click()});
@@ -90,7 +107,7 @@ async function exercise(browser,lang,origin){
  });
  assert.equal(report.unique,126);
  assert.equal(report.pictures,126);
- assert.equal(report.links,await page.evaluate(()=>Object.values(orthoShortcuts).flat().length));
+ assert.equal(report.links,await page.evaluate(()=>Object.values(orthoShortcuts).flat().length+2));
  assert.equal(await q('dialog').count(),0);
  page.once('dialog',d=>d.accept());
  await q('#clear-recent').click();
