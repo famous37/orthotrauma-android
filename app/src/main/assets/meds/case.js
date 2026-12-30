@@ -237,8 +237,10 @@ globalThis.RxCaseView=({active,save,M,t,L,f,E,add,btn,go,back,h1,h2,block,muted,
       'Renal function cannot be assessed reliably here. Assess separately before treatment. Contraindicated at CrCl <50 mL/min.']
    });
   }
-  const nsaidConflict=['ibuprofen','naproxen','meloxicam','celecoxib'].includes(id)&&
-   issues.some(w=>w.code==='multiple-nsaids'||w.code==='ketorolac-nsaid');
+  // Retain the alert for all ages. Only suppress a calculation which applies
+  // to this patient's age and weight. Adult NSAID regimens are text-only.
+  const nsaidConflict=issues.some(w=>w.code==='multiple-nsaids'||w.code==='ketorolac-nsaid')&&
+   drugs.find(d=>d.id===id).doses.some(q=>q.calc&&M.eligible(q.calc,M.patient(active.kg,active.age,active.scale)));
   const blocked=issues.some(blocksDose)||nsaidConflict||
    (id==='morphine'&&issues.some(w=>w.code==='morphine-renal'||w.code==='morphine-linezolid'))||
    (id==='desmopressin'&&

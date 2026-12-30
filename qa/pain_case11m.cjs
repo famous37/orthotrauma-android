@@ -5,11 +5,11 @@ for(const file of ['catalog','math','review','case'])require('../app/src/main/as
 const M=RxMath,drug=id=>medCatalog.drugs.find(d=>d.id===id);
 global.window={rxNative:true};
 function preview(id,meds,renal){
- const alerts=[];
+ const child=renal?.status==='paediatric',alerts=[];
  function E(tag,text){return {dataset:{},append(){},setAttribute(){}}}
  const node=()=>E();
  const view=RxCaseView({
-  active:{age:'61',kg:'70',scale:'years',renal,medicines:{status:'listed',ids:meds},allergies:{status:'none',ids:[]}},
+  active:{age:child?'8':'61',kg:child?'30':'70',scale:'years',renal,medicines:{status:'listed',ids:meds},allergies:{status:'none',ids:[]}},
   M,t:(uk,en)=>en,L:pair=>pair[1],E,h2:node,btn:node,muted:node,add:(element,...items)=>{
    for(const child of items)if(child?.dataset?.issue)alerts.push(child.dataset.issue);
    return element;
@@ -68,6 +68,9 @@ for(const id of ['ibuprofen','naproxen','meloxicam','celecoxib']){
  for(const other of nsaids)assert.equal(preview(id,[other],{status:'paediatric'}).blocked,id!==other);
  assert.equal(preview(id,['paracetamol'],{status:'paediatric'}).blocked,false);
 }
+const adultOverlap=preview('naproxen',['ibuprofen'],estimate(70));
+assert.equal(adultOverlap.blocked,false);
+assert.ok(adultOverlap.shortcut);
 for(const id of ['naproxen','etoricoxib','ketorolac','dexketoprofen']){
  for(const status of ['dialysis','unstable','outside','invalid'])assert.ok(preview(id,[],{status}).renalNotice);
  for(const status of ['unknown','paediatric'])assert.equal(preview(id,[],{status}).renalNotice,null);

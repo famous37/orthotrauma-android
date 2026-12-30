@@ -55,13 +55,14 @@
 | [11l-search](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11l-search) | Пріоритет точних збігів у загальному пошуку, 20adebe |
 | [11m1](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11m1) | Парацетамол і метамізол, 382bcc1 |
 | [11m2](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11m2) | Опіоїди й перевірка попередніх ліків, 449a812 |
-| [11m3](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11m3) | НПЗП, добові межі та ниркові застереження |
+| [11m3](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11m3) | НПЗП, добові межі та ниркові застереження, 166e7ab |
+| [11m3a](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11m3a) | Уточнення перевірки НПЗП за віком та масою |
 
-Для відновлення частини 11m3 в окремій локальній гілці з чистого робочого каталогу виконати
+Для відновлення частини 11m3a в окремій локальній гілці з чистого робочого каталогу виконати
 
 ```sh
-git fetch origin refs/heads/checkpoint/orthotrauma-next/11m3
-git switch -c restore/orthotrauma-next-11m3 FETCH_HEAD
+git fetch origin refs/heads/checkpoint/orthotrauma-next/11m3a
+git switch -c restore/orthotrauma-next-11m3a FETCH_HEAD
 ```
 
 ## Частина 1 · чергування (4), браузер (10), перевірки (12)
@@ -375,6 +376,11 @@ git switch -c restore/orthotrauma-next-11m3 FETCH_HEAD
 
 - Переглянуто [20 схем для 10 НПЗП](nsaid11m.md). Відокремлено застереження щодо ризику в старшому віці від зменшеної дози кеторолаку за інструкцією. Для целекоксибу наведено джерело, що містить обидві потрібні дитячі форми.
 - Додано перевірку дублювання НПЗП перед дитячим розрахунком, попередження про взаємодію аспірину з ібупрофеном і видиму межу за 24 год для дитячого ібупрофену. Звірено пороги CrCl, включно з дробовими значеннями на межах.
+
+## Частина 11m3a · Уточнення перевірки НПЗП за віком та масою (12)
+
+- Повторна перевірка 11m3 виявила хибне повідомлення про блокування розрахунку в дорослому випадку. Тепер при дублюванні НПЗП повідомлення про блокування з’являється лише за наявности відповідного вікові й масі обчислення. Саме застереження про поєднання препаратів збережено для всіх вікових груп.
+- Перевірено на штучних даних перехід з дорослої картки на дитячу за незмінного переліку препаратів. Для відновлення використовуйте 11m3a або новішу редакцію.
 
 ## Решта роботи
 
