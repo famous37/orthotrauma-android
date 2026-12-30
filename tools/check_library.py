@@ -100,3 +100,15 @@ online = catalogue()
 offline = dictionaries()
 print('Validated', len(online['items']), 'online references and',
       sum(pack['count'] for pack in offline['packs']), 'offline terms')
+
+# Every additional search phrase must resolve to an existing guide or calculator.
+aliases = json.loads((root / 'app/src/main/assets/search_terms.json').read_bytes())
+assert aliases['schema'] == 1
+expected_keys = set(ids) | {'article:' + item['id'] for item in lib['articles']}
+rows = aliases['entries']
+assert len(expected_keys) == len(rows) and {row['key'] for row in rows} == expected_keys
+for row in rows:
+    phrases = row['aliases']
+    assert phrases and len(phrases) == len(set(phrases))
+    assert all(s and s == s.strip() and len(s) <= 128 and '<' not in s and '://' not in s for s in phrases)
+print('Validated', sum(len(row['aliases']) for row in rows), 'search phrases for', len(rows), 'resources')

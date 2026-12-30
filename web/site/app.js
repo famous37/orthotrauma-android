@@ -68,6 +68,7 @@ function catalogSearch(q){
  const test=text=>blank||Boolean(folded&&text&&words.every(w=>w==='xray'?/(?:^| )xray(?: |$)/.test(text):text.includes(w)));
  return {test,rank:item=>item.names.includes(folded)?0:test(item.title)?1:item.kind==='article'?3:2};
 }
+const searchAssist=globalThis.makeSearchAssist(globalThis.orthoSearchTerms.entries,foldSearch);
 const both=x=>[x.uk,x.en].join(' ');
 const scoreIndex=new Map(all.map(c=>[c.id,normalize([
  c.id,c.title,both(c.subtitle),...(library?.tools?.[c.id]||[])
@@ -167,6 +168,22 @@ function searchView(m,id,label,filter){
   queries[id]=q;
   body.replaceChildren();
   const count=filter(body,q.trim());
+  if(q.trim()&&!count&&['home','library','calculators'].includes(id)){
+   const options=searchAssist.suggestions(q,key=>id==='home'||(id==='library')===key.startsWith('article:'));
+   if(options.length){
+    const bar=h('div',null,'search-suggestions');
+    const title=t('Можливо, ви мали на увазі','Did you mean');
+    bar.setAttribute('role','group');bar.setAttribute('aria-label',title);
+    append(bar,h('strong',title),...options.map(label=>button(label,()=>{
+     input.value=label;
+     input.dispatchEvent(new Event('input',{bubbles:true}));
+     input.focus({preventScroll:true});
+    })));
+    body.replaceChildren(bar);
+    status.textContent=title+' '+options.join(', ');
+    return;
+   }
+  }
   status.textContent=q.trim()?t('Знайдено — ','Results — ')+count:'';
  }
  append(m,searchField(input),status,body);refresh(input.value);
@@ -945,7 +962,9 @@ function home(m){
  searchView(m,'home',t('Шкала, стаття, класифікація, препарат або протокол','Score, article, classification, medicine or protocol'),(body,q)=>{
   if(q){
    const search=catalogSearch(q);
-   const hits=directory.concat(medIndex,procedureLinks).filter(item=>search.test(item.index)).sort((a,b)=>search.rank(a)-search.rank(b));
+   const keys=searchAssist.exact(q);
+   const rank=item=>keys.has(item.key)?0:search.rank(item);
+   const hits=directory.concat(medIndex,procedureLinks).filter(item=>keys.has(item.key)||search.test(item.index)).sort((a,b)=>rank(a)-rank(b));
    const dictionaryHit=/^(словник[иа]?|офлайн словники|glossary|dictionar(?:y|ies))$/.test(foldSearch(q));
    const cxHit=dictionaryHit||cx.items.some(item=>search.test(cxIndex.get(item.id)))||cxTerms().some(term=>search.test(term.index));
    const notesHit=search.test(notesIndex),count=hits.length+Number(notesHit)+Number(cxHit);
@@ -995,8 +1014,12 @@ function articleList(m){
  }
  searchView(m,'library',t('Знайти статтю','Find an article'),(body,q)=>{
   const search=catalogSearch(q);
-  const found=articles.filter(a=>search.test(articleIndex.get(a.id)));
-  if(q)found.sort((a,b)=>search.rank(byResource.get('article:'+a.id))-search.rank(byResource.get('article:'+b.id)));
+  const keys=searchAssist.exact(q);
+  const found=articles.filter(a=>keys.has('article:'+a.id)||search.test(articleIndex.get(a.id)));
+  if(q){
+   const rank=a=>keys.has('article:'+a.id)?0:search.rank(byResource.get('article:'+a.id));
+   found.sort((a,b)=>rank(a)-rank(b));
+  }
   if(found.length)append(body,h('h2',t('На пристрої','On device')+' · '+found.length),
    ...found.map(a=>pinRow(articleRow(a),'article:'+a.id)));
   else body.append(h('p',t('Нічого не знайдено','No matches'),'muted'));
@@ -2260,11 +2283,12 @@ function calculators(m){
  searchView(m,'calculators',t('Знайти шкалу','Find a score'),(body,q)=>{
   let n=0;
   const search=catalogSearch(q);
+  const keys=searchAssist.exact(q);
   const groups=q||!pins.length?catalog:[
    {name:{uk:'Закріплені інструменти',en:'Pinned tools'},items:pins.map(id=>all.find(c=>c.id===id))},
    ...catalog.map(g=>({...g,items:g.items.filter(c=>!pins.includes(c.id))}))];
   for(const g of groups){
-   const found=g.items.filter(c=>search.test(scoreIndex.get(c.id)));
+   const found=g.items.filter(c=>keys.has(c.id)||search.test(scoreIndex.get(c.id)));
    if(found.length)append(body,h('h2',l(g.name)),...found.map(toolRow));
    n+=found.length;
   }

@@ -418,7 +418,7 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
  query:String, onQuery:(String)->Unit, onDock:(Boolean)->Unit, onSelect:(String)->Unit,
  favoriteIds:Set<String>, onFavorite:(String)->Unit, onDirectBack:()->Unit,
  libraryItems:List<LibraryItem>, directoryState:androidx.compose.foundation.lazy.LazyListState,
- comparison:MutableState<List<String>?>
+ comparison:MutableState<List<String>?>, searchAssist:SearchAssist?
 ){
  val context=LocalContext.current
  val catalog=remember{catalogForUi()}
@@ -430,13 +430,13 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
  fun t(uk:String,en:String)=tr(lang,uk,en)
  if(calc==null){
   TrackList(directoryState)
-  val matchingIds=remember(query,libraryItems,catalog){
+  val matchingIds=remember(query,libraryItems,catalog,searchAssist){
    when {
     query.isBlank() -> catalog.map { it.id }.toSet()
     libraryItems.isEmpty() -> catalog.filter {
      (it.title+" "+it.subtitle.uk+" "+it.subtitle.en).contains(query.trim(),ignoreCase=true)
     }.map { it.id }.toSet()
-    else -> libraryItems.filter { it.guide==null }.matching(query).map { it.key }.toSet()
+    else -> libraryItems.filter { it.guide==null }.matching(query, searchAssist?.exact(query).orEmpty()).map { it.key }.toSet()
    }
   }
   val pins=access.tools
@@ -474,7 +474,9 @@ internal fun clinicalToolList(lang:String):List<Triple<String,String,String>> =
      }
     }
    }
-   if(matchingIds.isEmpty())item{Text(t("Нічого не знайдено","No matches"),style=MaterialTheme.typography.bodyMedium,color=colors.onSurfaceVariant)}
+   if(matchingIds.isEmpty())item{
+    SearchHints(lang, query, searchAssist, articles = false) { onQuery(it); directoryState.requestScrollToItem(0) }
+   }
   }
   }
  }else key(calc.id){

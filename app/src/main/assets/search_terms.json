@@ -1,0 +1,870 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "key": "article:open-fracture",
+      "aliases": [
+        "відкритий перелом",
+        "відкриті переломи",
+        "відкрита фрактура",
+        "відкритий перелом кістки",
+        "відкритий перелом гомілки",
+        "open fracture",
+        "open fractures",
+        "compound fracture",
+        "open tibia fracture",
+        "open long bone fracture",
+        "open fx"
+      ]
+    },
+    {
+      "key": "article:acute-compartment-syndrome",
+      "aliases": [
+        "компартмент",
+        "компартмент-синдром",
+        "компартментний синдром",
+        "футлярний синдром",
+        "синдром підвищеного тиску у фасціальному ложі",
+        "фасціотомія",
+        "compartment",
+        "acute compartment syndrome",
+        "compartment syndrome",
+        "fasciotomy",
+        "ACS",
+        "ГКС"
+      ]
+    },
+    {
+      "key": "article:limb-arterial-injury",
+      "aliases": [
+        "артерія",
+        "артерії",
+        "артеріяльна травма",
+        "пошкодження артерії",
+        "пошкодження судин",
+        "травма артерії",
+        "травма судин",
+        "судинні ушкодження",
+        "vascular trauma",
+        "arterial trauma",
+        "arterial injury",
+        "vascular injury",
+        "limb arterial injury",
+        "limb ischaemia",
+        "limb ischemia"
+      ]
+    },
+    {
+      "key": "article:child-supracondylar-fracture",
+      "aliases": [
+        "надвиростковий перелом",
+        "надвиросткові переломи",
+        "надвиростковий перелом плеча",
+        "черезвиростковий перелом плеча",
+        "дитячий лікоть",
+        "supracondylar",
+        "supracondylar fracture",
+        "supracondylar humerus fracture",
+        "supracondylar humeral fracture",
+        "paediatric elbow fracture",
+        "pediatric elbow fracture",
+        "Gartland"
+      ]
+    },
+    {
+      "key": "article:fri",
+      "aliases": [
+        "інфекція після перелому",
+        "інфекція після остеосинтезу",
+        "інфекція фіксатора",
+        "інфекція пов’язана з переломом",
+        "остеомієліт",
+        "інфіковане незрощення",
+        "fracture-related infection",
+        "infection after fracture",
+        "infection after fixation",
+        "osteomyelitis",
+        "infected nonunion",
+        "infected non-union",
+        "FRI",
+        "DAIR"
+      ]
+    },
+    {
+      "key": "article:ankle-fracture",
+      "aliases": [
+        "щиколотка",
+        "щиколотки",
+        "перелом щиколотки",
+        "перелом щиколоток",
+        "перелом кісточки",
+        "перелом кісточок",
+        "перелом гомілковостопного суглоба",
+        "синдесмоз",
+        "ankle",
+        "ankle fracture",
+        "ankle fractures",
+        "broken ankle",
+        "malleolus fracture",
+        "malleolar fracture",
+        "syndesmosis",
+        "Weber"
+      ]
+    },
+    {
+      "key": "article:distal-radius",
+      "aliases": [
+        "променева кістка",
+        "дистальний радіус",
+        "промінь у типовому місці",
+        "перелом променя в типовому місці",
+        "перелом променевої кістки",
+        "перелом Коллеса",
+        "перелом Сміта",
+        "distal radius",
+        "distal radius fracture",
+        "distal radial fracture",
+        "Colles fracture",
+        "Smith fracture",
+        "DRF",
+        "DRUJ"
+      ]
+    },
+    {
+      "key": "article:tibial-rust",
+      "aliases": [
+        "зрощення великогомілкової кістки",
+        "зрощення перелому гомілки",
+        "консолідація перелому",
+        "кістковий мозоль",
+        "зрощення після остеосинтезу",
+        "tibial union",
+        "tibial healing",
+        "tibial nailing",
+        "tibial shaft healing",
+        "fracture healing",
+        "bridging callus"
+      ]
+    },
+    {
+      "key": "article:polytrauma",
+      "aliases": [
+        "політравма",
+        "політравми",
+        "поєднана травма",
+        "множинна травма",
+        "поєднані ушкодження",
+        "масивна кровотеча",
+        "геморагічний шок",
+        "polytrauma",
+        "poly trauma",
+        "multiple trauma",
+        "major trauma",
+        "multiple injuries",
+        "haemorrhagic shock",
+        "hemorrhagic shock",
+        "damage control orthopaedics",
+        "DCO"
+      ]
+    },
+    {
+      "key": "article:pelvis",
+      "aliases": [
+        "тазове кільце",
+        "перелом таза",
+        "перелом тазу",
+        "перелом тазового кільця",
+        "переломи кісток таза",
+        "нестабільний таз",
+        "тазовий бандаж",
+        "pelvis",
+        "pelvic trauma",
+        "pelvic fracture",
+        "pelvic ring fracture",
+        "pelvic ring injury",
+        "pelvic binder",
+        "fractured pelvis"
+      ]
+    },
+    {
+      "key": "article:amputation",
+      "aliases": [
+        "ампутація",
+        "ампутації",
+        "травматична ампутація",
+        "ампутація пальця",
+        "ампутація кінцівки",
+        "відрив пальця",
+        "реплантація",
+        "реплантація пальця",
+        "amputation",
+        "amputations",
+        "traumatic amputation",
+        "digit amputation",
+        "finger amputation",
+        "replantation",
+        "digit replantation"
+      ]
+    },
+    {
+      "key": "article:crush",
+      "aliases": [
+        "краш-синдром",
+        "синдром розчавлення",
+        "синдром тривалого стиснення",
+        "синдром тривалого здавлення",
+        "тривале стиснення",
+        "тривале здавлення",
+        "рабдоміоліз",
+        "crush",
+        "crush injury",
+        "crush syndrome",
+        "prolonged compression",
+        "rhabdomyolysis"
+      ]
+    },
+    {
+      "key": "article:septic-joint",
+      "aliases": [
+        "септичний артрит",
+        "гнійний артрит",
+        "інфекційний артрит",
+        "інфекція суглоба",
+        "пункція суглоба",
+        "артроцентез",
+        "septic arthritis",
+        "septic joint",
+        "infectious arthritis",
+        "native joint infection",
+        "joint aspiration",
+        "arthrocentesis",
+        "SANJO"
+      ]
+    },
+    {
+      "key": "article:nsti",
+      "aliases": [
+        "некротизувальна інфекція",
+        "некротизувальний фасціїт",
+        "некротизуючий фасціїт",
+        "некротичний фасціїт",
+        "фасціїт",
+        "фасциїт",
+        "necrotising fasciitis",
+        "necrotizing fasciitis",
+        "necrotising soft tissue infection",
+        "necrotizing soft tissue infection",
+        "NSTI"
+      ]
+    },
+    {
+      "key": "article:dislocations",
+      "aliases": [
+        "вивих",
+        "вивихи",
+        "вправлення вивиху",
+        "вивих плеча",
+        "вивих плечового суглоба",
+        "вивих стегна",
+        "вивих кульшового суглоба",
+        "вивих коліна",
+        "вивих гомілки",
+        "dislocation",
+        "dislocations",
+        "joint dislocation",
+        "dislocated shoulder",
+        "shoulder dislocation",
+        "hip dislocation",
+        "knee dislocation",
+        "joint reduction"
+      ]
+    },
+    {
+      "key": "article:spine",
+      "aliases": [
+        "хребет",
+        "травма хребта",
+        "хребетно-спинномозкова травма",
+        "травма спинного мозку",
+        "спинномозкова травма",
+        "ушкодження спинного мозку",
+        "травма шийного відділу хребта",
+        "spinal trauma",
+        "spine trauma",
+        "spinal injury",
+        "spinal cord injury",
+        "cervical spine injury",
+        "SCI",
+        "ISNCSCI"
+      ]
+    },
+    {
+      "key": "article:femoral-neck",
+      "aliases": [
+        "шийка стегна",
+        "шийка стегнової кістки",
+        "перелом шийки стегна",
+        "перелом шийки стегнової кістки",
+        "перелом шийки",
+        "внутрішньокапсульний перелом стегна",
+        "femoral neck",
+        "femoral neck fracture",
+        "neck of femur fracture",
+        "fractured neck of femur",
+        "intracapsular hip fracture",
+        "NOF fracture",
+        "NOF",
+        "FNF"
+      ]
+    },
+    {
+      "key": "article:trochanteric-fracture",
+      "aliases": [
+        "вертлюговий перелом",
+        "черезвертлюговий перелом",
+        "міжвертлюговий перелом",
+        "підвертлюговий перелом",
+        "перелом вертлюгової ділянки",
+        "позасуглобовий перелом проксимального стегна",
+        "trochanteric fracture",
+        "pertrochanteric fracture",
+        "intertrochanteric fracture",
+        "subtrochanteric fracture",
+        "extracapsular hip fracture",
+        "DHS",
+        "CMN"
+      ]
+    },
+    {
+      "key": "article:clavicle-shaft",
+      "aliases": [
+        "ключиця",
+        "ключиці",
+        "перелом ключиці",
+        "злам ключиці",
+        "перелом діяфіза ключиці",
+        "перелом діафіза ключиці",
+        "перелом середньої третини ключиці",
+        "clavicle",
+        "clavicle fracture",
+        "clavicular fracture",
+        "collarbone",
+        "collarbone fracture",
+        "broken collarbone",
+        "broken clavicle",
+        "midshaft clavicle fracture"
+      ]
+    },
+    {
+      "key": "article:scaphoid-fracture",
+      "aliases": [
+        "скафоїд",
+        "човноподібна кістка",
+        "човноподібна кістка кисти",
+        "човноподібна кістка кисті",
+        "перелом човноподібної кістки",
+        "перелом скафоїда",
+        "анатомічна табакерка",
+        "scaphoid",
+        "scaphoid fracture",
+        "fractured scaphoid",
+        "scaphoid waist fracture",
+        "anatomical snuffbox"
+      ]
+    },
+    {
+      "key": "article:patella-transverse",
+      "aliases": [
+        "наколінок",
+        "надколінок",
+        "колінна чашечка",
+        "перелом наколінка",
+        "перелом надколінка",
+        "перелом колінної чашечки",
+        "patella",
+        "kneecap",
+        "patella fracture",
+        "patellar fracture",
+        "kneecap fracture",
+        "broken kneecap",
+        "transverse patella fracture"
+      ]
+    },
+    {
+      "key": "article:distal-humeral-shaft",
+      "aliases": [
+        "перелом діяфіза плечової кістки",
+        "перелом діафіза плечової кістки",
+        "перелом нижньої третини плеча",
+        "променевий нерв",
+        "парез променевого нерва",
+        "звисання кисти",
+        "звисання кисті",
+        "humeral shaft fracture",
+        "distal humeral shaft fracture",
+        "humerus shaft fracture",
+        "Holstein-Lewis",
+        "radial nerve palsy",
+        "wrist drop"
+      ]
+    },
+    {
+      "key": "article:proximal-humerus",
+      "aliases": [
+        "проксимальний відділ плечової кістки",
+        "проксимальний перелом плеча",
+        "перелом хірургічної шийки",
+        "перелом хірургічної шийки плеча",
+        "перелом проксимального відділу плечової кістки",
+        "proximal humerus",
+        "proximal humeral fracture",
+        "proximal humerus fracture",
+        "surgical neck fracture",
+        "PHF",
+        "PHILOS"
+      ]
+    },
+    {
+      "key": "article:lateral-tibial-plateau",
+      "aliases": [
+        "плато великогомілкової кістки",
+        "латеральне плато",
+        "бічне плато",
+        "перелом плато",
+        "перелом плато великогомілкової кістки",
+        "перелом бічного виростка великогомілкової кістки",
+        "tibial plateau",
+        "lateral tibial plateau",
+        "tibial plateau fracture",
+        "lateral plateau fracture",
+        "split depression fracture",
+        "Schatzker"
+      ]
+    },
+    {
+      "key": "article:olecranon",
+      "aliases": [
+        "ліктьовий відросток",
+        "перелом ліктьового відростка",
+        "олекранон",
+        "перелом олекранона",
+        "компресійна петля ліктьового відростка",
+        "olecranon",
+        "olecranon fracture",
+        "fractured olecranon",
+        "olecranon wiring",
+        "tension band wiring",
+        "TBW"
+      ]
+    },
+    {
+      "key": "article:calcaneus",
+      "aliases": [
+        "п’ятка",
+        "п’яткова кістка",
+        "перелом п’ятки",
+        "перелом п’яткової кістки",
+        "кут Белера",
+        "кут Бьолера",
+        "пазуха заплесна",
+        "calcaneus",
+        "calcaneal fracture",
+        "calcaneus fracture",
+        "heel fracture",
+        "heel bone fracture",
+        "broken heel",
+        "sinus tarsi",
+        "Böhler angle",
+        "Bohler angle"
+      ]
+    },
+    {
+      "key": "article:bennett",
+      "aliases": [
+        "Беннетт",
+        "Беннет",
+        "перелом Беннетта",
+        "перелом Беннета",
+        "перелом основи першої п’ясткової кістки",
+        "перелом основи першої п’ясткової кістки кисти",
+        "Bennett",
+        "Bennett fracture",
+        "Bennett’s fracture",
+        "first metacarpal base fracture",
+        "base of first metacarpal fracture"
+      ]
+    },
+    {
+      "key": "flap",
+      "aliases": [
+        "розмітка клаптів",
+        "клапті при ампутації",
+        "довжина клаптя",
+        "amputation flaps",
+        "flap length",
+        "amputation flap planning"
+      ]
+    },
+    {
+      "key": "tlics",
+      "aliases": [
+        "шкала TLICS",
+        "грудопоперекова травма",
+        "thoracolumbar injury classification and severity score",
+        "thoracolumbar trauma score",
+        "TLICS"
+      ]
+    },
+    {
+      "key": "slic",
+      "aliases": [
+        "шкала SLIC",
+        "субаксіальна травма",
+        "subaxial cervical spine injury",
+        "subaxial injury classification",
+        "SLIC",
+        "SLICS"
+      ]
+    },
+    {
+      "key": "meps",
+      "aliases": [
+        "шкала Мейо для ліктя",
+        "функція ліктя",
+        "Mayo elbow score",
+        "Mayo elbow performance score",
+        "MEPS"
+      ]
+    },
+    {
+      "key": "spadi",
+      "aliases": [
+        "індекс болю та порушення функції плеча",
+        "шкала SPADI",
+        "shoulder pain and disability index",
+        "SPADI"
+      ]
+    },
+    {
+      "key": "lysholm",
+      "aliases": [
+        "шкала Лісхольма",
+        "шкала Люшольма",
+        "Lysholm",
+        "Lysholm knee score"
+      ]
+    },
+    {
+      "key": "mhhs",
+      "aliases": [
+        "модифікована шкала Гарріса",
+        "модифікована шкала Харріса",
+        "modified Harris hip score",
+        "mHHS"
+      ]
+    },
+    {
+      "key": "refracture",
+      "aliases": [
+        "остеопороза",
+        "остеопороз",
+        "повторний перелом",
+        "ризик повторного перелому",
+        "osteoporosis",
+        "fragility fracture",
+        "secondary fracture prevention",
+        "refracture"
+      ]
+    },
+    {
+      "key": "triss",
+      "aliases": [
+        "шкала TRISS",
+        "травма і виживання",
+        "trauma and injury severity score",
+        "TRISS"
+      ]
+    },
+    {
+      "key": "mrust",
+      "aliases": [
+        "модифікована шкала RUST",
+        "модифікована RUST",
+        "modified RUST",
+        "mRUST"
+      ]
+    },
+    {
+      "key": "fri-criteria",
+      "aliases": [
+        "критерії FRI",
+        "критерії інфекції після остеосинтезу",
+        "FRI criteria",
+        "fracture-related infection criteria"
+      ]
+    },
+    {
+      "key": "pji",
+      "aliases": [
+        "інфекція ендопротеза",
+        "перипротезна інфекція",
+        "парапротезна інфекція",
+        "prosthetic joint infection",
+        "periprosthetic joint infection",
+        "PJI"
+      ]
+    },
+    {
+      "key": "ebjis",
+      "aliases": [
+        "критерії EBJIS",
+        "інфекція ендопротеза за EBJIS",
+        "EBJIS criteria",
+        "EBJIS"
+      ]
+    },
+    {
+      "key": "nuss",
+      "aliases": [
+        "незрощення",
+        "несправжній суглоб",
+        "хибний суглоб",
+        "псевдоартроз",
+        "псевдоартроза",
+        "незрощений перелом",
+        "nonunion",
+        "non-union",
+        "pseudarthrosis",
+        "pseudoarthrosis",
+        "NUSS"
+      ]
+    },
+    {
+      "key": "gcs",
+      "aliases": [
+        "Глазго",
+        "шкала Глазго",
+        "шкала коми Глазго",
+        "ШКГ",
+        "Glasgow",
+        "Glasgow coma scale",
+        "GCS"
+      ]
+    },
+    {
+      "key": "iss",
+      "aliases": [
+        "анатомічна тяжкість травми",
+        "шкала тяжкости ушкоджень",
+        "шкала тяжкості ушкоджень",
+        "injury severity score",
+        "ISS"
+      ]
+    },
+    {
+      "key": "niss",
+      "aliases": [
+        "нова шкала тяжкости ушкоджень",
+        "нова шкала тяжкості ушкоджень",
+        "new injury severity score",
+        "NISS"
+      ]
+    },
+    {
+      "key": "mess",
+      "aliases": [
+        "шкала MESS",
+        "тяжкість ушкодження кінцівки",
+        "mangled extremity severity score",
+        "MESS"
+      ]
+    },
+    {
+      "key": "rust",
+      "aliases": [
+        "шкала RUST",
+        "оцінка зрощення великогомілкової кістки",
+        "radiographic union score for tibial fractures",
+        "tibial union score",
+        "RUST score",
+        "RUST"
+      ]
+    },
+    {
+      "key": "traction",
+      "aliases": [
+        "витягнення",
+        "витяжіння",
+        "скелетне витягнення",
+        "скелетне витяжіння",
+        "шкірне витягнення",
+        "traction",
+        "skeletal traction",
+        "skin traction"
+      ]
+    },
+    {
+      "key": "infant",
+      "aliases": [
+        "маса тіла немовляти",
+        "зріст немовляти",
+        "ріст немовляти",
+        "infant growth",
+        "infant weight",
+        "weight for length"
+      ]
+    },
+    {
+      "key": "bmi_child",
+      "aliases": [
+        "дитячий ІМТ",
+        "ІМТ дитини",
+        "індекс маси тіла дитини",
+        "child BMI",
+        "BMI for age",
+        "paediatric BMI",
+        "pediatric BMI"
+      ]
+    },
+    {
+      "key": "bmi",
+      "aliases": [
+        "індекс маси тіла",
+        "ІМТ",
+        "ІМТ дорослого",
+        "body mass index",
+        "adult BMI",
+        "BMI"
+      ]
+    },
+    {
+      "key": "lrinec",
+      "aliases": [
+        "шкала LRINEC",
+        "лабораторний ризик некротизувального фасціїту",
+        "LRINEC",
+        "laboratory risk indicator for necrotizing fasciitis"
+      ]
+    },
+    {
+      "key": "renal",
+      "aliases": [
+        "кліренс креатиніну",
+        "швидкість клубочкової фільтрації",
+        "оцінка функції нирок",
+        "ниркова функція",
+        "ШКФ",
+        "creatinine clearance",
+        "glomerular filtration rate",
+        "kidney function",
+        "renal function",
+        "CrCl",
+        "eGFR"
+      ]
+    },
+    {
+      "key": "DASH",
+      "aliases": [
+        "анкета DASH",
+        "шкала DASH",
+        "disabilities of the arm shoulder and hand",
+        "DASH"
+      ]
+    },
+    {
+      "key": "QuickDASH",
+      "aliases": [
+        "коротка анкета DASH",
+        "шкала QuickDASH",
+        "Quick DASH",
+        "QuickDASH"
+      ]
+    },
+    {
+      "key": "lefs",
+      "aliases": [
+        "шкала функції нижньої кінцівки",
+        "функція нижньої кінцівки",
+        "lower extremity functional scale",
+        "LEFS"
+      ]
+    },
+    {
+      "key": "caprini",
+      "aliases": [
+        "шкала Капріні",
+        "шкала Каприні",
+        "ризик венозної тромбоемболії",
+        "Caprini",
+        "Caprini score",
+        "VTE risk"
+      ]
+    },
+    {
+      "key": "follow",
+      "aliases": [
+        "контрольний огляд",
+        "наступний огляд",
+        "планування огляду",
+        "follow up",
+        "followup",
+        "follow-up appointment"
+      ]
+    },
+    {
+      "key": "shock",
+      "aliases": [
+        "шоковий індекс",
+        "індекс шоку",
+        "індекс Альґовера",
+        "індекс Алговера",
+        "shock index",
+        "Allgöwer",
+        "Allgower index"
+      ]
+    },
+    {
+      "key": "abi",
+      "aliases": [
+        "кісточково-плечовий індекс",
+        "гомілково-плечовий індекс",
+        "КПІ",
+        "ankle brachial index",
+        "ankle brachial pressure index",
+        "ABI",
+        "ABPI"
+      ]
+    },
+    {
+      "key": "api",
+      "aliases": [
+        "індекс артеріального тиску",
+        "артеріяльний індекс",
+        "артеріальний індекс",
+        "arterial pressure index",
+        "API"
+      ]
+    },
+    {
+      "key": "delta",
+      "aliases": [
+        "різниця тисків",
+        "дельта тиск",
+        "дельта Р",
+        "delta pressure",
+        "delta P",
+        "ΔP"
+      ]
+    },
+    {
+      "key": "rts",
+      "aliases": [
+        "переглянута шкала травми",
+        "переглянутий травматичний бал",
+        "revised trauma score",
+        "RTS",
+        "T-RTS"
+      ]
+    }
+  ]
+}

@@ -37,6 +37,8 @@ def matched(source):
     return html.index(escaped)
 
 assert unpack('Dictionaries') == dictionaries()
+assert unpack('SearchTerms') == json.loads((assets/'search_terms.json').read_text(encoding='utf-8'))
+matched(web / 'search_assist.js')
 assert unpack('Connections') == json.loads((assets/'connections/catalog.json').read_text(encoding='utf-8'))
 for name in ['Library', 'Shortcuts', 'Atlas']:
     obj = json.loads((assets / (name.lower() + '.json')).read_text(encoding='utf-8'))

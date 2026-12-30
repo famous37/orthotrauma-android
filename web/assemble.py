@@ -51,6 +51,8 @@ def compact(value):
     "globalThis.orthoLibrary="+compact(library)+";\n"+
     "globalThis.orthoConnections="+compact(catalogue())+";\n"+
     "globalThis.orthoDictionaries="+compact(dictionaries())+";\n"+
+    "globalThis.orthoSearchTerms="+compact(json.loads((root/"app/src/main/assets/search_terms.json").read_text(encoding="utf-8")))+";\n"+
+    Path("search_assist.js").read_text(encoding="utf-8")+"\n"+
     "globalThis.orthoShortcuts="+compact(shortcuts)+";\n"+
     "globalThis.orthoAtlas="+compact(atlas)+";\n"+
     "globalThis.orthoIcons="+compact(icons)+";\n"+

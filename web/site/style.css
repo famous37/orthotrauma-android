@@ -1132,3 +1132,9 @@ main .cx-more .cx-link.row{border-top:1px solid var(--card-edge)}
 .cx-actions button{min-height:48px;max-width:100%;font-size:.91rem;padding:8px 14px;white-space:normal}
 .cx-pack .cx-pack-error{color:var(--text);font-weight:600;width:100%;margin:0}
 @media(max-width:480px){.cx-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.search-suggestions{display:flex;flex-wrap:wrap;gap:8px;padding:14px;border-radius:var(--radius);
+ background:var(--surface);border:1px solid var(--card-edge);line-height:1.45}
+.search-suggestions strong{width:100%;font-size:.94rem;font-weight:600;color:var(--muted)}
+.search-suggestions button{min-height:48px;max-width:100%;white-space:normal;overflow-wrap:anywhere;
+ text-align:start;color:var(--accent);background:var(--highlight);padding:10px 14px}

@@ -7,6 +7,7 @@ import org.json.JSONObject
 // Activity lifetime, including rotation. Only read-only bundled reference data belongs here.
 // Keep initialization lazy and off the main thread. Never retain a screen, query or examination.
 internal class ReferenceData(app: Application) : AndroidViewModel(app) {
+    val search = lazy { readSearchAssist(app) }
     val library = lazy { loadLibrary(app) }
     val medications = lazy {
         app.assets.open("meds/catalog.js").bufferedReader(Charsets.UTF_8).use {

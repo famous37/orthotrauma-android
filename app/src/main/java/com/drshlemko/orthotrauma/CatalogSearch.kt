@@ -34,10 +34,10 @@ internal class CatalogSearch(query: String) {
     }
 }
 
-internal fun List<LibraryItem>.matching(query: String): List<LibraryItem> {
+internal fun List<LibraryItem>.matching(query: String, aliases: List<String> = emptyList()): List<LibraryItem> {
     val search = CatalogSearch(query)
     if (search.blank) return emptyList()
-    return filter { search.matches(it.index) }.sortedBy(search::rank)
+    return filter { it.key in aliases || search.matches(it.index) }.sortedBy { if (it.key in aliases) 0 else search.rank(it) }
 }
 
 internal fun populationKeywords(population: String) =

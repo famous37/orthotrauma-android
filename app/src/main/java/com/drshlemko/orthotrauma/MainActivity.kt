@@ -166,6 +166,9 @@ private val sections=listOf(
  var webQuery by rememberSaveable { mutableStateOf("") }
  var query by rememberSaveable{mutableStateOf("")}
  var reference by remember(references) { mutableStateOf(references.library.loadedOrNull()) }
+ val searchAssist by produceState(references.search.loadedOrNull(), references) {
+  if (value == null) value = withContext(Dispatchers.IO) { references.search.value }
+ }
  val library = reference?.entries
  val duty = reference?.duty
  val dutyState = rememberLazyListState()
@@ -197,8 +200,8 @@ private val sections=listOf(
   catch (_: Exception) { medicationIndex = emptyList() }
  }
  val homeDirectory = remember(library, medicationIndex) { library.orEmpty() + medicationIndex.orEmpty() }
- val results = remember(query, homeDirectory) {
-  if(query.isBlank()) emptyList() else homeDirectory.matching(query)
+ val results = remember(query, homeDirectory, searchAssist) {
+  if(query.isBlank()) emptyList() else homeDirectory.matching(query, searchAssist?.exact(query).orEmpty())
  }
  val guides = remember(library) { library.orEmpty().filter { it.guide != null } }
  var initialSystem by rememberSaveable { mutableStateOf<String?>(null) }
@@ -235,8 +238,8 @@ private val sections=listOf(
  var connectionsReturn by rememberSaveable { mutableStateOf("home") }
  var expandRecent by rememberSaveable { mutableStateOf(false) }
  var guideQuery by rememberSaveable { mutableStateOf("") }
- val filteredGuides = remember(guides,guideQuery) {
-  if(guideQuery.isBlank())guides else guides.matching(guideQuery)
+ val filteredGuides = remember(guides,guideQuery,searchAssist) {
+  if(guideQuery.isBlank())guides else guides.matching(guideQuery, searchAssist?.exact(guideQuery).orEmpty())
  }
  val articleGroups = remember(filteredGuides) { groupArticles(filteredGuides) }
  var selectedGroup by rememberSaveable { mutableStateOf("") }
@@ -1190,7 +1193,7 @@ private val sections=listOf(
      directTool=id
     },
     favoriteIds=favoriteIds, onFavorite=::toggleFavorite, onDirectBack=::back,
-    libraryItems=calculatorItems, directoryState=calculatorState, comparison=comparison)
+    libraryItems=calculatorItems, directoryState=calculatorState, comparison=comparison, searchAssist=searchAssist)
   } else if (page == "connections") {
    ConnectionsScreen(
     lang, padding, connectionsList, guides, connectionsFocus,
@@ -1258,8 +1261,7 @@ private val sections=listOf(
       Text(t("Пошук у медикаментах недоступний.", "Medication search unavailable."), color=colors.error)
      }
      if (library != null && medicationIndex != null && connectionsFilters.data != null && results.isEmpty() && !tqMatch && !blockHit && !radiologyHit && !notesHit && !connectionHit) item {
-      Text(t("Збігів немає. Спробуйте іншу назву або скорочення.",
-       "No matches. Try a different term or abbreviation."), style=MaterialTheme.typography.bodyMedium)
+      SearchHints(lang, query, searchAssist) { query = it; homeState.requestScrollToItem(0) }
      }
      if(connectionQuery != null) item(key="connections") {
       ConnectionsLaunch(lang) { openConnections(search=connectionQuery) }
@@ -1363,7 +1365,11 @@ private val sections=listOf(
     val tqGuide=matchesTourniquet(guideQuery)
     val blockGuide=blockMatch(guideQuery)
     val total = filteredGuides.size + (if(tqGuide) 1 else 0) + (if(blockGuide) 1 else 0)
-    if (library != null && total==0) item { OrthoSectionHeading(t("Нічого не знайдено","No matches")) }
+    if (library != null && total==0) item {
+     SearchHints(lang, guideQuery, searchAssist, articles = true) {
+      guideQuery = it; selectedGroup = ""; articlesState.requestScrollToItem(0)
+     }
+    }
     if (library != null && guideQuery.isBlank()) item(key="article-filters") {
      fun choose(id:String) {
       selectedGroup=if(selectedGroup==id) "" else id
