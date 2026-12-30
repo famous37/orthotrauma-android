@@ -111,6 +111,9 @@ Review index. Refer to each monograph for its full cautions, age limits, monitor
 - [UKCPA · Dabigatran, emergency surgery](<https://periop-handbook.ukclinicalpharmacy.org/drug/dabigatran-2/>)
 - [NICE NG39 · Major trauma, haemorrhage](<https://www.nice.org.uk/guidance/ng39/chapter/recommendations>)
 - [KCENTRA · DailyMed §§ 2.1, Table 1, 2.3, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=eee1afb8-324c-42e4-8bf0-f0c9da5e6d42>)
+- [Protamine sulfate · Dosage and Administration, Warnings](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c76876da-b9a8-45d0-9278-7df3288d3a06>)
+- [LOVENOX · DailyMed §§ 10](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5017a927-2a24-4f27-89f9-27c805bf7d59>)
+- [European trauma bleeding guideline · 6th edition, recommendations 33–35](<https://link.springer.com/article/10.1186/s13054-023-04327-7>)
 
 ### Правець · профілактика після травми / Tetanus prevention after injury
 
@@ -1666,7 +1669,7 @@ C₁V₁ = C₂V₂. 1% маса/об’єм = 10 мг/мл. Вказано кі
 
 | Показання / Indication | Шлях / Route | Схема / Regimen | Розрахунок / Calculation | Джерело / Source |
 |---|---|---|---|---|
-| Перший ТГВ або ТЕЛА після минущого чинника, генотип невідомий<br>First DVT or PE provoked by a transient factor, genotype unknown | PO | Початково зазвичай 2–5 мг раз на добу, менше у літніх пацієнтів зі старечою астенією. Поєднуйте з лікувальним гепарином щонайменше 5 днів і до стійкого МНВ 2–3. Коригуйте за МНВ. Загальний курс 3 місяці.<br>Usually start 2–5 mg daily, lower in frail older patients. Overlap therapeutic heparin for at least 5 days and until INR is stable at 2–3. Titrate by INR. Total course 3 months. | — | [JANTOVEN · DailyMed §§ 2.2–2.4, 2.8, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=19a69a72-ac5d-45d5-a94d-a5aaecbe4730>) |
+| Перший ТГВ або ТЕЛА після минущого чинника, генотип невідомий<br>First DVT or PE provoked by a transient factor, genotype unknown | PO | Початково зазвичай 2–5 мг раз на добу, менше у літніх пацієнтів зі старечою астенією. Поєднуйте з лікувальним гепарином щонайменше 5 днів і до стійкого МНВ 2–3. Коригуйте за МНВ. Загальний курс 3 місяці.<br>Usually start 2–5 mg daily, lower in frail older patients. Overlap therapeutic heparin for at least 5 days and until INR is stable at 2–3. Titrate by INR. Total course 3 months. | — | [JANTOVEN · DailyMed §§ 2.2–2.4, 2.8, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=19a69a72-ac5d-45d5-a94d-a5aaecbe4730>)<br>[LOVENOX · DailyMed §§ 2.2](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5017a927-2a24-4f27-89f9-27c805bf7d59>) |
 
 ### Ацетилсаліцилова кислота (аспірин) / Acetylsalicylic acid (aspirin)
 

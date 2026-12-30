@@ -11,7 +11,7 @@ python -B qa/content_audit11.py --urls
 
 | Дані в assets | Пари українською та англійською | Входження URL |
 | --- | ---: | ---: |
-| `meds/catalog.js` | 2 601 | 834 |
+| `meds/catalog.js` | 2 602 | 837 |
 | `library.json` | 1 988 | 358 |
 | `atlas.json` | 528 | 80 |
 | `changes.json` | 8 | 0 |
@@ -22,7 +22,7 @@ python -B qa/content_audit11.py --urls
 | `notes/templates.js` | 285 | 23 |
 | `radiology/measurement-data.js` | 77 | 17 |
 | `radiology/registry.js` | 124 | 0 |
-| **Разом** | **6 027** | **1 450** |
+| **Разом** | **6 028** | **1 453** |
 
 Охоплено структуровані поля JSON та чотирьох модулів даних JavaScript. Журнал `review.json` перевіряють окремо. Ідентифікатори та мовні варіанти URL не зараховано до перекладів. Рядки інтерфейсу в Kotlin, HTML та виконуваному коді поза цим зрізом.
 

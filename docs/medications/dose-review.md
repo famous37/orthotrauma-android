@@ -167,7 +167,7 @@ Each line groups records sharing one primary source URL. The identifiers combine
 | [ELIQUIS · DailyMed §§ 2.1–2.2, Table 1, 2.6, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0>) | apixaban/1, apixaban/2 +, apixaban/3, apixaban/4 |
 | [PRADAXA · DailyMed §§ 2.2–2.5, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ba74e3cd-b06f-4145-b284-5fd6b84ff3c9>) | dabigatran/1 +, dabigatran/2 +, dabigatran/3 |
 | [SAVAYSA · DailyMed §§ 2.2, 4–5, 7–8, 14.2](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e77d3400-56ad-11e3-949a-0800200c9a66>) | edoxaban/1 |
-| [JANTOVEN · DailyMed §§ 2.2–2.4, 2.8, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=19a69a72-ac5d-45d5-a94d-a5aaecbe4730>) | warfarin/1 |
+| [JANTOVEN · DailyMed §§ 2.2–2.4, 2.8, 4–5, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=19a69a72-ac5d-45d5-a94d-a5aaecbe4730>) | warfarin/1 + |
 | [PLAVIX · DailyMed §§ 2.2, 4, 5.3, 7–8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de8b0b67-eb25-4684-83b5-7ad785314227>) | clopidogrel/1 |
 | [FIBRYGA · DailyMed §§ 2.1–2.3, 4–5, 8.4](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e3422d2a-2cb6-6f49-0be7-cb960b3d5bd5>) | fibrinogen/1, fibrinogen/2, fibrinogen/3 |
 | [KCENTRA · DailyMed §§ 2.1, Table 1, 2.3, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=eee1afb8-324c-42e4-8bf0-f0c9da5e6d42>) | pcc/1, pcc/2, pcc/3 |

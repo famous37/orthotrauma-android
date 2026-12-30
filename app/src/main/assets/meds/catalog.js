@@ -8299,7 +8299,10 @@ globalThis.medCatalog={
      ],
      "age": "adult",
      "route": "PO",
-     "ref": 0
+     "ref": 0,
+     "support": [
+      1
+     ]
     }
    ],
    "keywords": "гепарин-індукована тромбоцитопенія ГІТ HIT варфарин warfarin"
@@ -8798,7 +8801,10 @@ globalThis.medCatalog={
      ],
      "age": "adult",
      "route": "IV",
-     "ref": 0
+     "ref": 0,
+     "protocols": [
+      "reversal"
+     ]
     },
     {
      "for": [
@@ -8814,6 +8820,9 @@ globalThis.medCatalog={
      "ref": 1,
      "support": [
       0
+     ],
+     "protocols": [
+      "reversal"
      ]
     }
    ]
@@ -8902,8 +8911,8 @@ globalThis.medCatalog={
     "Monitor bleeding and diluted thrombin time or aPTT. Anticoagulant activity may recur at 12–24 h. Review restarting anticoagulation after haemostasis. Dabigatran may be restarted 24 h after PRAXBIND only if haemostasis is secure and rebleeding risk acceptable."
    ],
    "forms": [
-    "Два флакони по 2,5 г/50 мл. Промийте лінію 0,9% NaCl. Не змішуйте з іншими препаратами.",
-    "Two 2.5 g/50 mL vials. Flush the line with 0.9% saline. Do not mix with other drugs."
+    "Два флакони по 2,5 г/50 мл. Перед введенням промийте наявну лінію стерильним 0,9% розчином NaCl. Не змішуйте й не вводьте інших інфузій одночасно через ту саму лінію.",
+    "Two 2.5 g/50 mL vials. Flush an existing line with sterile 0.9% saline before use. Do not mix with other medicines or run other infusions through the same line concurrently."
    ],
    "refs": [
     [
@@ -15207,8 +15216,12 @@ globalThis.medCatalog={
      "Dabigatran. With clinically significant residual activity and an emergency indication give idarucizumab 5 g IV. Watch for recurrent bleeding, particularly in renal impairment."
     ],
     [
-     "Апіксабан або ривароксабан. За можливості перевірте калібровану анти-Xa активність. При небезпечній кровотечі обговоріть із гематологом КПК поза зареєстрованими показаннями відповідно до місцевого протоколу. Рутинно перед операцією КПК не вводьте.",
-     "Apixaban or rivaroxaban. Check calibrated anti-Xa activity if available. In life-threatening bleeding discuss off-label PCC with haematology under local guidance. Avoid routine preoperative PCC."
+     "Апіксабан, ривароксабан або едоксабан. За можливости визначте анти-Ха активність із калібруванням для конкретного препарату. За загрозливої для життя кровотечі негайно погодьте реверсію з гематологом за місцевим протоколом. Застосування КПК у цьому разі поза зареєстрованими показаннями. Не використовуйте таблицю МНВ для варфарину. Рутинно перед операцією КПК не вводьте.",
+     "Apixaban, rivaroxaban or edoxaban. Obtain a drug-calibrated anti-Xa assay if available. For life-threatening bleeding arrange urgent reversal with haematology under the local protocol. PCC use here is off-label. Do not use the warfarin INR table. Avoid routine preoperative PCC."
+    ],
+    [
+     "Внутрішньовенний нефракціонований гепарин або підшкірний еноксапарин. Припиніть введення. Звірте останню дозу й час. Відкрийте відповідну схему протаміну нижче. Еноксапарин нейтралізується лише частково. Потрібні моніторинг і готовність до реанімації.",
+     "IV unfractionated heparin or subcutaneous enoxaparin. Stop administration. Verify the last dose and time. See the matching protamine regimen below. Enoxaparin reversal is partial. Ensure monitoring and readiness for resuscitation."
     ],
     [
      "Дози КПК за МНВ стосуються лише варфарину. Після гемостазу погодьте термін відновлення антикоагуляції з огляду на ризик тромбозу й повторної кровотечі.",
@@ -15222,7 +15235,8 @@ globalThis.medCatalog={
    "drugs": [
     "vitamin-k",
     "pcc",
-    "idarucizumab"
+    "idarucizumab",
+    "protamine"
    ],
    "refs": [
     [
@@ -15248,6 +15262,18 @@ globalThis.medCatalog={
     [
      "KCENTRA · DailyMed §§ 2.1, Table 1, 2.3, 4–5",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=eee1afb8-324c-42e4-8bf0-f0c9da5e6d42"
+    ],
+    [
+     "Protamine sulfate · Dosage and Administration, Warnings",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c76876da-b9a8-45d0-9278-7df3288d3a06"
+    ],
+    [
+     "LOVENOX · DailyMed §§ 10",
+     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5017a927-2a24-4f27-89f9-27c805bf7d59"
+    ],
+    [
+     "European trauma bleeding guideline · 6th edition, recommendations 33–35",
+     "https://link.springer.com/article/10.1186/s13054-023-04327-7"
     ]
    ],
    "minMonths": 216,

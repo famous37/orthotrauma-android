@@ -121,7 +121,7 @@ globalThis.RxCaseView=({active,save,M,t,L,f,E,add,btn,go,back,h1,h2,block,muted,
  }
  const drugs=medCatalog.drugs;
  const names=new Map(drugs.map(d=>[d.id,L(d.name)]));
- const heading={allergy:t('Алергія','Allergy'),duplicate:t('Повторний запис','Duplicate entry'),overlap:t('Дублювання дії','Overlapping therapy'),interaction:t('Взаємодія','Interaction')};
+ const heading={indication:t('Показання','Indication'),allergy:t('Алергія','Allergy'),duplicate:t('Повторний запис','Duplicate entry'),overlap:t('Дублювання дії','Overlapping therapy'),interaction:t('Взаємодія','Interaction')};
  const allergyTitle=t('Алергії на ліки','Drug allergies');
  const therapyTitle=t('Поточні препарати','Current medicines');
  function warning(item){
@@ -152,7 +152,7 @@ globalThis.RxCaseView=({active,save,M,t,L,f,E,add,btn,go,back,h1,h2,block,muted,
  // Neither a card nor a standalone tool can account for previous exposure
  // to a shared ingredient or for the combined toxicity of local anaesthetics.
  const blocksDose=w=>w.kind==='allergy'||w.kind==='duplicate'||
-  w.code==='amoxicillin-component'||w.code==='local-anaesthetics';
+  w.code==='amoxicillin-component'||w.code==='local-anaesthetics'||w.code==='pcc-indication';
  // A drug card previews this medicine against the recorded list. Viewing
  // an existing entry must never add a second copy or mutate the case.
  function review(id){
@@ -161,6 +161,18 @@ globalThis.RxCaseView=({active,save,M,t,L,f,E,add,btn,go,back,h1,h2,block,muted,
   const already=medicines.ids.includes(id);
   const ids=already?medicines.ids:[...medicines.ids,id];
   const issues=RxReview.check(ids,allergies.ids).filter(w=>w.ids.includes(id));
+  if(id==='pcc'){
+   // This INR table is only for warfarin reversal.
+   const other=medicines.ids.filter(x=>['apixaban','dabigatran','rivaroxaban','edoxaban','argatroban','bivalirudin'].includes(x));
+   const mismatch=medicines.status==='none'||(medicines.status==='listed'&&!medicines.ids.includes('warfarin'));
+   if(already||other.length||mismatch)issues.push({
+    kind:'indication',code:'pcc-indication',ids:[id,...new Set(other)],refs:drugs.find(d=>d.id===id).refs,
+    text:already?['КПК уже в переліку. Перевірте попереднє введення. Повторну дозу KCENTRA не рекомендовано.',
+     'PCC is already listed. Check prior administration. Repeat KCENTRA dosing is not recommended.']:
+     ['Таблиця за МНВ стосується реверсії варфарину. Перелік ліків не підтверджує ізольованої дії варфарину. Негайно уточніть препарат, час введення й тактику з гематологом.',
+      'This INR table is for warfarin reversal. The medication list does not establish isolated warfarin exposure. Urgently clarify the agent, timing and management with haematology.']
+   });
+  }
   const blocked=issues.some(blocksDose);
   const body=E('section',null,'rx-panel rx-case-findings');
   body.tabIndex=-1;

@@ -57,7 +57,7 @@ for(const id of ids){
  for(const other of ids){
   if(other===id)continue;
   const hits=check([id],[other]);
-  const shared=[id,other].sort().join('|')==='amoxicillin|amoxicillin-clavulanate';
+  const shared=['amoxicillin|amoxicillin-clavulanate','heparin|pcc'].includes([id,other].sort().join('|'));
   assert.equal(hits.length,Number(shared),id+' allergy '+other);
   if(shared){
    verify(hits[0]);

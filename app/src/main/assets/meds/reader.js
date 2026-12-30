@@ -864,7 +864,7 @@ globalThis.MedicationReader=(()=>{
        if(patient.months<12)x.confirm.textContent+=t(' Обрано форму без консервантів.',
         ' Preservative-free formulation selected.');
       }
-      if(id==='pcc')x.confirm.textContent+=t(' Підтверджено приймання антагоніста вітаміну К та МНВ до введення.','Confirmed vitamin K antagonist and pre-treatment INR.');
+      if(id==='pcc')x.confirm.textContent+=t(' Підтверджено варфарин, невідкладне показання, актуальне МНВ до введення й відсутність ГІТ, ДВЗ-синдрому та тяжкої реакції на складники KCENTRA. Це перша доза.','Confirmed warfarin, an urgent indication, current pre-dose INR and no HIT, DIC or severe reaction to KCENTRA components. This is the initial dose.');
      }
     };
     form.oninput=e=>{if(e.target.name==='scale')form.elements.namedItem('age').value='';refresh()};
@@ -907,7 +907,7 @@ globalThis.MedicationReader=(()=>{
       }
       const component=clearance?t(' · кожні ',' · every ')+dose.interval+t(' год · CrCl ',' h · CrCl ')+clearance.value+t(' мл/хв',' mL/min'):c.component?' · '+L(c.component):'';
       const equation=c.bands?f(patient.kg)+t(' кг · за таблицею',' kg · weight band')+(dose.interval?t(' · кожні ',' · every ')+dose.interval+t(' год',' h'):''):
-       f(patient.kg)+' × '+f(dose.per)+' '+unit+t('/кг','/kg');
+       f(id==='pcc'?Math.min(patient.kg,100):patient.kg)+' × '+f(dose.per)+' '+unit+t('/кг','/kg');
       const volume=c.strength?' · '+f(dose.amount/c.strength)+t(' мл при ',' mL at ')+f(c.strength)+' '+unit+t('/мл','/mL'):'';
       const prefix=c.ceiling?t('Верхня межа · ','Ceiling · '):c.initial?t('Початкова доза · ','Initial dose · '):'';
       const amount=f(dose.amount)+' '+unit;
@@ -936,7 +936,7 @@ globalThis.MedicationReader=(()=>{
       if(id==='apixaban')result.append(E('small',t('Апіксабан, день ','Apixaban, day ')+patient.day+
        (patient.day<=7?t(' · дні 1–7',' · days 1–7'):t(' · від дня 8',' · from day 8'))));
       if(id==='pcc')result.append(E('small',t('МНВ до введення ','Pre-treatment INR ')+f(patient.inr)+
-       t(' · МО фактора IX. Введіть вітамін К одночасно. Повторну дозу не рекомендовано.',' · factor IX IU. Give vitamin K concurrently. Repeat dosing is not recommended.')));
+       t(' · МО фактора IX. Маса для розрахунку до 100 кг. Введіть вітамін К одночасно. Повторну дозу не рекомендовано.',' · factor IX IU. Dosing weight capped at 100 kg. Give vitamin K concurrently. Repeat dosing is not recommended.')));
       if(c.infusionPerMinute)result.append(E('small',t('Інфузія · ','Infusion · ')+f(patient.kg*c.infusionPerMinute)+t(' мл/хв. Загальна межа з болюсами · ',' mL/min. Total limit including boluses · ')+f(patient.kg*c.totalPer)+t(' мл',' mL')));
       if(id==='lipid-emulsion'){
        if(c.ceiling)result.append(E('small',t('Це сумарна межа, не болюс. Болюс ≈100 мл за 2–3 хв, далі ≈250 мл за 15–20 хв.','Cumulative ceiling only. Bolus ≈100 mL over 2–3 min, then ≈250 mL over 15–20 min.')));

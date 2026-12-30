@@ -101,7 +101,7 @@ const linked=(p,d)=>drugs.find(x=>x.id===d).doses.filter(x=>x.protocols?.include
 assert.deepEqual(linked('sedation','ketamine').map(q=>q.route),['IV']);
 assert.deepEqual(linked('opioid-overdose','naloxone').map(q=>q.route),['IN']);
 assert.deepEqual(protocols.find(x=>x.id==='last').drugs,['lipid-emulsion']);
-assert.deepEqual(protocols.find(x=>x.id==='reversal').drugs,['vitamin-k','pcc','idarucizumab']);
+assert.deepEqual(protocols.find(x=>x.id==='reversal').drugs,['vitamin-k','pcc','idarucizumab','protamine']);
 for(const d of protocols.find(x=>x.id==='vte').drugs){
  const z=linked('vte',d);
  assert.ok(z.length===(['rivaroxaban','apixaban'].includes(d)?2:1)&&z.every(q=>q.age==='adult'&&!q.calc));
@@ -256,8 +256,8 @@ for(const key of ['foot',...groups]){
 }
 console.log('PASS',measurements,'ulcer area comparisons and bidirectional regimen links');
 assert.equal(count,362);
-assert.equal(protocols.reduce((sum,p)=>sum+p.steps.length,0),520);
-assert.equal(protocols.reduce((sum,p)=>sum+p.drugs.length,0),184);
+assert.equal(protocols.reduce((sum,p)=>sum+p.steps.length,0),521);
+assert.equal(protocols.reduce((sum,p)=>sum+p.drugs.length,0),185);
 assert.deepEqual(linked('dfi','flucloxacillin').map(q=>q.route),['PO']);
 assert.deepEqual(linked('dfo','flucloxacillin').map(q=>q.route),['IV']);
 assert.equal(linked('dfi','cefazolin').length,0);
@@ -309,7 +309,7 @@ assert.ok(drugs.find(d=>d.id==='colchicine').avoid[1].includes('14 days'));
 assert.equal(Object.keys(figures).length,12);
 assert.equal(articleLinks['acute-compartment-syndrome'],'compartment');
 for(const id of ['femoral-neck','trochanteric-fracture'])assert.equal(articleLinks[id],'hip-fracture');
-assert.equal(protocols.reduce((sum,p)=>sum+p.drugs.reduce((n,id)=>n+linked(p.id,id).length,0),0),220);
+assert.equal(protocols.reduce((sum,p)=>sum+p.drugs.reduce((n,id)=>n+linked(p.id,id).length,0),0),222);
 console.log('PASS 56 adult pathways, indication-specific dose separation and article shortcuts');
 
 // A change in indication must never select the right drug at the wrong dose.

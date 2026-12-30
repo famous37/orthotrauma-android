@@ -11,8 +11,8 @@ globalThis.RxReview=(()=>{
  const bleedingGroup=[...direct,'warfarin','enoxaparin','dalteparin','fondaparinux','heparin'];
  const anticoagulants=[...bleedingGroup,'argatroban','bivalirudin'];
  const scope=[
-  'Лише вибрані препарати й окремі взаємодії. Перевірка алергій зіставляє назви з каталогу й окремо враховує амоксицилін у комбінації з клавуланатом. Перехресні реакції та допоміжні речовини не перевіряються. Окремо звірте склад, вік, дозу, шлях і час введення. Відсутність попередження не підтверджує безпечности.',
-  'Selected medicines and interactions only. Allergy checks match catalogue entries and also check amoxicillin in co-amoxiclav. Cross-reactivity and excipients are not checked. Verify ingredients, age, dose, route and timing separately. Absence of a warning does not establish safety.'
+  'Лише вибрані препарати й окремі взаємодії. Перевірка алергій зіставляє назви з каталогу й окремо враховує амоксицилін у комбінації з клавуланатом та гепарин у KCENTRA. Звірте перехресні реакції, інші складники, вік, дозу, шлях і час введення. Відсутність попередження не підтверджує безпечности.',
+  'Selected medicines and interactions only. Allergy checks match catalogue entries and also check amoxicillin in co-amoxiclav and heparin in KCENTRA. Verify other ingredients, cross-reactivity, age, dose, route and timing separately. Absence of a warning does not establish safety.'
  ];
  const label=(name,id)=>['DailyMed · '+name,'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid='+id];
  const leaflet=(name,id)=>['DailyMed · '+name,'https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid='+id+'&type=display'];
@@ -116,6 +116,13 @@ globalThis.RxReview=(()=>{
     kind:'allergy',code:'allergy-match',ids:[id],allergyId:id,refs:[allergy],
     text:['Препарат є в переліку алергій. До введення звірте склад, тип і тяжкість реакції з пацієнтом або його представником.',
      'The medicine is on the allergy list. Before administration verify ingredients, reaction type and severity with the patient or carer.']
+   });
+   // The causative component of a previous reaction cannot be inferred.
+   if((id==='pcc'&&reported.has('heparin'))||(id==='heparin'&&reported.has('pcc')))warnings.push({
+    kind:'allergy',code:'allergy-kcentra',ids:[id],allergyId:id==='pcc'?'heparin':'pcc',
+    refs:[allergy,label('KCENTRA · §4','eee1afb8-324c-42e4-8bf0-f0c9da5e6d42')],
+    text:['KCENTRA містить гепарин. Уточніть препарат, склад і характер попередньої реакції. За відомої гепарин-індукованої тромбоцитопенії KCENTRA протипоказаний.',
+     'KCENTRA contains heparin. Verify the product, components and previous reaction. KCENTRA is contraindicated in known heparin-induced thrombocytopenia.']
    });
    // An allergy to the combination does not establish which component caused it.
    else if((id===combo&&reported.has(amox))||(id===amox&&reported.has(combo)))warnings.push({
