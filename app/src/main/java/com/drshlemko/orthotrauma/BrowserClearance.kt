@@ -1,6 +1,6 @@
 package com.drshlemko.orthotrauma
 
-import android.net.Uri
+import androidx.core.net.toUri
 import android.webkit.WebView
 import androidx.webkit.ScriptHandler
 import androidx.webkit.WebViewCompat
@@ -93,7 +93,7 @@ internal class BrowserLoadState {
     /** Also covers older providers without a document-start script. */
     fun applyTo(view: WebView) {
         val current = clearance ?: return
-        val uri = Uri.parse(view.url ?: return)
+        val uri = view.url?.toUri() ?: return
         if (isOwnWebOrigin(uri.scheme, uri.host) && (uri.port == -1 || uri.port == 443)) {
             view.evaluateJavascript(current.script(), null)
         }

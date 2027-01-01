@@ -68,6 +68,8 @@ sleep 5
 # Exercise a compact 320dp phone and a 400dp phone.
 if [[ "$SUITE" == fixture && "$API" == 35 ]]; then adb shell wm size 864x1920; fi
 adb shell wm density 432
+# Validate the dark app treatment against the independently light website.
+if [[ "$API" == 37.0 && "$SUITE" != upgrade ]]; then adb shell cmd uimode night yes; fi
 gestures=com.android.internal.systemui.navbar.gestural
 if adb shell cmd overlay list | grep -F "$gestures"; then
   adb shell cmd overlay enable-exclusive --category "$gestures"
