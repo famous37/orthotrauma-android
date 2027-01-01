@@ -1,4 +1,4 @@
-"""CHROMIUM=/path/to/chromium python qa/notes_ui.py web/dist/index.html web/OrthoTrauma-1.3.0-offline.html"""
+"""CHROMIUM=/path/to/chromium python qa/notes_ui.py web/dist/index.html web/OrthoTrauma-1.4.0-offline.html"""
 import fitz
 import os
 from pathlib import Path

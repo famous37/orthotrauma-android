@@ -4,7 +4,7 @@ const {chromium}=require('playwright-core');
 const {pathToFileURL}=require('node:url');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
-const url=pathToFileURL((require.main===module&&process.argv[2])||'web/OrthoTrauma-1.3.0-offline.html').href;
+const url=pathToFileURL((require.main===module&&process.argv[2])||'web/OrthoTrauma-1.4.0-offline.html').href;
 const dir=process.env.CAPTURE_DIR||'review';
 fs.mkdirSync(dir,{recursive:true});
 async function exercise(browser,lang,theme){

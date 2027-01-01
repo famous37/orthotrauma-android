@@ -13,7 +13,7 @@
 | Android через Google Play | [Відкрити в Google Play](https://play.google.com/store/apps/details?id=com.drshlemko.orthotrauma) |
 | Android через GitHub | [Завантажити підписаний APK](https://github.com/famous37/orthotrauma-android/releases/download/v1.4.0/OrthoTrauma-165.apk) · [APK в архіві ZIP](https://github.com/famous37/orthotrauma-android/releases/download/v1.4.0/OrthoTrauma-165.zip) |
 | У браузері без встановлення | [Відкрити довідник](https://famous37.github.io/orthotrauma-android/) · [Про застосунок](https://famous37.github.io/orthotrauma-android/about/?lang=uk) |
-| У браузері без інтернету | [Завантажити офлайн-версію ZIP](https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/OrthoTrauma-Web-1.3.0.zip) |
+| У браузері без інтернету | [Завантажити офлайн-версію ZIP](https://github.com/famous37/orthotrauma-android/releases/download/v1.4.0/OrthoTrauma-Web-1.4.0.zip) |
 
 Оновлюйте застосунок із того самого джерела, з якого його встановили. Для версії з GitHub відкрийте APK та підтвердьте оновлення. Якщо завантажили ZIP, спочатку розпакуйте його. Для роботи офлайн у браузері відкрийте файл `OrthoTrauma-1.4.0-offline.html` із розпакованого вебархіву.
 
@@ -39,7 +39,7 @@
 | Android via Google Play | [Open in Google Play](https://play.google.com/store/apps/details?id=com.drshlemko.orthotrauma) |
 | Android via GitHub | [Download the signed APK](https://github.com/famous37/orthotrauma-android/releases/download/v1.4.0/OrthoTrauma-165.apk) · [APK in a ZIP archive](https://github.com/famous37/orthotrauma-android/releases/download/v1.4.0/OrthoTrauma-165.zip) |
 | Web, no installation | [Open the reference](https://famous37.github.io/orthotrauma-android/) · [About the app](https://famous37.github.io/orthotrauma-android/about/?lang=en) |
-| Offline web edition | [Download the offline ZIP](https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/OrthoTrauma-Web-1.3.0.zip) |
+| Offline web edition | [Download the offline ZIP](https://github.com/famous37/orthotrauma-android/releases/download/v1.4.0/OrthoTrauma-Web-1.4.0.zip) |
 
 Use the same source you originally installed the app from. For the GitHub edition, open the APK and confirm the update. Extract ZIP files first. To use the offline web edition, open `OrthoTrauma-1.4.0-offline.html` in your browser after extracting the archive.
 

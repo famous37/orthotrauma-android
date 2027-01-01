@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {pathToFileURL} = require('node:url');
-const file = pathToFileURL(path.resolve('browser/OrthoTrauma-1.3.0-offline.html')).href;
+const file = pathToFileURL(path.resolve('browser/OrthoTrauma-1.4.0-offline.html')).href;
 const output = 'screens';
 fs.mkdirSync(output,{recursive:true});
 

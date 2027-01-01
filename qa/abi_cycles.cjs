@@ -47,7 +47,7 @@ async function run(page){
   const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome'});
   try{
     const page=await browser.newPage({viewport:{width:412,height:915},isMobile:true,hasTouch:true,locale:'uk-UA',offline:true});
-    await page.goto(pathToFileURL(process.argv[2]||'web/OrthoTrauma-1.3.0-offline.html').href+'#calc/abi');
+    await page.goto(pathToFileURL(process.argv[2]||'web/OrthoTrauma-1.4.0-offline.html').href+'#calc/abi');
     await run(page);
   }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

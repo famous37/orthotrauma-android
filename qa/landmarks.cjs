@@ -3,7 +3,7 @@
 const {chromium}=require('playwright-core');
 const assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url');
-const url=pathToFileURL((require.main===module&&process.argv[2])||'web/OrthoTrauma-1.3.0-offline.html').href;
+const url=pathToFileURL((require.main===module&&process.argv[2])||'web/OrthoTrauma-1.4.0-offline.html').href;
 async function test(browser,lang,width,height,font,theme){
  const page=await browser.newPage({viewport:{width,height},hasTouch:true,isMobile:true,offline:true});
  const errors=[];

@@ -5,7 +5,7 @@ const {chromium}=require('playwright-core');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const http=require('node:http');
-const html=fs.readFileSync(process.argv[2]||'web/OrthoTrauma-1.3.0-offline.html');
+const html=fs.readFileSync(process.argv[2]||'web/OrthoTrauma-1.4.0-offline.html');
 const server=http.createServer((request,response)=>{
  if(request.url!=='/'){response.writeHead(404);return response.end()}
  response.writeHead(200,{'Content-Type':'text/html;charset=utf-8'});response.end(html);

@@ -1,4 +1,4 @@
-"""CHROMIUM=/path/to/chromium python qa/dictionaries_web.py web/dist/index.html web/OrthoTrauma-1.3.0-offline.html
+"""CHROMIUM=/path/to/chromium python qa/dictionaries_web.py web/dist/index.html web/OrthoTrauma-1.4.0-offline.html
 
 Run the shipped web UI offline. Verify local glossary lookups against the
 shared Android assets and exercise failure paths in fresh browser storage.

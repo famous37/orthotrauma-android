@@ -3,7 +3,7 @@
 const { chromium } = require('playwright-core');
 const assert = require('node:assert/strict');
 const { pathToFileURL } = require('node:url');
-const url = pathToFileURL(process.argv[2] || 'web/OrthoTrauma-1.3.0-offline.html').href;
+const url = pathToFileURL(process.argv[2] || 'web/OrthoTrauma-1.4.0-offline.html').href;
 const guides = require('../app/src/main/assets/library.json').articles
   .filter(a => a.studies?.some(im => im.afterStep));
 const screens = [

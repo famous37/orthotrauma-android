@@ -15,7 +15,7 @@ path.insert(0, str(web))
 from dictionaries import dictionaries
 from guide_art import guide_art, study_art, ui_icons, procedure_art
 
-target = Path(argv[1]) if len(argv) > 1 else web / 'OrthoTrauma-1.3.0-offline.html'
+target = Path(argv[1]) if len(argv) > 1 else web / 'OrthoTrauma-1.4.0-offline.html'
 raw = target.read_bytes()
 html = raw.decode('utf-8')
 assert not re.search(r'<script\s+[^>]*?src=|<link\s+[^>]*?rel="stylesheet"', html, re.I)

@@ -66,6 +66,8 @@ assert.equal(compute('renal',{age:21,kg:54,unit:'umol',sex:'m',cr:'525.980001'})
      for(const [i,q] of drug.doses.entries()){
       if(!q.manual)continue;
       const panel=panels[i],button=panel.querySelector('.rx-manual');
+      if(drug.id==='heparin'){check(!button&&panel.querySelector('[name=ufhBolus]')&&panel.querySelector('.rx-confirm input:not(:checked)'),'UFH confirmation');manual++;continue}
+      check(button,drug.id+' missing control '+i);
       button.click();
       const form=panel.querySelector('form');
       const output=form.querySelector('output');

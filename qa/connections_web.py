@@ -1,4 +1,4 @@
-"""CHROMIUM=/path/to/chromium python qa/connections_web.py web/dist/index.html web/OrthoTrauma-1.3.0-offline.html
+"""CHROMIUM=/path/to/chromium python qa/connections_web.py web/dist/index.html web/OrthoTrauma-1.4.0-offline.html
 
 Compare rendered destinations with the source JSON, independently of the JS
 used by the app. Do not follow an external link or load any remote resource.

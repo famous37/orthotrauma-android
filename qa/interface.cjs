@@ -7,7 +7,7 @@ const testAllForms = require('./interface-scores.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const {pathToFileURL} = require('node:url');
-const url = pathToFileURL('web/OrthoTrauma-1.3.0-offline.html').href;
+const url = pathToFileURL('web/OrthoTrauma-1.4.0-offline.html').href;
 const screens = [
   [320,640,130,'dark'], [390,844,100,'light'], [390,844,100,'dark'],
   [844,390,130,'amoled'], [768,1024,130,'light'], [1280,820,85,'dark']

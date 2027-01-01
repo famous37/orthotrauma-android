@@ -3,6 +3,20 @@
 // This checks UI wiring and localized display. The clinical engine is unchanged.
 const assert=require('node:assert/strict');
 const samples={
+  flap:['tf',160,'y'],
+  tlics:['y','burst','suspect','intact'],
+  slic:['y','rotation','disrupted','intact','na'],
+  refracture:['y','recent','recent','n','u','n','n','u'],
+  meps:['l',30,100,10,4],
+  mhhs:['r',44,11,11,11,4,4,5,1],
+  lysholm:['l',5,5,10,20,15,6,6,4],
+  spadi:['r',5,40,8,16],
+  mrust:['tibia-l',4,3,2,1],
+  triss:[54,'blunt',25,12,85,8,'measured'],
+  nuss:['eligible',0,0,1,1,1,2,1,1,1,0,0,0,0,0,0,0,0,0],
+  'fri-criteria':['y',...Array(11).fill('u')],
+  pji:['y','n','n','or','y','y','y','n','n','n','n','n','n'],
+  ebjis:['y','n','n','n','d','n','n','n','d','n','d','d','d','y'],
   shock:[108,90],abi:[115,105,120,125],api:[85,110],delta:[65,40],rts:[15,120,18],
   gcs:[3,4,6],iss:[3,0,4,0,2,0],niss:[4,3,3],mess:[2,2,7,1,35],lrinec:[180,18,12,132,100,8],
   renal:[60,0,1,72],rust:['tibia',3,2,2,1],traction:[0,70,5],bmi:[35,80,180],

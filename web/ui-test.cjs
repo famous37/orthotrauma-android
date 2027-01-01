@@ -306,7 +306,7 @@ async function exercise(browser,url,standalone){
       const hits=await searchHits();
       assert.ok(hits.includes('#calc/rust'),term);
       assert.deepEqual(hits,imaging??=hits,term);
-      assert.equal(await page.locator('.results .pin').count(),hits.length);
+      assert.equal(await page.locator('.results .pin').count(),hits.filter(h=>h!=='#connections').length);
     }
     await search('---');
     assert.deepEqual(await searchHits(),[]);
@@ -408,6 +408,6 @@ async function exercise(browser,url,standalone){
   try{
     await new Promise((resolve,reject)=>server.once('error',reject).listen(0,'127.0.0.1',resolve));
     await exercise(browser,'http://127.0.0.1:'+server.address().port+'/',false);
-    await exercise(browser,pathToFileURL(path.resolve(__dirname,'OrthoTrauma-1.3.0-offline.html')).href,true);
+    await exercise(browser,pathToFileURL(path.resolve(__dirname,'OrthoTrauma-1.4.0-offline.html')).href,true);
   } finally { server.close();await browser.close(); }
 })().catch(e=>{console.error(e);process.exitCode=1;});

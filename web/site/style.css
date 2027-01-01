@@ -1191,3 +1191,47 @@ dialog.voice-dialog{color:var(--text);background:var(--surface);width:min(26rem,
 .launchers.compact-home .row{min-height:56px;padding-block:8px}
 .launchers.compact-home .row strong{margin:0}
 .launchers.compact-home .row .icon-well{width:36px;height:36px}
+
+/* 1.4.0 – keep the glass on the controls, never across the reading surface. */
+@media screen{
+ body::before,body::after,body.dock-away main::before{content:none}
+ body>header{background:none;z-index:6}
+ body>header .brand,body>header .actions,body>#nav,.reader-tools,.score-tools,
+ .dock-away :is(.reader-tools,.score-tools),.rx .rx-compact{box-shadow:none}
+ body>header .actions{flex-shrink:0}
+ body>header .actions>button[hidden],#leave-view{display:none}
+ body>header .actions>button .glyph,#leave-view .glyph{width:21px;height:21px}
+ .brand{min-width:0;overflow:hidden}
+ .brand span{white-space:nowrap}
+ .site-open .brand{padding:4px}
+ .site-open .brand span{display:none}
+ .site-open #main{position:fixed;inset:var(--bar-top) var(--safe-right) calc(76px + var(--safe-bottom)) var(--safe-left);
+  min-height:0;padding:0;max-width:none;overflow:hidden;background:var(--surface)}
+ .site-open #footer{display:none}
+ #publications{display:block;border:0;width:100%;height:100%;background:var(--surface);color-scheme:light}
+ .site-status{position:absolute;inset:0;display:grid;justify-items:center;align-content:center;gap:10px;
+  background:var(--bg);padding:12px;overflow:auto;text-align:center}
+ .site-status>*{margin:0}
+ .site-status .button{min-height:48px}
+ .site-open.wide-view>header,.site-open.wide-view>#nav{visibility:hidden;pointer-events:none}
+ .site-open.wide-view #main{inset:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left)}
+ .site-open.wide-view.view-fallback #main{bottom:calc(48px + var(--safe-bottom))}
+ .site-open.wide-view.view-fallback #leave-view{
+  display:grid;place-items:center;position:fixed;bottom:var(--safe-bottom);right:var(--right);
+  z-index:7;width:48px;height:48px;padding:0;border:none;background:var(--glass);color:var(--accent)}
+ .web-update{position:fixed;z-index:8;bottom:var(--bottom-clear);inset-inline:var(--left) var(--right);
+  display:flex;align-items:center;max-width:520px;margin:auto;gap:12px;padding:8px 10px 8px 16px;
+  border:1px solid var(--rim);border-radius:18px;background:var(--surface);color:var(--text);font-size:.93rem}
+}
+@media screen and (min-width:460px){
+ .site-open .brand{padding-right:15px}
+ .site-open .brand span{display:inline}
+}
+@media screen and (max-width:365px){
+ .brand{padding:4px}
+ .brand img{display:block;width:38px;height:38px}
+ .brand span{display:none}
+}
+@media screen and (min-width:366px) and (max-width:445px){
+ .brand{padding-right:10px;font-size:15px;gap:5px}
+}

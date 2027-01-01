@@ -10,7 +10,7 @@ const assert=require('node:assert/strict');
   const page=await browser.newPage({offline:true});
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(pathToFileURL(process.argv[2]||'web/OrthoTrauma-1.3.0-offline.html').href+'#meds');
+  await page.goto(pathToFileURL(process.argv[2]||'web/OrthoTrauma-1.4.0-offline.html').href+'#meds');
   await page.locator('.rx-panel,.rx-row').first().waitFor();
   const checked=await page.evaluate(()=>{
    const host=document.createElement('main');document.body.append(host);

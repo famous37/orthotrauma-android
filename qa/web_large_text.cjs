@@ -1,7 +1,7 @@
 const {chromium}=require('playwright-core');
 const path=require('node:path'), {pathToFileURL}=require('node:url');
 const assert=require('node:assert/strict');
-const url=pathToFileURL(path.resolve('browser/OrthoTrauma-1.3.0-offline.html')).href;
+const url=pathToFileURL(path.resolve('browser/OrthoTrauma-1.4.0-offline.html')).href;
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',headless:true});
  try{

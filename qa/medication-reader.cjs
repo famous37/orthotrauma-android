@@ -5,7 +5,7 @@ const {chromium}=require('playwright-core');
 const assert=require('node:assert/strict');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
-async function check(browser,file='web/OrthoTrauma-1.3.0-offline.html'){
+async function check(browser,file='web/OrthoTrauma-1.4.0-offline.html'){
  const origin='https://appassets.androidplatform.net/assets/meds/';
  for(const native of [true,false])for(const [lang,theme,width,height,font] of [
   ['uk','amoled',320,680,130],['en','dark',844,390,100],['uk','light',412,915,100]
