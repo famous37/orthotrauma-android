@@ -67,12 +67,13 @@
 | [11p](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11p) | Кісткова тканина й профілактика, fd4109c |
 | [11q](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11q) | Діабет і лікування у відділенні, 3a2dd20 |
 | [11r](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11r) | Перевірки до пакування Android |
+| [12a](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12a) | Конфіґурація внутрішнього варіянту 159 |
 
-Для відновлення частини 11r в окремій локальній гілці з чистого робочого каталогу виконати
+Для відновлення частини 12a в окремій локальній гілці з чистого робочого каталогу виконати
 
 ```sh
-git fetch origin refs/heads/checkpoint/orthotrauma-next/11r
-git switch -c restore/orthotrauma-next-11r FETCH_HEAD
+git fetch origin refs/heads/checkpoint/orthotrauma-next/12a
+git switch -c restore/orthotrauma-next-12a FETCH_HEAD
 ```
 
 ## Частина 1 · чергування (4), браузер (10), перевірки (12)
@@ -436,9 +437,12 @@ git switch -c restore/orthotrauma-next-11r FETCH_HEAD
 
 [Звіт і відтворення](verification11r.md) · [Предмет звірки карток](medications.md). Позначки охоплюють 152 картки й 362 схеми. Звірено обчислення на JVM і в обох мовах браузерної версії. Підтверджено відповідність спільних файлів, двомовних приміток та ілюстрацій. На пристрої застосунок ще не випробувано.
 
+## Частина 12а · Підготовка без пакування · 1 січня 2027
+
+Для внутрішнього варіянту зарезервовано код 159, назву 1.3.0-internal.29 та окремий ідентифікатор. Публічний варіянт залишено на коді 158. [Сценарії перевірки](../qa/ANDROID-STAGE-12.md) і [контроль конфіґурації](../qa/internal12.py). Попередні сценарії пакування не запускалися.
+
 ## Решта роботи
 
 | Частина | Наступна дія | Що перевірити |
 | --- | --- | --- |
-| 12а | Підготувати перевірку внутрішнього варіянту без пакування. | Версія, відокремлення даних і порядок відновлення. |
 | 12б | Збірку відкладено за вказівкою автора. | Після дозволу на пакування перевірити чисте встановлення, оновлення, дозволи, автономну роботу, навантаження та реґресії на Android. |
