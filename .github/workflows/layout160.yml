@@ -2,7 +2,7 @@ name: Browser layout 160
 on:
   push:
     branches: ['dev/orthotrauma-next']
-    paths: ['.github/workflows/layout160.yml', 'qa/fixture160.py', 'qa/emulator160.sh', 'qa/upgrade160.py', 'qa/quick159.py', 'qa/clinical_device.py', 'qa/reader_stress.py', 'qa/article_device.py', 'qa/site160.py']
+    paths: ['.github/workflows/layout160.yml', 'qa/fixture160.py', 'qa/sticky160.py', 'qa/emulator160.sh', 'qa/upgrade160.py', 'qa/quick159.py', 'qa/clinical_device.py', 'qa/reader_stress.py', 'qa/article_device.py', 'qa/site160.py']
 permissions:
   contents: read
   actions: read
@@ -44,6 +44,7 @@ jobs:
       - name: Run only in a disposable checkout without signing credentials
         if: matrix.suite == 'fixture'
         run: |
+          python3 -m pip install Pillow
           python3 qa/fixture160.py
           gradle -PcentralMirror -Pdistribution=internal --max-workers=2 :app:assembleDebug
       - name: Verify signature and run on Android

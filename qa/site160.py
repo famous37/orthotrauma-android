@@ -3,7 +3,6 @@ from pathlib import Path
 import time
 import os
 from xml.etree import ElementTree as ET
-import subprocess
 import clinical_device as ui
 
 ui.OUTPUT = Path("screen-check")
@@ -73,15 +72,8 @@ def run():
         time.sleep(.6)
     assert check("site-scrolled") == box
     if os.environ["SUITE"] == "fixture":
-        # Check pixels too, including when UIAutomator exposes only the native host.
-        def pixel(name, y):
-            return subprocess.check_output(["convert", str(ui.OUTPUT / (name + ".png")),
-                "-crop", f"1x1+{left+6}+{y}", "+repage", "-depth", "8", "rgb:-"])
-        for name in ("site-library", "site-scrolled"):
-            for y in (top+7, bottom-7):
-                assert pixel(name,y) == bytes.fromhex("daefef"), (name,y,pixel(name,y))
-        assert pixel("site-library",top+325) != pixel("site-scrolled",top+325)
-        print("PASS sticky header, fixed footer and scrolling body")
+        from sticky160 import verify
+        verify(ui.OUTPUT)
     tap("Actions")
     tap("Full screen")
     time.sleep(2)
