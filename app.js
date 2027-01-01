@@ -7,6 +7,8 @@ const play='https://play.google.com/store/apps/details?id=com.drshlemko.orthotra
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('ortho.'+k))??d}catch{return d}};
 const put=(k,v)=>{try{localStorage.setItem('ortho.'+k,JSON.stringify(v))}catch{}};
 let lang=get('lang',navigator.language.startsWith('uk')?'uk':'en'),theme=get('theme','system'),font=get('font',100),saved=get('saved',[]),icons=globalThis.orthoIcons||{},active='',draft=[];
+const requestedLang=new URLSearchParams(location.search).get('lang');
+if(['uk','en'].includes(requestedLang))lang=requestedLang;
 saved=Array.isArray(saved)?[...new Set(saved.filter(key=>typeof key==='string'))]:[];
 if(!['system','light','dark','amoled'].includes(theme))theme='system';
 font=Number.isFinite(font)?Math.max(85,Math.min(130,font)):100;
@@ -42,13 +44,13 @@ function appearance(){
 media.addEventListener?.('change',appearance);
 const sections=[
  ['clinical','Клінічні теми','Clinical Topics','p/dr.html','nav_clinical'],
- ['ao','Бібліотека','Library','p/blog-page_23.html','nav_ao'],
+ ['ao','Бібліотека','Library','p/blog-page.html','nav_ao'],
  ['rehab','Реабілітація','Rehabilitation','search/label/'+encodeURIComponent('Реабілітація'),'nav_rehab'],
  ['anatomy','Анатомія людини','Human Anatomy','p/human-anatomy-atlas-muscles-vessels.html','nav_anatomy'],
  ['games','Ігри з ортопедії','Orthopaedic Games','search/label/Games','nav_games'],
  ['quiz','Інтерактивні тести','Interactive Tests','p/blog-page_19.html','nav_quiz']
 ];
-const iconMap={shock:'ic_heart',abi:'ic_leg',api:'ic_vte',delta:'ic_mess',rts:'ic_iss',gcs:'ic_brain',iss:'ic_iss',niss:'ic_niss',mess:'ic_mess',rust:'ic_bone',traction:'ic_traction',infant:'ic_infant',bmi:'ic_scale',bmi_child:'ic_growth',lrinec:'ic_lab',renal:'ic_kidney',DASH:'ic_arm',QuickDASH:'ic_arm',lefs:'ic_leg',caprini:'ic_vte',follow:'ic_calendar'};
+const iconMap={flap:'ic_bone',tlics:'ic_bone',slic:'ic_bone',refracture:'ic_bone',meps:'ic_elbow',spadi:'ic_arm',mhhs:'ic_hip',lysholm:'ic_knee','fri-criteria':'ic_lab',pji:'ic_lab',ebjis:'ic_lab',shock:'ic_heart',abi:'ic_leg',api:'ic_vte',delta:'ic_mess',rts:'ic_iss',triss:'ic_iss',nuss:'ic_bone',mrust:'ic_bone',gcs:'ic_brain',iss:'ic_iss',niss:'ic_niss',mess:'ic_mess',rust:'ic_bone',traction:'ic_traction',infant:'ic_infant',bmi:'ic_scale',bmi_child:'ic_growth',lrinec:'ic_lab',renal:'ic_kidney',DASH:'ic_arm',QuickDASH:'ic_arm',lefs:'ic_leg',caprini:'ic_vte',follow:'ic_calendar'};
 const catalog=api?.catalog||[],all=catalog.flatMap(g=>g.items);
 function row(title,sub,url,icon){const a=link('',url,'row');const label=append(h('span'),h('strong',title),sub?h('small',sub):null);append(a,append(h('span',null,'icon-well'),image(icon)),label,image(a.target?'ic_external':'ic_chevron'));return a}
 function searchBox(placeholder,onInput){const i=h('input');i.type='search';i.placeholder=placeholder;i.setAttribute('aria-label',placeholder);i.addEventListener('input',()=>onInput(i.value));return i}
@@ -68,6 +70,9 @@ function catalogSearch(q){
  const test=text=>blank||Boolean(folded&&text&&words.every(w=>w==='xray'?/(?:^| )xray(?: |$)/.test(text):text.includes(w)));
  return {test,rank:item=>item.names.includes(folded)?0:test(item.title)?1:item.kind==='article'?3:2};
 }
+// A previous cached library may lack aliases during an offline upgrade.
+const searchAssist=globalThis.makeSearchAssist?.(globalThis.orthoSearchTerms?.entries||[],foldSearch)
+ || {exact:()=>new Set(),suggestions:()=>[]};
 const both=x=>[x.uk,x.en].join(' ');
 const scoreIndex=new Map(all.map(c=>[c.id,normalize([
  c.id,c.title,both(c.subtitle),...(library?.tools?.[c.id]||[])
@@ -88,6 +93,8 @@ function articleRow(a){
  return row(l(a.title),meta.join('  /  '),'#article/'+a.id,'ic_library');
 }
 function resource(key){
+ if(cxByKey.has(key))return cxLink(cxByKey.get(key));
+ if(key==='radiology')return row(radTitle(),t('Порівняння знимків і вимірювання','Compare and measure images'),'#radiology','ic_compare');
  const system=atlas.systems.find(s=>'atlas:'+s.id===key);
  if(system)return systemRow(system);
  const c=all.find(c=>c.id===key);
@@ -165,9 +172,27 @@ function searchView(m,id,label,filter){
   queries[id]=q;
   body.replaceChildren();
   const count=filter(body,q.trim());
+  if(q.trim()&&!count&&['home','library','calculators'].includes(id)){
+   const options=searchAssist.suggestions(q,key=>id==='home'||(id==='library')===key.startsWith('article:'));
+   if(options.length){
+    const bar=h('div',null,'search-suggestions');
+    const title=t('Можливо, ви мали на увазі','Did you mean');
+    bar.setAttribute('role','group');bar.setAttribute('aria-label',title);
+    append(bar,h('strong',title),...options.map(label=>button(label,()=>{
+     input.value=label;
+     input.dispatchEvent(new Event('input',{bubbles:true}));
+     input.focus({preventScroll:true});
+    })));
+    body.replaceChildren(bar);
+    status.textContent=title+' '+options.join(', ');
+    return;
+   }
+  }
   status.textContent=q.trim()?t('Знайдено — ','Results — ')+count:'';
  }
- append(m,searchField(input),status,body);refresh(input.value);
+ append(m,searchField(input),status,body);
+ if(id==='home')globalThis.OrthoVoice?.attach(input,lang,image('ic_voice'));
+ refresh(input.value);
 }
 // Gestures supplement real buttons. Leave screen edges to browser navigation,
 // reject multiple fingers and never intercept scrolling or pinch zoom.
@@ -205,6 +230,7 @@ function catalogEntry(kind,key,titles,index){
  return {kind,key,index,title:normalize(titles.join(' ')),names:[key,...titles].map(foldSearch)};
 }
 const directory=[
+ catalogEntry('atlas','radiology',['Рентґенологічний атлас','Radiographic atlas'],normalize('рентґенологічний рентген рентґенограма атлас знімки знимки Пулюївські КТ radiology radiographic atlas x-ray compare landmarks вимірювання кут Кобба Бауманна Белера Ґіссана калібрування механічна вісь measure measurements angle Cobb Baumann Böhler Bohler Gissane TAD MAD HKA')),
  ...all.map(c=>catalogEntry('score',c.id,[c.title],scoreIndex.get(c.id))),
  ...articles.map(a=>catalogEntry('article','article:'+a.id,[a.title.uk,a.title.en],articleIndex.get(a.id))),
  ...atlas.systems.map(s=>catalogEntry('atlas','atlas:'+s.id,[s.name],atlasIndex.get(s.id)))
@@ -222,7 +248,8 @@ let pins=knownList('pins',scoreIndex);
 const marks=new Map();
 const rawMarks=get('reading',[]);
 if(track&&Array.isArray(rawMarks))for(const mark of rawMarks){
- if(!Array.isArray(mark)||mark.length!==4)continue;
+ if(!Array.isArray(mark)||![4,5].includes(mark.length))continue;
+ if(mark.length===5&&(!Number.isInteger(mark[4])||mark[4]<-1||mark[4]>255))continue;
  const [id,index,ratio,y]=mark;
  if(articleIndex.has(id)&&Number.isInteger(index)&&index>=0&&index<256&&
    Number.isInteger(ratio)&&ratio>=0&&ratio<=1000&&Number.isInteger(y)&&y>0&&y<=1000000)
@@ -245,6 +272,13 @@ function visitResource(key){
  put('recent',recent);
 }
 let readingTimer=0;
+function resumeSection(blocks,index){
+ for(let i=index;i>=0;i--){
+  const section=blocks[i]?.dataset.resumePart;
+  if(section!==undefined)return Number(section);
+ }
+ return -1;
+}
 function recordPosition(){
  clearTimeout(readingTimer);
  const text=document.querySelector('article[data-guide]');
@@ -260,7 +294,7 @@ function recordPosition(){
   const rect=blocks[index].getBoundingClientRect();
   const ratio=Math.round(1000*Math.max(0,Math.min(1,(edge-rect.top)/Math.max(1,rect.height))));
   marks.delete(id);
-  marks.set(id,[id,index,ratio,Math.round(scrollY)]);
+  marks.set(id,[id,index,ratio,Math.round(scrollY),resumeSection(blocks,index)]);
  }
  put('reading',[...marks.values()]);
 }
@@ -268,12 +302,14 @@ function restoreReading(){
  const text=document.querySelector('article[data-guide]');
  const mark=text&&marks.get(text.dataset.guide);
  if(!mark||!track)return false;
- const node=text.children[mark[1]];
+ let node=text.children[mark[1]];
+ const shifted=mark.length===5&&mark[4]>=0&&(!node||resumeSection(text.children,mark[1])!==mark[4]);
+ if(shifted)node=text.querySelector('[data-resume-part="'+mark[4]+'"]');
  if(!node)return false;
  const edge=document.querySelector('.reader-tools').getBoundingClientRect().bottom+12;
  const rect=node.getBoundingClientRect();
- const y=scrollY+rect.top+rect.height*mark[2]/1000-edge;
- window.scrollTo(0,Math.max(0,mark[2]===0?Math.min(y,mark[3]):y));
+ const y=scrollY+rect.top+(shifted?0:rect.height*mark[2]/1000)-edge;
+ window.scrollTo(0,Math.max(0,!shifted&&mark[2]===0?Math.min(y,mark[3]):y));
  lastY=scrollY;travel=0;
  updateReader();
  return true;
@@ -290,9 +326,14 @@ function quickHome(body,shortcuts){
  const resume=track?[...marks.keys()].pop():null;
  if(resume){
   const guide=articles.find(a=>a.id===resume);
-  const link=row(t('Продовжити читання','Continue reading'),l(guide.title),'#article/'+resume,'ic_library');
+  const part=marks.get(resume)[4];
+  const section=guide.sections[part];
+  const detail=section?' · '+(part+1)+'/'+guide.sections.length+' · '+l(section.title):
+   part===guide.sections.length?' · '+t('Клінічний випадок','Clinical case'):
+   part===guide.sections.length+1?' · '+t('Першоджерела','References'):'';
+  const link=row(t('Продовжити читання','Continue reading'),l(guide.title)+detail,'#article/'+resume,'ic_library');
   link.classList.add('continue-guide');
-  body.append(link);
+  if(resumeFirst)body.prepend(link);else body.append(link);
  }
  if(pins.length){
   const quick=h('div',null,'pinned-tools links');
@@ -319,6 +360,77 @@ function quickHome(body,shortcuts){
   body.append(group);
  }
 }
+// The local list contains stable IDs only. Preserve every destination after upgrades.
+const homeTitles={
+ duty:['Чергування','On call'],radiology:['Рентґенологічний атлас','Radiographic atlas'],
+ notes:['Медична документація','Clinical documentation'],atlas:['Атлас класифікацій','Classification atlas'],
+ calculators:['Клінічні калькулятори','Clinical calculators'],library:['Статті','Articles']
+};
+const homeDefault=Object.keys(homeTitles);
+function knownModules(order){
+ return [...new Set([...(Array.isArray(order)?order.filter(key=>homeDefault.includes(key)):[]),...homeDefault])];
+}
+let homeOrder=knownModules(get('homeOrder',[]));
+let compactHome=get('compactHome',false)===true;
+let resumeFirst=get('resumeFirst',false)===true;
+let fixedPanels=get('fixedPanels',false)===true;
+function homeSettings(){
+ const box=h('section',null,'settings-card home-settings');
+ const details=h('details'),title=h('summary',t('Порядок розділів','Section order'));
+ const list=h('ol',null,'module-order');
+ const status=h('span',null,'sr-only');
+ status.setAttribute('role','status');
+ const reset=button(t('Відновити початковий порядок','Restore default order'),()=>{
+  homeOrder=homeDefault.slice();save();title.focus({preventScroll:true});
+ });
+ reset.className='order-reset';
+ function save(key,delta){
+  put('homeOrder',homeOrder);
+  draw();
+  if(key){
+   const row=list.querySelector('[data-module="'+key+'"]');
+   const choice=row.querySelector('[data-move="'+delta+'"]:enabled')||row.querySelector('button:enabled');
+   choice.focus({preventScroll:true});choice.scrollIntoView({block:'nearest'});
+  }
+  const saved=get('homeOrder',null);
+  status.className=Array.isArray(saved)&&saved.join()===homeOrder.join()?'sr-only':'muted';
+  status.textContent=status.className==='muted'?t('Зміни діють лише до закриття сторінки.',
+    'Changes apply only while this page is open.'):
+    key?t(...homeTitles[key])+' · '+(homeOrder.indexOf(key)+1)+' / '+homeOrder.length:
+    t('Початковий порядок відновлено','Default order restored');
+ }
+ function draw(){
+  list.replaceChildren();
+  homeOrder.forEach((key,i)=>{
+   const name=t(...homeTitles[key]),row=h('li');
+   row.dataset.module=key;
+   const move=delta=>{
+    const target=i+delta,dir=delta<0?t('Вище','Move up'):t('Нижче','Move down');
+    const b=iconButton(delta<0?'ic_up':'ic_down',dir+' · '+name,()=>{
+     if(target<0||target>=homeOrder.length)return;
+     homeOrder.splice(i,1);homeOrder.splice(target,0,key);save(key,delta);
+    });
+    b.dataset.move=delta;b.disabled=target<0||target>=homeOrder.length;
+    return b;
+   };
+   list.append(append(row,h('span',name),append(h('div',null,'order-arrows'),move(-1),move(1))));
+  });
+  reset.disabled=homeOrder.every((key,i)=>homeDefault[i]===key);
+ }
+ draw();
+ append(details,title,h('p',t('Під час активного огляду «Чергування» тимчасово стоїть першим.',
+  'On call moves to the top while an assessment is active.'),'muted'),list,reset,status);
+ function toggle(id,label,checked,onChange){
+  const field=h('input');field.type='checkbox';field.id=id;field.setAttribute('role','switch');field.checked=checked;
+  field.onchange=()=>{onChange(field.checked);put(id,field.checked)};
+  return append(h('label',null,'quick-switch'),h('span',label),field);
+ }
+ return append(box,h('h2',t('Головний екран','Home screen')),
+  toggle('compactHome',t('Лише назви розділів','Section titles only'),compactHome,v=>compactHome=v),
+  toggle('resumeFirst',t('Продовження читання під пошуком','Resume reading below search'),resumeFirst,v=>resumeFirst=v),
+  details);
+}
+
 function quickSettings(){
  const section=append(h('section',null,'settings-card quick-settings'),h('h2',t('Керування','Controls')));
  function option(name,title,value,apply,disabled=false){
@@ -330,6 +442,9 @@ function quickSettings(){
  }
  option('left-hand',t('Режим лівої руки','Left-handed mode'),leftHand,on=>{
   leftHand=on;put('left',on);applyHand();
+ });
+ option('fixedPanels',t('Панелі завжди видимі під час читання','Keep controls visible while reading'),fixedPanels,on=>{
+  fixedPanels=on;put('fixedPanels',on);resetDock(readingScroll);
  });
  option('feedback',t('Тактильний відгук','Haptic feedback'),feedback&&canPulse,on=>{
   feedback=on;put('feedback',on);if(on)pulse();
@@ -419,8 +534,53 @@ function systemRow(s){
  a.dataset.system=s.id;
  return a;
 }
+const radTitle=()=>t('Рентґенологічний атлас','Radiographic atlas');
+const radRow=()=>primaryRow(radTitle(),t('Порівняння знимків, позначення й вимірювання','Compare images, landmarks and measurements'),'#radiology','ic_compare');
+const radState={};
+let radViewer=null,radReturn=null,radOrigin='#home';
+function closeRadiology(){
+ if(!radViewer)return;
+ radViewer.destroy();radViewer=null;
+ document.documentElement.classList.remove('rad-lock');
+ document.removeEventListener('keydown',radKey);
+}
+function radKey(e){
+ if(e.key==='Escape'&&radViewer&&radViewer.back())e.preventDefault();
+}
+function radiology(m,id){
+ if(radState.id!==id){radState.compare='';radState.marks=false}
+ Object.assign(radState,{id,lang,font,theme:document.documentElement.dataset.theme,fullscreen:false});
+ const host=h('div');host.id='rad-host';m.append(host);
+ const shadow=host.attachShadow({mode:'open'}),root=h('div');
+ append(shadow,h('style',globalThis.orthoRadCSS),root);
+ shadow.addEventListener('click',e=>{
+  const a=e.target.closest('a');
+  if(a?.hash.startsWith('#article/'))radReturn={detail:a.hash,source:location.hash};
+ });
+ radViewer=OrthoRad.mount(root,{
+  state:radState,articles,normal:globalThis.orthoNormal,
+  src:f=>f.file?globalThis.orthoNormalImages[f.id]:globalThis.orthoStudies[f.id],
+  guide:slug=>'#article/'+slug,exit:()=>{location.hash=radOrigin},
+  route:next=>{
+   const hash='#radiology'+(next?'/'+next:'');
+   if(next&&location.hash.startsWith('#radiology/')){
+    history.replaceState(history.state,'',hash);radState.id=next;
+    radViewer.render();window.scrollTo(0,0);document.title=root.querySelector('h1').textContent+' · OrthoTrauma';
+   }else if(!next&&history.state?.fromRadiology)history.back();
+   else location.hash=hash;
+  },
+  full:()=>{
+   radState.fullscreen=!radState.fullscreen;
+   document.documentElement.classList.toggle('rad-lock',radState.fullscreen);
+   radViewer.size();
+  }
+ });
+ document.addEventListener('keydown',radKey);
+}
+
 function atlasList(m){
  sectionHeading(m,atlasTitle());
+ m.append(radRow());
  const input=searchBox(t('Назва або ділянка','Name or region'),refresh);
  input.autocomplete='off';input.value=queries.atlas;
  const status=h('strong');status.setAttribute('role','status');
@@ -885,20 +1045,65 @@ function procedures(m,id){
  sources(topic.sources);
 }
 
+const notesIndex=normalize(['документація документ шаблони огляду протокол операції направлення опис знимків виписка виписки призначення рекомендації clinical documentation templates examination procedure operation report orders referral discharge advice docx pdf',
+ ...(globalThis.OrthoTemplates||[]).flatMap(item=>[...item.title,...item.subtitle])].join(' '));
+function notesRow(){
+ return primaryRow(t('Медична документація','Clinical documentation'),
+  t('Огляд, протоколи, виписка й направлення','Examination, procedures, discharge and referral'),'#notes','ic_exam');
+}
+function learningRow(){
+ return primaryRow(t('Навчання','Learning'),t('Клінічні випадки, знимки й повторення','Clinical cases, images and review'),'#learning','ic_brain');
+}
+let lesson=null;
+function learning(m){
+ if(!globalThis.OrthoLearning||!globalThis.orthoTopics){
+  sectionHeading(m,t('Навчання','Learning'));
+  m.append(h('p',t('Оновіть сторінку, щоб відкрити навчальні матеріяли.','Reload to open the learning material.')));
+  return;
+ }
+ if(!lesson){
+  const container=h('div');
+  m.append(container);
+  const ui=OrthoLearning.mount(container,{lang,library,topics:globalThis.orthoTopics,
+   back:()=>backLink('',history.state?.orthoParent==='#library'?'#library':'#home'),
+   image:id=>globalThis.orthoStudies[id]});
+  lesson={container,ui};
+ }else{
+  m.append(lesson.container);
+  lesson.ui.update({lang});
+ }
+}
 function home(m){
  append(m,h('h1',t('Клінічний довідник','Clinical reference')),
   h('p',t('Ортопедія та травматологія','Orthopaedic & trauma surgery'),'muted'));
  searchView(m,'home',t('Шкала, стаття, класифікація, препарат або протокол','Score, article, classification, medicine or protocol'),(body,q)=>{
   if(q){
    const search=catalogSearch(q);
-   const hits=directory.concat(medIndex,procedureLinks).filter(item=>search.test(item.index)).sort((a,b)=>search.rank(a)-search.rank(b));
-   if(hits.length)append(body,h('h2',t('На пристрої','On device')+' · '+hits.length),
-    ...hits.map(item=>item.kind==="procedure"?procedureRow(item):item.key.startsWith("meds/")?medicationRow(item):pinRow(resource(item.key),item.key)));
+   const keys=searchAssist.exact(q);
+   const rank=item=>keys.has(item.key)?0:search.rank(item);
+   const hits=directory.concat(medIndex,procedureLinks).filter(item=>keys.has(item.key)||search.test(item.index)).sort((a,b)=>rank(a)-rank(b));
+   const term=foldSearch(q);
+   const dictionaryHit=/^(словник[иа]?|офлайн словники|glossary|(?:offline )?dictionar(?:y|ies))$/.test(term);
+   const directoryHit=dictionaryHit||/^(книжки|книги|бібліотека|статті й книжки|books|library|articles and books)$/.test(term);
+   const cxHit=directoryHit||cx.items.some(item=>search.test(cxIndex.get(item.id)))||cxTerms().some(term=>search.test(term.index));
+   const training=search.test('навчання навчальні картки повторення самоперевірка learning flashcards training self assessment');
+   const notesHit=search.test(notesIndex),count=hits.length+Number(notesHit)+Number(cxHit)+Number(training);
+   if(count){
+    const rows=hits.map(item=>item.kind==="procedure"?procedureRow(item):item.key.startsWith("meds/")?medicationRow(item):pinRow(resource(item.key),item.key));
+    // A hit inside an article or term must not pre-empt an exact clinical destination.
+    if(cxHit){
+     let at=0;
+     if(!directoryHit)while(at<hits.length&&rank(hits[at])===0)at++;
+     rows.splice(at,0,cxLaunch(directoryHit?'':q,dictionaryHit));
+    }
+    append(body,h('h2',t('На пристрої','On device')+' · '+count),
+     ...(training?[learningRow()]:[]),...(notesHit?[notesRow()]:[]),...rows);
+   }
    else body.append(h('p',t('Збігів немає. Спробуйте іншу назву або скорочення.',
      'No matches. Try a different term or abbreviation.'),'muted'));
-   return hits.length;
+   return count;
   }
-  const ongoing=session.region||session.affected||session.stage||session.exams.length||Object.keys(session.values).length;
+  const ongoing=caseActive();
   const launchGroup=(label,cls,...rows)=>{
    const heading=h('h2',label);
    heading.id=cls+'-title';
@@ -907,11 +1112,21 @@ function home(m){
    group.setAttribute('aria-labelledby',heading.id);
    append(body,heading,group);
   };
-  launchGroup(t('Клінічна практика','Clinical practice'),'launchers',
-   primaryRow(t('Чергування','On call'),ongoing?t('Продовжити огляд кінцівок','Continue limb assessment'):t('Невідкладні стани й огляд кінцівок','Emergencies and limb assessment'),'#duty','ic_heart'),
+  const modules=[
+   primaryRow(t('Чергування','On call'),ongoing?t('Продовжити поточний випадок','Resume current case'):t('Невідкладні стани й огляд кінцівок','Emergencies and limb assessment'),'#duty','ic_heart'),
+   radRow(),
+   notesRow(),
    primaryRow(atlasTitle(),t('Переломи в дорослих і дітей','Adult and paediatric fractures'),'#atlas','ic_atlas'),
    primaryRow(t('Клінічні калькулятори','Clinical calculators'),t('Шкали, індекси й розрахунки','Scores, indices and calculations'),'#calculators','nav_calc'),
-   primaryRow(t('Статті','Articles'),t('Техніка операцій і реабілітація','Surgical techniques and rehabilitation'),'#library','ic_library'));
+   primaryRow(t('Статті','Articles'),t('Техніка операцій і реабілітація','Surgical techniques and rehabilitation'),'#library','ic_library')];
+  const ordered=ongoing?knownModules(['duty',...homeOrder]):homeOrder;
+  const destinations=new Map(modules.map(a=>[a.hash.slice(1),a]));
+  if(compactHome)for(const [key,a] of destinations){
+   if(key!=='duty'||!ongoing)a.querySelector('small')?.remove();
+  }
+  launchGroup(t('Клінічна практика','Clinical practice'),'launchers',...ordered.map(k=>destinations.get(k)));
+  body.querySelector('.launchers').classList.toggle('compact-home',compactHome);
+  body.append(learningRow());
   if(medIndex.length)launchGroup(t('Протоколи й дози','Protocols and doses'),'home-medications',
    row(t('Медикаменти','Medications'),t('Дози, протоколи й розрахунки','Doses, protocols and calculations'),'#meds','nav_bottom_meds'),
    medicationRow(medIndex[0]),medicationRow(medIndex[1]));
@@ -928,14 +1143,20 @@ function home(m){
 }
 function articleList(m){
  sectionHeading(m,t('Статті','Articles'));
+ if(cx.items.length)m.append(cxLaunch());
+ m.append(learningRow());
  if(!articles.length){
   m.append(h('p',t('Бібліотека недоступна. Оновіть сторінку.','Library unavailable. Reload the page.'),'warning'));
   return;
  }
  searchView(m,'library',t('Знайти статтю','Find an article'),(body,q)=>{
   const search=catalogSearch(q);
-  const found=articles.filter(a=>search.test(articleIndex.get(a.id)));
-  if(q)found.sort((a,b)=>search.rank(byResource.get('article:'+a.id))-search.rank(byResource.get('article:'+b.id)));
+  const keys=searchAssist.exact(q);
+  const found=articles.filter(a=>keys.has('article:'+a.id)||search.test(articleIndex.get(a.id)));
+  if(q){
+   const rank=a=>keys.has('article:'+a.id)?0:search.rank(byResource.get('article:'+a.id));
+   found.sort((a,b)=>rank(a)-rank(b));
+  }
   if(found.length)append(body,h('h2',t('На пристрої','On device')+' · '+found.length),
    ...found.map(a=>pinRow(articleRow(a),'article:'+a.id)));
   else body.append(h('p',t('Нічого не знайдено','No matches'),'muted'));
@@ -1248,7 +1469,7 @@ function goToPart(heading,keepExpanded=false){
  const bar=document.querySelector('.reader-tools');
  // Direct jumps use the final inset. Arrow direction is independent of scroll gestures.
  const first=heading.tagName==='H1';
- if(readingScroll){
+ if(readingScroll&&!fixedPanels){
   bar.classList.add('reader-jump');
   document.body.classList.toggle('dock-away',!first&&!keepExpanded);
  }
@@ -1501,6 +1722,7 @@ function article(m,id,fromDuty=false){
  const studies=guideStudies(a);
  for(const [n,s] of a.sections.entries()){
   const heading=headings[n];
+  heading.dataset.resumePart=String(n);
   if(s.target==='operative'||s.target==='rehab'){
    heading.tabIndex=-1;
    heading.dataset.target=s.target;
@@ -1527,13 +1749,57 @@ function article(m,id,fromDuty=false){
   const linked=medCatalog.protocols.find(p=>p.id===protocol);
   if(linked)jumps.append(append(link('','#meds/p/'+protocol,'button'),image('nav_bottom_meds'),h('span',t(...linked.title))));
  }
- if(a.case)appendGuideCase(text,a);
- append(text,h('h2',t('Першоджерела','References')),
-  h('p',t('Переглянуто ','Reviewed ')+new Intl.DateTimeFormat(lang==='uk'?'uk-UA':'en-GB',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(a.reviewed)),'muted'));
- for(const s of a.sources)if(/^https:\/\//.test(s.url))text.append(append(h('p',null,'guide-source'),link(s.label,s.url)));
+ const more=cxReading(id);if(more)jumps.append(more);
+ if(a.case){
+  appendGuideCase(text,a);
+  text.lastElementChild.dataset.resumePart=String(a.sections.length);
+ }
+ const sourcesTitle=h('h2',t('Першоджерела','References'));
+ sourcesTitle.dataset.resumePart=String(a.sections.length+1);
+ const date=new Intl.DateTimeFormat(lang==='uk'?'uk-UA':'en-GB',{dateStyle:'medium',timeZone:'UTC'});
+ append(text,sourcesTitle,h('p',t('Статтю переглянуто ','Article reviewed ')+date.format(new Date(a.reviewed)),'muted'));
+ const review=globalThis.orthoReviews?.[a.id];
+ for(const s of a.sources)if(/^https:\/\//.test(s.url)){
+  const source=append(h('p',null,'guide-source'),link(s.label,s.url));
+  if(review?.url===s.url){
+   const stamp=h('time',date.format(new Date(review.date)));
+   stamp.dateTime=review.date;
+   source.append(append(h('span',null,'guide-review'),
+    append(h('strong'),t('Звірено з джерелом · ','Checked against source · '),stamp),
+    h('span',l(review.topic)),h('span',l(review.basis),'muted')));
+  }
+  text.append(source);
+ }
+ text.append(errorReport(a));
  for(const img of text.querySelectorAll('[data-image]'))img.dataset.guide=id;
  append(m,toolbar,text);
  toolbar.updatePart=readerControls(toolbar,text,a);
+}
+
+// Only a static catalogue slug may leave the page. No case, URL, search, text or attachments.
+function errorReport(article){
+ const address='drvasylshlemko@gmail.com';
+ const slug=article&&articles.includes(article)&&/^[a-z0-9-]+$/.test(article.id)?article.id:'';
+ const subject='OrthoTrauma · '+t('Помилка','Issue')+(slug?' · '+slug:'');
+ const draft='mailto:'+address+'?subject='+encodeURIComponent(subject);
+ return append(h('details',null,'error-report'),
+  h('summary',t('Повідомити про помилку','Report an error')),
+  h('p',t('Опишіть помилку без даних пацієнта. Лист відкриється в поштовій програмі. Надсилання підтверджуєте ви.',
+   'Describe the issue without patient information. A draft opens in your email app. You decide whether to send it.')),
+  link(t('Відкрити чернетку','Open email draft'),draft),
+  h('span',address,'muted'));
+}
+
+function changeLog(){
+ const items=h('ul');
+ for(const entry of globalThis.orthoChanges||[]){
+  items.append(h('li',entry.en.startsWith('The Android browser')?
+   t('Браузер відкриває drshlemko.com. Оновлення та повноекранний режим доступні біля перемикача мови.',
+    'Open drshlemko.com in the app. Reload and full screen are next to the language switch.'):l(entry)));
+ }
+ return append(h('details',null,'change-log'),
+  h('summary',t('Журнал змін','Change log')),
+  h('strong','OrthoTrauma Web 1.4.0'),items);
 }
 
 // Clinical entries remain in this tab's memory, never in hashes or storage.
@@ -1541,6 +1807,15 @@ const duty=library?.duty;
 const nv=duty?.nv;
 const emptySession=()=>({region:'',affected:'',side:'',stage:'',values:{},exams:[],review:0});
 let session=emptySession();
+const dutyPanel=createDutyPanel();
+function caseActive(){
+ return Boolean(dutyPanel.active()||session.region||session.affected||session.stage||session.exams.length||Object.keys(session.values).length);
+}
+function newDutyCase(){
+ if(caseActive()&&!confirm(t('Очистити огляди, таймери й позначки в усіх списках?','Clear exams, timers and all checklist marks?')))return;
+ session=emptySession();dutyPanel.reset();render();window.scrollTo(0,0);
+ $('nv-region')?.focus();
+}
 function primaryRow(title,description,url,icon){
  const a=row(title,description,url,icon);
  a.classList.add('primary-row');
@@ -1548,13 +1823,16 @@ function primaryRow(title,description,url,icon){
 }
 function dutyBack(){return backLink(t('Чергування','On call'),'#duty')}
 function onCall(m){
- sectionHeading(m,t('Чергування','On call'));
+ const reset=iconButton('ic_reload',t('Новий випадок','New case'),newDutyCase);
+ reset.id='duty-reset';reset.hidden=!caseActive();
+ sectionHeading(m,t('Чергування','On call'),'#home',reset);
  if(!duty||!nv){m.append(h('p',t('Перезавантажте довідник.','Reload the clinical reference.'),'warning'));return}
  const continuing=session.exams.length||Object.keys(session.values).length;
  const sub=continuing?t('Продовжити поточний випадок','Resume current case'):
   t('Огляд обох кінцівок і порівняння в динаміці','Bilateral findings and serial comparison');
  append(m,primaryRow(t('Нейроваскулярний огляд','Neurovascular exam'),sub,'#exam','ic_exam'),
   h('p',l(duty.caution),'urgent'));
+ dutyPanel.mount(m);
  const tools=duty.tools.map(id=>all.find(c=>c.id===id)).filter(Boolean);
  const guides=duty.articles.map(id=>articles.find(a=>a.id===id)).filter(Boolean);
  searchView(m,'duty',t('Знайти алгоритм або шкалу','Find a guide or score'),(body,q)=>{
@@ -1663,11 +1941,7 @@ function nvHistory(panel){
  panel.append(button(t('До наступного огляду','Go to next exam'),()=>{ $('nv-stage').focus() }));
 }
 function neuroExam(m){
- const clear=button(t('Новий випадок','New case'),()=>{
-  if((session.region||session.affected||session.stage||session.exams.length||Object.keys(session.values).length)&&
-    !confirm(t('Очистити всі огляди й почати новий випадок?','Clear all exams and start a new case?')))return;
-  session=emptySession();render();window.scrollTo(0,0);$('nv-region').focus();
- });
+ const clear=button(t('Новий випадок','New case'),newDutyCase);
  clear.id='nv-reset';
  const resetLabel=clear.textContent;
  clear.className='icon-action';clear.title=resetLabel;clear.setAttribute('aria-label',resetLabel);
@@ -1745,6 +2019,94 @@ function closeActions(){
  $('options').hidden=true;
  $('actions').setAttribute('aria-expanded','false');
 }
+// Only let the app choose a known public destination. The external page owns
+// its scroll position and history, and never receives a clinical route.
+function publicationURL(){
+ const url=new URL(location.hash==='#browser/library'?'p/blog-page.html':'',site);
+ url.searchParams.set('lang',lang);
+ if(matchMedia('(max-width:760px)').matches)url.searchParams.set('m','1');
+ return url.href;
+}
+function webReader(m){
+ const title=t('Браузер','Browser');
+ const target=publicationURL();
+ const open=link(t('Відкрити окремо','Open separately'),target,'button');
+ const status=append(h('div',null,'site-status'),h('h1',title),
+  h('p',navigator.onLine?t('Завантаження…','Loading…'):t('Для сайту потрібен інтернет.','Connect to the internet to view this site.')),
+  open,link(t('Статті офлайн','Offline articles'),'#library','button'));
+ append(m,status);
+ if(!navigator.onLine)return;
+ const frame=h('iframe');
+ frame.id='publications';
+ frame.title='drshlemko.com';
+ frame.referrerPolicy='no-referrer';
+ frame.setAttribute('sandbox','allow-forms allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads');
+ frame.allowFullscreen=true;
+ status.replaceWith(h('h1',title,'sr-only'));
+ frame.src=target;
+ m.append(frame);
+}
+function webActions(options){
+ const library=location.hash==='#browser/library';
+ const destination=library?'#browser':'#browser/library';
+ const switchPage=append(link('',destination),image(library?'nav_web':'ic_library'),
+  library?t('Сторінка публікацій','Publications'):t('Бібліотека','Library'));
+ const external=append(link('',publicationURL()),image('ic_external'),t('Відкрити окремо','Open separately'));
+ const directory=append(link('','#website'),image('ic_search'),t('Пошук і розділи','Search and sections'));
+ for(const a of [switchPage,external,directory])a.addEventListener('click',closeActions);
+ options.prepend(switchPage,external,directory);
+}
+const expandView=$('expand-view'), reloadSite=$('reload-site'),leaveView=$('leave-view');
+function syncView(){
+ const active=document.body.classList.contains('wide-view');
+ const label=active?t('Вийти з повноекранного режиму','Exit full screen'):t('На весь екран','Full screen');
+ expandView.replaceChildren(image(active?'ic_exit_fullscreen':'ic_fullscreen'));
+ expandView.title=label;
+ expandView.setAttribute('aria-label',label);
+ expandView.setAttribute('aria-pressed',String(active));
+ leaveView.replaceChildren(image('ic_exit_fullscreen'));
+ leaveView.title=label;
+ leaveView.setAttribute('aria-label',label);
+ const web=$('main').dataset.view==='browser';
+ document.body.classList.toggle('site-open',web);
+ reloadSite.hidden=!web;
+ reloadSite.title=t('Оновити сторінку','Reload page');
+ reloadSite.setAttribute('aria-label',reloadSite.title);
+ reloadSite.replaceChildren(image('ic_reload'));
+}
+function endView(){
+ document.body.classList.remove('wide-view','view-fallback');
+ if(document.fullscreenElement===document.documentElement)document.exitFullscreen().catch(()=>{});
+ syncView();
+}
+async function toggleView(){
+ closeActions();
+ if(document.body.classList.contains('wide-view'))return endView();
+ document.body.classList.add('wide-view');
+ syncView();
+ try{
+  if(!document.fullscreenEnabled)throw Error('Windowed mode');
+  await document.documentElement.requestFullscreen({navigationUI:'hide'});
+ }catch{
+  if(document.body.classList.contains('wide-view'))document.body.classList.add('view-fallback');
+ }
+}
+expandView.onclick=toggleView;
+leaveView.onclick=endView;
+document.addEventListener('fullscreenchange',()=>{
+ if(!document.fullscreenElement&&!document.body.classList.contains('view-fallback'))endView();
+});
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&document.body.classList.contains('wide-view')&&!document.querySelector('dialog[open]'))endView();
+});
+reloadSite.onclick=()=>{
+ const m=$('main');
+ if(m.dataset.view==='browser'){
+  m.replaceChildren();
+  webReader(m);
+ }
+};
+
 function actions(){
  const trigger=$('actions'), options=$('options');
  trigger.replaceChildren(image('ic_more'));
@@ -1767,6 +2129,7 @@ function actions(){
  };
  if(location.hash==='#settings')options.replaceChildren(change);
  else options.replaceChildren(change,settingsLink);
+ if($('main').dataset.view==='browser')webActions(options);
 }
 $('actions').onclick=()=>{
  if(!$('options').hidden)return closeActions();
@@ -1788,7 +2151,7 @@ function nav(page){
  n.setAttribute('aria-label',t('Навігація','Navigation'));
  for(const [id,uk,en,icon] of [
   ['home','Головна','Home','home'],
-  ['website','Браузер','Browser','web'],
+  ['browser','Браузер','Browser','web'],
   ['saved','Обране','Saved','saved'],
   ['meds','Медикаменти','Medications','meds'],
   ['calculators','Шкали й калькулятори','Scores and calculators','calc']
@@ -1819,8 +2182,257 @@ function topShortcut(){
   if(top.hidden!==hidden)top.hidden=hidden;
  }
 }
+// Only local metadata is searched. URLs and queries are never sent to a
+// third party while typing. An explicit click opens the published source.
+const cx=globalThis.orthoConnections||{items:[],sources:{}};
+const cxGuides=new Map(articles.map(a=>[a.id,a]));
+const cxKey=item=>'reference:'+item.id;
+const cxByKey=new Map(cx.items.map(item=>[cxKey(item),item]));
+const cxIndex=new Map(cx.items.map(item=>[item.id,normalize([
+ both(item),both(cx.sources[item.source]),item.source,item.printed,item.chapter,
+ ...item.guides.flatMap(id=>{
+  const g=cxGuides.get(id);
+  return g?[both(g.title),...g.keywords]:[];
+ })
+].join(' '))]));
+const cxState={q:'',filter:'all',expanded:null,managing:false};
+// The files ship with the app. An opt-in selects exactly one checked edition.
+const cxDictionaries=globalThis.orthoDictionaries||{packs:[],payloads:{}};
+const cxPacks=cxDictionaries.packs.map(spec=>({
+ spec,stamp:spec.version+':'+spec.sha256,key:'dictionary.'+spec.id,
+ saved:get('dictionary.'+spec.id,null),terms:[],error:'',busy:false
+}));
+const cxTerms=()=>cxPacks.flatMap(p=>p.terms);
+async function cxVerify(pack){
+ const {spec}=pack,raw=cxDictionaries.payloads[spec.id];
+ const bytes=new TextEncoder().encode(raw);
+ if(bytes.length!==spec.bytes)throw Error('size');
+ const hash=await crypto.subtle.digest('SHA-256',bytes);
+ if(Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')!==spec.sha256)throw Error('hash');
+ const data=JSON.parse(raw);
+ if(data.schema!==1||data.id!==spec.id||data.version!==spec.version||data.terms.length!==spec.count)throw Error('pack');
+ return data.terms.map((term,i)=>{
+  if(!term.guides.length||term.guides.some(k=>!cxGuides.has(k)))throw Error('guide');
+  const words=[term.uk,term.en,...term.aka];
+  return {...term,id:'word-'+spec.id+'-'+i,pack:spec,
+   exact:words.map(foldSearch),index:normalize(words.join(' '))};
+ });
+}
+function cxChanged(){
+ if(location.hash==='#connections')cxState.refresh?.();
+ else if((!location.hash||location.hash==='#home')&&queries.home){
+  $('main').querySelector('input[type=search]')?.dispatchEvent(new Event('input'));
+ }
+}
+async function cxUse(pack,action){
+ if(pack.busy)return;
+ pack.busy=true;pack.error='';
+ const disable=action==='disable',loading=action==='load';
+ let terms;
+ try{
+  terms=disable?[]:await cxVerify(pack);
+ }catch{pack.error='data'}
+ if(terms){
+  try{
+   if(!loading){
+    const key='ortho.'+pack.key;
+    if(get(pack.key,null)!==pack.saved)throw Error('changed');
+    if(disable)localStorage.removeItem(key);
+    else localStorage.setItem(key,JSON.stringify(pack.stamp));
+    pack.saved=disable?null:pack.stamp;
+   }
+   pack.terms=terms;
+  }catch{pack.error='storage'}
+ }
+ pack.busy=false;
+ if(!loading)cxChanged();
+}
+function cxManager(){
+ const panel=h('details',null,'cx-manager');
+ const active=cxPacks.filter(p=>p.terms.length).length;
+ const head=append(h('summary'),h('span',t('Офлайн-словники','Offline dictionaries')),
+  h('span',active+' / '+cxPacks.length,'cx-badge'),image('ic_chevron'));
+ panel.open=cxState.managing||cxPacks.some(p=>p.error);
+ panel.ontoggle=()=>{if(panel.isConnected)cxState.managing=panel.open};
+ append(panel,head,h('p',t('Словники входять до застосунку. Увімкніть потрібні для пошуку без мережі.',
+  'The dictionaries are included. Enable the ones you want to search offline.'),'muted'));
+ for(const pack of cxPacks){
+  const {spec}=pack,row=h('div',null,'cx-pack');
+  row.dataset.pack=spec.id;
+  const action=pack.terms.length?'disable':pack.saved?'update':'enable';
+  const labels={enable:t('Увімкнути','Enable'),update:t('Оновити','Update'),disable:t('Вимкнути','Disable')};
+  const info=h('div');
+  append(info,h('strong',l(spec)),h('small',spec.count+t(' термінів',' terms')+' · '+
+    spec.bytes.toLocaleString(lang==='uk'?'uk-UA':'en-GB')+t(' Б',' B')+' · v'+spec.version));
+  if(action==='update')info.append(h('small',t('Версія змінилась. Пошук у словнику призупинено.',
+   'Edition changed. Search in this dictionary is paused.')));
+  const controls=h('div',null,'cx-actions');
+  function choice(key,text,run){
+   const b=button(text,run);
+   b.dataset.action=key;b.disabled=pack.busy;
+   b.setAttribute('aria-label',text+' · '+l(spec));
+   return b;
+  }
+  async function commit(){
+   cxState.managing=true;
+   for(const b of controls.querySelectorAll('button'))b.disabled=true;
+   await cxUse(pack,action);
+   if(!panel.isConnected&&location.hash==='#connections'){
+    $('main').querySelector('[data-pack="'+spec.id+'"] button')?.focus({preventScroll:true});
+   }
+  }
+  const launch=choice(action,labels[action],()=>{
+   if(action!=='disable'){commit();return}
+   const cancel=choice('cancel',t('Скасувати','Cancel'),()=>{controls.replaceChildren(launch);launch.focus()});
+   controls.replaceChildren(h('span',t('Вилучити терміни з пошуку? Статті залишаться доступними.',
+    'Remove terms from search? Local guides will remain available.')),cancel,choice('confirm',labels.disable,commit));
+   cancel.focus();
+  });
+  append(row,info,append(controls,launch));
+  if(pack.error){
+   const alert=h('p',pack.error==='data'?t('Не вдалося перевірити словник. Відкрийте справну копію застосунку.',
+    'Verification failed. Open an intact copy of the app.'):t('Не вдалося зберегти вибір. Перевірте доступ до сховища й оновіть сторінку.',
+    'Could not save your choice. Check storage access and reload.'),'cx-pack-error');
+   alert.setAttribute('role','alert');row.append(alert);
+  }
+  panel.append(row);
+ }
+ return panel;
+}
+function cxTerm(term){
+ const detail=h('details',null,'cx-term');
+ const pair=append(h('span'),h('strong',l(term)),h('small',lang==='uk'?term.en:term.uk));
+ pair.lastChild.lang=lang==='uk'?'en':'uk';
+ append(detail,append(h('summary'),pair,image('ic_chevron')),
+  h('p',t('Пошукові слова — ','Search terms — ')+term.aka.join(' · '),'muted'),cxLocalLinks(term.guides));
+ detail.open=cxState.expanded===term.id;
+ detail.ontoggle=()=>{
+  if(!detail.isConnected)return;
+  if(detail.open)cxState.expanded=term.id;
+  else if(cxState.expanded===term.id)cxState.expanded=null;
+ };
+ return detail;
+}
+
+
+const cxTitle=()=>t('Статті й книжки','Articles and books');
+function cxLink(item,guide){
+ const edition=item.urls[lang]?lang:'uk';
+ const suffix=guide&&item.anchors?.[guide];
+ const href=item.urls[edition]+(suffix?'#'+edition+'-'+suffix:'');
+ const book=item.source!=='site';
+ const meta=book?[l(cx.sources[item.source])]:['drshlemko.com'];
+ if(item.chapter)meta.push(t('Розд. ','Ch. ')+item.chapter,t('с. ','p. ')+item.printed);
+ if(!item.urls.en)meta.push(t('Українською','In Ukrainian'));
+ else if(suffix)meta.push(t('До розділу','Open section'));
+ const a=row(l(item),meta.join(' · '),href,book?'ic_library':'nav_web');
+ a.dataset.ref=item.id;a.hreflang=edition;
+ a.classList.add('cx-link');
+ return a;
+}
+function cxLaunch(query='',dictionaries=false){
+ const a=primaryRow(cxTitle(),t('Теми, сторінки й офлайн-словники','Topics, pages and offline dictionaries'),'#connections','ic_library');
+ a.classList.add('cx-launch');
+ a.onclick=()=>{
+  cxState.parent=location.hash||'#home';
+  cxState.q=query;cxState.filter=dictionaries?'terms':'all';cxState.expanded=null;cxState.managing=dictionaries;
+ };
+ return a;
+}
+function cxReading(id){
+ const relevant=cx.items.filter(item=>item.guides.includes(id));
+ if(!relevant.length)return null;
+ const panel=h('details',null,'cx-more');
+ const head=h('summary');
+ append(head,h('span',t('Дотичні публікації й книжки','Related articles and books')),h('span',String(relevant.length),'cx-badge'),image('ic_chevron'));
+ append(panel,head,h('p',t('Для читання потрібен інтернет.','Reading requires internet access.'),'muted'));
+ for(const item of relevant)panel.append(cxLink(item,id));
+ return panel;
+}
+function cxLocalLinks(ids){
+ const box=h('div',null,'cx-local');
+ for(const id of ids){
+  const guide=cxGuides.get(id);
+  if(guide)box.append(append(link('','#article/'+id),image('ic_library'),h('span',l(guide.title))));
+ }
+ return box;
+}
+function cxCard(item){
+ const a=cxLink(item),pin=star(cxKey(item),l(item));
+ pin.classList.add('pin');
+ const card=append(h('div',null,'cx-card'),append(h('div',null,'cx-head'),a,pin));
+ const more=h('details',null,'cx-guides');
+ const text=t('У довіднику','In this app')+' · '+item.guides.length;
+ more.open=cxState.expanded===item.id;
+ append(more,h('summary',text),cxLocalLinks(item.guides));
+ more.ontoggle=()=>{
+  if(!more.isConnected)return;
+  if(more.open){
+   for(const sibling of $('main').querySelectorAll('.cx-guides[open]'))if(sibling!==more)sibling.open=false;
+   cxState.expanded=item.id;
+  }else if(cxState.expanded===item.id)cxState.expanded=null;
+ };
+ return append(card,more);
+}
+function connections(m){
+ const parent=history.state?.orthoParent;
+ if(['#website','#home','#library'].includes(parent))cxState.parent=parent;
+ sectionHeading(m,cxTitle(),cxState.parent||'#library');
+ const input=searchBox(t('Тема, термін, сторінка','Topic, term, page'),q=>{cxState.q=q;if(q.trim())cxState.managing=false;refresh()});
+ input.autocomplete='off';input.value=cxState.q;
+ const count=h('span',null,'cx-count');count.setAttribute('role','status');
+ const filters=h('div',null,'saved-filters cx-filters');
+ filters.setAttribute('role','group');filters.setAttribute('aria-label',t('Вид матеріялу','Resource type'));
+ const body=h('div',null,'cx-results');
+ const choices=[['all','Усі','All'],['site','Сайт','Website'],['books','Книжки','Books'],['terms','Словники','Dictionaries']];
+ for(const [key,uk,en] of choices){
+  const b=button(t(uk,en),()=>{cxState.filter=key;cxState.expanded=null;
+   cxState.managing=key==='terms'&&cxPacks.some(p=>!p.terms.length);
+   refresh()});
+  b.dataset.sourceFilter=key;filters.append(b);
+ }
+ const hint=h('span');
+ append(m,searchField(input),filters,append(h('div',null,'cx-info'),hint,count),body);
+ function refresh(){
+  const filter=cxState.filter,search=catalogSearch(input.value);
+  for(const b of filters.children)b.setAttribute('aria-pressed',String(b.dataset.sourceFilter===filter));
+  const matched=filter==='terms'?[]:cx.items.filter(item=>search.test(cxIndex.get(item.id))&&
+   (filter==='all'||(filter==='site')===(item.source==='site')));
+  const showTerms=filter==='all'||filter==='terms',exact=foldSearch(input.value);
+  const words=showTerms?cxTerms().filter(term=>search.test(term.index)):[];
+  const collator=new Intl.Collator(lang);
+  words.sort((a,b)=>Number(b.exact.includes(exact))-Number(a.exact.includes(exact))||collator.compare(l(a),l(b)));
+  body.replaceChildren();
+  if(filter==='terms')body.append(cxManager());
+  hint.textContent=filter==='terms'?t('Словники працюють без мережі.','Dictionaries work offline.'):
+   t('Для читання на сайті потрібен інтернет.','Online reading requires internet access.');
+  count.textContent=t('Знайдено · ','Found · ')+(matched.length+words.length);
+  function listWords(){
+   if(!words.length)return;
+   const label=append(h('h2',t('Терміни','Terms')),h('span',String(words.length),'cx-badge'));
+   append(body,label,append(h('div',null,'cx-group'),...words.map(cxTerm)));
+  }
+  if(exact)listWords();
+  for(const [key,name] of Object.entries(cx.sources)){
+   const group=matched.filter(item=>item.source===key);
+   if(!group.length)continue;
+   const title=append(h('h2',l(name)),h('span',String(group.length),'cx-badge'));
+   const list=h('div',null,'cx-group');
+   for(const item of group)list.append(cxCard(item));
+   append(body,title,list);
+  }
+  if(!exact)listWords();
+  if(filter==='terms'&&!cxTerms().length){
+   count.textContent=t('Доступно словників · ','Available dictionaries · ')+cxPacks.length;
+   return;
+  }
+  if(!matched.length&&!words.length)body.append(h('p',t('Збігів немає. Змініть запит або фільтр.','No results. Try a different search or filter.'),'muted'));
+ }
+ cxState.refresh=refresh;
+ refresh();
+}
 function website(m){
- sectionHeading(m,t('Браузер','Browser'));
+ sectionHeading(m,t('Пошук і розділи','Search and sections'),'#browser');
  const search=searchBox(t('Пошук на сайті','Search website'),v=>{queries.website=v;submit.disabled=!v.trim()});
  search.autocomplete='off';
  search.setAttribute('aria-label',t('Пошук на drshlemko.com','Search drshlemko.com'));
@@ -1836,7 +2448,7 @@ function website(m){
   const q=search.value.trim();
   if(q)window.open(site+'search?q='+encodeURIComponent(q),'_blank','noopener,noreferrer');
  };
- append(m,form,primaryRow(t('Усі публікації','All publications'),'drshlemko.com',site,'nav_web'));
+ append(m,form,cx.items.length?cxLaunch():null,primaryRow(t('Усі публікації','All publications'),'drshlemko.com',site,'nav_web'));
  for(const [id,uk,en,path,icon] of sections){
   const key='site:'+id, title=t(uk,en), pin=star(key,title);
   pin.classList.add('pin');
@@ -1851,6 +2463,7 @@ function toggle(key){saved=saved.includes(key)?saved.filter(x=>x!==key):[key,...
 // Keep the stored order even when viewing a subset of the bookmarks.
 let savedKind='all', removedBookmark=null;
 const bookmarkIndex=new Map(byResource);
+for(const [key,item] of cxByKey)bookmarkIndex.set(key,{kind:'web',key,index:cxIndex.get(item.id)});
 for(const [id,uk,en] of sections){
  const key='site:'+id;
  bookmarkIndex.set(key,{kind:'web',key,index:normalize(uk+' '+en+' drshlemko.com')});
@@ -1940,11 +2553,12 @@ function calculators(m){
  searchView(m,'calculators',t('Знайти шкалу','Find a score'),(body,q)=>{
   let n=0;
   const search=catalogSearch(q);
+  const keys=searchAssist.exact(q);
   const groups=q||!pins.length?catalog:[
    {name:{uk:'Закріплені інструменти',en:'Pinned tools'},items:pins.map(id=>all.find(c=>c.id===id))},
    ...catalog.map(g=>({...g,items:g.items.filter(c=>!pins.includes(c.id))}))];
   for(const g of groups){
-   const found=g.items.filter(c=>search.test(scoreIndex.get(c.id)));
+   const found=g.items.filter(c=>keys.has(c.id)||search.test(scoreIndex.get(c.id)));
    if(found.length)append(body,h('h2',l(g.name)),...found.map(toolRow));
    n+=found.length;
   }
@@ -1975,16 +2589,17 @@ function laboratoryInput(box,inp,i,units,set,update){
   const opt=h('option',text);opt.value=String(n);select.append(opt);
  });
  select.value=view.alternate?'1':'0';
- inp.inputMode=view.alternate&&units.wholeAlternate?'numeric':'decimal';
+ inp.inputMode=(view.alternate?units.wholeAlternate:units.base==='mm')?'numeric':'decimal';
  inp.value=view.raw;
  select.addEventListener('change',()=>{
   view.alternate=select.value==='1';
-  inp.inputMode=view.alternate&&units.wholeAlternate?'numeric':'decimal';
+  inp.inputMode=(view.alternate?units.wholeAlternate:units.base==='mm')?'numeric':'decimal';
   // Keep a pasted decimal exactly as entered when switching back. Changing
   // units alone must neither move a cutoff nor reinterpret an invalid value.
   const alternate=units.toAlternate(draft[i]);
   view.raw=view.alternate===view.enteredAlt||!Number.isFinite(alternate)
    ?view.entered:displayedLabValue(view.alternate?alternate:Number(draft[i].replace(',','.')));
+  if(units.base==='mm'&&lang==='uk'&&view.alternate!==view.enteredAlt)view.raw=view.raw.replace('.',',');
   inp.value=view.raw;
   update();
  });
@@ -1996,6 +2611,21 @@ function laboratoryInput(box,inp,i,units,set,update){
  });
  box.append(append(h('div',null,'unit'),inp,select));
 }
+function flapDimensions(rows){
+ const chart=h('div',null,'flap-dimensions');
+ const span=Math.max(...rows.map(item=>item.length));
+ chart.append(h('h3',t('Порівняння довжин','Relative lengths')));
+ for(const item of rows){
+  const fill=h('span');
+  fill.style.width=(100*item.length/span)+'%';
+  const rail=append(h('div',null,'flap-bar'),fill);
+  rail.setAttribute('aria-hidden','true');
+  chart.append(append(h('div'),h('div',item.label),h('b',item.value),rail));
+ }
+ chart.append(h('small',t('Смуги показують співвідношення розмірів. Для розмітки на шкірі скористайтеся лінійкою.',
+  'Bars show proportions only. Use a ruler for skin marking.')));
+ return chart;
+}
 function rustComparison(out,c,ready){
  const total=v=>v.slice(1).reduce((sum,value)=>sum+Number(value),0);
  if(baseline&&baseline[0]===draft[0]){
@@ -2004,7 +2634,7 @@ function rustComparison(out,c,ready){
   for(const name of [t('Кортикальний шар','Cortex'),t('Було','Before'),t('Зараз','Now')]){
    const th=h('th',name);th.scope='col';tr.append(th);
   }
-  append(table,h('caption',t('Динаміка RUST','RUST comparison')),append(h('thead'),tr));
+  append(table,h('caption',t('Динаміка '+c.title,c.title+' comparison')),append(h('thead'),tr));
   const body=h('tbody');
   function line(label,old,current){
    const th=h('th',label);th.scope='row';
@@ -2043,6 +2673,8 @@ const scoreSize=typeof ResizeObserver==='function'
 function calculator(m,id,fromDuty=false){
  const c=all.find(x=>x.id===id);
  if(!c){resetCalculator();calculators(m);return}
+ const unionScore=id==='rust'||id==='mrust';
+ const criteria=c.infection||id==='refracture';
  visitResource(id);
  if(active!==id)resetCalculator(c);
  const form=h('form',null,'score-form'),out=h('section',null,'result'),progress=h('progress',null,'progress'),status=h('span',null,'score-count');
@@ -2084,20 +2716,52 @@ function calculator(m,id,fromDuty=false){
  append(m,head,title,h('p',l(c.purpose),'purpose'));
  status.style.minWidth=(String(progress.max).length*2+2)+'ch';
  scoreSize?.observe(meter);
- m.append(append(h('details'),h('summary',t('Приклад розрахунку','Worked example')),h('p',l(c.example))));
+ m.append(append(h('details'),h('summary',criteria?t('Клінічний приклад','Clinical example'):t('Приклад розрахунку','Worked example')),h('p',l(c.example))));
+ if(c.assessment)out.classList.add('criteria-result');
+ const unknown=c.infection?button(t('Позначити незаповнені поля як невідомі','Mark unanswered fields as unknown'),()=>{
+  draft=draft.map(value=>value||'u');
+  update();
+  out.focus({preventScroll:true});out.scrollIntoView({block:'start'});
+ }):null;
+ if(unknown){
+  unknown.classList.add('mark-unknown');
+  out.classList.add('criteria-result');
+  m.append(unknown);
+ }
  let pendingMessage=null;
  function update(){
   const r=api.calculate(id,draft.slice(),lang);
+  if(c.infection){
+   const boxes=form.querySelectorAll('fieldset');
+   boxes.forEach((box,i)=>{
+    box.hidden=r.skipped[i];
+    for(const radio of box.querySelectorAll('input[type=radio]')){
+     radio.disabled=box.hidden;
+     radio.checked=draft[i]===radio.value;
+    }
+   });
+   unknown.hidden=!draft.some(Boolean)||draft.every(Boolean);
+   progress.max=c.fields.length-r.skipped.filter(Boolean).length;
+  }
   let n=0;
   r.valid.forEach((v,i)=>{
-   if(v&&!c.fields[i].optional&&draft[i]!=='')n++;
+   if(v&&!r.skipped?.[i]&&!c.fields[i].optional&&draft[i]!=='')n++;
    const el=controls[i];
-   if(!el)return;
-   const hint=feedback[i],f=c.fields[i],error=draft[i]!==''&&!v;
+   const issue=r.issues?.[i];
+   if(!el){
+    const hint=feedback[i];
+    if(hint){
+     hint.hidden=!issue;
+     if(hint.textContent!==(issue||''))hint.textContent=issue||'';
+    }
+    return;
+   }
+   const hint=feedback[i],f=c.fields[i],error=!!issue||(draft[i]!==''&&!v);
    const lines=[];
    if(error){
     el.setAttribute('aria-invalid','true');
-    if(f.units)lines.push(t('Перевірте число та одиниці вимірювання','Check the value and units'));
+    if(issue)lines.push(issue);
+    else if(f.units)lines.push(t('Перевірте число та одиниці вимірювання','Check the value and units'));
     else if(f.date)lines.push(t('Перевірте дату','Check the date'));
     else lines.push((f.whole?t('Ціле число','Whole number'):t('Допустимий діапазон','Allowed range'))+' · '+f.min+'–'+f.max);
    }else{
@@ -2113,24 +2777,45 @@ function calculator(m,id,fromDuty=false){
    hint.className=error?'warning':'muted';
    hint.hidden=!content;
   });
-  if(!status.textContent||progress.value!==n){
+  if(status.textContent!==n+' / '+progress.max){
    progress.value=n;
    status.textContent=n+' / '+progress.max;
   }
   const ready=r.complete&&Boolean(r.result);
-  const message=ready?null:n===progress.max?t('Перевірте введені значення','Check entered values'):t('Введіть дані','Enter data');
+  const message=ready?null:r.reason?r.reason:n===progress.max?t('Перевірте введені значення','Check entered values'):t('Введіть дані','Enter data');
   // Preserve the live region while typing an incomplete response. RUST also
   // displays the individual previous/current values before the total is ready.
-  if(!ready&&id!=='rust'&&message===pendingMessage)return;
+  if(!ready&&!unionScore&&!c.joint&&message===pendingMessage)return;
   pendingMessage=message;
   out.replaceChildren(h('h2',t('Результат','Result')));
   jump.disabled=!ready;out.classList.toggle('ready',ready);
   if(ready){
+   if(c.joint&&baseline&&baseline[0]===draft[0]){
+    const delta=api.jointChange(id,baseline.slice(),draft.slice(),lang);
+    if(delta)r.meaning+='\n'+delta;
+   }
    const result=h('strong',r.result);
    if(r.blocked)result.style.color='var(--danger)';
-   append(out,result,h('p',r.meaning),r.safety?h('p',r.safety,'warning'):null);
-  }else append(out,h('p',message,'muted'));
-  if(id==='rust')rustComparison(out,c,ready);
+   append(out,result,h('p',r.meaning),r.dimensions?flapDimensions(r.dimensions):null,r.safety?h('p',r.safety,'warning'):null);
+  }else append(out,h('p',message,r.reason?'warning':'muted'));
+  if(c.joint){
+   if(!ready&&baseline){
+    const before=api.calculate(id,baseline.slice(),lang).result;
+    append(out,h('p',t('Попереднє обстеження','Previous assessment')+' · '+before,'muted'));
+   }
+   if(ready){
+    const compare=button(baseline?t('Оновити основу','Update baseline'):t('Взяти за основу','Use as baseline'),()=>{
+     baseline=draft.slice();
+     draft=draft.map((v,i)=>i===0?v:'');
+     render();
+     document.querySelector('.score-form fieldset:nth-child(2) input')?.focus();
+    });
+    compare.classList.add('compare-joint');
+    append(out,h('p',t('Порівняння діє до зміни боку, виходу зі шкали або скидання.',
+     'Comparison clears on side change, exit or reset.'),'muted'),compare);
+   }
+  }
+  if(unionScore)rustComparison(out,c,ready);
   if(ready)out.append(scoreCopy(c,r));
  }
  c.fields.forEach((f,i)=>{
@@ -2138,14 +2823,37 @@ function calculator(m,id,fromDuty=false){
   const label=u?l(f.label).split(',')[0]:l(f.label);
   append(box,h('legend',label+(f.optional?' · '+t('необов’язково','optional'):'')),
    f.help?h('p',l(f.help),'muted'):null,f.response?h('p',l(f.response),'muted'):null);
+  if(c.joint&&i>0&&baseline)box.append(h('p',t('Було','Before')+' · '+baseline[i],'joint-prior'));
   function set(v){
-   draft[i]=v;
+   if(c.joint&&i===0&&draft[0]&&v!==draft[0]){
+    baseline=null;
+    draft.fill('',1);
+    for(const input of form.querySelectorAll('fieldset:not(:first-child) input')){
+     if(input.type==='radio')input.checked=false;
+     else input.value='';
+    }
+    for(const item of form.querySelectorAll('.joint-prior'))item.remove();
+   }
+   if(id==='flap'){
+    const changed=draft[i]!==v;
+    draft=api.flapEdit(draft,i,v);
+    if(changed&&i<2){
+     for(const input of form.querySelectorAll('input[name=f2]'))input.checked=false;
+     if(i===0){
+      controls[1].value='';
+      const units=displayUnits[1];
+      units.entered=units.raw='';
+      units.enteredAlt=units.alternate;
+     }
+    }
+   }else if(c.infection)draft=api.infectionEdit(id,draft,i,v);
+   else draft[i]=v;
    if(id==='mess'&&i===1){
     if(v==='0')draft[2]='0';
     else if(draft[2]==='0')draft[2]='';
     controls[2].value=draft[2];controls[2].disabled=v==='0';
    }
-   if(id==='rust'&&i===0){
+   if(unionScore&&i===0){
     baseline=null;
     for(let j=1;j<5;j++)draft[j]='';
     for(const input of form.querySelectorAll('input:checked:not([name="f0"])'))input.checked=false;
@@ -2154,12 +2862,19 @@ function calculator(m,id,fromDuty=false){
   }
   if(f.choices.length){
    const ch=h('div',null,'choices'+(f.choices.some(opt=>l(opt.name).length>14)?' stacked':''));
+   if(c.joint&&i>0)ch.classList.add('point-choice');
    for(const opt of f.choices){
     const r=h('input');r.type='radio';r.name='f'+i;r.value=opt.value;r.checked=draft[i]===opt.value;
     r.addEventListener('change',()=>set(r.value));
     append(ch,append(h('label'),r,h('span',l(opt.name))));
    }
    box.append(ch);
+   if(['triss','mrust','nuss'].includes(id)){
+    const hint=feedback[i]=h('p',null,'warning');
+    hint.id='score-field-feedback-'+i;
+    hint.hidden=true;hint.setAttribute('role','status');
+    box.setAttribute('aria-describedby',hint.id);box.append(hint);
+   }
   }else{
    const inp=h('input');controls[i]=inp;inp.type=f.date?'date':'text';
    inp.inputMode=f.whole?'numeric':'decimal';inp.value=draft[i];inp.placeholder=t('Введіть значення','Enter value');
@@ -2179,7 +2894,7 @@ function calculator(m,id,fromDuty=false){
   form.append(box);
  });
  append(m,form,out,h('h2',t('Застосування та обмеження','Use and limitations')),h('p',l(c.note)));
- const refs=append(h('details'),h('summary',t('Формула та першоджерела','Formula and references')),h('p',c.formula));
+ const refs=append(h('details'),h('summary',criteria?t('Критерії та першоджерела','Criteria and references'):t('Формула та першоджерела','Formula and references')),h('p',c.formula));
  for(const s of c.sources)append(refs,append(h('p'),link(s.label,s.url)));
  m.append(refs);
  update();
@@ -2237,15 +2952,15 @@ function settings(m){
   h('p','Dr. Vasyl Shlemko','version'),
   h('p',t('Лікар-ортопед-травматолог · розробник застосунку','Orthopaedic and Trauma Surgeon · App Developer'),'developer-role'),
   append(h('details',null,'app-version'),h('summary',t('Версія застосунку','App version')),
-   h('p','OrthoTrauma 1.3.0','version')),
+   h('p','OrthoTrauma 1.4.0','version')),
   append(h('details'),h('summary',t('Як встановити','Installation')),h('p',t('Встановлення: у меню браузера оберіть «Додати на головний екран» або «Встановити застосунок», якщо доступно.','Installation: choose Add to Home Screen or Install App in your browser menu, when available.'))),
   append(h('details'),h('summary',t('Зберігання даних','Data storage')),h('p',t('Налаштування й закладки зберігаються на пристрої. Браузер може кешувати застосунок, калькулятори та статті для роботи без мережі. Дані обчислень і порівняння RUST існують тільки в пам’яті відкритого модуля. Нейроваскулярні огляди зберігаються лише в пам’яті цієї вкладки до очищення або перезавантаження. Відповіді в атласі очищаються при виході з класифікації. Пошук на пристрої працює локально. Кнопка пошуку на drshlemko.com надсилає запит на сайт. Не вводьте ідентифікаційних даних пацієнтів. Зовнішні сайти мають власні політики.','Settings and bookmarks are stored on this device. The browser may cache the app, calculators and articles for offline use. Calculations and RUST comparisons stay in memory only while the tool is open. Neurovascular findings stay in memory in this tab until reset or reload. Atlas answers clear when you leave a classification. Local search runs on the device. Selecting Search drshlemko.com sends your query to the website. Do not enter patient identifiers. External sites have their own policies.'))),
-  append(link(t('Політика конфіденційності Android','Android privacy policy'),repo+'/blob/editorial/1.3-illustrated-guides/PRIVACY_POLICY.md','privacy-link'),image('ic_external')),
-  clear);
+  append(link(t('Політика конфіденційності Android','Android privacy policy'),repo+'/blob/v1.4.0/PRIVACY_POLICY.md','privacy-link'),image('ic_external')),
+  changeLog(),errorReport(),clear);
  append(m,
   append(card(),legend,choices),
   append(card(),append(h('h2'),t('Розмір тексту','Text size'),percent),scale,
-   h('p',t('Оцінка стану пацієнта','Patient assessment'),'text-preview'),reset),quickSettings(),about);
+   h('p',t('Оцінка стану пацієнта','Patient assessment'),'text-preview'),reset),quickSettings(),homeSettings(),about);
 }
 
 // Keep the document height independent of the dock. Small reversals are ignored.
@@ -2256,7 +2971,7 @@ function resetDock(enabled){
  document.body.classList.remove('dock-away');
 }
 function followScroll(){
- if(!readingScroll)return;
+ if(!readingScroll||fixedPanels)return;
  const y=Math.max(0,Math.min(scrollY,document.documentElement.scrollHeight-innerHeight));
  const delta=y-lastY;
  lastY=y;
@@ -2360,7 +3075,7 @@ document.addEventListener('click',e=>{
   }
   return;
  }
- if(medicPath(source)||articlePath(source)||['#home','#saved','#library','#calculators','#duty','#atlas'].includes(source)){
+ if(medicPath(source)||articlePath(source)||['#website','#connections','#home','#saved','#library','#calculators','#duty','#atlas'].includes(source)){
   pendingRoute={from:source,to:link.hash};
   if(medicPath(source)){
    history.replaceState({...history.state,rxY:scrollY},'');
@@ -2379,40 +3094,72 @@ document.addEventListener('click',e=>{
   relatedVisit={source,detail:link.hash,visit:captureVisit(source)};
   return;
  }
- if(!['#atlas','#calculators','#home','#saved','#library','#duty'].includes(source))return;
+ if(!['#atlas','#calculators','#home','#saved','#library','#duty','#connections'].includes(source))return;
  if(!/^#(?:duty\/)?(?:atlas|article|calc)\//.test(link.hash))return;
  returnTo={source,detail:link.hash,offset:scrollY};
 });
+let noteEditor=null;
+window.addEventListener('pageshow',event=>{
+ if(event.persisted&&location.hash==='#notes')render();
+});
 function render(){
+ if(radViewer&&document.documentElement.classList.contains('rad-measuring')&&
+    location.hash==='#radiology'+(radState.id?'/'+radState.id:'')){
+  applyHand();appearance();nav('home');
+  Object.assign(radState,{lang,font,theme:document.documentElement.dataset.theme});
+  $('language').textContent=lang==='uk'?'UA':'EN';
+  $('language').setAttribute('aria-label',t('Switch to English','Перемкнути українською'));
+  document.title=radTitle()+' · OrthoTrauma';
+  radViewer.render();return;
+ }
+ closeRadiology();
+ dutyPanel.tick();
  applyHand();appearance();
  const hash=location.hash.slice(1)||'home',m=$('main');
+ cxState.refresh=null;
  scoreSize?.disconnect();
  const fromDuty=hash.startsWith('duty/');
  const route=fromDuty?hash.slice(5):hash;
+ if(lesson&&route!=='learning'&&route!=='settings'){
+  lesson.ui.destroy();lesson=null;
+ }
+ noteEditor?.destroy();noteEditor=null;
+ document.body.classList.toggle('otn-open',route==='notes');
  m.querySelector('dialog[open]')?.close();
- globalThis.MedicationReader?.leave?.();
+ globalThis.MedicationReader?.leave?.(medicPath(location.hash));
  m.replaceChildren();
  if(route!=='settings'||!settingsVisit){
   if(!route.startsWith('calc/'))resetCalculator();
   if(route!=='atlas/'+branch?.id)branch=null;
  }
- const page=route.startsWith('procedure/')?'procedure':route.startsWith('meds/')?'meds':route.startsWith('atlas/')?'atlas':route.startsWith('calc/')?'calculators':route.startsWith('article/')?'library':route;
+ const page=route==='browser/library'?'browser':route.startsWith('radiology/')?'radiology':route.startsWith('procedure/')?'procedure':route.startsWith('meds/')?'meds':route.startsWith('atlas/')?'atlas':route.startsWith('calc/')?'calculators':route.startsWith('article/')?'library':route;
  m.dataset.view=route.startsWith('article/')?'reader':route.startsWith('calc/')?'tool':route.startsWith('atlas/')?'classification':page;
  if(page!=='saved'&&page!=='settings')removedBookmark=null;
- resetDock(m.dataset.view==='reader'||m.dataset.view==='tool'||rxDetail(location.hash));
- nav(fromDuty||['procedure','atlas','duty','exam','library'].includes(page)?'home':page);
+ resetDock(['home','library','connections','website','reader','tool'].includes(m.dataset.view)||rxDetail(location.hash));
+ syncView();
+ nav(['connections','website'].includes(page)?'browser':fromDuty||['radiology','procedure','atlas','duty','exam','library','learning'].includes(page)?'home':page);
  document.querySelector('.skip').textContent=t('До вмісту','Skip to content');
  $('language').textContent=lang==='uk'?'UA':'EN';
  $('language').setAttribute('aria-label',t('Switch to English','Перемкнути українською'));
  switch(page){
+  case 'learning':learning(m);break;
+  case 'notes':
+   noteEditor=OrthoNotes.mount(m,{lang,exit:()=>{
+    if(history.state?.orthoParent==='#home')history.back();
+    else location.replace('#home');
+   }});
+   break;
   case 'meds':MedicationReader.paint(m,lang,route.slice(5),()=>location.hash='home');break;
+  case 'radiology':radiology(m,route.split('/')[1]||'');break;
   case 'atlas':route.startsWith('atlas/')?atlasDetail(m,route.slice(6)):atlasList(m);break;
   case 'procedure':procedures(m,route.slice(10));break;
   case 'duty':onCall(m);break;
   case 'exam':neuroExam(m);break;
   case 'calculators':route.startsWith('calc/')?calculator(m,route.slice(5),fromDuty):calculators(m);break;
   case 'library':route.startsWith('article/')?article(m,route.slice(8),fromDuty):articleList(m);break;
+  case 'browser':webReader(m);break;
   case 'website':website(m);break;
+  case 'connections':connections(m);break;
   case 'saved':bookmarks(m);break;
   case 'settings':settings(m);break;
   default:home(m);
@@ -2439,12 +3186,16 @@ function render(){
  }else if(returnTo?.detail===location.hash){
   const back=m.querySelector('.toolbar .back-link');
   if(back && back.hash!==returnTo.source){
-   const title=returnTo.source==='#saved'?t('Обране','Saved'):t('Головна','Home');
+   const title=returnTo.source==='#connections'?cxTitle():returnTo.source==='#saved'?t('Обране','Saved'):t('Головна','Home');
    const origin=backLink(title,returnTo.source);
    back.replaceWith(origin);
   }
  }
- document.title=m.querySelector('h1').textContent+' · OrthoTrauma';
+ if(radReturn?.detail===location.hash){
+  const back=m.querySelector('.toolbar .back-link');
+  if(back)back.replaceWith(backLink(radTitle(),radReturn.source));
+ }
+ document.title=(page==='radiology'?$('rad-host').shadowRoot:m).querySelector('h1').textContent+' · OrthoTrauma';
  const foot=$('footer');
  foot.replaceChildren(h('span','Dr. Vasyl Shlemko'));
  if(page==='home'){
@@ -2454,13 +3205,20 @@ function render(){
  }
 }
 $('language').onclick=()=>{
+ const cxOpen=document.querySelector('.cx-more')?.open;
  const overview=document.querySelector('.guide-switch button:last-child')?.getAttribute('aria-pressed')==='true';
  const answerOpen=document.querySelector('.guide-case details')?.open;
  const kept=[...document.querySelectorAll('article :is(.pivot-item,.guide-evidence)')].map(e=>e.open);
  const old=Array.from(document.querySelectorAll('.reader-tools + article :is(h1,h2)'));
  const part=old.length?readingPart(old):0;
- lang=lang==='uk'?'en':'uk';put('lang',lang);render();
+ lang=lang==='uk'?'en':'uk';put('lang',lang);
+ if(requestedLang && location.protocol!=='file:'){
+  const url=new URL(location.href);url.searchParams.set('lang',lang);
+  history.replaceState(history.state,'',url);
+ }
+ render();
  const example=document.querySelector('.guide-case details');
+ if(cxOpen&&document.querySelector('.cx-more'))document.querySelector('.cx-more').open=true;
  if(overview)document.querySelector('.guide-switch button:last-child')?.click();
  if(answerOpen && example)example.open=true;
  document.querySelectorAll('article :is(.pivot-item,.guide-evidence)').forEach((e,i)=>{e.open=Boolean(kept[i])});
@@ -2474,6 +3232,14 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
 window.addEventListener('hashchange',event=>{
  recordPosition();
  const from=new URL(event.oldURL).hash||'#home',to=location.hash||'#home';
+ if(from==='#notes'&&to!=='#notes'&&noteEditor?.back()){
+  pendingRoute=null;
+  history.pushState({orthoParent:to},'','#notes');
+  return;
+ }
+ if(to==='#radiology'&&['#home','#atlas'].includes(from))radOrigin=from;
+ if(from==='#radiology'&&to.startsWith('#radiology/'))history.replaceState({...history.state,fromRadiology:true},'');
+ if(to!==radReturn?.detail&&to!=='#settings')radReturn=null;
  if(pendingRoute?.from===from&&pendingRoute.to===to){
   history.replaceState({...history.state,orthoParent:from},'');
  }
@@ -2506,7 +3272,7 @@ window.addEventListener('hashchange',event=>{
   else if(restoreMed)resumeVisit(restoreMed);
   else if(readerVisit)resumeVisit(readerVisit);
   else if(!restoreReading()){
-   window.scrollTo(0,offset);
+   window.scrollTo(0,to==='#radiology'&&from.startsWith('#radiology/')?radState.scroll||0:offset);
    lastY=scrollY;travel=0;
   }
   topShortcut();
@@ -2515,6 +3281,26 @@ window.addEventListener('hashchange',event=>{
 });
 document.querySelector('.skip').onclick=e=>{e.preventDefault();$('main').focus()};
 render();restoreReading();topShortcut();
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+const selectedPacks=cxPacks.filter(p=>p.saved===p.stamp);
+if(selectedPacks.length)Promise.all(selectedPacks.map(pack=>cxUse(pack,'load'))).then(cxChanged);
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(registration=>{
+  // Do not reload an active assessment or an unsaved note.
+  function pending(){
+   if(!registration.waiting||!navigator.serviceWorker.controller||$('web-update'))return;
+   const notice=h('div',null,'web-update');
+   notice.id='web-update';
+   notice.setAttribute('role','status');
+   append(notice,h('span',t('Оновлення готове. Збережіть роботу й закрийте всі вкладки OrthoTrauma.',
+    'Update ready. Save your work and close all OrthoTrauma tabs.')),
+    iconButton('ic_close',t('Закрити','Close'),()=>notice.remove()));
+   document.body.append(notice);
+  }
+  pending();
+  registration.addEventListener('updatefound',()=>{
+   registration.installing?.addEventListener('statechange',pending);
+  });
+ }).catch(()=>{});
+}
 
 
