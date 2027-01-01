@@ -1,0 +1,31 @@
+name: Inventory after 1.4.0
+on:
+  push:
+    branches: [dev/orthotrauma-next]
+    paths: ['.github/workflows/inventory140.yml']
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          r=repos/$GH_REPO
+          gh api --paginate "$r/releases?per_page=100" --jq '.[]|["REL",.id,.tag_name,.prerelease,.draft,([.assets[].name]|join(","))]|@tsv'
+          git for-each-ref --format='TAG %(refname:short) %(objectname)' refs/tags
+          git for-each-ref --format='BR %(refname:short) %(objectname)' refs/remotes/origin | while read -r _ b sha; do
+            if git merge-base --is-ancestor "$sha" v1.4.0; then echo "MERGED $b $sha"; else echo "OTHER $b $sha"; fi
+          done
+          gh api --paginate "$r/pulls?state=open&per_page=100" --jq '.[]|["PR",.head.ref,.base.ref]|@tsv'
+          gh api --paginate "$r/actions/artifacts?per_page=100" --jq '.artifacts[]|select(.expired==false)|["ART",.id,.name,.workflow_run.id,.workflow_run.head_branch,.size_in_bytes]|@tsv'
+          gh api "$r/actions/caches?per_page=100" --jq '.total_count'
