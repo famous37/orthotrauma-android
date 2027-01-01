@@ -1821,12 +1821,12 @@ globalThis.medCatalog={
     "Cefazolin allergy. Check for severe delayed β-lactam reactions. Avoid probenecid."
    ],
    "organ": [
-    "При ускладненій інфекції у дорослих поза діалізом за UCSF при CrCl 10–29 мл/хв вводять 2 г кожні 12 год, при <10 мл/хв — 1 г кожні 24 год. На межі 30 мл/хв узгодьте режим із клінічним фармацевтом. У дітей перегляньте лікування при CrCl <50 мл/хв/1,73 м². Кумуляція може спричинити судоми.",
-    "For complicated infection in adults off dialysis, UCSF recommends at CrCl 10–29 mL/min giving 2 g every 12 h and at <10 mL/min giving 1 g every 24 h. At the 30 mL/min boundary verify the regimen with pharmacy. In children review treatment at CrCl <50 mL/min/1.73 m². Accumulation may cause seizures."
+    "При ускладненій інфекції у дорослих поза діялізом за UCSF при CrCl 10–29 мл/хв вводять 2 г кожні 12 год, при <10 мл/хв — 1 г кожні 24 год. За CrCl >29 і ≤30 мл/хв не округлюйте значення, узгодьте режим із клінічним фармацевтом. У дітей перегляньте лікування при CrCl <50 мл/хв/1,73 м². Кумуляція може спричинити судоми.",
+    "For complicated infection in adults off dialysis, UCSF recommends at CrCl 10–29 mL/min giving 2 g every 12 h and at <10 mL/min giving 1 g every 24 h. At CrCl >29 and ≤30 mL/min do not round. Verify the regimen with pharmacy. In children review treatment at CrCl <50 mL/min/1.73 m². Accumulation may cause seizures."
    ],
    "watch": [
-    "При відкритому переломі введіть негайно. Перед операцією звірте час останньої дози, щоб уникнути дублювання.",
-    "Give promptly in an open fracture. Verify the last dose before surgery to avoid duplication."
+    "При відкритому переломі введіть негайно. Перед розрізом звірте час останньої дози. За значної крововтрати потребу в повторній дозі оцініть раніше. При порушенні функції нирок стандартний інтервал повторного введення не застосовуйте автоматично.",
+    "Give promptly in an open fracture. Confirm the last dose time before incision. Reassess earlier with major blood loss. Do not apply the routine redosing interval automatically in renal impairment."
    ],
    "forms": [
     "Внутрішньовенно. Для малої дози доберіть форму, що дозволяє точне відмірювання.",
@@ -1907,12 +1907,12 @@ globalThis.medCatalog={
      "age": "adult",
      "route": "IV",
      "for": [
-      "Відкритий перелом I–II · маса <120 кг",
-      "Type I–II open fracture · weight <120 kg"
+      "Профілактика після відкритого перелому I–II · маса <120 кг · McGovern",
+      "Prophylaxis after a type I–II open fracture · weight <120 kg · McGovern"
      ],
      "dose": [
-      "2 г негайно, далі кожні 8 год, усього 3 дози. За більшої маси дотримуйтеся локального протоколу травми.",
-      "2 g immediately, then every 8 h for 3 doses in total. For higher weights use the local trauma protocol."
+      "2 г негайно, далі кожні 8 год, усього 3 дози за протоколом McGovern. За порушення функції нирок звірте наступні введення окремо.",
+      "2 g immediately, then every 8 h for 3 doses in total per McGovern. In renal impairment verify subsequent doses separately."
      ],
      "ref": 1,
      "protocols": [
@@ -1930,8 +1930,8 @@ globalThis.medCatalog={
       "Type I–II open fracture without external contamination · from 3 months"
      ],
      "dose": [
-      "30 мг/кг кожні 8 год, до 2000 мг за раз. Протягом 24 год. Почніть негайно.",
-      "30 mg/kg every 8 h, up to 2000 mg per dose. For 24 h. Start immediately."
+      "30 мг/кг кожні 8 год, до 2000 мг за раз. Протягом 24 год. Почніть негайно. Перед розрізом звірте час першої дози за протоколом дитячої травми.",
+      "30 mg/kg every 8 h, up to 2000 mg per dose. For 24 h. Start immediately. Before incision, check the initial dose time against the paediatric trauma protocol."
      ],
      "ref": 2,
      "calc": {
@@ -1991,8 +1991,8 @@ globalThis.medCatalog={
       "Fixation · ≥1 month, postmenstrual age ≥44 weeks, weight <120 kg"
      ],
      "dose": [
-      "30 мг/кг, до 2000 мг, протягом 60 хв до розрізу. При тривалій операції повторіть через 4 год за нормальної функції нирок.",
-      "30 mg/kg up to 2000 mg within 60 min before incision. Redose after 4 h during prolonged surgery with normal renal function."
+      "30 мг/кг, до 2000 мг, протягом 60 хв до розрізу. При тривалій операції повторіть через 4 год за нормальної функції нирок. Інтервал відлічуйте від початку введення, а не від розрізу.",
+      "30 mg/kg up to 2000 mg within 60 min before incision. Redose after 4 h during prolonged surgery with normal renal function. Time from the start of administration, not incision."
      ],
      "ref": 3,
      "calc": {
@@ -2013,8 +2013,8 @@ globalThis.medCatalog={
       "Preoperative dose · neonates <44 weeks postmenstrual age"
      ],
      "dose": [
-      "30 мг/кг протягом 60 хв до розрізу. За потреби повторіть через 4 год з неонатологом. Лише після підтвердження зрілості й функції нирок.",
-      "30 mg/kg within 60 min before incision. If needed, redose at 4 h with neonatology. Confirm maturity and renal function first."
+      "30 мг/кг протягом 60 хв до розрізу. За потреби повторіть через 4 год з неонатологом. Лише після підтвердження зрілості й функції нирок. Інтервал відлічуйте від початку введення, а не від розрізу.",
+      "30 mg/kg within 60 min before incision. If needed, redose at 4 h with neonatology. Confirm maturity and renal function first. Time from the start of administration, not incision."
      ],
      "ref": 3,
      "manual": "single"
@@ -2174,8 +2174,8 @@ globalThis.medCatalog={
       "Monitor blood counts, renal function, liver tests and clearance of bacteraemia."
      ],
      "organ": [
-      "Для ускладненої інфекції поза діалізом за UCSF при CrCl 10–29 мл/хв застосовують 2 г в/в кожні 12 год, при CrCl <10 мл/хв — 1 г в/в кожні 24 год. За нестабільного кліренсу переглядайте режим щодня.",
-      "For complicated infection off dialysis at CrCl 10–29 mL/min UCSF uses 2 g IV every 12 h. At CrCl <10 mL/min use 1 g IV every 24 h. Review daily with unstable clearance."
+      "При ускладненій інфекції у дорослих поза діялізом за UCSF при CrCl 10–29 мл/хв вводять 2 г кожні 12 год, при <10 мл/хв — 1 г кожні 24 год. За CrCl >29 і ≤30 мл/хв не округлюйте значення, узгодьте режим із клінічним фармацевтом. У дітей перегляньте лікування при CrCl <50 мл/хв/1,73 м². Кумуляція може спричинити судоми.",
+      "For complicated infection in adults off dialysis, UCSF recommends at CrCl 10–29 mL/min giving 2 g every 12 h and at <10 mL/min giving 1 g every 24 h. At CrCl >29 and ≤30 mL/min do not round. Verify the regimen with pharmacy. In children review treatment at CrCl <50 mL/min/1.73 m². Accumulation may cause seizures."
      ]
     },
     "dair-acute": {
@@ -2183,6 +2183,13 @@ globalThis.medCatalog={
       "Початкове цільове лікування MSSA після DAIR.",
       "Initial targeted MSSA therapy after DAIR."
      ]
+    }
+   },
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Першу дозу після травми, профілактику перед розрізом і повторне введення під час операції звірено окремо від лікування інфекцій MSSA. Уточнено ниркові межі й вік дитини.",
+     "en": "Trauma, pre-incision and intraoperative doses checked separately from treatment of MSSA infections. Renal and paediatric age limits reviewed."
     }
    }
   },

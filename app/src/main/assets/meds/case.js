@@ -159,6 +159,14 @@ globalThis.RxCaseView=({active,save,M,t,L,f,E,add,btn,go,back,h1,h2,block,muted,
   const unknown=['unstable','dialysis','outside','invalid'].includes(r?.status)||
    (r?.status==='estimated'&&(!Number.isFinite(c)||c<0));
   if(!unknown&&r?.status!=='estimated')return null;
+  if(id==='cefazolin'){
+   if(unknown)return [
+    'Звірте наступні дози окремо за функцією нирок і методом діялізу. Стандартний час повторної профілактики може не підходити.',
+    'Verify subsequent doses separately by kidney function and dialysis modality. Routine prophylactic redosing times may not apply.'];
+   if(c<=30)return [
+    'CrCl ≤30 мл/хв. Не застосовуйте стандартну схему лікування ускладненої інфекції кожні 8 год. За CrCl >29 і ≤30 мл/хв уточніть межу з фармацевтом. Для профілактики окремо звірте час повторного введення.',
+    'CrCl ≤30 mL/min. Do not use the standard every 8 h schedule for complicated infection. At CrCl >29 and ≤30 mL/min clarify the boundary with pharmacy. Check prophylactic redosing separately.'];
+  }
   if(id==='duloxetine')return [
    'Для дулоксетину звірте ШКФ окремо. CrCl за Кокрофтом–Ґолтом не підставляйте замість ШКФ. При ШКФ <30 мл/хв уникайте застосування.',
    'Assess GFR separately for duloxetine. Do not substitute Cockcroft–Gault CrCl for GFR. Avoid use at GFR <30 mL/min.'];
@@ -214,8 +222,11 @@ globalThis.RxCaseView=({active,save,M,t,L,f,E,add,btn,go,back,h1,h2,block,muted,
   const ids=already?medicines.ids:[...medicines.ids,id];
   const issues=RxReview.check(ids,allergies.ids).filter(w=>w.ids.includes(id));
   const renalNotice=renalAlert(id,active.renal);
-  if(renalNotice)issues.push({kind:'renal',code:id+'-renal',ids:[id],
-   refs:[drugs.find(d=>d.id===id).refs[0]],text:renalNotice});
+  if(renalNotice){
+   const sources=drugs.find(d=>d.id===id).refs;
+   issues.push({kind:'renal',code:id+'-renal',ids:[id],
+   refs:id==='cefazolin'?[sources[11],sources[0]]:[sources[0]],text:renalNotice});
+  }
   if(id==='fondaparinux'&&active.renal?.status==='estimated'&&active.renal.clearance<30){
    issues.push({kind:'indication',code:'fondaparinux-clearance',ids:[id],refs:[drugs.find(d=>d.id===id).refs[0]],
     text:['За розрахованого у випадку CrCl <30 мл/хв ARIXTRA протипоказана для профілактики й лікування ВТЕ. Звірте альтернативу.',

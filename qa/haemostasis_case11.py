@@ -86,6 +86,8 @@ def test(browser, path, native, lang, width):
         visit(drug)
         alert(drug+'-renal')
         expect(q('.rx-dose-start + .rx-case-end + .rx-warn')).to_be_visible()
+    visit('cefazolin')
+    alert('cefazolin-renal')
     visit('fondaparinux')
     alert('fondaparinux-clearance')
     visit('morphine')
