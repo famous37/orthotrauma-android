@@ -2,7 +2,7 @@ name: OrthoTrauma compatibility 159
 on:
   push:
     branches: ['dev/orthotrauma-next']
-    paths: ['.github/workflows/compat159.yml', 'qa/emulator159.sh', 'qa/compat159.py']
+    paths: ['.github/workflows/compat159.yml', 'qa/emulator159.sh', 'qa/compat159.py', 'qa/webview159.sh']
 permissions:
   contents: read
   actions: read
@@ -14,8 +14,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [compat]
+        suite: [compat, legacy]
         api: ['29', '30', '37.0']
+        exclude:
+          - {suite: legacy, api: '37.0'}
     steps:
       - uses: actions/checkout@v6
         with:
