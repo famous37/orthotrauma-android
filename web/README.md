@@ -20,3 +20,24 @@ Choose a numbered caption to open its diagram, then use the label list to change
 Виберіть підпис із номером під схемою. У вікні перегляду можна перемикати орієнтири й збільшувати зображення. Відомості про авторів, ліцензію та зміни до клінічного зображення доступні в розділі **Джерело ілюстрації**.
 
 After assembly, run `node qa/landmarks.cjs` from the repository root to check the offline document in both languages. This test also runs as part of `node qa/interface.cjs`.
+
+## Web 1.4.0 verification
+
+[Published site](https://famous37.github.io/orthotrauma-android/) · [Pages deployment](https://github.com/famous37/orthotrauma-android/actions/runs/53183224916) · [Release build](https://github.com/famous37/orthotrauma-android/actions/runs/53183136262)
+
+The published Pages revision is `5c1d5f9874d4ccea271daacb29f159fe2cda4e4e`. The downloaded `OrthoTrauma-Web-1.4.0.zip` matched SHA-256 `21e2fb78445e12df7336d438e0905b004fc8f834b819bbd831040cc8668d2112`. Unzip the archive before opening the standalone HTML file.
+
+Checks used Chromium with emulated phone and tablet viewports and desktop layouts. Physical devices and other browser engines were outside this run.
+
+- On the public site, the Ukrainian phone profile (390 × 844) and English desktop profile (1366 × 850) opened the online library and the acute compartment syndrome article. The app controls stayed outside the website viewport. Full screen preserved the article scroll position. The installed shell opened offline after the initial online load.
+- The offline interface suite checked 88 routes in each of 12 language and display combinations, including portrait, landscape, tablet, desktop, dark, light and AMOLED modes.
+- All 35 calculation forms completed and reset in both languages. The tests compare the screen output with the shared Kotlin engine. The medication checks also exercised the dedicated heparin confirmation control.
+- The downloaded offline edition passed content and image checks, 10 quick actions per language and theme, and 274 interactive landmarks across 71 illustrations. The reading position was restored within one CSS pixel in the quick-action tests.
+- With native fullscreen disabled, seven layouts between 320 and 1440 CSS pixels passed checks for panel separation, exit controls and language persistence at 130% text size.
+
+To repeat the viewport checks with a local server on port 8000, use Python Playwright with Chromium and run these commands from the repository root. Set CHROMIUM to select an installed browser executable. The first test needs internet for drshlemko.com. The second replaces only the third-party frame with a fixture.
+
+```sh
+python3 qa/browser140.py http://localhost:8000 /tmp/ortho-screens
+python3 qa/browser140_fallback.py http://localhost:8000
+```
