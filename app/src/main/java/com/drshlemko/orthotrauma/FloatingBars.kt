@@ -402,7 +402,7 @@ internal fun FloatingDock(
     val gone by remember(progress) { derivedStateOf { progress.value == 0f } }
     BoxWithConstraints(
         Modifier.fillMaxWidth()
-            .panelShade(colors.background, atTop = false, progress = progress)
+            .then(if (page == "web") Modifier else Modifier.panelShade(colors.background, atTop = false, progress = progress))
             .windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.displayCutout)
                 .only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal))
             .padding(horizontal = 12.dp, vertical = OrthoUi.DockGap),

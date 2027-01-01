@@ -30,6 +30,7 @@ import android.view.MotionEvent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -303,7 +304,13 @@ private val sections=listOf(
  }
  var moreMenu by remember{mutableStateOf(false)}
  var canForward by remember{mutableStateOf(false)}
- val chrome=colors.surface.copy(alpha=if(dark)OrthoUi.DarkChromeAlpha else OrthoUi.LightChromeAlpha)
+ val webPage = page == "web"
+ val chrome = colors.surface.copy(alpha = when {
+  webPage && dark -> .81f
+  webPage -> .84f
+  dark -> OrthoUi.DarkChromeAlpha
+  else -> OrthoUi.LightChromeAlpha
+ })
  val activeTool = directTool.takeIf { page == "calculators" }
  LaunchedEffect(page, article?.key, activeTool) {
   if(page=="reading") article?.let { access.visit(it.key) }
@@ -313,16 +320,21 @@ private val sections=listOf(
  }
  val readingLayout = page == "reading" || activeTool != null ||
      (page == "meds" && medsNavigation.detail)
- var dockVisible by remember(page, immersive, activeTool) { mutableStateOf(true) }
+ // The same WebView callbacks survive entering and leaving immersive mode.
+ var dockVisible by remember(page, activeTool) { mutableStateOf(true) }
  val canCollapse = !access.fixedPanels && readingLayout
  val barMode = barMode(immersive, canCollapse, dockVisible, moreMenu || findInPage)
  // A directory must never depend on the last frame of a disposed reader animation.
  // Keep this state independent of page-scoped bar and gesture state.
  val pinnedBars: State<Float> = remember { mutableFloatStateOf(1f) }
- val bars: State<Float> = if (canCollapse && !immersive) {
+ val showWebControls = !immersive && (access.fixedPanels || dockVisible || moreMenu ||
+     findInPage || editAddress || showGestures || externalLink != null || browserError != null)
+ val bars: State<Float> = if (webPage) {
+  key(page) { rememberBarPosition(showWebControls) }
+ } else if (canCollapse && !immersive) {
   key(page, activeTool) { rememberBarPosition(barMode != BarMode.READING) }
  } else pinnedBars
- val brandVisible by remember(bars, canCollapse){derivedStateOf{!canCollapse || bars.value > 0f}}
+ val brandVisible by remember(bars){derivedStateOf{bars.value > 0f}}
  var saved by remember{mutableStateOf(decodeSaved(prefs.getString("web_bookmarks",null)))}
  var history by remember{mutableStateOf(decodeSaved(prefs.getString("web_history",null)))}
  var clearHistoryDialog by rememberSaveable{mutableStateOf(false)}
@@ -523,7 +535,7 @@ private val sections=listOf(
   when {
    customView != null -> { val cb=customCallback;customCallback=null;customView=null;cb?.onCustomViewHidden() }
    page == "web" && findInPage -> { keyboard?.hide(); findInPage = false }
-   full -> full = false
+   full -> { dockVisible = true; full = false }
    page == "web" && web?.canGoBack() == true -> historyStep(-1)
    page == "web" -> page = webOrigin
    page == "settings" -> page = settingsOrigin
@@ -632,8 +644,8 @@ private val sections=listOf(
   AlertDialog(
    onDismissRequest={showGestures=false},
    title={Text(t("Жести у браузері","Browser gestures"))},
-   text={Text(t("На початку сторінки потягніть її верхню частину донизу й відпустіть, коли з’явиться стрілка оновлення. Проведіть по назві OrthoTrauma вправо, щоб повернутися, або вліво, щоб перейти вперед. Для зміни масштабу зведіть або розведіть два пальці на сторінці.",
-    "At the top of a page, pull down from the upper part and release when the reload arrow appears. Swipe the OrthoTrauma title right to go back or left to go forward. Pinch or spread two fingers on the page to zoom."))},
+   text={Text(t("Гортайте донизу, щоб сховати панелі, або вгору, щоб їх повернути. На початку сторінки потягніть донизу й відпустіть, щоб оновити її. Проведіть по логотипу вправо, щоб повернутися, або вліво, щоб перейти вперед. Масштаб змінюйте двома пальцями. Щоб вийти з повноекранного режиму, скористайтеся системною дією «Назад».",
+    "Scroll down to hide the controls and up to show them. Pull down at the top to refresh. Swipe the logo right to go back or left to go forward. Pinch to zoom. Use system Back to leave full screen."))},
    confirmButton={TextButton(onClick={showGestures=false}){Text(t("Зрозуміло","Got it"))}}
   )
  }
@@ -676,21 +688,21 @@ private val sections=listOf(
   containerColor=Color.Transparent,
   contentWindowInsets=WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal),
   topBar={
-   if(!immersive) key(page, canCollapse, activeTool) {
+   if(!immersive || webPage) key(page, canCollapse, activeTool) {
     Box(Modifier.fillMaxWidth()
-      .panelShade(bg,atTop=true,progress=bars)) {
-     val webPage=page=="web"
+      .then(if(webPage) Modifier else Modifier.panelShade(bg,atTop=true,progress=bars))) {
      val favoritePage=saved.any{it.url==currentUrl}
      val bookmarkIcon=if(favoritePage) R.drawable.ic_bookmark_on else R.drawable.ic_bookmark
-     val bookmarkLabel=if(favoritePage)t("Видалити закладку","Remove bookmark") else t("Додати закладку","Add bookmark")
+     val bookmarkLabel=if(favoritePage)t("Вилучити закладку","Remove bookmark") else t("Додати закладку","Add bookmark")
      BoxWithConstraints(Modifier.fillMaxWidth().windowInsetsPadding(topInsets)
-       .padding(horizontal=OrthoUi.ScreenPadding,vertical=OrthoUi.HeaderGap),contentAlignment=Alignment.Center) {
+       .padding(horizontal=if(webPage) 8.dp else OrthoUi.ScreenPadding,vertical=OrthoUi.HeaderGap),contentAlignment=Alignment.Center) {
      val room=maxWidth
      val fontScale=LocalDensity.current.fontScale
-     val showBack=(webPage || page=="learning") && room>=204.dp
-     val showPin=webPage && room>=252.dp
-     val brandSpace=room-104.dp-(if(showBack)48.dp else 0.dp)-(if(showPin)48.dp else 0.dp)
-     val iconOnly=brandSpace < (58 + 100 * fontScale.coerceAtLeast(1f)).dp
+     val layout = if (webPage) browserToolbar(room, fontScale) else null
+     val showBack = layout?.back ?: (page=="learning" && room>=204.dp)
+     val showPin = layout?.pin == true
+     val brandSpace=room-104.dp-(if(showBack)48.dp else 0.dp)
+     val iconOnly=if(layout!=null) !layout.title else brandSpace < (58 + 100 * fontScale.coerceAtLeast(1f)).dp
      Box(Modifier.widthIn(max=OrthoUi.ContentWidth - OrthoUi.ScreenPadding * 2).fillMaxWidth()
        .height(OrthoUi.TouchTarget),contentAlignment=Alignment.CenterEnd) {
      val findView = web
@@ -698,14 +710,16 @@ private val sections=listOf(
       BrowserFindBar(findView,lang){findInPage=false}
      } else if(brandVisible) {
      HandedRow(Modifier.fillMaxWidth().graphicsLayer {
-       compositingStrategy=androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha
+       if (!webPage) compositingStrategy=androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha
        alpha=bars.value
        translationY=(bars.value-1f)*(size.height+16.dp.toPx()+statusHeight.toPx())
      }) {
       Box(Modifier.weight(1f),contentAlignment=if(access.left)Alignment.CenterEnd else Alignment.CenterStart) {
-       FloatingPanel(chrome) {
+       if (!webPage || showBack) FloatingPanel(chrome) {
         val gesture=if(webPage)Modifier.historySwipe(::historyStep) else Modifier.clickable { goHome() }
-        Row(gesture.height(48.dp).padding(start=5.dp,end=if(iconOnly)5.dp else 14.dp),verticalAlignment=Alignment.CenterVertically,
+        Row(gesture.height(48.dp), verticalAlignment=Alignment.CenterVertically) {
+        if(webPage) OrthoBack(lang, ::back, embedded=true)
+        if(layout?.logo != false) Row(Modifier.padding(start=5.dp,end=if(iconOnly)5.dp else 14.dp),verticalAlignment=Alignment.CenterVertically,
           horizontalArrangement=Arrangement.spacedBy(6.dp)) {
          Image(painterResource(R.drawable.brand_tree),if(iconOnly)"OrthoTrauma" else null,Modifier.size(if(!iconOnly && room<332.dp)32.dp else OrthoUi.BrandSize)
           .clip(RoundedCornerShape(50)).background(OrthoUi.DayBackground))
@@ -713,11 +727,13 @@ private val sections=listOf(
           style=typography.titleMedium,fontSize=if(room<350.dp)15.sp else 17.sp,
           fontWeight=FontWeight.SemiBold,letterSpacing=(-.3).sp)
         }
+        }
        }
       }
-      Spacer(Modifier.width(8.dp))
+      if(!webPage || showBack) Spacer(Modifier.width(8.dp))
       FloatingPanel(chrome) {
-       Row(verticalAlignment=Alignment.CenterVertically) {
+       Row(if(webPage && room<192.dp) Modifier.horizontalScroll(rememberScrollState()) else Modifier,
+          verticalAlignment=Alignment.CenterVertically) {
         TextButton(onClick={pulse();mode=if(lang=="uk")"en" else "uk";prefs.edit { putString("language",mode) }},
           contentPadding=PaddingValues(0.dp),modifier=Modifier.size(48.dp)
            .semantics{contentDescription=if(lang=="uk")"Switch to English" else "Перемкнути українською"}) {
@@ -727,7 +743,17 @@ private val sections=listOf(
          // Use the same handler as the system gesture so a review closes before the module.
          val dispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
          OrthoBack(lang, { dispatcher?.onBackPressed() ?: back() }, embedded = true)
-        } else if(showBack)OrthoBack(lang, ::back, embedded = true)
+        }
+        if(webPage) {
+         if(progress<100 && web!=null) {
+          ChromeIcon(R.drawable.ic_close,t("Зупинити завантаження","Stop loading")) {
+           pulse();web?.stopLoading();progress=100;dockVisible=true
+          }
+         } else ChromeIcon(R.drawable.ic_reload,t("Оновити","Reload")) { pulse();retryPage() }
+         ChromeIcon(R.drawable.ic_fullscreen,t("На весь екран","Full screen")) {
+          pulse();keyboard?.hide();full=true
+         }
+        }
         if(showPin)ChromeIcon(bookmarkIcon,bookmarkLabel,tint=if(favoritePage)accent else colors.onSurface){bookmark()}
         Box {
          ChromeIcon(R.drawable.ic_more,t("Дії","Actions")){moreMenu=true}
@@ -743,14 +769,7 @@ private val sections=listOf(
             leadingIcon={OrthoIcon(R.drawable.ic_history,null)},onClick={moreMenu=false;page="history"})
            if(!showBack)DropdownMenuItem(text={Text(t("Назад","Back"))},leadingIcon={OrthoIcon(R.drawable.ic_back,null)},onClick={moreMenu=false;back()})
            if(!showPin)DropdownMenuItem(text={Text(bookmarkLabel)},leadingIcon={OrthoIcon(bookmarkIcon,null)},onClick={moreMenu=false;bookmark()})
-           DropdownMenuItem(text={Text(t("На весь екран","Full screen"))},leadingIcon={OrthoIcon(R.drawable.ic_fullscreen,null)},onClick={moreMenu=false;full=true})
            if(canForward)DropdownMenuItem(text={Text(t("Вперед","Forward"))},leadingIcon={OrthoIcon(R.drawable.ic_forward,null)},onClick={moreMenu=false;historyStep(1)})
-           if(progress<100 && web!=null) {
-            DropdownMenuItem(text={Text(t("Зупинити завантаження","Stop loading"))},leadingIcon={OrthoIcon(R.drawable.ic_close,null)},
-              onClick={moreMenu=false;web?.stopLoading();progress=100;dockVisible=true})
-           } else {
-            DropdownMenuItem(text={Text(t("Оновити","Reload"))},leadingIcon={OrthoIcon(R.drawable.ic_reload,null)},onClick=::retryPage)
-           }
            DropdownMenuItem(text={Text(t("Знайти на сторінці","Find in page"))},leadingIcon={OrthoIcon(R.drawable.ic_search,null)},
              enabled=web!=null && browserError==null,onClick={moreMenu=false;dockVisible=true;findInPage=true})
            DropdownMenuItem(text={Text(t("Скопіювати посилання","Copy link"))},leadingIcon={OrthoIcon(R.drawable.ic_copy,null)},
@@ -786,7 +805,7 @@ private val sections=listOf(
    }
   },
   bottomBar={
-   if(!immersive) key(canCollapse) {
+   if(!immersive || webPage) key(canCollapse) {
     val currentList=topList.value
     // Keep the five tab targets still under a moving finger. Resize only after
     // the list settles, and keep the threshold independent of item heights.
