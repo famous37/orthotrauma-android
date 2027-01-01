@@ -60,26 +60,41 @@ def read(path):
 def manifest(path, merged=False):
     doc = ET.parse(path).getroot()
     require(doc.tag == 'manifest', f'Expected text AndroidManifest.xml at {path}')
+    expected = PERMISSIONS
+    declarations = list(doc.iter('permission'))
+    if merged:
+        # AndroidX Core adds this app-scoped signature permission on merge.
+        package = doc.get('package')
+        require(package in {'com.drshlemko.orthotrauma', 'com.drshlemko.orthotrauma.internal'},
+                f'Unexpected package in {path}: {package}')
+        private = package + '.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+        require(len(declarations) == 1 and declarations[0] in doc and len(declarations[0]) == 0 and
+                declarations[0].attrib == {ANDROID+'name': private, ANDROID+'protectionLevel': 'signature'},
+                f'Review AndroidX signature permission in {path}')
+        expected = PERMISSIONS | {private}
+    else:
+        require(not declarations, f'Review source permission declarations in {path}')
     nodes = [node for node in doc.iter() if node.tag.startswith('uses-permission')]
     names = [node.get(ANDROID+'name') for node in nodes]
-    require(len(names) == len(PERMISSIONS) and set(names) == PERMISSIONS,
+    require(len(names) == len(expected) and set(names) == expected,
             f'Review permissions in {path}: {names}')
     for node in nodes:
-        require(node.tag == 'uses-permission' and set(node.attrib) == {ANDROID+'name'},
+        require(node in doc and node.tag == 'uses-permission' and len(node) == 0 and
+                set(node.attrib) == {ANDROID+'name'},
                 f'Review permission qualifiers in {path}: {node.attrib}')
+    require(len(doc.findall('application')) == 1, f'Expected one application in {path}')
     app = doc.find('application')
-    for field in ['allowBackup', 'usesCleartextTraffic']:
+    for field in ['allowBackup', 'fullBackupContent', 'usesCleartextTraffic']:
         require(app.get(ANDROID+field) == 'false', f'{field} in {path}')
+    require(app.get(ANDROID+'dataExtractionRules') == '@xml/data_extraction_rules', f'Review backup policy in {path}')
     if merged:
-        print('PASS merged manifest permission list and backup/cleartext flags')
+        print('PASS merged manifest, 2 platform permissions, AndroidX signature permission and backup/cleartext flags')
         return
     components = [(e.tag, e.get(ANDROID+'name'), e.get(ANDROID+'exported')) for e in app
                   if e.tag in ('activity', 'activity-alias', 'provider', 'receiver', 'service')]
     require(sorted(components) == [('activity', '.MainActivity', 'true'),
                                    ('receiver', '.DutyAlarmReceiver', 'false'),
                                    ('receiver', '.QuickWidget', 'false')], f'Review components: {components}')
-    require(app.get(ANDROID+'fullBackupContent') == 'false' and
-            app.get(ANDROID+'dataExtractionRules') == '@xml/data_extraction_rules', 'Review backup policy')
     rules = ET.parse(RES/'xml/data_extraction_rules.xml').getroot()
     for target in ('cloud-backup', 'device-transfer'):
         excluded = {x.get('domain') for x in rules.find(target) if x.tag == 'exclude' and x.get('path') == '.'}

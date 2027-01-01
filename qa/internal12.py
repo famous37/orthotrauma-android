@@ -4,6 +4,7 @@ Optional input is a Gradle merged manifest in XML, never a signed package.
 """
 from pathlib import Path
 from xml.etree import ElementTree as ET
+from collections import Counter
 import argparse
 import re
 
@@ -13,6 +14,7 @@ CODE = SRC/'java/com/drshlemko/orthotrauma'
 NS = '{http://schemas.android.com/apk/res/android}'
 INTERNAL = ('com.drshlemko.orthotrauma.internal', '159', '1.3.0-internal.29', 'OrthoTrauma Test')
 PUBLIC = ('com.drshlemko.orthotrauma', '158', '1.3.0', 'OrthoTrauma')
+PROFILE_RECEIVER = 'androidx.profileinstaller.ProfileInstallReceiver'
 
 def require(condition, msg):
     if not condition:
@@ -37,21 +39,42 @@ def verify_source():
         require(token in alarms, 'Review reminder privacy: '+token)
     print('PASS internal and public version separation, reminder defaults and notification guards')
 
+def verify_profile_receiver(receiver):
+    # DUMP restricts callers of this exported AndroidX receiver. The app must
+    # never request DUMP as a uses-permission.
+    require(receiver.attrib == {
+        NS+'name': PROFILE_RECEIVER, NS+'permission': 'android.permission.DUMP',
+        NS+'enabled': 'true', NS+'exported': 'true', NS+'directBootAware': 'false'
+    }, 'Review ProfileInstallReceiver protection')
+    actions = []
+    for entry in receiver:
+        require(entry.tag == 'intent-filter' and not entry.attrib and len(entry) == 1 and
+                entry[0].tag == 'action' and len(entry[0]) == 0 and set(entry[0].attrib) == {NS+'name'},
+                'Review ProfileInstallReceiver intent filters')
+        actions.append(entry[0].get(NS+'name'))
+    expected = ['androidx.profileinstaller.action.' + name for name in
+                ['INSTALL_PROFILE', 'SKIP_FILE', 'SAVE_PROFILE', 'BENCHMARK_OPERATION']]
+    require(sorted(actions) == sorted(expected), 'Review ProfileInstallReceiver actions')
+
 def verify_manifest(root):
+    require(root.tag == 'manifest' and len(root.findall('application')) == 1, 'Expected one application')
     app = root.find('application')
-    require(app is not None, 'Application missing')
     values = (root.get('package'),root.get(NS+'versionCode'),root.get(NS+'versionName'),app.get(NS+'label'))
     require(values == INTERNAL, 'Unexpected internal identity '+str(values))
     for key in ['allowBackup','usesCleartextTraffic']:
         require(app.get(NS+key)=='false', key)
-    for tag in ['receiver','service','provider','activity-alias']:
-        for node in app.findall(tag):
-            require(node.get(NS+'exported')!='true', 'Review exported '+tag+' '+str(node.get(NS+'name')))
-    activities = [a.get(NS+'name') for a in app.findall('activity') if a.get(NS+'exported')=='true']
-    require(activities==['com.drshlemko.orthotrauma.MainActivity'], 'Review public entry points')
-    for receiver in ['DutyAlarmReceiver','QuickWidget']:
-        require(any(r.get(NS+'name')==PUBLIC[0]+'.'+receiver and r.get(NS+'exported')=='false'
-                    for r in app.findall('receiver')), receiver)
+    components = Counter((node.tag, node.get(NS+'name'), node.get(NS+'exported')) for node in app
+                         if node.tag in ('activity', 'activity-alias', 'receiver', 'service', 'provider'))
+    expected = Counter([
+        ('activity', PUBLIC[0]+'.MainActivity', 'true'),
+        ('receiver', PUBLIC[0]+'.DutyAlarmReceiver', 'false'),
+        ('receiver', PUBLIC[0]+'.QuickWidget', 'false'),
+        ('provider', 'androidx.startup.InitializationProvider', 'false'),
+        ('receiver', PROFILE_RECEIVER, 'true'),
+    ])
+    require(components == expected, f'Review components: added {components - expected}, missing {expected - components}')
+    require(app.find('provider').get(NS+'authorities') == INTERNAL[0]+'.androidx-startup', 'Review Startup authority')
+    verify_profile_receiver(next(r for r in app.findall('receiver') if r.get(NS+'name') == PROFILE_RECEIVER))
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)

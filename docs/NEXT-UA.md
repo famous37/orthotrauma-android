@@ -70,12 +70,13 @@
 | [12a](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12a) | Конфіґурація внутрішнього варіянту 159 |
 | [12a-jvm](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12a-jvm) | 168 тестів JVM без пакування |
 | [12b-sdk](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12b-sdk) | Android SDK 37.1 і контроль пакування |
+| [12c-manifest](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12c-manifest) | Зведені маніфести Android |
 
-Для відновлення частини 12b-sdk в окремій локальній гілці з чистого робочого каталогу виконати
+Для відновлення частини 12c-manifest в окремій локальній гілці з чистого робочого каталогу виконати
 
 ```sh
-git fetch origin refs/heads/checkpoint/orthotrauma-next/12b-sdk
-git switch -c restore/orthotrauma-next-12b-sdk FETCH_HEAD
+git fetch origin refs/heads/checkpoint/orthotrauma-next/12c-manifest
+git switch -c restore/orthotrauma-next-12c-manifest FETCH_HEAD
 ```
 
 ## Частина 1 · чергування (4), браузер (10), перевірки (12)
@@ -450,6 +451,10 @@ git switch -c restore/orthotrauma-next-12b-sdk FETCH_HEAD
 ## Частина 12b-sdk · Android SDK 37.1 і контроль пакування · 1 січня 2027
 
 Платформу 37.1 встановлено через SDK Manager після підтвердження ліцензії. Додано [перевірку завдань Gradle](../qa/no-package.gradle) для тестів, Android Lint і зведення маніфестів. Пакування застосунку, підписання, встановлення й публікація блокуються перед виконанням. [Відтворення перевірок](../qa/ANDROID-STAGE-12.md).
+
+## Частина 12c-manifest · Зведені маніфести Android · 1 січня 2027
+
+Обидва зведені маніфести пройшли перевірку дозволів і компонентів. Початкові сценарії не враховували додані AndroidX службові компоненти. Тепер перевіряються точна назва й рівень захисту внутрішнього дозволу, окремий захист приймача профілів та адреса провайдера ініціялізації. Шість тестів охоплюють правильний приклад і відхилення 29 неприпустимих змін. Нових запитів дозволів до користувача немає.
 
 ## Решта роботи
 

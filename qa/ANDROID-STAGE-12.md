@@ -26,7 +26,22 @@ gradle --no-daemon --init-script qa/no-package.gradle -Pdistribution=internal \
 
 Для попереднього перегляду додати до команди Gradle параметр `--dry-run`. Сценарій `qa/no-package.gradle` перевіряє весь граф завдань перед виконанням. Завдання `package…Resources` готують ресурси для компіляції.
 
-Передати шлях до зведеного текстового AndroidManifest.xml з поточного прогону обом перевіркам через `--merged`. Звірити фактичні дозволи, компоненти, заборону резервного копіювання та незашифрованого трафіку. Повторити перевірку для кінцевого маніфесту після дозволу на пакування. Окремо звірити сертифікат підпису з попереднім внутрішнім випуском.
+Передати шлях до зведеного текстового AndroidManifest.xml з поточного прогону обом перевіркам через `--merged`. Звірити фактичні дозволи, компоненти, заборону резервного копіювання та незашифрованого трафіку. Після `processDebugMainManifest` та `processReleaseMainManifest` виконати
+
+```sh
+python -B -m unittest qa.test_merged12
+base=app/build/intermediates/merged_manifest
+for xml in "$base/debug/processDebugMainManifest/AndroidManifest.xml" \
+           "$base/release/processReleaseMainManifest/AndroidManifest.xml"
+do
+    python -B qa/internal12.py --merged "$xml" || exit 1
+    python -B qa/assets_permissions11.py --merged "$xml" || exit 1
+done
+```
+
+У маніфесті застосунку є два системні дозволи, INTERNET і POST_NOTIFICATIONS. AndroidX додає до зведеного маніфесту дозвіл DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION із префіксом пакета й захистом signature. Для ProfileInstallReceiver вимагається дозвіл DUMP у відправника. Сам застосунок дозволу DUMP не запитує. Приймачі нагадувань і віджета та провайдер AndroidX Startup не експортовано.
+
+Повторити перевірку для кінцевого маніфесту після дозволу на пакування. Окремо звірити сертифікат підпису з попереднім внутрішнім випуском.
 
 ## Перевірка на JVM без Android SDK
 
