@@ -46,32 +46,32 @@ def article(nodes, label):
     return ui.wait_for(label, lambda ns: ui.find(ns, label, attr="content-desc") is not None)
 
 
-def run():
+def run(previous=159, candidate=160):
     assert any(ui.shell("getprop", key) == "1" for key in ("ro.boot.qemu", "ro.kernel.qemu"))
     assert ui.shell("settings", "get", "global", "airplane_mode_on") == "1"
     assert not ui.shell("pm", "list", "packages", PKG), "Emulator must start clean"
-    old_uid = install(159, 29, "previous")
+    old_uid = install(previous, previous - 130, "previous")
     nodes = launch("Clinical practice")
     ui.click(ui.find(nodes, "Перемкнути українською", "EN"))
     home = ui.wait_for("UA", lambda ns: ui.find(ns, "Клінічна практика") is not None)
     nodes = article(home, ADD)
     ui.click(ui.find(nodes, ADD, attr="content-desc"))
     ui.wait_for("favorite", lambda ns: ui.find(ns, REMOVE) is not None)
-    ui.snapshot("159-before")
+    ui.snapshot(f"{previous}-before")
     time.sleep(1)
     ui.shell("am", "force-stop", PKG)
-    assert install(160, 30, "candidate", replace=True) == old_uid
+    assert install(candidate, candidate - 130, "candidate", replace=True) == old_uid
     home = launch("Клінічна практика")
-    ui.snapshot("160-after")
+    ui.snapshot(f"{candidate}-after")
     nodes = article(home, REMOVE)
     assert ui.find(nodes, ADD) is None
-    ui.snapshot("160-favorite")
-    print("PASS 159 -> 160 without clearing data, same UID, Ukrainian and saved guide retained", flush=True)
+    ui.snapshot(f"{candidate}-favorite")
+    print(f"PASS {previous} -> {candidate} without clearing data, same UID, Ukrainian and saved guide retained", flush=True)
     ui.click(ui.find(nodes, REMOVE, attr="content-desc"))
     ui.wait_for("remove favorite", lambda ns: ui.find(ns, ADD) is not None)
     ui.shell("am", "force-stop", PKG)
     article(launch("Клінічна практика"), ADD)
-    ui.snapshot("160-restart")
+    ui.snapshot(f"{candidate}-restart")
     print("PASS favorite removal persisted across cold restart", flush=True)
 
 

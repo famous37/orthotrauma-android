@@ -847,12 +847,22 @@ private val sections=listOf(
   if(page=="web"){
    val latestLang by rememberUpdatedState(lang)
    val pullProgress = remember { mutableFloatStateOf(0f) }
-   // Give sticky site controls a real viewport between the measured app bars.
-   // Full screen has no floating controls. System Back restores both bars.
-   val viewport = if (immersive) Modifier.windowInsetsPadding(WindowInsets.safeDrawing)
-       else Modifier.padding(padding).consumeWindowInsets(padding)
-   Box(Modifier.fillMaxSize().then(viewport).imePadding().clipToBounds()){
-    if (!rendererLost) key(serial) { AndroidView(modifier=Modifier.fillMaxSize(),factory={ctx->
+   // The WebView retains its full height while the controls slide over it.
+   // Reserve tappable space only at the beginning and end of the document.
+   val ownSite = remember(currentUrl) { currentUrl.toUri().let { isOwnWebOrigin(it.scheme, it.host) } }
+   val cutout = WindowInsets.displayCutout.asPaddingValues()
+   val navigation = WindowInsets.navigationBarsIgnoringVisibility.union(WindowInsets.displayCutout)
+       .asPaddingValues().calculateBottomPadding()
+   val top = if(immersive) cutout.calculateTopPadding() else statusHeight + OrthoUi.HeaderHeight
+   val bottom = if(immersive) cutout.calculateBottomPadding() else navigation + OrthoUi.DockClearance
+   val clearance = BrowserClearance(top.value, bottom.value,
+       if(showWebControls || immersive) top.value else statusHeight.value,
+       if(showWebControls || immersive) bottom.value else navigation.value)
+   // Third-party pages keep a native safe viewport. Never inject site CSS into them.
+   val viewport = if(ownSite) Modifier else Modifier.padding(top=top, bottom=bottom)
+   Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
+       .imePadding().clipToBounds()){
+    if (!rendererLost) key(serial) { AndroidView(modifier=Modifier.fillMaxSize().then(viewport),factory={ctx->
      val frame = BrowserFrame(ctx)
      val browserView=runCatching { WebView(ctx) }.getOrNull()
      if(browserView==null) {
@@ -870,11 +880,21 @@ private val sections=listOf(
      val pull = BrowserPull()
      val restoreScroll = BrowserScrollRestore(browserSession.tabs.current)
      val dp = resources.displayMetrics.density
+     val drag = WebDockMotion(dp)
+     fun mayCollapse(v: WebView) = web === v && !full && customView == null && !access.fixedPanels &&
+         !moreMenu && !findInPage && !editAddress && !showGestures && browserError == null && externalLink == null
      fun mayPull(v: WebView): Boolean = web === v && !full && customView==null && !moreMenu &&
          !findInPage && browserError==null && progress==100 && !v.canScrollVertically(-1) &&
          v.hitTestResult.type!=WebView.HitTestResult.EDIT_TEXT_TYPE
      frame.observeMotion = { v, event ->
       if(event.actionMasked==MotionEvent.ACTION_DOWN)restoreScroll.cancel()
+      if(event.pointerCount != 1 || event.actionMasked == MotionEvent.ACTION_CANCEL || !mayCollapse(v)) {
+       drag.reset()
+      } else when(event.actionMasked) {
+       MotionEvent.ACTION_DOWN -> drag.down(event.x,event.y,v.scrollY)
+       MotionEvent.ACTION_MOVE, MotionEvent.ACTION_UP ->
+        drag.move(event.x,event.y,v.canScrollVertically(1))?.let { dockVisible=it }
+      }
       if(event.pointerCount!=1 || !mayPull(v)) {
        pull.cancel()
       } else {
@@ -903,6 +923,10 @@ private val sections=listOf(
      }
      setOnScrollChangeListener{_,_,y,_,_->
       scrollAction.moved(y)
+      if(mayCollapse(this)) {
+       // A site anchor or programmatic jump can arrive without a drag.
+       if(y<=0) dockVisible=true else drag.scrolled(y)?.let { dockVisible=it }
+      } else drag.reset()
      }
      CookieManager.getInstance().setAcceptThirdPartyCookies(this,false)
      webChromeClient=object:WebChromeClient(){
@@ -941,7 +965,7 @@ private val sections=listOf(
       }
       override fun onPageStarted(view:WebView,url:String,icon:android.graphics.Bitmap?){
        if(web!==view)return
-       findInPage=false;pull.cancel();pullProgress.floatValue=0f
+       findInPage=false;drag.reset();pull.cancel();pullProgress.floatValue=0f
        if(!BrowserPolicy.embedded(url)) {
         view.stopLoading();browserError="blocked";progress=100;dockVisible=true;return
        }
@@ -952,6 +976,7 @@ private val sections=listOf(
        currentUrl=url;request=url;canForward=view.canGoForward();progress=100
        if(browserError==null){
         currentTitle=view.title?.takeIf{it.isNotBlank()}?.take(256)?:url
+        (view.tag as? BrowserLoadState)?.applyTo(view)
         restoreScroll.schedule(view,url)
         browserSession.update(view)
         history=(listOf(SavedPage(currentTitle,url))+history.filterNot{it.url==url}).take(100)
@@ -1000,6 +1025,7 @@ private val sections=listOf(
      if(v.settings.textZoom!=fontPercent) v.settings.textZoom=fontPercent
      v.setBackgroundColor(bg.toArgb())
      val state=(v.tag as? BrowserLoadState)?:BrowserLoadState().also{v.tag=it}
+     state.install(v,clearance)
      val newNavigation=state.serial!=serial
      if(newNavigation){
       state.serial=serial
@@ -1022,10 +1048,12 @@ private val sections=listOf(
       frame.release(v,rendererLost=false)
      }
     }) }
-    if(!immersive && browserError==null && progress==100) {
-     BrowserPullIndicator(pullProgress,lang,Modifier.align(Alignment.TopCenter))
+    if(!immersive) {
+     BrowserSystemEdges(bg,statusHeight,navigation)
+     val indicator = Modifier.align(Alignment.TopCenter).padding(top=top)
+     if(browserError==null && progress==100) BrowserPullIndicator(pullProgress,lang,indicator)
+     if(progress<100) LinearProgressIndicator(progress={progress/100f},modifier=indicator.fillMaxWidth().height(2.dp))
     }
-    if(!immersive&&progress<100)LinearProgressIndicator(progress={progress/100f},modifier=Modifier.align(Alignment.TopCenter).fillMaxWidth().height(2.dp))
     browserError?.let { issue ->
      val message=when(issue){
       "provider"->t("Вбудований браузер недоступний. Перевірте Android System WebView.","The embedded browser is unavailable. Check Android System WebView.")
@@ -1036,7 +1064,8 @@ private val sections=listOf(
      }
      Surface(modifier=Modifier.fillMaxSize(),color=bg) {
       Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())
-        .padding(horizontal=20.dp,vertical=24.dp),verticalArrangement=Arrangement.spacedBy(14.dp)){
+        .padding(top=top,bottom=bottom).padding(horizontal=20.dp,vertical=24.dp),
+        verticalArrangement=Arrangement.spacedBy(14.dp)){
        OrthoIcon(R.drawable.nav_web,null,tint=colors.primary,size=36.dp)
        Text(message,style=MaterialTheme.typography.titleMedium)
        Text(t("Класифікації, статті й калькулятори доступні без мережі.",

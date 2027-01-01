@@ -22,4 +22,20 @@ class BrowserClearanceTest {
         assertTrue(full.contains("padding-top:0.0px"))
         assertTrue(full.contains("padding-bottom:0.0px"))
     }
+    @Test fun hidingBarsOnlyMovesFloatingControls() {
+        val hidden = BrowserClearance(96f, 110f, 32f, 28f).script()
+        assertTrue(hidden.contains("padding-top:96.0px"))
+        assertTrue(hidden.contains("padding-bottom:110.0px"))
+        assertTrue(hidden.contains("scroll-padding-top:32.0px"))
+        assertTrue(hidden.contains("scroll-padding-bottom:28.0px"))
+        assertTrue(hidden.contains(".ml-tools{top:32.0px"))
+        assertTrue(hidden.contains("body>footer{bottom:28.0px"))
+        assertTrue(hidden.contains("prefers-reduced-motion:no-preference"))
+    }
+    @Test fun nonFiniteOrOutOfRangeMeasurementsAreClamped() {
+        val css = BrowserClearance(Float.NaN, Float.POSITIVE_INFINITY, -12f, 900f).script()
+        assertTrue(css.contains("insets='0.0:0.0:0.0:600.0'"))
+        assertFalse(css.contains("NaN"))
+        assertFalse(css.contains("Infinity"))
+    }
 }

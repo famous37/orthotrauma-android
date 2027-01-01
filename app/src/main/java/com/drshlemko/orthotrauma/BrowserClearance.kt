@@ -1,5 +1,6 @@
 package com.drshlemko.orthotrauma
 
+import android.net.Uri
 import android.webkit.WebView
 import androidx.webkit.ScriptHandler
 import androidx.webkit.WebViewCompat
@@ -12,13 +13,25 @@ private val ownOrigins = ownHosts.map { "https://$it" }.toSet()
 internal fun isOwnWebOrigin(scheme: String?, host: String?): Boolean =
     scheme == "https" && host?.lowercase(Locale.ROOT) in ownHosts
 
-internal data class BrowserClearance(val top: Float, val bottom: Float) {
+/** CSS pixels at the site's initial scale. Only the sticky offsets follow auto-hide.
+ * Keeping the document edges constant avoids scroll anchoring and reflow on a fling.
+ */
+internal data class BrowserClearance(
+    val top: Float, val bottom: Float,
+    val stickyTop: Float = top, val stickyBottom: Float = bottom
+) {
     fun script(): String {
-        val t = top.takeIf { it.isFinite() }?.coerceIn(0f, 600f) ?: 0f
-        val b = bottom.takeIf { it.isFinite() }?.coerceIn(0f, 600f) ?: 0f
+        fun inset(value: Float) = if (value.isFinite()) value.coerceIn(0f, 600f) else 0f
+        val t = inset(top)
+        val b = inset(bottom)
+        val st = inset(stickyTop)
+        val sb = inset(stickyBottom)
+        val ms = if (st < t || sb < b) 230 else 210
+        // The site's tools drawer reads the marker and the root padding itself.
+        // Do not override its positioning, or move the non-sticky landscape search.
         return """
 (function(){
- if(window.top!==window.self || location.protocol!=='https:' ||
+ if(window.top!==window.self || location.protocol!=='https:' || location.port ||
     !['www.drshlemko.com','drshlemko.com','medicine-shlemko.blogspot.com'].includes(location.hostname))return;
  const id='ortho-native-safe-area';
  function apply(){
@@ -26,23 +39,36 @@ internal data class BrowserClearance(val top: Float, val bottom: Float) {
   if(!root)return false;
   let style=document.getElementById(id);
   if(!style){style=document.createElement('style');style.id=id;}
-  if(style.isConnected&&style.dataset.insets==='${t}:${b}')return true;
-  style.dataset.insets='${t}:${b}';
-  // Root padding keeps the site's existing body typography, margins and padding intact.
-  style.textContent='html{padding-top:${t}px!important;padding-bottom:${b}px!important;box-sizing:border-box;scroll-padding-top:${t}px;scroll-padding-bottom:${b}px}';
+  if(style.dataset.insets==='${t}:${b}:${st}:${sb}')return true;
+  style.dataset.insets='${t}:${b}:${st}:${sb}';
+  style.textContent=`
+   html{padding-top:${t}px!important;padding-bottom:${b}px!important;box-sizing:border-box;
+        scroll-padding-top:${st}px;scroll-padding-bottom:${sb}px}
+   body>header{top:${st}px!important}
+   body>footer{bottom:${sb}px!important}
+   @media(min-height:471px){#vs-library .ml-tools{top:${st}px!important}}
+   #vs-library #vs-catalog-nav{top:calc(${st}px + 11px)!important}
+   #vs-library #mlNotice{bottom:calc(${sb}px + 12px)!important}
+   #vs-library #mlPane{top:${st}px!important;bottom:${sb}px!important;
+     max-height:min(89vh,810px,calc(100vh - ${st}px - ${sb}px - 8px))!important}
+   .drs-zoom{padding-top:calc(${st}px + 64px)!important;padding-bottom:calc(${sb}px + 16px)!important}
+   .drs-zoom .drs-zoom-close,.drs-skip-link:focus{top:calc(${st}px + 10px)!important}
+   @media(prefers-reduced-motion:no-preference){
+    body>header,#vs-library .ml-tools,#vs-library #vs-catalog-nav{transition:top ${ms}ms cubic-bezier(.4,0,.2,1)}
+    body>footer{transition:bottom ${ms}ms cubic-bezier(.4,0,.2,1)}
+   }`;
   if(!style.isConnected)(document.head||root).appendChild(style);
   return true;
  }
  if(!apply()){
   const observer=new MutationObserver(function(){if(apply())observer.disconnect();});
-  observer.observe(document,{childList:true,subtree:true});
+  observer.observe(document,{childList:true});
  }
 })();
 """.trimIndent()
     }
 }
 
-/** One document-start registration per WebView, refreshed only when native insets change. */
 internal class BrowserLoadState {
     var serial: Int? = null
     var clearance: BrowserClearance? = null
@@ -50,11 +76,27 @@ internal class BrowserLoadState {
     private var script: ScriptHandler? = null
 
     fun install(view: WebView, next: BrowserClearance) {
-        if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+        val old = clearance
+        if (old == next) return
+        // New documents start with the controls visible. A swipe only updates
+        // the current document, never the provider's document-start registration.
+        if ((old == null || old.top != next.top || old.bottom != next.bottom) &&
+            WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
             script?.remove()
-            script = WebViewCompat.addDocumentStartJavaScript(view, next.script(), ownOrigins)
+            val initial = BrowserClearance(next.top, next.bottom)
+            script = WebViewCompat.addDocumentStartJavaScript(view, initial.script(), ownOrigins)
         }
         clearance = next
+        applyTo(view)
+    }
+
+    /** Also covers older providers without a document-start script. */
+    fun applyTo(view: WebView) {
+        val current = clearance ?: return
+        val uri = Uri.parse(view.url ?: return)
+        if (isOwnWebOrigin(uri.scheme, uri.host) && (uri.port == -1 || uri.port == 443)) {
+            view.evaluateJavascript(current.script(), null)
+        }
     }
 
     fun dispose() {

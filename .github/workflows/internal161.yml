@@ -80,3 +80,76 @@ jobs:
             app/build/test-results/testDebugUnitTest/TEST-*.xml
             app/build/outputs/mapping/release/mapping.txt
           if-no-files-found: ignore
+  fixture:
+    if: contains(github.event.head_commit.message, '[internal-161]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    strategy:
+      fail-fast: false
+      matrix:
+        api: ['35', '37.0']
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools platforms;android-37.1 build-tools;36.0.0'
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '9.6.0'
+      - name: Build an isolated debug WebView with a deterministic scrollable page
+        run: |
+          python3 qa/fixture161.py
+          gradle -PcentralMirror -Pdistribution=internal --max-workers=2 :app:assembleDebug
+      - name: Check edge-to-edge, on-page controls, scroll, fullscreen and language
+        env:
+          SUITE: fixture
+          API: ${{ matrix.api }}
+        run: |
+          set -o pipefail
+          mkdir -p screen-check
+          bash qa/emulator161.sh 2>&1 | tee screen-check/verification.txt
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: android-161-fixture-api${{ matrix.api }}
+          path: screen-check/
+  device:
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [site, upgrade]
+        api: ['35', '37.0']
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/download-artifact@v8
+        with:
+          name: OrthoTrauma-1.3.0-internal.31-signed-APK
+          path: candidate
+      - name: Verify and run the signed candidate
+        env:
+          API: ${{ matrix.api }}
+          SUITE: ${{ matrix.suite }}
+        run: |
+          set -o pipefail
+          mkdir -p screen-check
+          bash qa/emulator161.sh 2>&1 | tee screen-check/verification.txt
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: android-161-${{ matrix.suite }}-api${{ matrix.api }}
+          path: screen-check/
