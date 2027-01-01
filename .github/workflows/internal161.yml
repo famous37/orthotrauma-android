@@ -81,13 +81,15 @@ jobs:
             app/build/outputs/mapping/release/mapping.txt
           if-no-files-found: ignore
   fixture:
-    if: contains(github.event.head_commit.message, '[internal-161]') && !contains(github.event.head_commit.message, '[signed-only]')
+    if: |
+      (contains(github.event.head_commit.message, '[internal-161]') && !contains(github.event.head_commit.message, '[signed-only]')) ||
+      contains(github.event.head_commit.message, '[fixture-35]')
     runs-on: ubuntu-latest
     timeout-minutes: 24
     strategy:
       fail-fast: false
       matrix:
-        api: ['35', '37.0']
+        api: ${{ fromJSON(contains(github.event.head_commit.message, '[fixture-35]') && '["35"]' || '["35","37.0"]') }}
     steps:
       - uses: actions/checkout@v6
         with:

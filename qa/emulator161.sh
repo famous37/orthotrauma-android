@@ -34,7 +34,12 @@ test -f "$APK"
 export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
 IMAGE="system-images;android-${API};default;x86_64"
 if ! test -w /dev/kvm; then sudo chgrp "$(id -gn)" /dev/kvm && sudo chmod g+rw /dev/kvm; fi
-sdkmanager --install 'emulator' 'platform-tools' "$IMAGE" >/dev/null
+# The SDK mirror can interrupt the system image download before the emulator starts.
+for attempt in 1 2 3; do
+  if sdkmanager --install 'emulator' 'platform-tools' "$IMAGE" >/dev/null; then break; fi
+  if [[ "$attempt" == 3 ]]; then exit 1; fi
+  sleep "$((attempt * 5))"
+done
 export ANDROID_USER_HOME="$HOME/.android"
 export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
 mkdir -p "$ANDROID_AVD_HOME"
