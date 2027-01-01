@@ -1,0 +1,40 @@
+name: Browser clinical engine 1.4.0
+on:
+  push:
+    branches: [dev/orthotrauma-next]
+    paths: ['.github/workflows/web140-engine.yml']
+permissions:
+  contents: read
+  pages: read
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check Pages source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api repos/$GITHUB_REPOSITORY/pages --jq '[.build_type,.source,.html_url]' || echo unavailable
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '8.11.1'
+      - name: Compile from the Android 1.4.0 sources
+        working-directory: web
+        run: |
+          gradle --no-daemon -PcentralMirror=true browserProductionWebpack
+          python3 -m pip install Pillow
+          python3 assemble.py
+          node test.cjs dist/clinical.js
+          sha256sum dist/clinical.js
+      - uses: actions/upload-artifact@v7
+        with:
+          name: engine-140
+          path: web/dist/clinical.js
+          if-no-files-found: error
+          retention-days: 5
