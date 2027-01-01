@@ -2,6 +2,7 @@
 from pathlib import Path
 import time
 import os
+from xml.etree import ElementTree as ET
 import subprocess
 import clinical_device as ui
 
@@ -59,7 +60,7 @@ def run():
     tap("Clear field")
     entry = next(n for n in ui.frame() if n.get("class") == "android.widget.EditText")
     ui.click(entry)
-    ui.shell("input", "text", "https://www.drshlemko.com/p/blog-page_23.html")
+    ui.shell("input", "text", "https://www.drshlemko.com/p/blog-page.html")
     time.sleep(.7)
     if "mInputShown=true" in ui.shell("dumpsys", "input_method"):
         ui.shell("input", "keyevent", "KEYCODE_BACK")
@@ -83,6 +84,13 @@ def run():
         print("PASS sticky header, fixed footer and scrolling body")
     tap("Actions")
     tap("Full screen")
+    time.sleep(2)
+    raw = ui.adb("exec-out", "uiautomator", "dump", "/dev/tty")
+    root = ET.fromstring(raw[raw.index(b"<?xml"):raw.index(b"</hierarchy>")+len(b"</hierarchy>")])
+    title = root.find(".//node[@package='android'][@text='Viewing full screen']")
+    ok = root.find(".//node[@resource-id='android:id/ok'][@text='Got it']")
+    if title is not None and ok is not None:
+        ui.click(ok)
     ns = ui.wait_for("full screen", lambda ns: viewport(ns) is not None and control(ns, "Actions") is None)
     assert ui.rect(viewport(ns))[1] < top and ui.rect(viewport(ns))[3] > bottom
     assert control(ns, "Exit full screen") is None
