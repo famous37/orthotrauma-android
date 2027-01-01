@@ -219,7 +219,10 @@ def run():
           "toolbar bottom", bar_bottom, "heading top", title_top, flush=True)
 
     shell("input", "keyevent", "KEYCODE_BACK")
-    nodes = wait_for("article list with both panels after Back", lambda n: find(n, "Статті") is not None
+    # Returning keeps the list offset. Its heading can be above the viewport.
+    # The pinned guide and directory filters identify the restored screen.
+    nodes = wait_for("article list with both panels after Back", lambda n: find(n, title, attr="text") is not None
+                     and find(n, "Процедури", "Знайти статтю") is not None
                      and find(n, "Switch to English", attr="content-desc") is not None
                      and find(n, "Медикаменти", attr="content-desc") is not None)
     snapshot("08b-list-restored-uk")

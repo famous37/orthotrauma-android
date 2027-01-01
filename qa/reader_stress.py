@@ -60,7 +60,8 @@ def exercise():
         areas = [ui.rect(n) for n in ns if n.get("scrollable") == "true"]
         assert areas, "No scrollable article"
         left, top, right, bottom = max(areas, key=lambda r: (r[2]-r[0]) * (r[3]-r[1]))
-        x = left + int((right - left) * .06)
+        # Stay in the outer padding, outside the full-width quick-action cards.
+        x = left + int((right - left) * .025)
         low, high = (top + int((bottom - top) * f) for f in (.76, .21))
         for j in range(16):
             a, b = (low, high) if j < 8 or j in (10, 12, 14) else (high, low)
@@ -68,7 +69,7 @@ def exercise():
             # in both directions, not just at first launch.
             if uk and i % 2:
                 a, b = b, a
-            ui.shell("input", "swipe", x, a, x, b, 130)
+            ui.shell("input", "swipe", x, a, x, b, 280)
         time.sleep(.8)
         ns = ui.frame()
         buttons = [n.get("content-desc", "") for n in ns

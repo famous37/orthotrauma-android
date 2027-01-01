@@ -2,7 +2,7 @@ name: OrthoTrauma Android tests 159
 on:
   push:
     branches: ['dev/orthotrauma-next']
-    paths: ['.github/workflows/device159.yml', 'qa/emulator159.sh', 'qa/upgrade159.py', 'qa/quick159.py']
+    paths: ['.github/workflows/device159.yml', 'qa/emulator159.sh', 'qa/upgrade159.py', 'qa/quick159.py', 'qa/clinical_device.py', 'qa/reader_stress.py', 'qa/article_device.py']
 permissions:
   contents: read
   actions: read
