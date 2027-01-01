@@ -54,6 +54,15 @@ globalThis.RxReview=(()=>{
   'Перевірте шлях і час введення. За можливости уникайте одночасного чи послідовного системного введення через нефро- й ототоксичність. Звірте функцію нирок, слух та концентрації препаратів.',
   'Check route and timing. Avoid concurrent or sequential systemic use where possible because of nephrotoxicity and ototoxicity. Review kidney function, hearing and drug levels.',
   [drugSource('gentamicin',4)]);
+ rule('interaction','quinolone-steroid',['ciprofloxacin','levofloxacin'],
+  ['dexamethasone','prednisolone','hydrocortisone','methylprednisolone'],
+  'Системні кортикостероїди підвищують ризик тендиніту й розриву сухожилка на тлі фторхінолону. Звірте шлях уведення й уникайте такого поєднання. За болю чи набряку припиніть фторхінолон, розвантажте кінцівку та негайно перегляньте лікування.',
+  'Systemic corticosteroids increase tendon injury and rupture risk with fluoroquinolones. Verify route and avoid this combination. For tendon pain or swelling stop the fluoroquinolone, offload and urgently review therapy.',
+  [drugSource('ciprofloxacin',0),drugSource('levofloxacin',1)]);
+ rule('interaction','colchicine-erythromycin',['colchicine'],['erythromycin'],
+  'Еритроміцин може посилити токсичність колхіцину. До наступної дози звірте попередні прийоми, функцію нирок і печінки та можливість заміни.',
+  'Erythromycin may increase colchicine toxicity. Before the next dose review prior exposure, renal and hepatic function and alternatives.',
+  [drugSource('erythromycin',0)]);
  rule('interaction','ceftriaxone-calcium',['ceftriaxone'],['calcium-gluconate'],
   'Ризик утворення осаду. У новонароджених віком ≤28 днів цефтріаксон протипоказаний, якщо потрібне чи передбачається в/в введення кальцію. У будь-якому віці не вводьте їх одночасно в/в. Перевірте точний вік у днях і схему інфузій.',
   'Precipitation risk. At ≤28 days ceftriaxone is contraindicated if IV calcium is needed or anticipated. Do not administer simultaneously by IV at any age. Verify exact age in days and the infusion plan.',

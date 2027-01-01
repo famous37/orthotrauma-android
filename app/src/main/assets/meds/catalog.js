@@ -5086,6 +5086,13 @@ globalThis.medCatalog={
       "After debridement, once the wound is dry, consider oral step-down for susceptible Enterobacterales. For P. aeruginosa select initial IV therapy separately. Avoid fluoroquinolone monotherapy for staphylococcal infection."
      ]
     }
+   },
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Курс при інфекції кістки або суглоба й ризик розриву сухожилка.",
+     "en": "Bone and joint infection course and tendon rupture risk."
+    }
    }
   },
   {
@@ -5352,6 +5359,13 @@ globalThis.medCatalog={
       "Lyme arthritis without neurologic or cardiac involvement. One oral option for the initial course."
      ]
     }
+   },
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Морська травма, комбіноване лікування інфекції Vibrio та пероральний курс при Лайм-артриті.",
+     "en": "Marine injuries, combination therapy for Vibrio and oral Lyme arthritis treatment."
+    }
    }
   },
   {
@@ -5374,8 +5388,8 @@ globalThis.medCatalog={
     "Adults usually require no renal adjustment with this regimen. In liver disease weigh benefit against hepatotoxicity and define a monitoring plan for ALT, AST and bilirubin."
    ],
    "watch": [
-    "Перевірте печінкові проби до початку й при появі симптомів гепатиту. Попередьте про оранжевий колір сечі та сліз.",
-    "Check liver tests before treatment and with hepatitis symptoms. Explain orange discolouration of urine and tears."
+    "Перевірте печінкові проби до початку й при появі симптомів гепатиту. Попередьте про оранжевий колір сечі та сліз. Обговоріть надійний негормональний метод контрацепції.",
+    "Check liver tests before treatment and with hepatitis symptoms. Explain orange discolouration of urine and tears. Discuss reliable non-hormonal contraception."
    ],
    "forms": [
     "Пероральні капсули. Підтвердьте добову суму й дозу другого антибіотика.",
@@ -5475,7 +5489,14 @@ globalThis.medCatalog={
      ]
     }
    ],
-   "keywords": "рифампіцин апіксабан ривароксабан rifampin rifampicin apixaban rivaroxaban"
+   "keywords": "рифампіцин апіксабан ривароксабан rifampin rifampicin apixaban rivaroxaban",
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Комбіноване лікування інфекції протеза й лікарські взаємодії.",
+     "en": "Combination therapy for prosthetic infection and drug interactions."
+    }
+   }
   },
   {
    "id": "trimethoprim-sulfamethoxazole",
@@ -5577,7 +5598,14 @@ globalThis.medCatalog={
       4
      ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Доза за триметопримом, функція нирок і ризик гіперкаліємії.",
+     "en": "Trimethoprim component, renal function and hyperkalaemia risk."
+    }
+   }
   },
   {
    "id": "lidocaine",
@@ -11314,6 +11342,13 @@ globalThis.medCatalog={
       "NICE first choice for uncomplicated erysipelas or cellulitis without allergy or MRSA risk."
      ]
     }
+   },
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Курс при легкій інфекції діабетичної стопи та внутрішньовенна доза при остеомієліті.",
+     "en": "Course for mild diabetic foot infection and IV dose in osteomyelitis."
+    }
    }
   },
   {
@@ -11378,7 +11413,14 @@ globalThis.medCatalog={
      ]
     }
    ],
-   "keywords": "діабетична стопа цукровий діабет інфекція діабетичної стопи diabetes diabetic foot infection DFI"
+   "keywords": "діабетична стопа цукровий діабет інфекція діабетичної стопи diabetes diabetic foot infection DFI",
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Пероральна доза при легкій інфекції стопи та зниження дози при нирковій недостатності.",
+     "en": "Oral dose for mild foot infection and renal dose reduction."
+    }
+   }
   },
   {
    "id": "glucose",
@@ -12300,7 +12342,14 @@ globalThis.medCatalog={
       2
      ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Назальна форма, місце нанесення й деколонізація перед операцією.",
+     "en": "Nasal formulation, application site and preoperative decolonisation."
+    }
+   }
   },
   {
    "id": "chlorhexidine-wash",
@@ -12752,8 +12801,8 @@ globalThis.medCatalog={
     "Consider dose reduction and levels in renal impairment. Monitor transaminases and bilirubin in hepatic dysfunction."
    ],
    "watch": [
-    "До початку й серійно перевіряйте формулу крові, креатинін, аналіз сечі й печінкові проби. Гарячка з нейтропенією або ознаками нефриту потребує перегляду препарату.",
-    "Check differential count, creatinine, urinalysis and liver tests at baseline and serially. Fever with neutropenia or nephritis warrants drug review."
+    "До початку й серійно перевіряйте формулу крові, креатинін, аналіз сечі й печінкові проби. Гарячка з нейтропенією або ознаками нефриту потребує перегляду препарату. Для остеомієліту хребта наведено спеціялізовану схему IDSA. Вона перевищує загальну разову дозу для тяжких інфекцій у наведеній інструкції. Звірте з інфекціоністом.",
+    "Check differential count, creatinine, urinalysis and liver tests at baseline and serially. Fever with neutropenia or nephritis warrants drug review. The IDSA vertebral osteomyelitis regimen exceeds the general severe-infection dose in the linked product label. Confirm with infectious diseases."
    ],
    "context": {
     "pyomyositis": {
@@ -12765,6 +12814,13 @@ globalThis.medCatalog={
       "Контролюйте формулу крові, функцію нирок, печінкові проби та елімінацію бактеріємії.",
       "Monitor blood counts, renal function, liver tests and clearance of bacteraemia."
      ]
+    }
+   },
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Спеціялізована схема при остеомієліті хребта, відмінність від загальної інструкції.",
+     "en": "Specialist vertebral osteomyelitis regimen versus general product labelling."
     }
    }
   },
@@ -12854,7 +12910,14 @@ globalThis.medCatalog={
    "watch": [
     "Контролюйте кліренс щодня при нестабільній функції нирок. Міоклонус, сплутаність або судоми можуть означати накопичення.",
     "Review clearance daily in unstable renal function. Myoclonus, confusion or seizures may indicate accumulation."
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Комбінація при інфекції Vibrio і межі ниркової корекції.",
+     "en": "Vibrio combination therapy and renal adjustment thresholds."
+    }
+   }
   },
   {
    "id": "penicillin-g",
@@ -12974,6 +13037,13 @@ globalThis.medCatalog={
       "Confirmed clostridial myonecrosis. Combination treatment following emergency exploration."
      ]
     }
+   },
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Добова доза, натрієве навантаження й поєднання з кліндаміцином.",
+     "en": "Daily dosing, sodium load and combination with clindamycin."
+    }
    }
   },
   {
@@ -13033,13 +13103,20 @@ globalThis.medCatalog={
     "Carbapenem hypersensitivity or anaphylaxis to beta-lactams. Avoid valproate coadministration because seizure control may be lost. In critical illness or hypoalbuminaemia with invasive ESBL infection favour susceptible meropenem or imipenem."
    ],
    "organ": [
-    "За інструкцією США при CrCl ≤30 мл/хв/1,73 м² вводять 500 мг в/в кожні 24 год. При гемодіалізі до введення узгодьте час і потребу в додатковій дозі з клінічним фармацевтом. Даних при печінковій недостатності мало.",
-    "At CrCl ≤30 mL/min/1.73 m² the US label uses 500 mg IV every 24 h. For haemodialysis verify timing and need for a supplemental dose with pharmacy before administration. Hepatic impairment data are limited."
+    "За інструкцією США при CrCl ≤30 мл/хв/1,73 м² вводять 500 мг в/в кожні 24 год. При гемодіалізі до введення узгодьте час і потребу в додатковій дозі з клінічним фармацевтом. Даних при печінковій недостатності мало. За інструкцією США, якщо знижену дозу введено протягом 6 год перед гемодіялізом, після сеансу потрібно додатково 150 мг.",
+    "At CrCl ≤30 mL/min/1.73 m² the US label uses 500 mg IV every 24 h. For haemodialysis verify timing and need for a supplemental dose with pharmacy before administration. Hepatic impairment data are limited. Under US labelling, if the reduced dose is given within 6 h before haemodialysis, give a supplemental 150 mg after the session."
    ],
    "watch": [
     "Контролюйте функцію нирок і неврологічний статус. Подовжений курс при остеомієліті виходить за межі зареєстрованої тривалості в/в застосування, потрібен серійний контроль крові й печінкових проб.",
     "Monitor renal function and neurological status. Extended osteomyelitis therapy exceeds labelled IV duration and warrants serial blood counts and liver tests."
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Ниркове дозування, час гемодіялізу та межі тривалости введення за інструкцією.",
+     "en": "Renal dosing, haemodialysis timing and labelled IV duration."
+    }
+   }
   },
   {
    "id": "penicillin-v",
@@ -13099,7 +13176,14 @@ globalThis.medCatalog={
    "watch": [
     "Фіксуйте кількість рецидивів, діарею й висип. При тривалому застосуванні контролюйте формулу крові, ниркові та печінкові проби.",
     "Track recurrence frequency, diarrhoea and rash. Monitor blood counts, kidney and liver tests in prolonged use."
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Вторинна профілактика рецидивного целюліту й термін перегляду.",
+     "en": "Secondary prevention of recurrent cellulitis and review interval."
+    }
+   }
   },
   {
    "id": "erythromycin",
@@ -13159,7 +13243,14 @@ globalThis.medCatalog={
    "watch": [
     "До початку перевірте супутні препарати, калій і магній, за чинників ризику виконайте ЕКГ. Контролюйте МНВ при варфарині та печінкові проби.",
     "Check interacting medicines, potassium and magnesium before starting and obtain ECG for risk factors. Monitor INR with warfarin and liver tests."
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Профілактика при алергії на пеніцилін і ризик токсичности колхіцину.",
+     "en": "Prevention in penicillin allergy and colchicine toxicity risk."
+    }
+   }
   },
   {
    "id": "aceclofenac",
@@ -13386,7 +13477,14 @@ globalThis.medCatalog={
    "watch": [
     "КФК та креатинін до початку й щонайменше щотижня. За ризику міопатії контролюйте КФК кожні 2–3 доби на початку. Нові міалгії чи гіпоксемія вимагають оцінки міотоксичності або еозинофільної пневмонії. При незрозумілих м’язових симптомах перевіряйте КФК кожні 2 доби. За цих симптомів і КФК понад 5 верхніх меж норми припиніть даптоміцин.",
     "Obtain CK and creatinine at baseline and at least weekly. Check CK every 2–3 days initially if at risk of myopathy. New myalgia or hypoxaemia warrants assessment for myotoxicity or eosinophilic pneumonia. For unexplained muscle symptoms measure CK every 2 days. Stop daptomycin if these symptoms are present and CK exceeds 5 times the upper limit of normal."
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Доза при інфекції протеза, функція нирок та контроль м’язової токсичности.",
+     "en": "Prosthetic infection dose, renal function and muscle toxicity monitoring."
+    }
+   }
   },
   {
    "id": "levofloxacin",
@@ -13451,7 +13549,14 @@ globalThis.medCatalog={
    "watch": [
     "При болю або набряку сухожилка негайно припиніть препарат і розвантажте сегмент. При нейропатії також припиніть. Одночасно замініть партнера рифампіцину або перегляньте всю схему.",
     "Stop immediately and unload the segment for tendon pain or swelling. Stop for neuropathy as well. Replace the rifampicin companion at once or revise the entire regimen."
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Комбінація після збереження протеза та ризик ураження сухожилків на тлі стероїдів.",
+     "en": "Combination after implant retention and tendon injury risk with steroids."
+    }
+   }
   },
   {
    "id": "teicoplanin",
@@ -13517,7 +13622,14 @@ globalThis.medCatalog={
    "watch": [
     "Залишкова концентрація після навантаження, далі щотижня при стабільній функції нирок. Мета для цієї схеми за FPIA >15 мг/л. Метод аналізу суттєвий. Контролюйте креатинін, тромбоцити й слух. Контролюйте також печінкові проби.",
     "Check trough after loading and weekly if renal function is stable. FPIA target for this regimen >15 mg/L. Assay method matters. Monitor creatinine, platelets and hearing. Also monitor liver tests."
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Навантажувальні й підтримувальні дози, контроль концентрації та ниркова корекція.",
+     "en": "Loading, maintenance, trough monitoring and renal adjustment."
+    }
+   }
   },
   {
    "id": "fluconazole",

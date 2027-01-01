@@ -249,7 +249,7 @@
 
 **Моніторинг**
 
-До початку й серійно перевіряйте формулу крові, креатинін, аналіз сечі й печінкові проби. Гарячка з нейтропенією або ознаками нефриту потребує перегляду препарату.
+До початку й серійно перевіряйте формулу крові, креатинін, аналіз сечі й печінкові проби. Гарячка з нейтропенією або ознаками нефриту потребує перегляду препарату. Для остеомієліту хребта наведено спеціялізовану схему IDSA. Вона перевищує загальну разову дозу для тяжких інфекцій у наведеній інструкції. Звірте з інфекціоністом.
 
 **Нативний спондилодисцит, MSSA · в/в**
 
@@ -465,7 +465,7 @@ UCSF, коротка інфузія при тяжкій інфекції. Для
 
 **Функція нирок і печінки**
 
-За інструкцією США при CrCl ≤30 мл/хв/1,73 м² вводять 500 мг в/в кожні 24 год. При гемодіалізі до введення узгодьте час і потребу в додатковій дозі з клінічним фармацевтом. Даних при печінковій недостатності мало.
+За інструкцією США при CrCl ≤30 мл/хв/1,73 м² вводять 500 мг в/в кожні 24 год. При гемодіалізі до введення узгодьте час і потребу в додатковій дозі з клінічним фармацевтом. Даних при печінковій недостатності мало. За інструкцією США, якщо знижену дозу введено протягом 6 год перед гемодіялізом, після сеансу потрібно додатково 150 мг.
 
 **Моніторинг**
 
@@ -1495,7 +1495,7 @@ UCSF, коротка інфузія при тяжкій інфекції. Для
 
 **Моніторинг**
 
-Перевірте печінкові проби до початку й при появі симптомів гепатиту. Попередьте про оранжевий колір сечі та сліз.
+Перевірте печінкові проби до початку й при появі симптомів гепатиту. Попередьте про оранжевий колір сечі та сліз. Обговоріть надійний негормональний метод контрацепції.
 
 **Чутливі стафілококи · лише в комбінації · перорально**
 
@@ -4001,7 +4001,7 @@ Consider dose reduction and levels in renal impairment. Monitor transaminases an
 
 **Monitoring**
 
-Check differential count, creatinine, urinalysis and liver tests at baseline and serially. Fever with neutropenia or nephritis warrants drug review.
+Check differential count, creatinine, urinalysis and liver tests at baseline and serially. Fever with neutropenia or nephritis warrants drug review. The IDSA vertebral osteomyelitis regimen exceeds the general severe-infection dose in the linked product label. Confirm with infectious diseases.
 
 **Native vertebral osteomyelitis, MSSA · IV**
 
@@ -4217,7 +4217,7 @@ Carbapenem hypersensitivity or anaphylaxis to beta-lactams. Avoid valproate coad
 
 **Renal and hepatic function**
 
-At CrCl ≤30 mL/min/1.73 m² the US label uses 500 mg IV every 24 h. For haemodialysis verify timing and need for a supplemental dose with pharmacy before administration. Hepatic impairment data are limited.
+At CrCl ≤30 mL/min/1.73 m² the US label uses 500 mg IV every 24 h. For haemodialysis verify timing and need for a supplemental dose with pharmacy before administration. Hepatic impairment data are limited. Under US labelling, if the reduced dose is given within 6 h before haemodialysis, give a supplemental 150 mg after the session.
 
 **Monitoring**
 
@@ -5247,7 +5247,7 @@ Adults usually require no renal adjustment with this regimen. In liver disease w
 
 **Monitoring**
 
-Check liver tests before treatment and with hepatitis symptoms. Explain orange discolouration of urine and tears.
+Check liver tests before treatment and with hepatitis symptoms. Explain orange discolouration of urine and tears. Discuss reliable non-hormonal contraception.
 
 **Susceptible staphylococci · combination only · oral**
 
