@@ -6,7 +6,7 @@
 
 [Google Play](https://play.google.com/store/apps/details?id=com.drshlemko.orthotrauma) · [Android APK](https://github.com/famous37/orthotrauma-android/releases/download/v1.4.0/OrthoTrauma-165.apk) · [APK у ZIP / APK ZIP](https://github.com/famous37/orthotrauma-android/releases/download/v1.4.0/OrthoTrauma-165.zip)
 
-[Офлайн-версія / Offline web ZIP](https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/OrthoTrauma-Web-1.3.0.zip) · [Реліз / Release 1.4.0](https://github.com/famous37/orthotrauma-android/releases/tag/v1.4.0)
+[Офлайн-версія / Offline web ZIP](https://github.com/famous37/orthotrauma-android/releases/download/v1.4.0/OrthoTrauma-Web-1.4.0.zip) · [Реліз / Release 1.4.0](https://github.com/famous37/orthotrauma-android/releases/tag/v1.4.0)
 
 [Android 1.4.0 · вихідний код / source](https://github.com/famous37/orthotrauma-android/tree/v1.4.0) · [Перевірки / Test report](https://github.com/famous37/orthotrauma-android/blob/v1.4.0/release/1.4.0/README.md)
 
