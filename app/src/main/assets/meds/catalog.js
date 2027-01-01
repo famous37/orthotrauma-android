@@ -11785,7 +11785,7 @@ globalThis.medCatalog={
     "Glucose (dextrose)"
    ],
    "use": [
-    "Невідкладна корекція гіпоглікемії в дорослих за JBDS. Шлях введення визначають рівень свідомості, безпечність ковтання та передопераційне голодування.",
+    "Невідкладна корекція гіпоглікемії в дорослих за JBDS. Шлях введення визначають рівень свідомости, безпечність ковтання та передопераційне голодування.",
     "Emergency treatment of adult hypoglycaemia per JBDS. Select route by consciousness, swallowing safety and perioperative fasting status."
    ],
    "avoid": [
@@ -11793,12 +11793,12 @@ globalThis.medCatalog={
     "Avoid oral treatment if swallowing is unsafe or the patient is nil by mouth. Check the product label. Contraindications to the cited 20% product include anuria, intracranial or spinal bleeding, ischaemic stroke and corn allergy. Choose a suitable alternative immediately."
    ],
    "organ": [
-    "У разі серцевої або ниркової недостатності мінімізуйте об’єм. Стежте за балансом рідини, натрієм і калієм, особливо за повторних інфузій.",
+    "У разі серцевої або ниркової недостатности мінімізуйте об’єм. Стежте за балансом рідини, натрієм і калієм, особливо за повторних інфузій.",
     "Minimise volume in heart or kidney failure. Monitor fluid balance, sodium and potassium, especially with repeated infusions."
    ],
    "watch": [
-    "Перевірте прохідність венозного доступу. При болю або набряку в місці канюлі негайно зупиніть інфузію через цей доступ. Обмежте об’єм призначеною дозою. Після корекції повторно визначте глікемію та усуньте причину рецидиву. Продовжуйте регулярний контроль глікемії щонайменше 24–48 год, особливо після сульфонілсечовини або інсуліну тривалої дії.",
-    "Verify IV patency. Stop using the line immediately for pain or swelling at the cannula. Limit volume to the prescribed dose. After correction recheck glucose and address the cause of recurrence. Continue regular glucose monitoring for at least 24–48 h, especially after sulfonylureas or long-acting insulin."
+    "Перевірте венозний доступ. За болю чи набряку негайно припиніть інфузію через цю канюлю. Обмежте об’єм призначеною дозою. Після відновлення свідомости за глікемії >4,0 ммоль/л і безпечного ковтання, якщо харчування дозволено, запропонуйте їжу або 20 г вуглеводів повільного засвоєння. Після глюкагону збільшіть порцію до 40 г. Для хворих з інсуліновою помпою врахуйте індивідуальний плян. З’ясуйте причину гіпоглікемії. Контролюйте глікемію щонайменше 24–48 год, особливо після препаратів сульфонілсечовини чи інсуліну тривалої дії.",
+    "Verify IV patency. Stop using the line immediately for pain or swelling. Limit volume to the prescribed dose. Once alert with glucose >4.0 mmol/L and safe swallowing, offer a meal or 20 g longer-acting carbohydrate if oral intake is allowed. Increase to 40 g after glucagon. Follow the individual plan for insulin pump users. Identify the cause. Monitor glucose for at least 24–48 h, particularly after sulfonylureas or long-acting insulin."
    ],
    "forms": [
     "Звірте грами глюкози в таблетці. В/в 10% містить 100 мг/мл, 20% містить 200 мг/мл. Концентрації потребують різних об’ємів.",
@@ -11823,8 +11823,8 @@ globalThis.medCatalog={
      "age": "adult",
      "route": "PO",
      "dose": [
-      "15–20 г зараз. Через 10–15 хв перевірте глікемію. Якщо <4,0 ммоль/л, повторіть, загалом до 3 прийомів. За відсутності ефекту негайно перейдіть на в/в лікування.",
-      "Give 15–20 g now. Recheck in 10–15 min. If <4.0 mmol/L, repeat up to 3 doses in total. Escalate promptly to IV treatment if unsuccessful."
+      "Дайте 15–20 г глюкози. Повторно визначте глікемію за 10–15 хв. Якщо вона <4,0 ммоль/л, повторіть лікування, загалом до 3 прийомів. За погіршення стану чи відсутности ефекту негайно перейдіть на в/в введення.",
+      "Give 15–20 g glucose now. Recheck in 10–15 min. If <4.0 mmol/L, repeat up to 3 doses in total. Switch immediately to IV treatment if the patient deteriorates or oral treatment fails."
      ],
      "ref": 0,
      "protocols": [
@@ -11850,7 +11850,14 @@ globalThis.medCatalog={
       1
      ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Вибір шляху введення, відповідність концентрації й об’єму, час повторного вимірювання глікемії та вуглеводи після відновлення свідомости.",
+     "en": "Route selection, matching concentration to volume, glucose recheck timing and carbohydrate after recovery."
+    }
+   }
   },
   {
    "id": "glucagon",
@@ -11861,7 +11868,7 @@ globalThis.medCatalog={
     "Glucagon"
    ],
    "use": [
-    "Тяжка гіпоглікемія за небезпечного ковтання й відсутності негайного в/в доступу. Паралельно активуйте невідкладну допомогу та забезпечте венозний доступ.",
+    "Тяжка гіпоглікемія за небезпечного ковтання й відсутности негайного в/в доступу. Паралельно активуйте невідкладну допомогу та забезпечте венозний доступ.",
     "Severe hypoglycaemia with unsafe swallowing and no immediate IV access. Activate emergency response and obtain IV access in parallel."
    ],
    "avoid": [
@@ -11869,12 +11876,12 @@ globalThis.medCatalog={
     "Phaeochromocytoma or hypersensitivity to ingredients. Prefer IV glucose in insulinoma. Baqsimi is contraindicated in insulinoma."
    ],
    "organ": [
-    "За тривалого голодування, значного ураження печінки, вживання алкоголю чи недостатності надниркових залоз запаси глікогену можуть бути виснажені. Введіть глюкозу в/в.",
+    "За тривалого голодування, значного ураження печінки, вживання алкоголю чи недостатности надниркових залоз запаси глікогену можуть бути виснажені. Введіть глюкозу в/в.",
     "Prolonged fasting, advanced liver disease, alcohol exposure or adrenal insufficiency can deplete glycogen. Give IV glucose."
    ],
    "watch": [
-    "Захистіть дихальні шляхи з огляду на ризик блювання. Після відновлення безпечного ковтання забезпечте надходження вуглеводів. За режиму натще — в/в глюкоза під контролем глікемії.",
-    "Protect the airway because vomiting may occur. Provide carbohydrate after safe swallowing returns. For patients remaining nil by mouth use IV glucose with glycaemic monitoring."
+    "Захистіть дихальні шляхи через ризик блювання. Після відновлення свідомости за глікемії >4,0 ммоль/л і безпечного ковтання за JBDS дайте 40 г вуглеводів повільного засвоєння, якщо дозволено їсти. Врахуйте індивідуальний плян для інсулінової помпи. Якщо хворий мусить залишатися натще, застосуйте в/в глюкозу під контролем глікемії.",
+    "Protect the airway because vomiting may occur. Once alert with glucose >4.0 mmol/L and safe swallowing, JBDS advises 40 g longer-acting carbohydrate if oral intake is permitted. Check the individual plan for insulin pump users. If still nil by mouth, use IV glucose with glycaemic monitoring."
    ],
    "forms": [
     "GlucaGen HypoKit після розчинення має концентрацію 1 мг/мл. Порошок Baqsimi для носа містить 3 мг. Оберіть одну форму.",
@@ -11919,7 +11926,7 @@ globalThis.medCatalog={
      "age": "adult",
      "route": "IN",
      "dose": [
-      "3 мг інтраназально в один носовий хід, без синхронізації з вдихом. Негайно активуйте екстрене реагування. За відсутності відповіді через 15 хв можлива повторна доза 3 мг із нового пристрою під час невідкладної допомоги.",
+      "3 мг інтраназально в один носовий хід, без синхронізації з вдихом. Негайно активуйте екстрене реагування. За відсутности відповіді через 15 хв можлива повторна доза 3 мг із нового пристрою під час невідкладної допомоги.",
       "Administer 3 mg into one nostril without coordinating inspiration. Activate emergency response immediately. For no response after 15 min a further 3 mg may be given using a new device during emergency care."
      ],
      "ref": 1,
@@ -11927,7 +11934,14 @@ globalThis.medCatalog={
       "hypo"
      ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Дози ін’єкційної та назальної форм, час повторної оцінки й поповнення запасів глікогену.",
+     "en": "Injectable and nasal doses, reassessment intervals and glycogen repletion."
+    }
+   }
   },
   {
    "id": "dasiglucagon",
@@ -11942,7 +11956,7 @@ globalThis.medCatalog={
     "Severe hypoglycaemia in adults with diabetes. Ready-to-use SC glucagon analogue. Prioritise glucose when glycogen stores are depleted."
    ],
    "avoid": [
-    "Протипоказаний за феохромоцитоми й інсуліноми. Уникайте за відомої гіперчутливості.",
+    "Протипоказаний за феохромоцитоми й інсуліноми. Уникайте за відомої гіперчутливости.",
     "Contraindicated in phaeochromocytoma and insulinoma. Avoid with known hypersensitivity."
    ],
    "organ": [
@@ -11950,7 +11964,7 @@ globalThis.medCatalog={
     "Hepatic glycogen depletion from starvation, chronic hypoglycaemia or adrenal insufficiency impairs the response. Use glucose in these situations."
    ],
    "watch": [
-    "Негайно активуйте екстрене реагування. Контролюйте вентиляцію, глікемію і ризик аспірації при блюванні. Після відновлення свідомості та безпечного ковтання забезпечте вуглеводи за відсутності обмежень перорального приймання.",
+    "Негайно активуйте екстрене реагування. Контролюйте вентиляцію, глікемію і ризик аспірації при блюванні. Після відновлення свідомости та безпечного ковтання забезпечте вуглеводи за відсутности обмежень перорального приймання.",
     "Activate emergency response immediately. Monitor ventilation, glucose and aspiration risk from vomiting. Provide carbohydrate once alert and swallowing safely unless oral intake is restricted."
    ],
    "forms": [
@@ -11972,7 +11986,7 @@ globalThis.medCatalog={
      "age": "adult",
      "route": "SC",
      "dose": [
-      "0,6 мг підшкірно у стегно, плече, сідницю або нижню ділянку живота. За відсутності відповіді через 15 хв можлива повторна доза 0,6 мг із нового пристрою під час невідкладної допомоги.",
+      "0,6 мг підшкірно у стегно, зовнішню поверхню плеча, сідницю або нижню ділянку живота. За відсутности відповіді через 15 хв можлива повторна доза 0,6 мг із нового пристрою під час невідкладної допомоги.",
       "Administer 0.6 mg SC into the thigh, outer upper arm, buttock or lower abdomen. For no response after 15 min a second 0.6 mg may be given using a new device during emergency care."
      ],
      "ref": 0,
@@ -11980,7 +11994,14 @@ globalThis.medCatalog={
       "hypo"
      ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Доза готової форми, місця підшкірної ін’єкції та повторне введення з нового пристрою.",
+     "en": "Ready-to-use dose, subcutaneous injection sites and repeat dosing from a new device."
+    }
+   }
   },
   {
    "id": "sodium-chloride",
@@ -11999,7 +12020,7 @@ globalThis.medCatalog={
     "Fluid overload, severe hypernatraemia or severe hyperchloraemia. This regimen excludes haemorrhagic shock."
    ],
    "organ": [
-    "За серцевої або ниркової недостатності та в літньому віці уникайте стандартного темпу. За гіповолемії розгляньте окремі болюси по 250 мл із повторною оцінкою після кожного.",
+    "За серцевої або ниркової недостатности та в літньому віці уникайте стандартного темпу. За гіповолемії розгляньте окремі болюси по 250 мл із повторною оцінкою після кожного.",
     "Avoid standard rates in heart or kidney failure and older adults. For hypovolaemia consider individual 250 mL boluses with reassessment after each."
    ],
    "watch": [
@@ -12033,8 +12054,8 @@ globalThis.medCatalog={
      "age": "adult",
      "route": "IV",
      "dose": [
-      "Спочатку 500–1000 мл/год в/в упродовж перших 2–4 год із частою переоцінкою. Надалі коригуйте розчин і швидкість за гемодинамікою, балансом рідини й натрієм. При еуглікемічному ДКА одночасно розпочніть 5–10% глюкозу за протоколом ДКА.",
-      "Start at 500–1000 mL/h IV for the first 2–4 h with frequent reassessment. Then adjust fluid and rate to haemodynamics, fluid balance and sodium. In euglycaemic DKA start 5–10% dextrose concurrently under the DKA protocol."
+      "За гіповолемії почніть із 500–1000 мл/год в/в упродовж перших 2–4 год із частою переоцінкою. Після відновлення об’єму крові добирайте розчин і швидкість інфузії за гемодинамікою, балансом рідини й натрієм. При еуглікемічному ДКА одночасно розпочніть 5–10% глюкозу за протоколом ДКА.",
+      "For hypovolaemia start at 500–1000 mL/h IV for the first 2–4 h with frequent reassessment. Once intravascular volume is restored, adjust fluid and rate to haemodynamics, fluid balance and sodium. In euglycaemic DKA start 5–10% dextrose concurrently under the DKA protocol."
      ],
      "ref": 0,
      "protocols": [
@@ -12045,7 +12066,14 @@ globalThis.medCatalog={
       2
      ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Початкова швидкість інфузії при кетоацидозі, ризик перевантаження рідиною й глюкоза при еуглікемічному кетоацидозі.",
+     "en": "Initial fluid rate in ketoacidosis, risk of volume overload and dextrose in euglycaemic ketoacidosis."
+    }
+   }
   },
   {
    "id": "capsaicin",
@@ -12124,11 +12152,11 @@ globalThis.medCatalog={
     "Hyperglycaemic diabetic ketoacidosis in nonpregnant adults. Inpatient IV pump infusion with potassium assessment before initiation and serial glucose and electrolyte monitoring."
    ],
    "avoid": [
-    "Не застосовуйте при гіпоглікемії або гіперчутливості. Перевірте K⁺ до початку. При K⁺ <3,5 ммоль/л відкладіть інсулін, коригуйте калій під моніторингом до >3,5 ммоль/л. Для еуглікемічного ДКА, гіперосмолярного стану чи вагітності потрібен окремий протокол.",
+    "Не застосовуйте при гіпоглікемії або гіперчутливости. Перевірте K⁺ до початку. При K⁺ <3,5 ммоль/л відкладіть інсулін, коригуйте калій під моніторингом до >3,5 ммоль/л. Для еуглікемічного ДКА, гіперосмолярного стану чи вагітности потрібен окремий протокол.",
     "Contraindicated in hypoglycaemia or hypersensitivity. Check K⁺ before starting. If K⁺ <3.5 mmol/L, defer insulin and replace potassium with monitoring until >3.5 mmol/L. Use a separate pathway for euglycaemic DKA, hyperosmolar states or pregnancy."
    ],
    "organ": [
-    "Ниркова або печінкова недостатність підвищує ризик гіпоглікемії. Потрібні індивідуальна швидкість і частіший контроль. За діалізу цю схему не застосовуйте.",
+    "Ниркова або печінкова недостатність підвищує ризик гіпоглікемії. Потрібні індивідуальна швидкість і частіший контроль. За діялізу цю схему не застосовуйте.",
     "Kidney or liver impairment increases hypoglycaemia risk. Individualise the rate and intensify monitoring. This pathway excludes dialysis."
    ],
    "watch": [
@@ -12167,15 +12195,22 @@ globalThis.medCatalog={
      ],
      "monitoredInfusion": true,
      "dose": [
-      "Після початку регідратації та перевірки калію розпочніть безперервну інфузію 0,1 одиниці/кг/год. Коли глюкоза <13,9 ммоль/л, додайте 5–10% глюкозу та зменште швидкість до 0,05 одиниці/кг/год. Далі підтримуйте глікемію близько 11,1 ммоль/л до усунення ДКА. Забезпечте перекриття з базальним підшкірним інсуліном упродовж 1–2 год до зупинки інфузії.",
-      "After starting fluids and checking potassium, begin a continuous infusion at 0.1 units/kg/h. When glucose falls below 13.9 mmol/L add 5–10% dextrose and reduce to 0.05 units/kg/h. Then titrate to about 11.1 mmol/L until DKA resolves. Ensure basal subcutaneous insulin overlaps the infusion for 1–2 h before stopping IV insulin."
+      "За K⁺ <3,5 ммоль/л відкладіть інсулін, доки після корекції K⁺ не стане >3,5 ммоль/л. Після початку регідратації й перевірки калію вводьте інсулін безперервно по 0,1 одиниці/кг/год. Коли глікемія <13,9 ммоль/л, додайте 5–10% глюкозу та зменште швидкість до 0,05 одиниці/кг/год. Далі підтримуйте глікемію близько 11,1 ммоль/л до усунення ДКА. Перед припиненням інфузії забезпечте одночасну дію базального підшкірного та в/в інсуліну впродовж 1–2 год, урахувавши вже введені дози.",
+      "If K⁺ <3.5 mmol/L, delay insulin until K⁺ rises to >3.5 mmol/L with replacement. After starting fluids and checking potassium, begin a continuous infusion at 0.1 units/kg/h. When glucose falls below 13.9 mmol/L add 5–10% dextrose and reduce to 0.05 units/kg/h. Then titrate to about 11.1 mmol/L until DKA resolves. Ensure basal subcutaneous insulin overlaps the infusion for 1–2 h before stopping IV insulin, accounting for prior doses."
      ],
      "support": [
       1,
       2
      ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Калій перед початком інфузії, зміна швидкости за глікемією, критерії усунення кетоацидозу та перехід на підшкірний інсулін.",
+     "en": "Potassium before infusion, glucose-dependent rate change, ketoacidosis resolution criteria and transition to subcutaneous insulin."
+    }
+   }
   },
   {
    "id": "bisacodyl",
@@ -12186,15 +12221,15 @@ globalThis.medCatalog={
    ],
    "keywords": "Dulcolax Дульколакс закреп проносне laxative OIC constipation",
    "use": [
-    "Короткочасне лікування епізодичного закрепу за збереженої моторики кишківника.",
-    "Short-term relief of occasional constipation with functioning bowel."
+    "Короткочасне лікування епізодичного закрепу за збереженої моторики кишківника, якщо зміни харчування чи засоби, що збільшують об’єм калу, не допомогли.",
+    "Short-term relief of occasional constipation with functioning bowel when dietary measures or bulk-forming agents have failed."
    ],
    "avoid": [
     "Кишкова непрохідність, парез, гостре запалення кишківника, гострий живіт, сильний біль із нудотою чи блюванням, тяжка дегідратація, алергія на складники.",
     "Obstruction, ileus, acute bowel inflammation, acute abdomen, severe pain with nausea or vomiting, severe dehydration or allergy to ingredients."
    ],
    "organ": [
-    "У літніх людей і за ниркової недостатності припиніть препарат при втраті рідини. Перед відновленням перевірте гідратацію й електроліти.",
+    "У літніх людей і за ниркової недостатности припиніть препарат при втраті рідини. Перед відновленням перевірте гідратацію й електроліти.",
     "In older adults or kidney impairment stop if fluid loss occurs. Review hydration and electrolytes before restarting."
    ],
    "watch": [
@@ -12232,7 +12267,14 @@ globalThis.medCatalog={
       "opioid-constipation"
      ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Початкова й гранична дози кишковорозчинних таблеток та межа щоденного приймання без з’ясування причини закрепу.",
+     "en": "Initial and maximum doses of gastro-resistant tablets and limit on daily use before investigating constipation."
+    }
+   }
   },
   {
    "id": "senna",
@@ -12243,7 +12285,7 @@ globalThis.medCatalog={
    ],
    "keywords": "Senokot сенна сенокот сенозид проносне закреп laxative OIC constipation",
    "use": [
-    "Короткочасна терапія епізодичного закрепу після неефективності дієтичних заходів. До призначення виключіть каловий завал і кишкову непрохідність.",
+    "Короткочасна терапія епізодичного закрепу після неефективности дієтичних заходів. До призначення виключіть каловий завал і кишкову непрохідність.",
     "Short course for occasional constipation after dietary measures fail. Exclude faecal impaction and bowel obstruction first."
    ],
    "avoid": [
@@ -12251,7 +12293,7 @@ globalThis.medCatalog={
     "Senokot Adult contraindications include concurrent laxatives, pregnancy, breastfeeding, obstruction, stenosis, atony, appendicitis, inflammatory bowel disease, unexplained abdominal pain, severe dehydration and ingredient allergy."
    ],
    "organ": [
-    "За ниркової недостатності стежте за водно-електролітним балансом. При діареї чи олігурії припиніть і переоцініть стан.",
+    "За ниркової недостатности стежте за водно-електролітним балансом. При діареї чи олігурії припиніть і переоцініть стан.",
     "Monitor fluid and electrolyte balance in renal impairment. Stop and reassess for diarrhoea or oliguria."
    ],
    "watch": [
@@ -12279,8 +12321,8 @@ globalThis.medCatalog={
       "Occasional constipation · single agent"
      ],
      "dose": [
-      "7,5 мг через рот на ніч за потреби, за недостатнього ефекту до 15 мг на ніч. Зазвичай досить 2–3 прийомів на тиждень. Без випорожнень за 3 дні потрібен огляд. Максимальна тривалість 7 днів.",
-      "Take 7.5 mg orally at bedtime as needed, increasing to 15 mg at bedtime if necessary. Usually 2–3 doses per week suffice. Reassess if no bowel movement by 3 days. Maximum duration 7 days."
+      "Почніть із 7,5 мг на ніч. За потреби збільшіть дозу до 15 мг на ніч. Зазвичай досить 2–3 прийомів на тиждень. Якщо впродовж 3 діб немає випорожнень, потрібен огляд. Коли випорожнення стануть реґулярними, зменште дозу й за змогою припиніть лікування. Максимальна тривалість 7 днів.",
+      "Start with 7.5 mg orally at bedtime, increasing to 15 mg at bedtime if necessary. Usually 2–3 doses per week suffice. Reassess if no bowel movement by 3 days. Once regular, reduce the dose and stop if possible. Maximum duration 7 days."
      ],
      "age": "adult",
      "route": "PO",
@@ -12289,7 +12331,14 @@ globalThis.medCatalog={
       "opioid-constipation"
      ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Доза в перерахунку на сенозид B, строк лікування та обмеження щодо поєднання з іншими проносними для Senokot Adult.",
+     "en": "Dose expressed as sennoside B, treatment duration and restriction on concurrent laxatives for Senokot Adult."
+    }
+   }
   },
   {
    "id": "macrogol",
@@ -12300,7 +12349,7 @@ globalThis.medCatalog={
    ],
    "keywords": "Movicol PEG3350 PEG polyethylene glycol поліетиленгліколь проносне закреп laxative OIC constipation",
    "use": [
-    "Осмотичний засіб при стійкому закрепі, зокрема на тлі регулярного вживання опіоїдів. Схема не охоплює калового завалу.",
+    "Осмотичний засіб при стійкому закрепі, зокрема на тлі реґулярного вживання опіоїдів. Схема не охоплює калового завалу.",
     "Osmotic laxative for persistent constipation including regular opioid use. This regimen excludes impaction."
    ],
    "avoid": [
@@ -12312,8 +12361,8 @@ globalThis.medCatalog={
     "No renal dose adjustment. Allow for about 187 mg of sodium per sachet. Stop and check electrolytes for oedema, dyspnoea or dehydration."
    ],
    "watch": [
-    "Витримуйте інтервал ≥1 год до і після інших пероральних препаратів. Врахуйте добовий баланс рідини та обмеження питного режиму. За діареї зменште дозу або тимчасово припиніть терапію.",
-    "Separate from other oral drugs by ≥1 h on either side. Account for daily fluid balance and prescribed fluid restriction. Reduce or withhold dosing for diarrhoea."
+    "Інші пероральні ліки давайте щонайменше за 1 год до початку або через 1 год після закінчення приймання макроголу. Врахуйте баланс рідини й призначені обмеження. За проносу зменште дозу або тимчасово припиніть лікування.",
+    "Give other oral medicines at least 1 h before starting or 1 h after finishing macrogol. Account for fluid balance and prescribed fluid restriction. Reduce or withhold dosing for diarrhoea."
    ],
    "forms": [
     "Movicol Plain, пакетик 13,7 г містить 13,125 г макроголу та електроліти. Розчиніть у 125 мл води.",
@@ -12346,7 +12395,14 @@ globalThis.medCatalog={
       "opioid-constipation"
      ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Розведення пакетика, доза за відсутности калового завалу та інтервал до і після інших пероральних ліків.",
+     "en": "Sachet dilution, dosing without impaction and spacing before and after other oral medicines."
+    }
+   }
   },
   {
    "id": "naldemedine",
@@ -12361,16 +12417,16 @@ globalThis.medCatalog={
     "Peripheral μ-opioid receptor antagonist for established opioid-induced constipation after inadequate laxative response. Do not use to prevent or treat postoperative ileus."
    ],
    "avoid": [
-    "Відома або підозрювана непрохідність чи перфорація, високий ризик рецидиву непрохідності або гіперчутливість. За можливого ушкодження кишкової стінки, зокрема після операції на кишківнику, проведіть хірургічну оцінку ризику перфорації.",
+    "Відома або підозрювана непрохідність чи перфорація, високий ризик рецидиву непрохідности або гіперчутливість. За можливого ушкодження кишкової стінки, зокрема після операції на кишківнику, проведіть хірургічну оцінку ризику перфорації.",
     "Known or suspected obstruction or perforation, high risk of recurrent obstruction or hypersensitivity. Possible bowel wall compromise, including following bowel surgery, requires surgical assessment of perforation risk."
    ],
    "organ": [
-    "Дозу при нирковій недостатності не змінюйте, за тяжкого порушення забезпечте посилений нагляд на початку. При тяжкій печінковій недостатності застосування не рекомендоване.",
+    "Дозу при нирковій недостатности не змінюйте, за тяжкого порушення забезпечте посилений нагляд на початку. При тяжкій печінковій недостатности застосування не рекомендоване.",
     "No renal dose adjustment. Monitor closely at initiation in severe renal impairment. Use is not recommended in severe hepatic impairment."
    ],
    "watch": [
-    "Уникайте сильних інгібіторів та індукторів CYP3A, зокрема кларитроміцину й рифампіцину. При сильному чи наростаючому болю в животі або синдромі відміни опіоїдів припиніть і терміново огляньте пацієнта. Стежте за діареєю та зневодненням.",
-    "Avoid strong CYP3A inhibitors and inducers including clarithromycin and rifampicin. Stop and assess urgently for severe or worsening abdominal pain or opioid withdrawal. Monitor diarrhoea and dehydration."
+    "Уникайте сильних інгібіторів та індукторів CYP3A, зокрема кларитроміцину й рифампіцину. З флуконазолом посильте нагляд за побічними діями. За сильного, стійкого чи наростаючого болю в животі або синдрому відміни опіоїдів припиніть лікування й терміново огляньте хворого. Стежте за проносом та зневодненням.",
+    "Avoid strong CYP3A inhibitors and inducers including clarithromycin and rifampicin. Monitor for adverse effects with fluconazole. Stop and assess urgently for severe, persistent or worsening abdominal pain or opioid withdrawal. Monitor diarrhoea and dehydration."
    ],
    "forms": [
     "Rizmoic, таблетка 200 мкг (0,2 мг).",
@@ -12407,7 +12463,14 @@ globalThis.medCatalog={
       "opioid-constipation"
      ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Доза після лікування проносними, взаємодії через CYP3A та скасування разом з опіоїдом.",
+     "en": "Dose after laxative treatment, CYP3A interactions and stopping treatment when the opioid is discontinued."
+    }
+   }
   },
   {
    "id": "febuxostat",
@@ -14855,7 +14918,7 @@ globalThis.medCatalog={
       "Iron deficiency · 200 mg salt"
      ],
      "dose": [
-      "По 1 таблетці (200 мг солі, близько 65 мг Fe) перорально раз на добу натще. За поганої переносимості спробуйте 1 таблетку через день. Продовжуйте приблизно 3 міс. після нормалізації Hb з контролем відповіді.",
+      "По 1 таблетці (200 мг солі, близько 65 мг Fe) перорально раз на добу натще. За поганої переносимости спробуйте 1 таблетку через день. Продовжуйте приблизно 3 міс. після нормалізації Hb з контролем відповіді.",
       "Give 1 tablet (200 mg salt, about 65 mg Fe) orally once daily fasting. If poorly tolerated try 1 tablet on alternate days. Continue about 3 months after Hb normalises, monitoring response."
      ],
      "ref": 0,
@@ -14873,8 +14936,8 @@ globalThis.medCatalog={
     "Ferrous sulfate"
    ],
    "use": [
-    "Пероральна корекція доведеного дефіциту заліза за достатнього часу до операції. Склад відповідає прикладу з таблиці 3 BSG.",
-    "Oral replacement for confirmed iron deficiency when time permits before surgery. Formulation based on BSG table 3."
+    "Пероральне лікування доведеного дефіциту заліза за достатнього часу до операції. Схему взято з настанови BSG, склад таблетки з таблиці 3. Звірте фактичний вміст заліза та дозування з інструкцією конкретного препарату.",
+    "Oral therapy for confirmed iron deficiency when time permits before surgery. Dosing follows BSG guidance, with tablet content from table 3. Check iron content and dosing against the specific product label."
    ],
    "forms": [
     "Таблетка швидкого вивільнення. 200 мг солі відповідають приблизно 65 мг елементарного заліза в наведеному препараті. Звірте етикетку конкретної форми.",
@@ -14889,9 +14952,16 @@ globalThis.medCatalog={
     "In CKD or liver disease interpret ferritin with TSAT and inflammation. Do not escalate solely on Hb."
    ],
    "watch": [
-    "При анемії приріст Hb <10 г/л після 2 тижнів щоденного приймання або 4 тижнів приймання через день потребує перевірки дотримання схеми, крововтрати й всмоктування. Розгляньте в/в залізо. Оцініть закреп. Темний кал не виключає кровотечі.",
+    "Якщо за анемії приріст Hb становить <10 г/л за 2 тижні щоденного приймання чи за 4 тижні приймання через день, перевірте дотримання схеми, крововтрату й всмоктування. Розгляньте в/в залізо. З’ясуйте, чи виник закреп. Темний кал не виключає кровотечі.",
     "In anaemia, if Hb rises <10 g/L after 2 weeks of daily or 4 weeks of alternate-day treatment, check adherence, ongoing blood loss and absorption. Consider IV iron. Assess constipation. Dark stools do not exclude bleeding."
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Вміст елементарного заліза в таблетці сульфату за таблицею BSG, приймання через день за непереносимости та оцінка відповіді за гемоглобіном.",
+     "en": "Elemental iron in the BSG sulfate tablet, alternate-day dosing for intolerance and haemoglobin response."
+    }
+   }
   },
   {
    "id": "ferrous-fumarate",
@@ -14920,7 +14990,7 @@ globalThis.medCatalog={
       "Iron deficiency · 210 mg salt"
      ],
      "dose": [
-      "По 1 таблетці (210 мг солі, близько 69 мг Fe) перорально раз на добу натще. За поганої переносимості спробуйте 1 таблетку через день. Продовжуйте приблизно 3 міс. після нормалізації Hb з контролем відповіді.",
+      "По 1 таблетці (210 мг солі, близько 69 мг Fe) перорально раз на добу натще. За поганої переносимости спробуйте 1 таблетку через день. Продовжуйте приблизно 3 міс. після нормалізації Hb з контролем відповіді.",
       "Give 1 tablet (210 mg salt, about 69 mg Fe) orally once daily fasting. If poorly tolerated try 1 tablet on alternate days. Continue about 3 months after Hb normalises, monitoring response."
      ],
      "ref": 0,
@@ -14938,8 +15008,8 @@ globalThis.medCatalog={
     "Ferrous fumarate"
    ],
    "use": [
-    "Пероральна корекція доведеного дефіциту заліза за достатнього часу до операції. Склад відповідає прикладу з таблиці 3 BSG.",
-    "Oral replacement for confirmed iron deficiency when time permits before surgery. Formulation based on BSG table 3."
+    "Пероральне лікування доведеного дефіциту заліза за достатнього часу до операції. Схему взято з настанови BSG, склад таблетки з таблиці 3. Звірте фактичний вміст заліза та дозування з інструкцією конкретного препарату.",
+    "Oral therapy for confirmed iron deficiency when time permits before surgery. Dosing follows BSG guidance, with tablet content from table 3. Check iron content and dosing against the specific product label."
    ],
    "forms": [
     "Таблетка швидкого вивільнення. 210 мг солі відповідають приблизно 69 мг елементарного заліза в наведеному препараті. Звірте етикетку конкретної форми.",
@@ -14954,9 +15024,16 @@ globalThis.medCatalog={
     "In CKD or liver disease interpret ferritin with TSAT and inflammation. Do not escalate solely on Hb."
    ],
    "watch": [
-    "При анемії приріст Hb <10 г/л після 2 тижнів щоденного приймання або 4 тижнів приймання через день потребує перевірки дотримання схеми, крововтрати й всмоктування. Розгляньте в/в залізо. Оцініть закреп. Темний кал не виключає кровотечі.",
+    "Якщо за анемії приріст Hb становить <10 г/л за 2 тижні щоденного приймання чи за 4 тижні приймання через день, перевірте дотримання схеми, крововтрату й всмоктування. Розгляньте в/в залізо. З’ясуйте, чи виник закреп. Темний кал не виключає кровотечі.",
     "In anaemia, if Hb rises <10 g/L after 2 weeks of daily or 4 weeks of alternate-day treatment, check adherence, ongoing blood loss and absorption. Consider IV iron. Assess constipation. Dark stools do not exclude bleeding."
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Вміст елементарного заліза в таблетці фумарату за таблицею BSG, приймання через день за непереносимости та оцінка відповіді за гемоглобіном.",
+     "en": "Elemental iron in the BSG fumarate tablet, alternate-day dosing for intolerance and haemoglobin response."
+    }
+   }
   },
   {
    "id": "ferrous-gluconate",
@@ -14981,7 +15058,7 @@ globalThis.medCatalog={
       "Iron deficiency · 300 mg salt"
      ],
      "dose": [
-      "По 1 таблетці (300 мг солі, близько 37 мг Fe) перорально раз на добу натще. За поганої переносимості спробуйте 1 таблетку через день. Продовжуйте приблизно 3 міс. після нормалізації Hb з контролем відповіді.",
+      "По 1 таблетці (300 мг солі, близько 37 мг Fe) перорально раз на добу натще. За поганої переносимости спробуйте 1 таблетку через день. Продовжуйте приблизно 3 міс. після нормалізації Hb з контролем відповіді.",
       "Give 1 tablet (300 mg salt, about 37 mg Fe) orally once daily fasting. If poorly tolerated try 1 tablet on alternate days. Continue about 3 months after Hb normalises, monitoring response."
      ],
      "ref": 0,
@@ -14998,8 +15075,8 @@ globalThis.medCatalog={
     "Ferrous gluconate"
    ],
    "use": [
-    "Пероральна корекція доведеного дефіциту заліза за достатнього часу до операції. Склад відповідає прикладу з таблиці 3 BSG.",
-    "Oral replacement for confirmed iron deficiency when time permits before surgery. Formulation based on BSG table 3."
+    "Пероральне лікування доведеного дефіциту заліза за достатнього часу до операції. Схему взято з настанови BSG, склад таблетки з таблиці 3. Звірте фактичний вміст заліза та дозування з інструкцією конкретного препарату.",
+    "Oral therapy for confirmed iron deficiency when time permits before surgery. Dosing follows BSG guidance, with tablet content from table 3. Check iron content and dosing against the specific product label."
    ],
    "forms": [
     "Таблетка швидкого вивільнення. 300 мг солі відповідають приблизно 37 мг елементарного заліза в наведеному препараті. Звірте етикетку конкретної форми.",
@@ -15014,9 +15091,16 @@ globalThis.medCatalog={
     "In CKD or liver disease interpret ferritin with TSAT and inflammation. Do not escalate solely on Hb."
    ],
    "watch": [
-    "При анемії приріст Hb <10 г/л після 2 тижнів щоденного приймання або 4 тижнів приймання через день потребує перевірки дотримання схеми, крововтрати й всмоктування. Розгляньте в/в залізо. Оцініть закреп. Темний кал не виключає кровотечі.",
+    "Якщо за анемії приріст Hb становить <10 г/л за 2 тижні щоденного приймання чи за 4 тижні приймання через день, перевірте дотримання схеми, крововтрату й всмоктування. Розгляньте в/в залізо. З’ясуйте, чи виник закреп. Темний кал не виключає кровотечі.",
     "In anaemia, if Hb rises <10 g/L after 2 weeks of daily or 4 weeks of alternate-day treatment, check adherence, ongoing blood loss and absorption. Consider IV iron. Assess constipation. Dark stools do not exclude bleeding."
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Вміст елементарного заліза в таблетці глюконату за таблицею BSG, приймання через день за непереносимости та оцінка відповіді за гемоглобіном.",
+     "en": "Elemental iron in the BSG gluconate tablet, alternate-day dosing for intolerance and haemoglobin response."
+    }
+   }
   },
   {
    "id": "ferric-carboxymaltose",
@@ -15041,7 +15125,7 @@ globalThis.medCatalog={
      "age": "adult",
      "route": "IV",
      "for": [
-      "Інфузія · ≥35 кг, без гемодіалізу",
+      "Інфузія · ≥35 кг, без гемодіялізу",
       "Infusion · ≥35 kg, no haemodialysis"
      ],
      "dose": [
@@ -15075,17 +15159,24 @@ globalThis.medCatalog={
     "Ferinject 50 mg Fe/mL. Infusions of 100–200 / >200–500 / >500–1000 mg use up to 50 / 100 / 250 mL of 0.9% saline respectively. Minimum 2 mg Fe/mL per label. IV injection limits differ."
    ],
    "avoid": [
-    "Гіперчутливість, тяжка реакція на інше парентеральне залізо, перевантаження залізом чи інша причина анемії без підтвердженого дефіциту. Відкладіть при бактеріємії. Вводьте лише за готовності до реанімації. При ознаках гіперчутливості або екстравазації негайно зупиніть інфузію.",
+    "Гіперчутливість, тяжка реакція на інше парентеральне залізо, перевантаження залізом чи інша причина анемії без підтвердженого дефіциту. Відкладіть при бактеріємії. Вводьте лише за готовности до реанімації. При ознаках гіперчутливости або екстравазації негайно зупиніть інфузію.",
     "Hypersensitivity, severe reaction to another parenteral iron product, iron overload or anaemia without proven deficiency. Defer in bacteraemia. Ensure immediate resuscitation capability. Stop infusion immediately for hypersensitivity or extravasation."
    ],
    "organ": [
-    "На гемодіалізі межа 200 мг за добу, ця таблиця інфузій не застосовується. За ураження печінки виключіть перевантаження Fe. Пероральне залізо за потреби відновіть через ≥5 діб після останньої дози в/в.",
+    "На гемодіялізі межа 200 мг за добу, ця таблиця інфузій не застосовується. За ураження печінки виключіть перевантаження Fe. Пероральне залізо за потреби відновіть через ≥5 діб після останньої дози в/в.",
     "Haemodialysis limit 200 mg daily, outside this infusion table. With liver disease exclude iron overload. If needed, restart oral iron ≥5 days after the final IV dose."
    ],
    "watch": [
-    "Контролюйте стан під час інфузії та ≥30 хв після неї. Оцініть відповідь Hb через ≥4 тижні після курсу. При повторних високих дозах чи ризику гіпофосфатемії контролюйте фосфат. При стійкому зниженні, болю в кістках чи переломах виключіть остеомаляцію.",
-    "Monitor during and for ≥30 min after infusion. Assess Hb response ≥4 weeks after the course. Check phosphate with repeated high doses or risk of hypophosphataemia. Evaluate for osteomalacia with persistent depletion, bone pain or fractures."
-   ]
+    "Спостерігайте під час інфузії та ≥30 хв після неї. Оцініть відповідь Hb через ≥4 тижні після курсу. За повторних високих доз, тривалого лікування або ризику гіпофосфатемії контролюйте фосфат сироватки. За стійкої гіпофосфатемії перегляньте лікування. За болю в кістках чи переломів виключіть остеомаляцію.",
+    "Monitor during and for ≥30 min after infusion. Assess Hb response ≥4 weeks after the course. Monitor serum phosphate with repeated high doses, prolonged treatment or risk of hypophosphataemia. Reassess treatment if hypophosphataemia persists. Evaluate for osteomalacia with bone pain or fractures."
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Загальна потреба за гемоглобіном і масою, межі разової та тижневої доз, тривалість інфузії та гіпофосфатемія.",
+     "en": "Course by haemoglobin and weight, single and weekly limits, infusion times and hypophosphataemia."
+    }
+   }
   },
   {
    "id": "ferric-derisomaltose",
@@ -15114,7 +15205,7 @@ globalThis.medCatalog={
       "Infusion · simplified Monofer table"
      ],
      "dose": [
-      "Для маси <50 / 50–<70 / ≥70 кг при Hb <100 г/л курс 500 / 1500 / 2000 мг Fe відповідно, при Hb ≥100 г/л курс 500 / 1000 / 1500 мг. Межа за інфузію і за тиждень 20 мг/кг. Якщо потреба більша, розділіть з інтервалом ≥7 діб. Вводьте ≤1000 мг понад 15 хв, >1000 мг щонайменше 30 хв.",
+      "Для маси <50 / 50–<70 / ≥70 кг при Hb <100 г/л курс 500 / 1500 / 2000 мг Fe відповідно, при Hb ≥100 г/л курс 500 / 1000 / 1500 мг. Межа за інфузію і за тиждень 20 мг/кг. Більшу потребу розподіліть на кілька інфузій з інтервалом ≥7 діб. Вводьте ≤1000 мг понад 15 хв, >1000 мг щонайменше 30 хв.",
       "For <50 / 50–<70 / ≥70 kg and Hb <100 g/L the respective course is 500 / 1500 / 2000 mg Fe, with Hb ≥100 g/L give 500 / 1000 / 1500 mg. Limit per infusion and per week 20 mg/kg. Split larger requirements by ≥7 days. Infuse ≤1000 mg over more than 15 min, >1000 mg over at least 30 min."
      ],
      "ref": 0,
@@ -15141,17 +15232,24 @@ globalThis.medCatalog={
     "Monofer 100 mg Fe/mL. Infuse undiluted or in 0.9% saline, ≤500 mL diluent and ≥1 mg Fe/mL per label."
    ],
    "avoid": [
-    "Гіперчутливість, тяжка реакція на інше парентеральне залізо, перевантаження залізом чи інша причина анемії без підтвердженого дефіциту. Відкладіть при бактеріємії. Вводьте лише за готовності до реанімації. При ознаках гіперчутливості або екстравазації негайно зупиніть інфузію.",
+    "Гіперчутливість, тяжка реакція на інше парентеральне залізо, перевантаження залізом чи інша причина анемії без підтвердженого дефіциту. Відкладіть при бактеріємії. Вводьте лише за готовности до реанімації. При ознаках гіперчутливости або екстравазації негайно зупиніть інфузію.",
     "Hypersensitivity, severe reaction to another parenteral iron product, iron overload or anaemia without proven deficiency. Defer in bacteraemia. Ensure immediate resuscitation capability. Stop infusion immediately for hypersensitivity or extravasation."
    ],
    "organ": [
-    "Декомпенсована хвороба печінки є протипоказанням. За ХХН врахуйте попереднє поповнення Fe та діалізну схему. Не поєднуйте з пероральним залізом.",
+    "Декомпенсована хвороба печінки є протипоказанням. За ХХН врахуйте попереднє поповнення Fe та діялізну схему. Не поєднуйте з пероральним залізом.",
     "Contraindicated in decompensated liver disease. In CKD review previous iron and dialysis schedules. Avoid concurrent oral iron."
    ],
    "watch": [
     "Контролюйте стан під час інфузії й ≥30 хв після неї. Оцініть відповідь Hb через ≥4 тижні після завершення курсу.",
     "Monitor during and for ≥30 min after each infusion. Assess Hb response ≥4 weeks after the course."
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Спрощена таблиця потреби, тижнева межа, розподіл курсу й тривалість інфузії за дозою.",
+     "en": "Simplified requirements table, weekly limit, splitting the course and dose-dependent infusion duration."
+    }
+   }
   },
   {
    "id": "iron-sucrose",
@@ -15180,8 +15278,8 @@ globalThis.medCatalog={
       "Fractionated replacement · ≥35 kg, anaemia"
      ],
      "dose": [
-      "Для маси ≥35 кг дефіцит Fe у мг = маса в кг × (15 − Hb у г/дл) × 2,4 + 500. Вводьте по 100–200 мг в/в 1–3 рази на тиждень до поповнення розрахованого дефіциту. Інфузія 100 мг ≥15 хв або 200 мг ≥30 хв. Не перевищуйте залишкову потребу.",
-      "For weight ≥35 kg the deficit in mg Fe = weight in kg × (15 − Hb in g/dL) × 2.4 + 500. Give 100–200 mg IV 1–3 times per week until the calculated deficit is replaced. Infuse 100 mg over ≥15 min or 200 mg over ≥30 min. Never exceed the remaining requirement."
+      "Для маси ≥35 кг дефіцит Fe у мг = маса в кг × (15 − Hb у г/дл) × 2,4 + 500. Щоб перевести Hb з г/л у г/дл, поділіть значення на 10. Вводьте по 100–200 мг в/в 1–3 рази на тиждень до поповнення розрахованого дефіциту. Інфузія 100 мг ≥15 хв або 200 мг ≥30 хв. Не перевищуйте залишкову потребу.",
+      "For weight ≥35 kg the deficit in mg Fe = weight in kg × (15 − Hb in g/dL) × 2.4 + 500. To convert Hb from g/L to g/dL, divide by 10. Give 100–200 mg IV 1–3 times per week until the calculated deficit is replaced. Infuse 100 mg over ≥15 min or 200 mg over ≥30 min. Never exceed the remaining requirement."
      ],
      "ref": 0,
      "protocols": [
@@ -15210,17 +15308,24 @@ globalThis.medCatalog={
     "Venofer 20 mg Fe/mL. 100 mg in 5 mL, 200 mg in 10 mL. For infusion use 0.9% saline, up to 100 or 200 mL respectively."
    ],
    "avoid": [
-    "Гіперчутливість, тяжка реакція на інше парентеральне залізо, перевантаження залізом чи інша причина анемії без підтвердженого дефіциту. Відкладіть при бактеріємії. Вводьте лише за готовності до реанімації. При ознаках гіперчутливості або екстравазації негайно зупиніть інфузію.",
+    "Гіперчутливість, тяжка реакція на інше парентеральне залізо, перевантаження залізом чи інша причина анемії без підтвердженого дефіциту. Відкладіть при бактеріємії. Вводьте лише за готовности до реанімації. При ознаках гіперчутливости або екстравазації негайно зупиніть інфузію.",
     "Hypersensitivity, severe reaction to another parenteral iron product, iron overload or anaemia without proven deficiency. Defer in bacteraemia. Ensure immediate resuscitation capability. Stop infusion immediately for hypersensitivity or extravasation."
    ],
    "organ": [
-    "За ХХН звірте діалізний протокол. При ураженні печінки оцініть ризик перевантаження залізом. Пероральне залізо за потреби відновіть через ≥5 діб після останньої дози в/в.",
+    "За ХХН звірте діялізний протокол. При ураженні печінки оцініть ризик перевантаження залізом. Пероральне залізо за потреби відновіть через ≥5 діб після останньої дози в/в.",
     "In CKD review the dialysis protocol. With liver disease assess iron overload risk. If needed, restart oral iron ≥5 days after the final IV dose."
    ],
    "watch": [
     "Контроль реакції під час інфузії й ≥30 хв після. Після кожної дози віднімайте введені мг від залишкової потреби.",
     "Monitor reactions during infusion and for ≥30 min afterwards. Subtract each administered dose from the outstanding deficit."
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Формула Ґанцоні, одиниці гемоглобіну, тривалість інфузії та кількість уведень на тиждень.",
+     "en": "Ganzoni formula, haemoglobin units, infusion duration and number of administrations per week."
+    }
+   }
   },
   {
    "id": "fidaxomicin",
