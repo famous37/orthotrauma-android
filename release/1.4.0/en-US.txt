@@ -1,0 +1,1 @@
+Browse the drshlemko.com library in the app. Reload and full screen are now next to the language switch. The status bar and app controls hide together as you scroll. Fixed spacing and shadows around library search and article navigation.

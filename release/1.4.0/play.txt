@@ -1,0 +1,6 @@
+<uk>
+Бібліотека drshlemko.com відкривається у вбудованому браузері. Кнопки оновлення й повноекранного режиму тепер поруч із перемикачем мови. Під час гортання панелі та рядок стану ховаються разом. Виправлено відступи й тіні біля пошуку бібліотеки та меню статей.
+</uk>
+<en-US>
+Browse the drshlemko.com library in the app. Reload and full screen are now next to the language switch. The status bar and app controls hide together as you scroll. Fixed spacing and shadows around library search and article navigation.
+</en-US>
