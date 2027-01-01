@@ -69,12 +69,13 @@
 | [11r](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11r) | Перевірки до пакування Android |
 | [12a](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12a) | Конфіґурація внутрішнього варіянту 159 |
 | [12a-jvm](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12a-jvm) | 168 тестів JVM без пакування |
+| [12b-sdk](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12b-sdk) | Android SDK 37.1 і контроль пакування |
 
-Для відновлення частини 12a-jvm в окремій локальній гілці з чистого робочого каталогу виконати
+Для відновлення частини 12b-sdk в окремій локальній гілці з чистого робочого каталогу виконати
 
 ```sh
-git fetch origin refs/heads/checkpoint/orthotrauma-next/12a-jvm
-git switch -c restore/orthotrauma-next-12a-jvm FETCH_HEAD
+git fetch origin refs/heads/checkpoint/orthotrauma-next/12b-sdk
+git switch -c restore/orthotrauma-next-12b-sdk FETCH_HEAD
 ```
 
 ## Частина 1 · чергування (4), браузер (10), перевірки (12)
@@ -446,9 +447,13 @@ git switch -c restore/orthotrauma-next-12a-jvm FETCH_HEAD
 
 [Автономний запуск](../qa/jvm12.py) охопив 33 із 44 тестових класів. Пройдено 168 тестів, включно з попередніми 150. Весь набір Gradle не стартував через неприйняту в середовищі ліцензію Android SDK Platform 37.1. Зведений маніфест та інсталяцію не перевірено. Остання зміна прикладного коду й конфіґурації — 4018413. Пакетів не створено, публічні канали не змінено.
 
+## Частина 12b-sdk · Android SDK 37.1 і контроль пакування · 1 січня 2027
+
+Платформу 37.1 встановлено через SDK Manager після підтвердження ліцензії. Додано [перевірку завдань Gradle](../qa/no-package.gradle) для тестів, Android Lint і зведення маніфестів. Пакування застосунку, підписання, встановлення й публікація блокуються перед виконанням. [Відтворення перевірок](../qa/ANDROID-STAGE-12.md).
+
 ## Решта роботи
 
 | Частина | Наступна дія | Що перевірити |
 | --- | --- | --- |
-| 12а · Android SDK | У середовищі з прийнятою ліцензією SDK 37.1 запустити повний набір модульних тестів і звести маніфест без пакування. | [Команди й критерії](../qa/ANDROID-STAGE-12.md). |
+| 12 · Gradle | Перевірити модульні тести, Android Lint і зведені маніфести обох типів збірки. | [Команди й критерії](../qa/ANDROID-STAGE-12.md). |
 | 12б | Збірку відкладено за вказівкою автора. | Після дозволу на пакування перевірити чисте встановлення, оновлення, дозволи, автономну роботу, навантаження та реґресії на Android. |

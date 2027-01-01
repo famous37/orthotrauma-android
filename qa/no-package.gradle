@@ -1,0 +1,18 @@
+// Apply only to the local unit-test/lint run via --init-script.
+// Android "package...Resources" prepares resources for compilation, not an APK.
+gradle.taskGraph.whenReady { graph ->
+    def forbidden = graph.allTasks.findAll { task ->
+        def name = task.name
+        // AGP supplies unit tests with classpath JARs and compiled resources.
+        if (name ==~ /bundle(Debug|Release)ClassesTo(Compile|Runtime)Jar/ ||
+                name ==~ /package(Debug|Release)Resources/) return false
+        name.startsWith('package') ||
+            name ==~ /(?i)(assemble|bundle|install|uninstall|connected|publish|sign|deploy|upload|makeApk|extractApks|zipApks|validateSigning).*/ ||
+            task.class.name.contains('PackageApplication')
+    }
+    if (forbidden) {
+        throw new GradleException("Packaging or deployment task in test graph: " +
+                forbidden.collect { it.path }.join(', '))
+    }
+    println "Verified ${graph.allTasks.size()} tasks before execution (no application packaging)"
+}

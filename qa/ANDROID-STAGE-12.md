@@ -13,14 +13,18 @@
 
 ## Перевірки без створення APK
 
-З кореня репозиторію у середовищі з Gradle 9.6.0 та Android SDK 37.1 виконати окремі перевірки.
+З кореня репозиторію у середовищі з повним JDK 17, Gradle 9.6.0, Android SDK Platform 37.1 та Build Tools 36.0.0 виконати окремі перевірки.
 
 ```sh
 python qa/internal12.py
 python qa/assets_permissions11.py
 python qa/preflight11r.py
-gradle --no-daemon -Pdistribution=internal :app:testDebugUnitTest :app:processDebugMainManifest
+gradle --no-daemon --init-script qa/no-package.gradle -Pdistribution=internal \
+    :app:testDebugUnitTest :app:lintDebug :app:lintRelease \
+    :app:processDebugMainManifest :app:processReleaseMainManifest
 ```
+
+Для попереднього перегляду додати до команди Gradle параметр `--dry-run`. Сценарій `qa/no-package.gradle` перевіряє весь граф завдань перед виконанням. Завдання `package…Resources` готують ресурси для компіляції.
 
 Передати шлях до зведеного текстового AndroidManifest.xml з поточного прогону обом перевіркам через `--merged`. Звірити фактичні дозволи, компоненти, заборону резервного копіювання та незашифрованого трафіку. Повторити перевірку для кінцевого маніфесту після дозволу на пакування. Окремо звірити сертифікат підпису з попереднім внутрішнім випуском.
 
@@ -30,7 +34,7 @@ gradle --no-daemon -Pdistribution=internal :app:testDebugUnitTest :app:processDe
 
 Для відтворення запустіть з кореня репозиторію з установленою Java. Змінна KOTLIN_COMPILER_DIR має вказувати на каталог з JAR-файлами компілятора kotlin-compiler-embeddable 2.1.21, його залежностями, JUnit 4.13.2 та Hamcrest Core 1.3. Сценарій використовує тимчасовий каталог і не завантажує залежностей.
 
-Поза цим набором лишилися 11 тестових класів, залежних від інтерфейсу, ресурсів або інших компонентів Android. Спроба запуску Gradle припинилася до виконання тестів через неприйняту ліцензію Android SDK Platform 37.1. У цьому середовищі зведеного маніфесту не отримано. Перевірки вихідного тексту не встановлюють поведінки застосунку на пристрої.
+Автономний набір не охоплює 11 тестових класів, залежних від інтерфейсу, ресурсів або інших компонентів Android. Перевірки на JVM не встановлюють поведінки застосунку на пристрої.
 
 ## Після дозволу на пакування
 
