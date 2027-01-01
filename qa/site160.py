@@ -79,10 +79,12 @@ def run():
     time.sleep(2)
     raw = ui.adb("exec-out", "uiautomator", "dump", "/dev/tty")
     root = ET.fromstring(raw[raw.index(b"<?xml"):raw.index(b"</hierarchy>")+len(b"</hierarchy>")])
-    title = root.find(".//node[@package='android'][@text='Viewing full screen']")
-    ok = root.find(".//node[@resource-id='android:id/ok'][@text='Got it']")
-    if title is not None and ok is not None:
-        ui.click(ok)
+    for package in ("android", "com.android.systemui"):
+        title = root.find(f".//node[@package='{package}'][@text='Viewing full screen']")
+        ok = root.find(f".//node[@resource-id='{package}:id/ok'][@text='Got it']")
+        if title is not None and ok is not None:
+            ui.click(ok)
+            break
     ns = ui.wait_for("full screen", lambda ns: viewport(ns) is not None and control(ns, "Actions") is None)
     assert ui.rect(viewport(ns))[1] < top and ui.rect(viewport(ns))[3] > bottom
     assert control(ns, "Exit full screen") is None
