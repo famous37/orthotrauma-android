@@ -121,6 +121,23 @@ def run(browser, source, native, lang, width):
     expect(q('.rx-regimen .rx-primary:visible').first).to_be_disabled()
     expect(card).to_contain_text('Немає відомих алергій' if lang=='uk' else 'No known drug allergies')
     link.click()
+    editor.locator('[name=age]').fill('68')
+    editor.locator('[name=kg]').fill('72')
+    medicines.locator('summary').click()
+    for drug in ['vancomycin','prednisolone','colchicine']:
+        add(medicines,drug)
+    accept()
+    for drug,code in [('gentamicin','gentamicin-vancomycin'),
+                      ('piperacillin-tazobactam','vancomycin-piperacillin'),
+                      ('levofloxacin','quinolone-steroid'),
+                      ('erythromycin','colchicine-erythromycin')]:
+        visit(drug)
+        expect(alert(code)).to_be_visible()
+        expect(alert(code).locator('a').first).to_have_attribute('rel','noopener noreferrer')
+        fit()
+    visit('cefazolin')
+    expect(alert('quinolone-steroid')).to_have_count(0)
+    link.click()
     q('.rx-case-end').first.click()
     q('.rx-case-question .rx-case-end').click()
     expect(q('.rx-case-new')).to_be_visible()

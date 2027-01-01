@@ -8,9 +8,28 @@
 
 ## Звірка карток / Medication review
 
-На 30 грудня 2026 року двомовні позначки мають 46 карток зі 100 схемами. Це перевірка перелічених питань. Локальні форми препаратів та клінічне погодження звіряють окремо.
+На 1 січня 2027 року всі 152 картки (362 схеми) мають двомовні примітки з датою й предметом звірки. Дата стосується конкретного питання в картці. Перед клінічним застосуванням потрібна незалежна перевірка й звірка з місцевими інструкціями.
 
-As of 30 December 2026, 46 cards covering 100 regimens have bilingual notes specifying the topics checked. Local product verification and independent clinical approval are still pending.
+As of 1 January 2027, all 152 monographs (362 regimens) include a dated bilingual note describing the specific topics reviewed. Independent clinical review and local product checks remain outstanding.
+
+### Протимікробні препарати / Antimicrobials
+
+| Огляд / Review | Препарати / Medicines | Схеми / Regimens |
+| --- | ---: | ---: |
+| [Цефазолін / Cefazolin](cefazolin11n.md) | 1 | 11 |
+| [Цефуроксим – лінезолід / Cefuroxime to linezolid](11n2a.md) | 15 | 76 |
+| [Ципрофлоксацин – тейкопланін / Ciprofloxacin to teicoplanin](11n2b.md) | 16 | 33 |
+| [Кандидоз, CDI та інфекції шкіри / Candida, CDI and skin infection](antifungal11n3.md) | 9 | 20 |
+| **Разом / Total** | **41** | **140** |
+
+### Інші групи / Other groups
+
+| Огляд / Review | Препарати / Medicines | Схеми / Regimens |
+| --- | ---: | ---: |
+| [Невідкладна терапія / Emergency care](emergency11o.md) | 25 | 58 |
+| [Кісткова тканина й профілактика / Bone and prevention](bone11p.md) | 25 | 47 |
+| [Діабет і лікування у відділенні / Diabetes and ward](ward11q.md) | 15 | 17 |
+| **Разом / Total** | **65** | **122** |
 
 ### Знеболення й допоміжна терапія / Analgesia and adjuncts
 

@@ -51,7 +51,8 @@ def exercise(browser, url, native, lang, width):
             if(items.length!==d.doses.length||!host.querySelector('.rx-case-inline'))throw Error(d.id);
             items.forEach((el,i)=>{
              const eligible=RxMath.fits(d.doses[i],p);
-             if(eligible===el.hidden||el.querySelector(':checked, output:not(:empty), .rx-primary:enabled'))throw Error(d.id+' '+i);
+             // An empty select placeholder also matches :checked. Only a real selection carries a dose choice.
+             if(eligible===el.hidden||el.querySelector('input:checked, option:checked:not([value=""]), output:not(:empty), .rx-primary:enabled'))throw Error(d.id+' '+i);
              count++;
             });
           }

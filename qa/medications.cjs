@@ -433,8 +433,7 @@ assert.equal(analgesia.length,25);
 assert.equal(analgesia.reduce((n,d)=>n+d.doses.length,0),52);
 assert.equal(haemostasis.reduce((n,d)=>n+d.doses.length,0),48);
 for(const d of drugs){
- if(['hemostasis','pain'].includes(d.group))assert.ok(d.review,d.id);
- if(!d.review)continue;
+ assert.ok(d.review,d.id+': missing review scope');
  const {date,topic}=d.review;
  assert.match(date,/^\d{4}-\d{2}-\d{2}$/);
  assert.equal(new Date(date).toISOString().slice(0,10),date);

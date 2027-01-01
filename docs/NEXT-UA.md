@@ -58,12 +58,21 @@
 | [11m3](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11m3) | НПЗП, добові межі та ниркові застереження, 166e7ab |
 | [11m3a](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11m3a) | Уточнення перевірки НПЗП за віком та масою, b983289 |
 | [11m4](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11m4) | Допоміжна терапія й підсумок знеболення |
+| [privacy-notifications](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/privacy-notifications) | Політика конфіденційности, 744aced |
+| [11n1](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11n1) | Цефазолін, a144708 |
+| [11n2a](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11n2a) | Цефуроксим – лінезолід, 0b2af46 |
+| [11n2b](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11n2b) | Ципрофлоксацин – тейкопланін, 6e3b430 |
+| [11n3](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11n3) | Протигрибкові засоби, CDI та інфекції шкіри, cba681e |
+| [11o](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11o) | Невідкладна терапія, 2935d08 |
+| [11p](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11p) | Кісткова тканина й профілактика, fd4109c |
+| [11q](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11q) | Діабет і лікування у відділенні, 3a2dd20 |
+| [11r](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11r) | Перевірки до пакування Android |
 
-Для відновлення частини 11m4 в окремій локальній гілці з чистого робочого каталогу виконати
+Для відновлення частини 11r в окремій локальній гілці з чистого робочого каталогу виконати
 
 ```sh
-git fetch origin refs/heads/checkpoint/orthotrauma-next/11m4
-git switch -c restore/orthotrauma-next-11m4 FETCH_HEAD
+git fetch origin refs/heads/checkpoint/orthotrauma-next/11r
+git switch -c restore/orthotrauma-next-11r FETCH_HEAD
 ```
 
 ## Частина 1 · чергування (4), браузер (10), перевірки (12)
@@ -397,7 +406,7 @@ git switch -c restore/orthotrauma-next-11m4 FETCH_HEAD
 
 ## Частина 11n1 · Цефазолін · 1 січня 2027
 
-[11 схем і джерела](cefazolin11n.md). У випадку додано ниркове застереження без автоматичної заміни чи відтермінування першої дози. Перевірки — `node qa/cefazolin11n.cjs`, `python qa/haemostasis_case11.py`. Далі — решта 40 протимікробних препаратів (129 схем).
+[11 схем і джерела](cefazolin11n.md). У випадку додано ниркове застереження без автоматичної заміни чи відтермінування першої дози. Перевірки — `node qa/cefazolin11n.cjs`, `python qa/haemostasis_case11.py`. Решту 40 препаратів цієї групи (129 схем) опрацьовано нижче.
 
 ## Частина 11n2a · Протимікробна терапія від цефуроксиму до лінезоліду · 1 січня 2027
 
@@ -405,11 +414,11 @@ git switch -c restore/orthotrauma-next-11m4 FETCH_HEAD
 
 ## Частина 11n2b · Антибіотики від ципрофлоксацину до тейкопланіну · 1 січня 2027
 
-[16 карток, 33 схем](11n2b.md). Додано застереження щодо фторхінолонів із системними кортикостероїдами й еритроміцину з колхіцином. Уточнено додаткову дозу ертапенему після гемодіялізу та розбіжність між інструкцією до оксациліну й настановою IDSA.
+[16 карток, 33 схеми](11n2b.md). Додано застереження щодо фторхінолонів із системними кортикостероїдами й еритроміцину з колхіцином. Уточнено додаткову дозу ертапенему після гемодіялізу та розбіжність між інструкцією до оксациліну й настановою IDSA.
 
 ## Частина 11n3 · Завершення протимікробної групи · 1 січня 2027
 
-[Звірка](antifungal11n3.md) · 9 карток, 20 схем. Уточнено гемодіяліз, взаємодії й межі застосування препаратів. Усі 41 картка цієї групи мають примітки про предмет звірки. Тест — `node qa/antifungal11n3.cjs`.
+[Звірка](antifungal11n3.md) · 9 карток, 20 схем. Уточнено гемодіяліз, взаємодії й межі застосування препаратів. Позначено предмет звірки в усіх картках цієї групи. Тест — `node qa/antifungal11n3.cjs`.
 
 ## Частина 11o · Невідкладна терапія · 1 січня 2027
 
@@ -423,9 +432,13 @@ git switch -c restore/orthotrauma-next-11m4 FETCH_HEAD
 
 [Звірка](ward11q.md) · 15 карток, 17 схем. Уточнено контроль калію, гіпоглікемію, інтервали між ліками та безпеку внутрішньовенного заліза. Тест — `node qa/ward11q.cjs`.
 
+## Частина 11r · Наскрізна перевірка · 1 січня 2027
+
+[Звіт і відтворення](verification11r.md) · [Предмет звірки карток](medications.md). Позначки охоплюють 152 картки й 362 схеми. Звірено обчислення на JVM і в обох мовах браузерної версії. Підтверджено відповідність спільних файлів, двомовних приміток та ілюстрацій. На пристрої застосунок ще не випробувано.
+
 ## Решта роботи
 
-| Частина | Що реалізувати | Що перевірити |
+| Частина | Наступна дія | Що перевірити |
 | --- | --- | --- |
-| 11r | Контроль цілісности всього каталогу, вебверсії та конфіґурації Android. | Не створювати інсталяційного пакета. |
-| 12 · внутрішнє тестування | Лише після завершення попередніх частин підготувати окрему внутрішню збірку. | Чисте встановлення, оновлення, пристрої Android, офлайн, навантаження, регресії, звіт і виправлення перед стабільним релізом. |
+| 12а | Підготувати перевірку внутрішнього варіянту без пакування. | Версія, відокремлення даних і порядок відновлення. |
+| 12б | Збірку відкладено за вказівкою автора. | Після дозволу на пакування перевірити чисте встановлення, оновлення, дозволи, автономну роботу, навантаження та реґресії на Android. |
