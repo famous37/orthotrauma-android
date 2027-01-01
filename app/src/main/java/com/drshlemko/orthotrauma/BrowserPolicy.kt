@@ -46,6 +46,12 @@ internal object BrowserInput {
     private val scheme = Regex("^[a-zA-Z][a-zA-Z0-9+.-]*:(?!\\s)")
     private val bareDomain = Regex("""^[^/:\s]+\.[a-zA-Z]{2,}(?::[0-9]+)?(?:[/?#]|$)""")
 
+    /** Cap pasted find-in-page text without splitting a UTF-16 surrogate pair. */
+    fun findQueryEnd(text: CharSequence): Int {
+        val end = minOf(text.length, 256)
+        return if (end > 0 && text[end - 1].isHighSurrogate()) end - 1 else end
+    }
+
     fun resolve(raw: String): Result {
         val input = raw.trim()
         if (input.isEmpty() || input.length > 8192 || input.any { it.isISOControl() })

@@ -975,8 +975,8 @@ private val sections=listOf(
      val restoreScroll = BrowserScrollRestore(browserSession.tabs.current)
      setOnLongClickListener {
       val hit = hitTestResult
-      val url = hit?.extra
-      if (web===this && hit?.type==WebView.HitTestResult.SRC_ANCHOR_TYPE && url!=null &&
+      val url = hit.extra
+      if (web===this && hit.type==WebView.HitTestResult.SRC_ANCHOR_TYPE && url!=null &&
           BrowserPolicy.embedded(url) && !full && customView==null) {
        pull.cancel();pullProgress.floatValue=0f;tabLink=url;true
       } else false
@@ -984,7 +984,7 @@ private val sections=listOf(
      val dp = resources.displayMetrics.density
      fun mayPull(v: WebView): Boolean = web === v && !full && customView==null && !moreMenu &&
          !findInPage && browserError==null && progress==100 && !v.canScrollVertically(-1) &&
-         v.hitTestResult?.type!=WebView.HitTestResult.EDIT_TEXT_TYPE
+         v.hitTestResult.type!=WebView.HitTestResult.EDIT_TEXT_TYPE
      frame.observeMotion = { v, event ->
       if(event.actionMasked==MotionEvent.ACTION_DOWN)restoreScroll.cancel()
       if(event.pointerCount!=1 || !mayPull(v)) {

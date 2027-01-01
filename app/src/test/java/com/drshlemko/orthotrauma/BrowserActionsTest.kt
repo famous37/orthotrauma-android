@@ -4,6 +4,13 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class BrowserActionsTest {
+    @Test fun findQueryLimitKeepsCompleteCharacters() {
+        assertEquals(0, BrowserInput.findQueryEnd(""))
+        assertEquals(256, BrowserInput.findQueryEnd("і".repeat(257)))
+        assertEquals(256, BrowserInput.findQueryEnd("а".repeat(254) + "🔎"))
+        assertEquals(255, BrowserInput.findQueryEnd("і".repeat(255) + "🔎текст"))
+    }
+
     @Test fun singleRefreshOnReleaseOnly() {
         val pull = BrowserPull()
         pull.down(120f, 108f, 390f)

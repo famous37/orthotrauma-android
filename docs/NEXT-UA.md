@@ -71,12 +71,13 @@
 | [12a-jvm](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12a-jvm) | 168 тестів JVM без пакування |
 | [12b-sdk](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12b-sdk) | Android SDK 37.1 і контроль пакування |
 | [12c-manifest](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12c-manifest) | Зведені маніфести Android |
+| [12d-browser](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12d-browser) | Пошук на сторінці й жести WebView |
 
-Для відновлення частини 12c-manifest в окремій локальній гілці з чистого робочого каталогу виконати
+Для відновлення частини 12d-browser в окремій локальній гілці з чистого робочого каталогу виконати
 
 ```sh
-git fetch origin refs/heads/checkpoint/orthotrauma-next/12c-manifest
-git switch -c restore/orthotrauma-next-12c-manifest FETCH_HEAD
+git fetch origin refs/heads/checkpoint/orthotrauma-next/12d-browser
+git switch -c restore/orthotrauma-next-12d-browser FETCH_HEAD
 ```
 
 ## Частина 1 · чергування (4), браузер (10), перевірки (12)
@@ -455,6 +456,10 @@ git switch -c restore/orthotrauma-next-12c-manifest FETCH_HEAD
 ## Частина 12c-manifest · Зведені маніфести Android · 1 січня 2027
 
 Обидва зведені маніфести пройшли перевірку дозволів і компонентів. Початкові сценарії не враховували додані AndroidX службові компоненти. Тепер перевіряються точна назва й рівень захисту внутрішнього дозволу, окремий захист приймача профілів та адреса провайдера ініціялізації. Шість тестів охоплюють правильний приклад і відхилення 29 неприпустимих змін. Нових запитів дозволів до користувача немає.
+
+## Частина 12d-browser · Пошук на сторінці й жести WebView · 1 січня 2027
+
+У першому запуску Gradle пройшли 247 тестів із 44 класів. Після попереджень компілятора переведено пошук на сторінці на TextFieldState. Запит лишається в пам’яті поточного WebView. Для довгого вставленого тексту збережено обмеження у 256 кодових одиниць UTF-16 без розриву суроґатної пари. Уточнено обробку тривалого натискання й оновлення свайпом. Додано тест на межу вводу. Kotlin debug скомпільовано без попереджень. В автономному наборі пройшли 169 тестів із 33 класів.
 
 ## Решта роботи
 

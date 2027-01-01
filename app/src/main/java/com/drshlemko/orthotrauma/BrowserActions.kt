@@ -3,8 +3,10 @@ package com.drshlemko.orthotrauma
 import android.webkit.WebView
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.InputTransformation
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -26,7 +28,9 @@ internal fun BrowserFindBar(view: WebView, lang: String, close: () -> Unit) {
     val hint = t("Знайти на сторінці", "Find in page")
     val focus = remember { FocusRequester() }
     val keyboard = LocalSoftwareKeyboardController.current
-    var query by remember(view) { mutableStateOf("") }
+    // Keep the search local to this WebView, including across tab changes.
+    val input = remember(view) { TextFieldState() }
+    val query by remember(input) { derivedStateOf { input.text.toString() } }
     var count by remember(view) { mutableIntStateOf(-1) }
     var match by remember(view) { mutableIntStateOf(0) }
     var searched by remember(view) { mutableStateOf("") }
@@ -68,13 +72,17 @@ internal fun BrowserFindBar(view: WebView, lang: String, close: () -> Unit) {
     Surface(shape = MaterialTheme.shapes.large, color = colors.surface, tonalElevation = 3.dp) {
         Row(Modifier.fillMaxWidth().height(48.dp).padding(start = 12.dp),
             verticalAlignment = Alignment.CenterVertically) {
-            BasicTextField(query, { query = it.take(256) },
+            BasicTextField(state = input,
+                inputTransformation = InputTransformation {
+                    val end = BrowserInput.findQueryEnd(asCharSequence())
+                    if (end < length) replace(end, length, "")
+                },
                 modifier = Modifier.weight(1f).focusRequester(focus).semantics { contentDescription = hint },
-                singleLine = true, cursorBrush = SolidColor(colors.primary),
+                lineLimits = TextFieldLineLimits.SingleLine, cursorBrush = SolidColor(colors.primary),
                 textStyle = MaterialTheme.typography.bodyMedium.copy(color = colors.onSurface),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                keyboardActions = KeyboardActions(onSearch = { step(true) }),
-                decorationBox = { field ->
+                onKeyboardAction = { step(true) },
+                decorator = { field ->
                     Box(contentAlignment = Alignment.CenterStart) {
                         if (query.isEmpty()) Text(hint, color = colors.onSurfaceVariant,
                             style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
