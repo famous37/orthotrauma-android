@@ -1781,7 +1781,7 @@ Candida-артрит нативного суглоба після дренува
 
 **Функція нирок і печінки**
 
-Для багаторазового введення при CrCl ≤50 мл/хв без діалізу після початкової дози застосовують 50% підтримувальної. Діаліз вимагає окремої синхронізації. При хворобах печінки потрібен лабораторний нагляд.
+Після початкової дози за CrCl ≤50 мл/хв без діялізу давайте 50% підтримувальної дози. За переривчастого гемодіялізу давайте 100% рекомендованої дози після кожного сеансу. У дні без сеансу знижуйте дозу за CrCl. Контролюйте показники функції печінки.
 
 **Моніторинг**
 
@@ -1851,7 +1851,7 @@ Candida-артрит нативного суглоба після дренува
 
 **Моніторинг**
 
-Контролюйте трансамінази, калій та реакції на інфузію. Щодня перевіряйте, чи виконано навантаження і коли почато підтримувальну дозу.
+Контролюйте трансамінази, калій і реакції на інфузію. Перед першою підтримувальною дозою перевірте за листком призначень, чи вже введено навантажувальну дозу й коли саме.
 
 **Суглоб · збережена функція печінки · в/в**
 
@@ -1880,7 +1880,7 @@ Candida-артрит нативного суглоба після дренува
 
 **Функція нирок і печінки**
 
-Ниркової чи печінкової корекції не потрібно. Введення не залежить від часу гемодіалізу.
+Ниркової чи печінкової корекції не потрібно. Введення не залежить від часу гемодіялізу.
 
 **Моніторинг**
 
@@ -1932,7 +1932,7 @@ Candida-артрит нативного суглоба після дренува
 
 #### Флуконазол
 
-Підтверджений остеоартикулярний кандидоз, чутливий ізолят. Початкова пероральна терапія у відібраних стабільних хворих або перехід з ехінокандину.
+Кістково-суглобовий кандидоз, підтверджений чутливим ізолятом. За схемою ECMM при остеомієліті у стабільного хворого можливий початок із флуконазолу. При артриті нативного суглоба переходьте на нього після дренування й індукції.
 
 Пероральна форма за надійної абсорбції. Наведено фіксовану дорослу дозу за алгоритмами ECMM 2025, окремо для кістки й нативного суглоба.
 
@@ -1942,7 +1942,7 @@ Candida-артрит нативного суглоба після дренува
 
 **Функція нирок і печінки**
 
-Для багаторазового введення при CrCl ≤50 мл/хв без діалізу після початкової дози застосовують 50% підтримувальної. Діаліз вимагає окремої синхронізації. При хворобах печінки потрібен лабораторний нагляд.
+Після початкової дози за CrCl ≤50 мл/хв без діялізу давайте 50% підтримувальної дози. За переривчастого гемодіялізу давайте 100% рекомендованої дози після кожного сеансу. У дні без сеансу знижуйте дозу за CrCl. Контролюйте показники функції печінки.
 
 **Моніторинг**
 
@@ -1965,7 +1965,7 @@ Candida-артрит нативного суглоба після дренува
 
 #### Мікафунгін
 
-Один із варіантів початкового лікування інвазивного кандидозу кістки або суглоба, коли інші протигрибкові препарати непридатні.
+Один із варіянтів початкового лікування інвазивного кандидозу кістки або суглоба, коли інші протигрибкові препарати непридатні.
 
 В/в інфузія приблизно за 60 хв. Швидке введення підвищує ризик гістамінових реакцій.
 
@@ -2012,7 +2012,7 @@ Candida-артрит нативного суглоба після дренува
 
 **Моніторинг**
 
-Контролюйте трансамінази, калій та реакції на інфузію. Щодня перевіряйте, чи виконано навантаження і коли почато підтримувальну дозу.
+Контролюйте трансамінази, калій і реакції на інфузію. Перед першою підтримувальною дозою перевірте за листком призначень, чи вже введено навантажувальну дозу й коли саме.
 
 **Кістка · збережена функція печінки · в/в**
 
@@ -2041,7 +2041,7 @@ Candida-артрит нативного суглоба після дренува
 
 **Функція нирок і печінки**
 
-Ниркової чи печінкової корекції не потрібно. Введення не залежить від часу гемодіалізу.
+Ниркової чи печінкової корекції не потрібно. Введення не залежить від часу гемодіялізу.
 
 **Моніторинг**
 
@@ -3175,7 +3175,7 @@ Venofer 20 мг Fe/мл. 100 мг у 5 мл, 200 мг у 10 мл. Для інф�
 
 Частота випорожнень, гемодинаміка, здуття й біль. За ангіоневротичного набряку негайно припиніть введення.
 
-**Перший епізод · перорально**
+**Перший епізод без фульмінантного перебігу · перорально**
 
 200 мг перорально двічі на добу 10 діб.
 
@@ -3327,7 +3327,7 @@ Venofer 20 мг Fe/мл. 100 мг у 5 мл, 200 мг у 10 мл. Для інф�
 
 **Перший рецидив · подовжена пульсова схема · перорально**
 
-200 мг перорально двічі на добу в дні 1–5. На 6-й день пропуск. Від 7-го до 25-го дня включно по 200 мг через день (непарні дні).
+200 мг перорально двічі на добу в дні 1–5. На 6-й день пропустіть обидві дози. Від 7-го до 25-го дня включно давайте по 200 мг один раз на добу лише в непарні дні.
 
 [EMA · Dificlir 200 mg §§ 4.2–4.5](<https://www.ema.europa.eu/en/documents/product-information/dificlir-epar-product-information_en.pdf#page=2>)
 
@@ -3588,9 +3588,9 @@ CrCl за Кокрофтом–Ґолтом. За змін функції нир
 
 [SmPC · Zinforo §§ 4.2–4.5, tables 1 and 3](<https://www.medicines.org.uk/emc/product/4297/smpc>)
 
-**МІК ≤1 мг/л · термінальна ниркова недостатність, включно з гемодіалізом · в/в**
+**МІК ≤1 мг/л · термінальна ниркова недостатність, включно з гемодіялізом · в/в**
 
-200 мг в/в протягом 60 хв кожні 12 год, 5–14 діб. У день гемодіалізу заплановану дозу введіть після процедури.
+200 мг в/в протягом 60 хв кожні 12 год, 5–14 діб. У день гемодіялізу запляновану дозу введіть після процедури.
 
 [SmPC · Zinforo §§ 4.2–4.5, tables 1 and 3](<https://www.medicines.org.uk/emc/product/4297/smpc>)
 
@@ -3609,7 +3609,7 @@ CrCl за Кокрофтом–Ґолтом. За змін функції нир
 
 **Протипоказання та застереження**
 
-Гіперчутливість. При нейтрофілах &lt;1000/мкл розгляньте альтернативу. Перевірте серотонінергічні засоби, зокрема трамадол і антидепресанти.
+Гіперчутливість. За кількости нейтрофілів &lt;1000/мкл розгляньте інший препарат. Перевірте серотонінергічні засоби, зокрема трамадол і антидепресанти. Перед призначенням таблеток оцініть, чи можна тимчасово припинити приймання субстратів BCRP, зокрема розувастатину або метотрексату.
 
 **Функція нирок і печінки**
 
@@ -3650,19 +3650,19 @@ Xydalba 500 мг, флакон. Відновіть водою для ін’єк
 
 **Функція нирок і печінки**
 
-За CrCl &lt;30 мл/хв без регулярного гемодіалізу скоригуйте дозу. При регулярному гемодіалізі 3 рази на тиждень стандартна схема незалежно від часу сеансу. Обережно за Child–Pugh B/C. Для тяжкої ниркової недостатності без регулярного гемодіалізу одноразова доза в інструкції США до DALVANCE відрізняється. Перед введенням звірте інструкцію наявного препарату.
+За стабільного CrCl &lt;30 мл/хв без реґулярного гемодіялізу одноразова доза Xydalba за британською інструкцією становить 1000 мг, а DALVANCE за інструкцією США — 1125 мг. Звірте препарат перед інфузією. За реґулярного гемодіялізу 3 рази на тиждень застосовуйте стандартну схему незалежно від часу сеансу. Обережно за Child–Pugh B/C.
 
 **Моніторинг**
 
 Контролюйте інфузійну реакцію, динаміку рани, ниркові та печінкові показники. Зафіксуйте дату введення до переведення.
 
-**CrCl ≥30 мл/хв або регулярний гемодіаліз · в/в**
+**CrCl ≥30 мл/хв або реґулярний гемодіяліз · в/в**
 
 Оберіть одну схему. 1500 мг в/в одноразово або 1000 мг в/в у день 1 і 500 мг в/в у день 8. Кожна інфузія 30 хв. Не додавайте другу дозу до одноразового курсу.
 
 [SmPC · Xydalba §§ 4.2–4.5, adult dosing](<https://www.medicines.org.uk/emc/product/2270/smpc>)
 
-**Xydalba за британською інструкцією · стабільний CrCl &lt;30 мл/хв без регулярного гемодіалізу · в/в**
+**Xydalba за британською інструкцією · стабільний CrCl &lt;30 мл/хв без реґулярного гемодіялізу · в/в**
 
 Оберіть одну схему. 1000 мг в/в одноразово або 750 мг в/в у день 1 і 375 мг в/в у день 8. Кожна інфузія 30 хв. Не додавайте другу дозу до одноразового курсу.
 
@@ -5533,7 +5533,7 @@ Azole hypersensitivity. Do not combine with erythromycin, pimozide or quinidine.
 
 **Renal and hepatic function**
 
-For multiple dosing at CrCl ≤50 mL/min without dialysis use 50% maintenance after the initial dose. Dialysis requires separate timing. Monitor liver disease closely.
+After the initial dose use 50% of the maintenance dose at CrCl ≤50 mL/min without dialysis. With intermittent haemodialysis give 100% of the recommended dose after each session. On non-dialysis days reduce the dose according to CrCl. Monitor liver function.
 
 **Monitoring**
 
@@ -5684,7 +5684,7 @@ Subacute focal pain after candidaemia, inoculation or surgery. Spinal disease is
 
 #### Fluconazole
 
-Proven osteoarticular candidiasis with a susceptible isolate. Initial oral treatment in selected stable cases or step-down from an echinocandin.
+Confirmed osteoarticular candidiasis with a susceptible isolate. Under ECMM guidance, stable patients with osteomyelitis may start with fluconazole. For native joint arthritis, step down after drainage and induction.
 
 Oral formulation with reliable absorption. Fixed adult dose from the ECMM 2025 pathways for bone and native joint infection.
 
@@ -5694,7 +5694,7 @@ Azole hypersensitivity. Do not combine with erythromycin, pimozide or quinidine.
 
 **Renal and hepatic function**
 
-For multiple dosing at CrCl ≤50 mL/min without dialysis use 50% maintenance after the initial dose. Dialysis requires separate timing. Monitor liver disease closely.
+After the initial dose use 50% of the maintenance dose at CrCl ≤50 mL/min without dialysis. With intermittent haemodialysis give 100% of the recommended dose after each session. On non-dialysis days reduce the dose according to CrCl. Monitor liver function.
 
 **Monitoring**
 
@@ -6927,7 +6927,7 @@ No routine adjustment. Limited clinical data in severe renal or moderate to seve
 
 Monitor stool frequency, haemodynamics, distension and pain. Stop immediately for angioedema.
 
-**Initial episode · oral**
+**Initial nonfulminant episode · oral**
 
 200 mg orally twice daily for 10 days.
 
@@ -7079,7 +7079,7 @@ Monitor stool frequency, haemodynamics, distension and pain. Stop immediately fo
 
 **First recurrence · extended pulsed option · oral**
 
-200 mg orally twice daily on days 1–5. Omit day 6. From day 7 through day 25 give 200 mg every other day (odd days).
+200 mg orally twice daily on days 1–5. Omit day 6. From day 7 through day 25 give 200 mg once daily on odd days only.
 
 [EMA · Dificlir 200 mg §§ 4.2–4.5](<https://www.ema.europa.eu/en/documents/product-information/dificlir-epar-product-information_en.pdf#page=2>)
 
@@ -7361,7 +7361,7 @@ Acute bacterial skin and skin structure infections including susceptible MRSA. S
 
 **Contraindications and cautions**
 
-Hypersensitivity. Consider alternatives at neutrophils &lt;1000/µL. Review serotonergic agents including tramadol and antidepressants.
+Hypersensitivity. Consider alternatives at neutrophils &lt;1000/µL. Review serotonergic agents including tramadol and antidepressants. Before prescribing tablets, consider whether BCRP substrates such as rosuvastatin or methotrexate can be temporarily withheld.
 
 **Renal and hepatic function**
 
@@ -7402,7 +7402,7 @@ Hypersensitivity. Assess previous glycopeptide reactions. Monotherapy may be ina
 
 **Renal and hepatic function**
 
-Adjust at CrCl &lt;30 mL/min without regular haemodialysis. For scheduled haemodialysis 3 times weekly use the standard regimen regardless of session time. Caution in Child–Pugh B/C. The US DALVANCE label specifies a different single dose for severe renal impairment without regular haemodialysis. Verify the available product label before infusion.
+For stable CrCl &lt;30 mL/min without regular haemodialysis the UK Xydalba single dose is 1000 mg and the US DALVANCE single dose is 1125 mg. Verify the product before infusion. For regular haemodialysis 3 times weekly use the standard regimen regardless of session timing. Use caution in Child–Pugh B/C.
 
 **Monitoring**
 

@@ -16,7 +16,7 @@ EXPECTED = {
     'connections/packs/lower.json':55, 'connections/packs/trauma.json':55,
     'connections/packs/upper.json':55, 'duty_checklists.json':72,
     'learning/topics.json':60, 'library.json':1988, 'radiology/normal.json':48,
-    'meds/catalog.js':2680, 'notes/templates.js':285,
+    'meds/catalog.js':2689, 'notes/templates.js':285,
     'radiology/measurement-data.js':77, 'radiology/registry.js':124,
 }
 

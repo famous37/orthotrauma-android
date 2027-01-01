@@ -13702,8 +13702,8 @@ globalThis.medCatalog={
     "Fluconazole"
    ],
    "use": [
-    "Підтверджений остеоартикулярний кандидоз, чутливий ізолят. Початкова пероральна терапія у відібраних стабільних хворих або перехід з ехінокандину.",
-    "Proven osteoarticular candidiasis with a susceptible isolate. Initial oral treatment in selected stable cases or step-down from an echinocandin."
+    "Кістково-суглобовий кандидоз, підтверджений чутливим ізолятом. За схемою ECMM при остеомієліті у стабільного хворого можливий початок із флуконазолу. При артриті нативного суглоба переходьте на нього після дренування й індукції.",
+    "Confirmed osteoarticular candidiasis with a susceptible isolate. Under ECMM guidance, stable patients with osteomyelitis may start with fluconazole. For native joint arthritis, step down after drainage and induction."
    ],
    "forms": [
     "Пероральна форма за надійної абсорбції. Наведено фіксовану дорослу дозу за алгоритмами ECMM 2025, окремо для кістки й нативного суглоба.",
@@ -13714,8 +13714,8 @@ globalThis.medCatalog={
     "Azole hypersensitivity. Do not combine with erythromycin, pimozide or quinidine. Review QT, warfarin, sulfonylureas and pregnancy risk."
    ],
    "organ": [
-    "Для багаторазового введення при CrCl ≤50 мл/хв без діалізу після початкової дози застосовують 50% підтримувальної. Діаліз вимагає окремої синхронізації. При хворобах печінки потрібен лабораторний нагляд.",
-    "For multiple dosing at CrCl ≤50 mL/min without dialysis use 50% maintenance after the initial dose. Dialysis requires separate timing. Monitor liver disease closely."
+    "Після початкової дози за CrCl ≤50 мл/хв без діялізу давайте 50% підтримувальної дози. За переривчастого гемодіялізу давайте 100% рекомендованої дози після кожного сеансу. У дні без сеансу знижуйте дозу за CrCl. Контролюйте показники функції печінки.",
+    "After the initial dose use 50% of the maintenance dose at CrCl ≤50 mL/min without dialysis. With intermittent haemodialysis give 100% of the recommended dose after each session. On non-dialysis days reduce the dose according to CrCl. Monitor liver function."
    ],
    "watch": [
     "Видова ідентифікація, чутливість, трансамінази, креатинін і взаємодії при кожній зміні лікування. Не переносити ці дози на C. krusei, C. auris або C. glabrata.",
@@ -13727,6 +13727,13 @@ globalThis.medCatalog={
       "Candida-артрит нативного суглоба після дренування. Показана схема ECMM 2025 із переходом за чутливістю. При кандидемії паралельно потрібне системне лікування.",
       "Native joint Candida arthritis after drainage. ECMM 2025 sequence with susceptibility-guided step-down. Concurrent candidaemia requires systemic management in parallel."
      ]
+    }
+   },
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Перехід на пероральне лікування за чутливістю, тривалість за ECMM та доза за зниженого кліренсу креатиніну й на гемодіялізі.",
+     "en": "Susceptibility-guided oral step-down, ECMM treatment duration and dosing in reduced creatinine clearance and haemodialysis."
     }
    }
   },
@@ -13807,7 +13814,7 @@ globalThis.medCatalog={
     "Micafungin"
    ],
    "use": [
-    "Один із варіантів початкового лікування інвазивного кандидозу кістки або суглоба, коли інші протигрибкові препарати непридатні.",
+    "Один із варіянтів початкового лікування інвазивного кандидозу кістки або суглоба, коли інші протигрибкові препарати непридатні.",
     "One induction option for invasive bone or joint candidiasis when other antifungals are unsuitable."
    ],
    "forms": [
@@ -13832,6 +13839,13 @@ globalThis.medCatalog={
       "Candida-артрит нативного суглоба після дренування. Показана схема ECMM 2025 із переходом за чутливістю. При кандидемії паралельно потрібне системне лікування.",
       "Native joint Candida arthritis after drainage. ECMM 2025 sequence with susceptibility-guided step-down. Concurrent candidaemia requires systemic management in parallel."
      ]
+    }
+   },
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Межа маси тіла для фіксованої дози, тривалість індукції та перехід на флуконазол.",
+     "en": "Weight threshold for fixed dosing, induction duration and step-down to fluconazole."
     }
    }
   },
@@ -13922,7 +13936,7 @@ globalThis.medCatalog={
     "No renal adjustment. For Child–Pugh 7–9 the label gives 70 mg on the first day then 35 mg every 24 h. Data in severe impairment are limited."
    ],
    "watch": [
-    "Контролюйте трансамінази, калій та реакції на інфузію. Щодня перевіряйте, чи виконано навантаження і коли почато підтримувальну дозу.",
+    "Контролюйте трансамінази, калій і реакції на інфузію. Перед першою підтримувальною дозою перевірте за листком призначень, чи вже введено навантажувальну дозу й коли саме.",
     "Monitor transaminases, potassium and infusion reactions. Check loading and the first maintenance dose against the administration record."
    ],
    "context": {
@@ -13931,6 +13945,13 @@ globalThis.medCatalog={
       "Candida-артрит нативного суглоба після дренування. Показана схема ECMM 2025 із переходом за чутливістю. При кандидемії паралельно потрібне системне лікування.",
       "Native joint Candida arthritis after drainage. ECMM 2025 sequence with susceptibility-guided step-down. Concurrent candidaemia requires systemic management in parallel."
      ]
+    }
+   },
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Навантажувальна доза, індукція, підтримувальна доза за масою тіла та за помірної печінкової недостатности.",
+     "en": "Loading dose, induction and maintenance dosing by body weight and in moderate hepatic impairment."
     }
    }
   },
@@ -14017,7 +14038,7 @@ globalThis.medCatalog={
     "Echinocandin hypersensitivity. Avoid fructose-containing formulations in hereditary fructose intolerance."
    ],
    "organ": [
-    "Ниркової чи печінкової корекції не потрібно. Введення не залежить від часу гемодіалізу.",
+    "Ниркової чи печінкової корекції не потрібно. Введення не залежить від часу гемодіялізу.",
     "No renal or hepatic adjustment. Administration is independent of haemodialysis timing."
    ],
    "watch": [
@@ -14030,6 +14051,13 @@ globalThis.medCatalog={
       "Альтернатива за IDSA 2016 після дренування. В ECMM 2025 на рисунку 29 первинні дані щодо ехінокандинів обмежені двома іншими препаратами класу.",
       "IDSA 2016 alternative following drainage. In ECMM 2025 figure 29 direct evidence for echinocandins is limited to two other agents in the class."
      ]
+    }
+   },
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Початкова й підтримувальна дози, гранична швидкість інфузії та різна тривалість подальшого лікування за IDSA при артриті й остеомієліті.",
+     "en": "Loading and maintenance doses, infusion rate limit and differing IDSA step-down durations in arthritis and osteomyelitis."
     }
    }
   },
@@ -14294,7 +14322,14 @@ globalThis.medCatalog={
    "watch": [
     "Перевірте K⁺, Mg²⁺, функцію нирок і гемограму до початку й серійно під час курсу. При гострій тяжкій реакції на інфузію негайно припиніть введення та оцініть анафілаксію.",
     "Check K⁺, Mg²⁺, renal function and blood count at baseline and serially. Stop immediately for a severe acute infusion reaction and assess for anaphylaxis."
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Доза й тривалість індукції за ECMM при остеомієліті, ліпосомальна форма, розчинник та час інфузії.",
+     "en": "ECMM induction dose and duration for osteomyelitis, liposomal formulation, diluent and infusion time."
+    }
+   }
   },
   {
    "id": "bivalirudin",
@@ -14786,8 +14821,8 @@ globalThis.medCatalog={
      "age": "adult",
      "route": "PO",
      "for": [
-      "Перший епізод",
-      "Initial episode"
+      "Перший епізод без фульмінантного перебігу",
+      "Initial nonfulminant episode"
      ],
      "dose": [
       "200 мг перорально двічі на добу 10 діб.",
@@ -14830,8 +14865,8 @@ globalThis.medCatalog={
       "First recurrence · extended pulsed option"
      ],
      "dose": [
-      "200 мг перорально двічі на добу в дні 1–5. На 6-й день пропуск. Від 7-го до 25-го дня включно по 200 мг через день (непарні дні).",
-      "200 mg orally twice daily on days 1–5. Omit day 6. From day 7 through day 25 give 200 mg every other day (odd days)."
+      "200 мг перорально двічі на добу в дні 1–5. На 6-й день пропустіть обидві дози. Від 7-го до 25-го дня включно давайте по 200 мг один раз на добу лише в непарні дні.",
+      "200 mg orally twice daily on days 1–5. Omit day 6. From day 7 through day 25 give 200 mg once daily on odd days only."
      ],
      "ref": 0,
      "protocols": [
@@ -14865,7 +14900,14 @@ globalThis.medCatalog={
    "watch": [
     "Частота випорожнень, гемодинаміка, здуття й біль. За ангіоневротичного набряку негайно припиніть введення.",
     "Monitor stool frequency, haemodynamics, distension and pain. Stop immediately for angioedema."
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Стандартний курс і календар подовженої пульсової схеми при першому рецидиві. Межі застосування за фульмінантного перебігу.",
+     "en": "Standard course and timing of extended pulsed treatment at first recurrence. Limits in fulminant disease."
+    }
+   }
   },
   {
    "id": "ceftaroline",
@@ -14934,11 +14976,11 @@ globalThis.medCatalog={
      "age": "adult",
      "route": "IV",
      "for": [
-      "МІК ≤1 мг/л · термінальна ниркова недостатність, включно з гемодіалізом",
+      "МІК ≤1 мг/л · термінальна ниркова недостатність, включно з гемодіялізом",
       "MIC ≤1 mg/L · end-stage renal disease including haemodialysis"
      ],
      "dose": [
-      "200 мг в/в протягом 60 хв кожні 12 год, 5–14 діб. У день гемодіалізу заплановану дозу введіть після процедури.",
+      "200 мг в/в протягом 60 хв кожні 12 год, 5–14 діб. У день гемодіялізу запляновану дозу введіть після процедури.",
       "200 mg IV over 60 min every 12 h for 5–14 days. On dialysis days administer the scheduled dose after haemodialysis."
      ],
      "ref": 0,
@@ -14970,7 +15012,14 @@ globalThis.medCatalog={
    "watch": [
     "Контроль гемограми та креатиніну. За нової анемії виключіть гемоліз, за енцефалопатії чи міоклонусу — накопичення препарату.",
     "Check CBC and creatinine. Investigate new anaemia for haemolysis and encephalopathy or myoclonus for drug accumulation."
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Стандартна схема за низької МІК, межі кліренсу креатиніну та час уведення в день гемодіялізу.",
+     "en": "Standard regimen at low MIC, creatinine clearance cut-offs and timing on haemodialysis days."
+    }
+   }
   },
   {
    "id": "tedizolid",
@@ -15033,8 +15082,8 @@ globalThis.medCatalog={
     "200 mg tablet or 200 mg vial. Combined treatment duration 6 days."
    ],
    "avoid": [
-    "Гіперчутливість. При нейтрофілах <1000/мкл розгляньте альтернативу. Перевірте серотонінергічні засоби, зокрема трамадол і антидепресанти.",
-    "Hypersensitivity. Consider alternatives at neutrophils <1000/µL. Review serotonergic agents including tramadol and antidepressants."
+    "Гіперчутливість. За кількости нейтрофілів <1000/мкл розгляньте інший препарат. Перевірте серотонінергічні засоби, зокрема трамадол і антидепресанти. Перед призначенням таблеток оцініть, чи можна тимчасово припинити приймання субстратів BCRP, зокрема розувастатину або метотрексату.",
+    "Hypersensitivity. Consider alternatives at neutrophils <1000/µL. Review serotonergic agents including tramadol and antidepressants. Before prescribing tablets, consider whether BCRP substrates such as rosuvastatin or methotrexate can be temporarily withheld."
    ],
    "organ": [
     "Стандартної ниркової чи печінкової корекції не потрібно. Перевірте супутню мієлотоксичну терапію.",
@@ -15043,7 +15092,14 @@ globalThis.medCatalog={
    "watch": [
     "Гемограма за ризику цитопеній. При клонусі, ажитації та гіпертермії негайно оцініть серотоніновий синдром.",
     "CBC if at risk of cytopenia. Clonus, agitation and hyperthermia require immediate assessment for serotonin syndrome."
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Спільна тривалість курсу при переході з інфузій на таблетки та взаємодії з субстратами BCRP при пероральному прийманні.",
+     "en": "Total course length across IV and oral treatment and interactions with BCRP substrates during oral therapy."
+    }
+   }
   },
   {
    "id": "dalbavancin",
@@ -15068,7 +15124,7 @@ globalThis.medCatalog={
      "age": "adult",
      "route": "IV",
      "for": [
-      "CrCl ≥30 мл/хв або регулярний гемодіаліз",
+      "CrCl ≥30 мл/хв або реґулярний гемодіяліз",
       "CrCl ≥30 mL/min or regular haemodialysis"
      ],
      "dose": [
@@ -15084,7 +15140,7 @@ globalThis.medCatalog={
      "age": "adult",
      "route": "IV",
      "for": [
-      "Xydalba за британською інструкцією · стабільний CrCl <30 мл/хв без регулярного гемодіалізу",
+      "Xydalba за британською інструкцією · стабільний CrCl <30 мл/хв без реґулярного гемодіялізу",
       "Xydalba UK label · stable CrCl <30 mL/min without regular haemodialysis"
      ],
      "dose": [
@@ -15117,13 +15173,20 @@ globalThis.medCatalog={
     "Hypersensitivity. Assess previous glycopeptide reactions. Monotherapy may be inadequate for mixed flora."
    ],
    "organ": [
-    "За CrCl <30 мл/хв без регулярного гемодіалізу скоригуйте дозу. При регулярному гемодіалізі 3 рази на тиждень стандартна схема незалежно від часу сеансу. Обережно за Child–Pugh B/C. Для тяжкої ниркової недостатності без регулярного гемодіалізу одноразова доза в інструкції США до DALVANCE відрізняється. Перед введенням звірте інструкцію наявного препарату.",
-    "Adjust at CrCl <30 mL/min without regular haemodialysis. For scheduled haemodialysis 3 times weekly use the standard regimen regardless of session time. Caution in Child–Pugh B/C. The US DALVANCE label specifies a different single dose for severe renal impairment without regular haemodialysis. Verify the available product label before infusion."
+    "За стабільного CrCl <30 мл/хв без реґулярного гемодіялізу одноразова доза Xydalba за британською інструкцією становить 1000 мг, а DALVANCE за інструкцією США — 1125 мг. Звірте препарат перед інфузією. За реґулярного гемодіялізу 3 рази на тиждень застосовуйте стандартну схему незалежно від часу сеансу. Обережно за Child–Pugh B/C.",
+    "For stable CrCl <30 mL/min without regular haemodialysis the UK Xydalba single dose is 1000 mg and the US DALVANCE single dose is 1125 mg. Verify the product before infusion. For regular haemodialysis 3 times weekly use the standard regimen regardless of session timing. Use caution in Child–Pugh B/C."
    ],
    "watch": [
     "Контролюйте інфузійну реакцію, динаміку рани, ниркові та печінкові показники. Зафіксуйте дату введення до переведення.",
     "Monitor infusion reactions, wound course, renal and liver tests. Record the administration date before transfer."
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Одноразова й дводозова схеми, відмінність британської та американської інструкцій за тяжкої ниркової недостатности й умови застосування на гемодіялізі.",
+     "en": "Single- and two-dose regimens, UK and US label differences in severe renal impairment and dosing with regular haemodialysis."
+    }
+   }
   }
  ],
  "protocols": [
