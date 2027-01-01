@@ -21,9 +21,17 @@ verify_apk "$APK" 159 1.3.0-internal.29
 if [[ "$SUITE" == upgrade ]]; then
   verify_apk previous/OrthoTrauma-1.3.0-internal.28.apk 158 1.3.0-internal.28
 fi
+if [[ "$SUITE" == compat ]]; then
+  curl -fsSL --retry 3 'https://github.com/famous37/orthotrauma-android/releases/download/v1.3.0/OrthoTrauma-158.apk' -o stable.apk
+  echo '7e30c950b5e656e6280a8294dc7cb4076d1e0c81f8e4211e68f843a6ec787b51  stable.apk' | sha256sum -c -
+  "$TOOLS/apksigner" verify --print-certs stable.apk > screen-check/cert-stable.txt
+  grep -Fqi "certificate SHA-256 digest: $CERT" screen-check/cert-stable.txt
+fi
+echo '33ca4eff50caed74e7227ab08397860dac4a3d304ffa2cb70a8958cd1f7ae1a1  candidate/OrthoTrauma-1.3.0-internal.29.apk' | sha256sum -c -
 export BACKEND=swangle
 export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
 IMAGE="system-images;android-${API};default;x86_64"
+if [[ "$API" == 29 || "$API" == 30 ]]; then IMAGE="system-images;android-${API};google_apis;x86_64"; fi
 if ! test -w /dev/kvm; then sudo chgrp "$(id -gn)" /dev/kvm && sudo chmod g+rw /dev/kvm; fi
 sdkmanager --install 'emulator' 'platform-tools' "$IMAGE" >/dev/null
 export ANDROID_USER_HOME="$HOME/.android"
@@ -82,17 +90,26 @@ adb shell settings put system screen_off_timeout 1200000
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb shell settings put global animator_duration_scale 1
-adb shell cmd connectivity airplane-mode enable
+if [[ "$API" == 29 || "$API" == 30 ]]; then
+  adb shell svc wifi disable
+  adb shell svc data disable
+  adb shell settings put global airplane_mode_on 1
+else
+  adb shell cmd connectivity airplane-mode enable
+fi
 adb logcat -c
 if [[ "$SUITE" == upgrade ]]; then
   python3 -u qa/upgrade159.py
 else
   [[ -z "$(adb shell pm list packages "$PACKAGE")" ]]
+  if [[ "$SUITE" == compat ]]; then adb install stable.apk; fi
   adb install "$APK"
   adb shell dumpsys package "$PACKAGE" | grep 'versionCode=159 '
   echo "PASS clean install 159"
   if [[ "$SUITE" == clinical ]]; then
     python3 -u qa/clinical_device.py
+  elif [[ "$SUITE" == compat ]]; then
+    python3 -u qa/compat159.py
   elif [[ "$SUITE" == quick ]]; then
     python3 -u qa/quick159.py
   else
