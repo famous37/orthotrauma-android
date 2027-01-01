@@ -96,10 +96,21 @@ def fixture_test(ns):
     assert ui.find(ns, "Chapter 1") is not None
     scroll(ns, .77, .24)
     hidden = capture("scrolled", shown=False)
-    assert ui.find(hidden, "Chapter 1") is None
+    # UI Automator can still expose the bottom of the first section behind
+    # the sticky header. Measure actual document movement instead of assuming
+    # an exact fling distance on a loaded emulator.
+    third = ui.find(hidden, "Chapter 3")
+    if third is not None:
+        travel = ui.rect(ui.find(ns, "Chapter 3"))[1] - ui.rect(third)[1]
+        assert travel > ui.rect(webview(ns))[3] / 4, travel
+        print("PASS forward movement", travel, "px")
+    else:
+        assert ui.find(hidden, "Chapter 1") is None
+        assert ui.find(hidden, *[f"Chapter {n}" for n in range(4, 37)]) is not None
     assert ui.find(hidden, "Sections") is not None and ui.find(hidden, "Chart") is not None
     scroll(hidden, .77, .24)
-    capture("reading", shown=False)
+    reading = capture("reading", shown=False)
+    assert ui.find(reading, "Chapter 1") is None
     scroll(hidden, .39, .54)
     restored = capture("reversed")
     fixture_controls(restored)

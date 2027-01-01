@@ -13,7 +13,7 @@ import assets_permissions11 as permissions
 from internal12 import NS, SRC, verify_manifest, require
 
 CERT = '5de203fe3edd88344108d5889698418a588648f87bb8379c301f4c29619b4c6e'
-DIGEST = 'd70c5223d65b9aa0099918f4fa6c190a6dfd7ec2c4542f1caef8d2fc1798ccaa'
+DIGEST = '0f50965114ffcfe363de8365ae9061dee2e458fc5bb81d77d573318bcfd8475e'
 
 
 def check(apk):
