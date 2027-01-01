@@ -29,6 +29,9 @@ internal data class BrowserClearance(
         val ms = if (st < t || sb < b) 230 else 210
         // The site's tools drawer reads the marker and the root padding itself.
         // Do not override its positioning, or move the non-sticky landscape search.
+        // Blogger sets html to 100% height. Let the canvas grow with the article
+        // so the bottom inset comes after the last card. Keep the site navigation
+        // in its own paint layer below the tools drawer during viewport changes.
         return """
 (function(){
  if(window.top!==window.self || location.protocol!=='https:' || location.port ||
@@ -44,6 +47,9 @@ internal data class BrowserClearance(
   style.textContent=`
    html{padding-top:${t}px!important;padding-bottom:${b}px!important;box-sizing:border-box;
         scroll-padding-top:${st}px;scroll-padding-bottom:${sb}px}
+   html.v2{height:auto!important;min-height:100%}
+   body#ds-top{background-repeat:no-repeat}
+   body#ds-top .tabs-outer .vk-navmenu{position:relative;z-index:1;transform:translateZ(0)}
    body>header{top:${st}px!important}
    body>footer{bottom:${sb}px!important}
    @media(min-height:471px){#vs-library .ml-tools{top:${st}px!important}}

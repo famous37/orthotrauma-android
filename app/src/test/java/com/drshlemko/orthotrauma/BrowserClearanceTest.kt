@@ -32,6 +32,14 @@ class BrowserClearanceTest {
         assertTrue(hidden.contains("body>footer{bottom:28.0px"))
         assertTrue(hidden.contains("prefers-reduced-motion:no-preference"))
     }
+    @Test fun bloggerContentCanGrowAndPaintItsNavigationIndependently() {
+        for (size in listOf(BrowserClearance(112f,106f), BrowserClearance(48f,0f))) {
+            val css = size.script()
+            assertTrue(css.contains("html.v2{height:auto!important;min-height:100%}"))
+            assertTrue(css.contains("body#ds-top .tabs-outer .vk-navmenu"))
+            assertTrue(css.contains("transform:translateZ(0)"))
+        }
+    }
     @Test fun nonFiniteOrOutOfRangeMeasurementsAreClamped() {
         val css = BrowserClearance(Float.NaN, Float.POSITIVE_INFINITY, -12f, 900f).script()
         assertTrue(css.contains("insets='0.0:0.0:0.0:600.0'"))
