@@ -40,18 +40,20 @@ internal data class BrowserClearance(
  // Article controls live in an open shadow root. They cannot see document
  // selectors, but inherit the current safe offsets from their host.
  function article(){
-  const host=document.getElementById('vsACS'),scope=host&&host.shadowRoot;
-  if(!scope || scope.getElementById(id))return;
-  const sheet=document.createElement('style');
-  sheet.id=id;
-  sheet.textContent=`
-   nav{top:var(--ortho-top,0px)!important}
-   .dock6{bottom:calc(var(--ortho-bottom,0px) + 8px)!important;box-shadow:none!important}
-   @media(prefers-reduced-motion:no-preference){
-    nav{transition:top var(--ortho-ms,0ms) cubic-bezier(.4,0,.2,1)}
-    .dock6{transition:bottom var(--ortho-ms,0ms) cubic-bezier(.4,0,.2,1)}
-   }`;
-  scope.appendChild(sheet);
+  for(const [hostId,selector] of [['vsACS','nav'],['vsVte','nav'],['dfshlemko','.bar'],['vsLimbAtlas','.rail']]){
+   const host=document.getElementById(hostId),scope=host&&host.shadowRoot;
+   if(!scope || scope.getElementById(id))continue;
+   const sheet=document.createElement('style');
+   sheet.id=id;
+   sheet.textContent=`
+    `+selector+`{top:var(--ortho-top,0px)!important;box-shadow:none!important}
+    .dock6{bottom:calc(var(--ortho-bottom,0px) + 8px)!important;box-shadow:none!important}
+    @media(prefers-reduced-motion:no-preference){
+     `+selector+`{transition:top var(--ortho-ms,0ms) cubic-bezier(.4,0,.2,1)}
+     .dock6{transition:bottom var(--ortho-ms,0ms) cubic-bezier(.4,0,.2,1)}
+    }`;
+   scope.appendChild(sheet);
+  }
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',article,{once:true});
  function apply(){
@@ -65,10 +67,12 @@ internal data class BrowserClearance(
   style.textContent=`
    html{padding-top:${t}px!important;padding-bottom:${b}px!important;box-sizing:border-box;
         scroll-padding-top:${st}px;scroll-padding-bottom:${sb}px}
-   #vsACS{--ortho-top:${st}px;--ortho-bottom:${sb}px;--ortho-ms:${ms}ms}
+   #vsACS,#vsVte,#dfshlemko,#vsLimbAtlas{--ortho-top:${st}px;--ortho-bottom:${sb}px;--ortho-ms:${ms}ms}
    html.v2{height:auto!important;min-height:100%}
    body#ds-top{background-repeat:no-repeat}
    body#ds-top .tabs-outer .vk-navmenu{position:relative;z-index:1;transform:translateZ(0)}
+   body#ds-top .ncontrols{top:${st}px!important;box-shadow:none!important}
+   #vs-library .ml-tools{box-shadow:none!important}
    body>header{top:${st}px!important}
    body>footer{bottom:${sb}px!important}
    @media(min-height:471px){#vs-library .ml-tools{top:${st}px!important}}
@@ -79,7 +83,7 @@ internal data class BrowserClearance(
    .drs-zoom{padding-top:calc(${st}px + 64px)!important;padding-bottom:calc(${sb}px + 16px)!important}
    .drs-zoom .drs-zoom-close,.drs-skip-link:focus{top:calc(${st}px + 10px)!important}
    @media(prefers-reduced-motion:no-preference){
-    body>header,#vs-library .ml-tools,#vs-library #vs-catalog-nav{transition:top ${ms}ms cubic-bezier(.4,0,.2,1)}
+    body>header,body#ds-top .ncontrols,#vs-library .ml-tools,#vs-library #vs-catalog-nav{transition:top ${ms}ms cubic-bezier(.4,0,.2,1)}
     body>footer{transition:bottom ${ms}ms cubic-bezier(.4,0,.2,1)}
    }`;
   if(!style.isConnected)(document.head||root).appendChild(style);

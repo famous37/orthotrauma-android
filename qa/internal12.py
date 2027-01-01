@@ -13,7 +13,7 @@ SRC = ROOT/'app/src/main'
 CODE = SRC/'java/com/drshlemko/orthotrauma'
 NS = '{http://schemas.android.com/apk/res/android}'
 INTERNAL = ('com.drshlemko.orthotrauma.internal', '164', '1.3.0-internal.34', 'OrthoTrauma Test')
-PUBLIC = ('com.drshlemko.orthotrauma', '158', '1.3.0', 'OrthoTrauma')
+PUBLIC = ('com.drshlemko.orthotrauma', '165', '1.4.0', 'OrthoTrauma')
 PROFILE_RECEIVER = 'androidx.profileinstaller.ProfileInstallReceiver'
 
 def require(condition, msg):
