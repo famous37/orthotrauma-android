@@ -1,0 +1,42 @@
+# Кісткова тканина, стероїди, подагра та профілактика
+
+1 січня 2027 року · 11p · 25 карток, 47 схем. У групі кісткової тканини 20 карток і 38 схем, у групі профілактики 5 карток і 9 схем. Дата в кожній картці стосується питань, зазначених біля джерел. Вибір форми, місцеві показання та індивідуальні протипоказання звіряють перед призначенням.
+
+## Остеопороз і порушення мінерального обміну
+
+| Препарат і джерело | Що звірено |
+| --- | --- |
+| [Алендронат](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2baf8516-4148-9007-e063-6394a90a8094) і [ризедронат](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=24ed00e0-25e2-49a8-97fc-66c1b417dc0b) | Тижневе дозування, пропущена таблетка та окрема щоденна схема ризедронату при лікуванні ґлюкокортикоїдами. При хворобі Педжета різняться і дози, і тривалість курсів [алендронату](https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=14e931fd-2c5f-4d90-b7db-5980706f4a56) та [ризедронату](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f715718a-407d-4e2a-9834-74a8f1361d03). |
+| [Золедронова кислота](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf) | Щорічна інфузія при остеопорозі, одноразова при хворобі Педжета та окрема послідовність [після деносумабу](https://www.nogg.org.uk/full-guideline/section-6-pharmacological-treatment-options). У разі повторної інфузії знову визначають CrCl. Повторну дозу за відсутности CTX розглядають індивідуально. |
+| [Деносумаб](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=49e5afe9-a0c7-40c4-af9f-f287a80c5c88) | Наступну ін’єкцію відлічують від фактичної дати попередньої. При тяжкій хворобі нирок потрібен окремий контроль кальцію. Припинення або затримка лікування потребують завчасного пляну. |
+| [Терипаратид](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=aae667c5-381f-4f92-93df-2ed6158d07b0), [ромосозумаб](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=471baba2-7154-4488-9891-0db2f46791e7), [абалопаратид](https://www.medicines.org.uk/emc/product/100022/smpc) | Добові та місячні дози, тривалість за [NOGG](https://www.nogg.org.uk/full-guideline/section-6-pharmacological-treatment-options) й наступна антирезорбтивна терапія. Для ромосозумабу розмежовано застереження США щодо попереднього року й протипоказання за NOGG після будь-якого інфаркту міокарда чи інсульту. |
+| Ібандронат у [таблетках](https://www.medicines.org.uk/emc/product/9383/smpc) та [розчині для ін’єкцій](https://www.medicines.org.uk/emc/product/9384/smpc) | Якщо до чергової дози лишилося щонайбільше 7 днів, зачекайте до заплянованої дати. Ін’єкції мають окремий тримісячний інтервал. |
+| [Ралоксифен](https://www.medicines.org.uk/emc/product/10406/smpc) | Зупинити за 3 доби до заплянованої тривалої іммобілізації або негайно в разі вимушеної нерухомости. Поновити після усунення причини й повного відновлення рухливости. |
+| [Кальцитонін](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=26caf31f-7f7c-48a8-a1ac-35d2ceefda2b) | Початкова доза при гострій гіперкальціємії. [Межа 48–72 год](https://www.endocrine.org/clinical-practice-guidelines/hypercalcemia) стосується гіперкальціємії при злоякісних новотворах. |
+| [Холекальциферол](https://www.medicines.org.uk/emc/product/101202/smpc) і [кальцію карбонат](https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/) | Дорослі норми споживання кальцію охоплюють їжу й добавки. [RCH Melbourne](https://www.rch.org.au/clinicalguide/guideline_index/Vitamin_D_deficiency/) розмежовує корекцію дефіциту вітаміну D, підтримувальні дози для дітей і лікування аліментарного рахіту. |
+
+За [NOGG, розділ 7](https://www.nogg.org.uk/full-guideline/section-7-strategies-management-osteoporosis-and-fracture-risk) тривалість лікування бісфосфонатами залежить також від дози пероральних ґлюкокортикоїдів і переломів під час лікування. За нового перелому перевіряють дотримання схеми й вторинні причини остеопорозу та переглядають терапію. Подовження курсу стосується ситуації, коли препарат залишили.
+
+## Стероїди та подагра
+
+| Препарат і джерело | Що звірено |
+| --- | --- |
+| Дексаметазон для [дорослих](https://www.ashp.org/-/media/assets/policy-guidelines/docs/endorsed-documents/endorsed-documents-fourth-consensus-guidelines-postop-nausea-vomiting.pdf?hash=51AA0BB14917B9FE4A6A74260899899A&rev=524685bbf01c492d9979f5bff5f4f5c2) і [дітей](https://cdn-links.lww.com/permalink/aa/f/aa_1_1_2025_09_14_gan_aa-d-25-00465_sdc1.pdf#page=41) | Профілактика післяопераційної нудоти й блювання при індукції анестезії. У дитячій схемі перевірено разову межу 4 мг. |
+| [Метилпреднізолону ацетат](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9a7b3837-e038-48bf-97e9-78ad463760dc) і [тріямцинолону ацетонід](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0bc9c75f-963c-40b0-995b-dfcbd50371a5) | Внутрішньосуглобові дози залежно від розміру суглоба. Перед уведенням треба виключити інфекцію. |
+| Гідрокортизон для [дорослих](https://pmc.ncbi.nlm.nih.gov/articles/PMC7385786/) і [дітей](https://adc.bmj.com/content/archdischild/108/11/871.full.pdf#page=5) | У великих операціях при недостатності надниркових залоз різняться болюс при індукції, повторна доза під час операції та післяопераційна доза. У таблиці 4.2 BSPED вказано вік понад і менш ніж 28 діб. На самій межі потрібне уточнення. Калькулятор приймає хронологічний вік, скоригований вік визначають окремо. |
+| [Преднізолон](https://ard.bmj.com/content/annrheumdis/early/2016/07/25/annrheumdis-2016-209707.full.pdf?with-ds=yes#page=3) | Для нападу подагри перевірено короткий курс за рекомендацією 2 EULAR. |
+| [Колхіцин](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d6adc880-5499-4691-93f3-27c87902d5fc) | Окремі дози при нападі та під час профілактики, застереження при нирковій недостатності й взаємодії. |
+| [Алопуринол](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=005048dd-844f-468c-bf56-1a09727e3477) і [фебуксостат](https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=54de10ef-fe5f-4930-b91d-6bbb04c664bd&type=display) | Для алопуринолу в інструкції США наведено початкові дози за рШКФ і поріг титрування ≤6 мг/дл. [ACR](https://pubmed.ncbi.nlm.nih.gov/32390306/) визначає клінічну мету <6 мг/дл. Для фебуксостату окремо звірено обмеження за CrCl. |
+
+## Профілактика після травми й перед операцією
+
+| Засіб і джерело | Що звірено |
+| --- | --- |
+| [Вакцина проти правця](https://www.immunize.org/wp-content/uploads/acip/general-recs.pdf#page=101) і [протиправцевий імуноглобулін](https://www.cdc.gov/tetanus/hcp/clinical-guidance/) | Для [вибору вакцини](https://www.cdc.gov/vaccines/hcp/imz-schedules/child-adolescent-notes.html) потрібен точний вік. Якщо введено один повний місяць, фільтр не розрізняє віку до й після 6 тижнів. Для імуноглобуліну залишено фіксовану профілактичну дозу CDC. |
+| [Антирабічна вакцина, CDC](https://www.cdc.gov/rabies/hcp/clinical-care/post-exposure-prophylaxis.html) та [ВООЗ](https://cdn.who.int/media/docs/default-source/travel-and-health/9789241580472-eng-chapter-6.pdf#page=33) | Розрізнено внутрішньом’язовий і внутрішньошкірний курси. Окремо звірено [попередні щеплення](https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/rabies.html) й [імуносупресію](https://www.cdc.gov/yellow-book/hcp/travelers-with-additional-considerations/immunocompromised-travelers.html). |
+| [Антирабічний імуноглобулін людини](https://www.cdc.gov/rabies/hcp/clinical-care/biologics.html) | За CDC, якщо є показання й [рани не виявлено](https://www.cdc.gov/han/php/notices/han00533.html), усю дозу вводять внутрішньом’язово віддалік від вакцини. За [ВООЗ](https://www.who.int/docs/default-source/immunization/position_paper_documents/rabies/pp-rabies-summary-2018.pdf#page=2) обчислена кількість є верхньою межею для місцевої інфільтрації. Схеми не поєднують. |
+| [Хлоргексидин](https://www.cdc.gov/staphylococcus-aureus/hcp/prevent-in-acute-care-facilities/) | Передопераційне миття в межах деколонізації та [обмеження для засобу, який змивають](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=424b8852-87c2-4b53-abab-838c46034a79). |
+
+## Перевірка
+
+Запустіть `node qa/bone11p.cjs` і `node qa/medications.cjs` з кореня репозиторію. Перевірки охоплюють обидві мовні версії, межі фільтрів, розрахункові дози й розмежування шляхів уведення. Місцеві календарі щеплень і доступні форми препаратів слід окремо звірити перед клінічним застосуванням.

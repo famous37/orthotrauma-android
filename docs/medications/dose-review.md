@@ -86,7 +86,7 @@ Each line groups records sharing one primary source URL. The identifiers combine
 | [ASH/ISTH · updated paediatric VTE guidelines, tables 7–8 (2025)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12235321/>) | enoxaparin/3, enoxaparin/4, enoxaparin/5, enoxaparin/6 |
 | [European trauma bleeding guideline 6e · recommendation 23](<https://link.springer.com/article/10.1186/s13054-023-04327-7>) | tranexamic-acid/1, vitamin-k/1 + |
 | [NOGG · Treatment options § 6](<https://www.nogg.org.uk/full-guideline/section-6-pharmacological-treatment-options>) | zoledronic-acid/2 + |
-| [NOGG 2024 · §§6–7](<https://www.nogg.org.uk/sites/nogg/download/NOGG-Guideline-2024.pdf>) | teriparatide/1 |
+| [NOGG 2024 · §§6–7](<https://www.nogg.org.uk/sites/nogg/download/NOGG-Guideline-2024.pdf>) | teriparatide/1 + |
 | [NIH ODS · Calcium, Table 1, supplements and interactions](<https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/>) | calcium-carbonate/1 |
 | [Gan et al. · Fourth Consensus Guidelines for PONV, Table 4](<https://www.ashp.org/-/media/assets/policy-guidelines/docs/endorsed-documents/endorsed-documents-fourth-consensus-guidelines-postop-nausea-vomiting.pdf?hash=51AA0BB14917B9FE4A6A74260899899A&rev=524685bbf01c492d9979f5bff5f4f5c2>) | dexamethasone/1 |
 | [Gan et al. · Fifth Consensus Guidelines for PONV, paediatric prophylaxis p. 40](<https://cdn-links.lww.com/permalink/aa/f/aa_1_1_2025_09_14_gan_aa-d-25-00465_sdc1.pdf#page=41>) | dexamethasone/2 |
@@ -95,9 +95,9 @@ Each line groups records sharing one primary source URL. The identifiers combine
 | [ACIP · Vaccine administration, Table 6-1](<https://www.immunize.org/wp-content/uploads/acip/general-recs.pdf#page=101>) | tetanus-vaccine/1 +, tetanus-vaccine/2 + |
 | [CDC · Clinical guidance for wound management to prevent tetanus](<https://www.cdc.gov/tetanus/hcp/clinical-guidance/>) | tetanus-immunoglobulin/1 |
 | [CDC · Rabies post-exposure prophylaxis guidance](<https://www.cdc.gov/rabies/hcp/clinical-care/post-exposure-prophylaxis.html>) | rabies-vaccine/1 +, rabies-vaccine/2 + |
-| [WHO · International travel and health, Chapter 6, rabies](<https://cdn.who.int/media/docs/default-source/travel-and-health/9789241580472-eng-chapter-6.pdf#page=33>) | rabies-vaccine/3 |
+| [WHO · International travel and health, Chapter 6, rabies](<https://cdn.who.int/media/docs/default-source/travel-and-health/9789241580472-eng-chapter-6.pdf#page=33>) | rabies-vaccine/3 + |
 | [CDC · Rabies biologics, HRIG dose and diluent](<https://www.cdc.gov/rabies/hcp/clinical-care/biologics.html>) | rabies-immunoglobulin/1 + |
-| [WHO · Rabies clinician FAQs, wound care, PEP and RIG](<https://www.who.int/docs/default-source/ntds/rabies/rabies-clinicians-faqs-20sep2018.pdf>) | rabies-immunoglobulin/2 |
+| [WHO · Rabies clinician FAQs, wound care, PEP and RIG](<https://www.who.int/docs/default-source/ntds/rabies/rabies-clinicians-faqs-20sep2018.pdf>) | rabies-immunoglobulin/2 + |
 | [NICE NG141 · §§ 1.1–1.4, tables 1 and 3](<https://www.nice.org.uk/guidance/ng141/resources/cellulitis-and-erysipelas-antimicrobial-prescribing-pdf-66141774778309>) | flucloxacillin/3 +, penicillin-v/1 +, erythromycin/1 + |
 | [JBDS 01 · Hospital hypoglycaemia, adult algorithms A, C and D, pp. 11–17](<https://abcd.care/sites/default/files/site_uploads/JBDS_Guidelines_Current/JBDS_01_Hypo_Guideline_with_QR_code_January_2023.pdf>) | glucose/1, glucose/2 + |
 | [ADA/EASD/JBDS/AACE/DTS 2024 · Adult hyperglycaemic crises, figs 2, 4 and table 4](<https://diabetesjournals.org/care/article/doi/10.2337/dci24-0032/156808/Hyperglycemic-Crises-in-Adults-With-Diabetes-A>) | sodium-chloride/1 + |
@@ -188,7 +188,7 @@ Each line groups records sharing one primary source URL. The identifiers combine
 | [DailyMed · Depo-Medrol, local administration, joint size table](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9a7b3837-e038-48bf-97e9-78ad463760dc>) | methylprednisolone/1 |
 | [DailyMed · Kenalog-40 · Local dosage and administration, precautions](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0bc9c75f-963c-40b0-995b-dfcbd50371a5>) | triamcinolone/1 |
 | [DailyMed · Colcrys §§2.1, 2.4–2.6, 4, 5, 7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d6adc880-5499-4691-93f3-27c87902d5fc>) | colchicine/1, colchicine/2 + |
-| [DailyMed · Allopurinol §§2.1–2.3, 2.6 Table 1, 5, 7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=005048dd-844f-468c-bf56-1a09727e3477>) | allopurinol/1, allopurinol/2 |
+| [DailyMed · Allopurinol §§2.1–2.3, 2.6 Table 1, 5, 7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=005048dd-844f-468c-bf56-1a09727e3477>) | allopurinol/1 +, allopurinol/2 + |
 | [Flucloxacillin IV · Osteomyelitis · UK SmPC §§4.1–4.5](<https://www.medicines.org.uk/emc/product/12396/smpc>) | flucloxacillin/2 + |
 | [GlucaGen HypoKit · UK SmPC §§4.1–4.5, 6.6](<https://www.medicines.org.uk/emc/product/1289/smpc>) | glucagon/1 |
 | [Baqsimi · US prescribing information §§2–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f1f5df9b-872f-44e5-a18f-f0b68e7e9254>) | glucagon/2 |
@@ -253,4 +253,4 @@ Each line groups records sharing one primary source URL. The identifiers combine
 | Джерело / Source | Схеми / Records |
 |---|---|
 | [Nelson et al. · Periprosthetic joint infection, table 2 (CID)](<https://doi.org/10.1093/cid/ciad360>) | rifampicin/3 +, levofloxacin/1 + |
-| [Management of gout in the primary care setting · Table 2](<https://pmc.ncbi.nlm.nih.gov/articles/PMC9004428/>) | prednisolone/1 |
+| [Management of gout in the primary care setting · Table 2](<https://pmc.ncbi.nlm.nih.gov/articles/PMC9004428/>) | prednisolone/1 + |

@@ -2171,9 +2171,9 @@ Candida-артрит нативного суглоба після дренува
 
 До лікування скоригуйте дефіцит кальцію й вітаміну D, оцініть стан ротової порожнини. При дисфагії припиніть таблетки. Новий біль у стегні потребує виключення атипового перелому.
 
-**Пероральна альтернатива · один день місяця · перорально**
+**Таблетки · та сама календарна дата щомісяця · перорально**
 
-150 мг раз на місяць після ≥6 год нічного голодування. Запийте простою водою. Залишайтеся у вертикальному положенні, почекайте ≥60 хв до їди, інших напоїв чи ліків. Перегляньте потребу особливо після 5 років. Пропущену таблетку прийміть наступного ранку, лише якщо до планової дози понад 7 днів. Далі дотримуйтеся початкового графіка.
+150 мг раз на місяць після ≥6 год нічного голодування. Запийте простою водою. Залишайтеся у вертикальному положенні, почекайте ≥60 хв до їди, інших напоїв чи ліків. Перегляньте потребу особливо після 5 років. Пропущену таблетку прийміть наступного ранку, лише якщо до планової дози понад 7 днів. Далі дотримуйтеся початкового графіка. Якщо лишилося ≤7 днів, зачекайте до чергової дози. Не приймайте двох таблеток за тиждень.
 
 [SmPC · Bonviva 150 mg §§ 4.1–4.5](<https://www.medicines.org.uk/emc/product/9383/smpc>)
 
@@ -2211,7 +2211,7 @@ Candida-артрит нативного суглоба після дренува
 
 **Повна мобільність · низький ризик ВТЕ · перорально**
 
-60 мг перорально раз на добу тривало. Перегляньте при кожній зміні мобільності. Припиніть за 3 доби до планової тривалої іммобілізації.
+60 мг перорально раз на добу тривало. Перегляньте при кожній зміні мобільності. Припиніть за 3 доби до планової тривалої іммобілізації. За вимушеної тривалої нерухомости припиніть негайно. Відновіть лише після усунення причини й повного відновлення рухливости.
 
 [SmPC · Raloxifene 60 mg §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/10406/smpc>)
 
@@ -2267,7 +2267,7 @@ Candida-артрит нативного суглоба після дренува
 
 **Після відміни деносумабу · окрема схема NOGG · в/в**
 
-5 мг в/в за ≥15 хв через 6 місяців після останнього введення деносумабу. Оцініть CTX через 3 та 6 місяців після інфузії для вибору часу повторної дози. Якщо CTX недоступний, розгляньте ще 5 мг через 6 місяців після першої інфузії поза стандартною річною схемою.
+5 мг в/в за ≥15 хв через 6 місяців після останнього введення деносумабу. Оцініть CTX через 3 та 6 місяців після інфузії для вибору часу повторної дози. Якщо CTX недоступний, розгляньте ще 5 мг через 6 місяців після першої інфузії поза стандартною річною схемою. Перед повторною інфузією знову перевірте кальцій та CrCl. За CrCl &lt;35 мл/хв або гострого ушкодження нирок потрібна інша тактика.
 
 [NOGG · Treatment options § 6](<https://www.nogg.org.uk/full-guideline/section-6-pharmacological-treatment-options>)
 
@@ -2276,8 +2276,6 @@ Candida-артрит нативного суглоба після дренува
 - [DailyMed · Reclast §§2–5, 7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf>)
 - [NOGG 2024 · §§6–7](<https://www.nogg.org.uk/sites/nogg/download/NOGG-Guideline-2024.pdf>)
 - [NOGG · Treatment options § 6](<https://www.nogg.org.uk/full-guideline/section-6-pharmacological-treatment-options>)
-- [DailyMed · Reclast §§ 2.3, 2.6 and 5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf>)
-- [DailyMed · Reclast, safety and infusion](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf>)
 
 </details>
 
@@ -2330,15 +2328,13 @@ Candida-артрит нативного суглоба після дренува
 
 5 мг в/в одноразово за ≥15 хв. За інструкцією Reclast 1500 мг елементарного кальцію на добу у розділених дозах та 800 МО вітаміну D на добу, особливо перші 2 тижні. Не повторюйте автоматично щороку.
 
-[DailyMed · Reclast §§ 2.3, 2.6 and 5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf>)
+[DailyMed · Reclast §§2–5, 7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf>)
 
 <details><summary>Усі джерела картки</summary>
 
 - [DailyMed · Reclast §§2–5, 7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf>)
 - [NOGG 2024 · §§6–7](<https://www.nogg.org.uk/sites/nogg/download/NOGG-Guideline-2024.pdf>)
 - [NOGG · Treatment options § 6](<https://www.nogg.org.uk/full-guideline/section-6-pharmacological-treatment-options>)
-- [DailyMed · Reclast §§ 2.3, 2.6 and 5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf>)
-- [DailyMed · Reclast, safety and infusion](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf>)
 
 </details>
 
@@ -5923,9 +5919,9 @@ Not recommended at CrCl &lt;30 mL/min. IV use is also discouraged with creatinin
 
 Correct calcium and vitamin D deficits and assess oral health first. Stop tablets for dysphagia. New thigh pain warrants exclusion of atypical fracture.
 
-**Oral option · same calendar day each month · oral**
+**Tablets · same calendar day each month · oral**
 
-150 mg monthly after ≥6 h overnight fasting. Use plain water. Remain upright and wait ≥60 min before food, other drinks or medicines. Reassess need especially after 5 years. Take a missed tablet the next morning only if the next scheduled dose is more than 7 days away. Keep the original schedule thereafter.
+150 mg monthly after ≥6 h overnight fasting. Use plain water. Remain upright and wait ≥60 min before food, other drinks or medicines. Reassess need especially after 5 years. Take a missed tablet the next morning only if the next scheduled dose is more than 7 days away. Keep the original schedule thereafter. If ≤7 days remain, wait for the next scheduled dose. Never take two tablets in the same week.
 
 [SmPC · Bonviva 150 mg §§ 4.1–4.5](<https://www.medicines.org.uk/emc/product/9383/smpc>)
 
@@ -5963,7 +5959,7 @@ Stop promptly after injury causing prolonged immobility. Stop 3 days before plan
 
 **Fully mobile · low VTE risk · oral**
 
-60 mg orally once daily long term. Reassess whenever mobility changes. Stop 3 days before planned prolonged immobilisation.
+60 mg orally once daily long term. Reassess whenever mobility changes. Stop 3 days before planned prolonged immobilisation. Stop promptly for unplanned prolonged immobilisation. Resume only once the cause has resolved and full mobility has returned.
 
 [SmPC · Raloxifene 60 mg §§ 4.2–4.5](<https://www.medicines.org.uk/emc/product/10406/smpc>)
 
@@ -6019,7 +6015,7 @@ Ensure hydration, correct vitamin D deficiency and hypocalcaemia, and examine th
 
 **After stopping denosumab · separate NOGG schedule · IV**
 
-5 mg IV over ≥15 min at 6 months after the last denosumab dose. Assess CTX at 3 and 6 months after infusion to guide repeat dosing. If CTX is unavailable, consider another 5 mg at 6 months after the first infusion outside standard annual dosing.
+5 mg IV over ≥15 min at 6 months after the last denosumab dose. Assess CTX at 3 and 6 months after infusion to guide repeat dosing. If CTX is unavailable, consider another 5 mg at 6 months after the first infusion outside standard annual dosing. Recheck calcium and CrCl before any repeat infusion. Choose another strategy if CrCl &lt;35 mL/min or there is acute kidney injury.
 
 [NOGG · Treatment options § 6](<https://www.nogg.org.uk/full-guideline/section-6-pharmacological-treatment-options>)
 
@@ -6028,8 +6024,6 @@ Ensure hydration, correct vitamin D deficiency and hypocalcaemia, and examine th
 - [DailyMed · Reclast §§2–5, 7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf>)
 - [NOGG 2024 · §§6–7](<https://www.nogg.org.uk/sites/nogg/download/NOGG-Guideline-2024.pdf>)
 - [NOGG · Treatment options § 6](<https://www.nogg.org.uk/full-guideline/section-6-pharmacological-treatment-options>)
-- [DailyMed · Reclast §§ 2.3, 2.6 and 5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf>)
-- [DailyMed · Reclast, safety and infusion](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf>)
 
 </details>
 
@@ -6082,15 +6076,13 @@ Ensure hydration, correct vitamin D deficiency and hypocalcaemia, and examine th
 
 5 mg IV once over ≥15 min. Reclast specifies 1500 mg elemental calcium daily in divided doses and 800 IU vitamin D daily, particularly for the first 2 weeks. No automatic annual repeat.
 
-[DailyMed · Reclast §§ 2.3, 2.6 and 5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf>)
+[DailyMed · Reclast §§2–5, 7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf>)
 
 <details><summary>All monograph references</summary>
 
 - [DailyMed · Reclast §§2–5, 7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf>)
 - [NOGG 2024 · §§6–7](<https://www.nogg.org.uk/sites/nogg/download/NOGG-Guideline-2024.pdf>)
 - [NOGG · Treatment options § 6](<https://www.nogg.org.uk/full-guideline/section-6-pharmacological-treatment-options>)
-- [DailyMed · Reclast §§ 2.3, 2.6 and 5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf>)
-- [DailyMed · Reclast, safety and infusion](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf>)
 
 </details>
 

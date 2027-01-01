@@ -9801,8 +9801,8 @@ globalThis.medCatalog={
      "age": "adult",
      "route": "PO",
      "dose": [
-      "70 мг один раз на тиждень в обраний день. За NOGG планувати щонайменше 5 років, далі переоцінити ризик перелому. За попереднього перелому стегна чи хребця або віку ≥70 років на початку лікування плануйте ≥10 років, якщо терапія залишається прийнятною. Пропущену дозу прийміть наступного ранку після того, як згадали, далі поверніться до звичного дня. Не подвоюйте дозу.",
-      "70 mg once weekly on the same day. NOGG advises planning at least 5 years before reassessing fracture risk. For a prior hip or vertebral fracture or age ≥70 at initiation, plan ≥10 years if treatment remains appropriate. After a missed dose take one tablet the morning after remembering, then resume the usual day. Never double the dose."
+      "70 мг раз на тиждень у той самий день. За NOGG у жінок після менопавзи й чоловіків віком ≥50 років плянуйте щонайменше 5 років лікування з дальшою переоцінкою ризику. Плянуйте ≥10 років, якщо на початку лікування вік ≥70 років, в анамнезі є перелом проксимального відділу стегнової кістки чи хребця або хворий приймає перорально ≥7,5 мг преднізолону на добу чи еквівалентну дозу. За перелому від малої травми впродовж перших 5 років перегляньте лікування. Якщо залишаєте цей препарат, так само подовжте курс. Пропущену таблетку прийміть наступного ранку після того, як згадали. Далі поверніться до звичного дня. Не приймайте двох таблеток за день.",
+      "70 mg once weekly on the same day. Under NOGG, for postmenopausal women and men aged ≥50 plan at least 5 years before reassessing fracture risk. Plan ≥10 years for age ≥70 at initiation, previous hip or vertebral fracture, or oral prednisolone ≥7.5 mg/day or equivalent. If a fragility fracture occurs in the first 5 years, reassess treatment and use the longer duration if continuing the same therapy. Take a missed tablet the morning after remembering, then resume the usual day. Never take two tablets on the same day."
      ],
      "ref": 0,
      "protocols": [
@@ -9839,6 +9839,13 @@ globalThis.medCatalog={
       "Таблетка 40 мг за наявності відповідної форми.",
       "40 mg tablet where this strength is available."
      ]
+    }
+   },
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Тижнева схема при остеопорозі, тривалість за NOGG та окремий курс при хворобі Педжета.",
+     "en": "Weekly osteoporosis dosing, NOGG duration criteria and the separate course for Paget disease."
     }
    }
   },
@@ -9892,8 +9899,8 @@ globalThis.medCatalog={
      "age": "adult",
      "route": "PO",
      "dose": [
-      "35 мг один раз на тиждень в обраний день. За NOGG планувати щонайменше 5 років, далі переоцінити ризик перелому. За попереднього перелому стегна чи хребця або віку ≥70 років на початку лікування плануйте ≥10 років, якщо терапія залишається прийнятною. Пропущену дозу прийміть наступного ранку після того, як згадали, далі поверніться до звичного дня. Не подвоюйте дозу.",
-      "35 mg once weekly on the same day. NOGG advises planning at least 5 years before reassessing fracture risk. For a prior hip or vertebral fracture or age ≥70 at initiation, plan ≥10 years if treatment remains appropriate. After a missed dose take one tablet the morning after remembering, then resume the usual day. Never double the dose."
+      "35 мг раз на тиждень у той самий день. За NOGG у жінок після менопавзи й чоловіків віком ≥50 років плянуйте щонайменше 5 років лікування з дальшою переоцінкою ризику. Плянуйте ≥10 років, якщо на початку лікування вік ≥70 років, в анамнезі є перелом проксимального відділу стегнової кістки чи хребця або хворий приймає перорально ≥7,5 мг преднізолону на добу чи еквівалентну дозу. За перелому від малої травми впродовж перших 5 років перегляньте лікування. Якщо залишаєте цей препарат, так само подовжте курс. Пропущену таблетку прийміть наступного ранку після того, як згадали. Далі поверніться до звичного дня. Не приймайте двох таблеток за день.",
+      "35 mg once weekly on the same day. Under NOGG, for postmenopausal women and men aged ≥50 plan at least 5 years before reassessing fracture risk. Plan ≥10 years for age ≥70 at initiation, previous hip or vertebral fracture, or oral prednisolone ≥7.5 mg/day or equivalent. If a fragility fracture occurs in the first 5 years, reassess treatment and use the longer duration if continuing the same therapy. Take a missed tablet the morning after remembering, then resume the usual day. Never take two tablets on the same day."
      ],
      "ref": 0,
      "protocols": [
@@ -9944,6 +9951,13 @@ globalThis.medCatalog={
       "Immediate-release 30 mg tablet."
      ]
     }
+   },
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Таблетки негайного вивільнення при остеопорозі, лікуванні ґлюкокортикоїдами та хворобі Педжета.",
+     "en": "Immediate-release schedules for osteoporosis, glucocorticoid exposure and Paget disease."
+    }
    }
   },
   {
@@ -9985,14 +9999,6 @@ globalThis.medCatalog={
     [
      "NOGG · Treatment options § 6",
      "https://www.nogg.org.uk/full-guideline/section-6-pharmacological-treatment-options"
-    ],
-    [
-     "DailyMed · Reclast §§ 2.3, 2.6 and 5",
-     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf"
-    ],
-    [
-     "DailyMed · Reclast, safety and infusion",
-     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf"
     ]
    ],
    "doses": [
@@ -10004,8 +10010,8 @@ globalThis.medCatalog={
      "age": "adult",
      "route": "IV",
      "dose": [
-      "5 мг за ≥15 хв один раз на рік. Максимум 5 мг за інфузію. За NOGG планувати щонайменше 3 роки, далі переоцінити ризик. За попереднього перелому стегна чи хребця або віку ≥70 років на початку лікування плануйте ≥6 років, якщо терапія залишається прийнятною.",
-      "5 mg over ≥15 min once a year. Maximum 5 mg per infusion. NOGG advises planning at least 3 years before reassessment. For a prior hip or vertebral fracture or age ≥70 at initiation, plan ≥6 years if treatment remains appropriate."
+      "5 мг за ≥15 хв один раз на рік. Максимум 5 мг за інфузію. За NOGG у жінок після менопавзи й чоловіків віком ≥50 років плянуйте щонайменше 3 років лікування з дальшою переоцінкою ризику. Плянуйте ≥6 років, якщо на початку лікування вік ≥70 років, в анамнезі є перелом проксимального відділу стегнової кістки чи хребця або хворий приймає перорально ≥7,5 мг преднізолону на добу чи еквівалентну дозу. За перелому від малої травми впродовж перших 3 років перегляньте лікування. Якщо залишаєте цей препарат, так само подовжте курс.",
+      "5 mg over ≥15 min once a year. Maximum 5 mg per infusion. Under NOGG, for postmenopausal women and men aged ≥50 plan at least 3 years before reassessing fracture risk. Plan ≥6 years for age ≥70 at initiation, previous hip or vertebral fracture, or oral prednisolone ≥7.5 mg/day or equivalent. If a fragility fracture occurs in the first 3 years, reassess treatment and use the longer duration if continuing the same therapy."
      ],
      "ref": 0,
      "protocols": [
@@ -10023,15 +10029,15 @@ globalThis.medCatalog={
       "After stopping denosumab · separate NOGG schedule"
      ],
      "dose": [
-      "5 мг в/в за ≥15 хв через 6 місяців після останнього введення деносумабу. Оцініть CTX через 3 та 6 місяців після інфузії для вибору часу повторної дози. Якщо CTX недоступний, розгляньте ще 5 мг через 6 місяців після першої інфузії поза стандартною річною схемою.",
-      "5 mg IV over ≥15 min at 6 months after the last denosumab dose. Assess CTX at 3 and 6 months after infusion to guide repeat dosing. If CTX is unavailable, consider another 5 mg at 6 months after the first infusion outside standard annual dosing."
+      "5 мг в/в за ≥15 хв через 6 місяців після останнього введення деносумабу. Оцініть CTX через 3 та 6 місяців після інфузії для вибору часу повторної дози. Якщо CTX недоступний, розгляньте ще 5 мг через 6 місяців після першої інфузії поза стандартною річною схемою. Перед повторною інфузією знову перевірте кальцій та CrCl. За CrCl <35 мл/хв або гострого ушкодження нирок потрібна інша тактика.",
+      "5 mg IV over ≥15 min at 6 months after the last denosumab dose. Assess CTX at 3 and 6 months after infusion to guide repeat dosing. If CTX is unavailable, consider another 5 mg at 6 months after the first infusion outside standard annual dosing. Recheck calcium and CrCl before any repeat infusion. Choose another strategy if CrCl <35 mL/min or there is acute kidney injury."
      ],
      "ref": 2,
      "protocols": [
       "denosumab-exit"
      ],
      "support": [
-      4
+      0
      ]
     },
     {
@@ -10045,7 +10051,7 @@ globalThis.medCatalog={
       "5 мг в/в одноразово за ≥15 хв. За інструкцією Reclast 1500 мг елементарного кальцію на добу у розділених дозах та 800 МО вітаміну D на добу, особливо перші 2 тижні. Не повторюйте автоматично щороку.",
       "5 mg IV once over ≥15 min. Reclast specifies 1500 mg elemental calcium daily in divided doses and 800 IU vitamin D daily, particularly for the first 2 weeks. No automatic annual repeat."
      ],
-     "ref": 3,
+     "ref": 0,
      "protocols": [
       "paget-bone"
      ]
@@ -10063,6 +10069,13 @@ globalThis.medCatalog={
       "Хвороба Педжета з кістковим болем. Один бісфосфонат на курс. Виключіть одночасну терапію остеопорозу іншим бісфосфонатом.",
       "Paget disease with bone pain. Choose one bisphosphonate per course. Exclude concurrent osteoporosis treatment with another bisphosphonate."
      ]
+    }
+   },
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Річна схема, перехід із деносумабу, хвороба Педжета, тривалість інфузії та ниркові протипоказання.",
+     "en": "Annual treatment, transition from denosumab, Paget disease, infusion duration and renal contraindications."
     }
    }
   },
@@ -10120,7 +10133,14 @@ globalThis.medCatalog={
       "secondary-prevention"
      ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Інтервал між ін’єкціями Prolia, пропущена доза й контроль кальцію за тяжкої хвороби нирок.",
+     "en": "Prolia injection interval, missed doses and calcium monitoring in advanced kidney disease."
+    }
+   }
   },
   {
    "id": "teriparatide",
@@ -10162,8 +10182,8 @@ globalThis.medCatalog={
    "doses": [
     {
      "for": [
-      "Курс за NOGG при дуже високому ризику",
-      "Very high fracture risk, NOGG course"
+      "Дуже високий ризик за NOGG у жінок після менопавзи та в чоловіків віком ≥50 років",
+      "Very high risk under NOGG in postmenopausal women and men aged ≥50 years"
      ],
      "age": "adult",
      "route": "SC",
@@ -10174,9 +10194,19 @@ globalThis.medCatalog={
      "ref": 1,
      "protocols": [
       "secondary-prevention"
+     ],
+     "support": [
+      0
      ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Добова підшкірна доза, тривалість курсу й наступне лікування за NOGG.",
+     "en": "Daily subcutaneous dosing, course duration and subsequent treatment under NOGG."
+    }
+   }
   },
   {
    "id": "romosozumab",
@@ -10190,8 +10220,8 @@ globalThis.medCatalog={
     "Severe postmenopausal osteoporosis at very high risk of refracture. Assess cardiovascular history and plan subsequent antiresorptive therapy before initiation."
    ],
    "avoid": [
-    "За NOGG протипоказаний після інфаркту міокарда або інсульту в анамнезі, при гіпокальціємії та алергії до складників.",
-    "Under NOGG guidance contraindicated with any previous myocardial infarction or stroke, hypocalcaemia or component allergy."
+    "За NOGG будь-який перенесений інфаркт міокарда чи інсульт є протипоказанням. Інструкція США забороняє починати лікування впродовж року після цих подій. За інших серцево-судинних чинників ризику зважте користь і ризик. Протипоказання також охоплюють гіпокальціємію та алергію на складники.",
+    "NOGG contraindicates treatment after any previous myocardial infarction or stroke. US labelling advises against initiation if either event occurred in the preceding year. Weigh benefits against risks with other cardiovascular risk factors. Hypocalcaemia and hypersensitivity to ingredients are also contraindications."
    ],
    "organ": [
     "При тяжкій нирковій недостатності або діалізі зростає ризик гіпокальціємії. Контролювати кальцій, забезпечити вітамін D.",
@@ -10232,7 +10262,14 @@ globalThis.medCatalog={
       1
      ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Склад місячної дози, пропущена ін’єкція й відмінності серцево-судинних застережень США та NOGG.",
+     "en": "Monthly dose components, missed injections and differences between US and NOGG cardiovascular precautions."
+    }
+   }
   },
   {
    "id": "calcitonin",
@@ -10297,7 +10334,14 @@ globalThis.medCatalog={
       1
      ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Початкова доза при гіперкальціємії та межа тривалости лікування при злоякісних новотворах.",
+     "en": "Initial hypercalcaemia dosing and duration limit in malignancy."
+    }
+   }
   },
   {
    "id": "cholecalciferol",
@@ -10374,8 +10418,8 @@ globalThis.medCatalog={
      "age": "infant",
      "route": "PO",
      "dose": [
-      "1000 МО щодня 3 місяці. У віці до 3 місяців узгодити з педіатром через обмежені дані.",
-      "1000 IU daily for 3 months. If under 3 months, confirm with paediatrics as evidence is limited."
+      "1000 МО щодня 3 місяці. У віці до 3 місяців узгодити з педіатром через обмежені дані. За тривалого ризику підтримувальна доза становить 400 МО на добу.",
+      "1000 IU daily for 3 months. If under 3 months, confirm with paediatrics as evidence is limited. If risk persists, maintain 400 IU daily."
      ],
      "ref": 1
     },
@@ -10403,15 +10447,22 @@ globalThis.medCatalog={
      "age": "child",
      "route": "PO",
      "dose": [
-      "1000–2000 МО щодня 6 місяців. При клінічному рахіті застосуйте окремий педіатричний протокол із визначенням кальцію, фосфату, лужної фосфатази й паратгормону.",
-      "1000–2000 IU daily for 6 months. Clinical rickets requires a separate paediatric pathway with calcium, phosphate, alkaline phosphatase and parathyroid hormone assessment."
+      "1000–2000 МО щодня 6 місяців. При клінічному рахіті застосуйте окремий педіатричний протокол із визначенням кальцію, фосфату, лужної фосфатази й паратгормону. Якщо ризик зберігається, після корекції продовжуйте по 400–600 МО на добу.",
+      "1000–2000 IU daily for 6 months. Clinical rickets requires a separate paediatric pathway with calcium, phosphate, alkaline phosphatase and parathyroid hormone assessment. If risk persists after correction, continue 400–600 IU daily."
      ],
      "ref": 1,
      "limits": {
       "minMonths": 12
      }
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Доповнення до лікування остеопорозу й щоденні дитячі схеми за віком і ступенем дефіциту.",
+     "en": "Osteoporosis adjunct and daily paediatric regimens by age and deficiency severity."
+    }
+   }
   },
   {
    "id": "calcium-carbonate",
@@ -10459,7 +10510,7 @@ globalThis.medCatalog={
      "age": "adult",
      "route": "PO",
      "dose": [
-      "19–50 років і чоловіки 51–70 років — 1000 мг/добу. Жінки 51–70 років і всі старші за 70 років — 1200 мг/добу. Додавати тільки дефіцит, оптимально до 500 мг елементарного кальцію за прийом. Верхня допустима межа з усіх джерел у 19–50 років становить 2500 мг/добу, від 51 року — 2000 мг/добу.",
+      "19–50 років і чоловіки 51–70 років — 1000 мг/добу. Жінки 51–70 років і всі старші за 70 років — 1200 мг/добу. Додавати тільки дефіцит, оптимально ≤500 мг елементарного кальцію за прийом. Верхня допустима межа з усіх джерел у 19–50 років становить 2500 мг/добу, від 51 року — 2000 мг/добу.",
       "Ages 19–50 and men aged 51–70 need 1000 mg/day. Women aged 51–70 and everyone over 70 need 1200 mg/day. Supplement only the gap, ideally ≤500 mg elemental calcium per dose. The upper intake limit from all sources at ages 19–50 is 2500 mg/day. From age 51 it is 2000 mg/day."
      ],
      "ref": 0,
@@ -10483,7 +10534,14 @@ globalThis.medCatalog={
      ],
      "ref": 1
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Сумарне споживання елементарного кальцію за віком і статтю та супровід лікування аліментарного рахіту.",
+     "en": "Total elemental calcium intake by age and sex and supplementation in nutritional rickets."
+    }
+   }
   },
   {
    "id": "dexamethasone",
@@ -10569,7 +10627,14 @@ globalThis.medCatalog={
       "maxMonths": 216
      }
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Профілактика післяопераційного блювання в дорослих і гранична разова доза в дітей.",
+     "en": "Postoperative vomiting prophylaxis in adults and single-dose cap in children."
+    }
+   }
   },
   {
    "id": "methylprednisolone",
@@ -10618,7 +10683,14 @@ globalThis.medCatalog={
      ],
      "ref": 0
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Внутрішньосуглобові дози ацетату за розміром суглоба.",
+     "en": "Intra-articular acetate doses by joint size."
+    }
+   }
   },
   {
    "id": "hydrocortisone",
@@ -10640,8 +10712,8 @@ globalThis.medCatalog={
     "Monitor fluid balance, sodium and potassium in renal impairment. Cirrhosis may enhance steroid effects."
    ],
    "watch": [
-    "Контролюйте тиск і глюкозу. Вік у фільтрі хронологічний. У недоношених, при значно малій масі для гестаційного віку, затримці росту, тяжкому ожирінні чи нестабільності схему визначте з дитячим ендокринологом без автоматичного розрахунку. Після стабілізації й відновлення харчування перейдіть на пероральні стресові дози.",
-    "Monitor blood pressure and glucose. The filter uses chronological age. For prematurity, markedly small size for gestational age, growth faltering, severe obesity or instability use an individual paediatric endocrine plan without automated dosing. Move to oral sick-day dosing when stable and tolerating feeds."
+    "Контролюйте тиск і глюкозу. Вік у фільтрі хронологічний. У недоношених, при значно малій масі для гестаційного віку, затримці росту, тяжкому ожирінні чи нестабільності схему визначте з дитячим ендокринологом без автоматичного розрахунку. Після стабілізації й відновлення харчування перейдіть на пероральні стресові дози. За скоригованого віку рівно 28 діб межу між схемами уточніть у неонатолога до розрахунку.",
+    "Monitor blood pressure and glucose. The filter uses chronological age. For prematurity, markedly small size for gestational age, growth faltering, severe obesity or instability use an individual paediatric endocrine plan without automated dosing. Move to oral sick-day dosing when stable and tolerating feeds. At exactly 28 days of corrected age confirm the regimen with neonatology before calculating."
    ],
    "forms": [
     "Розчинний натрію сукцинат. Для новонароджених лише форма й розчинник без консервантів.",
@@ -10677,8 +10749,8 @@ globalThis.medCatalog={
     },
     {
      "for": [
-      "Велика операція, від 1 місяця до 17 років. Виключити недоношених зі скоригованим віком <28 діб",
-      "Major surgery, 1 month to 17 years. Exclude preterm infants under 28 days corrected age"
+      "Велика операція, від 1 місяця до 17 років. Скоригований вік >28 діб. Перевірте його вручну.",
+      "Major surgery, 1 month to 17 years. Corrected age >28 days. Confirm this manually."
      ],
      "age": "child",
      "route": "IV",
@@ -10699,8 +10771,8 @@ globalThis.medCatalog={
     },
     {
      "for": [
-      "Після великої операції, 1 місяць – 17 років. Виключити скоригований вік <28 діб і тяжке ожиріння",
-      "After major surgery, 1 month to 17 years. Exclude corrected age under 28 days and severe obesity"
+      "Після великої операції, 1 місяць – 17 років. Скоригований вік >28 діб, без тяжкого ожиріння.",
+      "After major surgery, 1 month to 17 years. Corrected age >28 days, without severe obesity."
      ],
      "age": "child",
      "route": "IV",
@@ -10733,7 +10805,14 @@ globalThis.medCatalog={
      "ref": 1,
      "manual": "single"
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Великі операції при недостатності надниркових залоз. Розмежовано індукцію, післяопераційні болюси й схему для новонароджених.",
+     "en": "Major surgery in adrenal insufficiency. Induction, postoperative boluses and the neonatal regimen are distinguished."
+    }
+   }
   },
   {
    "id": "prednisolone",
@@ -10770,6 +10849,10 @@ globalThis.medCatalog={
     [
      "DailyMed · Orapred ODT §§3–5, 7",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1e379543-c4cf-4e72-953b-db15b7f0c2a1"
+    ],
+    [
+     "EULAR · Gout, recommendation 2",
+     "https://ard.bmj.com/content/annrheumdis/early/2016/07/25/annrheumdis-2016-209707.full.pdf?with-ds=yes#page=3"
     ]
    ],
    "doses": [
@@ -10787,9 +10870,19 @@ globalThis.medCatalog={
      "ref": 0,
      "protocols": [
       "gout-flare"
+     ],
+     "support": [
+      2
      ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Пероральна доза й тривалість короткого курсу при нападі подагри за EULAR.",
+     "en": "Oral dose and short-course duration for a gout flare under EULAR."
+    }
+   }
   },
   {
    "id": "triamcinolone",
@@ -10848,6 +10941,13 @@ globalThis.medCatalog={
       "Синовіт при гонартрозі, коли інші засоби не допомогли або неприйнятні. Застосуйте схему для великого суглоба.",
       "Knee osteoarthritis with synovitis when other measures fail or are unsuitable. Use the large-joint dose."
      ]
+    }
+   },
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Початкові дози ацетоніду для малих і великих суглобів.",
+     "en": "Initial acetonide doses for small and large joints."
     }
    }
   },
@@ -10942,6 +11042,13 @@ globalThis.medCatalog={
       "This schedule requires normal renal and hepatic function. For impairment check the specific label schedule and avoid extra colchicine for flares while on prophylaxis."
      ]
     }
+   },
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Дози при нападі подагри та його профілактиці, ниркові обмеження й небезпечні взаємодії.",
+     "en": "Gout flare treatment and prophylaxis, renal restrictions and hazardous interactions."
+    }
    }
   },
   {
@@ -10975,6 +11082,10 @@ globalThis.medCatalog={
     [
      "DailyMed · Allopurinol §§2.1–2.3, 2.6 Table 1, 5, 7",
      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=005048dd-844f-468c-bf56-1a09727e3477"
+    ],
+    [
+     "ACR 2020 · Gout, target serum urate",
+     "https://pubmed.ncbi.nlm.nih.gov/32390306/"
     ]
    ],
    "doses": [
@@ -10986,12 +11097,15 @@ globalThis.medCatalog={
      "age": "adult",
      "route": "PO",
      "dose": [
-      "Почати зі 100 мг/добу. За інструкцією США підвищувати на 100 мг/добу щотижня до рівня уратів ≤6 мг/дл. Максимум 800 мг/добу. Дози понад 300 мг/добу розділити на кілька прийомів.",
-      "Start at 100 mg/day. The US label permits increases of 100 mg/day each week to serum urate ≤6 mg/dL. Maximum 800 mg/day. Divide doses over 300 mg/day."
+      "Почати зі 100 мг/добу. За інструкцією США підвищувати на 100 мг/добу щотижня до рівня уратів ≤6 мг/дл. Максимум 800 мг/добу. Дози понад 300 мг/добу розділити на кілька прийомів. Клінічна мета за ACR суворіша за поріг в інструкції США. Підтримуйте рівень уратів <6 мг/дл.",
+      "Start at 100 mg/day. The US label permits increases of 100 mg/day each week to serum urate ≤6 mg/dL. Maximum 800 mg/day. Divide doses over 300 mg/day. The ACR treatment target is stricter than the US label threshold. Maintain serum urate <6 mg/dL."
      ],
      "ref": 0,
      "protocols": [
       "gout-ult"
+     ],
+     "support": [
+      1
      ]
     },
     {
@@ -11002,15 +11116,25 @@ globalThis.medCatalog={
      "age": "adult",
      "route": "PO",
      "dose": [
-      "рШКФ у мл/хв понад 30 до 60 включно — 50 мг щодня. Понад 15 до 30 включно — 50 мг через день. Від 5 до 15 включно — 50 мг двічі на тиждень. Нижче 5 — 50 мг раз на тиждень. Титруйте поступово кроками по 50 мг/добу кожні 2–4 тижні за рівнем уратів, функцією нирок і переносимістю. Максимум для окремих категорій рШКФ не встановлено.",
-      "eGFR in mL/min above 30 through 60, 50 mg daily. Above 15 through 30, 50 mg every other day. From 5 through 15, 50 mg twice weekly. Below 5, 50 mg once weekly. Titrate gradually in 50 mg/day steps every 2–4 weeks according to urate, renal function and tolerability. A maximum for individual eGFR bands is undefined."
+      "рШКФ у мл/хв понад 30 до 60 включно — 50 мг щодня. Понад 15 до 30 включно — 50 мг через день. Від 5 до 15 включно — 50 мг двічі на тиждень. Нижче 5 — 50 мг раз на тиждень. Титруйте поступово кроками по 50 мг/добу кожні 2–4 тижні за рівнем уратів, функцією нирок і переносимістю. Максимум для окремих категорій рШКФ не встановлено. За ACR цільовий рівень уратів становить <6 мг/дл.",
+      "eGFR in mL/min above 30 through 60, 50 mg daily. Above 15 through 30, 50 mg every other day. From 5 through 15, 50 mg twice weekly. Below 5, 50 mg once weekly. Titrate gradually in 50 mg/day steps every 2–4 weeks according to urate, renal function and tolerability. A maximum for individual eGFR bands is undefined. ACR targets serum urate <6 mg/dL."
      ],
      "ref": 0,
      "protocols": [
       "gout-ult"
+     ],
+     "support": [
+      1
      ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Початкова доза за функцією нирок, титрування та цільовий рівень уратів за ACR.",
+     "en": "Starting doses by kidney function, titration and ACR serum urate target."
+    }
+   }
   },
   {
    "id": "tetanus-vaccine",
@@ -11032,8 +11156,8 @@ globalThis.medCatalog={
     "Select product by age. With severe immunodeficiency or HIV and a dirty or major wound, also give tetanus immune globulin."
    ],
    "watch": [
-    "Очистити рану, видалити сторонні тіла й нежиттєздатні тканини. Задокументувати дозу та призначити наступні щеплення за календарем. При показаннях до імуноглобуліну використати іншу ділянку та шприц. Починаючи з 6 тижнів, але до 2 повних місяців звіряйте календар за точним віком у тижнях без фільтра.",
-    "Clean the wound and remove debris and nonviable tissue. Record the dose and arrange catch-up. When immune globulin is indicated, use a separate site and syringe. From 6 weeks to under 2 completed months check the unfiltered schedule using exact age in weeks."
+    "Очистьте рану, вилучіть сторонні тіла й нежиттєздатні тканини. Запишіть дозу та призначте наступні щеплення. За показаннями введіть імуноглобулін окремим шприцом в іншу кінцівку. Від 6 тижнів до 2 повних місяців звіряйте точний вік із календарем без фільтра.",
+    "Clean the wound and remove debris and nonviable tissue. Record the dose and schedule catch-up. When indicated, give immune globulin in another limb using a separate syringe. From 6 weeks to under 2 completed months check the unfiltered schedule using exact age in weeks."
    ],
    "forms": [
     "DTaP від 6 тижнів до 7 років. Tdap або Td від 7 років за схемою CDC.",
@@ -11083,6 +11207,8 @@ globalThis.medCatalog={
       "beforeMonths": 84
      },
      "support": [
+      1,
+      2,
       4
      ]
     },
@@ -11106,10 +11232,19 @@ globalThis.medCatalog={
       "minMonths": 84
      },
      "support": [
+      1,
+      2,
       4
      ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Вибір вакцини за віком, об’єм дози та строки ревакцинації залежно від рани.",
+     "en": "Age-specific vaccine choice, injection volume and wound-based booster intervals."
+    }
+   }
   },
   {
    "id": "tetanus-immunoglobulin",
@@ -11171,7 +11306,14 @@ globalThis.medCatalog={
      ]
     }
    ],
-   "keywords": "TIG"
+   "keywords": "TIG",
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Показання до пасивної профілактики за CDC, фіксована доза та окрема ділянка для щеплення.",
+     "en": "CDC indications for passive prophylaxis, fixed dose and separate vaccination site."
+    }
+   }
   },
   {
    "id": "rabies-vaccine",
@@ -11274,9 +11416,19 @@ globalThis.medCatalog={
       "У дні 0, 3 і 7 вводити внутрішньошкірно по 0,1 мл у кожну з двох ділянок за візит. При контакті категорії III також потрібен імуноглобулін.",
       "On days 0, 3 and 7 give 0.1 mL intradermally at each of two sites per visit. Category III exposures also require immune globulin."
      ],
-     "ref": 2
+     "ref": 2,
+     "support": [
+      1
+     ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Післяконтактні схеми CDC й ВООЗ за попереднім щепленням, імунним станом і шляхом уведення.",
+     "en": "CDC and WHO post-exposure schedules by prior immunisation, immune status and route."
+    }
+   }
   },
   {
    "id": "rabies-immunoglobulin",
@@ -11325,6 +11477,14 @@ globalThis.medCatalog={
     [
      "CDC Yellow Book · Immunocompromised travellers, rabies post-exposure prophylaxis",
      "https://www.cdc.gov/yellow-book/hcp/travelers-with-additional-considerations/immunocompromised-travelers.html"
+    ],
+    [
+     "CDC · HAN 00533, exposures without an identifiable wound",
+     "https://www.cdc.gov/han/php/notices/han00533.html"
+    ],
+    [
+     "WHO · Rabies position paper, post-exposure prophylaxis",
+     "https://www.who.int/docs/default-source/immunization/position_paper_documents/rabies/pp-rabies-summary-2018.pdf#page=2"
     ]
    ],
    "doses": [
@@ -11336,8 +11496,8 @@ globalThis.medCatalog={
      "age": "all",
      "route": "Local/IM",
      "dose": [
-      "20 МО/кг загалом одноразово в день 0. Розподілити між усіма ранами, інфільтрувати в рани й навколо них у межах анатомічної безпеки. Залишок ввести внутрішньом’язово віддалено від вакцини.",
-      "20 IU/kg total once on day 0. Divide among all wounds, infiltrating into and around them as anatomically safe. Inject the remainder intramuscularly distant from vaccine."
+      "20 МО/кг загалом одноразово в день 0. Розподілити між усіма ранами, інфільтрувати в рани й навколо них у межах анатомічної безпеки. Залишок ввести внутрішньом’язово віддалено від вакцини. Якщо рани не виявлено, за наявности показань уведіть усю дозу внутрішньом’язово віддалік від місця щеплення.",
+      "20 IU/kg total once on day 0. Divide among all wounds, infiltrating into and around them as anatomically safe. Inject the remainder intramuscularly distant from vaccine. If HRIG is indicated but there is no identifiable wound, give the entire dose intramuscularly at a site distant from the vaccine."
      ],
      "ref": 0,
      "calc": {
@@ -11355,7 +11515,8 @@ globalThis.medCatalog={
      ],
      "support": [
       1,
-      4
+      4,
+      5
      ]
     },
     {
@@ -11366,8 +11527,8 @@ globalThis.medCatalog={
      "age": "all",
      "route": "Local",
      "dose": [
-      "Максимум 20 МО/кг загалом одноразово. Ввести лише необхідний для безпечної інфільтрації всіх ран об’єм. За ВООЗ залишок внутрішньом’язово не вводять. Не поєднувати зі схемою CDC.",
-      "Maximum 20 IU/kg total once. Infiltrate only the volume needed to treat all wounds safely. WHO does not require distant intramuscular injection of the remainder. Do not combine with the CDC regimen."
+      "Максимум 20 МО/кг загалом одноразово. Ввести лише необхідний для безпечної інфільтрації всіх ран об’єм. За ВООЗ залишок внутрішньом’язово не вводять. Не поєднувати зі схемою CDC. Уведіть якнайшвидше, щонайпізніше в день 7 після першої дози вакцини.",
+      "Maximum 20 IU/kg total once. Infiltrate only the volume needed to treat all wounds safely. WHO does not require distant intramuscular injection of the remainder. Do not combine with the CDC regimen. Give as soon as possible, no later than day 7 after the first vaccine dose."
      ],
      "ref": 2,
      "calc": {
@@ -11380,10 +11541,20 @@ globalThis.medCatalog={
       "cap": null,
       "neonatal": true,
       "ceiling": true
-     }
+     },
+     "support": [
+      6
+     ]
     }
    ],
-   "keywords": "HRIG"
+   "keywords": "HRIG",
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Доза за CDC й межа за ВООЗ, інфільтрація ран, відсутність видимої рани та строк уведення.",
+     "en": "CDC dose and WHO ceiling, infiltration, no identifiable wound and timing."
+    }
+   }
   },
   {
    "id": "flucloxacillin",
@@ -12319,7 +12490,14 @@ globalThis.medCatalog={
       1
      ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Показання за інструкцією США, підвищення дози й обмеження при тяжкій нирковій недостатності.",
+     "en": "US indication, dose escalation and restriction in severe renal impairment."
+    }
+   }
   },
   {
    "id": "indomethacin",
@@ -12597,7 +12775,14 @@ globalThis.medCatalog={
       1
      ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Передопераційне миття неушкодженої шкіри й обмеження для водного засобу, який змивають.",
+     "en": "Preoperative bathing of intact skin and restrictions for rinse-off wash."
+    }
+   }
   },
   {
    "id": "palonosetron",
@@ -14302,12 +14487,12 @@ globalThis.medCatalog={
      "age": "adult",
      "route": "PO",
      "for": [
-      "Пероральна альтернатива · один день місяця",
-      "Oral option · same calendar day each month"
+      "Таблетки · та сама календарна дата щомісяця",
+      "Tablets · same calendar day each month"
      ],
      "dose": [
-      "150 мг раз на місяць після ≥6 год нічного голодування. Запийте простою водою. Залишайтеся у вертикальному положенні, почекайте ≥60 хв до їди, інших напоїв чи ліків. Перегляньте потребу особливо після 5 років. Пропущену таблетку прийміть наступного ранку, лише якщо до планової дози понад 7 днів. Далі дотримуйтеся початкового графіка.",
-      "150 mg monthly after ≥6 h overnight fasting. Use plain water. Remain upright and wait ≥60 min before food, other drinks or medicines. Reassess need especially after 5 years. Take a missed tablet the next morning only if the next scheduled dose is more than 7 days away. Keep the original schedule thereafter."
+      "150 мг раз на місяць після ≥6 год нічного голодування. Запийте простою водою. Залишайтеся у вертикальному положенні, почекайте ≥60 хв до їди, інших напоїв чи ліків. Перегляньте потребу особливо після 5 років. Пропущену таблетку прийміть наступного ранку, лише якщо до планової дози понад 7 днів. Далі дотримуйтеся початкового графіка. Якщо лишилося ≤7 днів, зачекайте до чергової дози. Не приймайте двох таблеток за тиждень.",
+      "150 mg monthly after ≥6 h overnight fasting. Use plain water. Remain upright and wait ≥60 min before food, other drinks or medicines. Reassess need especially after 5 years. Take a missed tablet the next morning only if the next scheduled dose is more than 7 days away. Keep the original schedule thereafter. If ≤7 days remain, wait for the next scheduled dose. Never take two tablets in the same week."
      ],
      "ref": 0,
      "protocols": [
@@ -14354,7 +14539,14 @@ globalThis.medCatalog={
    "watch": [
     "До лікування скоригуйте дефіцит кальцію й вітаміну D, оцініть стан ротової порожнини. При дисфагії припиніть таблетки. Новий біль у стегні потребує виключення атипового перелому.",
     "Correct calcium and vitamin D deficits and assess oral health first. Stop tablets for dysphagia. New thigh pain warrants exclusion of atypical fracture."
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Пероральна та внутрішньовенна схеми Bonviva і дії в разі пропущеної дози.",
+     "en": "Oral and intravenous Bonviva regimens and missed doses."
+    }
+   }
   },
   {
    "id": "raloxifene",
@@ -14379,8 +14571,8 @@ globalThis.medCatalog={
       "Fully mobile · low VTE risk"
      ],
      "dose": [
-      "60 мг перорально раз на добу тривало. Перегляньте при кожній зміні мобільності. Припиніть за 3 доби до планової тривалої іммобілізації.",
-      "60 mg orally once daily long term. Reassess whenever mobility changes. Stop 3 days before planned prolonged immobilisation."
+      "60 мг перорально раз на добу тривало. Перегляньте при кожній зміні мобільності. Припиніть за 3 доби до планової тривалої іммобілізації. За вимушеної тривалої нерухомости припиніть негайно. Відновіть лише після усунення причини й повного відновлення рухливости.",
+      "60 mg orally once daily long term. Reassess whenever mobility changes. Stop 3 days before planned prolonged immobilisation. Stop promptly for unplanned prolonged immobilisation. Resume only once the cause has resolved and full mobility has returned."
      ],
      "ref": 0,
      "protocols": [
@@ -14414,7 +14606,14 @@ globalThis.medCatalog={
    "watch": [
     "При новій травмі з тривалою нерухомістю припиніть одразу. При плановій іммобілізації припиніть за 3 доби. Відновлення лише після усунення причини й повної мобілізації.",
     "Stop promptly after injury causing prolonged immobility. Stop 3 days before planned immobilisation. Resume only after the cause resolves and full mobility returns."
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Добова доза й перерва на час тривалої нерухомости.",
+     "en": "Daily dose and interruption during prolonged immobilisation."
+    }
+   }
   },
   {
    "id": "abaloparatide",
@@ -14474,7 +14673,14 @@ globalThis.medCatalog={
    "watch": [
     "Оцініть серцево-судинний статус, артеріальний тиск, кальцій і ризик нефролітіазу. Після перших ін’єкцій стежте за ортостазом і тахікардією.",
     "Assess cardiovascular status, blood pressure, calcium and stone risk. Monitor orthostatic symptoms and tachycardia after initial injections."
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Доза Eladynos, тривалість курсу й допустимий час надолуження пропущеної дози.",
+     "en": "Eladynos dose, treatment duration and missed-dose window."
+    }
+   }
   },
   {
    "id": "liposomal-amb",
