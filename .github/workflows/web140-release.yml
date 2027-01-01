@@ -1,0 +1,64 @@
+name: OrthoTrauma Web 1.4.0
+on:
+  push:
+    branches: [dev/orthotrauma-next]
+    paths: ['.github/workflows/web140-release.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  release:
+    if: github.repository == 'famous37/orthotrauma-android' && contains(github.event.head_commit.message, '[web-140]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v8
+        with:
+          github-token: ${{ github.token }}
+          run-id: 53181923252
+          name: engine-140
+          path: web/build/kotlin-webpack/js/productionExecutable
+      - name: Verify sources and build both editions
+        run: |
+          git diff --exit-code 7ec9e889186f53440a060930c34daadc8e99b830 HEAD -- app web/prepare.py 'web/*.kt.txt'
+          cd web
+          echo '27cb913e9389fd944067d2ef4b8bed98dc5bbdc679621ffe8f4e4c7a7cacc67e  build/kotlin-webpack/js/productionExecutable/clinical.js' | sha256sum -c -
+          python3 -m pip install Pillow
+          python3 assemble.py
+          node test.cjs dist/clinical.js
+          cd ..
+          python3 qa/verify-medication-bundle.py
+          node qa/calc-safety.cjs web/dist/clinical.js
+          node qa/calc-clinical-148.cjs web/dist/clinical.js
+          node qa/clinical-integration-149.cjs web/dist/clinical.js
+      - name: Prepare a fast-forward Pages revision
+        run: |
+          touch web/dist/.nojekyll
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f web/dist
+          tree=$(git write-tree --prefix=web/dist/)
+          prev=c7256fe1b9b40add9d1679410734c28adbfda2c1
+          test "$(git rev-parse origin/gh-pages)" = "$prev"
+          commit=$(git commit-tree "$tree" -p "$prev" -m "OrthoTrauma Web 1.4.0 UA/EN from $GITHUB_SHA")
+          git push origin "$commit:refs/heads/web/stable-1.4.0"
+          echo "PAGES_SHA=$commit"
+      - name: Add and verify the standalone web edition
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd web
+          zip -9 OrthoTrauma-Web-1.4.0.zip OrthoTrauma-1.4.0-offline.html
+          sha256sum OrthoTrauma-Web-1.4.0.zip > OrthoTrauma-Web-1.4.0.sha256
+          gh release upload v1.4.0 OrthoTrauma-Web-1.4.0.{zip,sha256}
+          gh release download v1.4.0 --pattern 'OrthoTrauma-Web-1.4.0.*' -D "$RUNNER_TEMP/check"
+          cmp OrthoTrauma-Web-1.4.0.sha256 "$RUNNER_TEMP/check/OrthoTrauma-Web-1.4.0.sha256"
+          (cd "$RUNNER_TEMP/check" && sha256sum -c OrthoTrauma-Web-1.4.0.sha256)
+          gh release view v1.4.0 --json body --jq '.body' > "$RUNNER_TEMP/notes"
+          if grep -q 'v1.3.0/OrthoTrauma-Web-1.3.0.zip' "$RUNNER_TEMP/notes"; then
+            sed -i 's@v1.3.0/OrthoTrauma-Web-1.3.0.zip@v1.4.0/OrthoTrauma-Web-1.4.0.zip@g' "$RUNNER_TEMP/notes"
+            gh release edit v1.4.0 --notes-file "$RUNNER_TEMP/notes"
+          fi
+          gh release view v1.4.0 --json assets --jq '.assets[].name'
