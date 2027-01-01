@@ -16,7 +16,6 @@ import sys
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 
-from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 MAIN = ROOT / 'app/src/main'
@@ -126,6 +125,7 @@ def manifest(path, merged=False):
 
 
 def photos(library, normal):
+    from PIL import Image
     studies = [item for guide in library['articles']
                for item in guide.get('studies',[guide.get('imaging')]) if item]
     rows = studies + normal

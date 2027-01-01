@@ -81,7 +81,7 @@ jobs:
             app/build/outputs/mapping/release/mapping.txt
           if-no-files-found: ignore
   fixture:
-    if: contains(github.event.head_commit.message, '[internal-161]')
+    if: contains(github.event.head_commit.message, '[internal-161]') && !contains(github.event.head_commit.message, '[signed-only]')
     runs-on: ubuntu-latest
     timeout-minutes: 24
     strategy:
