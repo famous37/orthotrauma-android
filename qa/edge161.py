@@ -39,7 +39,7 @@ def capture(name, shown=True, full=False):
         assert all(a[2] <= b[0] for a, b in zip(row, row[1:])), row
         assert max(r[1] for r in row) < min(r[3] for r in row) < window[3] / 4, row
         assert ui.rect(native(ns, "Browser"))[1] > .75*window[3]
-    if os.environ.get("CANDIDATE") == "163":
+    if os.environ.get("CANDIDATE") in ("163", "164"):
         # Keep the status bar state with the screenshots, without unrelated window data.
         status = ui.shell("dumpsys", "window")
         rows = [line.strip() for line in status.splitlines() if "statusBars" in line and "visible" in line.lower()]
@@ -61,9 +61,25 @@ def full_screen():
         if title is not None and ok is not None:
             ui.click(ok)
             break
-    capture("full", shown=False, full=True)
+    ns = capture("full", shown=False, full=True)
+    if os.environ.get("CANDIDATE") == "164" and os.environ["SUITE"] == "fixture":
+        for name, start, end in (("full-reading", .76, .27), ("full-reverse", .35, .47)):
+            scroll(ns, start, end)
+            ns = capture(name, shown=False, full=True)
+            y = ui.rect(ui.find(ns, "Search books"))[1]
+            assert abs(y - 27) <= 4, ("Fullscreen menu displaced", name, y)
+            print("PASS", name, "sticky menu at origin, first control y", y)
     ui.shell("input", "keyevent", "KEYCODE_BACK")
-    return capture("restored")
+    restored = capture("restored")
+    if os.environ.get("CANDIDATE") == "164" and os.environ["SUITE"] == "fixture":
+        top = native(restored, "Back to top")
+        if top is not None:
+            ui.click(top)
+            time.sleep(.8)
+        else:
+            scroll(restored, .25, .78)
+        return capture("reset")
+    return restored
 
 
 def scroll(ns, start, end):
@@ -112,7 +128,7 @@ def fixture_test(ns):
     else:
         assert ui.find(hidden, "Chapter 1") is None
         assert ui.find(hidden, *[f"Chapter {n}" for n in range(4, 37)]) is not None
-    if os.environ.get("CANDIDATE") == "163":
+    if os.environ.get("CANDIDATE") in ("163", "164"):
         # The fixture's sticky menu has 10 CSS px of internal padding at 2.7x.
         y = ui.rect(ui.find(hidden, "Search books"))[1]
         assert abs(y - 27) <= 4, ("Expected menu at the viewport origin", y)

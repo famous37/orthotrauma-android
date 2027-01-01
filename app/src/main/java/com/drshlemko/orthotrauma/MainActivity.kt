@@ -856,10 +856,16 @@ private val sections=listOf(
    val cutout = WindowInsets.displayCutout.asPaddingValues()
    val navigation = WindowInsets.navigationBarsIgnoringVisibility.union(WindowInsets.displayCutout)
        .asPaddingValues().calculateBottomPadding()
-   val top = if(immersive) cutout.calculateTopPadding() else statusHeight + OrthoUi.HeaderHeight
+   // A display cutout can still report the old status-bar height after
+   // Android hides it. Both reading modes pin site menus to the same origin.
+   val top = when {
+    !immersive -> statusHeight + OrthoUi.HeaderHeight
+    ownSite -> 0.dp
+    else -> cutout.calculateTopPadding()
+   }
    val bottom = if(immersive) cutout.calculateBottomPadding() else navigation + OrthoUi.DockClearance
    val clearance = BrowserClearance(top.value, bottom.value,
-       if(barMode == BarMode.READING) 0f else top.value,
+       if(showWebControls) top.value else 0f,
        if(showWebControls || immersive) bottom.value else navigation.value)
    // Third-party pages keep a native safe viewport. Never inject site CSS into them.
    val viewport = if(ownSite) Modifier else Modifier.padding(top=top, bottom=bottom)
