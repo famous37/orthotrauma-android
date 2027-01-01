@@ -147,7 +147,7 @@
 
 #### Сальбутамол
 
-Додатковий засіб для переміщення калію в клітини при тяжкій гіперкаліємії. Застосування поза зареєстрованим показанням за UKKA. Відповідь варіабельна.
+Додатковий засіб для переміщення калію в клітини при тяжкій гіперкаліємії. Застосування поза зареєстрованим показанням за UKKA. Відповідь варіабельна. У разі тяжкої гіперкаліємії монотерапія сальбутамолом неприйнятна.
 
 Для небулайзера 5 мг у 2,5 мл. Вводити лише інгаляційно.
 
@@ -161,7 +161,7 @@
 
 **Моніторинг**
 
-ЕКГ, ЧСС, калій і глюкоза. При персистентному тахіпное визначте лактат. При парадоксальному бронхоспазмі припиніть інгаляцію.
+ЕКГ, ЧСС, калій і глюкоза. При персистентному тахіпное визначте лактат. При парадоксальному бронхоспазмі припиніть інгаляцію. За помірної або тяжкої гіперкаліємії UKKA пропонує перевіряти K⁺ щонайменше через 1, 2, 4, 6 і 24 год після виявлення й початку лікування.
 
 **Тяжка гіперкаліємія (K⁺ ≥6,5 ммоль/л), додатково до інсуліну з глюкозою · небулайзер**
 
@@ -178,9 +178,9 @@
 
 #### Натрію цирконію циклосилікат
 
-Кишкове виведення калію на додаток до негайних заходів. Відстрочена дія виключає монотерапію при загрозі аритмії.
+Виведення калію через кишківник як доповнення до негайних заходів. Дія відстрочена. За інструкцією США при загрозливій для життя гіперкаліємії цей засіб непридатний для невідкладної корекції.
 
-Пакет 10 г. Розмішати у щонайменше 45 мл води й одразу випити суспензію.
+Пакет 10 г. Розмішати у щонайменше 45 мл води й одразу випити суспензію. Якщо в склянці залишився порошок, додайте води, розмішайте й допийте. Повторюйте до повного приймання дози.
 
 **Протипоказання та застереження**
 
@@ -3899,7 +3899,7 @@ Adults with K⁺ ≥6.5 mmol/L after crush or reperfusion. Requires continuous c
 
 #### Salbutamol
 
-Adjunctive potassium shift in severe hyperkalaemia. Off-label use per UKKA. Response is variable.
+Adjunctive potassium shift in severe hyperkalaemia. Off-label use per UKKA. Response is variable. Do not use salbutamol as monotherapy for severe hyperkalaemia.
 
 Nebuliser solution 5 mg in 2.5 mL. Inhalation only.
 
@@ -3913,7 +3913,7 @@ Renal failure carries rebound risk. Avoid automatic redosing in severe hepatic d
 
 **Monitoring**
 
-Monitor ECG, heart rate, potassium and glucose. Check lactate for persistent tachypnoea. Stop for paradoxical bronchospasm.
+Monitor ECG, heart rate, potassium and glucose. Check lactate for persistent tachypnoea. Stop for paradoxical bronchospasm. For moderate or severe hyperkalaemia UKKA suggests checking K⁺ at least at 1, 2, 4, 6 and 24 h after detection and treatment.
 
 **Severe hyperkalaemia (K⁺ ≥6.5 mmol/L) alongside insulin and glucose · nebuliser**
 
@@ -3930,9 +3930,9 @@ Monitor ECG, heart rate, potassium and glucose. Check lactate for persistent tac
 
 #### Sodium zirconium cyclosilicate
 
-Gastrointestinal potassium removal alongside immediate measures. Delayed onset precludes sole use for life-threatening hyperkalaemia.
+Gastrointestinal potassium removal alongside immediate measures. Because of delayed onset, the US label excludes use as emergency treatment of life-threatening hyperkalaemia.
 
-10 g sachet. Mix in at least 45 mL water and drink the suspension promptly.
+10 g sachet. Mix in at least 45 mL water and drink the suspension promptly. If powder remains, add water, stir and drink. Repeat until the full dose has been taken.
 
 **Contraindications and cautions**
 

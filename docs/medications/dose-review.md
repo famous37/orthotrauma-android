@@ -76,13 +76,13 @@ Each line groups records sharing one primary source URL. The identifiers combine
 | [ASHP/IDSA · Vancomycin, recommendations 9, 12, 13 and 18](<https://pmc.ncbi.nlm.nih.gov/articles/PMC7358040/>) | vancomycin/3 + |
 | [SHEA/IDSA · CDI 2021, table 1](<https://academic.oup.com/view-large/302949771>) | vancomycin/9 +, vancomycin/10 +, vancomycin/11 +, fidaxomicin/1 +, fidaxomicin/2 + |
 | [CDC · HAN 00497](<https://www.cdc.gov/han/2023/han00497.html>) | doxycycline/6 +, doxycycline/7 + |
-| [RCUK 2025 · Special circumstances · Anaphylaxis](<https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/special-circumstances-guidelines>) | adrenaline/1 |
+| [RCUK 2025 · Special circumstances · Anaphylaxis](<https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/special-circumstances-guidelines>) | adrenaline/1 + |
 | [ASCIA 2026 · Acute management of anaphylaxis · Initial management, p. 4](<https://allergy.org.au/wp-content/uploads/ASCIA_HP_Guidelines_Acute_Management_Anaphylaxis_2026.pdf>) | adrenaline/2 |
-| [AHA ACLS 2025 · Adult bradycardia with a pulse](<https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-Bradycardia-250514.pdf?sc_lang=en>) | atropine/1 |
+| [AHA ACLS 2025 · Adult bradycardia with a pulse](<https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-Bradycardia-250514.pdf?sc_lang=en>) | atropine/1 + |
 | [AHA PALS 2025 · Pediatric bradycardia with a pulse](<https://cpr.heart.org/en/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-PALS-Bradycardia-250121.pdf>) | atropine/2 |
 | [ASRA · Local Anesthetic Systemic Toxicity Checklist · 2020 v1.1](<https://asra.com/docs/default-source/guidelines-articles/local-anesthetic-systemic-toxicity-rgb.pdf>) | lipid-emulsion/1 +, lipid-emulsion/2 |
-| [Resuscitation Council UK · Adult tachyarrhythmia · March 2026](<https://www.resus.org.uk/sites/default/files/2026-03/Adult%20tachyarrhythmia%20algorithm%20V3%20March%202026.pdf>) | magnesium-sulfate/1 |
-| [Resuscitation Council UK · Paediatric cardiac arrhythmias · 2025](<https://www.resus.org.uk/sites/default/files/2025-10/Paediatric%20arrhythmia%20algorithm%202025.pdf>) | magnesium-sulfate/2 |
+| [Resuscitation Council UK · Adult tachyarrhythmia · March 2026](<https://www.resus.org.uk/sites/default/files/2026-03/Adult%20tachyarrhythmia%20algorithm%20V3%20March%202026.pdf>) | magnesium-sulfate/1 + |
+| [Resuscitation Council UK · Paediatric cardiac arrhythmias · 2025](<https://www.resus.org.uk/sites/default/files/2025-10/Paediatric%20arrhythmia%20algorithm%202025.pdf>) | magnesium-sulfate/2 + |
 | [ASH/ISTH · updated paediatric VTE guidelines, tables 7–8 (2025)](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12235321/>) | enoxaparin/3, enoxaparin/4, enoxaparin/5, enoxaparin/6 |
 | [European trauma bleeding guideline 6e · recommendation 23](<https://link.springer.com/article/10.1186/s13054-023-04327-7>) | tranexamic-acid/1, vitamin-k/1 + |
 | [NOGG · Treatment options § 6](<https://www.nogg.org.uk/full-guideline/section-6-pharmacological-treatment-options>) | zoledronic-acid/2 + |
@@ -151,13 +151,13 @@ Each line groups records sharing one primary source URL. The identifiers combine
 | [DailyMed · Midazolam injection · Dosage and administration, IV sedation in adults and paediatric patients](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=94e1342b-f597-44c0-b8fc-b753fde04cbe>) | midazolam/1, midazolam/2, midazolam/3, midazolam/4 |
 | [DailyMed · Precedex · §2.2, procedural sedation and non-invasive procedures](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=548a88c0-afda-427e-75ac-5af0cfa2224c>) | dexmedetomidine/1, dexmedetomidine/2 |
 | [DailyMed · Amidate · Dosage and administration](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=53522fae-90a1-4e72-b73e-3186aa23e95c>) | etomidate/1 |
-| [DailyMed · Rocuronium bromide · §§2.2–2.3, 2.6, 8.4](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04c9812d-5aa3-4949-ad02-c618028f1bb0>) | rocuronium/1, rocuronium/2, rocuronium/3 |
+| [DailyMed · Rocuronium bromide · §§2.2–2.3, 2.6, 8.4](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04c9812d-5aa3-4949-ad02-c618028f1bb0>) | rocuronium/1 +, rocuronium/2 +, rocuronium/3 + |
 | [DailyMed · Succinylcholine chloride · Boxed warning, §§2.2–2.3, 4–5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=efe5a242-5ba0-4b14-844c-206a79850d81>) | succinylcholine/1, succinylcholine/2 |
 | [DailyMed · Levophed · §§2.1–2.4, 5](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c4de72a8-2a75-4984-ce90-e4870226dc12>) | noradrenaline/1 |
-| [DailyMed · Naloxone hydrochloride 0.4 mg/mL · Dosage and administration, adults, children and neonates](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=21d20dff-6efe-481e-a5a0-9c80ded73ca9>) | naloxone/1, naloxone/2, naloxone/3, naloxone/4, naloxone/5 |
-| [NARCAN 4 mg · Drug Facts](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a0ebc83d-2892-40de-bc0a-775ce90b30db>) | naloxone/6 |
+| [DailyMed · Naloxone hydrochloride 0.4 mg/mL · Dosage and administration, adults, children and neonates](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=21d20dff-6efe-481e-a5a0-9c80ded73ca9>) | naloxone/1, naloxone/2, naloxone/3, naloxone/4 +, naloxone/5 |
+| [NARCAN 4 mg · Drug Facts](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a0ebc83d-2892-40de-bc0a-775ce90b30db>) | naloxone/6 + |
 | [DailyMed · Flumazenil injection · Reversal of conscious sedation](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=53d9144a-b7ee-b52a-e063-6294a90a09c5>) | flumazenil/1, flumazenil/2 |
-| [DailyMed · Calcium gluconate injection · §§2.1–2.5, Table 1](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f28e9871-d546-4b48-ac3d-aead0d4c0449>) | calcium-gluconate/1 +, calcium-gluconate/2, calcium-gluconate/3 |
+| [DailyMed · Calcium gluconate injection · §§2.1–2.5, Table 1](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f28e9871-d546-4b48-ac3d-aead0d4c0449>) | calcium-gluconate/1 +, calcium-gluconate/2, calcium-gluconate/3 + |
 | [DailyMed · Ondansetron injection · §2.2, Table 1, §§8.6–8.7](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d62cd60b-f87e-4825-bead-1d18bbc4e480>) | ondansetron/1, ondansetron/2, ondansetron/3, ondansetron/4 |
 | [LOVENOX · DailyMed §§ 2.2–2.3, 4–5, 8](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5017a927-2a24-4f27-89f9-27c805bf7d59>) | enoxaparin/1 +, enoxaparin/2 +, protamine/2 + |
 | [FRAGMIN · DailyMed §§ 2.2, 2.4–2.5, 4, 5.1, 5.3 · Tables 2, 5, 6](<https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23527b8b-9b28-4e6d-9751-33b143975ac7>) | dalteparin/1 +, dalteparin/2, dalteparin/3, dalteparin/4 |
@@ -243,7 +243,7 @@ Each line groups records sharing one primary source URL. The identifiers combine
 | [Perth Children’s Hospital · Linezolid, paediatric dosing](<https://www.health.wa.gov.au/~/media/Files/Hospitals/PCH/General-documents/Health-professionals/ChAMP-Monographs/Linezolid.pdf#page=3>) | linezolid/3 + |
 | [Perth Children’s Hospital · Rifampicin, paediatric dosing](<https://www.health.wa.gov.au/~/media/Files/Hospitals/PCH/General%20documents/Health%20professionals/ChAMP%20Monographs/Rifampicin.pdf>) | rifampicin/2 |
 | [RCH Melbourne · Ketamine use for procedural sedation · Administration](<https://www.rch.org.au/clinicalguide/guideline_index/Ketamine_use_for_procedural_sedation/>) | ketamine/1, ketamine/2 |
-| [RCH Melbourne · Intranasal fentanyl · Treatment of opioid toxicity](<https://www.rch.org.au/clinicalguide/guideline_index/intranasal_fentanyl/>) | naloxone/7 |
+| [RCH Melbourne · Intranasal fentanyl · Treatment of opioid toxicity](<https://www.rch.org.au/clinicalguide/guideline_index/intranasal_fentanyl/>) | naloxone/7 + |
 | [Royal Devon NHS · VTE prophylaxis, pp. 37–38](<https://www.royaldevon.nhs.uk/media/dsyind0e/foi-rdf2473-24-management-of-oral-anticoagulants-in-elective-surgery.pdf#page=37>) | aspirin/1 +, aspirin/2 + |
 | [North West Children’s Major Trauma ODN · pp. 22, 46](<https://nwchildrenstrauma.nhs.uk/_file/VlLdjsbyeY_318097.pdf#page=22>) | tranexamic-acid/2 |
 | [RCH Melbourne · Vitamin D deficiency, treatment table](<https://www.rch.org.au/clinicalguide/guideline_index/Vitamin_D_deficiency/>) | cholecalciferol/2, cholecalciferol/3, cholecalciferol/4, cholecalciferol/5, calcium-carbonate/2 |

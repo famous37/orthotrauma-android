@@ -5710,7 +5710,14 @@ globalThis.medCatalog={
      "manual": "single"
     }
    ],
-   "keywords": "lignocaine xylocaine"
+   "keywords": "lignocaine xylocaine",
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Разові межі інфільтрації за інструкцією США для дорослих з адреналіном і без нього та за британською інструкцією для дітей без адреналіну.",
+     "en": "US adult infiltration limits with and without adrenaline and UK paediatric limits for plain infiltration."
+    }
+   }
   },
   {
    "id": "bupivacaine",
@@ -5785,7 +5792,14 @@ globalThis.medCatalog={
       "beforeMonths": 156
      }
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Разова й добова межі інфільтрації без адреналіну в дорослих, інтервал повторення та дитячі дози для малих блокад.",
+     "en": "Adult plain infiltration limits per dose and per day, repeat interval and paediatric minor block doses."
+    }
+   }
   },
   {
    "id": "ropivacaine",
@@ -5860,7 +5874,14 @@ globalThis.medCatalog={
       "beforeMonths": 156
      }
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Концентрація, об’єм і доза для інфільтрації в дорослих і разової периферичної блокади в дітей.",
+     "en": "Concentration, volume and dose for adult infiltration and single paediatric peripheral block."
+    }
+   }
   },
   {
    "id": "mepivacaine",
@@ -5927,7 +5948,14 @@ globalThis.medCatalog={
      "ref": 0,
      "manual": "single"
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Межі за процедуру та за добу, найкоротший інтервал, вагові й вікові обмеження концентрації в дітей.",
+     "en": "Procedural and daily limits, shortest interval and paediatric concentration restrictions by age and weight."
+    }
+   }
   },
   {
    "id": "ketamine",
@@ -5949,8 +5977,8 @@ globalThis.medCatalog={
     "Allow for prolonged effects in hepatic disease. Recurrent exposure can cause hepatobiliary complications. No fixed renal correction."
    ],
    "watch": [
-    "Відстежуйте обструкцію, ларингоспазм та апное під час репозиції й пробудження. Забезпечте моніторинг вентиляції, SpO₂, ЕКГ та АТ. Команда має бути готова негайно розпочати вентиляцію мішком із маскою.",
-    "Assess for obstruction, laryngospasm and apnoea during reduction and recovery. Monitor ventilation, SpO₂, ECG and BP. Ensure staff can provide immediate bag-mask ventilation."
+    "Відстежуйте обструкцію, ларингоспазм та апное під час репозиції й пробудження. Забезпечте моніторинг вентиляції, SpO₂, ЕКГ та АТ. Команда має бути готова негайно розпочати вентиляцію мішком із маскою. Виписуйте дитину лише після відновлення звичного неврологічного стану, зокрема мовлення й ходи з урахуванням віку.",
+    "Assess for obstruction, laryngospasm and apnoea during reduction and recovery. Monitor ventilation, SpO₂, ECG and BP. Ensure staff can provide immediate bag-mask ventilation. Before discharge, confirm return to the child’s usual neurological function, including age-appropriate speech and mobility."
    ],
    "forms": [
     "Перевірте концентрацію. Для індукції є шприци 50 мг/5 мл (10 мг/мл) і 50 мг/мл. Об’єми однієї дози відрізняються у 5 разів. Підготуйтеся до ларингоспазму. Опіоїди посилюють пригнічення дихання.",
@@ -5988,7 +6016,11 @@ globalThis.medCatalog={
       "maxMonths": 216,
       "minKg": 7,
       "maxKg": 50,
-      "initial": true
+      "initial": true,
+      "component": [
+       "Вводьте за 1–2 хв",
+       "Give over 1–2 min"
+      ]
      },
      "protocols": [
       "sedation"
@@ -6015,8 +6047,8 @@ globalThis.medCatalog={
       "minMonths": 12,
       "maxMonths": 216,
       "component": [
-       "Початкова доза",
-       "Initial dose"
+       "Не вводьте в/в",
+       "Never give IV"
       ],
       "initial": true
      }
@@ -6035,7 +6067,14 @@ globalThis.medCatalog={
      "ref": 1,
      "manual": "single"
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Початкові й додаткові дози для седації дітей за обома шляхами введення, критерій виписки та в/в індукція в дорослих.",
+     "en": "Initial and supplementary doses by both routes for paediatric sedation, discharge criterion and adult IV induction."
+    }
+   }
   },
   {
    "id": "propofol",
@@ -6120,7 +6159,14 @@ globalThis.medCatalog={
       "beforeMonths": 204
      }
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Індукція з урахуванням віку, класу ASA та загального стану. Протипоказання при анафілаксії за інструкцією США.",
+     "en": "Induction by age, ASA class and physical status. Anaphylaxis contraindications in the US label."
+    }
+   }
   },
   {
    "id": "midazolam",
@@ -6130,8 +6176,8 @@ globalThis.medCatalog={
    ],
    "group": "emergency",
    "use": [
-    "Процедурна седація й антероградна амнезія. Болюча репозиція потребує додаткової аналгезії. За поєднання з опіоїдом зростає ризик гіповентиляції.",
-    "Procedural sedation and anterograde amnesia. Painful reduction requires additional analgesia. Opioid coadministration increases hypoventilation risk."
+    "Процедурна седація й антероградна амнезія. Болюча репозиція потребує додаткової аналгезії. За поєднання з опіоїдом зростає ризик гіповентиляції. У 12–16 років за інструкцією титруйте дозу як для дорослих. Узгодьте дозу з дитячим анестезіологом. Віковий фільтр не добирає її автоматично.",
+    "Procedural sedation and anterograde amnesia. Painful reduction requires additional analgesia. Opioid coadministration increases hypoventilation risk. For ages 12–16 the label refers to adult titration. Confirm dosing with paediatric anaesthesia. The age filter does not select it automatically."
    ],
    "avoid": [
     "Гостра закритокутова глаукома. Опіоїди та інгібітори CYP3A можуть посилити або подовжити седацію.",
@@ -6221,7 +6267,14 @@ globalThis.medCatalog={
       "beforeMonths": 144
      }
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Повільне в/в титрування, інтервали оцінювання, межі дитячих вікових груп і вплив попереднього введення опіоїдів.",
+     "en": "Slow IV titration, reassessment intervals, paediatric age bands and effects of prior opioid use."
+    }
+   }
   },
   {
    "id": "dexmedetomidine",
@@ -6279,7 +6332,7 @@ globalThis.medCatalog={
      "age": "child",
      "route": "IV",
      "dose": [
-      "Від 1 місяця до 2 років навантаження 1,5 мкг/кг, від 2 років 2 мкг/кг. Вводьте за 10 хв. Далі 1,5 мкг/кг/год, титруйте в межах 0,5–1,5 мкг/кг/год на час дослідження.",
+      "У віці від 1 місяця до неповних 2 років навантажувальна доза становить 1,5 мкг/кг, від 2 років — 2 мкг/кг. Вводьте за 10 хв. Далі 1,5 мкг/кг/год, титруйте в межах 0,5–1,5 мкг/кг/год на час дослідження.",
       "From 1 month to under 2 years load 1.5 mcg/kg, from age 2 load 2 mcg/kg. Infuse over 10 min. Then 1.5 mcg/kg/h titrated within 0.5–1.5 mcg/kg/h during the procedure."
      ],
      "ref": 0,
@@ -6288,7 +6341,14 @@ globalThis.medCatalog={
       "minMonths": 1
      }
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Навантаження та погодинна інфузія під час седації. Дитяча схема стосується лише неінвазивних досліджень.",
+     "en": "Loading dose and hourly infusion for sedation. The paediatric schedule is for non-invasive procedures only."
+    }
+   }
   },
   {
    "id": "etomidate",
@@ -6298,8 +6358,8 @@ globalThis.medCatalog={
    ],
    "group": "emergency",
    "use": [
-    "В/в індукція загальної анестезії. Препарат не забезпечує аналгезії. Заздалегідь визначте спосіб підтримання анестезії та знеболення.",
-    "IV induction of general anaesthesia without analgesia. Plan maintenance anaesthesia and analgesia before induction."
+    "В/в індукція загальної анестезії. Препарат не забезпечує аналгезії. Заздалегідь визначте спосіб підтримання анестезії та знеболення. Якщо дитині виповнилося 10 років, уточніть вік у місяцях. Фільтр відображає схему від 121 повного місяця.",
+    "IV induction of general anaesthesia without analgesia. Plan maintenance anaesthesia and analgesia before induction. If the recorded age is 10 years, check the age in months. The filter displays this schedule from 121 completed months."
    ],
    "avoid": [
     "Алергія на етомідат. Уникайте тривалої інфузії через пригнічення синтезу кортизолу. При сепсисі оцініть цей ризик. Навіть після разової індукції рівні кортизолу й альдостерону можуть знизитися приблизно на 6–8 год.",
@@ -6338,10 +6398,17 @@ globalThis.medCatalog={
      "ref": 0,
      "manual": "single",
      "limits": {
-      "minMonths": 132
+      "minMonths": 121
      }
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Вікова межа, діяпазон разової дози та тривалість в/в введення при індукції.",
+     "en": "Age threshold, single-dose range and IV administration time for induction."
+    }
+   }
   },
   {
    "id": "rocuronium",
@@ -6405,7 +6472,10 @@ globalThis.medCatalog={
        "Початкова доза",
        "Initial dose"
       ]
-     }
+     },
+     "support": [
+      1
+     ]
     },
     {
      "for": [
@@ -6419,11 +6489,14 @@ globalThis.medCatalog={
       "0.6–1.2 mg/kg once according to the required onset and duration of blockade."
      ],
      "ref": 0,
-     "manual": "single"
+     "manual": "single",
+     "support": [
+      1
+     ]
     },
     {
      "for": [
-      "Планова інтубація в дітей, включно з доношеними новонародженими",
+      "Планова інтубація дітей, зокрема доношених новонароджених",
       "Routine paediatric intubation including term neonates"
      ],
      "age": "child",
@@ -6446,9 +6519,19 @@ globalThis.medCatalog={
        "Initial dose"
       ],
       "neonatal": true
-     }
+     },
+     "support": [
+      1
+     ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Звичайна інтубація та швидка послідовна індукція, вибір маси для початкової дози, відновлення перед екстубацією.",
+     "en": "Routine intubation and rapid sequence induction, weight basis for the initial dose and recovery before extubation."
+    }
+   }
   },
   {
    "id": "succinylcholine",
@@ -6462,8 +6545,8 @@ globalThis.medCatalog={
     "Brief depolarising block for intubation. Reserve paediatric use for emergency airway control."
    ],
    "avoid": [
-    "Протипоказаний після гострої фази тяжких опіків, політравми, поширеної денервації або ураження верхнього мотонейрона, при міопатії чи схильності до злоякісної гіпертермії. Уникайте при гіперкаліємії та рабдоміолізі.",
-    "Contraindicated after the acute phase of major burns, multiple trauma, extensive denervation or upper motor neuron injury, and in myopathy or susceptibility to malignant hyperthermia. Avoid with hyperkalaemia or rhabdomyolysis."
+    "Протипоказаний після гострої фази тяжких опіків, політравми, поширеної денервації або ураження верхнього мотонейрона, при міопатії чи схильності до злоякісної гіпертермії. Уникайте при гіперкаліємії та рабдоміолізі. Після цих травм ризик гіперкаліємії зазвичай найбільший на 7–10-й день. Точні межі небезпечного періоду невідомі.",
+    "Contraindicated after the acute phase of major burns, multiple trauma, extensive denervation or upper motor neuron injury, and in myopathy or susceptibility to malignant hyperthermia. Avoid with hyperkalaemia or rhabdomyolysis. After these injuries the risk of hyperkalaemia generally peaks on days 7–10. Its onset and duration are uncertain."
    ],
    "organ": [
     "Оцініть калій при нирковій недостатності. Зниження активності холінестерази плазми, зокрема при тяжкій хворобі печінки, подовжує апное.",
@@ -6512,7 +6595,14 @@ globalThis.medCatalog={
      "ref": 0,
      "manual": "single"
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Інтубаційні дози, обмеження в дітей і ризик гіперкаліємії після опіків, політравми й денервації.",
+     "en": "Intubating doses, restricted paediatric use and hyperkalaemia risk after burns, multiple trauma and denervation."
+    }
+   }
   },
   {
    "id": "adrenaline",
@@ -6566,6 +6656,9 @@ globalThis.medCatalog={
      "ref": 1,
      "protocols": [
       "anaphylaxis"
+     ],
+     "support": [
+      0
      ]
     },
     {
@@ -6600,7 +6693,14 @@ globalThis.medCatalog={
      ]
     }
    ],
-   "keywords": "epinephrine епінефрин"
+   "keywords": "epinephrine епінефрин",
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Внутрішньом’язове введення при анафілаксії. Звірено концентрацію, об’єм, разову межу й час повторного введення.",
+     "en": "IM anaphylaxis treatment. Concentration, volume, single-dose limit and timing of repeat injection."
+    }
+   }
   },
   {
    "id": "noradrenaline",
@@ -6650,7 +6750,14 @@ globalThis.medCatalog={
      "ref": 0
     }
    ],
-   "keywords": "norepinephrine норепінефрин"
+   "keywords": "norepinephrine норепінефрин",
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Початкова й підтримувальна швидкість за хвилину за інструкцією Levophed, контроль тиску й дії при екстравазації.",
+     "en": "Levophed starting and maintenance rates per minute, blood pressure monitoring and extravasation management."
+    }
+   }
   },
   {
    "id": "atropine",
@@ -6664,8 +6771,8 @@ globalThis.medCatalog={
     "Symptomatic bradycardia with a pulse and impaired perfusion. Paediatric use is limited to excess vagal tone or primary AV block. Assess oxygenation and ventilation."
    ],
    "avoid": [
-    "Тахікардія може погіршити ішемію. При ішемічній хворобі серця інструкція обмежує сумарну дозу до 0,03–0,04 мг/кг.",
-    "Tachycardia can aggravate ischaemia. In ischaemic heart disease the product label limits total dose to 0.03–0.04 mg/kg."
+    "Тахікардія може погіршити ішемію. При ішемічній хворобі серця інструкція обмежує сумарну дозу до 2–3 мг з урахуванням межі 0,03–0,04 мг/кг. Дотримуйтеся нижчої з обох меж.",
+    "Tachycardia may worsen ischaemia. For ischaemic heart disease the label restricts the total to 2–3 mg with a weight-based maximum of 0.03–0.04 mg/kg. Apply the lower of the two limits."
    ],
    "organ": [
     "При невідкладному введенні схеми AHA не вимагають перерахунку за функцією нирок або печінки.",
@@ -6705,7 +6812,10 @@ globalThis.medCatalog={
       "1 мг болюсно. Повторюйте кожні 3–5 хв за потреби, сумарно до 3 мг. При ішемічній хворобі застосуйте нижчу межу за масою.",
       "1 mg bolus. Repeat every 3–5 min if needed, up to 3 mg total. Respect the lower weight-based ceiling in ischaemic disease."
      ],
-     "ref": 0
+     "ref": 0,
+     "support": [
+      2
+     ]
     },
     {
      "for": [
@@ -6715,8 +6825,8 @@ globalThis.medCatalog={
      "age": "child",
      "route": "IV/IO",
      "dose": [
-      "20 мкг/кг. Мінімум 100 мкг, максимум 500 мкг за дозу. Можна повторити один раз. При ЧСС нижче 60/хв і стійкому порушенні перфузії попри вентиляцію розпочніть СЛР.",
-      "20 mcg/kg. Minimum 100 mcg, maximum 500 mcg per dose. May repeat once. If HR remains below 60/min with poor perfusion despite ventilation, start CPR."
+      "За ЧСС <60/хв і гіпоперфузії попри оксигенацію та вентиляцію негайно розпочніть СЛР. За вагусної брадикардії чи первинної AV-блокади введіть 20 мкг/кг, щонайменше 100 мкг і щонайбільше 500 мкг за раз. Можна повторити один раз.",
+      "For HR <60/min and poor perfusion despite oxygenation and ventilation, start CPR immediately. For vagal bradycardia or primary AV block give 20 mcg/kg, minimum 100 mcg and maximum 500 mcg per dose. May repeat once."
      ],
      "ref": 1,
      "calc": {
@@ -6733,7 +6843,14 @@ globalThis.medCatalog={
       ]
      }
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Симптомна брадикардія зі збереженим пульсом, дитячі разові межі за PALS та сумарна межа за ішемічної хвороби серця.",
+     "en": "Symptomatic bradycardia with a pulse, PALS single-dose limits and total ceiling in ischaemic heart disease."
+    }
+   }
   },
   {
    "id": "naloxone",
@@ -6834,8 +6951,8 @@ globalThis.medCatalog={
      "age": "child",
      "route": "IV",
      "dose": [
-      "Початкова доза 10 мкг/кг. Якщо відповіді недостатньо, інструкція передбачає наступну дозу 100 мкг/кг. Не переносіть цю схему на післяопераційне титрування.",
-      "Initially 10 mcg/kg. If inadequate, the label allows a subsequent dose of 100 mcg/kg. Do not use this schedule for postoperative titration."
+      "Початкова доза 10 мкг/кг. Якщо відповіді недостатньо, інструкція передбачає наступну дозу 100 мкг/кг. Не переносіть цю схему на післяопераційне титрування. Після інтраназального фентанілу за протоколом RCH оберіть окрему схему за UMSS.",
+      "Initially 10 mcg/kg. If inadequate, the label allows a subsequent dose of 100 mcg/kg. Do not use this schedule for postoperative titration. After intranasal fentanyl under the RCH protocol use the separate UMSS pathway."
      ],
      "ref": 0,
      "calc": {
@@ -6847,10 +6964,14 @@ globalThis.medCatalog={
       "minMonths": 1,
       "maxMonths": 216,
       "component": [
-       "Початкова доза",
-       "Initial dose"
+       "Початкова доза при передозуванні",
+       "Initial overdose dose"
       ]
-     }
+     },
+     "support": [
+      3,
+      2
+     ]
     },
     {
      "for": [
@@ -6873,8 +6994,8 @@ globalThis.medCatalog={
       "minMonths": 0,
       "maxMonths": 1,
       "component": [
-       "Початкова доза",
-       "Initial dose"
+       "Початкова доза для новонародженого",
+       "Initial neonatal dose"
       ],
       "neonatal": true
      }
@@ -6893,6 +7014,9 @@ globalThis.medCatalog={
      ],
      "protocols": [
       "opioid-overdose"
+     ],
+     "support": [
+      3
      ]
     },
     {
@@ -6924,9 +7048,19 @@ globalThis.medCatalog={
        "Лише UMSS 3",
        "UMSS 3 only"
       ]
-     }
+     },
+     "support": [
+      3
+     ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Післяопераційне титрування, передозування, новонароджені, назальний спрей та окремий протокол RCH після інтраназального фентанілу.",
+     "en": "Postoperative titration, overdose, neonatal use, nasal spray and the separate RCH pathway after intranasal fentanyl."
+    }
+   }
   },
   {
    "id": "flumazenil",
@@ -6940,16 +7074,16 @@ globalThis.medCatalog={
     "Selective reversal after procedural benzodiazepine sedation. Assess dependence and seizure risk before administration. No reversal of opioid respiratory depression."
    ],
    "avoid": [
-    "Не застосовуйте, якщо бензодіазепін стримує загрозливі судоми чи внутрішньочерепну гіпертензію, або за тяжкого отруєння циклічними антидепресантами. При залежності від бензодіазепінів можливі судоми.",
-    "Do not reverse benzodiazepines used to control life-threatening seizures or raised intracranial pressure. Contraindicated in serious cyclic antidepressant overdose. Dependence increases seizure risk."
+    "Не застосовуйте, якщо бензодіазепін стримує загрозливі судоми чи внутрішньочерепну гіпертензію, або за тяжкого отруєння циклічними антидепресантами. При залежності від бензодіазепінів можливі судоми. У дітей з повторною седацією безпечність повторного курсу не встановлено.",
+    "Do not reverse benzodiazepines used to control life-threatening seizures or raised intracranial pressure. Contraindicated in serious cyclic antidepressant overdose. Dependence increases seizure risk. The safety of a repeat course in children who become sedated again has not been established."
    ],
    "organ": [
     "За печінкової дисфункції зменшуйте повторні дози або подовжуйте інтервал. Ниркова недостатність істотно не змінює кліренс.",
     "Reduce repeat doses or extend intervals in hepatic impairment. Renal failure has little effect on clearance."
    ],
    "watch": [
-    "Спершу підтримайте вентиляцію. Після реверсії седації стежте за повторною седацією, гіповентиляцією та судомами. Інструкція передбачає нагляд до 120 хв залежно від дози й тривалості дії бензодіазепіну. За збереження ризику нагляд продовжте. Повторні курси в дітей недостатньо вивчені.",
-    "Support ventilation first. After sedation reversal monitor for resedation, hypoventilation and seizures. The label advises observation for up to 120 min according to benzodiazepine dose and duration of action. Continue if risk persists. Repeat courses in children are poorly studied."
+    "Насамперед забезпечте вентиляцію. Стежте за повторною седацією, гіповентиляцією й судомами. Залежно від дози та тривалости дії бензодіазепіну інструкція передбачає спостереження до 120 хв. Продовжуйте його, доки зберігається ризик.",
+    "Support ventilation first. Watch for resedation, hypoventilation and seizures. The label advises observation for up to 120 min according to benzodiazepine dose and duration of action. Continue if risk persists."
    ],
    "forms": [
     "0,1 мг/мл = 100 мкг/мл, внутрішньовенно дрібними порціями.",
@@ -7001,7 +7135,14 @@ globalThis.medCatalog={
       ]
      }
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Усунення процедурної седації, інтервали, разова та сумарна межі в дітей і спостереження за повторною седацією.",
+     "en": "Procedural sedation reversal, intervals, paediatric dose and course limits and monitoring for resedation."
+    }
+   }
   },
   {
    "id": "lipid-emulsion",
@@ -7011,8 +7152,8 @@ globalThis.medCatalog={
    ],
    "group": "emergency",
    "use": [
-    "Системна токсичність місцевих анестетиків (LAST). Припиніть введення анестетика, активуйте реанімаційну команду, забезпечте вентиляцію й підготуйте набір LAST. Рано розгляньте ліпідну терапію.",
-    "Local anaesthetic systemic toxicity (LAST). Stop injection, activate the resuscitation team, support ventilation and obtain the LAST kit. Consider lipid therapy early."
+    "Системна токсичність місцевих анестетиків (LAST). Припиніть введення анестетика, активуйте реанімаційну команду, забезпечте вентиляцію й підготуйте набір LAST. Рано розгляньте ліпідну терапію. За судом віддайте перевагу бензодіазепінові.",
+    "Local anaesthetic systemic toxicity (LAST). Stop injection, activate the resuscitation team, support ventilation and obtain the LAST kit. Consider lipid therapy early. For seizures a benzodiazepine is preferred."
    ],
    "avoid": [
     "Уникайте додаткового місцевого анестетика, вазопресину, β-блокаторів і блокаторів кальцієвих каналів. Пропофол не замінює емульсію.",
@@ -7102,7 +7243,14 @@ globalThis.medCatalog={
       ]
      }
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Болюс та інфузія при LAST, сумарна межа, дії за судом і нестабільної гемодинаміки. Граничну масу звірено з RCUK.",
+     "en": "LAST bolus, infusion, total limit and actions for seizures or instability. The weight boundary was cross-checked with RCUK."
+    }
+   }
   },
   {
    "id": "magnesium-sulfate",
@@ -7112,8 +7260,8 @@ globalThis.medCatalog={
    ],
    "group": "emergency",
    "use": [
-    "Поліморфна шлуночкова тахікардія з подовженням QT (torsades de pointes) зі збереженим пульсом. При гемодинамічній нестабільності негайна електроімпульсна терапія має пріоритет.",
-    "Polymorphic ventricular tachycardia with prolonged QT (torsades de pointes) and a pulse. Prioritise immediate electrical therapy in haemodynamic instability."
+    "Поліморфна шлуночкова тахікардія з подовженим QT (torsades de pointes). При стійкій поліморфній ШТ в дорослого негайно виконайте несинхронізований розряд за AHA. Не відкладайте його задля інфузії. За рецидивів з подовженим QT розгляньте магній. При нормальному QT рутинно його не застосовують.",
+    "Polymorphic ventricular tachycardia with prolonged QT (torsades de pointes). AHA advises an immediate unsynchronised shock for sustained polymorphic VT in adults. Do not delay the shock for infusion. Consider magnesium for recurrences with prolonged QT. Routine magnesium is not advised with a normal QT."
    ],
    "avoid": [
     "Для зазначеного 50% концентрату протипоказання включають блокаду серця, ураження міокарда та міастенію. Магній посилює нервово-м’язову блокаду.",
@@ -7128,8 +7276,8 @@ globalThis.medCatalog={
     "Monitor ECG, BP and ventilation continuously. Remove culprit drugs and check K⁺ and Mg²⁺. Stop infusion for respiratory depression."
    ],
    "forms": [
-    "Концентрат гептагідрату 50%, 500 мг/мл ≈ 2 ммоль Mg²⁺/мл. Для в/в введення розведіть до ≤20%. Наведена швидкість за RCUK стосується невідкладного лікування torsades de pointes. Не застосовуйте її для планової корекції дефіциту магнію.",
-    "50% heptahydrate concentrate, 500 mg/mL ≈ 2 mmol Mg²⁺/mL. Dilute to ≤20% for IV use. RCUK rates here are specific to emergency treatment of torsades de pointes. Do not use these rates for routine magnesium replacement."
+    "Концентрат гептагідрату 50%, 500 мг/мл ≈ 2 ммоль Mg²⁺/мл. Для в/в введення розведіть до ≤20%. Британська інструкція обмежує швидкість ін’єкції до 150 мг/хв. Швидкість за RCUK стосується лише невідкладного лікування torsades de pointes. Звірте сумісність швидкости з інструкцією препарату, зокрема в дітей.",
+    "50% heptahydrate concentrate, 500 mg/mL ≈ 2 mmol Mg²⁺/mL. Dilute to ≤20% for IV use. The UK product label limits injection to 150 mg/min. RCUK rates apply only to emergency treatment of torsades de pointes. Check compatibility with the specific product’s administration limits, including in children."
    ],
    "refs": [
     [
@@ -7143,21 +7291,29 @@ globalThis.medCatalog={
     [
      "UK SmPC · Magnesium sulfate 50% w/v · §§2, 4.2–4.5",
      "https://www.medicines.org.uk/emc/product/13170/smpc"
+    ],
+    [
+     "AHA 2025 · Adult advanced life support · Polymorphic ventricular tachycardia",
+     "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support"
     ]
    ],
    "doses": [
     {
      "for": [
-      "Torsades de pointes з пульсом",
-      "Torsades de pointes with pulse"
+      "Рецидиви torsades de pointes зі збереженим пульсом · RCUK",
+      "Recurrent torsades de pointes with a pulse · RCUK"
      ],
      "age": "adult",
      "route": "IV",
      "dose": [
-      "8 ммоль Mg²⁺ (близько 2 г магнію сульфату гептагідрату) за 10 хв. Переоцініть ритм. Уникайте аміодарону при подовженому QT.",
-      "8 mmol Mg²⁺ (about 2 g magnesium sulfate heptahydrate) over 10 min. Reassess rhythm. Avoid amiodarone with prolonged QT."
+      "8 ммоль Mg²⁺ (близько 2 г магнію сульфату гептагідрату) за 10 хв за невідкладним протоколом RCUK. Це швидше, ніж допускає наведена інструкція для ін’єкції. Звірте конкретний препарат і місцевий протокол. Переоцініть ритм. Уникайте аміодарону при подовженому QT.",
+      "8 mmol Mg²⁺ (about 2 g magnesium sulfate heptahydrate) over 10 min under the RCUK emergency protocol. This is faster than the injection limit in the cited product label. Check the formulation and local policy. Reassess rhythm. Avoid amiodarone with prolonged QT."
      ],
-     "ref": 0
+     "ref": 0,
+     "support": [
+      2,
+      3
+     ]
     },
     {
      "for": [
@@ -7167,13 +7323,23 @@ globalThis.medCatalog={
      "age": "child",
      "route": "IV",
      "dose": [
-      "25–50 мг/кг магнію сульфату, до 2 г за 10–15 хв. За потреби можна повторити один раз.",
-      "25–50 mg/kg magnesium sulfate up to 2 g over 10–15 min. May repeat once if needed."
+      "25–50 мг/кг магнію сульфату, до 2 г за 10–15 хв. За потреби можна повторити один раз. За декомпенсації не відкладайте електроімпульсної терапії.",
+      "25–50 mg/kg magnesium sulfate up to 2 g over 10–15 min. May repeat once if needed. If decompensated, do not delay electrical therapy."
      ],
      "ref": 1,
-     "manual": "single"
+     "manual": "single",
+     "support": [
+      2
+     ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Показання при подовженому QT, невідкладний розряд у дорослих, дитячі дози й розбіжність швидкостей за RCUK та інструкцією.",
+     "en": "Prolonged QT indication, emergency shock in adults, paediatric dosing and different RCUK and product injection rates."
+    }
+   }
   },
   {
    "id": "calcium-gluconate",
@@ -7195,8 +7361,8 @@ globalThis.medCatalog={
     "In renal impairment start at the low end and check calcium every 4 h. No separate hepatic correction."
    ],
    "watch": [
-    "Використайте надійний венозний доступ. Стежте за ЕКГ, екстравазацією та кальцієм. При переривчастих інфузіях перевіряйте кальцій кожні 4–6 год. Для віку 1 повний місяць фільтр не вибирає схему. Перевірте точну дату народження й вікову межу інструкції.",
-    "Use secure venous access. Monitor ECG, extravasation and calcium. Check calcium every 4–6 h during intermittent infusions. At 1 completed month the filter makes no selection. Verify exact age against the product boundary."
+    "Використовуйте надійний венозний доступ. Контролюйте ЕКГ, місце інфузії й рівень кальцію. За переривчастих інфузій перевіряйте кальцій кожні 4–6 год. У віці 1 повного місяця й у 17 років фільтр не добирає схеми. Звірте точний вік з інструкцією препарату.",
+    "Use secure venous access. Monitor ECG, extravasation and calcium. Check calcium every 4–6 h during intermittent infusions. At 1 completed month and at age 17 years the filter makes no selection. Verify the exact age against the product label."
    ],
    "forms": [
     "100 мг/мл містить 9,3 мг/мл елементарного кальцію. Для повільної разової дози розведіть до 10–50 мг/мл у 5% глюкозі або 0,9% NaCl.",
@@ -7266,7 +7432,10 @@ globalThis.medCatalog={
       "100–200 mg/kg slowly, at most 100 mg/min. May repeat after 6 h according to symptoms and calcium level. Confirm no ceftriaxone exposure."
      ],
      "ref": 0,
-     "manual": "single"
+     "manual": "single",
+     "support": [
+      1
+     ]
     }
    ],
    "keywords": "цефтріаксон кальцій Рінґер Гартман ceftriaxone calcium Ringer Hartmann",
@@ -7280,6 +7449,13 @@ globalThis.medCatalog={
       "Наведена нижче схема кальцію глюконату стосується симптомної гіпокальціємії поза масивною трансфузією. При активній кровотечі орієнтуйтеся на поточний іонізований кальцій. Не чекайте 6 год. Не замінюйте кальцію хлорид глюконатом в однакових об’ємах. Контролюйте ЕКГ і венозний доступ.",
       "The calcium gluconate schedule below covers symptomatic hypocalcaemia outside massive transfusion. During active bleeding act on current ionised calcium. Do not wait 6 h. Never substitute equal volumes of calcium gluconate for chloride. Monitor ECG and venous access."
      ]
+    }
+   },
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Доза солі, швидкість і повторення при симптомній гіпокальціємії, несумісність із цефтріаксоном та окрема тактика при масивній трансфузії.",
+     "en": "Salt dose, rate and repeat interval for symptomatic hypocalcaemia, ceftriaxone incompatibility and separate management during massive transfusion."
     }
    }
   },
@@ -7391,7 +7567,14 @@ globalThis.medCatalog={
       "ponv"
      ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Профілактика за віком і масою, час ін’єкції та лікування післяопераційної нудоти без попередньої профілактики.",
+     "en": "Prophylaxis by age and weight, injection timing and treatment of postoperative nausea without prior prophylaxis."
+    }
+   }
   },
   {
    "id": "enoxaparin",
@@ -12471,7 +12654,14 @@ globalThis.medCatalog={
       "ponv"
      ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Разова доза для профілактики післяопераційної нудоти й блювання в дорослих, перерахунок у мікрограми та об’єм ін’єкції.",
+     "en": "Single adult dose for postoperative nausea and vomiting prophylaxis, conversion to micrograms and injection volume."
+    }
+   }
   },
   {
    "id": "amisulpride-iv",
@@ -12544,7 +12734,14 @@ globalThis.medCatalog={
       "ponv"
      ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Різні дози для профілактики й лікування, попередня протиблювотна терапія, подовження QT та ниркова недостатність.",
+     "en": "Distinct prevention and rescue doses, previous antiemetics, QT prolongation and renal impairment."
+    }
+   }
   },
   {
    "id": "aprepitant",
@@ -12601,7 +12798,14 @@ globalThis.medCatalog={
       "ponv"
      ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Разова передопераційна доза та час приймання, взаємодії через CYP3A4 і контроль МНВ за лікування варфарином.",
+     "en": "Single preoperative dose and timing, CYP3A4 interactions and INR monitoring with warfarin."
+    }
+   }
   },
   {
    "id": "salbutamol",
@@ -12640,8 +12844,8 @@ globalThis.medCatalog={
     "Salbutamol"
    ],
    "use": [
-    "Додатковий засіб для переміщення калію в клітини при тяжкій гіперкаліємії. Застосування поза зареєстрованим показанням за UKKA. Відповідь варіабельна.",
-    "Adjunctive potassium shift in severe hyperkalaemia. Off-label use per UKKA. Response is variable."
+    "Додатковий засіб для переміщення калію в клітини при тяжкій гіперкаліємії. Застосування поза зареєстрованим показанням за UKKA. Відповідь варіабельна. У разі тяжкої гіперкаліємії монотерапія сальбутамолом неприйнятна.",
+    "Adjunctive potassium shift in severe hyperkalaemia. Off-label use per UKKA. Response is variable. Do not use salbutamol as monotherapy for severe hyperkalaemia."
    ],
    "forms": [
     "Для небулайзера 5 мг у 2,5 мл. Вводити лише інгаляційно.",
@@ -12656,9 +12860,16 @@ globalThis.medCatalog={
     "Renal failure carries rebound risk. Avoid automatic redosing in severe hepatic disease."
    ],
    "watch": [
-    "ЕКГ, ЧСС, калій і глюкоза. При персистентному тахіпное визначте лактат. При парадоксальному бронхоспазмі припиніть інгаляцію.",
-    "Monitor ECG, heart rate, potassium and glucose. Check lactate for persistent tachypnoea. Stop for paradoxical bronchospasm."
-   ]
+    "ЕКГ, ЧСС, калій і глюкоза. При персистентному тахіпное визначте лактат. При парадоксальному бронхоспазмі припиніть інгаляцію. За помірної або тяжкої гіперкаліємії UKKA пропонує перевіряти K⁺ щонайменше через 1, 2, 4, 6 і 24 год після виявлення й початку лікування.",
+    "Monitor ECG, heart rate, potassium and glucose. Check lactate for persistent tachypnoea. Stop for paradoxical bronchospasm. For moderate or severe hyperkalaemia UKKA suggests checking K⁺ at least at 1, 2, 4, 6 and 24 h after detection and treatment."
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Допоміжна інгаляційна терапія тяжкої гіперкаліємії, межі дози за UKKA та час повторного визначення калію.",
+     "en": "Adjunctive nebulised therapy for severe hyperkalaemia, UKKA dose range and timing of repeat potassium checks."
+    }
+   }
   },
   {
    "id": "szc",
@@ -12697,12 +12908,12 @@ globalThis.medCatalog={
     "Sodium zirconium cyclosilicate"
    ],
    "use": [
-    "Кишкове виведення калію на додаток до негайних заходів. Відстрочена дія виключає монотерапію при загрозі аритмії.",
-    "Gastrointestinal potassium removal alongside immediate measures. Delayed onset precludes sole use for life-threatening hyperkalaemia."
+    "Виведення калію через кишківник як доповнення до негайних заходів. Дія відстрочена. За інструкцією США при загрозливій для життя гіперкаліємії цей засіб непридатний для невідкладної корекції.",
+    "Gastrointestinal potassium removal alongside immediate measures. Because of delayed onset, the US label excludes use as emergency treatment of life-threatening hyperkalaemia."
    ],
    "forms": [
-    "Пакет 10 г. Розмішати у щонайменше 45 мл води й одразу випити суспензію.",
-    "10 g sachet. Mix in at least 45 mL water and drink the suspension promptly."
+    "Пакет 10 г. Розмішати у щонайменше 45 мл води й одразу випити суспензію. Якщо в склянці залишився порошок, додайте води, розмішайте й допийте. Повторюйте до повного приймання дози.",
+    "10 g sachet. Mix in at least 45 mL water and drink the suspension promptly. If powder remains, add water, stir and drink. Repeat until the full dose has been taken."
    ],
    "avoid": [
     "Уникайте при непрохідності, тяжкому закрепі, каловому завалі й післяопераційній дисмоториці. Інші пероральні ліки розділяйте інтервалом щонайменше 2 год.",
@@ -12715,7 +12926,14 @@ globalThis.medCatalog={
    "watch": [
     "На кожні 5 г припадає близько 400 мг натрію. Контролюйте калій, набряки й баланс рідини. При гіпокаліємії припиніть корекцію.",
     "Each 5 g contains about 400 mg sodium. Follow potassium, oedema and fluid balance. Stop correction for hypokalaemia."
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Початкова корекція за інструкцією США поза програмним гемодіялізом, тривалість, готування суспензії та інтервал між ліками.",
+     "en": "Initial US-labelled correction outside maintenance haemodialysis, duration, suspension preparation and spacing of oral medicines."
+    }
+   }
   },
   {
    "id": "oxacillin",
