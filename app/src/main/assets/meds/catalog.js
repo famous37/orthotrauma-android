@@ -2370,6 +2370,13 @@ globalThis.medCatalog={
       "Assess diarrhoea, rash and joint response. Acid suppression may reduce bioavailability."
      ]
     }
+   },
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Внутрішньовенний цефуроксим і пероральний аксетил при Лайм-артриті.",
+     "en": "Parenteral cefuroxime versus oral axetil for Lyme arthritis."
+    }
    }
   },
   {
@@ -2581,6 +2588,13 @@ globalThis.medCatalog={
       "Persistent substantial effusion after a full oral course for Lyme arthritis."
      ]
     }
+   },
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Гонококовий артрит, відкритий перелом і несумісність із внутрішньовенним кальцієм.",
+     "en": "Gonococcal arthritis, open fractures and incompatibility with IV calcium."
+    }
    }
   },
   {
@@ -2674,7 +2688,14 @@ globalThis.medCatalog={
       "underKg": 50
      }
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Інтервали в новонароджених і поділ добової дози в дітей.",
+     "en": "Neonatal intervals and division of the paediatric daily dose."
+    }
+   }
   },
   {
    "id": "cefepime",
@@ -2696,8 +2717,8 @@ globalThis.medCatalog={
     "UCSF short infusion for severe infection. For this severe infection in adults off dialysis, CrCl 30–60 mL/min requires 2 g every 12 h, 10–29 requires 2 g every 24 h, <10 requires 1 g every 24 h. Under the UCSF paediatric regimen, review dosing at CrCl <60 mL/min/1.73 m². Do not apply the adult table to neonates. At CrCl 10 to <11 mL/min schedules differ. Under US label §2.3 at CrCl <11 mL/min the maintenance dose for this regimen is 1 g every 24 h. Check the actual product and confirm the schedule with pharmacy before dosing."
    ],
    "watch": [
-    "Сплутаність свідомості, міоклонус або судоми можуть означати нейротоксичність. Припиніть введення й терміново перевірте кліренс.",
-    "Confusion, myoclonus or seizures may indicate neurotoxicity. Stop and urgently reassess clearance."
+    "Сплутаність свідомості, міоклонус або судоми можуть означати нейротоксичність. Припиніть введення й терміново перевірте кліренс. Нейротоксичність можлива навіть після корекції дози.",
+    "Confusion, myoclonus or seizures may indicate neurotoxicity. Stop and urgently reassess clearance. Neurotoxicity can occur even after dose adjustment."
    ],
    "forms": [
     "Внутрішньовенна інфузія приблизно за 30 хв.",
@@ -2809,6 +2830,13 @@ globalThis.medCatalog={
       "Цільова терапія чутливої P. aeruginosa. Перевірте кліренс перед першою дозою.",
       "Directed therapy for susceptible P. aeruginosa. Check clearance before the first dose."
      ]
+    }
+   },
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Коротка інфузія при тяжкій інфекції, кліренс і ризик нейротоксичности.",
+     "en": "Short infusion for severe infection, clearance and neurotoxicity."
     }
    }
   },
@@ -2935,7 +2963,14 @@ globalThis.medCatalog={
       5
      ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Разові й граничні дози для дітей при целюліті й остеомієліті.",
+     "en": "Paediatric doses and caps for cellulitis and osteomyelitis."
+    }
+   }
   },
   {
    "id": "amoxicillin",
@@ -3057,6 +3092,13 @@ globalThis.medCatalog={
       "Капсули для дорослих. Перевірте дозу однієї капсули.",
       "Adult capsules. Check the strength per capsule."
      ]
+    }
+   },
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Доза для немовлят, маса тіла при інфекції шкіри й курс при Лайм-артриті.",
+     "en": "Infant dose, weight thresholds in skin infection and Lyme arthritis course."
     }
    }
   },
@@ -3297,6 +3339,13 @@ globalThis.medCatalog={
       "Schedule tablets at the start of a meal. For joint, bone or sheath involvement assess indications for operative source control and individualise treatment duration."
      ]
     }
+   },
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Профілактика й лікування укусів, розрахунок за вмістом амоксициліну.",
+     "en": "Bite prevention versus treatment and dosing by amoxicillin content."
+    }
    }
   },
   {
@@ -3391,7 +3440,14 @@ globalThis.medCatalog={
       2
      ]
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Інфіковані укуси, сумарна доза для дорослого й доза за ампіциліном для дитини.",
+     "en": "Infected bites, adult combined dose and paediatric ampicillin component."
+    }
+   }
   },
   {
    "id": "piperacillin-tazobactam",
@@ -3557,6 +3613,13 @@ globalThis.medCatalog={
       "За британською інструкцією для інфузії за 30 хв поза діалізом при CrCl 20–40 мл/хв максимум 4,5 г кожні 8 год, при <20 мл/хв — 4,5 г кожні 12 год. Контролюйте креатинін і калій.",
       "For a 30 min infusion off dialysis the UK label suggests at CrCl 20–40 mL/min a maximum of 4.5 g every 8 h and at <20 mL/min a maximum of 4.5 g every 12 h. Monitor creatinine and potassium."
      ]
+    }
+   },
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Доза за піперациліном і ризик ураження нирок із ванкоміцином.",
+     "en": "Piperacillin component and kidney injury risk with vancomycin."
     }
    }
   },
@@ -3809,6 +3872,13 @@ globalThis.medCatalog={
       "Підтверджений клостридійний міонекроз. Комбіноване лікування після невідкладної ревізії.",
       "Confirmed clostridial myonecrosis. Combination treatment following emergency exploration."
      ]
+    }
+   },
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Травматична профілактика, повторне введення під час операції й допоміжна терапія некротичної інфекції.",
+     "en": "Trauma prophylaxis, intraoperative redosing and adjunctive therapy in necrotising infection."
     }
    }
   },
@@ -4072,6 +4142,13 @@ globalThis.medCatalog={
       "IV in combination with enteral vancomycin."
      ]
     }
+   },
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Забруднені рани, анаеробне покриття при укусах і зменшення дози при тяжкій печінковій недостатності.",
+     "en": "Contaminated wounds, anaerobic cover for bites and dose reduction in severe hepatic impairment."
+    }
    }
   },
   {
@@ -4086,8 +4163,8 @@ globalThis.medCatalog={
     "Susceptible Gram-negative infection with therapeutic drug and renal monitoring. Use the separate single-dose regimen for indicated adjunctive perioperative prophylaxis."
    ],
    "avoid": [
-    "Уникайте з фуросемідом. Ризик блокади при міастенії. За вагітності оцініть ризик для слуху плода.",
-    "Avoid furosemide. Risk of blockade in myasthenia. Consider fetal auditory risk during pregnancy."
+    "Уникайте з фуросемідом. Ризик блокади при міастенії. За вагітності оцініть ризик для слуху плода. За можливости уникайте одночасного чи послідовного системного застосування ванкоміцину через ризик нефро- й ототоксичности.",
+    "Avoid furosemide. Risk of blockade in myasthenia. Consider fetal auditory risk during pregnancy. Avoid concurrent or sequential systemic vancomycin wherever possible because of nephrotoxicity and ototoxicity."
    ],
    "organ": [
     "При нестабільній функції нирок не призначайте фіксований інтервал. Перед повторенням перевірте креатинін і рівні препарату.",
@@ -4172,7 +4249,14 @@ globalThis.medCatalog={
      "ref": 3,
      "manual": "single"
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Одноразова профілактика, вік і маса дитини, моніторинґ концентрацій і нефротоксичність.",
+     "en": "Single-dose prophylaxis, paediatric age and weight, drug levels and nephrotoxicity."
+    }
+   }
   },
   {
    "id": "vancomycin",
@@ -4194,8 +4278,8 @@ globalThis.medCatalog={
     "Individualise in acute kidney injury, dialysis, cardiac dysfunction or obesity. Adjust by drug levels."
    ],
    "watch": [
-    "При інвазивній MRSA-інфекції з MIC 1 мг/л орієнтир AUC₍₂₄₎ 400–600 мг·год/л у перші 24–48 год. Пероральна форма не лікує інфекцію кістки.",
-    "For invasive MRSA with MIC 1 mg/L target AUC₍₂₄₎ 400–600 mg·h/L in the first 24–48 h. Oral therapy does not treat bone infection."
+    "При інвазивній MRSA-інфекції з MIC 1 мг/л орієнтир AUC₍₂₄₎ 400–600 мг·год/л у перші 24–48 год. Пероральна форма не лікує інфекцію кістки. За внутрішньовенного введення разом із піперациліном/тазобактамом контролюйте функцію нирок. Перевірте потребу в обох засобах після одержання посівів.",
+    "For invasive MRSA with MIC 1 mg/L target AUC₍₂₄₎ 400–600 mg·h/L in the first 24–48 h. Oral therapy does not treat bone infection. When IV vancomycin is used with piperacillin/tazobactam, monitor kidney function. Reassess the need for both agents when cultures return."
    ],
    "forms": [
     "Внутрішньовенно щонайменше за 60 хв, бажано не швидше 10 мг/хв. При почервонінні або гіпотензії зупиніть інфузію й оцініть анафілаксію. Для CDI використайте ентеральну форму. Інфузійні швидкості стосуються лише в/в введення.",
@@ -4594,6 +4678,13 @@ globalThis.medCatalog={
       "For suspected necrotising infection vancomycin provides MRSA coverage. Add Gram-negative and anaerobic coverage and arrange emergency surgical exploration."
      ]
     }
+   },
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Вікові інтервали, моніторинґ експозиції при інвазивній інфекції MRSA й ентеральне лікування коліту.",
+     "en": "Age bands, exposure monitoring in invasive MRSA and enteral treatment of colitis."
+    }
    }
   },
   {
@@ -4687,7 +4778,14 @@ globalThis.medCatalog={
       "maxMonths": 216
      }
     }
-   ]
+   ],
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Дози при інфекціях м’яких тканин залежно від збудника та функції нирок.",
+     "en": "Pathogen-specific soft tissue dosing and renal adjustment."
+    }
+   }
   },
   {
    "id": "linezolid",
@@ -4709,8 +4807,8 @@ globalThis.medCatalog={
     "Routine initial renal adjustment is unnecessary. Severe renal impairment increases thrombocytopenia risk."
    ],
    "watch": [
-    "Контролюйте загальний аналіз крові щотижня. Порушення зору або парестезії потребують негайної оцінки.",
-    "Check blood counts weekly. Visual changes or paraesthesia require prompt assessment."
+    "Контролюйте загальний аналіз крові щотижня. Порушення зору або парестезії потребують негайної оцінки. У день гемодіялізу призначену дозу вводьте після сеансу.",
+    "Check blood counts weekly. Visual changes or paraesthesia require prompt assessment. On haemodialysis days give the scheduled dose after the session."
    ],
    "forms": [
     "Інфузія за 30–120 хв. При переході на пероральну форму разову дозу зберігають.",
@@ -4879,6 +4977,13 @@ globalThis.medCatalog={
       "Звужуйте спектр за посівами. За відсутності іншого вогнища завершуйте антибіотикотерапію, коли повторна некректомія більше не потрібна, є клінічне поліпшення й немає гарячки 48–72 год. Щотижня перевіряйте загальний аналіз крові.",
       "Narrow to cultures. In the absence of another focus, stop antibiotics once no further debridement is needed, the patient has improved and fever has been absent for 48–72 h. Check blood counts weekly."
      ]
+    }
+   },
+   "review": {
+    "date": "2027-01-01",
+    "topic": {
+     "uk": "Початковий інтервал у недоношених, тривалість лікування та контроль клітин крови.",
+     "en": "Initial interval in preterm neonates, treatment duration and blood count monitoring."
     }
    }
   },

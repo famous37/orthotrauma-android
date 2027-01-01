@@ -45,6 +45,15 @@ globalThis.RxReview=(()=>{
  rule('overlap','amoxicillin-component',[amox],[combo],
   'Обидва препарати містять амоксицилін. Уточніть, чи це заміна препарату, та звірте сумарну дозу.',
   'Both products contain amoxicillin. Check for a switch and reconcile total exposure.',[coamox,reconcile]);
+ const drugSource=(id,index)=>medCatalog.drugs.find(d=>d.id===id).refs[index];
+ rule('interaction','vancomycin-piperacillin',['vancomycin'],['piperacillin-tazobactam'],
+  'Звірте шлях введення. Внутрішньовенний ванкоміцин із піперациліном/тазобактамом підвищує ризик гострого ураження нирок. Перевірте креатинін, діурез і потребу в обох засобах.',
+  'Confirm route. IV vancomycin with piperacillin/tazobactam increases acute kidney injury risk. Check creatinine, urine output and the need for both agents.',
+  [drugSource('piperacillin-tazobactam',4)]);
+ rule('interaction','gentamicin-vancomycin',['gentamicin'],['vancomycin'],
+  'Перевірте шлях і час введення. За можливости уникайте одночасного чи послідовного системного введення через нефро- й ототоксичність. Звірте функцію нирок, слух та концентрації препаратів.',
+  'Check route and timing. Avoid concurrent or sequential systemic use where possible because of nephrotoxicity and ototoxicity. Review kidney function, hearing and drug levels.',
+  [drugSource('gentamicin',4)]);
  rule('interaction','ceftriaxone-calcium',['ceftriaxone'],['calcium-gluconate'],
   'Ризик утворення осаду. У новонароджених віком ≤28 днів цефтріаксон протипоказаний, якщо потрібне чи передбачається в/в введення кальцію. У будь-якому віці не вводьте їх одночасно в/в. Перевірте точний вік у днях і схему інфузій.',
   'Precipitation risk. At ≤28 days ceftriaxone is contraindicated if IV calcium is needed or anticipated. Do not administer simultaneously by IV at any age. Verify exact age in days and the infusion plan.',

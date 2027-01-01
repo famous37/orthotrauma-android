@@ -278,7 +278,7 @@
 
 **Функція нирок і печінки**
 
-При ускладненій інфекції у дорослих поза діалізом за UCSF при CrCl 10–29 мл/хв вводять 2 г кожні 12 год, при &lt;10 мл/хв — 1 г кожні 24 год. На межі 30 мл/хв узгодьте режим із клінічним фармацевтом. У дітей перегляньте лікування при CrCl &lt;50 мл/хв/1,73 м². Кумуляція може спричинити судоми.
+При ускладненій інфекції у дорослих поза діялізом за UCSF при CrCl 10–29 мл/хв вводять 2 г кожні 12 год, при &lt;10 мл/хв — 1 г кожні 24 год. За CrCl >29 і ≤30 мл/хв не округлюйте значення, узгодьте режим із клінічним фармацевтом. У дітей перегляньте лікування при CrCl &lt;50 мл/хв/1,73 м². Кумуляція може спричинити судоми.
 
 **Моніторинг**
 
@@ -402,7 +402,7 @@ UCSF, коротка інфузія при тяжкій інфекції. Для
 
 **Моніторинг**
 
-Сплутаність свідомості, міоклонус або судоми можуть означати нейротоксичність. Припиніть введення й терміново перевірте кліренс.
+Сплутаність свідомості, міоклонус або судоми можуть означати нейротоксичність. Припиніть введення й терміново перевірте кліренс. Нейротоксичність можлива навіть після корекції дози.
 
 **Спондилодисцит, чутлива P. aeruginosa, CrCl >60 мл/хв · в/в**
 
@@ -868,7 +868,7 @@ UCSF, коротка інфузія при тяжкій інфекції. Для
 
 **Функція нирок і печінки**
 
-Для ускладненої інфекції поза діалізом за UCSF при CrCl 10–29 мл/хв застосовують 2 г в/в кожні 12 год, при CrCl &lt;10 мл/хв — 1 г в/в кожні 24 год. За нестабільного кліренсу переглядайте режим щодня.
+При ускладненій інфекції у дорослих поза діялізом за UCSF при CrCl 10–29 мл/хв вводять 2 г кожні 12 год, при &lt;10 мл/хв — 1 г кожні 24 год. За CrCl >29 і ≤30 мл/хв не округлюйте значення, узгодьте режим із клінічним фармацевтом. У дітей перегляньте лікування при CrCl &lt;50 мл/хв/1,73 м². Кумуляція може спричинити судоми.
 
 **Моніторинг**
 
@@ -1413,11 +1413,11 @@ UCSF, коротка інфузія при тяжкій інфекції. Для
 
 **Функція нирок і печінки**
 
-При ускладненій інфекції у дорослих поза діалізом за UCSF при CrCl 10–29 мл/хв вводять 2 г кожні 12 год, при &lt;10 мл/хв — 1 г кожні 24 год. На межі 30 мл/хв узгодьте режим із клінічним фармацевтом. У дітей перегляньте лікування при CrCl &lt;50 мл/хв/1,73 м². Кумуляція може спричинити судоми.
+При ускладненій інфекції у дорослих поза діялізом за UCSF при CrCl 10–29 мл/хв вводять 2 г кожні 12 год, при &lt;10 мл/хв — 1 г кожні 24 год. За CrCl >29 і ≤30 мл/хв не округлюйте значення, узгодьте режим із клінічним фармацевтом. У дітей перегляньте лікування при CrCl &lt;50 мл/хв/1,73 м². Кумуляція може спричинити судоми.
 
 **Моніторинг**
 
-При відкритому переломі введіть негайно. Перед операцією звірте час останньої дози, щоб уникнути дублювання.
+При відкритому переломі введіть негайно. Перед розрізом звірте час останньої дози. За значної крововтрати потребу в повторній дозі оцініть раніше. При порушенні функції нирок стандартний інтервал повторного введення не застосовуйте автоматично.
 
 **MSSA · початковий етап, нормальна функція нирок · в/в**
 
@@ -1621,7 +1621,7 @@ UCSF, коротка інфузія при тяжкій інфекції. Для
 
 **Моніторинг**
 
-Контролюйте загальний аналіз крові щотижня. Порушення зору або парестезії потребують негайної оцінки.
+Контролюйте загальний аналіз крові щотижня. Порушення зору або парестезії потребують негайної оцінки. У день гемодіялізу призначену дозу вводьте після сеансу.
 
 **Інфекція діабетичної стопи без остеомієліту · додаткове покриття MRSA за планом інфекціоніста · в/в або перорально**
 
@@ -4030,7 +4030,7 @@ Cefazolin allergy. Check for severe delayed β-lactam reactions. Avoid probeneci
 
 **Renal and hepatic function**
 
-For complicated infection in adults off dialysis, UCSF recommends at CrCl 10–29 mL/min giving 2 g every 12 h and at &lt;10 mL/min giving 1 g every 24 h. At the 30 mL/min boundary verify the regimen with pharmacy. In children review treatment at CrCl &lt;50 mL/min/1.73 m². Accumulation may cause seizures.
+For complicated infection in adults off dialysis, UCSF recommends at CrCl 10–29 mL/min giving 2 g every 12 h and at &lt;10 mL/min giving 1 g every 24 h. At CrCl >29 and ≤30 mL/min do not round. Verify the regimen with pharmacy. In children review treatment at CrCl &lt;50 mL/min/1.73 m². Accumulation may cause seizures.
 
 **Monitoring**
 
@@ -4154,7 +4154,7 @@ UCSF short infusion for severe infection. For this severe infection in adults of
 
 **Monitoring**
 
-Confusion, myoclonus or seizures may indicate neurotoxicity. Stop and urgently reassess clearance.
+Confusion, myoclonus or seizures may indicate neurotoxicity. Stop and urgently reassess clearance. Neurotoxicity can occur even after dose adjustment.
 
 **Vertebral osteomyelitis, susceptible P. aeruginosa, CrCl >60 mL/min · IV**
 
@@ -4620,7 +4620,7 @@ Cefazolin allergy. Check for severe delayed β-lactam reactions. Avoid probeneci
 
 **Renal and hepatic function**
 
-For complicated infection off dialysis at CrCl 10–29 mL/min UCSF uses 2 g IV every 12 h. At CrCl &lt;10 mL/min use 1 g IV every 24 h. Review daily with unstable clearance.
+For complicated infection in adults off dialysis, UCSF recommends at CrCl 10–29 mL/min giving 2 g every 12 h and at &lt;10 mL/min giving 1 g every 24 h. At CrCl >29 and ≤30 mL/min do not round. Verify the regimen with pharmacy. In children review treatment at CrCl &lt;50 mL/min/1.73 m². Accumulation may cause seizures.
 
 **Monitoring**
 
@@ -5165,11 +5165,11 @@ Cefazolin allergy. Check for severe delayed β-lactam reactions. Avoid probeneci
 
 **Renal and hepatic function**
 
-For complicated infection in adults off dialysis, UCSF recommends at CrCl 10–29 mL/min giving 2 g every 12 h and at &lt;10 mL/min giving 1 g every 24 h. At the 30 mL/min boundary verify the regimen with pharmacy. In children review treatment at CrCl &lt;50 mL/min/1.73 m². Accumulation may cause seizures.
+For complicated infection in adults off dialysis, UCSF recommends at CrCl 10–29 mL/min giving 2 g every 12 h and at &lt;10 mL/min giving 1 g every 24 h. At CrCl >29 and ≤30 mL/min do not round. Verify the regimen with pharmacy. In children review treatment at CrCl &lt;50 mL/min/1.73 m². Accumulation may cause seizures.
 
 **Monitoring**
 
-Give promptly in an open fracture. Verify the last dose before surgery to avoid duplication.
+Give promptly in an open fracture. Confirm the last dose time before incision. Reassess earlier with major blood loss. Do not apply the routine redosing interval automatically in renal impairment.
 
 **MSSA · induction, normal renal function · IV**
 
@@ -5373,7 +5373,7 @@ Routine initial renal adjustment is unnecessary. Severe renal impairment increas
 
 **Monitoring**
 
-Check blood counts weekly. Visual changes or paraesthesia require prompt assessment.
+Check blood counts weekly. Visual changes or paraesthesia require prompt assessment. On haemodialysis days give the scheduled dose after the session.
 
 **Diabetic foot infection without osteomyelitis · adjunctive MRSA coverage in an infectious diseases treatment plan · IV or oral**
 
