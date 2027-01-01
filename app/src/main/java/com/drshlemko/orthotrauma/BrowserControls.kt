@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
@@ -31,7 +33,7 @@ internal fun browserToolbar(room: Dp, fontScale: Float): BrowserToolbar {
 
 /** Only the clock and gesture areas need contrast. Leave both toolbar rows clear. */
 @Composable
-internal fun BoxScope.BrowserSystemEdges(base: Color, status: Dp, navigation: Dp) {
+internal fun BoxScope.BrowserSystemEdges(base: Color, status: Dp, navigation: Dp, progress: State<Float>) {
     val tint = if (base.luminance() < .5f) Color(0xFF05121D) else Color.White
     @Composable fun band(height: Dp, top: Boolean) {
         if (height <= 0.dp) return
@@ -42,7 +44,16 @@ internal fun BoxScope.BrowserSystemEdges(base: Color, status: Dp, navigation: Dp
                 val clear = tint.copy(alpha = 0f)
                 val gradient = if (top) Brush.verticalGradient(0f to outer, .61f to inner, 1f to clear)
                     else Brush.verticalGradient(0f to clear, .4f to inner, 1f to outer)
-                onDrawBehind { drawRect(gradient) }
+                onDrawBehind {
+                    // Use the controls' animation even when reversing a partial swipe.
+                    val fraction = progress.value.coerceIn(0f, 1f)
+                    if (fraction > 0f) {
+                        val shift = size.height * (1f - fraction)
+                        translate(top = if (top) -shift else shift) {
+                            drawRect(gradient, alpha = fraction)
+                        }
+                    }
+                }
             })
     }
     band(status, true)

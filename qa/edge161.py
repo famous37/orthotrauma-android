@@ -164,7 +164,8 @@ if __name__ == "__main__":
         assert any(ui.shell("getprop", p) == "1" for p in ("ro.kernel.qemu", "ro.boot.qemu"))
         if os.environ["SUITE"] == "upgrade":
             import upgrade160
-            upgrade160.run(160, 161)
+            candidate = int(os.environ.get("CANDIDATE", "161"))
+            upgrade160.run(candidate - 1, candidate)
         else:
             browser(os.environ["SUITE"] == "fixture")
     except Exception:

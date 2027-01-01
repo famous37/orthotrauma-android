@@ -21,7 +21,7 @@ PROFILE = '''<receiver a:name="androidx.profileinstaller.ProfileInstallReceiver"
     <intent-filter><action a:name="androidx.profileinstaller.action.BENCHMARK_OPERATION"/></intent-filter>
 </receiver>'''
 MERGED = f'''<manifest xmlns:a="http://schemas.android.com/apk/res/android"
-    package="com.drshlemko.orthotrauma.internal" a:versionCode="161" a:versionName="1.3.0-internal.31">
+    package="com.drshlemko.orthotrauma.internal" a:versionCode="162" a:versionName="1.3.0-internal.32">
     <uses-permission a:name="android.permission.INTERNET"/>
     <uses-permission a:name="android.permission.POST_NOTIFICATIONS"/>
     {DECLARATION}

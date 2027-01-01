@@ -37,16 +37,35 @@ internal data class BrowserClearance(
  if(window.top!==window.self || location.protocol!=='https:' || location.port ||
     !['www.drshlemko.com','drshlemko.com','medicine-shlemko.blogspot.com'].includes(location.hostname))return;
  const id='ortho-native-safe-area';
+ // Article controls live in an open shadow root. They cannot see document
+ // selectors, but inherit the current safe offsets from their host.
+ function article(){
+  const host=document.getElementById('vsACS'),scope=host&&host.shadowRoot;
+  if(!scope || scope.getElementById(id))return;
+  const sheet=document.createElement('style');
+  sheet.id=id;
+  sheet.textContent=`
+   nav{top:var(--ortho-top,0px)!important}
+   .dock6{bottom:calc(var(--ortho-bottom,0px) + 8px)!important;box-shadow:none!important}
+   @media(prefers-reduced-motion:no-preference){
+    nav{transition:top var(--ortho-ms,0ms) cubic-bezier(.4,0,.2,1)}
+    .dock6{transition:bottom var(--ortho-ms,0ms) cubic-bezier(.4,0,.2,1)}
+   }`;
+  scope.appendChild(sheet);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',article,{once:true});
  function apply(){
   const root=document.documentElement;
   if(!root)return false;
   let style=document.getElementById(id);
   if(!style){style=document.createElement('style');style.id=id;}
+  article();
   if(style.dataset.insets==='${t}:${b}:${st}:${sb}')return true;
   style.dataset.insets='${t}:${b}:${st}:${sb}';
   style.textContent=`
    html{padding-top:${t}px!important;padding-bottom:${b}px!important;box-sizing:border-box;
         scroll-padding-top:${st}px;scroll-padding-bottom:${sb}px}
+   #vsACS{--ortho-top:${st}px;--ortho-bottom:${sb}px;--ortho-ms:${ms}ms}
    html.v2{height:auto!important;min-height:100%}
    body#ds-top{background-repeat:no-repeat}
    body#ds-top .tabs-outer .vk-navmenu{position:relative;z-index:1;transform:translateZ(0)}

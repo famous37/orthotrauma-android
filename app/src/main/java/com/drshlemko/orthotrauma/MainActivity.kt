@@ -1049,7 +1049,7 @@ private val sections=listOf(
      }
     }) }
     if(!immersive) {
-     BrowserSystemEdges(bg,statusHeight,navigation)
+     BrowserSystemEdges(bg,statusHeight,navigation,bars)
      val indicator = Modifier.align(Alignment.TopCenter).padding(top=top)
      if(browserError==null && progress==100) BrowserPullIndicator(pullProgress,lang,indicator)
      if(progress<100) LinearProgressIndicator(progress={progress/100f},modifier=indicator.fillMaxWidth().height(2.dp))

@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT/'app/src/main'
 CODE = SRC/'java/com/drshlemko/orthotrauma'
 NS = '{http://schemas.android.com/apk/res/android}'
-INTERNAL = ('com.drshlemko.orthotrauma.internal', '161', '1.3.0-internal.31', 'OrthoTrauma Test')
+INTERNAL = ('com.drshlemko.orthotrauma.internal', '162', '1.3.0-internal.32', 'OrthoTrauma Test')
 PUBLIC = ('com.drshlemko.orthotrauma', '158', '1.3.0', 'OrthoTrauma')
 PROFILE_RECEIVER = 'androidx.profileinstaller.ProfileInstallReceiver'
 
