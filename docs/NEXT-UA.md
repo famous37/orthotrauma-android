@@ -2,7 +2,7 @@
 
 Робоча гілка `dev/orthotrauma-next`. Початкова ревізія `e24169319e1b5e65cbf3af6f963046ec1a067862` з `editorial/1.3-illustrated-guides` відповідає коду 158. Тег v1.3.0 містить попередній код 157. У main залишився код 1.0.3. Для продовження слід брати останню ревізію робочої гілки.
 
-Для внутрішнього тестування погоджено підписаний APK **OrthoTrauma Test 1.3.0-internal.31 (161)**. [Звіт і файл для встановлення](internal161/README.md). Стабільний випуск потребує окремого погодження. Google Play і GitHub Pages залишаються без змін.
+Для внутрішнього тестування погоджено підписаний APK **OrthoTrauma Test 1.3.0-internal.32 (162)**. [Звіт і файл для встановлення](internal162/README.md). Стабільний випуск потребує окремого погодження. Google Play і GitHub Pages залишаються без змін.
 
 Клінічний навіґатор (1) відкладено. Операційний асистент (2) і режим обмежених ресурсів (3) вилучено з плану. Не дублювати статті з вебсайту. Зберегти українську й англійську мови та автономну роботу основного довідника.
 
@@ -108,12 +108,16 @@
 | [14j-evidence](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/14j-evidence) | Знімки й перевірки підписаної збірки |
 | [14k-download](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/14k-download) | Тестовий випуск OrthoTrauma 161 |
 | [14l-verified](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/14l-verified) | Перевірений файл і звіт |
+| [15a-shadows](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/15a-shadows) | Синхронне згортання тіней і відступи меню статті |
+| [15b-regression](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/15b-regression) | Перевірки країв екрана й меню статті |
+| [15c-download](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/15c-download) | Тестовий випуск 162 |
+| [15d-verified](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/15d-verified) | Знімки екрана й перевірка завантаження |
 
-Для відновлення частини 14l-verified в окремій локальній гілці з чистого робочого каталогу виконати
+Для відновлення частини 15d-verified в окремій локальній гілці з чистого робочого каталогу виконати
 
 ```sh
-git fetch origin refs/heads/checkpoint/orthotrauma-next/14l-verified
-git switch -c restore/orthotrauma-next-14l-verified FETCH_HEAD
+git fetch origin refs/heads/checkpoint/orthotrauma-next/15d-verified
+git switch -c restore/orthotrauma-next-15d-verified FETCH_HEAD
 ```
 
 ## Частина 1 · чергування (4), браузер (10), перевірки (12)
@@ -595,8 +599,12 @@ Lint для debug і release двічі позначив той самий ви�
 
 [Знімки екрана, результати й APK](internal161/README.md). Сторінка drshlemko.com займає всю висоту екрана. Кнопки оновлення й повноекранного режиму розміщено поруч із перемикачем мови. Обидві панелі зникають під час гортання донизу й повертаються зі зміною напрямку. Перевірено меню самого сайту, панелі застосунку та збереження мови й обраного під час оновлення з версії 160 на Android 15 і 17.
 
+## Частина 15 · Згортання тіней · 1 січня 2027
+
+[OrthoTrauma Test 162](internal162/README.md). Після приховування панелей у світлій і темній темах на обох краях екрана залишається початковий колір сторінки. Меню статті про компартмент-синдром враховує розташування годинника та системних жестів.
+
 ## Решта роботи
 
 | Частина | Наступна дія | Що перевірити |
 | --- | --- | --- |
-| Перевірка на фізичному пристрої | Тестовий APK 161 | Дозволи, сповіщення на заблокованому екрані, віджет із TalkBack, реальні завантаження, робота з файлами й відновлення після браку пам’яті. [Перелік перевірок](../qa/ANDROID-STAGE-12.md) |
+| Перевірка на фізичному пристрої | Тестовий APK 162 | Дозволи, сповіщення на заблокованому екрані, віджет із TalkBack, реальні завантаження, робота з файлами й відновлення після браку пам’яті. [Перелік перевірок](../qa/ANDROID-STAGE-12.md) |
