@@ -1,0 +1,5 @@
+home InsetsSource id=e7b50000 type=statusBars frame=[0,0][1080,128] visible=true flags= sideHint=TOP
+scrolled InsetsSource id=e7b50000 type=statusBars frame=[0,0][1080,128] visible=false flags= sideHint=TOP
+reading InsetsSource id=e7b50000 type=statusBars frame=[0,0][1080,128] visible=false flags= sideHint=TOP
+reversed InsetsSource id=e7b50000 type=statusBars frame=[0,0][1080,128] visible=true flags= sideHint=TOP
+beginning InsetsSource id=e7b50000 type=statusBars frame=[0,0][1080,128] visible=true flags= sideHint=TOP
