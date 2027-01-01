@@ -1,0 +1,257 @@
+name: Retire pre-1.4 test outputs
+on:
+  push:
+    branches: [dev/orthotrauma-next]
+    paths: ['.github/workflows/retire140.yml']
+permissions: {}
+jobs:
+  releases:
+    if: github.repository == 'famous37/orthotrauma-android' && contains(github.event.head_commit.message,'[retire-140]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          r=repos/$GH_REPO
+          test "$(git rev-parse v1.4.0^{commit})" = ddcfe6cd3d0bc696ed1cde1496610f572003a29d
+          test "$(gh api "$r/releases/latest" --jq .id)" = 506759735
+          test "$(gh api "$r/pulls?state=open" --jq length)" = 0
+          stable() {
+            gh api "$r/releases?per_page=100" --jq '[.[]|select(.prerelease==false)|[.id,.tag_name,[.assets[]|[.id,.name,.size,.digest]]]]|sort'
+          }
+          stable > "$RUNNER_TEMP/stable"
+          gh release download v1.4.0 --dir "$RUNNER_TEMP/dist"
+          (cd "$RUNNER_TEMP/dist"; sha256sum -c SHA256SUMS.txt)
+          args=()
+          specs=()
+          while read -r ref expected; do
+            case "$ref" in
+              heads/checkpoint/orthotrauma-next/*|heads/test/1.[123]-internal) localref="refs/remotes/origin/${ref#heads/}";;
+              tags/test-1.3.0-internal.*|tags/v0.1.0-alpha.*) localref="refs/$ref";;
+              *) exit 1;;
+            esac
+            test "$(git rev-parse "$localref")" = "$expected"
+            if ! git merge-base --is-ancestor "$expected^{commit}" v1.4.0; then
+              if [[ $ref != tags/v0.1.0-alpha.* ]] || ! git merge-base --is-ancestor "$expected^{commit}" origin/main; then
+                echo "KEEP unique $ref"; continue
+              fi
+            fi
+            args+=("--force-with-lease=refs/$ref:$expected")
+            specs+=(":refs/$ref")
+          done <<'REFS'
+          tags/test-1.3.0-internal.29 639a7ec4b35d0210cd80f37f0f1f01737cc26370
+          tags/test-1.3.0-internal.30 6113a3e39b45536933ea11155fef8a5820279286
+          tags/test-1.3.0-internal.31 d7fbd80cfa0024f4368131f5309232e0656a1f5c
+          tags/test-1.3.0-internal.32 7b77f1459e37ead04424320e2c42982da63c0f0e
+          tags/test-1.3.0-internal.33 efc3f8e68646f5220bd0ab43c1109d0e6156273b
+          tags/test-1.3.0-internal.34 e22c9811e9b9023b5597eb5976b53bf751a3e29b
+          tags/v0.1.0-alpha.10 72b78f16c7b3eec3fc6bdf76d61d2b795a9d845a
+          tags/v0.1.0-alpha.11 f2cac1c3aa53f91b72944abfb11b9e7115b8b64b
+          tags/v0.1.0-alpha.12 a50ea4e4a030735e35ca34fc91b81577555623a1
+          tags/v0.1.0-alpha.13 28673a158f4ec80c03a2b8590fcfdacbe31530d3
+          tags/v0.1.0-alpha.14 035974d31f1bb0b6d37c88de3fbbb1e7c4382cf7
+          tags/v0.1.0-alpha.15 3af344763f60b11819b4de84f97a290c6adf379e
+          tags/v0.1.0-alpha.16 7d0207585552f403f16cd043663483d4b28e0a0d
+          tags/v0.1.0-alpha.17 371acf479656b61ab32f8dd15915b09daf1a41d5
+          tags/v0.1.0-alpha.18 585e526bc98b03056641deb32411ba064250826e
+          tags/v0.1.0-alpha.19 d058e048fdb0fe9431fc5a5e338e25c929697bd5
+          tags/v0.1.0-alpha.2 a45fc25866af10cb8d67cbbe1aa5db1cd5fb7f22
+          tags/v0.1.0-alpha.20 048626ddd72ce97f04fe06930c05913663d82374
+          tags/v0.1.0-alpha.21 789eed4262c5f9168f071afca880870ee35c26e0
+          tags/v0.1.0-alpha.22 93f9661f9390f2b3556f591b543a8c74879e5d60
+          tags/v0.1.0-alpha.23 bf4ceb02f54f1b7d2a3a3b74e43c8ae296c03298
+          tags/v0.1.0-alpha.24 ca2559c5fa0a8f3ed271ea614a8bfb04d96ee14c
+          tags/v0.1.0-alpha.25 b659efaaea60d8bff163623d8d803ed47bb6aada
+          tags/v0.1.0-alpha.26 a08ac5eb8d389e19b954930636b66ca6e1b4da47
+          tags/v0.1.0-alpha.3 befe619bd137bf303bdc5d2bda29b9da86596b18
+          tags/v0.1.0-alpha.4 3b55a0009b88d330b5c59cffb7785d6c1449034c
+          tags/v0.1.0-alpha.5 78b56d3ff8f4a7e89575a9c2cb69181d91e483f0
+          tags/v0.1.0-alpha.6 548c17b22a7be065a00c4b64a9b8582c527678f3
+          tags/v0.1.0-alpha.7 503df8cf5d9ae162dc08eeebb1a2a07d26eed0c1
+          tags/v0.1.0-alpha.8 f2bea47d1d7384e57495e0932d9b3377fe76cdef
+          tags/v0.1.0-alpha.9 1d2db8af47f68cfc751e5ebd74faad1f90a3deab
+          heads/checkpoint/orthotrauma-next/01 af72b3d06544a21fa50a6067f9bff59a50a67c25
+          heads/checkpoint/orthotrauma-next/02 407abd423f01ef2ca55412f79795098fbe73fcd4
+          heads/checkpoint/orthotrauma-next/03 c918fb9baa164ccf3a418a2038ca608da2012e2e
+          heads/checkpoint/orthotrauma-next/04 dc328f8f8aced8df6338eafe504d1fea17e1e858
+          heads/checkpoint/orthotrauma-next/05a f5f6529cd9e94dbe297c8ba7d84bb3f6a55c31c7
+          heads/checkpoint/orthotrauma-next/05b 7f5888aa86dcc58a37eec23ebc9fb42672abb3d9
+          heads/checkpoint/orthotrauma-next/05c1 2d20d299e454dc4ed3b2fc21b13245410752d09a
+          heads/checkpoint/orthotrauma-next/05c2 301ef7ce907f085c174c468faf33ff0818bbde48
+          heads/checkpoint/orthotrauma-next/05c3 9dc2a382fa30bc5eb1b771e005d0aec8ac53a75c
+          heads/checkpoint/orthotrauma-next/06a 28b6c3fc58a2630004056917ab7c63c4faaa80cf
+          heads/checkpoint/orthotrauma-next/06b 233eef754873a7254fedd79427b72c70cb274510
+          heads/checkpoint/orthotrauma-next/06c f2e871129de238e83062900ecd7ee7fd4d85f148
+          heads/checkpoint/orthotrauma-next/06d c91184179b7461d62258f76112684360dbeb15b3
+          heads/checkpoint/orthotrauma-next/07a 0e9cd6b87449615167d632fd6955ad30a510dab8
+          heads/checkpoint/orthotrauma-next/07b 4094bffa02ebc921c13683f9baea389d6c27913e
+          heads/checkpoint/orthotrauma-next/07c 20e7020e5d47f6fa1299671ed012efba9fad700e
+          heads/checkpoint/orthotrauma-next/07d 1ac3f435bcce3dabe0322384fb0cb436a7ae1c8a
+          heads/checkpoint/orthotrauma-next/08a 4ad7ca75a06888f2f475a53f29b8959e7ef877b1
+          heads/checkpoint/orthotrauma-next/08b 0e2d05540ddb3c13008a20ad298a5508035c66cb
+          heads/checkpoint/orthotrauma-next/08c 0aeaf8318215c7d9791ea356e768f8ae14e2194c
+          heads/checkpoint/orthotrauma-next/08d 34f0d18dab38b568053a8c03036c87733f87d8e9
+          heads/checkpoint/orthotrauma-next/09a 4ed9540f42840cec3f2925106393aad82d7eea28
+          heads/checkpoint/orthotrauma-next/09b 551fc4cca3a52e785c0de7123392fe369950a277
+          heads/checkpoint/orthotrauma-next/09c d03f605882eb869e6bd7256199bf15668bda0325
+          heads/checkpoint/orthotrauma-next/09d 24e94e5e69ebd3f99cdc29689ef48729736deb76
+          heads/checkpoint/orthotrauma-next/10a bd53218c898fb4547d172ad02c057949efd75913
+          heads/checkpoint/orthotrauma-next/10b 06a33310e3834c6ae71ab3df6113b7a42cc1fdc1
+          heads/checkpoint/orthotrauma-next/10c 43723dd9a8c802dd3910b91ebdc6c185702c0ae4
+          heads/checkpoint/orthotrauma-next/11a b25576713fbbfa5aeb16f7d0342d04ae461f70c2
+          heads/checkpoint/orthotrauma-next/11b 59c8e0a28b41211390d3b232080408172e0eef47
+          heads/checkpoint/orthotrauma-next/11c e9012f586ff5694148f21e4aad9ddf78d2bdca35
+          heads/checkpoint/orthotrauma-next/11d 829467a9fe88eca58a1e9e68ecda61a27ed0eb5d
+          heads/checkpoint/orthotrauma-next/11e f884629ac54dc59883024102f37de9788c8c5502
+          heads/checkpoint/orthotrauma-next/11f 206a54b54f44941c0d4c0d59559bb30c1f0d1e1d
+          heads/checkpoint/orthotrauma-next/11g 18dc6e751499caeb6b5065b469a12828acd04364
+          heads/checkpoint/orthotrauma-next/11h 0c1a3828e9730dea167bf8a7548845af8dccfa3b
+          heads/checkpoint/orthotrauma-next/11i a8800ceb2e17fda9c7c79f0c169e89b8a6b6ef39
+          heads/checkpoint/orthotrauma-next/11j c2d65710a37b98d0deb6a058475920381344b7fd
+          heads/checkpoint/orthotrauma-next/11k 1edd8a4779db75640a9766fa6b85608fd599c49e
+          heads/checkpoint/orthotrauma-next/11l 24004ca9062b0238ad193cd52df0889d3af864c2
+          heads/checkpoint/orthotrauma-next/11l-search 20adebec0d3e41a4cce239ed2fd0b9487ac38636
+          heads/checkpoint/orthotrauma-next/11m1 382bcc1720fe548f98794311e1c6eb46c4e50a83
+          heads/checkpoint/orthotrauma-next/11m2 449a812c7a0a4aa8ae9d50d79e430fc4b8807385
+          heads/checkpoint/orthotrauma-next/11m3 166e7ab74dc39133bc69b9411360c3fc1dc5fa71
+          heads/checkpoint/orthotrauma-next/11m3a b983289e2f5c028b4c8eeb9e3a8f0c0f35245d78
+          heads/checkpoint/orthotrauma-next/11m4 2313752b403a45f7bc0a445898262086c8514b18
+          heads/checkpoint/orthotrauma-next/11n1 a144708b90585aeeadd2991536a0657cc42ebbe8
+          heads/checkpoint/orthotrauma-next/11n2a 0b2af4679bc83744a3a3a52647e840786f677353
+          heads/checkpoint/orthotrauma-next/11n2b 6e3b430bde79c1b0bb4f26d40c44518a209df03f
+          heads/checkpoint/orthotrauma-next/11n3 cba681efe2c3faac470b19aa356443fbe6cead81
+          heads/checkpoint/orthotrauma-next/11o 2935d08fe6560170af33d117d3fa77d53430a567
+          heads/checkpoint/orthotrauma-next/11p fd4109c35ecd552fe2f438fa62f8a5f8bb37f0d3
+          heads/checkpoint/orthotrauma-next/11q 3a2dd20db3102c1e37170f0895d9f6d22a54d051
+          heads/checkpoint/orthotrauma-next/11r 1da2ecbfa5d70d44962011e30bbd246d27772bc8
+          heads/checkpoint/orthotrauma-next/12a 4018413735acab94cfb8d07bd315a794a17e2328
+          heads/checkpoint/orthotrauma-next/12a-jvm 42f25cb837d8cba9edc848dd195aac8d19e77922
+          heads/checkpoint/orthotrauma-next/12b-sdk c09f84c56dafa8c801a1883abd8cecbb788d741e
+          heads/checkpoint/orthotrauma-next/12c-manifest 5c1ca893583d00d4625ed0028f776f6cda05c891
+          heads/checkpoint/orthotrauma-next/12d-browser dfafe9cc13992c2d833e52bfd0f6b3cea95af409
+          heads/checkpoint/orthotrauma-next/12e-compat d53535d7a6961d6f5d00574915a8282c2315c4b2
+          heads/checkpoint/orthotrauma-next/12f-widget 084e51a3118d941a70648edbc8fe73b8c47034bf
+          heads/checkpoint/orthotrauma-next/12g-packs 793b7ee9c734cabfadc867627fc8e752997d5110
+          heads/checkpoint/orthotrauma-next/12h-gradle 6394bbaad67f9e610a484a085c622206cfb3f686
+          heads/checkpoint/orthotrauma-next/12i-apk 639a7ec4b35d0210cd80f37f0f1f01737cc26370
+          heads/checkpoint/orthotrauma-next/12j-device bd40a224faf37420b5823924ec368098fbc94684
+          heads/checkpoint/orthotrauma-next/12k-apk-audit acb8c15853240617deee87380b8dc46aeaef7ca9
+          heads/checkpoint/orthotrauma-next/12l-retest c881c4b398a6da98889d8ac1d12ede78f7b8f935
+          heads/checkpoint/orthotrauma-next/12m-compat ed0a266567ab597a299dad8f8603c31e7a5b286d
+          heads/checkpoint/orthotrauma-next/12n-webview 53e8c92c72b9588c92155565274a69f14b03bcca
+          heads/checkpoint/orthotrauma-next/12o-download 517aef684a5abf2bc9dc2f8ba1e60266ae8a5a28
+          heads/checkpoint/orthotrauma-next/12p-evidence 2dbc88a65e9ab7c27f59f39ebff472c7aa336d5c
+          heads/checkpoint/orthotrauma-next/12q-verified 635782de37d2524f1cb44b40cda4f772bafc45d0
+          heads/checkpoint/orthotrauma-next/13a-site 6113a3e39b45536933ea11155fef8a5820279286
+          heads/checkpoint/orthotrauma-next/13b-device 5836e5a7110ab81eab311db019b7c5b1c13f8cad
+          heads/checkpoint/orthotrauma-next/13c-layout c714fa1753cfe2eb0591e07712d2b1739bb4ba38
+          heads/checkpoint/orthotrauma-next/13d-fullscreen c80628e519580526f724cffb7e9bcb740d097dd7
+          heads/checkpoint/orthotrauma-next/13e-catalog 285e8203e1988b9b8f613df14d05dc7171fe37b2
+          heads/checkpoint/orthotrauma-next/13f-sticky cb2dd503d7c4819cbb49b01bf5752bd5c07fd530
+          heads/checkpoint/orthotrauma-next/13g-systemui 2acc399a8db725039269ba55647646660651edc4
+          heads/checkpoint/orthotrauma-next/13h-evidence d52de38cb87411838f397f3c47b57911a51a35cf
+          heads/checkpoint/orthotrauma-next/13i-download f016b165af6338a92f30f3c47fec120a3aa2d5b8
+          heads/checkpoint/orthotrauma-next/13j-verified 2fb2fa2c7fd6e6ec4c9c15d20edbe19c27d6cb4d
+          heads/checkpoint/orthotrauma-next/14a ffe86d3dc76cde787c7c5456a88f18f964ada427
+          heads/checkpoint/orthotrauma-next/14b-toolbar 4e596451f27fdebf508c7a9b7a1b8423cfcbc6e4
+          heads/checkpoint/orthotrauma-next/14c-edge fac6728e4fa5c8f6cf9edcade3bc04552d40cceb
+          heads/checkpoint/orthotrauma-next/14d-check 814a1ad676b1e5b8d873f364758166217d8a00c2
+          heads/checkpoint/orthotrauma-next/14e-night 33f4bbfd079ce3eaebb62c79a5081dbfe089c10c
+          heads/checkpoint/orthotrauma-next/14f-compact 6a6b1117df18b452c9165ea35b613e0eb677cbfa
+          heads/checkpoint/orthotrauma-next/14g-proof 6db9ac8d8f7b629192fd3474a3f6fa3e6c0d3ed9
+          heads/checkpoint/orthotrauma-next/14h-nav d7fbd80cfa0024f4368131f5309232e0656a1f5c
+          heads/checkpoint/orthotrauma-next/14i-home f1e640c905a869ad24cecd308e9fd27a81281775
+          heads/checkpoint/orthotrauma-next/14i-recheck ca27f305b54d8f970c6392677e8e6ce8ce26b19d
+          heads/checkpoint/orthotrauma-next/14j-evidence 656f5311c818511f4bf111fd9b651380f680dcd4
+          heads/checkpoint/orthotrauma-next/14k-download aa41867d177c8c67745795363ab7aa0fa94a3100
+          heads/checkpoint/orthotrauma-next/14l-verified 2f576518c5cf993f9795403b9d021d180ea71bd1
+          heads/checkpoint/orthotrauma-next/15a-shadows 7b77f1459e37ead04424320e2c42982da63c0f0e
+          heads/checkpoint/orthotrauma-next/15b-regression b5233139e3a0f031f168a30380ee958ab9fdc95d
+          heads/checkpoint/orthotrauma-next/15c-download 7f7eaf7e7ab898d0d78f796b80d2e7cece93a2bd
+          heads/checkpoint/orthotrauma-next/15d-verified 4ec8e3b6213d74e9c659b1aaf2ed0eb6f13fbe94
+          heads/checkpoint/orthotrauma-next/16a-status efc3f8e68646f5220bd0ab43c1109d0e6156273b
+          heads/checkpoint/orthotrauma-next/16b-article 6a8796ce364501e778117d885713e75ff0d54484
+          heads/checkpoint/orthotrauma-next/16c-download 826b15224ec516989aa9a936866dbb91e25d1fd6
+          heads/checkpoint/orthotrauma-next/16d-verified 91942baf47dcceceb882962115a698d6e9c0bdc3
+          heads/checkpoint/orthotrauma-next/17a-full e22c9811e9b9023b5597eb5976b53bf751a3e29b
+          heads/checkpoint/orthotrauma-next/17b-catalog 5a1e1fb40dca5a6a36f1a874c18080ef0b506188
+          heads/checkpoint/orthotrauma-next/17c-download e42752a6d6c0fb2d270ca36ef6840e4e643a4e59
+          heads/checkpoint/orthotrauma-next/17d-verified edc8cc3a1fe28783b645bd115a3cef48080293a9
+          heads/checkpoint/orthotrauma-next/18a-stable a6d93898876d7ff0b78513202290c12fe5efe348
+          heads/checkpoint/orthotrauma-next/18b-listing 1cdf18a0564ab062cce1b10a643e7b5bb72a2940
+          heads/checkpoint/orthotrauma-next/18c-api37 6e475c24099ae5f13d5a1bfcf5e175cafb1ca2d7
+          heads/checkpoint/orthotrauma-next/18d-release ddcfe6cd3d0bc696ed1cde1496610f572003a29d
+          heads/checkpoint/orthotrauma-next/privacy-notifications 744aced63b24cd15813b45a886f3699110790a96
+          heads/test/1.1-internal ccd9319655c0898d6c03ee2478e9f8a08c61271b
+          heads/test/1.2-internal 581af0f0f2c14a06a2a38a1673308b63c99b17d4
+          heads/test/1.3-internal dee9fbe7375ad6f87b106e8e4cd3ccd5bcbe9f04
+          REFS
+          git push --dry-run --atomic "${args[@]}" origin "${specs[@]}"
+          while read -r id tag; do
+            gh api "$r/releases/$id" | jq -e --arg tag "$tag" '.tag_name==$tag and .prerelease and (.draft|not) and ([.assets[].name]|sort)==(["OrthoTrauma-"+($tag|ltrimstr("test-"))+".apk","SHA256SUMS.txt"]|sort)'
+            gh api -X DELETE "$r/releases/$id"
+            echo "RETIRED $tag"
+            sleep 1
+          done <<'RELEASES'
+          506734978 test-1.3.0-internal.34
+          506726094 test-1.3.0-internal.33
+          506711303 test-1.3.0-internal.32
+          506699680 test-1.3.0-internal.31
+          506653509 test-1.3.0-internal.30
+          506625747 test-1.3.0-internal.29
+          RELEASES
+          git push --atomic "${args[@]}" origin "${specs[@]}"
+          stable | cmp - "$RUNNER_TEMP/stable"
+          gh api "$r/releases?per_page=100" --jq 'map(.tag_name)'
+          git ls-remote --refs origin 'refs/heads/*' 'refs/tags/*'
+  artifacts:
+    if: github.repository == 'famous37/orthotrauma-android' && contains(github.event.head_commit.message,'[retire-140]')
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: read
+    timeout-minutes: 28
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          r=repos/$GH_REPO
+          test "$(gh api "$r/releases/latest" --jq .id)" = 506759735
+          gh api --paginate "$r/actions/artifacts?per_page=100" --jq '.artifacts[]|[.id,.name,.workflow_run.head_branch,.size_in_bytes]|@tsv' > before
+          python3 -u - <<'PY'
+          import os,re,time,json,urllib.request,urllib.error
+          ids = [18415916434,18414687461,18414343961,18413572261,18412818273,18412524140,18412353931,18412020072,18408808993,17394536787,17388386522,17388330849,17386047343,17383256971,17381997957,17380609035,17378414778,17378244124,17378224470,17376614064,17375333343,17374449802,17373658401,17373061089,17372076702,17371677013,17370842951,17370461745,17370192728,17369460933,17368219736,17354094110,17336298138,17335238115,17334638078,17333785798,17333684837,17333405017,17323472191,17323338887,17322768531,17322750500,17322618781,17322556132,17321527701,17321359918,17321221863,17320553759,18416700473,18416346191,18416206067,18416091330,18415828824,18415680889,18415619855,18415556933,18415466863,18415380636,18415367324,18415363817,18415230245,18415221052,18415095156,18414842658,18414649098,18414626942,18414598278,18414505368,18414431148,18414340577,18414307878,18414067210,18414012342,18414011966,18413980170,18413913174,18413815268,18413796986,18413670034,18413665389,18413564530,18413332993,18413187479,18413151684,18413088912,18412983965,18412908783,18412904248,18412712088,18412697428,18412693917,18412683716,18412613821,18412274415,18412265000,18412116613,18412096344,18411953504,18411901626,18411883746,18411771131,18411695814,18411674795,18411628806,18411456259,18411447419,18411422348,18411344792,18411297592,18411225955,18411172525,18411166433,18411147192,18411072097,18411064543,18411057208,18410988079,18410978195,18410958790,18410958702,18410616042,18410538371,18410490420,18410456492,18410376424,18410323935,18410128959,18410119008,18409962005,18409892431,18409796529,18409788709,18409766652,18409739483,18409688145,18409648466,18409641711,18409604543,18409603328,18409517559,18409317585,18409299285,18409294691,18409189451,18409169643,18409108996,18408764675,18408719901,18408614323,17394461575,17394288508,17394232579,17394149577,17393728624,17391540549,17391347708,17391325990,17391160964,17391113087,17391049850,17390911197,17390849167,17389741156,17389337154,17388843455,17388773998,17388700629,17388561495,17388545913,17388480787,17388426665,17388412650,17388396722,17388052951,17388008137,17387938056,17387912304,17387843333,17387569845,17387473628,17387433389,17387429403,17387404074,17386834778,17386631657,17386430085,17386370183,17386224431,17386206604,17386172090,17385732705,17385586508,17385412114,17385398226,17385318241,17384984757,17384560307,17384534833,17384499910,17384356123,17384356084,17384340940,17384223162,17383952358,17383940794,17383891579,17383848003,17383571192,17383570098,17383509121,17383451642,17383321601,17383236342,17383137860,17383105775,17383031798,17382546440,17382477780,17382276713,17382257394,17382054729,17381644575,17381251891,17381064779,17381037261,17380896397,17380607625,17380325671,17379840642,17379640389,17379526390,17379496027,17379297242,17379199400,17379172597,17379121880,17378945914,17378867224,17378844928,17378827439,17378642772,17378474209,17378408275,17377124768,17376982780,17376784404,17376693952,17376540368,17376394485,17375491350,17375426335,17375154142,17374887208,17374744635,17373957317,17373124769,17372594087,17372087264,17372073775,17371697748,17371448548,17371433003,17371215815,17370663997,17370635599,17370272326,17370247161,17369874407,17369380099,17369270498,17368943030,17368842319,17368688573,17368627818,17368064347,17367825229,17367516269,17367350274,17367116609,17367056695,17366453625,17366015239,17365922381,17365886534,17365611750,17365602329,17365572492,17365404008,17365128997,17364744852,17364580107,17364460952,17364431370,17364410281,17364030629,17363871697,17363733256,17363726063,17363722274,17363636584,17363503567,17363483059,17363154686,17363057853,17362959176,17362470318,17362022030,17361483859,17361320365,17361085162,17360915208,17360807677,17360483017,17360384408,17360064117,17359964754,17359776336,17359686710,17359371818,17359182839,17358914457,17358639531,17357585691,17357356307,17356852233,17356832606,17356762610,17356429368,17356260223,17356215730,17355950489,17355881533,17355815330,17355601588,17355521862,17355467254,17355316343,17355244408,17355233630,17355208280,17355151241,17355039037,17355027780,17354718762,17354520187,17354452434,17354112274,17353579887,17353437103,17352424215,17352422752,17351959631,17351959628,17350420363,17350046667,17349701762,17349598109,17349309978,17349224653,17349054898,17348998435,17348519007,17348500595,17348477995,17348363992,17348283561,17348270231,17348254587,17348165951,17348151587,17347878290,17347561733,17347492900,17347447439,17347421189,17347168412,17347088255,17346959977,17346782872,17346739744,17346728080,17337243607,17337148667,17336924027,17336878574,17336855761,17336809570,17336606900,17336606414,17336523474,17336370824,17336192536,17336177754,17336076804,17335811212,17335758738,17335622933,17335555363,17335439710,17335410301,17335320836,17335181254,17335097457,17335000859,17334862469,17334830269,17334309288,17334093104,17333548008,17333259109,17332879081,17332693829,17324008259,17323947182,17323910881,17323905456,17323776169,17323701935,17323656243,17323561607,17323520895,17323448997,17323383112,17323340709,17323266058,17323228091,17323179112,17323126875,17323069162,17323063774,17322972424,17322944124,17322878528,17322864189,17322849975,17322849304,17322848328,17322803673,17322694778,17322556882,17322331321,17322312451,17322201631,17322195752,17321942772,17321927423,17321893251,17321887750,17321872724,17321869565,17321634404,17321610042,17321588934,17321396109,17321394637,17321376832,17321102851,17321039767,17320774419,17320654137,17320284715]
+          items = {int(i):(n,b,int(s)) for i,n,b,s in (line.strip().split('\t') for line in open('before'))}
+          targets = [i for i in ids if i in items]
+          for i in targets:
+              n,b,_=items[i]
+              assert re.fullmatch(r'test/1\.[123]-internal',b) or (b in ['dev/orthotrauma-next','editorial/1.3-illustrated-guides'] and re.match(r'^(OrthoTrauma-.*-internal\.|Android-checks-internal\.|android-1(59|6[0-4])-|Reader-|Article-tools-|Clinical-reader-|Interface-|Frame-comparison-|WebView-fixture-)',n)),(i,n,b)
+          for count,i in enumerate(targets,1):
+              url='https://api.github.com/repos/famous37/orthotrauma-android/actions/artifacts/'+str(i)
+              request=urllib.request.Request(url,method='DELETE',headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'User-Agent':'OrthoTrauma-retention'})
+              for attempt in range(4):
+                  try:
+                      with urllib.request.urlopen(request,timeout=25) as res:
+                          assert res.status==204
+                      break
+                  except urllib.error.HTTPError as e:
+                      if e.code==404: break
+                      if attempt==3 or e.code not in (429,502,503,504) and not e.headers.get('Retry-After'): raise
+                      time.sleep(int(e.headers.get('Retry-After','60')))
+              if count%25==0: print('PROGRESS',count,len(targets))
+              time.sleep(1)
+          print('REMOVED',len(targets),sum(items[i][2] for i in targets))
+          PY
+          gh api --paginate "$r/actions/artifacts?per_page=100" --jq '.artifacts[]|[.id,.name,.workflow_run.head_branch,.size_in_bytes]|@tsv' > after
+          echo "REMAINING $(wc -l < after)"
+          grep -F 'Android-165' after
