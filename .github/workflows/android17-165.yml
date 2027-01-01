@@ -1,0 +1,109 @@
+name: Android 17 production upgrade and bilingual screen
+on:
+  push:
+    branches: [dev/orthotrauma-next]
+    paths: ['.github/workflows/android17-165.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  upgrade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [standard]
+    env:
+      PROFILE: ${{ matrix.profile }}
+      SUITE: fracture-uk
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          github-token: ${{ github.token }}
+          run-id: 53176789674
+          name: Android-165
+          path: candidate
+      - name: Fetch signed production baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd candidate && sha256sum -c SHA256SUMS.txt)
+          gh release download v1.3.0 -p OrthoTrauma-158.apk
+          echo '7e30c950b5e656e6280a8294dc7cb4076d1e0c81f8e4211e68f843a6ec787b51  OrthoTrauma-158.apk' | sha256sum -c -
+      - name: Verify production upgrade and rapid article scrolling
+        env:
+          BACKEND: swangle
+          PACKAGE: com.drshlemko.orthotrauma
+          APK: candidate/OrthoTrauma-1.4.0.apk
+        run: |
+          set -euo pipefail
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          IMAGE='system-images;android-37.0;default;x86_64'
+          echo "Testing $IMAGE"
+          if ! test -w /dev/kvm; then sudo chgrp "$(id -gn)" /dev/kvm && sudo chmod g+rw /dev/kvm; fi
+          sdkmanager --install 'emulator' 'platform-tools' "$IMAGE" >/dev/null
+          export ANDROID_USER_HOME="$HOME/.android"
+          export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo no | avdmanager create avd -n reader -k "$IMAGE" --device pixel_6 --force
+          if ! test -e "$ANDROID_AVD_HOME/reader.ini"; then
+            ini=$(find "$HOME" "$RUNNER_TEMP" -name reader.ini -print -quit)
+            test -f "$ini"
+            export ANDROID_AVD_HOME="$(dirname "$ini")"
+          fi
+          emulator -list-avds | grep -Fx reader
+          mkdir -p screen-check
+          # Use the emulator's supported GLES translation path. Legacy
+          # swiftshader_indirect crashes the host process on headless Linux.
+          emulator -help-gpu >screen-check/gpu.txt 2>&1 || true
+          xvfb-run -a emulator -avd reader -no-window -no-snapshot -no-audio -no-boot-anim -gpu "$BACKEND" -feature -Vulkan -cores 2 -memory 3072 -camera-back none -camera-front none >screen-check/boot.log 2>&1 &
+          trap 'adb emu kill || true' EXIT
+          pid=$!
+          for _ in {1..60}; do
+            if ! kill -0 "$pid" 2>/dev/null; then tail -30 screen-check/boot.log; exit 1; fi
+            if adb devices | grep -q 'emulator-.*device$'; then break; fi
+            sleep 2
+          done
+          timeout 20 adb wait-for-device
+          timeout 180 bash -c 'until adb shell getprop sys.boot_completed | grep -q 1; do sleep 2; done'
+          adb shell input keyevent KEYCODE_WAKEUP
+          adb shell wm dismiss-keyguard
+          # Keep the display profile stable through the first hardware-accelerated frame.
+          sleep 5
+          if [[ "$BACKEND" == "swangle" ]]; then
+            adb shell wm size reset
+            adb shell wm density 432
+            gestures=com.android.internal.systemui.navbar.gestural
+            if adb shell cmd overlay list | grep -F "$gestures"; then
+              adb shell cmd overlay enable-exclusive --category "$gestures"
+            fi
+          else
+            adb shell wm size 810x1800
+            adb shell wm density 324
+          fi
+          if [[ "$PROFILE" == recent ]]; then
+            adb shell cmd uimode night yes
+            adb shell settings put system font_scale 1.2
+            sleep 2
+          fi
+          adb shell getprop ro.build.version.release
+          adb install OrthoTrauma-158.apk
+          adb install -r "$APK"
+          adb shell dumpsys package "$PACKAGE" > screen-check/version.txt
+          grep -F "versionCode=165 " screen-check/version.txt
+          adb shell settings put system screen_off_timeout 600000
+          adb shell cmd connectivity airplane-mode enable
+          adb logcat -c
+          trap 'adb logcat -b crash -d | tee screen-check/crash.log || true; adb shell dumpsys activity exit-info "$PACKAGE" || true; adb emu kill || true' EXIT
+          python3 -u qa/reader_stress.py "$PACKAGE" "$SUITE"
+          python3 -u qa/trauma165.py uk
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: verify17-165-${{ matrix.profile }}
+          path: screen-check/
+          retention-days: 7
