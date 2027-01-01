@@ -1,6 +1,8 @@
 """Online, disposable emulator. Measure the WebView inside the app's two bars."""
 from pathlib import Path
 import time
+import os
+import subprocess
 import clinical_device as ui
 
 ui.OUTPUT = Path("screen-check")
@@ -21,6 +23,11 @@ def viewport(ns):
 
 def check(name):
     time.sleep(3)
+    first = ui.frame()
+    if ui.find(first, "Open outside the app?") is not None:
+        assert any("https://www.google.com/sorry/" in n.get("text","") and "drshlemko.com" in n.get("text","") for n in first)
+        print("Google traffic check on", name, "cancelled. Measuring native bounds only.", flush=True)
+        tap("Cancel")
     ns = ui.wait_for(name, lambda ns: viewport(ns) is not None and control(ns, "Actions") is not None)
     assert ui.find(ns, "Retry", "Continue browsing", "All publications", "Search site or enter URL") is None
     assert not any("net::ERR_" in n.get("text", "") for n in ns)
@@ -40,6 +47,8 @@ def run():
     ui.shell("am", "start", "-W", "-n", component)
     tap("Browser")
     box = check("site-home")
+    if viewport(ui.frame()) is None:
+        raise AssertionError("Missing viewport")
     tap("Actions")
     menu = ui.frame()
     assert ui.find(menu, "Tabs", "Duplicate tab", "New tab", prefix=True) is None
@@ -62,6 +71,16 @@ def run():
         ui.shell("input", "swipe", x, bottom-200, x, top+150, 520)
         time.sleep(.6)
     assert check("site-scrolled") == box
+    if os.environ["SUITE"] == "fixture":
+        # Check pixels too, including when UIAutomator exposes only the native host.
+        def pixel(name, y):
+            return subprocess.check_output(["convert", str(ui.OUTPUT / (name + ".png")),
+                "-crop", f"1x1+{left+6}+{y}", "+repage", "-depth", "8", "rgb:-"])
+        for name in ("site-library", "site-scrolled"):
+            for y in (top+7, bottom-7):
+                assert pixel(name,y) == bytes.fromhex("daefef"), (name,y,pixel(name,y))
+        assert pixel("site-library",top+325) != pixel("site-scrolled",top+325)
+        print("PASS sticky header, fixed footer and scrolling body")
     tap("Actions")
     tap("Full screen")
     ns = ui.wait_for("full screen", lambda ns: viewport(ns) is not None and control(ns, "Actions") is None)

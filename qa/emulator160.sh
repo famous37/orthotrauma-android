@@ -17,7 +17,11 @@ verify_apk() {
   echo "$info"
   [[ "$info" == *"name='$PACKAGE' versionCode='$code' versionName='$version'"* ]]
 }
-verify_apk "$APK" 160 1.3.0-internal.30
+if [[ "$SUITE" == fixture ]]; then
+  APK=app/build/outputs/apk/debug/app-debug.apk
+else
+  verify_apk "$APK" 160 1.3.0-internal.30
+fi
 if [[ "$SUITE" == upgrade ]]; then
   verify_apk previous/OrthoTrauma-1.3.0-internal.29.apk 159 1.3.0-internal.29
 fi
@@ -118,7 +122,7 @@ else
   adb install "$APK"
   adb shell dumpsys package "$PACKAGE" | grep 'versionCode=160 '
   echo "PASS clean install 160"
-  if [[ "$SUITE" == site ]]; then
+  if [[ "$SUITE" == site || "$SUITE" == fixture ]]; then
     python3 -u qa/site160.py
   elif [[ "$SUITE" == clinical ]]; then
     python3 -u qa/clinical_device.py
