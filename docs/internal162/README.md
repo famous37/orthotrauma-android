@@ -1,8 +1,6 @@
 # OrthoTrauma Test 162 · 1.3.0-internal.32
 
-[Завантажити APK](https://github.com/famous37/orthotrauma-android/releases/download/test-1.3.0-internal.32/OrthoTrauma-1.3.0-internal.32.apk) · [Перевірки Android](https://github.com/famous37/orthotrauma-android/actions/runs/53171502620)
-
-Встановіть поверх OrthoTrauma Test 161. Стабільна версія встановлюється окремо.
+Архів перевірки. Тестову збірку знято з розповсюдження. [Вихідний код](https://github.com/famous37/orthotrauma-android/tree/7b77f1459e37ead04424320e2c42982da63c0f0e) · [Стабільний випуск](https://github.com/famous37/orthotrauma-android/releases/latest)
 
 Обидві тіні рухаються й згасають разом із відповідними панелями. Коли панелі згорнуто, застосунок припиняє малювати тіні. Зміна напрямку гортання повертає панелі й тіні одночасно.
 

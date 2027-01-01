@@ -1,8 +1,6 @@
 # OrthoTrauma Test 1.3.0-internal.30 (160)
 
-[Завантажити APK](https://github.com/famous37/orthotrauma-android/releases/download/test-1.3.0-internal.30/OrthoTrauma-1.3.0-internal.30.apk) · [Контрольна сума](https://github.com/famous37/orthotrauma-android/releases/download/test-1.3.0-internal.30/SHA256SUMS.txt)
-
-Для оновлення відкрийте файл поверх OrthoTrauma Test 159. Збережіть наявну інсталяцію та її дані. Стабільна версія залишається окремо.
+Архів перевірки. Тестову збірку знято з розповсюдження. [Вихідний код](https://github.com/famous37/orthotrauma-android/tree/6113a3e39b45536933ea11155fef8a5820279286) · [Стабільний випуск](https://github.com/famous37/orthotrauma-android/releases/latest)
 
 ## Перегляд сайту
 

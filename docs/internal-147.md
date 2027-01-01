@@ -27,9 +27,9 @@ This internal test version is intended for professional review. Automated tests 
 | Перевірка / Check | Результат / Result |
 | --- | --- |
 | [Код збірки / Build source](https://github.com/famous37/orthotrauma-android/commit/6ee6939acb9ad86d12ca3baacf8fd01d53777375) | `6ee6939` · `editorial/1.3-illustrated-guides` |
-| [APK](https://github.com/famous37/orthotrauma-android/actions/runs/50653641104/artifacts/17376614064) | `com.drshlemko.orthotrauma.internal` · 147 · 8 294 183 bytes |
-| [Офлайн-HTML / Offline HTML](https://github.com/famous37/orthotrauma-android/actions/runs/50653641192/artifacts/17376394485) | 10 864 965 bytes · UA / EN |
-| [Android JUnit & lint](https://github.com/famous37/orthotrauma-android/actions/runs/50653641104/artifacts/17376982780) | 118/118 · 0 errors · 133 warnings and 1 hint unchanged from build 146 |
+| [APK](https://github.com/famous37/orthotrauma-android/actions/runs/50653641104) | `com.drshlemko.orthotrauma.internal` · 147 · 8 294 183 bytes |
+| [Офлайн-HTML / Offline HTML](https://github.com/famous37/orthotrauma-android/actions/runs/50653641192) | 10 864 965 bytes · UA / EN |
+| [Android JUnit & lint](https://github.com/famous37/orthotrauma-android/actions/runs/50653641104) | 118/118 · 0 errors · 133 warnings and 1 hint unchanged from build 146 |
 | [Chromium](https://github.com/famous37/orthotrauma-android/actions/runs/50653641192/job/156300593771) | 74 routes × 6 profiles × 2 languages · 21 clinical modules · 224 dose-input cases |
 | [Статті / Guides](https://github.com/famous37/orthotrauma-android/actions/runs/50653641115/job/156300593958) | 27 guides · 254 sections · 54 decisions · 71 diagrams · 274 landmarks · 55 studies |
 | [Медикаменти / Medicines](medications/sources.md) | 152 medicines · 362 regimens · 86 protocols · 18 tools · 2526 paired texts checked for quantities and units |
@@ -47,7 +47,7 @@ SHA-256
 
 ## Android 15
 
-[Випробування APK / Installed application test](https://github.com/famous37/orthotrauma-android/actions/runs/50653641104/job/156302547018) · [62 знімки екрана / 62 screenshots](https://github.com/famous37/orthotrauma-android/actions/runs/50653641104/artifacts/17376784404)
+[Випробування APK / Installed application test](https://github.com/famous37/orthotrauma-android/actions/runs/50653641104/job/156302547018) · [62 знімки екрана / 62 screenshots](https://github.com/famous37/orthotrauma-android/actions/runs/50653641104)
 
 Емулятор Android 15, режим польоту. Перевірено перемикання мов, галерею, збільшення, переходи між клінічними рішеннями й розділами, повернення назад, локальний WebView, чергування, атлас, калькулятор і блокади. Встановлення поверх 146 на фізичному телефоні не перевіряли. Сертифікати обох завантажених APK збігаються побайтно.
 

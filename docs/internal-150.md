@@ -26,8 +26,8 @@ Install the internal APK over verified build 147, or open the standalone HTML of
 
 | Файл / Item | Розмір / Bytes | SHA-256 |
 |---|---:|---|
-| [OrthoTrauma-1.3.0-internal.21.apk](https://github.com/famous37/orthotrauma-android/actions/runs/50658954572/artifacts/17378414778) | 8 563 115 | `1a3d3fef2a817fd5a4975d75f69fe744062309728803549cbbf425a99a0206fb` |
-| [OrthoTrauma-150-UA-EN.html](https://github.com/famous37/orthotrauma-android/actions/runs/50658954586/artifacts/17379840642) | 11 068 968 | `755399a39775c37941847e32dddaceab725f4b19fb269cc573a5d0d85fa99d96` |
+| [OrthoTrauma-1.3.0-internal.21.apk](https://github.com/famous37/orthotrauma-android/actions/runs/50658954572) | 8 563 115 | `1a3d3fef2a817fd5a4975d75f69fe744062309728803549cbbf425a99a0206fb` |
+| [OrthoTrauma-150-UA-EN.html](https://github.com/famous37/orthotrauma-android/actions/runs/50658954586) | 11 068 968 | `755399a39775c37941847e32dddaceab725f4b19fb269cc573a5d0d85fa99d96` |
 | Сертифікат / Certificate | v2 + v3 | `5de203fe3edd88344108d5889698418a588648f87bb8379c301f4c29619b4c6e` |
 
 HTML в архіві Actions має назву `OrthoTrauma-1.3.0-offline.html`. Перейменування не змінює контрольної суми. / The Actions archive uses the original HTML filename. The bytes are identical.
@@ -36,9 +36,9 @@ HTML в архіві Actions має назву `OrthoTrauma-1.3.0-offline.html`.
 
 | Перевірка / Check | Результат / Result |
 |---|---|
-| [Android JUnit і Lint](https://github.com/famous37/orthotrauma-android/actions/runs/50658954572/artifacts/17379172597) | 122/122 · 0 skipped · 0 failures · 0 issues in Lint |
+| [Android JUnit і Lint](https://github.com/famous37/orthotrauma-android/actions/runs/50658954572) | 122/122 · 0 skipped · 0 failures · 0 issues in Lint |
 | [Підпис та оновлення / Signing and upgrade](https://github.com/famous37/orthotrauma-android/actions/runs/50658954572/job/156319088162) | 147 → 150 · same certificate · APK Signature Scheme v2 + v3 · 12 packaged assets identical to source |
-| [Android 15](https://github.com/famous37/orthotrauma-android/actions/runs/50658954572/artifacts/17380325671) | API 35 emulator · airplane mode · Ukrainian and English · native reader, medication WebView, contents, atlas, procedure steps, diagrams and zoom |
+| [Android 15](https://github.com/famous37/orthotrauma-android/actions/runs/50658954572) | API 35 emulator · airplane mode · Ukrainian and English · native reader, medication WebView, contents, atlas, procedure steps, diagrams and zoom |
 | [Chrome](https://github.com/famous37/orthotrauma-android/actions/runs/50658954586/job/156317204495) | 74 routes × 6 viewport profiles × 2 languages · 108 quick actions · 126 article images · 224 dose input checks |
 | [Медикаменти / Medicines](../qa/medication-reader.cjs) | 258 screens × 6 Chrome profiles including local Android resources and standalone HTML · 320 px at 130%, 844 px landscape, 412 px portrait |
 | [Межі доз / Dose boundaries](../qa/medications.cjs) | 672 cases · 2,535 pairs checked for quantities and units · 147,456 TRiP(cast) combinations |

@@ -1,6 +1,6 @@
 # OrthoTrauma Test 163 · 1.3.0-internal.33
 
-[Встановити APK](https://github.com/famous37/orthotrauma-android/releases/download/test-1.3.0-internal.33/OrthoTrauma-1.3.0-internal.33.apk) · [Перевірки Android](https://github.com/famous37/orthotrauma-android/actions/runs/53173554502)
+Архів перевірки. Тестову збірку знято з розповсюдження. [Вихідний код](https://github.com/famous37/orthotrauma-android/tree/efc3f8e68646f5220bd0ab43c1109d0e6156273b) · [Стабільний випуск](https://github.com/famous37/orthotrauma-android/releases/latest)
 
 Під час гортання донизу застосунок ховає рядок стану Android разом зі своїми панелями. Меню статті стає біля верхнього краю без порожнього місця під годинник. Гортання догори повертає системні значки й обидві панелі. Нижня системна навігація залишається доступною. Для автоматичного згортання вимкніть закріплення панелей.
 

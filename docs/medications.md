@@ -257,11 +257,11 @@ Regenerate the [review index](medications/sources.md) with `node qa/medication-i
 
 ## Перевірка версії 138 / Build 138 verification
 
-[Android, браузер та клінічні статті / Android, browser and guides](internal-138.md) · [Chrome](https://github.com/famous37/orthotrauma-android/actions/runs/50632468085) · [Offline HTML](https://github.com/famous37/orthotrauma-android/actions/runs/50632468085/artifacts/17369270498)
+[Android, браузер та клінічні статті / Android, browser and guides](internal-138.md) · [Chrome](https://github.com/famous37/orthotrauma-android/actions/runs/50632468085) · [Offline HTML](https://github.com/famous37/orthotrauma-android/actions/runs/50632468085)
 
 ## Архів перевірки / Previous verification
 
-[5bdaf66](https://github.com/famous37/orthotrauma-android/commit/5bdaf66ec5ad84671e848d471ccb918c893205f5) · [Android + Chrome](https://github.com/famous37/orthotrauma-android/actions/runs/50628703714) · [Editorial checks](https://github.com/famous37/orthotrauma-android/actions/runs/50628702652) · [Offline HTML](https://github.com/famous37/orthotrauma-android/actions/runs/50628703714/artifacts/17367825229)
+[5bdaf66](https://github.com/famous37/orthotrauma-android/commit/5bdaf66ec5ad84671e848d471ccb918c893205f5) · [Android + Chrome](https://github.com/famous37/orthotrauma-android/actions/runs/50628703714) · [Editorial checks](https://github.com/famous37/orthotrauma-android/actions/runs/50628702652) · [Offline HTML](https://github.com/famous37/orthotrauma-android/actions/runs/50628703714)
 
 | Перевірка / Check | Результат / Result |
 |---|---|

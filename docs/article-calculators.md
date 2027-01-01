@@ -66,7 +66,7 @@ The forms hold inputs only while open. Changing an input invalidates the answer 
 
 Reproduce the numerical check from the repository root after the Web build with `node qa/article-math.cjs web/dist/clinical.js`. The direct check uses integer arithmetic for ketamine mass and volume, verifies size limits and compares locale-specific results. The on-device check uses an isolated debug build with synthetic inputs in airplane mode.
 
-[Offline Web build](https://github.com/famous37/orthotrauma-android/actions/runs/50674745925/artifacts/17386206604) · GitHub Actions artifacts are retained for a limited period.
+[Offline Web build](https://github.com/famous37/orthotrauma-android/actions/runs/50674745925) · GitHub Actions artifacts are retained for a limited period.
 
 SHA-256 of `OrthoTrauma-1.3.0-offline.html`  
 `38df0f1b6464048b3717dd14caf7764b05b1e8f6c831b978ee06dd84a8c3dc28`
@@ -75,7 +75,7 @@ The clinical rules and chart coordinates are shared through Kotlin and Kotlin/JS
 
 ## Android 154
 
-[OrthoTrauma Test 1.3.0-internal.25](https://github.com/famous37/orthotrauma-android/actions/runs/50675836026/artifacts/17386047343) · [Вихідний код / Source](https://github.com/famous37/orthotrauma-android/commit/880d1cc68e07c71b12aedc5de0691a372ff8a0b6) · [GitHub Actions](https://github.com/famous37/orthotrauma-android/actions/runs/50675836026)
+[OrthoTrauma Test 1.3.0-internal.25](https://github.com/famous37/orthotrauma-android/actions/runs/50675836026) · [Вихідний код / Source](https://github.com/famous37/orthotrauma-android/commit/880d1cc68e07c71b12aedc5de0691a372ff8a0b6) · [GitHub Actions](https://github.com/famous37/orthotrauma-android/actions/runs/50675836026)
 
 | Перевірка / Check | Результат / Result |
 |---|---|

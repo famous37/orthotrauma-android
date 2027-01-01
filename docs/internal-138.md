@@ -1,6 +1,6 @@
 # OrthoTrauma Test · 1.3.0-internal.9 (138)
 
-[Код / Source](https://github.com/famous37/orthotrauma-android/commit/653155d7d5dee4d35b77300a346e81c445280b43) · [Збірка / Build](https://github.com/famous37/orthotrauma-android/actions/runs/50633219683) · [Підписаний APK / Signed APK](https://github.com/famous37/orthotrauma-android/actions/runs/50633219683/artifacts/17369460933)
+[Код / Source](https://github.com/famous37/orthotrauma-android/commit/653155d7d5dee4d35b77300a346e81c445280b43) · [Збірка / Build](https://github.com/famous37/orthotrauma-android/actions/runs/50633219683) · [Підписаний APK / Signed APK](https://github.com/famous37/orthotrauma-android/actions/runs/50633219683)
 
 ## Що перевірити в застосунку
 
@@ -57,7 +57,7 @@ The 12 files under assets match the source checkout byte for byte. The internal 
 - [Android 15 · API 35](https://github.com/famous37/orthotrauma-android/actions/runs/50633219683/job/156237731875) · Pixel 6 emulator in airplane mode. Launched the signed APK in English, switched to Ukrainian, expanded a clinical finding, jumped to a section, returned to the article list, opened the medication WebView, returned home and checked dark mode. The test checks that both panels are visible on returning from the collapsed reader.
 - [Офлайн-читач / Offline reader](https://github.com/famous37/orthotrauma-android/actions/runs/50632468085) · 258 screens per configuration. Chrome loaded local Android assets and single-file HTML at 320 px with 130% text, 412 px in light mode and 844 px in dark landscape mode. Both languages passed 112 dose inputs each.
 - [Статті / Guides](https://github.com/famous37/orthotrauma-android/actions/runs/50632468065) · All 27 guides in both languages passed the editorial and screen checks at 320, 390, 768 and 1280 px. Branch tests cover the displayed finding and action, reference URLs and exact destination.
-- [Браузерний файл / Offline browser file](https://github.com/famous37/orthotrauma-android/actions/runs/50632468085/artifacts/17369270498) · `fd48c45` · 10,560,085 bytes · SHA-256 `35af569baf3d4530691b5e983db7624fd6f0c93e284692d397d0c0bf9c7a55f2`. The final Android navigation fix leaves browser code and clinical data unchanged.
+- [Браузерний файл / Offline browser file](https://github.com/famous37/orthotrauma-android/actions/runs/50632468085) · `fd48c45` · 10,560,085 bytes · SHA-256 `35af569baf3d4530691b5e983db7624fd6f0c93e284692d397d0c0bf9c7a55f2`. The final Android navigation fix leaves browser code and clinical data unchanged.
 
 Ці перевірки охоплюють програмну логіку, відображення та узгодженість текстів. Незалежну клінічну й фармацевтичну рецензію не проводили. Тестування на фізичному пристрої не проводили.
 

@@ -43,7 +43,7 @@ The eight bilingual guides contain 32 sections with source links. Review dates r
 
 ## Build and signature
 
-- Run the internal workflow on test/1.1-internal. The release branch and public deployment are independent.
+- This historical workflow and the associated test branch were retired after Android 1.4.0.
 - The workflow assembles unsigned products before accessing the existing signing credentials. It verifies both products against the original certificate.
 - Certificate SHA-256 `5de203fe3edd88344108d5889698418a588648f87bb8379c301f4c29619b4c6e`
 - The device check installs the recorded APK by workflow run ID, checks the Android source tree, verifies the APK and disables connectivity before launch.

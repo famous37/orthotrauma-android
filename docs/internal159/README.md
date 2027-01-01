@@ -1,8 +1,6 @@
 # OrthoTrauma Test 1.3.0-internal.29
 
-[Завантажити OrthoTrauma-1.3.0-internal.29.apk](https://github.com/famous37/orthotrauma-android/releases/download/test-1.3.0-internal.29/OrthoTrauma-1.3.0-internal.29.apk) · [Контрольна сума](https://github.com/famous37/orthotrauma-android/releases/download/test-1.3.0-internal.29/SHA256SUMS.txt) · [Тестовий випуск](https://github.com/famous37/orthotrauma-android/releases/tag/test-1.3.0-internal.29)
-
-Для оновлення **OrthoTrauma Test** відкрийте файл поверх попередньої тестової версії. Залиште встановлену програму та її дані на місці. Стабільний OrthoTrauma залишається окремим застосунком зі своїми даними. Якщо Android запитає дозвіл на встановлення з браузера або файлового менеджера, дозвольте його для цього джерела на час встановлення.
+Архів перевірки. Тестову збірку знято з розповсюдження. [Вихідний код](https://github.com/famous37/orthotrauma-android/tree/639a7ec4b35d0210cd80f37f0f1f01737cc26370) · [Стабільний випуск](https://github.com/famous37/orthotrauma-android/releases/latest)
 
 | Параметр | Значення |
 | --- | --- |
@@ -67,7 +65,6 @@
 Після [публікації](https://github.com/famous37/orthotrauma-android/actions/runs/53161005857) перевірено ідентичність завантаженого APK з файлом, який пройшов випробування. Перевірка охоплює підписи v2 та v3, декларовані дозволи, правила резервного копіювання, цілісність архіву та порівняння 53 файлів у каталозі assets із вихідним кодом. Для повторення з кореня репозиторію потрібні Python 3, JDK 17, Android SDK Build Tools 36.0.0 і apkanalyzer. Змінна ANDROID_HOME має вказувати на SDK.
 
 ```sh
-curl -fL -o OrthoTrauma-1.3.0-internal.29.apk https://github.com/famous37/orthotrauma-android/releases/download/test-1.3.0-internal.29/OrthoTrauma-1.3.0-internal.29.apk
 python3 -B qa/apk159.py OrthoTrauma-1.3.0-internal.29.apk
 ```
 

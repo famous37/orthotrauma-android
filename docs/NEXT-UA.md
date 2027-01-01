@@ -1,131 +1,135 @@
-# OrthoTrauma · план наступної версії
+# OrthoTrauma · розробка Android 1.4.0
 
 Робоча гілка `dev/orthotrauma-next`. Початкова ревізія `e24169319e1b5e65cbf3af6f963046ec1a067862` з `editorial/1.3-illustrated-guides` відповідає коду 158. Тег v1.3.0 містить попередній код 157. У main залишився код 1.0.3. Для продовження слід брати останню ревізію робочої гілки.
 
-Для внутрішнього тестування погоджено підписаний APK **OrthoTrauma Test 1.3.0-internal.34 (164)**. [Звіт і файл для встановлення](internal164/README.md). Стабільний випуск потребує окремого погодження. Google Play і GitHub Pages залишаються без змін.
+[Стабільний випуск 1.4.0 (165)](https://github.com/famous37/orthotrauma-android/releases/tag/v1.4.0) · [Перевірки](../release/1.4.0/README.md). Попередні тестові пакети знято з розповсюдження. Історичні записи нижче стосуються відповідних етапів розробки.
 
 Клінічний навіґатор (1) відкладено. Операційний асистент (2) і режим обмежених ресурсів (3) вилучено з плану. Не дублювати статті з вебсайту. Зберегти українську й англійську мови та автономну роботу основного довідника.
 
 ## Відновлення з GitHub
 
-Після кожної завершеної частини зберігати код, дані, перевірки й опис змін у робочій гілці. Створити нову контрольну гілку на тому самому коміті та звірити обидва ідентифікатори на GitHub. Попередні контрольні гілки залишати без змін.
+Посилання на етапи ведуть до збережених ревізій коду. Для відновлення використовуйте відповідний коміт.
 
-| Контрольна гілка | Стан |
+| Ревізія | Стан |
 | --- | --- |
-| [01](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/01) | Чергування та браузер, af72b3d |
-| [02](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/02) | Нагадування, вкладки та завантаження, 407abd4 |
-| [03](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/03) | Рентґенологічний атлас і перевірки, c918fb9 |
-| [04](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/04) | Інтерактивні вимірювання та калібрування, dc328f8 |
-| [05a](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/05a) | Калькулятори травми й зрощення, f5f6529 |
-| [05b](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/05b) | Критерії FRI, PJI за Parvizi 2018 та EBJIS 2021, 7f5888a |
-| [05c1](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/05c1) | Суглоби, травми хребта й повторні переломи, 2d20d29 |
-| [05c2](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/05c2) | Розмітка ампутаційних клаптів за UW, 301ef7c |
-| [05c3](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/05c3) | Інфільтрація лідокаїном, розведення та поділки шприца, 9dc2a38 |
-| [06a](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/06a) | Спільні дані у картках препаратів, 28b6c3f |
-| [06b](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/06b) | Оцінка функції нирок у випадку, 233eef7 |
-| [06c](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/06c) | Алергії, дублювання й вибрані взаємодії, f2e8711 |
-| [06d](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/06d) | Звірка інфузії та обмежень випадку, c911841 |
-| [07a](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/07a) | Двомовна медична документація, TXT і DOCX, 0e9cd6b |
-| [07b](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/07b) | Автономний PDF для друку й пошуку, 4094bff |
-| [07c](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/07c) | Редактор і збереження документів в Android, 20e7020 |
-| [07d](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/07d) | Ширина статей і перевірки навіґації, 1ac3f43 |
-| [08a](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/08a) | Спільний реєстр статей і книжок, 4ad7ca7 |
-| [08b](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/08b) | Пошук і переходи у вебверсії, 0e2d055 |
-| [08c](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/08c) | Автономні словники та керування версіями, 0aeaf83 |
-| [08d](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/08d) | Покажчик і словники в Android, 34f0d18 |
-| [09a](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/09a) | Двомовний пошук і підказки для виправлення помилок, 4ed9540 |
-| [09b](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/09b) | Голосовий пошук із переглядом запиту, 551fc4c |
-| [09c](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/09c) | Віджет і швидкі дії з головного екрана, d03f605 |
-| [09d](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/09d) | Головний екран, доступність і відновлення читання, 24e94e5 |
-| [10a](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/10a) | Навчальні картки та інтервальне повторення, bd53218 |
-| [10b](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/10b) | Навчальні заняття у вебверсії та спільний екран, 06a3331 |
-| [10c](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/10c) | Навчання в Android та перевірка всього набору, 43723dd |
-| [11a](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11a) | Ілюстрації, ліцензійні записи й дозволи Android, b255767 |
-| [11b](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11b) | Дозування і дублювання ліків, 59c8e0a |
-| [11c](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11c) | Межі ІМТ і перевірка 35 калькуляторів, e9012f5 |
-| [11d](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11d) | Мовні пари, числа та адреси джерел, 829467a |
-| [11e](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11e) | Окремі клінічні питання та сила рекомендацій, f884629 |
-| [11f](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11f) | Журнал змін і повідомлення про помилку, 206a54b |
-| [11g](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11g) | Далтепарин і вікові межі, 18dc6e7 |
-| [11h](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11h) | Варфарин і невідкладна реверсія, 0c1a382 |
-| [11i](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11i) | Прямі пероральні антикоагулянти, a8800ce |
-| [11j](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11j) | Парентеральні антикоагулянти, c2d6571 |
-| [11k](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11k) | Антиаґреґанти, гемостаз і тромболізис, 1edd8a4 |
-| [11l](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11l) | Дата й предмет звірки в картках препаратів, 24004ca |
-| [11l-search](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11l-search) | Пріоритет точних збігів у загальному пошуку, 20adebe |
-| [11m1](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11m1) | Парацетамол і метамізол, 382bcc1 |
-| [11m2](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11m2) | Опіоїди й перевірка попередніх ліків, 449a812 |
-| [11m3](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11m3) | НПЗП, добові межі та ниркові застереження, 166e7ab |
-| [11m3a](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11m3a) | Уточнення перевірки НПЗП за віком та масою, b983289 |
-| [11m4](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11m4) | Допоміжна терапія й підсумок знеболення |
-| [privacy-notifications](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/privacy-notifications) | Політика конфіденційности, 744aced |
-| [11n1](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11n1) | Цефазолін, a144708 |
-| [11n2a](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11n2a) | Цефуроксим – лінезолід, 0b2af46 |
-| [11n2b](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11n2b) | Ципрофлоксацин – тейкопланін, 6e3b430 |
-| [11n3](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11n3) | Протигрибкові засоби, CDI та інфекції шкіри, cba681e |
-| [11o](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11o) | Невідкладна терапія, 2935d08 |
-| [11p](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11p) | Кісткова тканина й профілактика, fd4109c |
-| [11q](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11q) | Діабет і лікування у відділенні, 3a2dd20 |
-| [11r](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/11r) | Перевірки до пакування Android |
-| [12a](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12a) | Конфіґурація внутрішнього варіянту 159 |
-| [12a-jvm](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12a-jvm) | 168 тестів JVM без пакування |
-| [12b-sdk](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12b-sdk) | Android SDK 37.1 і контроль пакування |
-| [12c-manifest](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12c-manifest) | Зведені маніфести Android |
-| [12d-browser](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12d-browser) | Пошук на сторінці й жести WebView |
-| [12e-compat](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12e-compat) | Редактор нотаток на Android 10 |
-| [12f-widget](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12f-widget) | Двомовний віджет і доступність |
-| [12g-packs](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12g-packs) | Відновлення налаштувань словника |
-| [12h-gradle](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12h-gradle) | Повна перевірка Gradle без пакування |
-| [12i-apk](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12i-apk) | Підписаний OrthoTrauma Test 159 |
-| [12j-device](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12j-device) | Встановлення, оновлення й автономний запуск |
-| [12k-apk-audit](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12k-apk-audit) | Звірення підписаного пакета |
-| [12l-retest](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12l-retest) | Перевірка збереженої позиції й прокручування |
-| [12m-compat](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12m-compat) | Сумісність зі стабільною версією |
-| [12n-webview](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12n-webview) | Редактор на Android 10 і 11 |
-| [12o-download](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12o-download) | Окремий тестовий випуск на GitHub |
-| [12p-evidence](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12p-evidence) | Знімки екрана з емуляторів |
-| [12q-verified](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12q-verified) | Підсумкова перевірка тестового APK |
-| [13a-site](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/13a-site) | Пряме відкриття drshlemko.com |
-| [13b-device](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/13b-device) | Перевірка вебсторінок і переходу 159 → 160 |
-| [13c-layout](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/13c-layout) | Панелі браузера та закріплені елементи |
-| [13d-fullscreen](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/13d-fullscreen) | Повноекранний режим і пошук книжок |
-| [13e-catalog](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/13e-catalog) | Пошук у каталозі й знімки з Android 15 |
-| [13f-sticky](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/13f-sticky) | Перевірка закріплених панелей |
-| [13g-systemui](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/13g-systemui) | Системна підказка Android 17 |
-| [13h-evidence](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/13h-evidence) | Відтворювані перевірки розташування |
-| [13i-download](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/13i-download) | Тестова версія 160 |
-| [13j-verified](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/13j-verified) | Перевірений APK і знімки екрана |
-| [14a](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/14a) | Тестова версія 161 і перевірка маніфесту |
-| [14b-toolbar](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/14b-toolbar) | Оновлення й повноекранний режим поруч із мовою |
-| [14c-edge](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/14c-edge) | Прозорі панелі, жести й перевірка оновлення |
-| [14d-check](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/14d-check) | Окремі перевірки маніфесту |
-| [14e-night](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/14e-night) | Темна тема на Android 17 |
-| [14f-compact](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/14f-compact) | Перевірка компактного екрана |
-| [14g-proof](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/14g-proof) | Перевірка прозорости за знімками Android |
-| [14h-nav](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/14h-nav) | Синє меню сайту й нижній край сторінки |
-| [14i-home](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/14i-home) | Перевірка головної сторінки у Chromium |
-| [14i-recheck](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/14i-recheck) | Повторна перевірка того самого APK і вимірювання гортання |
-| [14j-evidence](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/14j-evidence) | Знімки й перевірки підписаної збірки |
-| [14k-download](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/14k-download) | Тестовий випуск OrthoTrauma 161 |
-| [14l-verified](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/14l-verified) | Перевірений файл і звіт |
-| [15a-shadows](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/15a-shadows) | Синхронне згортання тіней і відступи меню статті |
-| [15b-regression](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/15b-regression) | Перевірки країв екрана й меню статті |
-| [15c-download](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/15c-download) | Тестовий випуск 162 |
-| [15d-verified](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/15d-verified) | Знімки екрана й перевірка завантаження |
-| [16a-status](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/16a-status) | Приховування рядка стану під час читання |
-| [16b-article](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/16b-article) | Перевірка розділу 05 у двох мовах |
-| [16c-download](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/16c-download) | Тестовий випуск 163 |
-| [16d-verified](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/16d-verified) | Знімки та стани системних панелей |
-| [17a-full](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/17a-full) | Верхній край у ручному повноекранному режимі |
-| [17b-catalog](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/17b-catalog) | Перевірка пошуку в українському каталозі |
-| [17c-download](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/17c-download) | Тестовий випуск 164 |
-| [17d-verified](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/17d-verified) | Перевірка підписаного APK і знімки з емуляторів |
+| [01](https://github.com/famous37/orthotrauma-android/tree/af72b3d06544a21fa50a6067f9bff59a50a67c25) | Чергування та браузер, af72b3d |
+| [02](https://github.com/famous37/orthotrauma-android/tree/407abd423f01ef2ca55412f79795098fbe73fcd4) | Нагадування, вкладки та завантаження, 407abd4 |
+| [03](https://github.com/famous37/orthotrauma-android/tree/c918fb9baa164ccf3a418a2038ca608da2012e2e) | Рентґенологічний атлас і перевірки, c918fb9 |
+| [04](https://github.com/famous37/orthotrauma-android/tree/dc328f8f8aced8df6338eafe504d1fea17e1e858) | Інтерактивні вимірювання та калібрування, dc328f8 |
+| [05a](https://github.com/famous37/orthotrauma-android/tree/f5f6529cd9e94dbe297c8ba7d84bb3f6a55c31c7) | Калькулятори травми й зрощення, f5f6529 |
+| [05b](https://github.com/famous37/orthotrauma-android/tree/7f5888aa86dcc58a37eec23ebc9fb42672abb3d9) | Критерії FRI, PJI за Parvizi 2018 та EBJIS 2021, 7f5888a |
+| [05c1](https://github.com/famous37/orthotrauma-android/tree/2d20d299e454dc4ed3b2fc21b13245410752d09a) | Суглоби, травми хребта й повторні переломи, 2d20d29 |
+| [05c2](https://github.com/famous37/orthotrauma-android/tree/301ef7ce907f085c174c468faf33ff0818bbde48) | Розмітка ампутаційних клаптів за UW, 301ef7c |
+| [05c3](https://github.com/famous37/orthotrauma-android/tree/9dc2a382fa30bc5eb1b771e005d0aec8ac53a75c) | Інфільтрація лідокаїном, розведення та поділки шприца, 9dc2a38 |
+| [06a](https://github.com/famous37/orthotrauma-android/tree/28b6c3fc58a2630004056917ab7c63c4faaa80cf) | Спільні дані у картках препаратів, 28b6c3f |
+| [06b](https://github.com/famous37/orthotrauma-android/tree/233eef754873a7254fedd79427b72c70cb274510) | Оцінка функції нирок у випадку, 233eef7 |
+| [06c](https://github.com/famous37/orthotrauma-android/tree/f2e871129de238e83062900ecd7ee7fd4d85f148) | Алергії, дублювання й вибрані взаємодії, f2e8711 |
+| [06d](https://github.com/famous37/orthotrauma-android/tree/c91184179b7461d62258f76112684360dbeb15b3) | Звірка інфузії та обмежень випадку, c911841 |
+| [07a](https://github.com/famous37/orthotrauma-android/tree/0e9cd6b87449615167d632fd6955ad30a510dab8) | Двомовна медична документація, TXT і DOCX, 0e9cd6b |
+| [07b](https://github.com/famous37/orthotrauma-android/tree/4094bffa02ebc921c13683f9baea389d6c27913e) | Автономний PDF для друку й пошуку, 4094bff |
+| [07c](https://github.com/famous37/orthotrauma-android/tree/20e7020e5d47f6fa1299671ed012efba9fad700e) | Редактор і збереження документів в Android, 20e7020 |
+| [07d](https://github.com/famous37/orthotrauma-android/tree/1ac3f435bcce3dabe0322384fb0cb436a7ae1c8a) | Ширина статей і перевірки навіґації, 1ac3f43 |
+| [08a](https://github.com/famous37/orthotrauma-android/tree/4ad7ca75a06888f2f475a53f29b8959e7ef877b1) | Спільний реєстр статей і книжок, 4ad7ca7 |
+| [08b](https://github.com/famous37/orthotrauma-android/tree/0e2d05540ddb3c13008a20ad298a5508035c66cb) | Пошук і переходи у вебверсії, 0e2d055 |
+| [08c](https://github.com/famous37/orthotrauma-android/tree/0aeaf8318215c7d9791ea356e768f8ae14e2194c) | Автономні словники та керування версіями, 0aeaf83 |
+| [08d](https://github.com/famous37/orthotrauma-android/tree/34f0d18dab38b568053a8c03036c87733f87d8e9) | Покажчик і словники в Android, 34f0d18 |
+| [09a](https://github.com/famous37/orthotrauma-android/tree/4ed9540f42840cec3f2925106393aad82d7eea28) | Двомовний пошук і підказки для виправлення помилок, 4ed9540 |
+| [09b](https://github.com/famous37/orthotrauma-android/tree/551fc4cca3a52e785c0de7123392fe369950a277) | Голосовий пошук із переглядом запиту, 551fc4c |
+| [09c](https://github.com/famous37/orthotrauma-android/tree/d03f605882eb869e6bd7256199bf15668bda0325) | Віджет і швидкі дії з головного екрана, d03f605 |
+| [09d](https://github.com/famous37/orthotrauma-android/tree/24e94e5e69ebd3f99cdc29689ef48729736deb76) | Головний екран, доступність і відновлення читання, 24e94e5 |
+| [10a](https://github.com/famous37/orthotrauma-android/tree/bd53218c898fb4547d172ad02c057949efd75913) | Навчальні картки та інтервальне повторення, bd53218 |
+| [10b](https://github.com/famous37/orthotrauma-android/tree/06a33310e3834c6ae71ab3df6113b7a42cc1fdc1) | Навчальні заняття у вебверсії та спільний екран, 06a3331 |
+| [10c](https://github.com/famous37/orthotrauma-android/tree/43723dd9a8c802dd3910b91ebdc6c185702c0ae4) | Навчання в Android та перевірка всього набору, 43723dd |
+| [11a](https://github.com/famous37/orthotrauma-android/tree/b25576713fbbfa5aeb16f7d0342d04ae461f70c2) | Ілюстрації, ліцензійні записи й дозволи Android, b255767 |
+| [11b](https://github.com/famous37/orthotrauma-android/tree/59c8e0a28b41211390d3b232080408172e0eef47) | Дозування і дублювання ліків, 59c8e0a |
+| [11c](https://github.com/famous37/orthotrauma-android/tree/e9012f586ff5694148f21e4aad9ddf78d2bdca35) | Межі ІМТ і перевірка 35 калькуляторів, e9012f5 |
+| [11d](https://github.com/famous37/orthotrauma-android/tree/829467a9fe88eca58a1e9e68ecda61a27ed0eb5d) | Мовні пари, числа та адреси джерел, 829467a |
+| [11e](https://github.com/famous37/orthotrauma-android/tree/f884629ac54dc59883024102f37de9788c8c5502) | Окремі клінічні питання та сила рекомендацій, f884629 |
+| [11f](https://github.com/famous37/orthotrauma-android/tree/206a54b54f44941c0d4c0d59559bb30c1f0d1e1d) | Журнал змін і повідомлення про помилку, 206a54b |
+| [11g](https://github.com/famous37/orthotrauma-android/tree/18dc6e751499caeb6b5065b469a12828acd04364) | Далтепарин і вікові межі, 18dc6e7 |
+| [11h](https://github.com/famous37/orthotrauma-android/tree/0c1a3828e9730dea167bf8a7548845af8dccfa3b) | Варфарин і невідкладна реверсія, 0c1a382 |
+| [11i](https://github.com/famous37/orthotrauma-android/tree/a8800ceb2e17fda9c7c79f0c169e89b8a6b6ef39) | Прямі пероральні антикоагулянти, a8800ce |
+| [11j](https://github.com/famous37/orthotrauma-android/tree/c2d65710a37b98d0deb6a058475920381344b7fd) | Парентеральні антикоагулянти, c2d6571 |
+| [11k](https://github.com/famous37/orthotrauma-android/tree/1edd8a4779db75640a9766fa6b85608fd599c49e) | Антиаґреґанти, гемостаз і тромболізис, 1edd8a4 |
+| [11l](https://github.com/famous37/orthotrauma-android/tree/24004ca9062b0238ad193cd52df0889d3af864c2) | Дата й предмет звірки в картках препаратів, 24004ca |
+| [11l-search](https://github.com/famous37/orthotrauma-android/tree/20adebec0d3e41a4cce239ed2fd0b9487ac38636) | Пріоритет точних збігів у загальному пошуку, 20adebe |
+| [11m1](https://github.com/famous37/orthotrauma-android/tree/382bcc1720fe548f98794311e1c6eb46c4e50a83) | Парацетамол і метамізол, 382bcc1 |
+| [11m2](https://github.com/famous37/orthotrauma-android/tree/449a812c7a0a4aa8ae9d50d79e430fc4b8807385) | Опіоїди й перевірка попередніх ліків, 449a812 |
+| [11m3](https://github.com/famous37/orthotrauma-android/tree/166e7ab74dc39133bc69b9411360c3fc1dc5fa71) | НПЗП, добові межі та ниркові застереження, 166e7ab |
+| [11m3a](https://github.com/famous37/orthotrauma-android/tree/b983289e2f5c028b4c8eeb9e3a8f0c0f35245d78) | Уточнення перевірки НПЗП за віком та масою, b983289 |
+| [11m4](https://github.com/famous37/orthotrauma-android/tree/2313752b403a45f7bc0a445898262086c8514b18) | Допоміжна терапія й підсумок знеболення |
+| [privacy-notifications](https://github.com/famous37/orthotrauma-android/tree/744aced63b24cd15813b45a886f3699110790a96) | Політика конфіденційности, 744aced |
+| [11n1](https://github.com/famous37/orthotrauma-android/tree/a144708b90585aeeadd2991536a0657cc42ebbe8) | Цефазолін, a144708 |
+| [11n2a](https://github.com/famous37/orthotrauma-android/tree/0b2af4679bc83744a3a3a52647e840786f677353) | Цефуроксим – лінезолід, 0b2af46 |
+| [11n2b](https://github.com/famous37/orthotrauma-android/tree/6e3b430bde79c1b0bb4f26d40c44518a209df03f) | Ципрофлоксацин – тейкопланін, 6e3b430 |
+| [11n3](https://github.com/famous37/orthotrauma-android/tree/cba681efe2c3faac470b19aa356443fbe6cead81) | Протигрибкові засоби, CDI та інфекції шкіри, cba681e |
+| [11o](https://github.com/famous37/orthotrauma-android/tree/2935d08fe6560170af33d117d3fa77d53430a567) | Невідкладна терапія, 2935d08 |
+| [11p](https://github.com/famous37/orthotrauma-android/tree/fd4109c35ecd552fe2f438fa62f8a5f8bb37f0d3) | Кісткова тканина й профілактика, fd4109c |
+| [11q](https://github.com/famous37/orthotrauma-android/tree/3a2dd20db3102c1e37170f0895d9f6d22a54d051) | Діабет і лікування у відділенні, 3a2dd20 |
+| [11r](https://github.com/famous37/orthotrauma-android/tree/1da2ecbfa5d70d44962011e30bbd246d27772bc8) | Перевірки до пакування Android |
+| [12a](https://github.com/famous37/orthotrauma-android/tree/4018413735acab94cfb8d07bd315a794a17e2328) | Конфіґурація внутрішнього варіянту 159 |
+| [12a-jvm](https://github.com/famous37/orthotrauma-android/tree/42f25cb837d8cba9edc848dd195aac8d19e77922) | 168 тестів JVM без пакування |
+| [12b-sdk](https://github.com/famous37/orthotrauma-android/tree/c09f84c56dafa8c801a1883abd8cecbb788d741e) | Android SDK 37.1 і контроль пакування |
+| [12c-manifest](https://github.com/famous37/orthotrauma-android/tree/5c1ca893583d00d4625ed0028f776f6cda05c891) | Зведені маніфести Android |
+| [12d-browser](https://github.com/famous37/orthotrauma-android/tree/dfafe9cc13992c2d833e52bfd0f6b3cea95af409) | Пошук на сторінці й жести WebView |
+| [12e-compat](https://github.com/famous37/orthotrauma-android/tree/d53535d7a6961d6f5d00574915a8282c2315c4b2) | Редактор нотаток на Android 10 |
+| [12f-widget](https://github.com/famous37/orthotrauma-android/tree/084e51a3118d941a70648edbc8fe73b8c47034bf) | Двомовний віджет і доступність |
+| [12g-packs](https://github.com/famous37/orthotrauma-android/tree/793b7ee9c734cabfadc867627fc8e752997d5110) | Відновлення налаштувань словника |
+| [12h-gradle](https://github.com/famous37/orthotrauma-android/tree/6394bbaad67f9e610a484a085c622206cfb3f686) | Повна перевірка Gradle без пакування |
+| [12i-apk](https://github.com/famous37/orthotrauma-android/tree/639a7ec4b35d0210cd80f37f0f1f01737cc26370) | Підписаний OrthoTrauma Test 159 |
+| [12j-device](https://github.com/famous37/orthotrauma-android/tree/bd40a224faf37420b5823924ec368098fbc94684) | Встановлення, оновлення й автономний запуск |
+| [12k-apk-audit](https://github.com/famous37/orthotrauma-android/tree/acb8c15853240617deee87380b8dc46aeaef7ca9) | Звірення підписаного пакета |
+| [12l-retest](https://github.com/famous37/orthotrauma-android/tree/c881c4b398a6da98889d8ac1d12ede78f7b8f935) | Перевірка збереженої позиції й прокручування |
+| [12m-compat](https://github.com/famous37/orthotrauma-android/tree/ed0a266567ab597a299dad8f8603c31e7a5b286d) | Сумісність зі стабільною версією |
+| [12n-webview](https://github.com/famous37/orthotrauma-android/tree/53e8c92c72b9588c92155565274a69f14b03bcca) | Редактор на Android 10 і 11 |
+| [12o-download](https://github.com/famous37/orthotrauma-android/tree/517aef684a5abf2bc9dc2f8ba1e60266ae8a5a28) | Окремий тестовий випуск на GitHub |
+| [12p-evidence](https://github.com/famous37/orthotrauma-android/tree/2dbc88a65e9ab7c27f59f39ebff472c7aa336d5c) | Знімки екрана з емуляторів |
+| [12q-verified](https://github.com/famous37/orthotrauma-android/tree/635782de37d2524f1cb44b40cda4f772bafc45d0) | Підсумкова перевірка тестового APK |
+| [13a-site](https://github.com/famous37/orthotrauma-android/tree/6113a3e39b45536933ea11155fef8a5820279286) | Пряме відкриття drshlemko.com |
+| [13b-device](https://github.com/famous37/orthotrauma-android/tree/5836e5a7110ab81eab311db019b7c5b1c13f8cad) | Перевірка вебсторінок і переходу 159 → 160 |
+| [13c-layout](https://github.com/famous37/orthotrauma-android/tree/c714fa1753cfe2eb0591e07712d2b1739bb4ba38) | Панелі браузера та закріплені елементи |
+| [13d-fullscreen](https://github.com/famous37/orthotrauma-android/tree/c80628e519580526f724cffb7e9bcb740d097dd7) | Повноекранний режим і пошук книжок |
+| [13e-catalog](https://github.com/famous37/orthotrauma-android/tree/285e8203e1988b9b8f613df14d05dc7171fe37b2) | Пошук у каталозі й знімки з Android 15 |
+| [13f-sticky](https://github.com/famous37/orthotrauma-android/tree/cb2dd503d7c4819cbb49b01bf5752bd5c07fd530) | Перевірка закріплених панелей |
+| [13g-systemui](https://github.com/famous37/orthotrauma-android/tree/2acc399a8db725039269ba55647646660651edc4) | Системна підказка Android 17 |
+| [13h-evidence](https://github.com/famous37/orthotrauma-android/tree/d52de38cb87411838f397f3c47b57911a51a35cf) | Відтворювані перевірки розташування |
+| [13i-download](https://github.com/famous37/orthotrauma-android/tree/f016b165af6338a92f30f3c47fec120a3aa2d5b8) | Тестова версія 160 |
+| [13j-verified](https://github.com/famous37/orthotrauma-android/tree/2fb2fa2c7fd6e6ec4c9c15d20edbe19c27d6cb4d) | Перевірений APK і знімки екрана |
+| [14a](https://github.com/famous37/orthotrauma-android/tree/ffe86d3dc76cde787c7c5456a88f18f964ada427) | Тестова версія 161 і перевірка маніфесту |
+| [14b-toolbar](https://github.com/famous37/orthotrauma-android/tree/4e596451f27fdebf508c7a9b7a1b8423cfcbc6e4) | Оновлення й повноекранний режим поруч із мовою |
+| [14c-edge](https://github.com/famous37/orthotrauma-android/tree/fac6728e4fa5c8f6cf9edcade3bc04552d40cceb) | Прозорі панелі, жести й перевірка оновлення |
+| [14d-check](https://github.com/famous37/orthotrauma-android/tree/814a1ad676b1e5b8d873f364758166217d8a00c2) | Окремі перевірки маніфесту |
+| [14e-night](https://github.com/famous37/orthotrauma-android/tree/33f4bbfd079ce3eaebb62c79a5081dbfe089c10c) | Темна тема на Android 17 |
+| [14f-compact](https://github.com/famous37/orthotrauma-android/tree/6a6b1117df18b452c9165ea35b613e0eb677cbfa) | Перевірка компактного екрана |
+| [14g-proof](https://github.com/famous37/orthotrauma-android/tree/6db9ac8d8f7b629192fd3474a3f6fa3e6c0d3ed9) | Перевірка прозорости за знімками Android |
+| [14h-nav](https://github.com/famous37/orthotrauma-android/tree/d7fbd80cfa0024f4368131f5309232e0656a1f5c) | Синє меню сайту й нижній край сторінки |
+| [14i-home](https://github.com/famous37/orthotrauma-android/tree/f1e640c905a869ad24cecd308e9fd27a81281775) | Перевірка головної сторінки у Chromium |
+| [14i-recheck](https://github.com/famous37/orthotrauma-android/tree/ca27f305b54d8f970c6392677e8e6ce8ce26b19d) | Повторна перевірка того самого APK і вимірювання гортання |
+| [14j-evidence](https://github.com/famous37/orthotrauma-android/tree/656f5311c818511f4bf111fd9b651380f680dcd4) | Знімки й перевірки підписаної збірки |
+| [14k-download](https://github.com/famous37/orthotrauma-android/tree/aa41867d177c8c67745795363ab7aa0fa94a3100) | Тестовий випуск OrthoTrauma 161 |
+| [14l-verified](https://github.com/famous37/orthotrauma-android/tree/2f576518c5cf993f9795403b9d021d180ea71bd1) | Перевірений файл і звіт |
+| [15a-shadows](https://github.com/famous37/orthotrauma-android/tree/7b77f1459e37ead04424320e2c42982da63c0f0e) | Синхронне згортання тіней і відступи меню статті |
+| [15b-regression](https://github.com/famous37/orthotrauma-android/tree/b5233139e3a0f031f168a30380ee958ab9fdc95d) | Перевірки країв екрана й меню статті |
+| [15c-download](https://github.com/famous37/orthotrauma-android/tree/7f7eaf7e7ab898d0d78f796b80d2e7cece93a2bd) | Тестовий випуск 162 |
+| [15d-verified](https://github.com/famous37/orthotrauma-android/tree/4ec8e3b6213d74e9c659b1aaf2ed0eb6f13fbe94) | Знімки екрана й перевірка завантаження |
+| [16a-status](https://github.com/famous37/orthotrauma-android/tree/efc3f8e68646f5220bd0ab43c1109d0e6156273b) | Приховування рядка стану під час читання |
+| [16b-article](https://github.com/famous37/orthotrauma-android/tree/6a8796ce364501e778117d885713e75ff0d54484) | Перевірка розділу 05 у двох мовах |
+| [16c-download](https://github.com/famous37/orthotrauma-android/tree/826b15224ec516989aa9a936866dbb91e25d1fd6) | Тестовий випуск 163 |
+| [16d-verified](https://github.com/famous37/orthotrauma-android/tree/91942baf47dcceceb882962115a698d6e9c0bdc3) | Знімки та стани системних панелей |
+| [17a-full](https://github.com/famous37/orthotrauma-android/tree/e22c9811e9b9023b5597eb5976b53bf751a3e29b) | Верхній край у ручному повноекранному режимі |
+| [17b-catalog](https://github.com/famous37/orthotrauma-android/tree/5a1e1fb40dca5a6a36f1a874c18080ef0b506188) | Перевірка пошуку в українському каталозі |
+| [17c-download](https://github.com/famous37/orthotrauma-android/tree/e42752a6d6c0fb2d270ca36ef6840e4e643a4e59) | Тестовий випуск 164 |
+| [17d-verified](https://github.com/famous37/orthotrauma-android/tree/edc8cc3a1fe28783b645bd115a3cef48080293a9) | Перевірка підписаного APK і знімки з емуляторів |
+| [18a-stable](https://github.com/famous37/orthotrauma-android/tree/a6d93898876d7ff0b78513202290c12fe5efe348) | Збірка 165 |
+| [18b-listing](https://github.com/famous37/orthotrauma-android/tree/1cdf18a0564ab062cce1b10a643e7b5bb72a2940) | Опис і перевірка сайту |
+| [18c-api37](https://github.com/famous37/orthotrauma-android/tree/6e475c24099ae5f13d5a1bfcf5e175cafb1ca2d7) | Оновлення на Android 17 |
+| [18d-release](https://github.com/famous37/orthotrauma-android/tree/ddcfe6cd3d0bc696ed1cde1496610f572003a29d) | Стабільна версія 1.4.0 |
 
 Для відновлення частини 17d-verified в окремій локальній гілці з чистого робочого каталогу виконати
 
 ```sh
-git fetch origin refs/heads/checkpoint/orthotrauma-next/17d-verified
-git switch -c restore/orthotrauma-next-17d-verified FETCH_HEAD
+git fetch origin refs/tags/v1.4.0
+git switch -c restore/orthotrauma-next-17d-verified edc8cc3a1fe28783b645bd115a3cef48080293a9
 ```
 
 ## Частина 1 · чергування (4), браузер (10), перевірки (12)
@@ -553,7 +557,7 @@ Lint для debug і release двічі позначив той самий ви�
 
 ## Частина 12o-download · Окремий тестовий випуск на GitHub · 1 січня 2027
 
-[OrthoTrauma Test 159](https://github.com/famous37/orthotrauma-android/releases/tag/test-1.3.0-internal.29) позначено як попередній випуск. [Публікація](https://github.com/famous37/orthotrauma-android/actions/runs/53161005857) перевіряє результати випробувань, сертифікат, версію, розмір контрольного списку та точну суму SHA-256. Файл за прямим покликанням побайтово збігся з перевіреним APK. Усі сім файлів стабільного випуску v1.3.0 зберегли свої контрольні суми.
+[OrthoTrauma Test 159](https://github.com/famous37/orthotrauma-android/tree/639a7ec4b35d0210cd80f37f0f1f01737cc26370) позначено як попередній випуск. [Публікація](https://github.com/famous37/orthotrauma-android/actions/runs/53161005857) перевіряє результати випробувань, сертифікат, версію, розмір контрольного списку та точну суму SHA-256. Файл за прямим покликанням побайтово збігся з перевіреним APK. Усі сім файлів стабільного випуску v1.3.0 зберегли свої контрольні суми.
 
 ## Частина 12p-evidence · Знімки екрана з емуляторів · 1 січня 2027
 
@@ -561,7 +565,7 @@ Lint для debug і release двічі позначив той самий ви�
 
 ## Частина 12q-verified · Підсумкова перевірка тестового APK · 1 січня 2027
 
-[Звіт і пряме завантаження](internal159/README.md). Успішні всі вісім основних сценаріїв Android 15 і 17 та п’ять окремих перевірок сумісности. На Android 10 і 11 зі старим WebView 74 або 83 редактор попереджає про недоступність, з оновленим WebView 124 на образах AOSP він відкривається. На Android 17 перевірено WebView 145. Прямі покликання на APK та його контрольну суму перевірено незалежним завантаженням.
+[Звіт про перевірку](internal159/README.md). Успішні всі вісім основних сценаріїв Android 15 і 17 та п’ять окремих перевірок сумісности. На Android 10 і 11 зі старим WebView 74 або 83 редактор попереджає про недоступність, з оновленим WebView 124 на образах AOSP він відкривається. На Android 17 перевірено WebView 145. Прямі покликання на APK та його контрольну суму перевірено незалежним завантаженням.
 
 ## Частина 13a-site · Пряме відкриття drshlemko.com · 1 січня 2027
 
@@ -597,7 +601,7 @@ Lint для debug і release двічі позначив той самий ви�
 
 ## Частина 13i-download · Тестова версія 160 · 1 січня 2027
 
-[Випуск 1.3.0-internal.30](https://github.com/famous37/orthotrauma-android/releases/tag/test-1.3.0-internal.30). Перед публікацією перевірено вісім автономних сценаріїв і два випробування меж вебсторінки та повноекранного режиму. Стабільний пакет має окремий ідентифікатор.
+[Випуск 1.3.0-internal.30](https://github.com/famous37/orthotrauma-android/tree/6113a3e39b45536933ea11155fef8a5820279286). Перед публікацією перевірено вісім автономних сценаріїв і два випробування меж вебсторінки та повноекранного режиму. Стабільний пакет має окремий ідентифікатор.
 
 ## Частина 13j-verified · Перевірений APK і знімки екрана · 1 січня 2027
 
@@ -605,7 +609,7 @@ Lint для debug і release двічі позначив той самий ви�
 
 ## Частина 14 · Вбудований браузер і тестова версія 161 · 1 січня 2027
 
-[Знімки екрана, результати й APK](internal161/README.md). Сторінка drshlemko.com займає всю висоту екрана. Кнопки оновлення й повноекранного режиму розміщено поруч із перемикачем мови. Обидві панелі зникають під час гортання донизу й повертаються зі зміною напрямку. Перевірено меню самого сайту, панелі застосунку та збереження мови й обраного під час оновлення з версії 160 на Android 15 і 17.
+[Знімки екрана й результати](internal161/README.md). Сторінка drshlemko.com займає всю висоту екрана. Кнопки оновлення й повноекранного режиму розміщено поруч із перемикачем мови. Обидві панелі зникають під час гортання донизу й повертаються зі зміною напрямку. Перевірено меню самого сайту, панелі застосунку та збереження мови й обраного під час оновлення з версії 160 на Android 15 і 17.
 
 ## Частина 15 · Згортання тіней · 1 січня 2027
 
@@ -623,4 +627,4 @@ Lint для debug і release двічі позначив той самий ви�
 
 | Частина | Наступна дія | Що перевірити |
 | --- | --- | --- |
-| Перевірка на фізичному пристрої | Тестовий APK 164 | Дозволи, сповіщення на заблокованому екрані, віджет із TalkBack, реальні завантаження, робота з файлами й відновлення після браку пам’яті. [Перелік перевірок](../qa/ANDROID-STAGE-12.md) |
+| Перевірка на фізичному пристрої | Стабільна версія 1.4.0 | Дозволи, сповіщення на заблокованому екрані, віджет із TalkBack, реальні завантаження, робота з файлами й відновлення після браку пам’яті. [Перелік перевірок](../qa/ANDROID-STAGE-12.md) |
