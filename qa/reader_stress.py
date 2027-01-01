@@ -27,9 +27,10 @@ def exercise():
     uk = "fracture-uk" in sys.argv
     if uk:
         tap("Перемкнути українською")
-    tap("Статті" if uk else "Articles")
+    _, directory = ui.seek(ui.frame(), "Статті" if uk else "Articles")
+    ui.click(directory)
     first = "Відкритий перелом довгої кістки" if uk else "Acute limb compartment syndrome"
-    ui.wait_for(first, lambda ns: ui.find(ns, first) is not None)
+    ui.wait_for("directory", lambda ns: ui.find(ns, "Процедури" if uk else "Procedures") is not None)
     checkpoint("catalogue")
     if uk:
         titles = [first] * 6
@@ -44,7 +45,9 @@ def exercise():
     else:
         titles = [first, "Arterial injury in limb trauma", "Open long bone fracture"] * 4
     for i, title in enumerate(titles):
-        tap(title)
+        # Additional home and directory rows can move a guide below the fold.
+        _, target = ui.seek(ui.frame(), title)
+        ui.click(target)
         ns = ui.frame()
         assert ui.find(ns, "Find an article", "Знайти статтю") is None, title
         assert ui.find(ns, title, "Contents ·", "Зміст ·", prefix=True) is not None, title
@@ -77,7 +80,7 @@ def exercise():
         checkpoint(f"{i+1} {title}")
         ui.shell("input", "keyevent", "KEYCODE_BACK")
         time.sleep(.55)
-    ui.wait_for(first, lambda ns: ui.find(ns, first) is not None)
+    ui.seek(ui.frame(), first)
     checkpoint("finished")
     print("PASS", len(titles), "article visits and", len(titles) * 16, "swipes")
 

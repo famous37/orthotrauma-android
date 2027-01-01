@@ -1,0 +1,62 @@
+name: OrthoTrauma Android tests 159
+on:
+  push:
+    branches: ['dev/orthotrauma-next']
+    paths: ['.github/workflows/device159.yml', 'qa/emulator159.sh', 'qa/upgrade159.py', 'qa/quick159.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  device:
+    if: contains(github.event.head_commit.message, '[internal-159]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {suite: upgrade, api: '35'}
+          - {suite: upgrade, api: '37.0'}
+          - {suite: quick, api: '37.0'}
+          - {suite: clinical, api: '35'}
+          - {suite: articles, api: '35'}
+          - {suite: scroll, api: '35'}
+          - {suite: studies, api: '35'}
+          - {suite: fracture-uk, api: '35'}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/download-artifact@v8
+        with:
+          github-token: ${{ github.token }}
+          run-id: 53158722737
+          name: OrthoTrauma-1.3.0-internal.29-signed-APK
+          path: candidate
+      - uses: actions/download-artifact@v8
+        if: matrix.suite == 'upgrade'
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50695295575
+          name: OrthoTrauma-1.3.0-internal.28-signed-APK
+          path: previous
+      - name: Verify signature and run offline on Android
+        env:
+          API: ${{ matrix.api }}
+          SUITE: ${{ matrix.suite }}
+        run: |
+          set -o pipefail
+          mkdir -p screen-check
+          bash qa/emulator159.sh 2>&1 | tee screen-check/verification.txt
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: android-159-${{ matrix.suite }}-api${{ matrix.api }}
+          path: |
+            screen-check/
+            clinical-screens/
+          if-no-files-found: warn
