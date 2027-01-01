@@ -1,5 +1,6 @@
 package com.drshlemko.orthotrauma
 
+import android.annotation.SuppressLint
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
@@ -18,6 +19,7 @@ import android.os.Bundle
 import android.util.SizeF
 import android.view.View
 import android.widget.RemoteViews
+import androidx.core.graphics.createBitmap
 import java.util.Locale
 import kotlin.concurrent.thread
 
@@ -150,6 +152,8 @@ private fun publishWidgets(context: Context, manager: AppWidgetManager, ids: Int
     }
 }
 
+// Keep the fixed order. Do not report which clinical tools a user opens for launcher ranking.
+@SuppressLint("ReportShortcutUsage")
 private fun publishShortcuts(context: Context) {
     val manager = context.getSystemService(ShortcutManager::class.java) ?: return
     val activity = ComponentName(context, MainActivity::class.java)
@@ -164,7 +168,7 @@ private fun publishShortcuts(context: Context) {
         val old = current.find { it.id == tile.target.shortcutId }
         if (old != null && old.shortLabel.toString() == short && old.longLabel.toString() == long &&
             old.intent?.action == tile.target.action) return@mapIndexedNotNull null
-        val image = Bitmap.createBitmap(144, 144, Bitmap.Config.ARGB_8888)
+        val image = createBitmap(144, 144, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(image)
         canvas.drawColor(0xff006c67.toInt())
         context.getDrawable(tile.icon)?.mutate()?.apply {

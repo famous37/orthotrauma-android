@@ -16,6 +16,8 @@ android {
   buildConfigField("boolean", "GITHUB_UPDATES", (distribution == "github").toString())
  }
  buildFeatures { compose = true; buildConfig = true }
+ // Widget and shortcut labels must follow the in-app language even offline.
+ bundle { language { enableSplit = false } }
  signingConfigs {
   if (!signingPath.isNullOrBlank() && !signingPassword.isNullOrBlank()) {
    create("permanent") {

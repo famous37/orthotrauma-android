@@ -73,12 +73,13 @@
 | [12c-manifest](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12c-manifest) | Зведені маніфести Android |
 | [12d-browser](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12d-browser) | Пошук на сторінці й жести WebView |
 | [12e-compat](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12e-compat) | Редактор нотаток на Android 10 |
+| [12f-widget](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12f-widget) | Двомовний віджет і доступність |
 
-Для відновлення частини 12e-compat в окремій локальній гілці з чистого робочого каталогу виконати
+Для відновлення частини 12f-widget в окремій локальній гілці з чистого робочого каталогу виконати
 
 ```sh
-git fetch origin refs/heads/checkpoint/orthotrauma-next/12e-compat
-git switch -c restore/orthotrauma-next-12e-compat FETCH_HEAD
+git fetch origin refs/heads/checkpoint/orthotrauma-next/12f-widget
+git switch -c restore/orthotrauma-next-12f-widget FETCH_HEAD
 ```
 
 ## Частина 1 · чергування (4), браузер (10), перевірки (12)
@@ -465,6 +466,12 @@ git switch -c restore/orthotrauma-next-12e-compat FETCH_HEAD
 ## Частина 12e-compat · Редактор нотаток на Android 10 · 1 січня 2027
 
 Lint для debug і release двічі позначив той самий виклик у NoteScreen. Метод налаштування захоплення вмісту для WebView тепер викликається з API 30. Вікно редактора зберігає FLAG_SECURE, а автозаповнення редактора та збереження його стану засобами View вимкнено з API 26. Уточнено створення URI редактора й листа для зворотного зв’язку та відновлення налаштувань словника після помилки запису. Перевірено вебчастину редактора на ширинах 320, 390 і 760 із двома мовами. Поведінку на фізичному пристрої ще не перевіряли.
+
+## Частина 12f-widget · Двомовний віджет і доступність · 1 січня 2027
+
+Загальні параметри віджета лишаються чинними від API 26. Для Android 12 та новіших окремо задано кількість клітинок і попередній перегляд. Зберігається один опис на кнопку, навіть коли підпис заховано. Піктограми позначено як декоративні. Вимкнено поділ ресурсів за мовами, щоб українські й англійські підписи були доступні без додаткового завантаження. Порядок швидких дій фіксований. Додаткові повідомлення про відкриття клінічних інструментів для ранжування не надсилаються, тому підказку ReportShortcutUsage вимкнено лише для функції публікації ярликів.
+
+Перевірено [чотири дії віджета й п’ять ярликів вебзастосунку](../qa/quick_widget.py). Після оновлення редактора й віджета 248 тестів у 44 класах пройшли без пропусків.
 
 ## Решта роботи
 

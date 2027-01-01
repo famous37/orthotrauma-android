@@ -14,20 +14,25 @@
         android:textStyle="bold"
         android:visibility="gone"/>
 
+    <!-- Each tile owns its full-size ripple and spoken label. RemoteViews hides the
+         caption on small hosts and tints the symbol independently of the text. -->
     <LinearLayout style="@style/QuickWidgetRow">
         <LinearLayout
             android:id="@+id/quick_action_duty"
             style="@style/QuickWidgetTile"
             android:background="@drawable/quick_feature"
             android:contentDescription="@string/quick_duty_full">
-            <ImageView android:id="@+id/quick_symbol_duty" style="@style/QuickWidgetSymbol" android:src="@drawable/ic_heart"/>
+            <ImageView android:id="@+id/quick_symbol_duty" style="@style/QuickWidgetSymbol"
+                android:contentDescription="@null" android:src="@drawable/ic_heart"/>
             <TextView android:id="@+id/quick_text_duty" style="@style/QuickWidgetCaption" android:text="@string/quick_duty"/>
         </LinearLayout>
         <LinearLayout
             android:id="@+id/quick_action_atlas"
             style="@style/QuickWidgetTile"
+            android:background="@drawable/quick_tile"
             android:contentDescription="@string/quick_atlas_full">
-            <ImageView android:id="@+id/quick_symbol_atlas" style="@style/QuickWidgetSymbol" android:src="@drawable/ic_atlas"/>
+            <ImageView android:id="@+id/quick_symbol_atlas" style="@style/QuickWidgetSymbol"
+                android:contentDescription="@null" android:src="@drawable/ic_atlas"/>
             <TextView android:id="@+id/quick_text_atlas" style="@style/QuickWidgetCaption" android:text="@string/quick_atlas"/>
         </LinearLayout>
     </LinearLayout>
@@ -35,15 +40,19 @@
         <LinearLayout
             android:id="@+id/quick_action_calculators"
             style="@style/QuickWidgetTile"
+            android:background="@drawable/quick_tile"
             android:contentDescription="@string/quick_calculators_full">
-            <ImageView android:id="@+id/quick_symbol_calculators" style="@style/QuickWidgetSymbol" android:src="@drawable/nav_calc"/>
+            <ImageView android:id="@+id/quick_symbol_calculators" style="@style/QuickWidgetSymbol"
+                android:contentDescription="@null" android:src="@drawable/nav_calc"/>
             <TextView android:id="@+id/quick_text_calculators" style="@style/QuickWidgetCaption" android:text="@string/quick_calculators"/>
         </LinearLayout>
         <LinearLayout
             android:id="@+id/quick_action_articles"
             style="@style/QuickWidgetTile"
+            android:background="@drawable/quick_tile"
             android:contentDescription="@string/quick_articles_full">
-            <ImageView android:id="@+id/quick_symbol_articles" style="@style/QuickWidgetSymbol" android:src="@drawable/ic_library"/>
+            <ImageView android:id="@+id/quick_symbol_articles" style="@style/QuickWidgetSymbol"
+                android:contentDescription="@null" android:src="@drawable/ic_library"/>
             <TextView android:id="@+id/quick_text_articles" style="@style/QuickWidgetCaption" android:text="@string/quick_articles"/>
         </LinearLayout>
     </LinearLayout>

@@ -17,9 +17,15 @@ assert {entry.get(android + 'name') for entry in receiver.iter('action')} == {
     'android.appwidget.action.APPWIDGET_UPDATE', 'android.intent.action.LOCALE_CHANGED',
     'android.intent.action.MY_PACKAGE_REPLACED'}
 provider = ET.parse(res / 'xml/quick_widget_info.xml').getroot()
-assert provider.get(android + 'initialLayout') == provider.get(android + 'previewLayout') == '@layout/quick_widget'
+modern = ET.parse(res / 'xml-v31/quick_widget_info.xml').getroot()
+assert provider.tag == modern.tag == 'appwidget-provider'
+assert provider.get(android + 'initialLayout') == '@layout/quick_widget'
 assert provider.get(android + 'updatePeriodMillis') == '0'
 assert provider.get(android + 'widgetCategory') == 'home_screen'
+extra = {android + 'targetCellWidth': '4', android + 'targetCellHeight': '2',
+         android + 'previewLayout': '@layout/quick_widget'}
+assert provider.attrib.keys().isdisjoint(extra)
+assert modern.attrib == {**provider.attrib, **extra}
 
 def values(qualifier, element):
     return {node.get('name'): node.text for node in
@@ -39,7 +45,11 @@ for route in ('duty', 'atlas', 'calculators', 'articles'):
     tile = cells['@+id/quick_action_' + route]
     assert tile.get(android + 'contentDescription') == '@string/quick_' + route + '_full'
     assert tile.find('TextView').get(android + 'text') == '@string/quick_' + route
-    icon = tile.find('ImageView').get(android + 'src').split('/')[-1]
+    background = 'quick_feature' if route == 'duty' else 'quick_tile'
+    assert tile.get(android + 'background') == '@drawable/' + background
+    symbol = tile.find('ImageView')
+    assert symbol.get(android + 'contentDescription') == '@null'
+    icon = symbol.get(android + 'src').split('/')[-1]
     assert (res / 'drawable' / (icon + '.xml')).exists()
     assert f'QuickTile(QuickTarget.{route.upper()}, R.id.quick_action_{route}' in widget
     for item in ('symbol', 'text'):
@@ -49,6 +59,11 @@ for fname in res.glob('drawable/quick_*.xml'):
 assert 'PendingIntent.FLAG_IMMUTABLE' in widget
 assert 'FLAG_ACTIVITY_SINGLE_TOP' in widget and 'FLAG_ACTIVITY_CLEAR_TASK' not in widget
 assert 'putExtra(' not in widget and 'setData(' not in widget
+assert 'setContentDescription(tile.button, strings.getString(tile.description))' in widget
+assert 'setViewVisibility(tile.caption, if (size == QuickSize.ICONS) View.GONE else View.VISIBLE)' in widget
+assert 'reportShortcutUsed(' not in widget and 'pushDynamicShortcut(' not in widget
+build = (src.parents[1] / 'build.gradle.kts').read_text(encoding='utf8')
+assert re.search(r'\bbundle\s*\{\s*language\s*\{\s*enableSplit\s*=\s*false\b', build)
 assert set(re.findall(r'getString\("([a-z_]+)",', widget)) == {'language', 'theme'}
 print('PASS four quick actions, two languages, day/night resources, local immutable widget intents')
 
