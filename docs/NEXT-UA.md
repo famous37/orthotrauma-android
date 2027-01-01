@@ -2,7 +2,7 @@
 
 Робоча гілка `dev/orthotrauma-next`. Початкова ревізія `e24169319e1b5e65cbf3af6f963046ec1a067862` з `editorial/1.3-illustrated-guides` відповідає коду 158. Тег v1.3.0 містить попередній код 157. У main залишився код 1.0.3. Для продовження слід брати останню ревізію робочої гілки.
 
-Для внутрішнього тестування погоджено підписаний APK **OrthoTrauma Test 1.3.0-internal.30 (160)**. [Звіт і файл для встановлення](internal160/README.md). Стабільний випуск потребує окремого погодження. Google Play і GitHub Pages залишаються без змін.
+Для внутрішнього тестування погоджено підписаний APK **OrthoTrauma Test 1.3.0-internal.31 (161)**. [Звіт і файл для встановлення](internal161/README.md). Стабільний випуск потребує окремого погодження. Google Play і GitHub Pages залишаються без змін.
 
 Клінічний навіґатор (1) відкладено. Операційний асистент (2) і режим обмежених ресурсів (3) вилучено з плану. Не дублювати статті з вебсайту. Зберегти українську й англійську мови та автономну роботу основного довідника.
 
@@ -95,12 +95,25 @@
 | [13h-evidence](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/13h-evidence) | Відтворювані перевірки розташування |
 | [13i-download](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/13i-download) | Тестова версія 160 |
 | [13j-verified](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/13j-verified) | Перевірений APK і знімки екрана |
+| [14a](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/14a) | Тестова версія 161 і перевірка маніфесту |
+| [14b-toolbar](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/14b-toolbar) | Оновлення й повноекранний режим поруч із мовою |
+| [14c-edge](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/14c-edge) | Прозорі панелі, жести й перевірка оновлення |
+| [14d-check](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/14d-check) | Окремі перевірки маніфесту |
+| [14e-night](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/14e-night) | Темна тема на Android 17 |
+| [14f-compact](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/14f-compact) | Перевірка компактного екрана |
+| [14g-proof](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/14g-proof) | Перевірка прозорости за знімками Android |
+| [14h-nav](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/14h-nav) | Синє меню сайту й нижній край сторінки |
+| [14i-home](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/14i-home) | Перевірка головної сторінки у Chromium |
+| [14i-recheck](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/14i-recheck) | Повторна перевірка того самого APK і вимірювання гортання |
+| [14j-evidence](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/14j-evidence) | Знімки й перевірки підписаної збірки |
+| [14k-download](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/14k-download) | Тестовий випуск OrthoTrauma 161 |
+| [14l-verified](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/14l-verified) | Перевірений файл і звіт |
 
-Для відновлення частини 13j-verified в окремій локальній гілці з чистого робочого каталогу виконати
+Для відновлення частини 14l-verified в окремій локальній гілці з чистого робочого каталогу виконати
 
 ```sh
-git fetch origin refs/heads/checkpoint/orthotrauma-next/13j-verified
-git switch -c restore/orthotrauma-next-13j-verified FETCH_HEAD
+git fetch origin refs/heads/checkpoint/orthotrauma-next/14l-verified
+git switch -c restore/orthotrauma-next-14l-verified FETCH_HEAD
 ```
 
 ## Частина 1 · чергування (4), браузер (10), перевірки (12)
@@ -578,8 +591,12 @@ Lint для debug і release двічі позначив той самий ви�
 
 [Підсумковий звіт](internal160/README.md). На емуляторах Android 15 і 17 пройшли вісім автономних сценаріїв та чотири перевірки вікна сайту й тестової сторінки. Безпосередньо сайт завантажився на Android 15. На частину запитів Google відповідав перевіркою трафіку. Файл із GitHub ідентичний підписаному APK 160.
 
+## Частина 14 · Вбудований браузер і тестова версія 161 · 1 січня 2027
+
+[Знімки екрана, результати й APK](internal161/README.md). Сторінка drshlemko.com займає всю висоту екрана. Кнопки оновлення й повноекранного режиму розміщено поруч із перемикачем мови. Обидві панелі зникають під час гортання донизу й повертаються зі зміною напрямку. Перевірено меню самого сайту, панелі застосунку та збереження мови й обраного під час оновлення з версії 160 на Android 15 і 17.
+
 ## Решта роботи
 
 | Частина | Наступна дія | Що перевірити |
 | --- | --- | --- |
-| Перевірка на фізичному пристрої | Тестовий APK 160 | Дозволи, сповіщення на заблокованому екрані, віджет із TalkBack, реальні завантаження, робота з файлами й відновлення після браку пам’яті. [Перелік перевірок](../qa/ANDROID-STAGE-12.md) |
+| Перевірка на фізичному пристрої | Тестовий APK 161 | Дозволи, сповіщення на заблокованому екрані, віджет із TalkBack, реальні завантаження, робота з файлами й відновлення після браку пам’яті. [Перелік перевірок](../qa/ANDROID-STAGE-12.md) |
