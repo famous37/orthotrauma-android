@@ -253,9 +253,14 @@ def run():
              or find(n, "Протоколи й дози") is not None)
     snapshot("10-home-return-uk")
     # Exercise the main destinations with the system animator enabled.
+    click(find(frame(), "Браузер", attr="content-desc"))
+    nodes = wait_for("offline site", lambda ns: find(ns, "Спробувати знову") is not None, attempts=9)
+    assert find(nodes, "Продовжити перегляд", "Пошук на сайті або адреса", "Усі публікації") is None
+    snapshot("10a-browser")
+    click(find(nodes, "Назад", attr="content-desc"))
+    wait_for("home after site", lambda ns: find(ns, "Клінічна практика", "Протоколи й дози") is not None)
     bounds = []
     for label, title, name in [
-        ("Браузер", "Браузер", "10a-browser"),
         ("Обране", "Обране", "10b-saved"),
         ("Шкали й калькулятори", "Клінічні калькулятори", "10c-calculators")
     ]:
