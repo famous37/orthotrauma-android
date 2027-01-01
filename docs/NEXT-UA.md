@@ -2,7 +2,7 @@
 
 Робоча гілка `dev/orthotrauma-next`. Початкова ревізія `e24169319e1b5e65cbf3af6f963046ec1a067862` з `editorial/1.3-illustrated-guides` відповідає коду 158. Тег v1.3.0 містить попередній код 157. У main залишився код 1.0.3. Для продовження слід брати останню ревізію робочої гілки.
 
-Для внутрішнього тестування погоджено підписаний APK **OrthoTrauma Test 1.3.0-internal.29 (159)**. [Звіт і файл для встановлення](internal159/README.md). Стабільний випуск потребує окремого погодження. Google Play і GitHub Pages залишаються без змін.
+Для внутрішнього тестування погоджено підписаний APK **OrthoTrauma Test 1.3.0-internal.30 (160)**. [Звіт і файл для встановлення](internal160/README.md). Стабільний випуск потребує окремого погодження. Google Play і GitHub Pages залишаються без змін.
 
 Клінічний навіґатор (1) відкладено. Операційний асистент (2) і режим обмежених ресурсів (3) вилучено з плану. Не дублювати статті з вебсайту. Зберегти українську й англійську мови та автономну роботу основного довідника.
 
@@ -85,12 +85,22 @@
 | [12o-download](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12o-download) | Окремий тестовий випуск на GitHub |
 | [12p-evidence](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12p-evidence) | Знімки екрана з емуляторів |
 | [12q-verified](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12q-verified) | Підсумкова перевірка тестового APK |
+| [13a-site](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/13a-site) | Пряме відкриття drshlemko.com |
+| [13b-device](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/13b-device) | Перевірка вебсторінок і переходу 159 → 160 |
+| [13c-layout](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/13c-layout) | Панелі браузера та закріплені елементи |
+| [13d-fullscreen](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/13d-fullscreen) | Повноекранний режим і пошук книжок |
+| [13e-catalog](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/13e-catalog) | Пошук у каталозі й знімки з Android 15 |
+| [13f-sticky](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/13f-sticky) | Перевірка закріплених панелей |
+| [13g-systemui](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/13g-systemui) | Системна підказка Android 17 |
+| [13h-evidence](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/13h-evidence) | Відтворювані перевірки розташування |
+| [13i-download](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/13i-download) | Тестова версія 160 |
+| [13j-verified](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/13j-verified) | Перевірений APK і знімки екрана |
 
-Для відновлення частини 12q-verified в окремій локальній гілці з чистого робочого каталогу виконати
+Для відновлення частини 13j-verified в окремій локальній гілці з чистого робочого каталогу виконати
 
 ```sh
-git fetch origin refs/heads/checkpoint/orthotrauma-next/12q-verified
-git switch -c restore/orthotrauma-next-12q-verified FETCH_HEAD
+git fetch origin refs/heads/checkpoint/orthotrauma-next/13j-verified
+git switch -c restore/orthotrauma-next-13j-verified FETCH_HEAD
 ```
 
 ## Частина 1 · чергування (4), браузер (10), перевірки (12)
@@ -528,8 +538,48 @@ Lint для debug і release двічі позначив той самий ви�
 
 [Звіт і пряме завантаження](internal159/README.md). Успішні всі вісім основних сценаріїв Android 15 і 17 та п’ять окремих перевірок сумісности. На Android 10 і 11 зі старим WebView 74 або 83 редактор попереджає про недоступність, з оновленим WebView 124 на образах AOSP він відкривається. На Android 17 перевірено WebView 145. Прямі покликання на APK та його контрольну суму перевірено незалежним завантаженням.
 
+## Частина 13a-site · Пряме відкриття drshlemko.com · 1 січня 2027
+
+Кнопка браузера одразу відкриває https://www.drshlemko.com/. Вилучено каталог перед сайтом, лічильник, перемикач вкладок і команду відкриття в новій вкладці. У меню залишилися історія, пошук та інструменти сторінки. Панелі розташовано поза видимою ділянкою WebView. У повноекранному режимі повертайтеся системним жестом «Назад». [Підписаний тестовий варіянт 160](https://github.com/famous37/orthotrauma-android/actions/runs/53162390129).
+
+## Частина 13b-device · Перевірка вебсторінок і переходу 159 → 160 · 1 січня 2027
+
+До випробувань додано [сценарій для сайту](../qa/site160.py) з вимірюванням меж WebView, перевірку повідомлення без мережі та оновлення зі збереженням мови й обраної статті. Усі 248 модульних тестів пройшли, Lint не знайшов зауважень у debug та release. Підписаний пакет звірено з вихідними ресурсами.
+
+## Частина 13c-layout · Панелі браузера та закріплені елементи · 1 січня 2027
+
+На емуляторах GitHub перехід до сайту спричинив перевірку трафіку Google. Окремо перевіряємо межі підписаного застосунку та розташування закріплених елементів на тестовій сторінці в тимчасовому налагоджувальному варіянті. Код сторінки не входить до підписаного APK.
+
+## Частина 13d-fullscreen · Повноекранний режим і пошук книжок · 1 січня 2027
+
+На Android 15 відкрито сторінку drshlemko.com і медичну бібліотеку, збережено знімки. До повторної перевірки додано обробку системної підказки Android, яка з’являється під час першого переходу на весь екран. Пошук українського каталогу окремо перевірено в Chromium за чотирьох розмірів вікна.
+
+## Частина 13e-catalog · Пошук у каталозі й знімки з Android 15 · 1 січня 2027
+
+Збережено знімки із завантаженого сайту на Android 15. На локальній копії українського каталогу поле пошуку приймало введення за ширини 320, 390, 411 та 760 CSS-пікселів. У портретному положенні відтворено прокручування до ділянки перед блоком «Від перекладача».
+
+## Частина 13f-sticky · Перевірка закріплених панелей · 1 січня 2027
+
+Сценарій qa/sticky160.py порівнює знімки Android до й після прокручування сторінки в налагоджувальному варіянті. Перевірено однакові межі вікна, кольори обох панелей і зміну вмісту між ними.
+
+## Частина 13g-systemui · Системна підказка Android 17 · 1 січня 2027
+
+Сценарій розпізнає системне сповіщення про перший запуск повноекранного режиму за назвою, пакетом і кнопкою для Android 15 і 17. Підписаний APK не змінено.
+
+## Частина 13h-evidence · Відтворювані перевірки розташування · 1 січня 2027
+
+Збережено PNG та XML для Android 15 і 17. Скрипт qa/sticky160.py підтверджує межі вікна й зміну вмісту між закріпленими елементами.
+
+## Частина 13i-download · Тестова версія 160 · 1 січня 2027
+
+[Випуск 1.3.0-internal.30](https://github.com/famous37/orthotrauma-android/releases/tag/test-1.3.0-internal.30). Перед публікацією перевірено вісім автономних сценаріїв і два випробування меж вебсторінки та повноекранного режиму. Стабільний пакет має окремий ідентифікатор.
+
+## Частина 13j-verified · Перевірений APK і знімки екрана · 1 січня 2027
+
+[Підсумковий звіт](internal160/README.md). На емуляторах Android 15 і 17 пройшли вісім автономних сценаріїв та чотири перевірки вікна сайту й тестової сторінки. Безпосередньо сайт завантажився на Android 15. На частину запитів Google відповідав перевіркою трафіку. Файл із GitHub ідентичний підписаному APK 160.
+
 ## Решта роботи
 
 | Частина | Наступна дія | Що перевірити |
 | --- | --- | --- |
-| Перевірка на фізичному пристрої | Тестовий APK 159 | Дозволи, сповіщення на заблокованому екрані, віджет із TalkBack, реальні завантаження, робота з файлами й відновлення після браку пам’яті. [Перелік перевірок](../qa/ANDROID-STAGE-12.md) |
+| Перевірка на фізичному пристрої | Тестовий APK 160 | Дозволи, сповіщення на заблокованому екрані, віджет із TalkBack, реальні завантаження, робота з файлами й відновлення після браку пам’яті. [Перелік перевірок](../qa/ANDROID-STAGE-12.md) |
