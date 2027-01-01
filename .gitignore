@@ -11,3 +11,4 @@ local.properties
 /review/
 /web/__pycache__/
 /web/OrthoTrauma-*-offline.html
+/.kotlin/

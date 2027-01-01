@@ -75,12 +75,13 @@
 | [12e-compat](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12e-compat) | Редактор нотаток на Android 10 |
 | [12f-widget](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12f-widget) | Двомовний віджет і доступність |
 | [12g-packs](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12g-packs) | Відновлення налаштувань словника |
+| [12h-gradle](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12h-gradle) | Повна перевірка Gradle без пакування |
 
-Для відновлення частини 12g-packs в окремій локальній гілці з чистого робочого каталогу виконати
+Для відновлення частини 12h-gradle в окремій локальній гілці з чистого робочого каталогу виконати
 
 ```sh
-git fetch origin refs/heads/checkpoint/orthotrauma-next/12g-packs
-git switch -c restore/orthotrauma-next-12g-packs FETCH_HEAD
+git fetch origin refs/heads/checkpoint/orthotrauma-next/12h-gradle
+git switch -c restore/orthotrauma-next-12h-gradle FETCH_HEAD
 ```
 
 ## Частина 1 · чергування (4), браузер (10), перевірки (12)
@@ -478,9 +479,12 @@ Lint для debug і release двічі позначив той самий ви�
 
 Увімкнення й оновлення словника записує його версію, вимкнення вилучає ключ. Після невдалого запису відновлюється попереднє значення у пам’яті. Для цього збережено перевірку результату commit(). [Вісім перевірок](../qa/pack_storage12.py) охоплюють успішний і невдалий запис за трьох початкових станів, застарілу зміну та відмову читання даних. Вони виконують функцію changePack на JVM із модельованим сховищем. Запускати за допомогою `python -B qa/pack_storage12.py` з тим самим KOTLIN_COMPILER_DIR, що й для jvm12.py.
 
+## Частина 12h-gradle · Повна перевірка Gradle без пакування · 1 січня 2027
+
+[Підсумки та відтворення](../qa/ANDROID-STAGE-12.md) · [Звірка результатів](../qa/gradle12.py). Остання зміна застосунку — 793b7ee. Gradle завершив перевірку успішно. Усі 248 тестів із 44 класів пройшли без пропусків. У звітах Lint для debug і release немає зауважень. Звірено обидва зведені маніфести. Інсталяційних пакетів не створено. Залишилися тільки перевірки, що потребують встановлення застосунку.
+
 ## Решта роботи
 
 | Частина | Наступна дія | Що перевірити |
 | --- | --- | --- |
-| 12 · Gradle | Перевірити модульні тести, Android Lint і зведені маніфести обох типів збірки. | [Команди й критерії](../qa/ANDROID-STAGE-12.md). |
-| 12б | Збірку відкладено за вказівкою автора. | Після дозволу на пакування перевірити чисте встановлення, оновлення, дозволи, автономну роботу, навантаження та реґресії на Android. |
+| Перевірка на пристрої | Збірку відкладено за вказівкою автора. | Після дозволу на пакування перевірити чисте встановлення, оновлення, дозволи, автономну роботу, навантаження та реґресії на Android. |
