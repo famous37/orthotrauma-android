@@ -28,11 +28,14 @@ def check(browser, html, css, w, h, locale):
     page.add_init_script(script(111, 106))
     page.goto(URL, wait_until="domcontentloaded")
     page.locator("#vsACS #toc").wait_for()
-    page.evaluate("scrollTo({top:3000,behavior:'instant'})")
+    # Reproduce the transition between sections 05 and 06 in the report.
+    page.locator("#vsACS #thigh").evaluate("""el => {
+        scrollTo({top: scrollY + el.getBoundingClientRect().top - innerHeight * .6, behavior:'instant'});
+    }""")
     page.wait_for_timeout(500)
     initial = page.evaluate("scrollY")
     assert initial > 2000
-    for top, bottom in [(111, 106), (47, 24), (111, 106), (32, 24), (111, 106)]:
+    for top, bottom in [(111, 106), (0, 24), (111, 106), (0, 24), (111, 106)]:
         page.evaluate(script(top, bottom))
         page.wait_for_timeout(400)
         state = page.evaluate("""() => {
@@ -46,6 +49,10 @@ def check(browser, html, css, w, h, locale):
                     getComputedStyle(dock).boxShadow,visible,scrollY,
                     root.querySelectorAll('#ortho-native-safe-area').length];
         }""")
+        if top == 0:
+            assert page.locator("#vsACS #toc").input_value() == "leg"
+            if len(sys.argv) > 4:
+                page.screenshot(path=str(Path(sys.argv[4]) / f"leg-{w}.png"))
         assert state == [top, bottom + 8, "none", True, initial, 1], (w, h, top, state)
     print("PASS", locale, w, h, "sticky menu, dock, touch targets and scroll position", flush=True)
     page.close()
