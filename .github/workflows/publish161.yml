@@ -1,0 +1,71 @@
+name: Publish tested internal.31 APK
+on:
+  push:
+    branches: ['dev/orthotrauma-next']
+    paths: ['.github/workflows/publish161.yml']
+permissions:
+  contents: read
+jobs:
+  prerelease:
+    if: github.repository == 'famous37/orthotrauma-android' && contains(github.event.head_commit.message, '[internal-161]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          github-token: ${{ github.token }}
+          run-id: 53170020747
+          name: OrthoTrauma-1.3.0-internal.31-signed-APK
+          path: candidate
+      - name: Publish a separate prerelease, leaving stable assets untouched
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SOURCE: d7fbd80cfa0024f4368131f5309232e0656a1f5c
+          TAG: test-1.3.0-internal.31
+        run: |
+          set -euo pipefail
+          apk=OrthoTrauma-1.3.0-internal.31.apk
+          repo="repos/$GH_REPO"
+          gh api "$repo/actions/jobs/164646794263" | jq -e --arg sha "$SOURCE" '.head_sha == $sha and .run_id == 53169075738 and .conclusion == "success"'
+          gh api "$repo/actions/runs/53170020747" | jq -e --arg sha "ca27f305b54d8f970c6392677e8e6ce8ce26b19d" '.head_sha == $sha and .conclusion == "success"'
+          for job in 164649764526 164649764739 164649764754 164649832350 164649832398 164649832411 164649832437; do
+            gh api "$repo/actions/jobs/$job" | jq -e '.conclusion == "success"'
+          done
+          gh api "$repo/git/matching-refs/tags/$TAG" | jq -e --arg ref "refs/tags/$TAG" 'all(.[]; .ref != $ref)'
+          cd candidate
+          echo "0f50965114ffcfe363de8365ae9061dee2e458fc5bb81d77d573318bcfd8475e  $apk" | sha256sum -c -
+          sha256sum -c SHA256SUMS.txt
+          test "$(wc -l < SHA256SUMS.txt)" = 1
+          sha256sum "$apk" | cmp - SHA256SUMS.txt
+          tools="$ANDROID_HOME/build-tools/36.0.0"
+          "$tools/apksigner" verify --print-certs "$apk" > signed.txt
+          grep -Fqi 'certificate SHA-256 digest: 5de203fe3edd88344108d5889698418a588648f87bb8379c301f4c29619b4c6e' signed.txt
+          "$tools/aapt" dump badging "$apk" > info.txt
+          grep -Fq "name='com.drshlemko.orthotrauma.internal' versionCode='161' versionName='1.3.0-internal.31'" info.txt
+          gh api "$repo/releases/latest" --jq '[.id, .tag_name, (.assets[] | [.id, .name, .digest, .size])] | @json' > before.txt
+          cat > notes.md <<'NOTES'
+          **OrthoTrauma Test · Android · UA / EN**
+
+          Сторінка drshlemko.com займає весь екран. Під час гортання донизу обидві панелі плавно зникають, а під час гортання вгору повертаються. Оновлення й повноекранний режим доступні поруч із перемикачем мови. Щоб вийти з повноекранного режиму, скористайтеся системною дією «Назад».
+
+          Для оновлення відкрийте APK поверх OrthoTrauma Test 160. Мова й обрані статті збережуться. Стабільна версія встановлюється окремо.
+
+          The page fills the screen behind translucent controls. Scroll down to hide both bars and up to bring them back. Reload and Full screen sit beside the language switch. Use Android Back to leave full screen.
+
+          Install over OrthoTrauma Test 160 to keep your data. The stable app stays separate. Android 8.0 or newer. The note editor requires an up-to-date Android System WebView.
+
+          - `com.drshlemko.orthotrauma.internal` · 161
+          - [Signed APK and Android upgrade checks](https://github.com/famous37/orthotrauma-android/actions/runs/53170020747)
+          - [Browser controls and screen checks](https://github.com/famous37/orthotrauma-android/blob/dev/orthotrauma-next/docs/internal161/README.md)
+          NOTES
+          gh release create "$TAG" --repo "$GH_REPO" "$apk" SHA256SUMS.txt --prerelease --latest=false --target "$SOURCE" --title 'OrthoTrauma Test 1.3.0-internal.31 (161)' --notes-file notes.md
+          gh api "$repo/git/ref/tags/$TAG" | jq -e --arg sha "$SOURCE" '.object.sha == $sha'
+          gh api "$repo/releases/tags/$TAG" | jq -e '.prerelease and (.draft | not)'
+          gh api "$repo/releases/latest" --jq '[.id, .tag_name, (.assets[] | [.id, .name, .digest, .size])] | @json' | cmp - before.txt
+          gh release download "$TAG" --repo "$GH_REPO" -p "$apk" -D downloaded
+          cmp "$apk" "downloaded/$apk"
+          sha256sum "$apk"
