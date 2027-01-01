@@ -1,0 +1,67 @@
+name: Publish OrthoTrauma 1.4.0
+on:
+  push:
+    branches: [dev/orthotrauma-next]
+    paths: ['.github/workflows/publish165.yml']
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.repository == 'famous37/orthotrauma-android' && contains(github.event.head_commit.message, '[release-165]')
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          github-token: ${{ github.token }}
+          run-id: 53176789674
+          name: Android-165
+          path: candidate
+      - uses: actions/download-artifact@v8
+        with:
+          github-token: ${{ github.token }}
+          run-id: 53176789674
+          pattern: stable-*
+          path: shots
+      - name: Verify, package and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SOURCE: a6d93898876d7ff0b78513202290c12fe5efe348
+        run: |
+          set -euo pipefail
+          repo="repos/$GH_REPO"
+          for job in 164671144364 164671144621 164674008247 164674008285 164674008296 164674008383 164676428371; do
+            gh api "$repo/actions/jobs/$job" | jq -e '.conclusion == "success"'
+          done
+          gh api "$repo/actions/runs/53176789674" | jq -e --arg sha "$SOURCE" '.head_sha == $sha'
+          gh api "$repo/compare/$SOURCE...$GITHUB_SHA" | jq -e '(.status == "ahead") and (.files | length < 300) and all(.files[]; (.filename|startswith("app/")|not))'
+          gh api "$repo/releases/latest" --jq .tag_name | grep -Fx v1.3.0
+          gh api "$repo/git/matching-refs/tags/v1.4.0" | jq -e 'length == 0'
+          (cd candidate; sha256sum -c SHA256SUMS.txt)
+          mkdir dist
+          cp candidate/*.apk dist/OrthoTrauma-165.apk
+          cp candidate/*.aab dist/OrthoTrauma-Play-165.aab
+          echo 'e7523c765e123de3bd2ff0f9cbd0a045293fa2c98a1ff12fb5b72d9909afedf8  dist/OrthoTrauma-165.apk' | sha256sum -c -
+          echo '20dc43ad4b6f2ffb93614004b7cc28c740559f9bfdc9d51da6f61a5440acf829  dist/OrthoTrauma-Play-165.aab' | sha256sum -c -
+          cp -r release/1.4.0 play
+          for lang in uk en; do
+            if [[ $lang == uk ]]; then locale=uk-UA; else locale=en-US; fi
+            out=play/listing/$locale/phoneScreenshots
+            mkdir -p "$out"
+            find shots/stable-$lang -name '*.png' ! -name '07-trauma.png' -type f -exec cp {} "$out/" \;
+            test "$(ls "$out"/*.png | wc -l)" = 7
+          done
+          sha256sum -c play/screens.sha256
+          cp dist/*.aab play/
+          (cd play; zip -qr ../dist/OrthoTrauma-Play-165.zip .; zip -q ../dist/OrthoTrauma-Play-screenshots.zip listing/*/phoneScreenshots/*.png)
+          (cd dist; zip -q OrthoTrauma-165.zip *.apk; sha256sum *.apk *.aab *.zip > SHA256SUMS.txt)
+          gh release create v1.4.0 dist/* --latest --target "$GITHUB_SHA" --title 'OrthoTrauma 1.4.0' --notes-file release/1.4.0/release.md
+          gh api "$repo/releases/latest" | jq -e '.tag_name=="v1.4.0" and (.prerelease|not) and (.draft|not) and (.assets|length==6)'
+          gh release download v1.4.0 -D downloaded
+          (cd downloaded; sha256sum -c ../dist/SHA256SUMS.txt)
