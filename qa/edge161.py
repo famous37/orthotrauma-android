@@ -39,6 +39,11 @@ def capture(name, shown=True, full=False):
         assert all(a[2] <= b[0] for a, b in zip(row, row[1:])), row
         assert max(r[1] for r in row) < min(r[3] for r in row) < window[3] / 4, row
         assert ui.rect(native(ns, "Browser"))[1] > .75*window[3]
+    if os.environ.get("CANDIDATE") == "163":
+        # Keep the status bar state with the screenshots, without unrelated window data.
+        status = ui.shell("dumpsys", "window")
+        rows = [line.strip() for line in status.splitlines() if "statusBars" in line and "visible" in line.lower()]
+        (ui.OUTPUT / (name + "-status.txt")).write_text("\n".join(rows))
     ui.snapshot(name)
     print("PASS", name, "WebView", box, "native controls", "visible" if shown else "hidden")
     return ns
@@ -107,6 +112,11 @@ def fixture_test(ns):
     else:
         assert ui.find(hidden, "Chapter 1") is None
         assert ui.find(hidden, *[f"Chapter {n}" for n in range(4, 37)]) is not None
+    if os.environ.get("CANDIDATE") == "163":
+        # The fixture's sticky menu has 10 CSS px of internal padding at 2.7x.
+        y = ui.rect(ui.find(hidden, "Search books"))[1]
+        assert abs(y - 27) <= 4, ("Expected menu at the viewport origin", y)
+        print("PASS sticky menu at the top, first control y", y)
     assert ui.find(hidden, "Sections") is not None and ui.find(hidden, "Chart") is not None
     scroll(hidden, .77, .24)
     reading = capture("reading", shown=False)

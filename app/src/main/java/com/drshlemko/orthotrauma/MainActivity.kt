@@ -323,12 +323,15 @@ private val sections=listOf(
  // The same WebView callbacks survive entering and leaving immersive mode.
  var dockVisible by remember(page, activeTool) { mutableStateOf(true) }
  val canCollapse = !access.fixedPanels && readingLayout
- val barMode = barMode(immersive, canCollapse, dockVisible, moreMenu || findInPage)
  // A directory must never depend on the last frame of a disposed reader animation.
  // Keep this state independent of page-scoped bar and gesture state.
  val pinnedBars: State<Float> = remember { mutableFloatStateOf(1f) }
  val showWebControls = !immersive && (access.fixedPanels || dockVisible || moreMenu ||
      findInPage || editAddress || showGestures || externalLink != null || browserError != null)
+ // Reading hides only Android's status row. Keep navigation gestures and a
+ // stable viewport. Menus, pinned controls and the reverse swipe restore it.
+ val barMode = if (webPage) barMode(immersive, true, showWebControls, false)
+               else barMode(immersive, canCollapse, dockVisible, moreMenu || findInPage)
  val bars: State<Float> = if (webPage) {
   key(page) { rememberBarPosition(showWebControls) }
  } else if (canCollapse && !immersive) {
@@ -856,7 +859,7 @@ private val sections=listOf(
    val top = if(immersive) cutout.calculateTopPadding() else statusHeight + OrthoUi.HeaderHeight
    val bottom = if(immersive) cutout.calculateBottomPadding() else navigation + OrthoUi.DockClearance
    val clearance = BrowserClearance(top.value, bottom.value,
-       if(showWebControls || immersive) top.value else statusHeight.value,
+       if(barMode == BarMode.READING) 0f else top.value,
        if(showWebControls || immersive) bottom.value else navigation.value)
    // Third-party pages keep a native safe viewport. Never inject site CSS into them.
    val viewport = if(ownSite) Modifier else Modifier.padding(top=top, bottom=bottom)
