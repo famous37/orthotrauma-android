@@ -3,6 +3,7 @@ package com.drshlemko.orthotrauma
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
+import androidx.core.net.toUri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -56,7 +57,7 @@ internal fun ReportError(lang: String, article: LibraryItem? = null) {
             // The article is from the bundled library. No current URL, case, search or attachments.
             val slug = article?.key?.takeIf { it.matches(Regex("article:[a-z0-9-]+")) }?.removePrefix("article:")
             val subject = "OrthoTrauma · " + (if (uk) "Помилка" else "Issue") + (slug?.let { " · $it" } ?: "")
-            val draft = Uri.parse("mailto:$feedbackAddress?subject=" + Uri.encode(subject))
+            val draft = ("mailto:$feedbackAddress?subject=" + Uri.encode(subject)).toUri()
             unavailable = try {
                 context.startActivity(Intent(Intent.ACTION_SENDTO, draft))
                 false

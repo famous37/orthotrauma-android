@@ -1,6 +1,7 @@
 package com.drshlemko.orthotrauma
 
 import android.content.Context
+import androidx.core.content.edit
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
@@ -490,7 +491,7 @@ private fun changePack(context: Context, pack: DictionaryPack): ConnectionData? 
     val next = if (pack.active) null else spec.stamp
     if (!prefs.edit().putString(spec.id, next).commit()) {
         // A failed disk write may already have replaced the in-memory value.
-        prefs.edit().putString(spec.id, pack.stamp).apply()
+        prefs.edit { putString(spec.id, pack.stamp) }
         error("Pack preference unavailable")
     }
     loadConnections(context)

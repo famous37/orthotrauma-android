@@ -6,7 +6,6 @@ import android.content.ClipboardManager
 import android.content.ContentResolver
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import android.os.Build
 import android.os.PersistableBundle
 import android.view.View
@@ -29,6 +28,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.net.toUri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelStoreOwner
@@ -283,7 +283,7 @@ internal fun NoteScreen(lang: String, palette: String, fontPercent: Int, exit: (
                 view.isSaveEnabled = false
                 view.isSaveFromParentEnabled = false
                 view.importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS
-                if (Build.VERSION.SDK_INT >= 29) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                     view.importantForContentCapture = View.IMPORTANT_FOR_CONTENT_CAPTURE_NO_EXCLUDE_DESCENDANTS
                 }
                 CookieManager.getInstance().setAcceptThirdPartyCookies(view, false)
@@ -305,7 +305,7 @@ internal fun NoteScreen(lang: String, palette: String, fontPercent: Int, exit: (
                                 if (!ready) failed = true
                                 else {
                                     transfer.drafts.read(token)?.let { snapshot ->
-                                        view.postWebMessage(WebMessage(snapshot), Uri.parse(NoteExport.ORIGIN))
+                                        view.postWebMessage(WebMessage(snapshot), NoteExport.ORIGIN.toUri())
                                     }
                                     view.visibility = View.VISIBLE
                                 }
