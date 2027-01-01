@@ -74,12 +74,13 @@
 | [12d-browser](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12d-browser) | Пошук на сторінці й жести WebView |
 | [12e-compat](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12e-compat) | Редактор нотаток на Android 10 |
 | [12f-widget](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12f-widget) | Двомовний віджет і доступність |
+| [12g-packs](https://github.com/famous37/orthotrauma-android/tree/checkpoint/orthotrauma-next/12g-packs) | Відновлення налаштувань словника |
 
-Для відновлення частини 12f-widget в окремій локальній гілці з чистого робочого каталогу виконати
+Для відновлення частини 12g-packs в окремій локальній гілці з чистого робочого каталогу виконати
 
 ```sh
-git fetch origin refs/heads/checkpoint/orthotrauma-next/12f-widget
-git switch -c restore/orthotrauma-next-12f-widget FETCH_HEAD
+git fetch origin refs/heads/checkpoint/orthotrauma-next/12g-packs
+git switch -c restore/orthotrauma-next-12g-packs FETCH_HEAD
 ```
 
 ## Частина 1 · чергування (4), браузер (10), перевірки (12)
@@ -472,6 +473,10 @@ Lint для debug і release двічі позначив той самий ви�
 Загальні параметри віджета лишаються чинними від API 26. Для Android 12 та новіших окремо задано кількість клітинок і попередній перегляд. Зберігається один опис на кнопку, навіть коли підпис заховано. Піктограми позначено як декоративні. Вимкнено поділ ресурсів за мовами, щоб українські й англійські підписи були доступні без додаткового завантаження. Порядок швидких дій фіксований. Додаткові повідомлення про відкриття клінічних інструментів для ранжування не надсилаються, тому підказку ReportShortcutUsage вимкнено лише для функції публікації ярликів.
 
 Перевірено [чотири дії віджета й п’ять ярликів вебзастосунку](../qa/quick_widget.py). Після оновлення редактора й віджета 248 тестів у 44 класах пройшли без пропусків.
+
+## Частина 12g-packs · Відновлення налаштувань словника · 1 січня 2027
+
+Увімкнення й оновлення словника записує його версію, вимкнення вилучає ключ. Після невдалого запису відновлюється попереднє значення у пам’яті. Для цього збережено перевірку результату commit(). [Вісім перевірок](../qa/pack_storage12.py) охоплюють успішний і невдалий запис за трьох початкових станів, застарілу зміну та відмову читання даних. Вони виконують функцію changePack на JVM із модельованим сховищем. Запускати за допомогою `python -B qa/pack_storage12.py` з тим самим KOTLIN_COMPILER_DIR, що й для jvm12.py.
 
 ## Решта роботи
 

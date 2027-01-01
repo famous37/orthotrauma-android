@@ -488,8 +488,12 @@ private fun changePack(context: Context, pack: DictionaryPack): ConnectionData? 
     val spec = pack.spec
     require(prefs.getString(spec.id, null) == pack.stamp)
     if (!pack.active) context.readTerms(spec, pack.name)
-    val next = if (pack.active) null else spec.stamp
-    if (!prefs.edit().putString(spec.id, next).commit()) {
+    // The KTX edit block discards commit's Boolean result. We need it for rollback.
+    val saved = prefs.edit().run {
+        if (pack.active) remove(spec.id) else putString(spec.id, spec.stamp)
+        commit()
+    }
+    if (!saved) {
         // A failed disk write may already have replaced the in-memory value.
         prefs.edit { putString(spec.id, pack.stamp) }
         error("Pack preference unavailable")
