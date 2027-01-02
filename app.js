@@ -2036,6 +2036,7 @@ function publicationURL(){
  return url.href;
 }
 function webReader(m){
+ showSitePanels(fixedPanels||!navigator.onLine);
  const title=t('Браузер','Browser');
  const target=publicationURL();
  const open=link(t('Відкрити окремо','Open separately'),target,'button');
@@ -2065,6 +2066,42 @@ function webActions(options){
  options.prepend(switchPage,external,directory);
 }
 const expandView=$('expand-view'), reloadSite=$('reload-site'),leaveView=$('leave-view');
+// Cross-origin article scroll events do not bubble out of the frame.
+// Toggle the surrounding UI without replacing the frame or its history.
+const siteGrip=button(null,()=>{
+ if(document.body.classList.contains('wide-view')){endView();showSitePanels(true);return;}
+ showSitePanels(document.body.classList.contains('site-reading'));
+});
+siteGrip.id='site-grip';
+siteGrip.setAttribute('aria-controls','nav');
+document.body.append(siteGrip);
+function showSitePanels(visible){
+ if(!visible)closeActions();
+ document.body.classList.toggle('site-reading',!visible);
+ const label=visible?t('Сховати панелі','Hide controls'):t('Показати панелі OrthoTrauma','Show OrthoTrauma controls');
+ siteGrip.title=label;
+ siteGrip.setAttribute('aria-label',label);
+ siteGrip.setAttribute('aria-expanded',String(visible));
+ siteGrip.replaceChildren(image(visible!==leftHand?'ic_forward':'ic_back'));
+}
+let gripDrag;
+siteGrip.onpointerdown=e=>{
+ if(!e.isPrimary)return;
+ siteGrip.setPointerCapture(e.pointerId);
+ gripDrag={y:e.clientY,moved:false};
+};
+siteGrip.onpointermove=e=>{
+ if(!gripDrag||!siteGrip.hasPointerCapture(e.pointerId))return;
+ if(Math.abs(e.clientY-gripDrag.y)>5)gripDrag.moved=true;
+ if(gripDrag.moved)siteGrip.style.top=Math.max(8,Math.min(92,100*e.clientY/innerHeight))+'%';
+};
+siteGrip.addEventListener('click',e=>{
+ if(e.detail&&gripDrag?.moved)e.stopImmediatePropagation();
+ gripDrag=null;
+},true);
+window.addEventListener('blur',()=>setTimeout(()=>{
+ if(!fixedPanels&&document.activeElement===$('publications')&&$('publications')&&!document.body.classList.contains('wide-view'))showSitePanels(false);
+},0));
 function syncView(){
  const active=document.body.classList.contains('wide-view');
  const label=active?t('Вийти з повноекранного режиму','Exit full screen'):t('На весь екран','Full screen');
@@ -2077,6 +2114,8 @@ function syncView(){
  leaveView.setAttribute('aria-label',label);
  const web=$('main').dataset.view==='browser';
  document.body.classList.toggle('site-open',web);
+ expandView.hidden=!web;
+ if(!web)document.body.classList.remove('site-reading');
  reloadSite.hidden=!web;
  reloadSite.title=t('Оновити сторінку','Reload page');
  reloadSite.setAttribute('aria-label',reloadSite.title);
@@ -2091,6 +2130,7 @@ async function toggleView(){
  closeActions();
  if(document.body.classList.contains('wide-view'))return endView();
  document.body.classList.add('wide-view');
+ if(document.body.classList.contains('site-open'))showSitePanels(false);
  syncView();
  try{
   if(!document.fullscreenEnabled)throw Error('Windowed mode');
@@ -2138,6 +2178,7 @@ function actions(){
  if(location.hash==='#settings')options.replaceChildren(change);
  else options.replaceChildren(change,settingsLink);
  if($('main').dataset.view==='browser')webActions(options);
+ else options.prepend(append(button(null,toggleView),image(document.body.classList.contains('wide-view')?'ic_exit_fullscreen':'ic_fullscreen'),expandView.title));
 }
 $('actions').onclick=()=>{
  if(!$('options').hidden)return closeActions();
@@ -2171,6 +2212,7 @@ function nav(page){
   if(active)a.setAttribute('aria-current','page');
   a.onclick=()=>{
    if(location.hash==='#'+id || (!location.hash&&id==='home')){
+    if(id==='browser'&&$('publications'))showSitePanels(false);
     if(id==='home'&&queries.home){queries.home='';render()}
     window.scrollTo(0,0);
    }
@@ -3155,7 +3197,7 @@ function render(){
  const page=route==='browser/library'?'browser':route.startsWith('radiology/')?'radiology':route.startsWith('procedure/')?'procedure':route.startsWith('meds/')?'meds':route.startsWith('atlas/')?'atlas':route.startsWith('calc/')?'calculators':route.startsWith('article/')?'library':route;
  m.dataset.view=route.startsWith('article/')?'reader':route.startsWith('calc/')?'tool':route.startsWith('atlas/')?'classification':page;
  if(page!=='saved'&&page!=='settings')removedBookmark=null;
- resetDock(['home','library','connections','website','reader','tool','settings','saved','calculators','atlas','duty','exam'].includes(m.dataset.view)||rxDetail(location.hash));
+ resetDock(['reader','tool'].includes(m.dataset.view)||rxDetail(location.hash));
  syncView();
  nav(['connections','website'].includes(page)?'browser':fromDuty||['radiology','procedure','atlas','duty','exam','library','learning'].includes(page)?'home':page);
  document.querySelector('.skip').textContent=t('До вмісту','Skip to content');
