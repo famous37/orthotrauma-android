@@ -1236,6 +1236,62 @@ dialog.voice-dialog{color:var(--text);background:var(--surface);width:min(26rem,
  .brand{padding-right:10px;font-size:15px;gap:5px}
 }
 
+/* Keep the native panel shade outside the site viewport. */
+@media screen {
+ html{--pane-opacity:66%;--pane-blur:18px;--pane-glow:#ffffff9e;--pane-cast:#17365118;--pane-tint:#fff}
+ html:is([data-theme=dark],[data-theme=amoled]){--pane-glow:#d6faff26;--pane-cast:#0004;--pane-tint:#162935}
+ html[data-theme=amoled]{--pane-tint:#0a1219}
+ body:not(.site-open)::before,body:not(.site-open)::after{
+  content:"";mask-image:none;-webkit-mask-image:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+  background:linear-gradient(var(--inward),color-mix(in srgb,var(--edge) 78%,transparent),
+   color-mix(in srgb,var(--mist) 58%,transparent),color-mix(in srgb,var(--bg) 28%,transparent),transparent)
+ }
+ body:not(.site-open)::after{
+  background:linear-gradient(to top,color-mix(in srgb,var(--edge) 34%,transparent),
+   color-mix(in srgb,var(--mist) 24%,transparent),color-mix(in srgb,var(--bg) 12%,transparent),transparent)
+ }
+ body>header .brand,body>header .actions,body>#nav,body .reader-tools,body .score-tools,body .rx .rx-compact{
+  background:linear-gradient(145deg,var(--gleam),transparent 44%,var(--glint)),color-mix(in srgb,var(--pane-tint) var(--pane-opacity),transparent);
+  backdrop-filter:blur(var(--pane-blur)) saturate(145%);-webkit-backdrop-filter:blur(var(--pane-blur)) saturate(145%);
+  border:1px solid var(--rim);
+  box-shadow:inset 0 1px var(--pane-glow),0 3px 12px var(--pane-cast);
+ }
+ body>header .brand{font-weight:700;letter-spacing:-.028em}
+ body>header .brand img{width:36px;height:36px}
+ body>#nav{bottom:calc(10px + var(--safe-bottom));width:min(324px, max(68%,264px),calc(100% - 24px - var(--safe-left) - var(--safe-right)))}
+ body>#nav a[aria-current=page]{background:color-mix(in srgb,var(--highlight) 90%,transparent)}
+ body>#nav a .glyph{width:25px;height:25px}
+ body>#nav,body>header{transition:opacity .19s ease,transform .26s cubic-bezier(.2,.75,.25,1)}
+ body>#nav a:active,.actions>button:active,.home-group .row:active{background:var(--highlight)}
+ body .home-group .row{min-height:68px;padding-block:10px}
+ body .home-group .row strong{font-size:1rem;line-height:1.32;font-weight:650}
+ body .home-group .row small{line-height:1.36}
+ body .home-group .row+.row::before{left:12px;right:12px}
+ body .settings-card{border-radius:20px}
+ body .theme-choices label{border-color:var(--card-edge)}
+ body .theme-choices label:has(:checked){border-color:var(--accent)}
+ .panel-level{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;margin-top:16px;border-top:1px solid var(--card-edge);padding-top:14px}
+ .panel-level label,.panel-level output{color:var(--accent);font-weight:650}
+ .panel-level input{grid-column:1/-1;accent-color:var(--accent);margin:0;padding:0;width:100%;height:42px;cursor:pointer}
+ body .quick-switch input[type=checkbox]{width:52px;min-width:52px;height:32px;border-width:2px;padding:4px}
+ body .quick-switch input::before{width:16px;height:16px;margin:2px}
+ body .quick-switch input:checked::before{width:24px;height:24px;margin:-2px;transform:translateX(20px)}
+ body .quick-switch input:disabled{cursor:default}
+}
+/* A tall phone sometimes receives the 980px desktop layout in an in-app browser. */
+@media screen and (pointer:coarse) and (min-width:900px) and (max-width:1050px) and (max-aspect-ratio:3/5){
+ html{zoom:2}
+ body>header{padding-inline:var(--left) var(--right)}
+ body #options{max-width:calc(50vw - var(--left) - var(--right));max-height:calc(50dvh - var(--bar-top) - 16px)}
+ body main .section-heading h1,body main[data-view=home] h1{font-size:1.45rem}
+}
+@media(prefers-reduced-motion:reduce){body>#nav,body>header{transition:none}}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){
+ body>header .brand,body>header .actions,body>#nav,body .reader-tools,body .score-tools,body .rx .rx-compact{
+  background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+ .panel-level{display:none}
+}
+
 /* Local Android reader and the browser share all medication styles. */
 .rx{max-width:760px;margin:0 auto;color:var(--text);overflow-wrap:anywhere;line-height:1.5;padding-bottom:14px;
  --rx-card:var(--radius,16px);--rx-field:var(--field-radius,14px);--rx-shadow:var(--shadow,0 1px 3px #102d4809)}
