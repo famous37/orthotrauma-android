@@ -11,7 +11,7 @@ self.addEventListener('install', event => {
  )).then(async () => {
   // 1.3 has no update UI. Activate only after the complete shell is cached.
   // Do not navigate existing tabs or discard any in-progress assessment.
-  if (await caches.has(prefix + 'f411bfd810d703a1') || await caches.has(prefix + 'ee4ba7038ffe49a0e11be154f1599117dd91fa3f')) {
+  if (await caches.has(prefix + 'f411bfd810d703a1-migration') || await caches.has(prefix + 'f411bfd810d703a1') || await caches.has(prefix + 'ee4ba7038ffe49a0e11be154f1599117dd91fa3f')) {
    await self.skipWaiting();
   }
  }));

@@ -32,7 +32,15 @@ function image(name){
  return e;
 }
 const media=matchMedia('(prefers-color-scheme: dark)');
+let transparency=get('panelTransparency',34);
+if(!Number.isFinite(transparency)||transparency<0||transparency>60)transparency=34;
+function panelFinish(){
+ const style=document.documentElement.style;
+ style.setProperty('--pane-opacity',(100-transparency)+'%');
+ style.setProperty('--pane-blur',transparency?'18px':'0px');
+}
 function appearance(){
+ panelFinish();
  const root=document.documentElement;
  const palette=theme==='system'?(media.matches?'dark':'light'):theme;
  root.dataset.theme=palette;
@@ -2957,8 +2965,20 @@ function settings(m){
   append(h('details'),h('summary',t('Зберігання даних','Data storage')),h('p',t('Налаштування й закладки зберігаються на пристрої. Браузер може кешувати застосунок, калькулятори та статті для роботи без мережі. Дані обчислень і порівняння RUST існують тільки в пам’яті відкритого модуля. Нейроваскулярні огляди зберігаються лише в пам’яті цієї вкладки до очищення або перезавантаження. Відповіді в атласі очищаються при виході з класифікації. Пошук на пристрої працює локально. Кнопка пошуку на drshlemko.com надсилає запит на сайт. Не вводьте ідентифікаційних даних пацієнтів. Зовнішні сайти мають власні політики.','Settings and bookmarks are stored on this device. The browser may cache the app, calculators and articles for offline use. Calculations and RUST comparisons stay in memory only while the tool is open. Neurovascular findings stay in memory in this tab until reset or reload. Atlas answers clear when you leave a classification. Local search runs on the device. Selecting Search drshlemko.com sends your query to the website. Do not enter patient identifiers. External sites have their own policies.'))),
   append(link(t('Політика конфіденційності Android','Android privacy policy'),repo+'/blob/v1.4.0/PRIVACY_POLICY.md','privacy-link'),image('ic_external')),
   changeLog(),errorReport(),clear);
+ const glass=h('input'),level=h('output'),caption=h('label',t('Прозорість панелей','Panel transparency'));
+ glass.id='panel-transparency';glass.type='range';glass.min=0;glass.max=60;glass.value=transparency;
+ caption.htmlFor=glass.id;level.setAttribute('for',glass.id);
+ function syncGlass(){
+  level.value=transparency+'%';glass.setAttribute('aria-valuetext',level.value);
+ }
+ syncGlass();
+ glass.onfocus=glass.onpointerdown=()=>resetDock(readingScroll);
+ glass.oninput=()=>{
+  resetDock(readingScroll);
+  transparency=Number(glass.value);put('panelTransparency',transparency);panelFinish();syncGlass();
+ };
  append(m,
-  append(card(),legend,choices),
+  append(card(),legend,choices,append(h('div',null,'panel-level'),caption,level,glass)),
   append(card(),append(h('h2'),t('Розмір тексту','Text size'),percent),scale,
    h('p',t('Оцінка стану пацієнта','Patient assessment'),'text-preview'),reset),quickSettings(),homeSettings(),about);
 }
@@ -2978,7 +2998,7 @@ function followScroll(){
  if(y<=40){
   travel=0;document.body.classList.remove('dock-away');return;
  }
- if(!delta||!$('options').hidden||document.querySelector('dialog[open]')||(window.visualViewport?.scale||1)>1)return;
+ if(!delta||document.activeElement?.matches('input:not([type=range],[type=checkbox],[type=radio]):focus,textarea:focus,select:focus')||!$('options').hidden||document.querySelector('dialog[open]')||(window.visualViewport?.scale||1)>1)return;
  if(delta*travel<0)travel=0;
  travel+=delta;
  if(travel>=32){
@@ -3135,7 +3155,7 @@ function render(){
  const page=route==='browser/library'?'browser':route.startsWith('radiology/')?'radiology':route.startsWith('procedure/')?'procedure':route.startsWith('meds/')?'meds':route.startsWith('atlas/')?'atlas':route.startsWith('calc/')?'calculators':route.startsWith('article/')?'library':route;
  m.dataset.view=route.startsWith('article/')?'reader':route.startsWith('calc/')?'tool':route.startsWith('atlas/')?'classification':page;
  if(page!=='saved'&&page!=='settings')removedBookmark=null;
- resetDock(['home','library','connections','website','reader','tool'].includes(m.dataset.view)||rxDetail(location.hash));
+ resetDock(['home','library','connections','website','reader','tool','settings','saved','calculators','atlas','duty','exam'].includes(m.dataset.view)||rxDetail(location.hash));
  syncView();
  nav(['connections','website'].includes(page)?'browser':fromDuty||['radiology','procedure','atlas','duty','exam','library','learning'].includes(page)?'home':page);
  document.querySelector('.skip').textContent=t('До вмісту','Skip to content');
