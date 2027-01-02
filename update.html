@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="uk"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#006c67">
+<title>OrthoTrauma · Оновлення</title>
+<style>
+:root{color-scheme:light dark;font:17px/1.5 system-ui,sans-serif}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#eff8f7;color:#102834}
+main{max-width:25rem;margin:1rem;padding:1.6rem;border-radius:22px;background:white}
+h1{font-size:1.4rem;display:flex;align-items:center;gap:.6rem;margin:0}
+button{border:0;border-radius:24px;padding:.7rem 1.3rem;background:#006c67;color:white;font:inherit}
+@media(prefers-color-scheme:dark){body{background:#08141c;color:#eefafa}main{background:#142731}}
+</style>
+<main><h1><img src="brand.png" width="42" height="42" alt="">OrthoTrauma</h1>
+<p role="status">Перевіряємо оновлення…</p><button hidden>Повторити</button></main>
+<script>
+const uk = new URL(location.href).searchParams.get('lang')!=='en';
+const t=(a,b)=>uk?a:b;
+document.documentElement.lang=uk?'uk':'en';
+const msg=document.querySelector('p'),retry=document.querySelector('button');
+retry.textContent=t('Повторити','Retry');
+msg.textContent=t('Оновлюємо довідник. Закладки й налаштування збережуться.','Updating the guide. Your bookmarks and settings will be kept.');
+retry.onclick=()=>location.reload();
+const fail=()=>{
+ msg.textContent=t('Оновлення не завершено. Перевірте інтернет, збережіть роботу й закрийте інші вкладки OrthoTrauma. Потім повторіть спробу.','Update incomplete. Check your connection, save your work and close other OrthoTrauma tabs. Then retry.');
+ retry.hidden=false;
+};
+const timer=setTimeout(fail,90000);
+(async()=>{
+ if('serviceWorker' in navigator){
+  const reg=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
+  if(!reg.installing)await reg.update();
+  const worker=reg.installing||reg.waiting;
+  if(worker)await new Promise((ok,no)=>{
+   function check(){
+    if(worker.state==='activated')ok();
+    if(worker.state==='redundant')no();
+   }
+   worker.addEventListener('statechange',check);check();
+  });
+ }
+ const r=await fetch('./app.js',{cache:'no-store'});
+ if(!r.ok||!/OrthoTrauma [0-9]+\.[0-9]+\.[0-9]+/.test(await r.clone().text())||/OrthoTrauma 1\.3\.0/.test(await r.text()))throw Error();
+ clearTimeout(timer);
+ location.replace('./?lang='+(uk?'uk':'en')+'#settings');
+})().catch(fail);
+</script></html>
